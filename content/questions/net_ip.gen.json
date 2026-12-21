@@ -1,0 +1,334 @@
+[
+  {
+    "id": "B-net_ip-500",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "medium",
+    "question": "A host has the address 10.4.75.229 with subnet mask 255.255.255.224. What is the network address of its subnet?",
+    "options": [
+      "10.4.75.255",
+      "10.4.75.224",
+      "10.4.76.0",
+      "10.4.75.192"
+    ],
+    "answer": 1,
+    "explanation": "Block size = 256 - 224 = 32 in the last octet. 10.4.75.229 lies in the block starting at 10.4.75.224, which is the network address (AND of address and mask).",
+    "high_yield": true,
+    "tags": [
+      "network-address",
+      "subnet-mask"
+    ],
+    "source_pattern": "network address from IP and mask"
+  },
+  {
+    "id": "B-net_ip-501",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "medium",
+    "question": "A host has the address 172.16.88.235 with subnet mask 255.255.255.240. What is the network address of its subnet?",
+    "options": [
+      "172.16.88.239",
+      "172.16.88.240",
+      "172.16.88.224",
+      "172.16.88.208"
+    ],
+    "answer": 2,
+    "explanation": "Block size = 256 - 240 = 16 in the last octet. 172.16.88.235 lies in the block starting at 172.16.88.224, which is the network address (AND of address and mask).",
+    "high_yield": true,
+    "tags": [
+      "network-address",
+      "subnet-mask"
+    ],
+    "source_pattern": "network address from IP and mask"
+  },
+  {
+    "id": "B-net_ip-502",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "medium",
+    "question": "A host has the address 192.0.124.203 with subnet mask 255.255.255.224. What is the network address of its subnet?",
+    "options": [
+      "192.0.124.223",
+      "192.0.124.224",
+      "192.0.124.160",
+      "192.0.124.192"
+    ],
+    "answer": 3,
+    "explanation": "Block size = 256 - 224 = 32 in the last octet. 192.0.124.203 lies in the block starting at 192.0.124.192, which is the network address (AND of address and mask).",
+    "high_yield": true,
+    "tags": [
+      "network-address",
+      "subnet-mask"
+    ],
+    "source_pattern": "network address from IP and mask"
+  },
+  {
+    "id": "B-net_ip-503",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "medium",
+    "question": "What is the directed broadcast address of the subnet containing 10.4.207.85/28?",
+    "options": [
+      "10.4.207.95",
+      "10.4.207.80",
+      "10.4.207.94",
+      "10.4.207.96"
+    ],
+    "answer": 0,
+    "explanation": "/28 gives blocks of 16 addresses; the subnet is 10.4.207.80-10.4.207.95. The broadcast address is the last address, all host bits 1.",
+    "high_yield": true,
+    "tags": [
+      "broadcast",
+      "cidr"
+    ],
+    "source_pattern": "broadcast address of a subnet"
+  },
+  {
+    "id": "B-net_ip-504",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "medium",
+    "question": "What is the directed broadcast address of the subnet containing 172.20.213.106/27?",
+    "options": [
+      "172.20.213.96",
+      "172.20.213.127",
+      "172.20.213.126",
+      "172.20.213.128"
+    ],
+    "answer": 1,
+    "explanation": "/27 gives blocks of 32 addresses; the subnet is 172.20.213.96-172.20.213.127. The broadcast address is the last address, all host bits 1.",
+    "high_yield": true,
+    "tags": [
+      "broadcast",
+      "cidr"
+    ],
+    "source_pattern": "broadcast address of a subnet"
+  },
+  {
+    "id": "B-net_ip-505",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "medium",
+    "question": "What is the directed broadcast address of the subnet containing 172.20.132.214/27?",
+    "options": [
+      "172.20.132.192",
+      "172.20.132.222",
+      "172.20.132.223",
+      "172.20.132.224"
+    ],
+    "answer": 2,
+    "explanation": "/27 gives blocks of 32 addresses; the subnet is 172.20.132.192-172.20.132.223. The broadcast address is the last address, all host bits 1.",
+    "high_yield": true,
+    "tags": [
+      "broadcast",
+      "cidr"
+    ],
+    "source_pattern": "broadcast address of a subnet"
+  },
+  {
+    "id": "B-net_ip-506",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "easy",
+    "question": "How many usable host addresses does a /22 IPv4 subnet provide?",
+    "options": [
+      "1024",
+      "511",
+      "1023",
+      "1022"
+    ],
+    "answer": 3,
+    "explanation": "Host bits = 32 - 22 = 10; 2^10 - 2 = 1022 (network and broadcast are excluded).",
+    "high_yield": true,
+    "tags": [
+      "usable-hosts",
+      "cidr"
+    ],
+    "source_pattern": "number of hosts per subnet"
+  },
+  {
+    "id": "B-net_ip-507",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "easy",
+    "question": "How many usable host addresses does a /27 IPv4 subnet provide?",
+    "options": [
+      "30",
+      "32",
+      "15",
+      "31"
+    ],
+    "answer": 0,
+    "explanation": "Host bits = 32 - 27 = 5; 2^5 - 2 = 30 (network and broadcast are excluded).",
+    "high_yield": true,
+    "tags": [
+      "usable-hosts",
+      "cidr"
+    ],
+    "source_pattern": "number of hosts per subnet"
+  },
+  {
+    "id": "B-net_ip-508",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "easy",
+    "question": "Which dotted-decimal subnet mask corresponds to the prefix /19?",
+    "options": [
+      "255.255.240.0",
+      "255.255.224.0",
+      "255.255.192.0",
+      "255.255.248.0"
+    ],
+    "answer": 1,
+    "explanation": "/19 means 19 one-bits followed by 13 zero-bits, which is 255.255.224.0.",
+    "high_yield": false,
+    "tags": [
+      "subnet-mask",
+      "cidr"
+    ],
+    "source_pattern": "prefix to mask conversion"
+  },
+  {
+    "id": "B-net_ip-509",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "easy",
+    "question": "The subnet mask 255.255.240.0 is written in CIDR notation as:",
+    "options": [
+      "/21",
+      "/19",
+      "/20",
+      "/22"
+    ],
+    "answer": 2,
+    "explanation": "Count the one-bits in 255.255.240.0: 20. CIDR length = 20.",
+    "high_yield": false,
+    "tags": [
+      "subnet-mask",
+      "cidr"
+    ],
+    "source_pattern": "mask to prefix conversion"
+  },
+  {
+    "id": "B-net_ip-510",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "medium",
+    "question": "A Class C network 200.10.5.0/24 is divided into equal subnets using the mask 255.255.255.192. How many subnets are obtained?",
+    "options": [
+      "8",
+      "2",
+      "6",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "Bits borrowed = 26 - 24 = 2; subnets = 2^2 = 4.",
+    "high_yield": true,
+    "tags": [
+      "subnetting"
+    ],
+    "source_pattern": "number of subnets from borrowed bits"
+  },
+  {
+    "id": "B-net_ip-511",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "medium",
+    "question": "An administrator applies the mask 255.255.255.248 to the whole of 10.20.30.0/24 to carve out equal-sized subnets. How many such subnets exist?",
+    "options": [
+      "32",
+      "64",
+      "16",
+      "30"
+    ],
+    "answer": 0,
+    "explanation": "Bits borrowed = 29 - 24 = 5; subnets = 2^5 = 32.",
+    "high_yield": true,
+    "tags": [
+      "subnetting"
+    ],
+    "source_pattern": "number of subnets from borrowed bits"
+  },
+  {
+    "id": "B-net_ip-512",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "medium",
+    "question": "What is the first usable host address in the subnet containing 10.4.17.214/27?",
+    "options": [
+      "10.4.17.192",
+      "10.4.17.193",
+      "10.4.17.194",
+      "10.4.17.222"
+    ],
+    "answer": 1,
+    "explanation": "The subnet starts at 10.4.17.192; the network address is reserved, so the first host is 10.4.17.193.",
+    "high_yield": false,
+    "tags": [
+      "usable-hosts"
+    ]
+  },
+  {
+    "id": "B-net_ip-513",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "hard",
+    "question": "Hosts 192.168.1.1 and 192.168.1.14 both use the mask 255.255.255.240. How do they reach each other?",
+    "options": [
+      "Different subnets, direct delivery",
+      "Cannot be decided without the gateway address",
+      "Same subnet, direct delivery",
+      "Both hosts get the same broadcast address only if on a switch"
+    ],
+    "answer": 2,
+    "explanation": "Network of 192.168.1.1 = 192.168.1.0/28; network of 192.168.1.14 = 192.168.1.0/28. They are equal, so the hosts deliver frames directly.",
+    "high_yield": true,
+    "tags": [
+      "same-subnet",
+      "subnet-mask"
+    ],
+    "source_pattern": "same-subnet test with mask"
+  },
+  {
+    "id": "B-net_ip-514",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "hard",
+    "question": "Two machines, 192.168.147.28 and 192.168.147.46, are configured with netmask 255.255.255.224. What does the first need in order to talk to the second?",
+    "options": [
+      "Same subnet, a router is needed",
+      "Cannot be decided without the gateway address",
+      "Both hosts get the same broadcast address only if on a switch",
+      "Different subnets, a router is needed"
+    ],
+    "answer": 3,
+    "explanation": "Network of 192.168.147.28 = 192.168.147.0/27; network of 192.168.147.46 = 192.168.147.32/27. They differ, so traffic must pass through a router.",
+    "high_yield": true,
+    "tags": [
+      "same-subnet",
+      "subnet-mask"
+    ],
+    "source_pattern": "same-subnet test with mask"
+  },
+  {
+    "id": "B-net_ip-515",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "hard",
+    "question": "What is the longest prefix length that still gives at least 100 usable host addresses in one subnet?",
+    "options": [
+      "/25",
+      "/26",
+      "/24",
+      "/27"
+    ],
+    "answer": 0,
+    "explanation": "Need 2^h - 2 >= 100: h = 7 gives 126 hosts (h = 6 gives 62). Prefix = 32 - 7 = /25.",
+    "high_yield": true,
+    "tags": [
+      "vlsm",
+      "usable-hosts"
+    ],
+    "source_pattern": "smallest subnet for N hosts"
+  }
+]

@@ -1,0 +1,124 @@
+id: r_classify
+title: Classification & Odd One Out
+section: A
+group: Reasoning
+summary: "In an odd-one-out question three items share a property and one does not. This chapter gives you a disciplined checking order for words, numbers, letter groups and computer terms, so that you find the shared property quickly and stop being fooled by items that merely look different."
+est_minutes: 40
+concepts:
+  - heading: Why classification matters and how C-CAT tests it
+    body_md: |
+      A classification question shows four items and asks which one does not belong with the others. It looks like the easiest question in the paper, and it is, provided that you work in the right order. The risk is not difficulty but impulse: the eye is drawn to whatever looks unusual, such as the longest word or the largest number, and the unusual-looking item is very often not the odd one out. The real answer is determined by a hidden property that three items share, and finding that property is the whole skill.
+
+      The questions come in four costumes. **Word classification** gives four everyday words, such as Apple, Mango, Potato and Banana. **Number classification** gives four numbers, such as 17, 23, 29 and 51. **Letter-group classification** gives four clusters of letters, such as BDF, HJL, NPR and TVY. And in a paper for a computing course there is often **technical classification**, with terms such as Mouse, Keyboard, Scanner and Printer. Each costume has its own checking order, and this chapter provides one for each.
+
+      By the end you should be able to name the shared property of three items within a few seconds, check it against the fourth, and spot the kinds of distractor that exam setters plant. You should also have a memorised kit of facts (primes, squares, cubes, input and output devices) that lets you answer without calculation.
+  - heading: The one rule of method
+    body_md: |
+      The single rule is this: **look for a property shared by exactly three of the four items**. The question is built so that one item fails the property and three pass. This gives you a very useful test of any idea you have. If your proposed property is shared by two items and not by the other two, it is not the rule; if it is shared by all four, it is too weak and must be sharpened; and if it is shared by exactly three, you have almost certainly found it.
+
+      Work from the **broad to the narrow**. Begin with category: are three of the items fruits, languages, devices, rivers, animals? If every item belongs to the same category, move to a finer property such as habitat, diet, number of letters or use. In Tiger, Lion, Leopard and Wolf all four are animals, and all four are carnivores, but the first three belong to the cat family and the wolf belongs to the dog family. The finer property is the family, and Wolf is the odd one.
+
+      A second helpful habit is to resist the first idea. When you see Apple, Mango, Potato and Banana, you might notice quickly that Potato is a vegetable, and that is right. But if you see 17, 23, 29 and 51 and your first thought is "51 is the biggest", a moment later you should discard that thought, because being the biggest is not a mathematical property that the other three share. Ask instead what the three have in common and test it against the fourth.
+  - heading: Word classification
+    body_md: |
+      Word questions are tests of general knowledge organised into categories, and the categories are limited. Fruits and vegetables, animals by family, rivers and mountains, languages (programming or human), operating systems and applications, shapes that are flat and shapes that are solid, cities and countries: you will see the same dozen groupings again and again, with fresh items inside them.
+
+      Take Python, Java, C++ and Linux. Python, Java and C++ are programming languages, and Linux is an operating system. Take Triangle, Square, Cube and Circle: three are flat two-dimensional figures and the cube is a solid. Take Ganga, Godavari, Kaveri and Himalaya: three are rivers and the Himalaya is a mountain range. In each case a first quick pass, "which one is a different type of thing?", settles the answer.
+
+      Occasionally the categories are subtler, and two groupings are possible. Suppose the items are Apple, Mango, Potato and Banana, and an option could be a fruit or a thing that grows on trees. The stricter property wins: Potato grows underground and is a vegetable, whereas the other three are fruits, and the three-versus-one split is clean. If a grouping would leave two items out, it is the wrong grouping. Remember also that general knowledge can be trapped: a tomato is botanically a fruit but is eaten as a vegetable, so exam setters avoid it in an unambiguous question, and you should not read such subtleties into a simple one.
+  - heading: Number classification
+    body_md: |
+      Number questions are rich in structure, and there is a fixed list of properties to check, in a sensible order. First test **prime or composite**. A prime has exactly two divisors, 1 and itself; the primes below 50 are 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47. Note that 1 is neither prime nor composite and 2 is the only even prime. In 17, 23, 29 and 51 the first three are primes, and 51 equals 3 x 17, so it is composite and is the odd one.
+
+      Next test **perfect squares and cubes**. Learn the squares up to 20 squared (121, 144, 169, 196, 225, 256, 289, 324, 361, 400) and the cubes up to 10 cubed (27, 64, 125, 216, 343, 512, 729, 1000). In 27, 64, 125 and 100 the first three are cubes and 100 is a square but not a cube, so it is the odd one. In 144, 169, 196 and 200, the first three are squares and 200 is not.
+
+      Then test **divisibility patterns**. A group of numbers may all be multiples of 7 (266, 203, 217 are 38, 29 and 31 times 7, while 86 is not), or of 9 (the digits of 342, 333 and 306 add to a multiple of 9, but 141 does not), or of 11 (286, 198 and 176 are multiples of 11, and 72 is not). Digit sums and the alternating-sum test for 11 make these checks quick. Test also **palindromes**: in 121, 484, 676 and 345 the first three read the same backward, and the last does not.
+
+      Finally, test **triangular numbers** (1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 105, 120): the numbers 91, 21 and 120 are triangular, and 260 is not. When a question has large numbers that seem random, it is almost always a multiple test, a palindrome or a prime test. The odd-or-even property is rarely the answer in a large set, since it is too easy, but check it in small sets.
+  - heading: Letter-group classification
+    body_md: |
+      A letter group is a number pattern in disguise, so the first step is to write the position of each letter. The question then becomes: which group has a different pattern of gaps? In BDF, HJL, NPR and TVY, the positions are (2, 4, 6), (8, 10, 12), (14, 16, 18) and (20, 22, 25). The first three have gaps 2 and 2, and TVY has gaps 2 and 3, so TVY is the odd one. Notice that the break is in the last letter only. This is common: the setter makes the group look right at a glance and then breaks the rule at the end.
+
+      Compute the gaps between the first and second letters, and between the second and third. If they agree in three groups and not in the fourth, you are done. In CF, GJ, KN and PT, the gaps are 3, 3, 3 and 4, so PT is the odd one.
+
+      A different kind of rule is the **pair-sum rule**, where two letters are opposites of each other, so their positions add to 27. In AZ, BY, CX and DV the sums are 27, 27, 27 and 26. The first three are mirror pairs, and DV (4 + 22 = 26) is not, since the mirror of D is W. Also look out for the **direction** of the gaps (three groups ascending, one descending) and for groups whose letters are all vowels or all consonants.
+  - heading: Technical and computer classification
+    body_md: |
+      For a computing paper, the odd-one-out items include terms from the subject, and the categories are the ones you learn in the first chapters of any Computer Fundamentals book. Learn them as sets. **Input devices**: mouse, keyboard, scanner, microphone, webcam, joystick. **Output devices**: monitor, printer, speaker, plotter, projector. **Memory**: RAM, ROM, cache, register, hard disk (storage). **System software and tools**: compiler, interpreter, assembler, operating system, linker, loader. **Application software**: browser, word processor, spreadsheet, media player.
+
+      Within programming and data structures there are further categories: **programming languages** (Python, Java, C++, C), **sorting algorithms** (bubble sort, merge sort, quick sort, insertion sort, selection sort) and **searching algorithms** (linear search, binary search). In the item set Bubble sort, Merge sort, Quick sort and Binary search, the first three sort and the last searches. In RAM, ROM, Cache and Compiler, the first three are memory and the compiler is software. In Mouse, Keyboard, Scanner and Printer, the first three take data into the computer, and the printer sends data out.
+
+      The trap in this section is a category with a more specific rule hidden behind a general one. For instance, among Python, Java, C++ and HTML, three are programming languages and HTML is a markup language; among Windows, Linux, macOS and Oracle, the last is database software, not an operating system. Keep your categories sharp: input versus output, hardware versus software, language versus tool, and primary memory versus secondary storage.
+  - heading: Odd one out with mixed or hidden rules
+    body_md: |
+      A few questions are built with a hidden rule that the usual checks do not reveal at once. In letter groups, the rule may be about **vowels and consonants**, or about the **number of letters** in the word. In word items, the rule may be about **spelling**: three words may contain a double letter, or three may have the same first and last letter. In number items, the rule may involve a **digit property**: all numbers with digit sum 9, or all with a digit product that is a square.
+
+      When the common checks give nothing, widen your net in this order: the item's spelling and length, the letters used in it, the digits and their sum, and finally the relation between the items (alphabetical order, ascending size, and so on). Do not spend more than about thirty seconds. If a classification refuses to yield, a clean elimination often helps: pick the item that is in the fewest plausible groups and test whether the remaining three have something in common.
+
+      Look at how the numbers are constructed. In a typical exam item the three matching numbers are chosen deliberately to be non-obvious (large numbers that are all multiples of 7), and the odd number is chosen to look as similar as possible (a number close to a multiple of 7). If you notice that three numbers are far apart and end in different digits but still feel connected, think multiples before you think any other property.
+  - heading: A one-minute attack plan
+    body_md: |
+      First, decide on the costume: word, number, letter group or technical term. For words, name the category of each item, and look for a three-versus-one split; if all four share a category, move to a finer property. For numbers, check in order: prime, square, cube, multiple of 3, 7, 9 or 11, palindrome, triangular. For letter groups, write positions, compute the gaps inside each group and compare, then check pair sums of 27 and the direction of the gaps. For technical terms, assign each item to input, output, memory, software, language or algorithm type.
+
+      Always confirm by saying the rule in one sentence ("these three are primes and this one is composite") and checking that it excludes exactly one item. If your rule excludes two items or none, discard it. Keep an eye on the clock: a question that has taken forty seconds without yielding should be flagged and revisited after the quicker questions, since the negative marking punishes a blind guess.
+  - heading: If you remember only five things
+    body_md: |
+      First, look for a property shared by exactly three of the four items; a two-versus-two split or a four-way match means the idea is wrong. Second, go from broad to narrow: category first, then family, spelling, number properties and so on. Third, for numbers, check primes, squares, cubes, multiples of 7, 9 and 11, palindromes and triangular numbers, and know that 1 is neither prime nor composite and that 2 is the only even prime.
+
+      Fourth, for letter groups, write positions and compare the gaps inside each group; the odd one often breaks the rule only in its last letter, and mirror pairs add to 27. Fifth, learn the computer categories as sets (input, output, memory, software, languages, sorting and searching), because they supply easy marks in a technical paper, and always state the rule in a sentence before you answer.
+formulas: []
+shortcuts:
+  - "For numbers, test primes and squares first; they cover most questions."
+  - "For large numbers that look random, test multiples of 7, 9 and 11 before anything else."
+  - "For letter groups, compute the gap between the first and second letter of each group, then the second and third."
+  - "Look for a three-versus-one split, never a two-versus-two split."
+  - "If every item fits a category, move to a finer property such as family, length, spelling or digits."
+  - "For mirror pairs, check that the two positions add to 27."
+worked_examples:
+  - problem: "Pick the odd one out: 17, 23, 29, 51"
+    solution_md: |
+      Test for primes. 17, 23 and 29 have no divisors other than 1 and themselves. For 51 the digit sum is 6, so it is divisible by 3: 51 = 3 x 17.
+
+      Three primes and one composite, a clean three-versus-one split. Answer: **51**.
+
+      A tempting wrong idea is that 51 is the biggest, but being largest is not a property that the other three share.
+  - problem: "Pick the odd one out: BDF, HJL, NPR, TVY"
+    solution_md: |
+      Convert to positions: BDF is 2, 4, 6; HJL is 8, 10, 12; NPR is 14, 16, 18; TVY is 20, 22, 25.
+
+      Gaps: the first three groups have gaps 2 and 2; TVY has gaps 2 and 3. The setter broke the rule only in the last letter. Answer: **TVY**.
+  - problem: "Pick the odd one out: AZ, BY, CX, DV"
+    solution_md: |
+      Test the pair sums. A + Z = 1 + 26 = 27, B + Y = 2 + 25 = 27, C + X = 3 + 24 = 27. For DV: D + V = 4 + 22 = 26.
+
+      The first three pairs are mirror partners; D's mirror is W, not V. Answer: **DV**.
+  - problem: "Pick the odd one out: 266, 203, 86, 217"
+    solution_md: |
+      The numbers are large and random-looking, which suggests multiples. Test 7: 266 = 7 x 38, 203 = 7 x 29, 217 = 7 x 31. For 86: 7 x 12 = 84 and 7 x 13 = 91, so 86 is not a multiple of 7.
+
+      Answer: **86**. Note that 86 is even, and 266 is also even, so odd-or-even is not the rule.
+  - problem: "Pick the odd one out: Bubble sort, Merge sort, Quick sort, Binary search"
+    solution_md: |
+      Name the purpose of each. Bubble sort, merge sort and quick sort rearrange data into order. Binary search looks for an item in a sorted list; it does not sort.
+
+      Answer: **Binary search**. Sorting and searching are two different algorithm categories.
+  - problem: "Pick the odd one out: Tiger, Lion, Leopard, Wolf"
+    solution_md: |
+      All four are carnivorous mammals, so the category is too broad. Move to a finer property: the family. Tiger, lion and leopard are big cats, and the wolf belongs to the dog family.
+
+      Answer: **Wolf**. The refinement from "carnivore" to "cat family" is the typical second step in a word question.
+traps:
+  - "Picking an item because it looks different, such as the longest word or the largest number, when the real rule is a category or a number property."
+  - "Missing that 1 is neither prime nor composite, so a set such as 1, 2, 3, 5 needs a different rule."
+  - "Ignoring that 2 is the only even prime, which breaks a rule of the form 'all odd primes'."
+  - "Forgetting that a letter group may break the rule only in its last letter, and checking only the first two letters."
+  - "Accepting a rule that splits the items two against two, which is a sign that the idea is wrong."
+  - "Using 26 instead of 27 as the pair sum for mirror letters, which marks the wrong pair as the odd one."
+  - "Treating a category question as a number or spelling question once you have noticed a surface feature."
+  - "Confusing categories in a technical question, such as treating a database as an operating system or a search algorithm as a sorting algorithm."
+high_yield:
+  - "Category odd one out (fruit, vegetable, language, operating system)."
+  - "Number groups with primes, squares, cubes, palindromes and multiples of 7, 9 or 11."
+  - "Letter groups with a constant gap and one exception, or mirror pairs with sum 27."
+  - "Computer hardware versus software, input versus output, sorting versus searching."
+quiz_ids: [A-r_classify-001, A-r_classify-002, A-r_classify-005, A-r_classify-006, A-r_classify-008, A-r_classify-010, A-r_classify-011, A-r_classify-012, A-r_classify-015, A-r_classify-500]

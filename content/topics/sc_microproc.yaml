@@ -1,0 +1,199 @@
+id: sc_microproc
+title: Microprocessors
+section: C
+group: Computer Architecture & Electronics
+summary: A chapter on the Intel 8085 and 8086 as taught for Section C - buses and what limits memory size, the 8085 register set, flags and instruction formats, how an ADD sets the flags, interrupts and their priority, and the 8086 segmented memory model with its physical-address calculation. Each calculation is worked through digit by digit.
+est_minutes: 44
+concepts:
+  - heading: Why this matters and how the Section C paper tests it
+    body_md: |
+      A microprocessor is a complete CPU on a single chip. The Intel 8085 (an 8-bit design from the 1970s) and the 8086 (a 16-bit design that began the x86 family) are the two chips that Indian syllabi use to teach how a CPU is organised, because they are small enough to be understood completely. The Section C questions follow from that: they ask for the bus widths and memory sizes, for the register and flag names, for the size of a typical instruction in bytes, for the result and flags after a short addition, for the interrupt priority order, and for the 8086 physical address given a segment and an offset.
+
+      The questions are of two types. About half are recall: how many flags does the 8085 have, which unit of the 8086 fetches instructions, what is the size of the stack pointer. The other half are small hexadecimal calculations, where the work is to add two hex numbers carefully and then read the flags. The calculations are not hard, but they punish carelessness with hex digits, and they reward a clear picture of what each flag means.
+
+      The picture to hold is this. A CPU needs three groups of wires to talk to memory: an **address bus** that says *where*, a **data bus** that carries *what*, and a **control bus** that says *read or write*. The width of the address bus, n lines, limits memory to 2^n locations. The width of the data bus fixes the natural word size. Everything else in the chip is registers, an ALU, and a control unit that sequences the fetch-decode-execute cycle, exactly as in the general CPU model.
+
+      After reading you should be able to quote the 8085 and 8086 specifications, compute a physical address, predict the A register and the flags after an ADD, and order the interrupts by priority. Hexadecimal arithmetic is used throughout, so keep the digits A = 10 to F = 15 at hand.
+  - heading: Buses and memory size - what the address lines decide
+    body_md: |
+      The reasoning is the same for any processor. A binary address of n bits can name 2^n different locations. If memory is byte-organised, each location holds one byte, so the maximum memory is 2^n bytes. The 8085 has **16 address lines**, so it can address 2^16 = 65,536 bytes = **64 KB**; its addresses run from 0000H to FFFFH. The 8086 has **20 address lines**, so it can address 2^20 = 1,048,576 bytes = **1 MB**; its addresses run from 00000H to FFFFFH, five hex digits.
+
+      The width of the data bus is separate from the address width. The 8085 has an **8-bit data bus**; it moves one byte at a time. The 8086 has a **16-bit data bus**, so it can fetch two bytes in one access. A related chip, the 8088, is internally identical to the 8086 but has an 8-bit external data bus.
+
+      A puzzle shows up in the 8085: 16 address lines and 8 data lines, but the chip has only 40 pins. The trick is **multiplexing**. The lower eight address lines A0 to A7 share pins with the eight data lines and appear as AD0 to AD7. In the first part of a machine cycle these pins carry the low address byte, and a signal called **ALE (Address Latch Enable)** tells an external latch to capture it. In the rest of the cycle the same pins carry data. The upper address byte A8 to A15 has its own pins. The 8086 multiplexes in a similar way, with AD0 to AD15.
+
+      As an exercise in the reverse direction, how many address lines does a 64 KB memory need? 64 KB = 64 x 1024 = 2^6 x 2^10 = 2^16 bytes, so 16 lines, which is exactly the 8085's address bus. A 4 KB memory needs 12 lines, because 4 KB = 2^12 bytes. The common error is to forget to convert kilobytes to bytes before taking the logarithm.
+  - heading: The 8085 - registers, flags and the stack
+    body_md: |
+      The 8085 has a small register set, and every name is a likely question. The **accumulator A** is an 8-bit register that holds one operand and receives the result of most arithmetic and logic instructions. There are six 8-bit general-purpose registers, **B, C, D, E, H and L**, which can be used singly or as 16-bit pairs **BC, DE and HL**. The HL pair doubles as a memory pointer: the pseudo-register **M** means "the memory location whose address is in HL". There are two 16-bit special registers: the **program counter (PC)**, which holds the address of the next instruction, and the **stack pointer (SP)**, which holds the address of the top of the stack. Both are 16 bits wide because addresses are 16 bits.
+
+      The **stack** is a region of memory used for return addresses and temporary storage. It works last-in, first-out (**LIFO**), and in the 8085 it **grows downward**: a PUSH decrements SP and then stores, and a POP reads and then increments SP. A CALL pushes the return address on to the stack and a RET pops it into the PC.
+
+      The **flag register** holds five one-bit flags, which are set or cleared by the ALU after an operation:
+
+      | Flag | Name | Set (1) when... |
+      |---|---|---|
+      | S | Sign | bit 7 of the result is 1 (negative in signed view) |
+      | Z | Zero | the result is zero |
+      | AC | Auxiliary carry | there is a carry out of bit 3 into bit 4 |
+      | P | Parity | the result has an even number of 1 bits |
+      | CY | Carry | there is a carry out of bit 7, or a borrow in subtraction |
+
+      So the 8085 has **five flags**, and the register that holds them together with the accumulator is called the PSW (program status word). The memory aid for the flag set is "S-Z-AC-P-CY". Only CY, Z and S and P are tested by conditional jumps; AC is used by the decimal-adjust instruction DAA. The common slip is to describe AC as a carry out of bit 7 (that is CY) rather than out of bit 3.
+
+      The 8085 has no separate input-output address space requirement for small systems: it can use either memory-mapped I/O or I/O-mapped I/O through the IN and OUT instructions, which carry an 8-bit port address.
+  - heading: 8085 instructions and sizes
+    body_md: |
+      The 8085 instruction set is organised into data transfer, arithmetic, logical, branch and machine-control groups. For exams, the instruction *length* is the commonest question, and it follows a simple rule: one byte for the opcode, plus the bytes for any immediate data or address.
+
+      | Instruction | Meaning | Bytes |
+      |---|---|---|
+      | MOV A, B | copy register B into A | 1 |
+      | ADD B | A = A + B | 1 |
+      | MVI A, 32H | load 8-bit immediate into A | 2 |
+      | LXI H, 2050H | load 16-bit immediate into HL | 3 |
+      | LDA 2050H | load A from memory address | 3 |
+      | STA 2050H | store A to memory address | 3 |
+      | JMP 2000H | jump to 16-bit address | 3 |
+      | HLT | stop | 1 |
+
+      A 16-bit address is stored low byte first (little-endian), so LXI H, 2050H occupies the three bytes 21H, 50H, 20H in memory, with 50H (low) before 20H (high). This matters when the question lists the memory bytes of a program.
+
+      To trace a program's addresses, add up the lengths. Suppose a program starts at 2000H with MVI A, 05H (2 bytes), then MOV B, A (1 byte), then LXI H, 3000H (3 bytes), then HLT (1 byte). The instructions begin at 2000H, 2002H, 2003H and 2006H respectively, and the next free address is 2007H.
+
+      Arithmetic instructions work on A. ADD r adds the register to A; ADI data adds an immediate; ADC adds with the carry flag; SUB, SBB and SUI subtract. Increment and decrement (INR, DCR) change the flags except CY. The logical instructions ANA, ORA, XRA and CMP work on A and set the flags; CMP compares without changing A: Z is set if the two are equal and CY is set if A is smaller than the operand.
+  - heading: How an addition sets the flags
+    body_md: |
+      The most characteristic Section C calculation is: "A = 3AH, B = 47H, ADD B executes. What are A and the flags?" The method is the same each time. Add the two values in hexadecimal and put the sum in A (keeping only 8 bits). Then ask five questions, one for each flag.
+
+      **Worked trace.** 3AH + 47H: the low digits give A + 7 = 10 + 7 = 17 = 11H, so write 1 and carry 1 into the next digit; the high digits give 3 + 4 + 1 = 8. The sum is **81H**, which is 1000 0001 in binary. No carry leaves the top digit, so **CY = 0**. The carry out of the low nibble (bit 3) was 1, since A + 7 exceeded F, so **AC = 1**. Bit 7 of 81H is 1, so **S = 1**. The result is not zero, so **Z = 0**. The binary 10000001 contains two 1 bits, which is an even count, so **P = 1**. The register A afterwards holds 81H.
+
+      **A second trace with a carry.** 9BH + 75H: the low digits give B + 5 = 11 + 5 = 16 = 10H, so write 0 and carry 1; the high digits give 9 + 7 + 1 = 17 = 11H, so write 1 and carry 1 out. The 9-bit sum is 110H; A keeps the low 8 bits, **10H**, and the carry out of bit 7 makes **CY = 1**. The low-nibble carry occurred (B + 5 = 10H), so **AC = 1**. Bit 7 of 10H is 0, so **S = 0**; the result is non-zero, so **Z = 0**; and 0001 0000 has one 1 bit, an odd count, so **P = 0**.
+
+      The checklist is therefore: sum in hex, keep 8 bits; CY from the top digit's carry; AC from the low digit's carry; S from the top bit of the result; Z from whether it is zero; P from the parity of the ones in the result. Note that CY and AC are properties of the *addition*, whereas S, Z and P are properties of the *result*.
+  - heading: 8085 interrupts
+    body_md: |
+      An **interrupt** is a signal that makes the processor suspend what it is doing, run a service routine, and then resume. The 8085 has five hardware interrupt inputs. Four of them are *vectored*, meaning that each jumps automatically to a fixed address, and one is *non-vectored*, which requires the device to supply the instruction.
+
+      | Interrupt | Priority | Type | Vector address |
+      |---|---|---|---|
+      | TRAP | 1 (highest) | edge and level, non-maskable | 0024H |
+      | RST 7.5 | 2 | edge triggered, maskable | 003CH |
+      | RST 6.5 | 3 | level triggered, maskable | 0034H |
+      | RST 5.5 | 4 | level triggered, maskable | 002CH |
+      | INTR | 5 (lowest) | level triggered, non-vectored, maskable | supplied by device |
+
+      The order to remember is **TRAP, 7.5, 6.5, 5.5, INTR**, from highest to lowest. TRAP is **non-maskable**: it cannot be disabled by software and is meant for catastrophic events such as power failure. The others are maskable through the EI (enable interrupts) and DI (disable interrupts) instructions and through SIM, which sets the individual masks, and RIM reads their status.
+
+      The vector addresses follow a pattern. A restart instruction RST n jumps to 8 x n. For RST 5.5, 6.5 and 7.5 the numbers 5.5, 6.5 and 7.5 multiplied by 8 give 44, 52 and 60, which are 2CH, 34H and 3CH. TRAP behaves like RST 4.5, so 4.5 x 8 = 36 = 24H. With INTR, the interrupting device places an instruction on the data bus, commonly one of the eight RST 0 to RST 7 instructions, or a CALL.
+
+      When an interrupt is accepted, the processor finishes the current instruction, pushes the PC on the stack (so that the return address is saved), disables further interrupts and loads the vector address. The service routine ends with EI and RET, so that the interrupted program resumes. The serial lines SID (serial input) and SOD (serial output) are the other special pins, used with RIM and SIM.
+  - heading: The 8086 - two units and a 16-bit register set
+    body_md: |
+      The 8086 was designed to keep the processor busy. Its internal structure is divided into two units that work at the same time, a form of simple pipelining. The **Bus Interface Unit (BIU)** handles everything to do with the outside world: it generates the 20-bit addresses, fetches instructions from memory and places them in a **prefetch queue** (6 bytes in the 8086, 4 in the 8088), and reads and writes data. The **Execution Unit (EU)** takes instructions from the queue, decodes them and executes them using the ALU and the registers. Because fetching overlaps execution, the EU is seldom left waiting. The two units named in exam questions are always BIU and EU.
+
+      The registers are 16 bits wide and fall into groups. The **general-purpose registers** are AX, BX, CX and DX, each splittable into two 8-bit halves (AH and AL, and so on), and they have customary roles: AX is the accumulator, BX the base, CX the counter for loops and shifts, DX the data register for multiplication, division and I/O. The **pointer and index registers** are SP (stack pointer), BP (base pointer), SI (source index) and DI (destination index). The **instruction pointer (IP)** holds the offset of the next instruction. The four **segment registers** are CS (code segment), DS (data segment), SS (stack segment) and ES (extra segment).
+
+      The 8086 has a 16-bit flag register with nine flags in use: six **status flags** (carry CF, parity PF, auxiliary carry AF, zero ZF, sign SF, overflow OF), set by operations, and three **control flags** (trap TF, interrupt-enable IF, direction DF), set by the programmer. Compared with the 8085, the 8086 therefore adds the overflow flag, which signals signed overflow.
+
+      The 8086 runs in two modes: **minimum mode** for a single-processor system, where it generates the control signals itself, and **maximum mode** for multiprocessor systems, where an external bus controller (the 8288) does so.
+  - heading: Segmented memory and the physical address
+    body_md: |
+      The 8086 has a problem: its registers are 16 bits, which can name only 64 KB, but its address bus is 20 bits wide and reaches 1 MB. The solution is **segmentation**. Memory is viewed as a collection of segments, each up to 64 KB, and an address is expressed as a pair *segment : offset*. The segment register supplies the starting point of the segment (in units of 16 bytes) and the 16-bit offset says how far into the segment to go.
+
+      To form the 20-bit **physical address**, the BIU shifts the 16-bit segment value left by four bits (that is, multiplies it by 16) and adds the offset: **PA = segment x 16 + offset**. Shifting a hex number left by four bits is the same as appending one hex zero, so the segment 2000H becomes 20000H, which is a five-digit number as the 20-bit bus requires.
+
+      ```
+          Segment    2 0 0 0 0   (segment 2000H shifted left by one hex digit)
+        + Offset       0 1 5 0
+        ------------------------
+          Physical   2 0 1 5 0 H
+      ```
+
+      For segment = 2000H and offset = 0150H, the physical address is 20000H + 0150H = **20150H**. For CS = 1234H and IP = 0010H, the next instruction is fetched from 12340H + 0010H = **12350H**.
+
+      Two things follow from this scheme. First, the address of an instruction is always CS : IP, of the stack top SS : SP, and of ordinary data DS : offset (unless overridden). Second, the same physical address has many segment-offset forms. For instance, 1000H:0020H gives 10000H + 0020H = 10020H, and 1002H:0000H gives 10020H + 0000H = 10020H. Segments may therefore overlap, and two different-looking pairs may be the same byte. The highest address, FFFFFH, is reached by FFFFH:000FH.
+
+      A practical fact: a segment can be at most 64 KB long because the offset is 16 bits. A program wanting more must use several segments. A common exam variation gives the physical address and one of the two parts and asks for the other: for physical 20150H and segment 2000H, the offset is 20150H - 20000H = 0150H.
+  - heading: Question patterns and how to attack each
+    body_md: |
+      **Specification recall.** The facts to have ready: 8085 is 8-bit with an 8-bit data bus, a 16-bit address bus, 64 KB, five flags, a 16-bit SP and PC; 8086 is 16-bit with a 16-bit data bus, a 20-bit address bus, 1 MB, nine flags, and BIU plus EU. The commonest wrong option swaps the two memory sizes, so tie the numbers to the lines: 16 lines is 64 KB, 20 lines is 1 MB.
+
+      **Physical address.** Append a zero to the segment, add the offset, and read the answer as five hex digits. If the sum of the last four digits carries, propagate it into the fifth digit. Check that the result does not exceed FFFFFH.
+
+      **ADD with flags.** Add in hex, keep eight bits, then answer CY (carry out of the top digit), AC (carry out of the low digit), S (top bit of the result), Z (result zero) and P (even number of 1s). Write the result in binary to count bits.
+
+      **Instruction length.** One byte for the opcode and one or two more for immediate data or address; register-to-register instructions are one byte, MVI is two, LXI, LDA, STA and JMP are three.
+
+      **Interrupt priority and vectors.** Recite TRAP, 7.5, 6.5, 5.5, INTR. TRAP is non-maskable and highest. The vector for RST n.5 is 8 x (n.5).
+
+      **Stack.** 16-bit SP, LIFO, grows downward, PUSH decrements before storing.
+
+      Useful eliminations: any option claiming the 8085 addresses 1 MB or the 8086 addresses 64 KB is wrong; any 8086 physical address with only four hex digits is wrong; and a flag description that places AC at bit 7 is wrong.
+
+      If you remember only five things: 16 address lines is 64 KB (8085) and 20 lines is 1 MB (8086); physical address = segment x 16 + offset; the 8085 flags are S, Z, AC, P, CY with AC being the carry from bit 3; the interrupt priority is TRAP, RST 7.5, 6.5, 5.5, INTR; and the 8086 has two units, BIU and EU.
+formulas:
+  - name: 8086 physical address
+    formula: PA = segment * 16 + offset
+    note: Result is 20 bits; appending a hex 0 to the segment does the multiplication.
+  - name: Addressable memory
+    formula: 2^(address lines) bytes
+    note: '8085: 2^16 = 64 KB, 8086: 2^20 = 1 MB.'
+  - name: Address lines for a memory size
+    formula: lines = log2(size in bytes)
+    note: Convert KB or MB to bytes first; 64 KB needs 16 lines.
+  - name: RST vector address
+    formula: vector = 8 x n
+    note: RST 5.5 gives 2CH, 6.5 gives 34H, 7.5 gives 3CH; TRAP acts as 4.5 and gives 24H.
+shortcuts:
+  - Segment x 16 = append a hex 0 to the segment value.
+  - For flags, work the addition in hex and check carries at bit 3 (AC) and bit 7 (CY).
+  - For parity, write the result in binary and count the 1 bits; an even count sets P.
+  - Interrupt priority in one line is TRAP, 7.5, 6.5, 5.5, INTR.
+  - Instruction length is opcode plus immediate data plus address bytes, so MOV 1, MVI 2, LXI and JMP 3.
+  - To compare 8085 and 8086 sizes, remember 16 lines gives 64 KB and four more lines multiply the memory by 16, giving 1 MB.
+worked_examples:
+  - problem: '8086: CS = 1234H, IP = 0010H. Find the physical address of the next instruction.'
+    solution_md: |
+      Multiply the segment by 16 by appending a hex zero: 12340H. Add the offset: 12340H + 0010H = **12350H**.
+  - problem: '8085: A = 3AH, B = 47H and ADD B is executed. Give A and all five flags.'
+    solution_md: |
+      3AH + 47H = 81H (low digits A + 7 = 11H, write 1 carry 1; high digits 3 + 4 + 1 = 8). So **A = 81H**. CY = 0 (no carry out of bit 7). AC = 1 (the low nibble sum 11H carried out of bit 3). S = 1 (bit 7 of 10000001 is 1). Z = 0 (non-zero). P = 1 (10000001 has two 1s, an even count).
+  - problem: '8085: A = 9BH, B = 75H and ADD B is executed. Give A and the flags.'
+    solution_md: |
+      9BH + 75H = 110H. A keeps the low byte **10H** and the carry out of bit 7 sets **CY = 1**. The low nibble sum B + 5 = 10H carries, so **AC = 1**. Bit 7 of 00010000 is 0, so **S = 0**. The result is non-zero, so **Z = 0**. There is one 1 bit, an odd count, so **P = 0**.
+  - problem: How many address lines does a 64 KB memory need, and how many does 1 MB need?
+    solution_md: |
+      64 KB = 2^6 x 2^10 = 2^16 bytes, so **16** lines, which is the 8085 address bus. 1 MB = 2^20 bytes, so **20** lines, the 8086 address bus.
+  - problem: A program starts at 2000H with MVI A, 05H; MOV B, A; LXI H, 3000H; HLT. At which address is HLT, and what is the first free address?
+    solution_md: |
+      MVI A, 05H takes 2 bytes (2000H to 2001H); MOV B, A takes 1 byte (2002H); LXI H, 3000H takes 3 bytes (2003H to 2005H); so HLT is at **2006H**. HLT is one byte, so the first free address is **2007H**.
+  - problem: Show that the segment-offset pairs 1000H:0020H and 1002H:0000H refer to the same byte of memory in the 8086.
+    solution_md: |
+      First pair: 1000H x 16 = 10000H; adding 0020H gives 10020H. Second pair: 1002H x 16 = 10020H; adding 0000H gives 10020H. Both give **10020H**, so they name the same byte; segments overlap because they start only 16 bytes apart per unit of the segment value.
+traps:
+  - Using segment + offset without multiplying the segment by 16, which gives a four-digit address instead of the five-digit physical address.
+  - Mixing up 8085 (64 KB, 16 address lines) and 8086 (1 MB, 20 address lines) memory sizes.
+  - Forgetting that AC is the carry from bit 3 into bit 4, and treating it as the carry from bit 7, which is the CY flag.
+  - Computing parity from the operands instead of from the final result in A, or taking an odd count as even parity.
+  - Believing that the 8085 stack grows upward, when PUSH decrements SP and the stack grows toward lower addresses.
+  - Naming INTR as the highest-priority 8085 interrupt, when TRAP is highest and INTR is lowest.
+  - Treating the 8085 as having six or seven flags, when its flag register defines five (S, Z, AC, P, CY) and it is the 8086 that has nine.
+  - Writing an LXI instruction as two bytes, when it carries a 16-bit immediate and occupies three, and forgetting that the low byte is stored first.
+  - Assuming that two different segment-offset pairs always point to different bytes, when overlapping segments let several pairs name one physical address.
+high_yield:
+  - 8086 physical address calculation from segment and offset
+  - 8085 addressable memory, bus widths and register sizes
+  - 8085 ADD result and flag status, especially AC and CY
+  - 8085 interrupt priority, TRAP being non-maskable
+  - 8086 BIU and EU split and the number of flags
+  - 8085 instruction lengths and program address tracing
+quiz_ids:
+  - C-sc_microproc-001
+  - C-sc_microproc-002
+  - C-sc_microproc-003
+  - C-sc_microproc-004
+  - C-sc_microproc-005
+  - C-sc_microproc-006
+  - C-sc_microproc-007
+  - C-sc_microproc-008

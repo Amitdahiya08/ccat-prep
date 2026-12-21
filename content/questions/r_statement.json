@@ -1,0 +1,394 @@
+[
+  {
+    "id": "A-r_statement-001",
+    "section": "A",
+    "topic": "r_statement",
+    "difficulty": "easy",
+    "question": "Statement: The city bus fare was raised by 30% last month, and daily ridership on the buses has fallen since.\nConclusions:\nI. The fare hike is the only reason for the fall in ridership.\nII. Some commuters may have shifted to other modes of travel.\nWhich conclusion logically follows from the statement alone?",
+    "options": [
+      "Only I follows",
+      "Both I and II follow",
+      "Only II follows",
+      "Neither I nor II follows"
+    ],
+    "answer": 2,
+    "explanation": "I uses the word 'only', which the statement does not support: other causes could also have cut ridership. II is a reasonable inference, since riders who left the buses must be travelling some other way or not at all.",
+    "high_yield": true,
+    "tags": [
+      "conclusion"
+    ],
+    "source_pattern": "statement and conclusions"
+  },
+  {
+    "id": "A-r_statement-002",
+    "section": "A",
+    "topic": "r_statement",
+    "difficulty": "medium",
+    "question": "Statement: All employees of the unit who completed the safety course received a badge. Meera has a badge.\nConclusions:\nI. Meera completed the safety course.\nII. Meera is an employee of the unit.\nWhich conclusion logically follows from the statement alone?",
+    "options": [
+      "Neither I nor II follows",
+      "Only I follows",
+      "Only II follows",
+      "Both I and II follow"
+    ],
+    "answer": 0,
+    "explanation": "The statement gives course completion leading to a badge, not the reverse. A badge could come from another route, and a badge-holder could be an outsider, so neither conclusion is forced.",
+    "high_yield": true,
+    "tags": [
+      "conclusion",
+      "converse-trap"
+    ],
+    "source_pattern": "statement and conclusions"
+  },
+  {
+    "id": "A-r_statement-003",
+    "section": "A",
+    "topic": "r_statement",
+    "difficulty": "easy",
+    "question": "Statement: The school has announced that students must submit homework through a mobile app instead of notebooks.\nAssumptions:\nI. Most students have access to a device and an internet connection.\nII. Notebooks cannot be used for any purpose in the school.\nWhich assumption is implicit in the statement?",
+    "options": [
+      "Only II is implicit",
+      "Both I and II are implicit",
+      "Neither I nor II is implicit",
+      "Only I is implicit"
+    ],
+    "answer": 3,
+    "explanation": "A rule to submit through an app only works if students can reach it, so I is implicit. II is far too broad: the rule is about homework submission, not a ban on notebooks everywhere.",
+    "high_yield": true,
+    "tags": [
+      "assumption"
+    ],
+    "source_pattern": "statement and assumptions"
+  },
+  {
+    "id": "A-r_statement-004",
+    "section": "A",
+    "topic": "r_statement",
+    "difficulty": "easy",
+    "question": "Statement: An advertisement says: \"Learn spoken English in 30 days with our app.\"\nAssumptions:\nI. People want to learn spoken English.\nII. Everyone who installs the app will become fluent.\nWhich assumption is implicit in the statement?",
+    "options": [
+      "Only II is implicit",
+      "Only I is implicit",
+      "Both I and II are implicit",
+      "Neither I nor II is implicit"
+    ],
+    "answer": 1,
+    "explanation": "The advertiser assumes there is demand to learn spoken English, so I is implicit. II turns a promotional claim into a certainty for every user, which the statement does not assume.",
+    "high_yield": false,
+    "tags": [
+      "assumption"
+    ]
+  },
+  {
+    "id": "A-r_statement-005",
+    "section": "A",
+    "topic": "r_statement",
+    "difficulty": "medium",
+    "question": "Question: Should plastic bags be banned in all markets?\nArguments:\nI. Yes, because they clog drains and harm animals that swallow them.\nII. No, because shopkeepers like to use them.\nWhich argument is strong?",
+    "options": [
+      "Only II is strong",
+      "Both I and II are strong",
+      "Neither I nor II is strong",
+      "Only I is strong"
+    ],
+    "answer": 3,
+    "explanation": "I names a real public-interest harm, so it is strong. II gives only a convenience preference of sellers, which is not a weighty reason against a ban.",
+    "high_yield": true,
+    "tags": [
+      "argument"
+    ],
+    "source_pattern": "statement and arguments"
+  },
+  {
+    "id": "A-r_statement-006",
+    "section": "A",
+    "topic": "r_statement",
+    "difficulty": "easy",
+    "question": "Statement: Several residents of a colony complain that the street lights near the park have not worked for a week.\nCourses of action:\nI. The municipal authority should repair the lights at the earliest.\nII. The residents should stop going to the park.\nWhich course of action should be pursued?",
+    "options": [
+      "Only II should be pursued",
+      "Only I should be pursued",
+      "Both I and II should be pursued",
+      "Neither I nor II should be pursued"
+    ],
+    "answer": 1,
+    "explanation": "Fixing the lights addresses the cause directly, so I should be pursued. II avoids the problem rather than solving it and takes away a facility, so it should not be pursued.",
+    "high_yield": true,
+    "tags": [
+      "course-of-action"
+    ],
+    "source_pattern": "statement and courses of action"
+  },
+  {
+    "id": "A-r_statement-007",
+    "section": "A",
+    "topic": "r_statement",
+    "difficulty": "easy",
+    "question": "Statement: Only candidates who have scored at least 60% in graduation are eligible for the course. Ravi is eligible.\nConclusions:\nI. Ravi scored at least 60% in graduation.\nII. Ravi scored exactly 60% in graduation.\nWhich conclusion logically follows from the statement alone?",
+    "options": [
+      "Only I follows",
+      "Only II follows",
+      "Both I and II follow",
+      "Neither I nor II follows"
+    ],
+    "answer": 0,
+    "explanation": "Eligibility requires at least 60%, so a person who is eligible has met that bar: I follows. He could have scored 75%, so II does not follow.",
+    "high_yield": false,
+    "tags": [
+      "conclusion"
+    ]
+  },
+  {
+    "id": "A-r_statement-008",
+    "section": "A",
+    "topic": "r_statement",
+    "difficulty": "hard",
+    "question": "Statement: Company X's profit rose this year even though its sales revenue fell.\nConclusions:\nI. Its total costs fell.\nII. Its profit as a share of revenue improved.\nWhich conclusion logically follows from the statement alone?",
+    "options": [
+      "Only I follows",
+      "Only II follows",
+      "Both I and II follow",
+      "Neither I nor II follows"
+    ],
+    "answer": 2,
+    "explanation": "Profit = revenue - costs. Revenue fell while profit rose, so costs must have fallen by more than the revenue did (I). Profit rose on a smaller revenue, so profit divided by revenue rose (II).",
+    "high_yield": false,
+    "tags": [
+      "conclusion",
+      "quantitative"
+    ]
+  },
+  {
+    "id": "A-r_statement-009",
+    "section": "A",
+    "topic": "r_statement",
+    "difficulty": "medium",
+    "question": "Statement: Every speaker who spoke after Tara supported the motion. Nisha spoke after Tara.\nConclusions:\nI. Nisha supported the motion.\nII. Tara supported the motion.\nWhich conclusion logically follows from the statement alone?",
+    "options": [
+      "Only I follows",
+      "Only II follows",
+      "Both I and II follow",
+      "Neither I nor II follows"
+    ],
+    "answer": 0,
+    "explanation": "Nisha belongs to the group of speakers after Tara, so I follows. The statement says nothing about Tara's own stand.",
+    "high_yield": false,
+    "tags": [
+      "conclusion"
+    ]
+  },
+  {
+    "id": "A-r_statement-010",
+    "section": "A",
+    "topic": "r_statement",
+    "difficulty": "medium",
+    "question": "Statement: Some stadiums have floodlights. All stadiums with floodlights host night matches.\nConclusions:\nI. All stadiums host night matches.\nII. No stadium without floodlights hosts night matches.\nWhich conclusion logically follows from the statement alone?",
+    "options": [
+      "Only I follows",
+      "Only II follows",
+      "Neither I nor II follows",
+      "Both I and II follow"
+    ],
+    "answer": 2,
+    "explanation": "Only the floodlit stadiums are known to host night matches. I generalises to every stadium, and II claims something about unlit stadiums that the statement never mentions.",
+    "high_yield": false,
+    "tags": [
+      "conclusion"
+    ]
+  },
+  {
+    "id": "A-r_statement-011",
+    "section": "A",
+    "topic": "r_statement",
+    "difficulty": "medium",
+    "question": "Statement: A new highway has cut the travel time between two towns from 4 hours to 2.5 hours.\nConclusions:\nI. Travel time has fallen by more than one-third.\nII. The new journey takes 62.5% of the old time.\nWhich conclusion logically follows from the statement alone?",
+    "options": [
+      "Only I follows",
+      "Both I and II follow",
+      "Only II follows",
+      "Neither I nor II follows"
+    ],
+    "answer": 1,
+    "explanation": "The reduction is 1.5 hours out of 4, which is 37.5%, more than one-third (I). The new time is 2.5 / 4 = 62.5% of the old time (II).",
+    "high_yield": true,
+    "tags": [
+      "conclusion",
+      "quantitative"
+    ],
+    "source_pattern": "statement and conclusions"
+  },
+  {
+    "id": "A-r_statement-012",
+    "section": "A",
+    "topic": "r_statement",
+    "difficulty": "medium",
+    "question": "Statement: A notice at a lake says: \"Swimming is not allowed after 6 p.m.\"\nAssumptions:\nI. Everyone swims after 6 p.m.\nII. The authority considers swimming after that hour undesirable or unsafe.\nWhich assumption is implicit in the statement?",
+    "options": [
+      "Only I is implicit",
+      "Both I and II are implicit",
+      "Neither I nor II is implicit",
+      "Only II is implicit"
+    ],
+    "answer": 3,
+    "explanation": "A rule is made because the authority sees a reason to restrict the activity, so II is implicit. The notice does not assume that everybody swims late; it only blocks those who might.",
+    "high_yield": false,
+    "tags": [
+      "assumption"
+    ]
+  },
+  {
+    "id": "A-r_statement-013",
+    "section": "A",
+    "topic": "r_statement",
+    "difficulty": "hard",
+    "question": "Statement: A food-delivery company announces: \"Order through our app to get free delivery.\"\nAssumptions:\nI. All customers own smartphones.\nII. Free delivery will attract customers to the app.\nWhich assumption is implicit in the statement?",
+    "options": [
+      "Only I is implicit",
+      "Only II is implicit",
+      "Both I and II are implicit",
+      "Neither I nor II is implicit"
+    ],
+    "answer": 1,
+    "explanation": "The offer is built on the belief that free delivery is an incentive, so II is implicit. I says all customers own smartphones, which is too strong: the company only needs enough of them to make the offer useful.",
+    "high_yield": false,
+    "tags": [
+      "assumption"
+    ]
+  },
+  {
+    "id": "A-r_statement-014",
+    "section": "A",
+    "topic": "r_statement",
+    "difficulty": "medium",
+    "question": "Question: Should the retirement age be raised to 65?\nArguments:\nI. No, because older people are always slow at work.\nII. Yes, because experienced employees can keep contributing and the pension burden would ease.\nWhich argument is strong?",
+    "options": [
+      "Only I is strong",
+      "Both I and II are strong",
+      "Neither I nor II is strong",
+      "Only II is strong"
+    ],
+    "answer": 3,
+    "explanation": "I rests on a sweeping generalisation ('always slow'), so it is weak. II gives a relevant benefit for both work and finances, so it is strong.",
+    "high_yield": true,
+    "tags": [
+      "argument"
+    ],
+    "source_pattern": "statement and arguments"
+  },
+  {
+    "id": "A-r_statement-015",
+    "section": "A",
+    "topic": "r_statement",
+    "difficulty": "medium",
+    "question": "Question: Should the government close all private schools?\nArguments:\nI. Yes, because some private schools are expensive.\nII. No, because many students like their uniforms.\nWhich argument is strong?",
+    "options": [
+      "Only I is strong",
+      "Only II is strong",
+      "Neither I nor II is strong",
+      "Both I and II are strong"
+    ],
+    "answer": 2,
+    "explanation": "'Some' expensive schools do not justify closing all of them, and liking a uniform is trivial compared with a policy of this size. Both arguments are weak.",
+    "high_yield": false,
+    "tags": [
+      "argument"
+    ]
+  },
+  {
+    "id": "A-r_statement-016",
+    "section": "A",
+    "topic": "r_statement",
+    "difficulty": "hard",
+    "question": "Question: Should the examination board publish answer keys soon after each exam?\nArguments:\nI. Yes, because it brings transparency and lets errors be reported early.\nII. Yes, because it lowers anxiety by letting students estimate their own scores.\nWhich argument is strong?",
+    "options": [
+      "Both I and II are strong",
+      "Only I is strong",
+      "Only II is strong",
+      "Neither I nor II is strong"
+    ],
+    "answer": 0,
+    "explanation": "Both arguments support the same action with relevant benefits: public checking improves accuracy, and early score estimates reduce uncertainty. Neither is vague or extreme, so both are strong.",
+    "high_yield": false,
+    "tags": [
+      "argument"
+    ]
+  },
+  {
+    "id": "A-r_statement-017",
+    "section": "A",
+    "topic": "r_statement",
+    "difficulty": "medium",
+    "question": "Statement: A river is polluted by waste from nearby factories and fish are dying.\nCourses of action:\nI. All the factories should be shut permanently.\nII. The authorities should inspect the factories and enforce waste treatment before discharge.\nWhich course of action should be pursued?",
+    "options": [
+      "Only I should be pursued",
+      "Both I and II should be pursued",
+      "Only II should be pursued",
+      "Neither I nor II should be pursued"
+    ],
+    "answer": 2,
+    "explanation": "Inspection and treatment attack the cause while keeping jobs and output. Permanent closure of every factory is an extreme step when a targeted fix is available.",
+    "high_yield": false,
+    "tags": [
+      "course-of-action"
+    ]
+  },
+  {
+    "id": "A-r_statement-018",
+    "section": "A",
+    "topic": "r_statement",
+    "difficulty": "easy",
+    "question": "Statement: Many students in a hostel fell ill after eating the mess food.\nCourses of action:\nI. The mess kitchen should be inspected and food samples tested.\nII. The affected students should be given medical care immediately.\nWhich course of action should be pursued?",
+    "options": [
+      "Both I and II should be pursued",
+      "Only I should be pursued",
+      "Only II should be pursued",
+      "Neither I nor II should be pursued"
+    ],
+    "answer": 0,
+    "explanation": "Care for the ill is the urgent need (II), and inspecting the kitchen finds and removes the cause (I). Both are sensible and practical.",
+    "high_yield": true,
+    "tags": [
+      "course-of-action"
+    ],
+    "source_pattern": "statement and courses of action"
+  },
+  {
+    "id": "A-r_statement-019",
+    "section": "A",
+    "topic": "r_statement",
+    "difficulty": "easy",
+    "question": "Statement: The number of road accidents in a city rose sharply near a school.\nCourses of action:\nI. The school should be shifted outside the city immediately.\nII. All vehicles should be banned from the roads.\nWhich course of action should be pursued?",
+    "options": [
+      "Only I should be pursued",
+      "Only II should be pursued",
+      "Both I and II should be pursued",
+      "Neither I nor II should be pursued"
+    ],
+    "answer": 3,
+    "explanation": "Moving a school or banning all traffic is far out of proportion to the problem. Measures like speed limits and crossings would be the realistic response, and neither course is that.",
+    "high_yield": false,
+    "tags": [
+      "course-of-action"
+    ]
+  },
+  {
+    "id": "A-r_statement-020",
+    "section": "A",
+    "topic": "r_statement",
+    "difficulty": "medium",
+    "question": "Statement: Rainfall in a region was well below normal this season. Reservoir levels in the region are low.\nConclusions:\nI. Water rationing will certainly be imposed.\nII. The shortfall in rainfall may have contributed to the low reservoir levels.\nWhich conclusion logically follows from the statement alone?",
+    "options": [
+      "Only I follows",
+      "Only II follows",
+      "Both I and II follow",
+      "Neither I nor II follows"
+    ],
+    "answer": 1,
+    "explanation": "'Certainly' in I is a prediction the statement cannot support. II is a modest, plausible link between the two facts, which the word 'may' keeps safe.",
+    "high_yield": false,
+    "tags": [
+      "conclusion",
+      "cause-effect"
+    ]
+  }
+]

@@ -1,0 +1,162 @@
+id: r_direction
+title: Direction Sense & Distance
+section: A
+group: Reasoning
+summary: "Direction questions describe a person walking and turning, and ask where they end up, how far away they are, or which way they face. This chapter turns the problem into a small coordinate drawing, teaches turn arithmetic and shadow rules, and gives you the Pythagorean triples that make distances instant."
+est_minutes: 40
+concepts:
+  - heading: Why direction questions matter and how C-CAT tests them
+    body_md: |
+      A direction-sense question tells a short story. A person walks some metres east, turns right, walks further, turns left, and so on; then the question asks one of three things: how far the person is from the start, in which direction the person is from the start, or which way the person is now facing. Nothing needs to be memorised from a textbook; the question tests whether you can keep track of position and orientation without getting confused between left and right.
+
+      The reason candidates lose marks here is rarely the arithmetic. It is the mental bookkeeping. People try to follow three turns in their heads, mislabel a left turn as a right turn once, and everything after that is wrong. The cure is a habit: always draw a small sketch, put north at the top, and update both your position and your facing direction after each leg. That habit makes the topic one of the safest in the whole paper, with each question taking about thirty to forty seconds.
+
+      The questions come in a few standard types: a walk with turns and a final distance (usually a right-angled triangle), a final facing direction after a series of turns, a relative direction between two persons or places (for example, P is to the north-west of Q), shadow problems based on the position of the Sun, and walks in which legs cancel so that the person ends up near the start. This chapter covers them in turn, and ends with a one-minute attack plan.
+  - heading: The compass and the turn rules
+    body_md: |
+      Draw the four main directions as a cross with north at the top, east on the right, south at the bottom and west on the left. The order going **clockwise** is north, east, south, west, and then north again. The four in-between directions are north-east (NE), south-east (SE), south-west (SW) and north-west (NW), each exactly halfway between two of the main ones.
+
+      ```
+                      N
+                  NW  |  NE
+                    \ | /
+              W ------+------ E
+                    / | \
+                  SW  |  SE
+                      S
+      ```
+
+      A **right turn** is a quarter turn clockwise (90 degrees), a **left turn** is a quarter turn anticlockwise (90 degrees), and an **about-turn** is a half turn (180 degrees). Apply these to a person facing a given direction by moving along the clockwise cycle. A person facing north who turns right faces east; a person facing east who turns right faces south; a person facing south who turns right faces west; and a person facing west who turns right faces north. A left turn moves one place the other way round the cycle: facing north and turning left gives west, facing west and turning left gives south.
+
+      A neat way to handle long sequences is to give each direction a number of degrees: north 0, east 90, south 180, west 270. A right turn adds 90, a left turn subtracts 90, an about-turn adds 180, and you reduce the total modulo 360 (add or subtract 360 until the answer lies between 0 and 359). The result tells you the final direction. Two left turns make an about-turn, and four right turns bring you back to where you started.
+  - heading: Facing questions with a sequence of turns
+    body_md: |
+      A facing question lists turns and asks for the final direction. For example, a person is facing east and turns left, then right, then right, and then makes an about-turn. Track the facing direction after each action: east, then left gives north, then right gives east, then right gives south, then about-turn gives north. The final direction is north.
+
+      Another example. Rohan faces north and turns right, then right, then left. After the first right turn he faces east, after the second right turn he faces south, and after the left turn he faces east. Using degrees: 0 + 90 + 90 - 90 = 90, which is east. Both methods agree, which is the point of keeping a second method as a check.
+
+      A few more patterns are worth noticing. Facing west and making an about-turn gives east, a left turn then gives north, and a right turn then gives east; so the sequence about-turn, left, right comes out as east. Facing east and turning right three times gives south, west and north, so the person faces north. Notice that three right turns equal one left turn, and three left turns equal one right turn, because 270 degrees clockwise is the same as 90 degrees anticlockwise. This lets you shorten long sequences.
+
+      Be careful with the meaning of left and right for a person facing south or west. When you face south, your left hand points east, and when you face west your left hand points south. Beginners who think of left as always meaning west make mistakes here. The safe habit is to rotate the cross in your head or on paper, and to use the turn rule rather than the hands.
+  - heading: Drawing the walk and finding the distance
+    body_md: |
+      For questions on distance and position, set up a coordinate system. Take the start as the origin (0, 0), east as the positive x direction and north as the positive y direction. A leg of 10 m east adds 10 to x, a leg of 8 m west subtracts 8 from x, a leg of 6 m north adds 6 to y, and a leg of 9 m south subtracts 9 from y. After the last leg, the final position (x, y) tells you everything.
+
+      Consider Raju, who walks 10 m east, turns right, walks 10 m, turns right, walks 10 m, and then turns left and walks 5 m. Start at (0, 0) facing east. The first leg takes him to (10, 0). A right turn from east makes him face south, and 10 m takes him to (10, -10). Another right turn makes him face west, and 10 m takes him to (0, -10). A left turn from west makes him face south, and 5 m takes him to (0, -15). He is at (0, -15), which is 15 m directly south of the start.
+
+      The straight-line distance from the start is the length of the line from the origin to the final point, which is the square root of x squared plus y squared. For a position (0, -15) that is simply 15. For a position (-5, 0), it is 5, to the west. In most questions the final position lies on one axis, or the path forms a right-angled triangle, so you can read the distance by inspection or with one use of the Pythagorean theorem. To state the direction of the person from the start, look at the signs of x and y: negative x and zero y means west; positive x and negative y means south-east; and so on.
+  - heading: Cancelling legs and net displacement
+    body_md: |
+      Many walks are designed so that opposite legs largely cancel. If a person walks 14 m east, then 12 m south, then 12 m north, then 13 m west, the two north-south legs cancel completely, and the two east-west legs leave a net of 14 - 13 = 1 m east. The person is 1 m east of the start. You do not need to draw the whole path; you only need the net movement along each axis.
+
+      Take Kabir, who walks 6 m south, 8 m west, 6 m north and 3 m east. The north-south total is -6 + 6 = 0. The east-west total is -8 + 3 = -5, that is 5 m west. So Kabir is 5 m west of the starting point. Notice that the question asks for the distance from the start, not the distance walked: the total distance walked is 6 + 8 + 6 + 3 = 23 m, and that figure is a different (and classic) distractor.
+
+      The method is to compute the sums separately for the east-west and north-south directions, treating east and north as positive. If both sums are non-zero, the distance is the square root of the sum of their squares, and the direction is a combination such as north-east. If one sum is zero, the person is on the other axis and the distance is the absolute value of the non-zero sum. Always read what the question asks: a distance, a direction, or both.
+  - heading: Pythagorean triples
+    body_md: |
+      When a person walks in two perpendicular directions, the shortest distance from the start is the hypotenuse of a right triangle. Computing a square root in the exam is slow and risky, but exam setters nearly always choose numbers that form a **Pythagorean triple**, a set of whole numbers a, b, c with a squared plus b squared equal to c squared. Recognising the triple at a glance gives you the answer immediately.
+
+      The triples to know are 3-4-5, 5-12-13, 8-15-17, 7-24-25 and 20-21-29, and their multiples, such as 6-8-10, 9-12-15, 12-16-20 and 15-20-25. Therefore a person who walks 12 km north and 5 km east is 13 km from the start; a person who walks 8 km west and 15 km north is 17 km away (8 squared plus 15 squared is 64 + 225 = 289, and the square root is 17); and a person who walks 24 km south and 7 km east is 25 km away. Other examples are 9 km and 12 km giving 15 km, 6 km and 8 km giving 10 km, and 20 km and 21 km giving 29 km.
+
+      ```
+         start
+           *
+           |\
+         a | \  c = sqrt(a^2 + b^2)
+           |  \
+           *---*
+             b
+      ```
+
+      Be careful that the triple only applies if the two legs are at a right angle to each other. A turn left or right is always a right angle, so the legs are perpendicular. If a person walks east and then turns around and goes back west, the legs are in line and you subtract instead.
+  - heading: Relative direction between two points
+    body_md: |
+      Some questions give the direction of one person or place relative to another and ask for the reverse. The rule is that the reverse direction is the exact opposite: if P is to the north-west of Q, then Q is to the south-east of P. North becomes south, east becomes west, north-east becomes south-west, and so on. This follows from the cross diagram: the line from Q to P goes up and to the left, so the line from P to Q goes down and to the right.
+
+      A trap in these questions is the grammar. The sentence "A is to the north of B" says that A is above B, so B is south of A. The phrase "towards the west" describes the direction of motion, and "from the west" describes the origin. A wind blowing from the west moves toward the east. A person facing the west is looking west, and the sun at that time is in the west, so a shadow behind such a person would point east.
+
+      Questions may also chain several relations: A is 5 m east of B, and C is 5 m north of A; in which direction is C from B? With B at the origin, A is at (5, 0) and C is at (5, 5), so C is north-east of B, at a distance of 5 times the square root of 2. The skill is the same: place the points on a grid and read off the relation.
+  - heading: Shadow problems
+    body_md: |
+      A shadow always falls on the side **away from the Sun**. The Sun rises in the east and sets in the west, so in the morning it is in the east, and the shadow falls toward the west. In the evening the Sun is in the west, and the shadow falls toward the east. At noon in India, the Sun is roughly overhead and slightly to the south, so the shadow is very short and falls toward the north.
+
+      Suppose that at sunrise Ravi stands facing the Sun. The Sun is in the east, so Ravi faces east, and his shadow falls behind him, toward the west. Now suppose that at sunset Meena's shadow falls on her left side. At sunset the Sun is in the west, so the shadow falls toward the east. If the shadow is on Meena's left, then east is on her left side, and a person with east on the left must be facing south. Check: a person facing south has east on the left hand and west on the right. So Meena is facing south.
+
+      Treat these as direction problems. Work out the direction of the shadow from the time of day, find which side of the person that direction is on, and deduce the facing direction. A frequent exam variation is "in the morning, two persons stand back to back; the shadow of one falls to the right of the other." The approach is the same: fix the shadow direction first, and then use the left-right rules for the person's facing.
+  - heading: A one-minute attack plan
+    body_md: |
+      Start with a small cross on your rough sheet, with north at the top. Mark the starting point. For each leg, write the direction you are facing before you move, then add the vector to your position. When the question says turn left or right, do the turn using the clockwise cycle (north, east, south, west) and write the new direction beside your sketch. After the last leg, read the net displacement: sum the east-west and north-south parts separately.
+
+      Answer with a distance when asked, using the Pythagorean triples where the legs are perpendicular. Give a direction by looking at the signs of the net displacement. For facing questions that have no walking, just run through the turns, or add the degrees and reduce modulo 360. For shadow questions, fix the Sun's direction first. After you have your answer, check it against the options: a typical wrong option is the total distance walked or the direction reversed, so if your answer is among the options and well supported by the sketch, you can move on.
+  - heading: If you remember only five things
+    body_md: |
+      First, always draw a quick sketch with north at the top and update your position and your facing direction after every leg. Second, the clockwise order is north, east, south, west; a right turn moves one step along it, a left turn one step back, and an about-turn two steps; three rights equal one left.
+
+      Third, track east and north as positive, add up each axis separately, cancel opposite legs, and find the distance as the square root of the sum of squares, using the triples 3-4-5, 5-12-13, 8-15-17, 7-24-25 and 20-21-29 and their multiples. Fourth, the reverse of a direction is its exact opposite (north-west becomes south-east). Fifth, a shadow falls away from the Sun: west in the morning, east in the evening, and remember that a distance asked for is the straight-line distance from the start, not the length of the whole walk.
+formulas:
+  - name: Straight-line distance
+    formula: "d = sqrt(x^2 + y^2)"
+    note: "x and y are net east-west and north-south displacements."
+  - name: Turn arithmetic
+    formula: "N = 0, E = 90, S = 180, W = 270; right = +90, left = -90, about-turn = +180"
+    note: "Reduce the total modulo 360 to get the final direction."
+  - name: Pythagorean triples
+    formula: "3-4-5, 5-12-13, 8-15-17, 7-24-25, 20-21-29 (and multiples)"
+    note: "Right-angle walks nearly always use these numbers; read the hypotenuse directly."
+  - name: Net displacement
+    formula: "x = (east) - (west);  y = (north) - (south)"
+    note: "Opposite legs cancel; the distance walked is not the distance from the start."
+shortcuts:
+  - "Always make a small sketch with N at the top and mark the starting point."
+  - "Cancel opposite legs first (14 m east and 13 m west leave 1 m east)."
+  - "Two left turns equal an about-turn; three right turns equal one left turn; four right turns give the start direction."
+  - "Recognise the triples 3-4-5, 5-12-13, 8-15-17, 7-24-25, 20-21-29 and their multiples."
+  - "The reverse of a relative direction is the exact opposite (NW becomes SE)."
+  - "For shadows, fix the Sun first: shadow away from the Sun (west in the morning, east in the evening)."
+worked_examples:
+  - problem: "Raju walks 10 m east, turns right, walks 10 m, turns right, walks 10 m, then turns left and walks 5 m. How far and in which direction is he from the start?"
+    solution_md: |
+      Track position and facing. Start (0, 0) facing east. After 10 m east: (10, 0). Turn right: now facing south. After 10 m: (10, -10). Turn right: now facing west. After 10 m: (0, -10). Turn left from west: now facing south. After 5 m: (0, -15).
+
+      Final position (0, -15): the east-west offset is zero and the person is 15 m below the start. Answer: **15 m south**.
+  - problem: "Kabir walks 6 m south, 8 m west, 6 m north and then 3 m east. How far and in which direction is he from the start?"
+    solution_md: |
+      North-south net: -6 + 6 = 0. East-west net: -8 + 3 = -5, which means 5 m west.
+
+      The final position is (-5, 0), so Kabir is **5 m west** of the start. The distance walked is 23 m, but that is not what was asked.
+  - problem: "Priya goes 12 km north from her house and then 5 km east. What is the shortest distance back to her house?"
+    solution_md: |
+      The two legs are at right angles, so the shortest distance is the hypotenuse: sqrt(12^2 + 5^2) = sqrt(144 + 25) = sqrt(169) = 13.
+
+      Answer: **13 km**. It is the 5-12-13 triple, which can be recognised without computing.
+  - problem: "Facing east, a person turns left, then right, then right, then makes an about-turn. Which direction is the person facing now?"
+    solution_md: |
+      Step by step: east, left turn gives north; right turn gives east; right turn gives south; about-turn gives north.
+
+      Check with degrees: east = 90, then -90 + 90 + 90 + 180 = 270, so the total is 90 + 270 = 360, which is 0 modulo 360, that is north. Answer: **North**.
+  - problem: "At sunset, Meena's shadow falls on her left side. Which direction is she facing?"
+    solution_md: |
+      At sunset the Sun is in the west, so the shadow falls toward the east. The shadow is on Meena's left, so east is on her left-hand side.
+
+      A person who faces south has east on the left. Answer: **South**.
+  - problem: "Omkar goes 14 m east, then 12 m south, then 12 m north, then 13 m west. How far, and in which direction, is Omkar from the start?"
+    solution_md: |
+      North-south: -12 + 12 = 0. East-west: +14 - 13 = +1.
+
+      The final position is (1, 0): **1 m east** of the start. The two north-south legs cancel completely, which is what the question is designed for.
+traps:
+  - "Mixing up left and right when the walker faces south or west, because left is not always west; rotate the cross instead of using your hands."
+  - "Forgetting that a shadow points away from the Sun, so the morning shadow falls to the west and not the east."
+  - "Adding the legs instead of using Pythagoras for a right-angle walk, or giving the total distance walked when the question asks for the straight-line distance."
+  - "Reading 'towards the west' as 'from the west', which reverses the direction of the movement."
+  - "Reversing the relative direction incorrectly, for example saying that if P is north-west of Q then Q is north-east of P."
+  - "Treating three right turns as three separate quarter turns without noticing they equal one left turn, and getting the count wrong."
+  - "Cancelling legs that are not exactly opposite, such as treating a north leg as cancelling an east leg."
+  - "Giving only the distance when the question asks for the distance and the direction, or the other way round."
+high_yield:
+  - "Two or three leg walk and shortest distance with Pythagoras (5-12-13, 3-4-5, 8-15-17, 7-24-25)."
+  - "Final facing direction after a sequence of turns."
+  - "Sunrise and sunset shadow questions."
+  - "Net displacement after legs that cancel."
+  - "Relative direction (north-west, south-east) between two persons."
+quiz_ids: [A-r_direction-001, A-r_direction-002, A-r_direction-003, A-r_direction-004, A-r_direction-005, A-r_direction-006, A-r_direction-007, A-r_direction-008, A-r_direction-500, A-r_direction-505]

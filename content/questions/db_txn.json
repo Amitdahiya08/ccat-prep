@@ -1,0 +1,540 @@
+[
+  {
+    "id": "B-db_txn-001",
+    "section": "B",
+    "topic": "db_txn",
+    "difficulty": "easy",
+    "question": "In ACID, which property ensures that either all operations of a transaction are applied or none?",
+    "options": [
+      "Atomicity",
+      "Consistency",
+      "Isolation",
+      "Durability"
+    ],
+    "answer": 0,
+    "explanation": "Atomicity is the all-or-nothing rule, implemented by logging and rollback. Durability is about surviving crashes after commit.",
+    "high_yield": true,
+    "tags": [
+      "acid"
+    ],
+    "source_pattern": "ACID properties"
+  },
+  {
+    "id": "B-db_txn-002",
+    "section": "B",
+    "topic": "db_txn",
+    "difficulty": "easy",
+    "question": "Which component of the DBMS is mainly responsible for the Durability property?",
+    "options": [
+      "Query optimizer",
+      "Parser",
+      "Recovery manager using logs",
+      "Lock-free scheduler"
+    ],
+    "answer": 2,
+    "explanation": "After commit, the log (written ahead of data pages) lets the recovery manager redo committed work after a crash.",
+    "high_yield": true,
+    "tags": [
+      "acid",
+      "recovery"
+    ]
+  },
+  {
+    "id": "B-db_txn-003",
+    "section": "B",
+    "topic": "db_txn",
+    "difficulty": "easy",
+    "question": "Which ACID property is mainly enforced by the concurrency control manager?",
+    "options": [
+      "Isolation",
+      "Atomicity",
+      "Durability",
+      "Availability"
+    ],
+    "answer": 0,
+    "explanation": "Isolation makes concurrent transactions behave as if executed serially; locking or timestamping implements it.",
+    "high_yield": false,
+    "tags": [
+      "acid"
+    ]
+  },
+  {
+    "id": "B-db_txn-004",
+    "section": "B",
+    "topic": "db_txn",
+    "difficulty": "medium",
+    "question": "A transaction moves Rs 100 from account X to account Y. Which property is violated if the total X + Y changes after commit?",
+    "options": [
+      "Consistency",
+      "Atomicity",
+      "Durability",
+      "Isolation"
+    ],
+    "answer": 0,
+    "explanation": "Consistency means the transaction takes the database from one valid state to another; the invariant X + Y must hold.",
+    "high_yield": true,
+    "tags": [
+      "acid"
+    ]
+  },
+  {
+    "id": "B-db_txn-005",
+    "section": "B",
+    "topic": "db_txn",
+    "difficulty": "easy",
+    "question": "Transaction T1 has 3 operations and T2 has 2 operations. How many distinct interleaved (non-serial and serial) schedules preserve each transaction's internal order?",
+    "options": [
+      "6",
+      "12",
+      "20",
+      "10"
+    ],
+    "answer": 3,
+    "explanation": "Choose which 2 of the 5 slots belong to T2: C(5,2) = 10. Equivalently 5!/(3!·2!) = 10.",
+    "high_yield": true,
+    "tags": [
+      "schedules"
+    ],
+    "source_pattern": "count schedules"
+  },
+  {
+    "id": "B-db_txn-006",
+    "section": "B",
+    "topic": "db_txn",
+    "difficulty": "easy",
+    "question": "How many serial schedules exist for 4 transactions?",
+    "options": [
+      "24",
+      "4",
+      "16",
+      "12"
+    ],
+    "answer": 0,
+    "explanation": "A serial schedule is one order of the transactions: 4! = 24.",
+    "high_yield": true,
+    "tags": [
+      "schedules",
+      "serial"
+    ]
+  },
+  {
+    "id": "B-db_txn-007",
+    "section": "B",
+    "topic": "db_txn",
+    "difficulty": "medium",
+    "question": "Schedule: R1(X), W2(X), W1(X). Is it conflict serializable?",
+    "options": [
+      "Yes, equivalent to T1 then T2",
+      "No",
+      "Yes, equivalent to T2 then T1",
+      "Cannot be decided"
+    ],
+    "answer": 1,
+    "explanation": "Conflicts: R1(X)->W2(X) gives T1->T2; W2(X)->W1(X) gives T2->T1. The precedence graph has a cycle, so it is not conflict serializable.",
+    "high_yield": true,
+    "tags": [
+      "serializability",
+      "precedence-graph"
+    ],
+    "source_pattern": "precedence graph test"
+  },
+  {
+    "id": "B-db_txn-008",
+    "section": "B",
+    "topic": "db_txn",
+    "difficulty": "medium",
+    "question": "Schedule: R1(A), R2(A), W1(A), W2(B). Which statement is correct?",
+    "options": [
+      "Conflict serializable, equivalent to T1 followed by T2",
+      "Not conflict serializable",
+      "Serial already",
+      "Conflict serializable, equivalent to T2 followed by T1"
+    ],
+    "answer": 3,
+    "explanation": "Only conflict: R2(A) before W1(A) gives edge T2->T1. No cycle, so the equivalent serial order is T2, T1.",
+    "high_yield": true,
+    "tags": [
+      "serializability",
+      "precedence-graph"
+    ]
+  },
+  {
+    "id": "B-db_txn-009",
+    "section": "B",
+    "topic": "db_txn",
+    "difficulty": "medium",
+    "question": "Schedule: R1(X), R2(Y), W1(Y), W2(X). The precedence graph contains",
+    "options": [
+      "only the edge T1 to T2",
+      "a cycle between T1 and T2",
+      "only the edge T2 to T1",
+      "no edges"
+    ],
+    "answer": 1,
+    "explanation": "R1(X) before W2(X) gives T1->T2; R2(Y) before W1(Y) gives T2->T1. Cycle, so not conflict serializable.",
+    "high_yield": false,
+    "tags": [
+      "serializability",
+      "precedence-graph"
+    ]
+  },
+  {
+    "id": "B-db_txn-010",
+    "section": "B",
+    "topic": "db_txn",
+    "difficulty": "hard",
+    "question": "Schedule: W1(X), W2(X), W2(Y), W1(Y). How many edges are in its precedence graph, and is it conflict serializable?",
+    "options": [
+      "1 edge, serializable",
+      "2 edges, serializable",
+      "2 edges (T1->T2 and T2->T1), not serializable",
+      "0 edges, serializable"
+    ],
+    "answer": 2,
+    "explanation": "W1(X) before W2(X) gives T1->T2; W2(Y) before W1(Y) gives T2->T1. The two opposite edges form a cycle.",
+    "high_yield": true,
+    "tags": [
+      "serializability",
+      "precedence-graph"
+    ]
+  },
+  {
+    "id": "B-db_txn-011",
+    "section": "B",
+    "topic": "db_txn",
+    "difficulty": "medium",
+    "question": "Two operations from different transactions conflict when they",
+    "options": [
+      "access different items and both write",
+      "access the same data item and at least one is a write",
+      "are both reads on the same item",
+      "belong to the same transaction"
+    ],
+    "answer": 1,
+    "explanation": "Read-read pairs never conflict. Read-write, write-read and write-write on the same item do.",
+    "high_yield": false,
+    "tags": [
+      "serializability",
+      "conflict"
+    ]
+  },
+  {
+    "id": "B-db_txn-012",
+    "section": "B",
+    "topic": "db_txn",
+    "difficulty": "hard",
+    "question": "Which statement about serializability is correct?",
+    "options": [
+      "Every conflict serializable schedule is view serializable, but not conversely",
+      "Every view serializable schedule is conflict serializable",
+      "Conflict and view serializability are equivalent",
+      "A schedule can be conflict serializable without being view serializable"
+    ],
+    "answer": 0,
+    "explanation": "Conflict serializability is a strict subset of view serializability; blind writes create view-serializable schedules that are not conflict serializable.",
+    "high_yield": false,
+    "tags": [
+      "serializability",
+      "view"
+    ]
+  },
+  {
+    "id": "B-db_txn-013",
+    "section": "B",
+    "topic": "db_txn",
+    "difficulty": "easy",
+    "question": "In Two-Phase Locking (2PL), what is forbidden in the shrinking phase?",
+    "options": [
+      "Releasing a lock",
+      "Reading a data item already locked",
+      "Acquiring a new lock",
+      "Committing the transaction"
+    ],
+    "answer": 2,
+    "explanation": "2PL has a growing phase (only lock acquisition) followed by a shrinking phase (only release). Once a lock is released, no new lock may be taken.",
+    "high_yield": true,
+    "tags": [
+      "2pl"
+    ],
+    "source_pattern": "2PL rule"
+  },
+  {
+    "id": "B-db_txn-014",
+    "section": "B",
+    "topic": "db_txn",
+    "difficulty": "medium",
+    "question": "Which protocol holds all exclusive locks until the transaction commits or aborts?",
+    "options": [
+      "Strict 2PL",
+      "Basic 2PL",
+      "Timestamp ordering",
+      "Optimistic validation"
+    ],
+    "answer": 0,
+    "explanation": "Strict 2PL avoids cascading rollbacks and gives recoverable schedules by keeping X locks to the end.",
+    "high_yield": true,
+    "tags": [
+      "2pl",
+      "strict"
+    ]
+  },
+  {
+    "id": "B-db_txn-015",
+    "section": "B",
+    "topic": "db_txn",
+    "difficulty": "medium",
+    "question": "Which problem is NOT prevented by basic two-phase locking?",
+    "options": [
+      "Lost update",
+      "Deadlock",
+      "Non-serializable schedules",
+      "Unrepeatable read among 2PL transactions"
+    ],
+    "answer": 1,
+    "explanation": "2PL guarantees conflict serializability but allows transactions to wait on each other in a cycle: deadlock.",
+    "high_yield": false,
+    "tags": [
+      "2pl",
+      "deadlock"
+    ]
+  },
+  {
+    "id": "B-db_txn-016",
+    "section": "B",
+    "topic": "db_txn",
+    "difficulty": "medium",
+    "question": "In a lock compatibility matrix, which pair of locks held by two different transactions on the same item can coexist?",
+    "options": [
+      "Shared and exclusive",
+      "Exclusive and shared",
+      "Exclusive and exclusive",
+      "Shared and shared"
+    ],
+    "answer": 3,
+    "explanation": "Multiple readers are fine; any lock combination involving an exclusive lock conflicts.",
+    "high_yield": true,
+    "tags": [
+      "locks"
+    ]
+  },
+  {
+    "id": "B-db_txn-017",
+    "section": "B",
+    "topic": "db_txn",
+    "difficulty": "medium",
+    "question": "A wait-for graph shows T1 waiting for T2, T2 waiting for T3 and T3 waiting for T1. What does this indicate?",
+    "options": [
+      "A serializable schedule",
+      "A deadlock",
+      "A lost update",
+      "A phantom read"
+    ],
+    "answer": 1,
+    "explanation": "A cycle in the wait-for graph means the transactions block each other permanently; one must be aborted as the victim.",
+    "high_yield": true,
+    "tags": [
+      "deadlock",
+      "wait-for-graph"
+    ],
+    "source_pattern": "deadlock detection"
+  },
+  {
+    "id": "B-db_txn-018",
+    "section": "B",
+    "topic": "db_txn",
+    "difficulty": "hard",
+    "question": "In the wait-die scheme, an older transaction requests a lock held by a younger one. What happens?",
+    "options": [
+      "The older transaction is aborted",
+      "The older transaction waits",
+      "The younger transaction is aborted immediately",
+      "Both proceed"
+    ],
+    "answer": 1,
+    "explanation": "Wait-die: older waits for younger; a younger requesting from an older 'dies' (aborts). Wound-wait does the opposite: the older wounds the younger.",
+    "high_yield": false,
+    "tags": [
+      "deadlock",
+      "prevention"
+    ]
+  },
+  {
+    "id": "B-db_txn-019",
+    "section": "B",
+    "topic": "db_txn",
+    "difficulty": "medium",
+    "question": "Which isolation level allows dirty reads?",
+    "options": [
+      "Read Committed",
+      "Repeatable Read",
+      "Serializable",
+      "Read Uncommitted"
+    ],
+    "answer": 3,
+    "explanation": "Read Uncommitted can see uncommitted data; Read Committed forbids dirty reads but allows non-repeatable reads.",
+    "high_yield": true,
+    "tags": [
+      "isolation-levels"
+    ],
+    "source_pattern": "isolation level anomalies"
+  },
+  {
+    "id": "B-db_txn-020",
+    "section": "B",
+    "topic": "db_txn",
+    "difficulty": "medium",
+    "question": "A transaction reads the same row twice and gets different values because another transaction committed an update in between. This anomaly is a",
+    "options": [
+      "dirty read",
+      "phantom read",
+      "non-repeatable read",
+      "lost update"
+    ],
+    "answer": 2,
+    "explanation": "Same row, changed value = non-repeatable read. A phantom is about new rows appearing in a repeated range query.",
+    "high_yield": true,
+    "tags": [
+      "isolation-levels",
+      "anomalies"
+    ]
+  },
+  {
+    "id": "B-db_txn-021",
+    "section": "B",
+    "topic": "db_txn",
+    "difficulty": "hard",
+    "question": "Which anomaly can still occur under Repeatable Read in the standard SQL definition?",
+    "options": [
+      "Dirty read",
+      "Non-repeatable read",
+      "Phantom read",
+      "Dirty write"
+    ],
+    "answer": 2,
+    "explanation": "Repeatable Read blocks dirty and non-repeatable reads but permits phantoms; only Serializable removes all three.",
+    "high_yield": false,
+    "tags": [
+      "isolation-levels",
+      "anomalies"
+    ]
+  },
+  {
+    "id": "B-db_txn-022",
+    "section": "B",
+    "topic": "db_txn",
+    "difficulty": "hard",
+    "question": "In the standard SQL isolation hierarchy, which level is the weakest that prevents phantoms?",
+    "options": [
+      "Read Committed",
+      "Serializable",
+      "Repeatable Read",
+      "Read Uncommitted"
+    ],
+    "answer": 1,
+    "explanation": "Only Serializable rules out dirty reads, non-repeatable reads and phantoms together.",
+    "high_yield": false,
+    "tags": [
+      "isolation-levels"
+    ]
+  },
+  {
+    "id": "B-db_txn-023",
+    "section": "B",
+    "topic": "db_txn",
+    "difficulty": "medium",
+    "question": "The write-ahead logging (WAL) rule says that",
+    "options": [
+      "log records must reach stable storage before the corresponding data page is written",
+      "data pages must be written before their log records",
+      "the log is written only at checkpoint",
+      "logs are optional for committed transactions"
+    ],
+    "answer": 0,
+    "explanation": "Writing the log first lets recovery undo uncommitted changes and redo committed ones.",
+    "high_yield": true,
+    "tags": [
+      "recovery",
+      "wal"
+    ],
+    "source_pattern": "write-ahead logging"
+  },
+  {
+    "id": "B-db_txn-024",
+    "section": "B",
+    "topic": "db_txn",
+    "difficulty": "medium",
+    "question": "After a crash, recovery should REDO transactions that were",
+    "options": [
+      "still active at the crash",
+      "never started",
+      "rolled back earlier by the user",
+      "committed before the crash"
+    ],
+    "answer": 3,
+    "explanation": "Committed work must survive (durability) so it is redone if its pages were not flushed; active transactions are undone.",
+    "high_yield": false,
+    "tags": [
+      "recovery",
+      "redo-undo"
+    ]
+  },
+  {
+    "id": "B-db_txn-025",
+    "section": "B",
+    "topic": "db_txn",
+    "difficulty": "easy",
+    "question": "A checkpoint in a recovery system helps mainly to",
+    "options": [
+      "increase transaction throughput permanently",
+      "delete all committed data",
+      "prevent deadlocks",
+      "reduce the amount of log that must be scanned after a crash"
+    ],
+    "answer": 3,
+    "explanation": "Checkpoints flush dirty pages and record active transactions so recovery starts from the last checkpoint instead of the log's beginning.",
+    "high_yield": false,
+    "tags": [
+      "recovery",
+      "checkpoint"
+    ]
+  },
+  {
+    "id": "B-db_txn-026",
+    "section": "B",
+    "topic": "db_txn",
+    "difficulty": "medium",
+    "question": "A schedule in which a transaction reads a value written by another uncommitted transaction that later aborts, causing the reader to abort as well, shows",
+    "options": [
+      "a phantom read",
+      "a deadlock",
+      "a cascading rollback",
+      "a lost checkpoint"
+    ],
+    "answer": 2,
+    "explanation": "Reading uncommitted data creates a dependency chain: aborting the writer forces every dependent reader to abort. Strict schedules avoid it.",
+    "high_yield": false,
+    "tags": [
+      "recoverability",
+      "cascading-rollback"
+    ]
+  },
+  {
+    "id": "B-db_txn-027",
+    "section": "B",
+    "topic": "db_txn",
+    "difficulty": "medium",
+    "question": "Timestamp ordering protocol resolves conflicts by",
+    "options": [
+      "locking all items in advance",
+      "waiting on a wait-for graph",
+      "using transaction timestamps to order conflicting operations without locks",
+      "always aborting the older transaction"
+    ],
+    "answer": 2,
+    "explanation": "Each item records read/write timestamps; an operation that arrives too late relative to them is rejected and its transaction restarted.",
+    "high_yield": false,
+    "tags": [
+      "timestamp-ordering"
+    ]
+  }
+]

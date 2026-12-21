@@ -1,0 +1,341 @@
+[
+  {
+    "id": "A-q_prob-001",
+    "section": "A",
+    "topic": "q_prob",
+    "difficulty": "easy",
+    "question": "Two fair dice are thrown. What is the probability of getting a double (the same number on both)?",
+    "options": [
+      "1/36",
+      "1/3",
+      "5/36",
+      "1/6"
+    ],
+    "answer": 3,
+    "explanation": "Favourable outcomes: (1,1) ... (6,6) = 6. Probability = 6/36 = 1/6.",
+    "high_yield": false,
+    "tags": [
+      "dice"
+    ],
+    "source_pattern": "double on two dice"
+  },
+  {
+    "id": "A-q_prob-002",
+    "section": "A",
+    "topic": "q_prob",
+    "difficulty": "hard",
+    "question": "Three fair dice are thrown together. What is the probability that the total is 10?",
+    "options": [
+      "5/72",
+      "1/8",
+      "1/6",
+      "7/36"
+    ],
+    "answer": 1,
+    "explanation": "Counting the ordered triples with sum 10 gives 27 of 216 outcomes. Probability = 27/216 = 1/8.",
+    "high_yield": false,
+    "tags": [
+      "dice"
+    ]
+  },
+  {
+    "id": "A-q_prob-003",
+    "section": "A",
+    "topic": "q_prob",
+    "difficulty": "easy",
+    "question": "A card is drawn from a standard pack of 52 cards. The probability that it is a red face card (J, Q, K of hearts or diamonds) is:",
+    "options": [
+      "3/26",
+      "3/52",
+      "1/13",
+      "3/13"
+    ],
+    "answer": 0,
+    "explanation": "Face cards per suit = 3; two red suits give 6. Probability = 6/52 = 3/26.",
+    "high_yield": false,
+    "tags": [
+      "cards"
+    ],
+    "source_pattern": "face card probability"
+  },
+  {
+    "id": "A-q_prob-004",
+    "section": "A",
+    "topic": "q_prob",
+    "difficulty": "medium",
+    "question": "A bag contains 5 red, 4 blue and 3 green balls. Three balls are drawn at random. What is the probability that one of each colour is drawn?",
+    "options": [
+      "1/11",
+      "9/55",
+      "3/11",
+      "4/11"
+    ],
+    "answer": 2,
+    "explanation": "Favourable = 5 x 4 x 3 = 60; total = C(12,3) = 220. Probability = 60/220 = 3/11.",
+    "high_yield": true,
+    "tags": [
+      "balls"
+    ],
+    "source_pattern": "one ball of each colour"
+  },
+  {
+    "id": "A-q_prob-005",
+    "section": "A",
+    "topic": "q_prob",
+    "difficulty": "medium",
+    "question": "A fair coin is tossed three times. What is the probability that two heads appear one right after the other at least once?",
+    "options": [
+      "1/2",
+      "3/8",
+      "1/4",
+      "5/8"
+    ],
+    "answer": 1,
+    "explanation": "Listing the 8 outcomes, HHH, HHT and THH contain two adjacent heads: 3 of 8 = 3/8. HTH has two heads but not adjacent.",
+    "high_yield": false,
+    "tags": [
+      "coins"
+    ]
+  },
+  {
+    "id": "A-q_prob-006",
+    "section": "A",
+    "topic": "q_prob",
+    "difficulty": "easy",
+    "question": "A letter is chosen at random from the word MATHEMATICS. What is the probability that it is a vowel?",
+    "options": [
+      "3/11",
+      "5/11",
+      "2/11",
+      "4/11"
+    ],
+    "answer": 3,
+    "explanation": "MATHEMATICS has 11 letters, of which A, E, A, I are vowels: 4. Probability = 4/11.",
+    "high_yield": false,
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "id": "A-q_prob-007",
+    "section": "A",
+    "topic": "q_prob",
+    "difficulty": "medium",
+    "question": "The probabilities that two independent events A and B occur are 1/3 and 1/4. What is the probability that at least one occurs?",
+    "options": [
+      "7/12",
+      "1/12",
+      "1/2",
+      "5/12"
+    ],
+    "answer": 2,
+    "explanation": "P(A or B) = 1 - P(neither) = 1 - (2/3)(3/4) = 1 - 1/2 = 1/2. Adding 1/3 + 1/4 = 7/12 double-counts the overlap.",
+    "high_yield": false,
+    "tags": [
+      "independent-events"
+    ],
+    "source_pattern": "at least one of two independent events"
+  },
+  {
+    "id": "A-q_prob-008",
+    "section": "A",
+    "topic": "q_prob",
+    "difficulty": "easy",
+    "question": "In how many ways can 5 different books be arranged on a shelf?",
+    "options": [
+      "120",
+      "25",
+      "60",
+      "24"
+    ],
+    "answer": 0,
+    "explanation": "5! = 5 x 4 x 3 x 2 x 1 = 120.",
+    "high_yield": false,
+    "tags": [
+      "permutations"
+    ],
+    "source_pattern": "arranging n distinct objects"
+  },
+  {
+    "id": "A-q_prob-009",
+    "section": "A",
+    "topic": "q_prob",
+    "difficulty": "medium",
+    "question": "In how many ways can 6 persons be seated in a row if two particular persons must always sit together?",
+    "options": [
+      "720",
+      "60",
+      "240",
+      "264"
+    ],
+    "answer": 2,
+    "explanation": "Glue the pair into one unit: 5 units can be arranged in 5! = 120 ways, and the pair can swap in 2 ways. Total = 240.",
+    "high_yield": false,
+    "tags": [
+      "permutations",
+      "together"
+    ],
+    "source_pattern": "two persons always together"
+  },
+  {
+    "id": "A-q_prob-010",
+    "section": "A",
+    "topic": "q_prob",
+    "difficulty": "medium",
+    "question": "In how many ways can 6 persons be seated in a row if two particular persons must never sit together?",
+    "options": [
+      "240",
+      "480",
+      "540",
+      "120"
+    ],
+    "answer": 1,
+    "explanation": "Total arrangements 6! = 720. Together: 240. Never together = 720 - 240 = 480.",
+    "high_yield": false,
+    "tags": [
+      "permutations",
+      "not-together"
+    ],
+    "source_pattern": "two persons never together"
+  },
+  {
+    "id": "A-q_prob-011",
+    "section": "A",
+    "topic": "q_prob",
+    "difficulty": "easy",
+    "question": "How many ways can a team of 3 be chosen from 8 players?",
+    "options": [
+      "56",
+      "24",
+      "336",
+      "512"
+    ],
+    "answer": 0,
+    "explanation": "Order does not matter: C(8,3) = 8x7x6/(3x2x1) = 56. The value 336 is 8P3, which counts orders.",
+    "high_yield": false,
+    "tags": [
+      "combinations"
+    ],
+    "source_pattern": "selecting a team"
+  },
+  {
+    "id": "A-q_prob-012",
+    "section": "A",
+    "topic": "q_prob",
+    "difficulty": "medium",
+    "question": "From 5 men and 4 women a committee of 3 with exactly 2 women is formed. In how many ways?",
+    "options": [
+      "36",
+      "84",
+      "60",
+      "30"
+    ],
+    "answer": 3,
+    "explanation": "Choose 2 of 4 women and 1 of 5 men: C(4,2) x C(5,1) = 6 x 5 = 30.",
+    "high_yield": false,
+    "tags": [
+      "combinations",
+      "committee"
+    ],
+    "source_pattern": "committee with a fixed gender split"
+  },
+  {
+    "id": "A-q_prob-013",
+    "section": "A",
+    "topic": "q_prob",
+    "difficulty": "medium",
+    "question": "How many different 4-letter arrangements can be made from the letters of the word DELHI?",
+    "options": [
+      "24",
+      "120",
+      "625",
+      "5"
+    ],
+    "answer": 1,
+    "explanation": "Five distinct letters, choose and arrange 4: 5P4 = 5 x 4 x 3 x 2 = 120.",
+    "high_yield": false,
+    "tags": [
+      "permutations"
+    ]
+  },
+  {
+    "id": "A-q_prob-014",
+    "section": "A",
+    "topic": "q_prob",
+    "difficulty": "hard",
+    "question": "In how many distinct arrangements of the letters of BANANA do all three A's stay together?",
+    "options": [
+      "60",
+      "24",
+      "12",
+      "6"
+    ],
+    "answer": 2,
+    "explanation": "Treat AAA as one block. Items: B, N, N, [AAA]. Arrangements = 4!/2! = 12 (verified by listing all 60 arrangements).",
+    "high_yield": false,
+    "tags": [
+      "permutations",
+      "repeated-letters"
+    ]
+  },
+  {
+    "id": "A-q_prob-015",
+    "section": "A",
+    "topic": "q_prob",
+    "difficulty": "medium",
+    "question": "A box has 2 defective bulbs among 10. Two bulbs are picked at random. What is the probability that neither is defective?",
+    "options": [
+      "28/45",
+      "16/25",
+      "4/5",
+      "2/5"
+    ],
+    "answer": 0,
+    "explanation": "Good bulbs = 8. P = C(8,2)/C(10,2) = 28/45. The 16/25 figure assumes replacement.",
+    "high_yield": false,
+    "tags": [
+      "balls",
+      "without-replacement"
+    ],
+    "source_pattern": "no defective items in a sample"
+  },
+  {
+    "id": "A-q_prob-016",
+    "section": "A",
+    "topic": "q_prob",
+    "difficulty": "medium",
+    "question": "Two cards are drawn together from a pack of 52. What is the probability that both are hearts?",
+    "options": [
+      "1/16",
+      "1/13",
+      "3/34",
+      "1/17"
+    ],
+    "answer": 3,
+    "explanation": "C(13,2)/C(52,2) = 78/1326 = 1/17.",
+    "high_yield": true,
+    "tags": [
+      "cards"
+    ],
+    "source_pattern": "both cards of one suit"
+  },
+  {
+    "id": "A-q_prob-017",
+    "section": "A",
+    "topic": "q_prob",
+    "difficulty": "hard",
+    "question": "A and B can solve a problem with probabilities 2/3 and 3/5 independently. What is the probability that exactly one of them solves it?",
+    "options": [
+      "2/5",
+      "13/15",
+      "8/15",
+      "7/15"
+    ],
+    "answer": 3,
+    "explanation": "Exactly one = A only + B only = (2/3)(2/5) + (1/3)(3/5) = 4/15 + 3/15 = 7/15.",
+    "high_yield": false,
+    "tags": [
+      "independent-events"
+    ]
+  }
+]

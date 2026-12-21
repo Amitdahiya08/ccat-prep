@@ -1,0 +1,166 @@
+[
+  {
+    "id": "C-sc_microproc-001",
+    "section": "C",
+    "topic": "sc_microproc",
+    "difficulty": "easy",
+    "question": "The Intel 8085 has a 16-bit address bus. What is the maximum memory it can address?",
+    "options": [
+      "64 KB",
+      "16 KB",
+      "256 KB",
+      "1 MB"
+    ],
+    "answer": 0,
+    "explanation": "2^16 = 65,536 locations = 64 KB. 1 MB belongs to the 8086 with 20 address lines.",
+    "high_yield": true,
+    "tags": [
+      "8085",
+      "memory"
+    ],
+    "source_pattern": "8085 addressable memory"
+  },
+  {
+    "id": "C-sc_microproc-002",
+    "section": "C",
+    "topic": "sc_microproc",
+    "difficulty": "easy",
+    "question": "How much memory can an 8086 address, given its 20-bit address bus?",
+    "options": [
+      "64 KB",
+      "4 MB",
+      "16 MB",
+      "1 MB"
+    ],
+    "answer": 3,
+    "explanation": "2^20 = 1,048,576 bytes = 1 MB.",
+    "high_yield": false,
+    "tags": [
+      "8086",
+      "memory"
+    ]
+  },
+  {
+    "id": "C-sc_microproc-003",
+    "section": "C",
+    "topic": "sc_microproc",
+    "difficulty": "medium",
+    "question": "In the 8086, segment register = 2000H and offset = 0150H. What is the physical address?",
+    "options": [
+      "2150H",
+      "20000H",
+      "20150H",
+      "2000150H"
+    ],
+    "answer": 2,
+    "explanation": "Physical = segment * 16 + offset = 20000H + 0150H = 20150H. Shifting the segment one hex digit left is the same as multiplying by 16.",
+    "high_yield": true,
+    "tags": [
+      "8086",
+      "segmentation"
+    ],
+    "source_pattern": "8086 physical address calculation"
+  },
+  {
+    "id": "C-sc_microproc-004",
+    "section": "C",
+    "topic": "sc_microproc",
+    "difficulty": "medium",
+    "question": "How many flags does the 8085 flag register hold (the sign, zero, auxiliary carry, parity and carry flags)?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "8"
+    ],
+    "answer": 1,
+    "explanation": "The 8085 has five condition flags (S, Z, AC, P, CY) in an 8-bit register where three bits are unused. The 8086 has nine flags.",
+    "high_yield": false,
+    "tags": [
+      "8085",
+      "flags"
+    ]
+  },
+  {
+    "id": "C-sc_microproc-005",
+    "section": "C",
+    "topic": "sc_microproc",
+    "difficulty": "hard",
+    "question": "The 8085 executes ADD B with A = 3AH and B = 47H. What are A and the carry flag afterwards?",
+    "options": [
+      "A = 81H, CY = 1",
+      "A = 81H, CY = 0",
+      "A = 71H, CY = 0",
+      "A = 81H, CY = 0 and S = 0"
+    ],
+    "answer": 1,
+    "explanation": "3A + 47 = 81H (58 + 71 = 129). The result is below 100H so CY = 0. The low nibble sum A + 7 = 11H sets AC = 1, and bit 7 is set so S = 1.",
+    "high_yield": true,
+    "tags": [
+      "8085",
+      "arithmetic",
+      "flags"
+    ],
+    "source_pattern": "8085 ADD and flags"
+  },
+  {
+    "id": "C-sc_microproc-006",
+    "section": "C",
+    "topic": "sc_microproc",
+    "difficulty": "easy",
+    "question": "Which 8085 interrupt has the highest priority?",
+    "options": [
+      "TRAP",
+      "RST 7.5",
+      "INTR",
+      "RST 5.5"
+    ],
+    "answer": 0,
+    "explanation": "Priority order: TRAP, RST 7.5, RST 6.5, RST 5.5, INTR. TRAP is also non-maskable.",
+    "high_yield": false,
+    "tags": [
+      "8085",
+      "interrupts"
+    ]
+  },
+  {
+    "id": "C-sc_microproc-007",
+    "section": "C",
+    "topic": "sc_microproc",
+    "difficulty": "medium",
+    "question": "Which two units make up the internal structure of the 8086?",
+    "options": [
+      "ALU and Control Unit only",
+      "Fetch Unit and Cache Unit",
+      "Decoder Unit and Memory Unit",
+      "Bus Interface Unit and Execution Unit"
+    ],
+    "answer": 3,
+    "explanation": "The BIU fetches instructions into a queue and handles memory/I/O access while the EU decodes and executes them. This overlap is a simple form of pipelining.",
+    "high_yield": false,
+    "tags": [
+      "8086",
+      "architecture"
+    ]
+  },
+  {
+    "id": "C-sc_microproc-008",
+    "section": "C",
+    "topic": "sc_microproc",
+    "difficulty": "easy",
+    "question": "The 8085 stack pointer is a register of what size, and in which order does the stack operate?",
+    "options": [
+      "8 bits, first-in first-out",
+      "16 bits, first-in first-out",
+      "16 bits, last-in first-out",
+      "8 bits, last-in first-out"
+    ],
+    "answer": 2,
+    "explanation": "SP holds a 16-bit memory address and the stack is LIFO: PUSH stores and POP retrieves the most recent item first.",
+    "high_yield": false,
+    "tags": [
+      "8085",
+      "stack"
+    ]
+  }
+]

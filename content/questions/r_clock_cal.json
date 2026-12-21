@@ -1,0 +1,392 @@
+[
+  {
+    "id": "A-r_clock_cal-001",
+    "section": "A",
+    "topic": "r_clock_cal",
+    "difficulty": "easy",
+    "question": "What is the smaller angle between the hands of a clock at 3:40?",
+    "options": [
+      "110 degrees",
+      "120 degrees",
+      "130 degrees",
+      "150 degrees"
+    ],
+    "answer": 2,
+    "explanation": "Hour hand from 12 = 30 x 3 + 0.5 x 40 = 110 degrees. Minute hand = 6 x 40 = 240 degrees. Difference = 130 degrees, which is already below 180.",
+    "high_yield": true,
+    "tags": [
+      "clock-angle"
+    ],
+    "source_pattern": "clock angle"
+  },
+  {
+    "id": "A-r_clock_cal-002",
+    "section": "A",
+    "topic": "r_clock_cal",
+    "difficulty": "easy",
+    "question": "What is the smaller angle between the hands of a clock at 7:20?",
+    "options": [
+      "100 degrees",
+      "110 degrees",
+      "90 degrees",
+      "120 degrees"
+    ],
+    "answer": 0,
+    "explanation": "Using angle = |30H - 5.5M| = |210 - 110| = 100 degrees. Ignoring the hour hand's drift past 7 would give a wrong angle.",
+    "high_yield": true,
+    "tags": [
+      "clock-angle"
+    ],
+    "source_pattern": "clock angle"
+  },
+  {
+    "id": "A-r_clock_cal-003",
+    "section": "A",
+    "topic": "r_clock_cal",
+    "difficulty": "medium",
+    "question": "What is the smaller angle between the hands of a clock at 10:10?",
+    "options": [
+      "120 degrees",
+      "105 degrees",
+      "125 degrees",
+      "115 degrees"
+    ],
+    "answer": 3,
+    "explanation": "|30 x 10 - 5.5 x 10| = |300 - 55| = 245 degrees. The smaller angle is 360 - 245 = 115 degrees.",
+    "high_yield": false,
+    "tags": [
+      "clock-angle"
+    ]
+  },
+  {
+    "id": "A-r_clock_cal-004",
+    "section": "A",
+    "topic": "r_clock_cal",
+    "difficulty": "medium",
+    "question": "At what time between 4 and 5 o'clock do the hands of a clock coincide?",
+    "options": [
+      "4:20 5/11",
+      "4:21 9/11",
+      "4:22 1/11",
+      "4:23 7/11"
+    ],
+    "answer": 1,
+    "explanation": "The hands coincide when 5.5M = 30H. For H = 4, M = 120 / 5.5 = 21 9/11 minutes past 4.",
+    "high_yield": true,
+    "tags": [
+      "hands-coincide"
+    ],
+    "source_pattern": "hands coincide"
+  },
+  {
+    "id": "A-r_clock_cal-005",
+    "section": "A",
+    "topic": "r_clock_cal",
+    "difficulty": "hard",
+    "question": "At what time between 2 and 3 o'clock are the hands of a clock exactly opposite each other?",
+    "options": [
+      "2:42 3/11",
+      "2:44 9/11",
+      "2:45",
+      "2:43 7/11"
+    ],
+    "answer": 3,
+    "explanation": "Opposite means a 180-degree gap with the minute hand ahead: 5.5M - 30 x 2 = 180, so 5.5M = 240 and M = 43 7/11.",
+    "high_yield": false,
+    "tags": [
+      "hands-opposite"
+    ]
+  },
+  {
+    "id": "A-r_clock_cal-006",
+    "section": "A",
+    "topic": "r_clock_cal",
+    "difficulty": "hard",
+    "question": "At what time after 6:00 do the hands of a clock first form a right angle?",
+    "options": [
+      "6:15",
+      "6:16 4/11",
+      "6:16 8/11",
+      "6:49 1/11"
+    ],
+    "answer": 1,
+    "explanation": "At 6:00 the hands are 180 degrees apart and the minute hand closes the gap at 5.5 degrees per minute. To reach 90 degrees it must cover 90 degrees: M = 90 / 5.5 = 16 4/11 minutes. The later right angle at 6:49 1/11 is the second one.",
+    "high_yield": false,
+    "tags": [
+      "right-angle"
+    ]
+  },
+  {
+    "id": "A-r_clock_cal-007",
+    "section": "A",
+    "topic": "r_clock_cal",
+    "difficulty": "easy",
+    "question": "How many times in a day (24 hours) do the hands of a clock coincide?",
+    "options": [
+      "22",
+      "24",
+      "44",
+      "23"
+    ],
+    "answer": 0,
+    "explanation": "In every 12 hours the hands coincide 11 times, because the 11th coincidence at 12:00 starts the next cycle. In 24 hours that is 22.",
+    "high_yield": true,
+    "tags": [
+      "hands-coincide"
+    ],
+    "source_pattern": "how many times hands coincide"
+  },
+  {
+    "id": "A-r_clock_cal-008",
+    "section": "A",
+    "topic": "r_clock_cal",
+    "difficulty": "medium",
+    "question": "A watch loses 3 minutes every hour. It is set right at 8:00 a.m. What time will it show when the correct time is 8:00 p.m. on the same day?",
+    "options": [
+      "7:36 p.m.",
+      "7:12 p.m.",
+      "7:24 p.m.",
+      "7:30 p.m."
+    ],
+    "answer": 2,
+    "explanation": "In 12 hours the watch loses 12 x 3 = 36 minutes, so it shows 8:00 p.m. minus 36 minutes = 7:24 p.m.",
+    "high_yield": false,
+    "tags": [
+      "faulty-clock"
+    ]
+  },
+  {
+    "id": "A-r_clock_cal-009",
+    "section": "A",
+    "topic": "r_clock_cal",
+    "difficulty": "medium",
+    "question": "What is the mirror image of a clock that shows 4:25, as seen in a plane mirror?",
+    "options": [
+      "7:35",
+      "8:35",
+      "7:25",
+      "8:25"
+    ],
+    "answer": 0,
+    "explanation": "The mirror image time is 12:00 minus the shown time: 11:60 - 4:25 = 7:35.",
+    "high_yield": true,
+    "tags": [
+      "mirror-image"
+    ],
+    "source_pattern": "mirror image of a clock"
+  },
+  {
+    "id": "A-r_clock_cal-010",
+    "section": "A",
+    "topic": "r_clock_cal",
+    "difficulty": "easy",
+    "question": "By how many degrees does the hour hand of a clock move in 40 minutes?",
+    "options": [
+      "40 degrees",
+      "24 degrees",
+      "20 degrees",
+      "30 degrees"
+    ],
+    "answer": 2,
+    "explanation": "The hour hand moves 30 degrees per hour, which is 0.5 degree per minute. In 40 minutes it moves 40 x 0.5 = 20 degrees.",
+    "high_yield": false,
+    "tags": [
+      "clock-angle"
+    ]
+  },
+  {
+    "id": "A-r_clock_cal-011",
+    "section": "A",
+    "topic": "r_clock_cal",
+    "difficulty": "medium",
+    "question": "On what day of the week did 26 January 1950 fall?",
+    "options": [
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Tuesday"
+    ],
+    "answer": 1,
+    "explanation": "Odd-day method (0 = Sunday). 1600 years give 0 odd days and the next 300 years give 1. In 1901-1949 there are 49 years with 12 leap years: 49 + 12 = 61, and 61 mod 7 = 5. Odd days up to 31 Dec 1949 = 1 + 5 = 6 (Saturday). Adding 26 days of January: 26 mod 7 = 5, and 6 + 5 = 11, 11 mod 7 = 4 = Thursday.",
+    "high_yield": true,
+    "tags": [
+      "day-of-date"
+    ],
+    "source_pattern": "day on a given date"
+  },
+  {
+    "id": "A-r_clock_cal-012",
+    "section": "A",
+    "topic": "r_clock_cal",
+    "difficulty": "medium",
+    "question": "How many odd days are there in 100 years?",
+    "options": [
+      "3",
+      "1",
+      "0",
+      "5"
+    ],
+    "answer": 3,
+    "explanation": "100 years contain 24 leap years and 76 ordinary years: 24 x 2 + 76 x 1 = 124 odd days. 124 mod 7 = 5, so there are 5 odd days. The cycle repeats as 200 years = 3, 300 years = 1, 400 years = 0 odd days.",
+    "high_yield": true,
+    "tags": [
+      "odd-days"
+    ],
+    "source_pattern": "odd days in a century"
+  },
+  {
+    "id": "A-r_clock_cal-013",
+    "section": "A",
+    "topic": "r_clock_cal",
+    "difficulty": "easy",
+    "question": "Which of the following years is a leap year?",
+    "options": [
+      "1900",
+      "2000",
+      "2100",
+      "2200"
+    ],
+    "answer": 1,
+    "explanation": "A century year is a leap year only if it is divisible by 400. 2000 / 400 = 5, so 2000 is a leap year, whereas 1900, 2100 and 2200 are not divisible by 400.",
+    "high_yield": true,
+    "tags": [
+      "leap-year"
+    ],
+    "source_pattern": "leap year rule"
+  },
+  {
+    "id": "A-r_clock_cal-014",
+    "section": "A",
+    "topic": "r_clock_cal",
+    "difficulty": "medium",
+    "question": "If 5 March 2023 was a Sunday, what day of the week was 5 March 2025?",
+    "options": [
+      "Tuesday",
+      "Thursday",
+      "Monday",
+      "Wednesday"
+    ],
+    "answer": 3,
+    "explanation": "From 5 March 2023 to 5 March 2025 is 365 + 366 = 731 days, because 29 February 2024 falls inside. 731 = 7 x 104 + 3, so the day moves 3 ahead: Sunday + 3 = Wednesday.",
+    "high_yield": false,
+    "tags": [
+      "day-of-date"
+    ]
+  },
+  {
+    "id": "A-r_clock_cal-015",
+    "section": "A",
+    "topic": "r_clock_cal",
+    "difficulty": "medium",
+    "question": "A month has 31 days and begins on a Thursday. How many Sundays does it have?",
+    "options": [
+      "5",
+      "3",
+      "4",
+      "6"
+    ],
+    "answer": 2,
+    "explanation": "31 days = 4 weeks + 3 extra days. The extra days are the first three weekdays of the month: Thursday, Friday and Saturday, which each occur 5 times. Sunday is not among them, so it occurs 4 times.",
+    "high_yield": true,
+    "tags": [
+      "day-count"
+    ],
+    "source_pattern": "how many Sundays in a month"
+  },
+  {
+    "id": "A-r_clock_cal-016",
+    "section": "A",
+    "topic": "r_clock_cal",
+    "difficulty": "medium",
+    "question": "If the day before yesterday was Saturday, what day will it be five days after tomorrow?",
+    "options": [
+      "Sunday",
+      "Saturday",
+      "Monday",
+      "Friday"
+    ],
+    "answer": 0,
+    "explanation": "The day before yesterday was Saturday, so yesterday was Sunday and today is Monday. Tomorrow is Tuesday, and five days after Tuesday is Sunday.",
+    "high_yield": false,
+    "tags": [
+      "relative-days"
+    ]
+  },
+  {
+    "id": "A-r_clock_cal-017",
+    "section": "A",
+    "topic": "r_clock_cal",
+    "difficulty": "easy",
+    "question": "Today is Wednesday. What day of the week will it be after 100 days?",
+    "options": [
+      "Thursday",
+      "Saturday",
+      "Friday",
+      "Sunday"
+    ],
+    "answer": 2,
+    "explanation": "Only the remainder on division by 7 matters: 100 = 7 x 14 + 2. Moving 2 days ahead from Wednesday gives Friday.",
+    "high_yield": true,
+    "tags": [
+      "relative-days"
+    ],
+    "source_pattern": "day after n days"
+  },
+  {
+    "id": "A-r_clock_cal-018",
+    "section": "A",
+    "topic": "r_clock_cal",
+    "difficulty": "hard",
+    "question": "The calendar of the year 2015 will be exactly the same as the calendar of which later year?",
+    "options": [
+      "2026",
+      "2025",
+      "2024",
+      "2027"
+    ],
+    "answer": 0,
+    "explanation": "A calendar repeats when the weekday of 1 January matches and the leap status matches. From 1 Jan 2015 to 1 Jan 2026 is 11 years containing 3 leap days (2016, 2020, 2024): 11 x 365 + 3 = 4018 days = 7 x 574, a whole number of weeks. So 1 Jan 2026 is again a Thursday, and 2026, like 2015, is an ordinary year. 2021 and 2025 fail because the leap status or starting day differs.",
+    "high_yield": false,
+    "tags": [
+      "calendar-repeat"
+    ]
+  },
+  {
+    "id": "A-r_clock_cal-019",
+    "section": "A",
+    "topic": "r_clock_cal",
+    "difficulty": "easy",
+    "question": "If 1 January 2000 was a Saturday, what day of the week was 1 January 2001?",
+    "options": [
+      "Sunday",
+      "Tuesday",
+      "Saturday",
+      "Monday"
+    ],
+    "answer": 3,
+    "explanation": "The year 2000 is a leap year (divisible by 400), so it has 366 = 7 x 52 + 2 days. The weekday moves 2 ahead: Saturday + 2 = Monday.",
+    "high_yield": false,
+    "tags": [
+      "day-of-date"
+    ]
+  },
+  {
+    "id": "A-r_clock_cal-020",
+    "section": "A",
+    "topic": "r_clock_cal",
+    "difficulty": "hard",
+    "question": "How many times does the 13th of a month fall on a Friday in the year 2026?",
+    "options": [
+      "2",
+      "3",
+      "1",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "1 January 2026 is a Thursday, so 13 January is a Tuesday. Each next 13th moves forward by (days in the previous month) mod 7: Feb +3 = Friday, Mar +0 (28 days) = Friday, Apr +3 = Monday, May +2 = Wednesday, Jun +3 = Saturday, Jul +2 = Monday, Aug +3 = Thursday, Sep +3 = Sunday, Oct +2 = Tuesday, Nov +3 = Friday, Dec +2 = Sunday. Fridays: February, March and November, so 3.",
+    "high_yield": false,
+    "tags": [
+      "calendar-repeat"
+    ]
+  }
+]

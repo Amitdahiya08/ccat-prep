@@ -1,0 +1,162 @@
+[
+  {
+    "id": "C-sc_digital-001",
+    "section": "C",
+    "topic": "sc_digital",
+    "difficulty": "easy",
+    "question": "Which single gate type can be used alone to build every other logic gate?",
+    "options": [
+      "NAND",
+      "AND",
+      "OR",
+      "XOR"
+    ],
+    "answer": 0,
+    "explanation": "NAND (and NOR) is a universal gate: NOT = NAND(A,A), AND = NOT of NAND, and OR follows by De Morgan. AND, OR and XOR are not universal.",
+    "high_yield": true,
+    "tags": [
+      "gates",
+      "universal"
+    ],
+    "source_pattern": "universal gates"
+  },
+  {
+    "id": "C-sc_digital-002",
+    "section": "C",
+    "topic": "sc_digital",
+    "difficulty": "medium",
+    "question": "Simplify the Boolean expression A + A'B.",
+    "options": [
+      "A",
+      "AB",
+      "A' + B",
+      "A + B"
+    ],
+    "answer": 3,
+    "explanation": "Absorption variant: A + A'B = (A + A')(A + B) = 1 * (A + B) = A + B. Checking A=0,B=1 gives 1 for both sides.",
+    "high_yield": true,
+    "tags": [
+      "boolean-algebra"
+    ],
+    "source_pattern": "Boolean simplification"
+  },
+  {
+    "id": "C-sc_digital-003",
+    "section": "C",
+    "topic": "sc_digital",
+    "difficulty": "medium",
+    "question": "What is the 8-bit two's complement representation of -5?",
+    "options": [
+      "10000101",
+      "11111010",
+      "11111011",
+      "00000101"
+    ],
+    "answer": 2,
+    "explanation": "+5 = 00000101. Invert to 11111010 and add 1 giving 11111011. 10000101 is the sign-magnitude form, 11111010 is the one's complement.",
+    "high_yield": true,
+    "tags": [
+      "number-systems",
+      "twos-complement"
+    ]
+  },
+  {
+    "id": "C-sc_digital-004",
+    "section": "C",
+    "topic": "sc_digital",
+    "difficulty": "easy",
+    "question": "In a half adder, the SUM and CARRY outputs are respectively:",
+    "options": [
+      "A AND B and A XOR B",
+      "A XOR B and A AND B",
+      "A OR B and A AND B",
+      "A XOR B and A OR B"
+    ],
+    "answer": 1,
+    "explanation": "Adding two bits: 1+1 = 10, so the sum bit is 1 only when inputs differ (XOR) and the carry is 1 only when both are 1 (AND).",
+    "high_yield": false,
+    "tags": [
+      "adders"
+    ]
+  },
+  {
+    "id": "C-sc_digital-005",
+    "section": "C",
+    "topic": "sc_digital",
+    "difficulty": "easy",
+    "question": "How many select lines does an 8-to-1 multiplexer have?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "8"
+    ],
+    "answer": 1,
+    "explanation": "Selecting one of 8 inputs needs log2(8) = 3 select bits.",
+    "high_yield": false,
+    "tags": [
+      "mux"
+    ]
+  },
+  {
+    "id": "C-sc_digital-006",
+    "section": "C",
+    "topic": "sc_digital",
+    "difficulty": "medium",
+    "question": "What is the minimum number of flip-flops needed to build a mod-12 counter?",
+    "options": [
+      "4",
+      "3",
+      "6",
+      "12"
+    ],
+    "answer": 0,
+    "explanation": "n flip-flops count 2^n states: 3 give 8 (too few), 4 give 16 which covers 12 states. The counter resets after state 11.",
+    "high_yield": true,
+    "tags": [
+      "counters",
+      "flip-flops"
+    ],
+    "source_pattern": "number of flip-flops for a counter"
+  },
+  {
+    "id": "C-sc_digital-007",
+    "section": "C",
+    "topic": "sc_digital",
+    "difficulty": "hard",
+    "question": "Convert the binary number 1011 into Gray code.",
+    "options": [
+      "1010",
+      "1101",
+      "1111",
+      "1110"
+    ],
+    "answer": 3,
+    "explanation": "Keep the MSB, then XOR each pair of neighbouring bits: 1, 1^0=1, 0^1=1, 1^1=0, giving 1110.",
+    "high_yield": false,
+    "tags": [
+      "codes",
+      "gray"
+    ]
+  },
+  {
+    "id": "C-sc_digital-008",
+    "section": "C",
+    "topic": "sc_digital",
+    "difficulty": "medium",
+    "question": "A JK flip-flop has J = 1 and K = 1 on a clock pulse. What does the output do?",
+    "options": [
+      "It is set to 1",
+      "It is reset to 0",
+      "It toggles",
+      "It holds its state"
+    ],
+    "answer": 2,
+    "explanation": "J=K=1 is the toggle condition: Q(next) = Q'. J=1,K=0 sets; J=0,K=1 resets; J=K=0 holds.",
+    "high_yield": false,
+    "tags": [
+      "flip-flops",
+      "jk"
+    ]
+  }
+]

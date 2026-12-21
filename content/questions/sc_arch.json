@@ -1,0 +1,163 @@
+[
+  {
+    "id": "C-sc_arch-001",
+    "section": "C",
+    "topic": "sc_arch",
+    "difficulty": "medium",
+    "question": "A cache has access time 10 ns and hit ratio 0.9. Main memory access takes 100 ns and is started only after a cache miss is detected. What is the effective access time?",
+    "options": [
+      "20 ns",
+      "19 ns",
+      "10 ns",
+      "30 ns"
+    ],
+    "answer": 0,
+    "explanation": "EAT = h*tc + (1-h)*(tc + tm) = 0.9*10 + 0.1*(10+100) = 9 + 11 = 20 ns. 19 ns comes from the simultaneous model 0.9*10 + 0.1*100, which does not apply here.",
+    "high_yield": true,
+    "tags": [
+      "cache",
+      "eat"
+    ],
+    "source_pattern": "effective memory access time"
+  },
+  {
+    "id": "C-sc_arch-002",
+    "section": "C",
+    "topic": "sc_arch",
+    "difficulty": "medium",
+    "question": "A direct-mapped cache of 16 KB uses 32-byte blocks. How many bits of the address form the index field?",
+    "options": [
+      "5",
+      "14",
+      "10",
+      "9"
+    ],
+    "answer": 3,
+    "explanation": "Lines = 16384/32 = 512 = 2^9, so 9 index bits. The 32-byte block needs 5 offset bits; the remaining high bits are the tag.",
+    "high_yield": true,
+    "tags": [
+      "cache",
+      "mapping"
+    ],
+    "source_pattern": "direct-mapped cache address split"
+  },
+  {
+    "id": "C-sc_arch-003",
+    "section": "C",
+    "topic": "sc_arch",
+    "difficulty": "hard",
+    "question": "A 5-stage pipeline with no stalls executes 100 instructions. What is the speedup over a non-pipelined unit taking 5 cycles per instruction?",
+    "options": [
+      "5.00",
+      "4.17",
+      "4.81",
+      "5.25"
+    ],
+    "answer": 2,
+    "explanation": "Pipelined cycles = k + n - 1 = 5 + 99 = 104. Non-pipelined = 100*5 = 500. Speedup = 500/104 = 4.81, just under the ideal 5.",
+    "high_yield": false,
+    "tags": [
+      "pipeline",
+      "speedup"
+    ]
+  },
+  {
+    "id": "C-sc_arch-004",
+    "section": "C",
+    "topic": "sc_arch",
+    "difficulty": "easy",
+    "question": "How many address lines are needed to address 64 MB of byte-addressable memory?",
+    "options": [
+      "24",
+      "26",
+      "20",
+      "32"
+    ],
+    "answer": 1,
+    "explanation": "64 MB = 2^6 * 2^20 = 2^26 bytes, so 26 address lines. 24 lines reach only 16 MB.",
+    "high_yield": false,
+    "tags": [
+      "memory",
+      "address-bus"
+    ]
+  },
+  {
+    "id": "C-sc_arch-005",
+    "section": "C",
+    "topic": "sc_arch",
+    "difficulty": "medium",
+    "question": "A program has 40% instructions of CPI 1, 30% of CPI 2 and 30% of CPI 3. What is the average CPI?",
+    "options": [
+      "2.0",
+      "1.9",
+      "1.6",
+      "2.1"
+    ],
+    "answer": 1,
+    "explanation": "Average CPI = sum of fraction * CPI = 0.4*1 + 0.3*2 + 0.3*3 = 0.4 + 0.6 + 0.9 = 1.9. A plain mean of 1, 2, 3 would give 2.0.",
+    "high_yield": true,
+    "tags": [
+      "cpi",
+      "performance"
+    ],
+    "source_pattern": "average CPI calculation"
+  },
+  {
+    "id": "C-sc_arch-006",
+    "section": "C",
+    "topic": "sc_arch",
+    "difficulty": "easy",
+    "question": "Which feature is characteristic of a RISC processor?",
+    "options": [
+      "Fixed-length instructions with a load/store architecture",
+      "Many complex addressing modes",
+      "Variable-length instructions of 1 to 15 bytes",
+      "Heavily microprogrammed control unit"
+    ],
+    "answer": 0,
+    "explanation": "RISC designs use simple fixed-length instructions and only load/store touch memory, which makes pipelining easy. The other options describe CISC.",
+    "high_yield": false,
+    "tags": [
+      "risc-cisc"
+    ]
+  },
+  {
+    "id": "C-sc_arch-007",
+    "section": "C",
+    "topic": "sc_arch",
+    "difficulty": "medium",
+    "question": "Instruction I2 reads a register that the earlier instruction I1 has not yet written back. Which hazard is this?",
+    "options": [
+      "WAR (write after read)",
+      "WAW (write after write)",
+      "Structural hazard",
+      "RAW (read after write)"
+    ],
+    "answer": 3,
+    "explanation": "A true data dependency where a later read needs an earlier write is RAW. WAR and WAW are name dependencies; a structural hazard is a hardware resource conflict.",
+    "high_yield": false,
+    "tags": [
+      "pipeline",
+      "hazards"
+    ]
+  },
+  {
+    "id": "C-sc_arch-008",
+    "section": "C",
+    "topic": "sc_arch",
+    "difficulty": "easy",
+    "question": "In which addressing mode is the operand itself stored inside the instruction?",
+    "options": [
+      "Direct",
+      "Register indirect",
+      "Immediate",
+      "Indexed"
+    ],
+    "answer": 2,
+    "explanation": "Immediate mode holds the constant in the instruction. Direct mode holds the operand's address, and indirect modes hold a register or pointer to it.",
+    "high_yield": true,
+    "tags": [
+      "addressing-modes"
+    ]
+  }
+]

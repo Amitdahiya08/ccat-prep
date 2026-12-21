@@ -1,0 +1,308 @@
+[
+  {
+    "id": "B-cf_numsys-001",
+    "section": "B",
+    "topic": "cf_numsys",
+    "difficulty": "easy",
+    "question": "What is the 8-bit 2's complement representation of -1?",
+    "options": [
+      "10000001",
+      "11111111",
+      "11111110",
+      "00000001"
+    ],
+    "answer": 1,
+    "explanation": "Invert 00000001 to get 11111110, then add 1: 11111111. 10000001 is sign-magnitude; 11111110 is the 1's complement.",
+    "high_yield": true,
+    "tags": [
+      "twos-complement"
+    ]
+  },
+  {
+    "id": "B-cf_numsys-002",
+    "section": "B",
+    "topic": "cf_numsys",
+    "difficulty": "medium",
+    "question": "Which statement about the 2's complement of 0 in 8 bits is correct?",
+    "options": [
+      "It is 10000000",
+      "It is 11111111",
+      "It does not exist",
+      "It is 00000000 because the carry out is discarded"
+    ],
+    "answer": 3,
+    "explanation": "Invert 00000000 to 11111111, add 1 to get 1 00000000; the 9th bit (carry) is dropped, leaving 00000000. Unlike sign-magnitude, 2's complement has a single zero.",
+    "high_yield": true,
+    "tags": [
+      "twos-complement"
+    ]
+  },
+  {
+    "id": "B-cf_numsys-003",
+    "section": "B",
+    "topic": "cf_numsys",
+    "difficulty": "easy",
+    "question": "The 1's complement of 10110 is:",
+    "options": [
+      "01001",
+      "01010",
+      "10111",
+      "11001"
+    ],
+    "answer": 0,
+    "explanation": "Flip every bit: 1->0, 0->1 gives 01001. 01010 would be the 2's complement.",
+    "high_yield": false,
+    "tags": [
+      "ones-complement"
+    ]
+  },
+  {
+    "id": "B-cf_numsys-004",
+    "section": "B",
+    "topic": "cf_numsys",
+    "difficulty": "medium",
+    "question": "Adding 0111 and 0011 in 4-bit 2's complement arithmetic gives:",
+    "options": [
+      "1010, with no overflow",
+      "0100, with carry",
+      "1010, with signed overflow",
+      "0000, with overflow"
+    ],
+    "answer": 2,
+    "explanation": "7 + 3 = 10 exceeds the 4-bit signed maximum 7, so the result 1010 reads as -6. Two positives gave a negative, which is signed overflow.",
+    "high_yield": true,
+    "tags": [
+      "overflow",
+      "twos-complement"
+    ]
+  },
+  {
+    "id": "B-cf_numsys-005",
+    "section": "B",
+    "topic": "cf_numsys",
+    "difficulty": "easy",
+    "question": "Which of the following codes is a self-complementing code?",
+    "options": [
+      "Gray",
+      "ASCII",
+      "Excess-3",
+      "Straight BCD (8421)"
+    ],
+    "answer": 2,
+    "explanation": "In excess-3, the 9's complement of a digit is found by inverting its four bits. Plain 8421 BCD lacks this property.",
+    "high_yield": false,
+    "tags": [
+      "codes"
+    ]
+  },
+  {
+    "id": "B-cf_numsys-006",
+    "section": "B",
+    "topic": "cf_numsys",
+    "difficulty": "easy",
+    "question": "The key property of Gray code is that:",
+    "options": [
+      "Successive values differ in exactly one bit",
+      "It uses 7 bits only",
+      "It is a weighted code",
+      "Every code has even parity"
+    ],
+    "answer": 0,
+    "explanation": "Adjacent Gray codes change only one bit, which prevents glitches in encoders. Gray is non-weighted.",
+    "high_yield": true,
+    "tags": [
+      "gray-code"
+    ]
+  },
+  {
+    "id": "B-cf_numsys-007",
+    "section": "B",
+    "topic": "cf_numsys",
+    "difficulty": "easy",
+    "question": "Standard ASCII uses how many bits per character?",
+    "options": [
+      "8",
+      "16",
+      "5",
+      "7"
+    ],
+    "answer": 3,
+    "explanation": "ASCII defines 128 characters using 7 bits; the extended versions use 8. Unicode forms use 16 or more.",
+    "high_yield": true,
+    "tags": [
+      "ascii"
+    ]
+  },
+  {
+    "id": "B-cf_numsys-008",
+    "section": "B",
+    "topic": "cf_numsys",
+    "difficulty": "easy",
+    "question": "Which logic gate is called a universal gate?",
+    "options": [
+      "XOR",
+      "NAND",
+      "AND",
+      "OR"
+    ],
+    "answer": 1,
+    "explanation": "Every other gate can be built from NAND alone (also from NOR). AND, OR, XOR cannot build NOT alone.",
+    "high_yield": true,
+    "tags": [
+      "logic-gates"
+    ]
+  },
+  {
+    "id": "B-cf_numsys-009",
+    "section": "B",
+    "topic": "cf_numsys",
+    "difficulty": "easy",
+    "question": "The output of a 2-input XOR gate is 1 when:",
+    "options": [
+      "Both inputs are 1",
+      "The inputs are different",
+      "Both inputs are 0",
+      "Either input is 1, including both"
+    ],
+    "answer": 1,
+    "explanation": "XOR is 1 for 01 and 10 only. Option 'either, including both' describes OR.",
+    "high_yield": true,
+    "tags": [
+      "logic-gates"
+    ]
+  },
+  {
+    "id": "B-cf_numsys-010",
+    "section": "B",
+    "topic": "cf_numsys",
+    "difficulty": "medium",
+    "question": "By De Morgan's theorem, (A + B)' equals:",
+    "options": [
+      "A'+B'",
+      "A.B",
+      "(A.B)'",
+      "A'.B'"
+    ],
+    "answer": 3,
+    "explanation": "The complement of a sum is the product of complements: (A+B)' = A'B'. (AB)' = A'+B' is the dual form.",
+    "high_yield": true,
+    "tags": [
+      "boolean"
+    ]
+  },
+  {
+    "id": "B-cf_numsys-011",
+    "section": "B",
+    "topic": "cf_numsys",
+    "difficulty": "medium",
+    "question": "Simplify A + A.B:",
+    "options": [
+      "A",
+      "B",
+      "A.B",
+      "A + B"
+    ],
+    "answer": 0,
+    "explanation": "A + AB = A(1 + B) = A.1 = A, by the absorption law.",
+    "high_yield": true,
+    "tags": [
+      "boolean"
+    ]
+  },
+  {
+    "id": "B-cf_numsys-012",
+    "section": "B",
+    "topic": "cf_numsys",
+    "difficulty": "medium",
+    "question": "Reduce the expression A + (NOT A).B to its simplest form.",
+    "options": [
+      "A.B",
+      "A'",
+      "A + B",
+      "A"
+    ],
+    "answer": 2,
+    "explanation": "A + A'B = (A + A')(A + B) = 1.(A + B) = A + B. Verify: A=0,B=1 gives 1 for both.",
+    "high_yield": true,
+    "tags": [
+      "boolean"
+    ]
+  },
+  {
+    "id": "B-cf_numsys-013",
+    "section": "B",
+    "topic": "cf_numsys",
+    "difficulty": "easy",
+    "question": "In a half adder, the carry output is produced by which gate?",
+    "options": [
+      "XOR",
+      "OR",
+      "AND",
+      "NOR"
+    ],
+    "answer": 2,
+    "explanation": "Carry = A.B (1 only if both bits are 1); Sum = A XOR B.",
+    "high_yield": false,
+    "tags": [
+      "logic-gates",
+      "adders"
+    ]
+  },
+  {
+    "id": "B-cf_numsys-014",
+    "section": "B",
+    "topic": "cf_numsys",
+    "difficulty": "medium",
+    "question": "Even parity is used on the 7-bit data 1011001. The parity bit is:",
+    "options": [
+      "0",
+      "1",
+      "Either, as it does not matter",
+      "It cannot be determined"
+    ],
+    "answer": 0,
+    "explanation": "The data has four 1s (1,0,1,1,0,0,1), already even, so the parity bit is 0 to keep the total even.",
+    "high_yield": false,
+    "tags": [
+      "parity"
+    ]
+  },
+  {
+    "id": "B-cf_numsys-015",
+    "section": "B",
+    "topic": "cf_numsys",
+    "difficulty": "medium",
+    "question": "In which base is the decimal number 29 written as 41?",
+    "options": [
+      "6",
+      "8",
+      "9",
+      "7"
+    ],
+    "answer": 3,
+    "explanation": "4 x b + 1 = 29 gives b = 7. Check: 4x7+1 = 29.",
+    "high_yield": false,
+    "tags": [
+      "bases"
+    ]
+  },
+  {
+    "id": "B-cf_numsys-016",
+    "section": "B",
+    "topic": "cf_numsys",
+    "difficulty": "easy",
+    "question": "What is the largest 3-digit hexadecimal number in decimal?",
+    "options": [
+      "4096",
+      "4095",
+      "4000",
+      "3839"
+    ],
+    "answer": 1,
+    "explanation": "FFF = 16^3 - 1 = 4096 - 1 = 4095. 4096 is 1000 in hex.",
+    "high_yield": false,
+    "tags": [
+      "hex"
+    ]
+  }
+]

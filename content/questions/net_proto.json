@@ -1,0 +1,430 @@
+[
+  {
+    "id": "B-net_proto-001",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "easy",
+    "question": "Which well-known port number does HTTPS use by default?",
+    "options": [
+      "80",
+      "8080",
+      "21",
+      "443"
+    ],
+    "answer": 3,
+    "explanation": "HTTPS (HTTP over TLS) listens on TCP 443. Port 80 is plain HTTP and 21 is the FTP control port.",
+    "high_yield": true,
+    "tags": [
+      "ports"
+    ]
+  },
+  {
+    "id": "B-net_proto-002",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "easy",
+    "question": "SMTP, used to send mail between servers, listens on which well-known port?",
+    "options": [
+      "25",
+      "110",
+      "143",
+      "53"
+    ],
+    "answer": 0,
+    "explanation": "SMTP uses TCP 25. 110 is POP3, 143 is IMAP and 53 is DNS.",
+    "high_yield": true,
+    "tags": [
+      "ports",
+      "smtp"
+    ]
+  },
+  {
+    "id": "B-net_proto-003",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "medium",
+    "question": "How does IMAP differ from POP3 in handling mailboxes?",
+    "options": [
+      "IMAP is used to send mail while POP3 receives it",
+      "IMAP keeps messages on the server and synchronises state across devices",
+      "IMAP always deletes mail after download",
+      "IMAP runs over UDP"
+    ],
+    "answer": 1,
+    "explanation": "IMAP manages the mailbox on the server, so folders and read flags are shared across devices. POP3 usually downloads and removes mail. Sending is SMTP.",
+    "high_yield": false,
+    "tags": [
+      "email"
+    ]
+  },
+  {
+    "id": "B-net_proto-004",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "medium",
+    "question": "Which transport protocol do ordinary DNS name queries use, and on which port?",
+    "options": [
+      "TCP, port 80",
+      "UDP, port 67",
+      "UDP, port 53",
+      "TCP, port 25"
+    ],
+    "answer": 2,
+    "explanation": "Small DNS queries and replies use UDP 53 to avoid setup cost. TCP 53 is used for zone transfers and large responses.",
+    "high_yield": true,
+    "tags": [
+      "dns"
+    ]
+  },
+  {
+    "id": "B-net_proto-005",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "easy",
+    "question": "Which sequence of segments forms the TCP connection establishment?",
+    "options": [
+      "SYN, ACK, SYN-ACK",
+      "ACK, SYN, SYN-ACK",
+      "SYN, SYN, ACK",
+      "SYN, SYN-ACK, ACK"
+    ],
+    "answer": 3,
+    "explanation": "The client sends SYN, the server replies SYN-ACK, and the client confirms with ACK (three-way handshake).",
+    "high_yield": true,
+    "tags": [
+      "tcp",
+      "handshake"
+    ]
+  },
+  {
+    "id": "B-net_proto-006",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "medium",
+    "question": "A normal TCP connection close exchanges how many segments?",
+    "options": [
+      "4 (FIN, ACK, FIN, ACK)",
+      "3 (SYN, SYN-ACK, ACK)",
+      "2 (FIN, ACK)",
+      "6"
+    ],
+    "answer": 0,
+    "explanation": "Each direction is closed separately: FIN from one side acknowledged by ACK, then FIN from the other side acknowledged by ACK.",
+    "high_yield": false,
+    "tags": [
+      "tcp"
+    ]
+  },
+  {
+    "id": "B-net_proto-007",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "easy",
+    "question": "Which statement about UDP is correct?",
+    "options": [
+      "It guarantees in-order delivery using sequence numbers",
+      "It is connectionless, offers no delivery guarantee and has an 8-byte header",
+      "It performs a three-way handshake before data",
+      "It has a variable header of 20 to 60 bytes"
+    ],
+    "answer": 1,
+    "explanation": "UDP is a thin best-effort protocol with a fixed 8-byte header. Sequence numbers, handshakes and 20-60 byte headers describe TCP.",
+    "high_yield": true,
+    "tags": [
+      "udp"
+    ]
+  },
+  {
+    "id": "B-net_proto-008",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "medium",
+    "question": "FTP uses which pair of ports in its default (active) mode?",
+    "options": [
+      "20 for control and 21 for data",
+      "22 for control and 23 for data",
+      "21 for control and 20 for data",
+      "80 for control and 443 for data"
+    ],
+    "answer": 2,
+    "explanation": "FTP separates control (TCP 21) from data (TCP 20 in active mode), which is why it is called out-of-band.",
+    "high_yield": true,
+    "tags": [
+      "ftp"
+    ]
+  },
+  {
+    "id": "B-net_proto-009",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "easy",
+    "question": "HTTP is described as stateless. What does this mean?",
+    "options": [
+      "The connection is never closed",
+      "Every request must be encrypted",
+      "Only one request can be sent per connection",
+      "The server keeps no memory of earlier requests unless cookies or sessions are used"
+    ],
+    "answer": 3,
+    "explanation": "Each HTTP request is independent; session state is layered on top with cookies, tokens or server-side sessions.",
+    "high_yield": false,
+    "tags": [
+      "http"
+    ]
+  },
+  {
+    "id": "B-net_proto-010",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "easy",
+    "question": "Which HTTP status code class indicates an error on the server side?",
+    "options": [
+      "5xx",
+      "4xx",
+      "3xx",
+      "2xx"
+    ],
+    "answer": 0,
+    "explanation": "5xx means server error (for example 500, 503). 4xx are client errors such as 404, 3xx are redirects and 2xx are successes.",
+    "high_yield": true,
+    "tags": [
+      "http"
+    ]
+  },
+  {
+    "id": "B-net_proto-011",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "medium",
+    "question": "In DNS, which record type maps a host name to an IPv4 address?",
+    "options": [
+      "MX",
+      "A",
+      "CNAME",
+      "PTR"
+    ],
+    "answer": 1,
+    "explanation": "A records hold IPv4 addresses. MX names the mail exchanger, CNAME is an alias and PTR maps an address back to a name.",
+    "high_yield": false,
+    "tags": [
+      "dns"
+    ]
+  },
+  {
+    "id": "B-net_proto-012",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "easy",
+    "question": "Which protocol provides secure remote login on TCP port 22?",
+    "options": [
+      "Telnet",
+      "TFTP",
+      "SSH",
+      "SNMP"
+    ],
+    "answer": 2,
+    "explanation": "SSH encrypts the session on port 22. Telnet uses port 23 and sends everything in clear text.",
+    "high_yield": false,
+    "tags": [
+      "ports",
+      "ssh"
+    ]
+  },
+  {
+    "id": "B-net_proto-013",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "medium",
+    "question": "A DHCP server listens on which UDP port?",
+    "options": [
+      "68",
+      "53",
+      "69",
+      "67"
+    ],
+    "answer": 3,
+    "explanation": "DHCP servers use UDP 67 and clients use 68. 53 is DNS and 69 is TFTP.",
+    "high_yield": false,
+    "tags": [
+      "dhcp",
+      "ports"
+    ]
+  },
+  {
+    "id": "B-net_proto-014",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "medium",
+    "question": "RIP is a distance-vector protocol. What is its metric and the largest usable value?",
+    "options": [
+      "Hop count, 15",
+      "Bandwidth, 255",
+      "Cost from link speed, 65535",
+      "Hop count, 16"
+    ],
+    "answer": 0,
+    "explanation": "RIP counts hops; 15 is the maximum usable and 16 means unreachable (infinity), which limits network diameter.",
+    "high_yield": true,
+    "tags": [
+      "routing",
+      "rip"
+    ]
+  },
+  {
+    "id": "B-net_proto-015",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "medium",
+    "question": "Which statement describes OSPF?",
+    "options": [
+      "It is a distance-vector protocol using hop count",
+      "It is a link-state protocol that runs Dijkstra's shortest-path algorithm on a topology database",
+      "It is a path-vector protocol between autonomous systems",
+      "It uses broadcasts of the whole routing table every 30 seconds"
+    ],
+    "answer": 1,
+    "explanation": "OSPF routers flood link-state advertisements, build the same map and compute shortest paths with Dijkstra. Periodic full-table updates describe RIP.",
+    "high_yield": false,
+    "tags": [
+      "routing",
+      "ospf"
+    ]
+  },
+  {
+    "id": "B-net_proto-016",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "medium",
+    "question": "BGP is used for routing between autonomous systems. Which transport and port does it run on?",
+    "options": [
+      "UDP, port 520",
+      "TCP, port 520",
+      "TCP, port 179",
+      "UDP, port 179"
+    ],
+    "answer": 2,
+    "explanation": "BGP sessions run over TCP 179 and exchange path vectors. UDP 520 is RIP.",
+    "high_yield": true,
+    "tags": [
+      "routing",
+      "bgp"
+    ]
+  },
+  {
+    "id": "B-net_proto-017",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "easy",
+    "question": "In TCP, what does the receiver's advertised window (rwnd) control?",
+    "options": [
+      "The route taken by segments",
+      "The maximum size of the IP header",
+      "The number of retransmission timers",
+      "How much unacknowledged data the sender may send, to avoid overflowing the receiver"
+    ],
+    "answer": 3,
+    "explanation": "rwnd carries the free receive-buffer space, which is TCP's flow control. Congestion in the network is handled separately by cwnd.",
+    "high_yield": true,
+    "tags": [
+      "flow-control",
+      "tcp"
+    ]
+  },
+  {
+    "id": "B-net_proto-018",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "hard",
+    "question": "After a retransmission timeout, a TCP sender with cwnd = 24 MSS reacts as in classic TCP. What are the new ssthresh and cwnd?",
+    "options": [
+      "ssthresh = 12 MSS, cwnd = 1 MSS",
+      "ssthresh = 24 MSS, cwnd = 12 MSS",
+      "ssthresh = 12 MSS, cwnd = 12 MSS",
+      "ssthresh = 1 MSS, cwnd = 24 MSS"
+    ],
+    "answer": 0,
+    "explanation": "On a timeout ssthresh becomes half the current cwnd (12) and cwnd restarts at 1 MSS in slow start. Keeping cwnd at ssthresh is fast recovery after triple duplicate ACKs.",
+    "high_yield": false,
+    "tags": [
+      "congestion-control",
+      "tcp"
+    ]
+  },
+  {
+    "id": "B-net_proto-019",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "medium",
+    "question": "Three duplicate ACKs trigger which TCP mechanism?",
+    "options": [
+      "Slow start restart",
+      "Fast retransmit",
+      "Three-way handshake",
+      "Delayed acknowledgement"
+    ],
+    "answer": 1,
+    "explanation": "Three duplicate ACKs signal a lost segment, so the sender retransmits it at once without waiting for the timeout.",
+    "high_yield": true,
+    "tags": [
+      "congestion-control",
+      "tcp"
+    ]
+  },
+  {
+    "id": "B-net_proto-020",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "easy",
+    "question": "What is the minimum size of a TCP header?",
+    "options": [
+      "8 bytes",
+      "32 bytes",
+      "20 bytes",
+      "40 bytes"
+    ],
+    "answer": 2,
+    "explanation": "The fixed TCP header is 20 bytes (5 words); options extend it up to 60 bytes. 8 bytes is UDP.",
+    "high_yield": false,
+    "tags": [
+      "tcp"
+    ]
+  },
+  {
+    "id": "B-net_proto-021",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "medium",
+    "question": "Which HTTP behaviour is the default from HTTP/1.1 onwards?",
+    "options": [
+      "A new TCP connection for every object",
+      "Connection over UDP",
+      "Server push only",
+      "Persistent connections"
+    ],
+    "answer": 3,
+    "explanation": "HTTP/1.1 keeps the TCP connection open for several requests unless Connection: close is sent, which cuts handshake overhead.",
+    "high_yield": false,
+    "tags": [
+      "http"
+    ]
+  },
+  {
+    "id": "B-net_proto-022",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "hard",
+    "question": "Which statement correctly contrasts distance-vector and link-state routing?",
+    "options": [
+      "Link-state routers know the full topology, distance-vector routers only know distances reported by neighbours",
+      "Distance-vector routers flood updates to every router while link-state routers talk to neighbours only",
+      "Link-state routing suffers from count-to-infinity more than distance-vector",
+      "Distance-vector routing computes paths with Dijkstra's algorithm"
+    ],
+    "answer": 0,
+    "explanation": "Link-state routers flood link information and each builds a complete map to run Dijkstra. Distance-vector routers (Bellman-Ford) trade distance tables with neighbours and can count to infinity.",
+    "high_yield": false,
+    "tags": [
+      "routing"
+    ]
+  }
+]

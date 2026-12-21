@@ -1,0 +1,390 @@
+[
+  {
+    "id": "A-r_seating-001",
+    "section": "A",
+    "topic": "r_seating",
+    "difficulty": "easy",
+    "question": "5 friends Asha, Bilal, Chetan, Divya and Esha sit in a row facing north (left and right are from the sitters' own point of view). (1) Esha sits somewhere to the left of Bilal; (2) Esha sits immediately to the left of Chetan; (3) Bilal sits at one of the two extreme ends; (4) Exactly 2 persons sit between Asha and Bilal. Who sits third from the left?",
+    "options": [
+      "Divya",
+      "Asha",
+      "Esha",
+      "Chetan"
+    ],
+    "answer": 2,
+    "explanation": "Building the row from the clues gives Divya - Asha - Esha - Chetan - Bilal (left to right), so the person third from the left is Esha. Positions from the left: Divya 1, Asha 2, Esha 3, Chetan 4, Bilal 5. All 4 clues hold for this order, and none of the other 119 orders satisfies them all. Method: place the persons in the fixed-gap and end clues first, then use the left-of clues to settle the rest.",
+    "high_yield": true,
+    "tags": [
+      "linear-seating"
+    ],
+    "source_pattern": "linear seating arrangement"
+  },
+  {
+    "id": "A-r_seating-002",
+    "section": "A",
+    "topic": "r_seating",
+    "difficulty": "easy",
+    "question": "5 friends Farid, Gita, Hari, Indu and Jay sit in a row facing north (left and right are from the sitters' own point of view). (1) Hari sits immediately to the left of Gita; (2) Exactly 1 person sits between Farid and Hari; (3) Jay sits somewhere to the left of Farid; (4) Hari sits somewhere to the left of Indu. Who sits immediately to the right of Hari?",
+    "options": [
+      "Gita",
+      "Indu",
+      "Jay",
+      "Farid"
+    ],
+    "answer": 0,
+    "explanation": "The clues fix the order Jay - Hari - Gita - Farid - Indu from left to right, so Gita is immediately to the right of Hari. Positions from the left: Jay 1, Hari 2, Gita 3, Farid 4, Indu 5. All 4 clues hold for this order, and none of the other 119 orders satisfies them all. Method: place the persons in the fixed-gap and end clues first, then use the left-of clues to settle the rest.",
+    "high_yield": false,
+    "tags": [
+      "linear-seating"
+    ]
+  },
+  {
+    "id": "A-r_seating-003",
+    "section": "A",
+    "topic": "r_seating",
+    "difficulty": "medium",
+    "question": "6 friends Kavi, Lata, Manu, Nina, Omar and Pia sit in a row facing north (left and right are from the sitters' own point of view). (1) Exactly 3 persons sit between Kavi and Manu; (2) Exactly 1 person sits between Lata and Pia; (3) Kavi sits somewhere to the left of Pia; (4) Manu and Nina do not sit next to each other; (5) Lata and Omar sit next to each other; (6) Pia sits somewhere to the left of Omar. How many persons sit between Kavi and Omar?",
+    "options": [
+      "0",
+      "2",
+      "3",
+      "1"
+    ],
+    "answer": 3,
+    "explanation": "The clues fix the order Nina - Kavi - Pia - Omar - Lata - Manu from left to right, so 1 person(s) sit between Kavi and Omar. Positions from the left: Nina 1, Kavi 2, Pia 3, Omar 4, Lata 5, Manu 6. All 6 clues hold for this order, and none of the other 719 orders satisfies them all. Method: place the persons in the fixed-gap and end clues first, then use the left-of clues to settle the rest.",
+    "high_yield": true,
+    "tags": [
+      "linear-seating"
+    ],
+    "source_pattern": "linear seating arrangement"
+  },
+  {
+    "id": "A-r_seating-004",
+    "section": "A",
+    "topic": "r_seating",
+    "difficulty": "medium",
+    "question": "6 friends Qasim, Rhea, Sunil, Tara, Uday and Vera sit in a row facing north (left and right are from the sitters' own point of view). (1) Exactly 2 persons sit between Tara and Uday; (2) Rhea sits somewhere to the left of Tara; (3) Exactly 4 persons sit between Tara and Vera; (4) Exactly 1 person sits between Rhea and Sunil; (5) Uday sits somewhere to the left of Rhea. Who sits fourth from the left?",
+    "options": [
+      "Uday",
+      "Rhea",
+      "Vera",
+      "Qasim"
+    ],
+    "answer": 1,
+    "explanation": "Building the row from the clues gives Vera - Sunil - Uday - Rhea - Qasim - Tara (left to right), so the person fourth from the left is Rhea. Positions from the left: Vera 1, Sunil 2, Uday 3, Rhea 4, Qasim 5, Tara 6. All 5 clues hold for this order, and none of the other 719 orders satisfies them all. Method: place the persons in the fixed-gap and end clues first, then use the left-of clues to settle the rest.",
+    "high_yield": false,
+    "tags": [
+      "linear-seating"
+    ]
+  },
+  {
+    "id": "A-r_seating-005",
+    "section": "A",
+    "topic": "r_seating",
+    "difficulty": "hard",
+    "question": "7 friends Wasim, Xena, Yash, Zoya, Arjun, Bela and Chirag sit in a row facing north (left and right are from the sitters' own point of view). (1) Chirag and Wasim sit next to each other; (2) Exactly 2 persons sit between Chirag and Yash; (3) Chirag sits somewhere to the left of Bela; (4) Xena sits at one of the two extreme ends; (5) Yash sits immediately to the left of Arjun; (6) Bela and Xena do not sit next to each other; (7) Chirag sits somewhere to the left of Xena; (8) Zoya sits somewhere to the left of Chirag. Who sits immediately to the right of Wasim?",
+    "options": [
+      "Xena",
+      "Yash",
+      "Arjun",
+      "Bela"
+    ],
+    "answer": 3,
+    "explanation": "The clues fix the order Zoya - Chirag - Wasim - Bela - Yash - Arjun - Xena from left to right, so Bela is immediately to the right of Wasim. Positions from the left: Zoya 1, Chirag 2, Wasim 3, Bela 4, Yash 5, Arjun 6, Xena 7. All 8 clues hold for this order, and none of the other 5039 orders satisfies them all. Method: place the persons in the fixed-gap and end clues first, then use the left-of clues to settle the rest.",
+    "high_yield": false,
+    "tags": [
+      "linear-seating"
+    ]
+  },
+  {
+    "id": "A-r_seating-006",
+    "section": "A",
+    "topic": "r_seating",
+    "difficulty": "easy",
+    "question": "5 colleagues Dev, Esha, Fatima, Gopal and Hema each live on a different floor of a 5-storey building, with the ground floor counted as the first. (1) There are exactly 2 floors between the floors of Dev and Esha; (2) Dev does not live on the fifth floor; (3) Fatima lives on the floor immediately below Esha; (4) There is exactly 1 floor between the floors of Esha and Hema; (5) Hema does not live on the second floor. Who lives on the fourth floor?",
+    "options": [
+      "Hema",
+      "Fatima",
+      "Gopal",
+      "Esha"
+    ],
+    "answer": 1,
+    "explanation": "Working from the clues, the only order that satisfies all of them is Gopal - Dev - Hema - Fatima - Esha (first to last), so the answer is Fatima. Check: Gopal is number 1, Dev is number 2, Hema is number 3, Fatima is number 4, Esha is number 5. Method: fix the persons in the exact-gap and fixed-slot clues first, then slot the remaining ones using the before/after clues; no other order passes all 5 clues.",
+    "high_yield": false,
+    "tags": [
+      "ordering-puzzle"
+    ]
+  },
+  {
+    "id": "A-r_seating-007",
+    "section": "A",
+    "topic": "r_seating",
+    "difficulty": "medium",
+    "question": "6 colleagues Ira, Jai, Kiran, Leela, Mitra and Neel each live on a different floor of a 6-storey building, with the ground floor counted as the first. (1) Mitra lives on the fifth floor; (2) Ira lives on a lower floor than Kiran; (3) There are exactly 3 floors between the floors of Leela and Mitra; (4) Neel does not live on the fourth floor; (5) There are exactly 3 floors between the floors of Ira and Jai. Who lives on the floor immediately above Ira?",
+    "options": [
+      "Neel",
+      "Mitra",
+      "Kiran",
+      "Jai"
+    ],
+    "answer": 0,
+    "explanation": "Working from the clues, the only order that satisfies all of them is Leela - Ira - Neel - Kiran - Mitra - Jai (first to last), so the answer is Neel. Check: Leela is number 1, Ira is number 2, Neel is number 3, Kiran is number 4, Mitra is number 5, Jai is number 6. Method: fix the persons in the exact-gap and fixed-slot clues first, then slot the remaining ones using the before/after clues; no other order passes all 5 clues.",
+    "high_yield": true,
+    "tags": [
+      "ordering-puzzle"
+    ],
+    "source_pattern": "ordering puzzle"
+  },
+  {
+    "id": "A-r_seating-008",
+    "section": "A",
+    "topic": "r_seating",
+    "difficulty": "hard",
+    "question": "7 colleagues Omkar, Padma, Qadir, Ritu, Sameer, Tanya and Usha each live on a different floor of a 7-storey building, with the ground floor counted as the first. (1) There is exactly 1 floor between the floors of Sameer and Usha; (2) Padma and Sameer live on adjacent floors; (3) Ritu lives on the seventh floor; (4) There is exactly 1 floor between the floors of Omkar and Qadir; (5) Qadir lives on the floor immediately below Sameer; (6) Omkar does not live on the first floor. How many floors lie between the floors of Omkar and Sameer?",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "Working from the clues, the only order that satisfies all of them is Tanya - Omkar - Usha - Qadir - Sameer - Padma - Ritu (first to last), so the answer is 2. Check: Tanya is number 1, Omkar is number 2, Usha is number 3, Qadir is number 4, Sameer is number 5, Padma is number 6, Ritu is number 7. Method: fix the persons in the exact-gap and fixed-slot clues first, then slot the remaining ones using the before/after clues; no other order passes all 6 clues.",
+    "high_yield": false,
+    "tags": [
+      "ordering-puzzle"
+    ]
+  },
+  {
+    "id": "A-r_seating-009",
+    "section": "A",
+    "topic": "r_seating",
+    "difficulty": "easy",
+    "question": "5 technicians Varun, Wendy, Yusuf, Zara and Anand visit a site on 5 different days between Monday and Friday, one per day. (1) There are exactly 2 days between the visits of Varun and Yusuf; (2) Wendy visits the day immediately before Yusuf; (3) Zara visits on an earlier day than Anand; (4) Anand and Wendy visit on consecutive days. Who visits on Wednesday?",
+    "options": [
+      "Anand",
+      "Varun",
+      "Wendy",
+      "Yusuf"
+    ],
+    "answer": 0,
+    "explanation": "Working from the clues, the only order that satisfies all of them is Zara - Varun - Anand - Wendy - Yusuf (first to last), so the answer is Anand. Check: Zara is number 1, Varun is number 2, Anand is number 3, Wendy is number 4, Yusuf is number 5. Method: fix the persons in the exact-gap and fixed-slot clues first, then slot the remaining ones using the before/after clues; no other order passes all 4 clues.",
+    "high_yield": false,
+    "tags": [
+      "ordering-puzzle"
+    ]
+  },
+  {
+    "id": "A-r_seating-010",
+    "section": "A",
+    "topic": "r_seating",
+    "difficulty": "medium",
+    "question": "6 technicians Bhavna, Chandan, Deepa, Eshan, Farah and Girish visit a site on 6 different days between Monday and Saturday, one per day. (1) There is exactly 1 day between the visits of Chandan and Deepa; (2) Eshan visits on an earlier day than Chandan; (3) There are exactly 2 days between the visits of Farah and Girish; (4) Eshan visits the day immediately before Girish; (5) There are exactly 2 days between the visits of Deepa and Eshan. Who visits on the day immediately after Girish?",
+    "options": [
+      "Farah",
+      "Eshan",
+      "Bhavna",
+      "Deepa"
+    ],
+    "answer": 2,
+    "explanation": "Working from the clues, the only order that satisfies all of them is Eshan - Girish - Bhavna - Deepa - Farah - Chandan (first to last), so the answer is Bhavna. Check: Eshan is number 1, Girish is number 2, Bhavna is number 3, Deepa is number 4, Farah is number 5, Chandan is number 6. Method: fix the persons in the exact-gap and fixed-slot clues first, then slot the remaining ones using the before/after clues; no other order passes all 5 clues.",
+    "high_yield": true,
+    "tags": [
+      "ordering-puzzle"
+    ],
+    "source_pattern": "ordering puzzle"
+  },
+  {
+    "id": "A-r_seating-011",
+    "section": "A",
+    "topic": "r_seating",
+    "difficulty": "easy",
+    "question": "5 persons Meera, Nikhil, Om, Pooja and Raj sit around a circular table, all facing the centre. (1) Meera sits second to the right of Raj; (2) Pooja sits immediately to the left of Nikhil. Who sits immediately to the right of Om?",
+    "options": [
+      "Nikhil",
+      "Meera",
+      "Raj",
+      "Pooja"
+    ],
+    "answer": 1,
+    "explanation": "Seating clockwise (which is each person's left, because they face the centre) the arrangement is Meera - Om - Raj - Nikhil - Pooja and back to the start, which satisfies every clue and no other arrangement does, so the answer is Meera. Method: fix one person, place the opposite and neighbour pairs, then use the left/right clues to fix the direction.",
+    "high_yield": true,
+    "tags": [
+      "circular-seating"
+    ],
+    "source_pattern": "circular seating arrangement"
+  },
+  {
+    "id": "A-r_seating-012",
+    "section": "A",
+    "topic": "r_seating",
+    "difficulty": "medium",
+    "question": "6 persons Sana, Tej, Uma, Vik, Wren and Yara sit around a circular table, all facing the centre. (1) Uma and Yara are neighbours; (2) Tej sits opposite Wren; (3) Sana and Tej are not neighbours; (4) Vik sits second to the right of Yara. Who sits opposite Tej?",
+    "options": [
+      "Sana",
+      "Vik",
+      "Uma",
+      "Wren"
+    ],
+    "answer": 3,
+    "explanation": "Seating clockwise (which is each person's left, because they face the centre) the arrangement is Sana - Vik - Tej - Yara - Uma - Wren and back to the start, which satisfies every clue and no other arrangement does, so the answer is Wren. Method: fix one person, place the opposite and neighbour pairs, then use the left/right clues to fix the direction.",
+    "high_yield": true,
+    "tags": [
+      "circular-seating"
+    ],
+    "source_pattern": "circular seating arrangement"
+  },
+  {
+    "id": "A-r_seating-013",
+    "section": "A",
+    "topic": "r_seating",
+    "difficulty": "medium",
+    "question": "6 persons Aman, Bhumi, Chaya, Dinesh, Eklavya and Fiza sit around a circular table, all facing the centre. (1) Chaya sits opposite Fiza; (2) Bhumi and Dinesh are not neighbours; (3) Fiza sits second to the right of Eklavya; (4) Aman sits opposite Bhumi. Who sits second to the left of Fiza?",
+    "options": [
+      "Dinesh",
+      "Eklavya",
+      "Aman",
+      "Bhumi"
+    ],
+    "answer": 1,
+    "explanation": "Seating clockwise (which is each person's left, because they face the centre) the arrangement is Aman - Dinesh - Fiza - Bhumi - Eklavya - Chaya and back to the start, which satisfies every clue and no other arrangement does, so the answer is Eklavya. Method: fix one person, place the opposite and neighbour pairs, then use the left/right clues to fix the direction.",
+    "high_yield": false,
+    "tags": [
+      "circular-seating"
+    ]
+  },
+  {
+    "id": "A-r_seating-014",
+    "section": "A",
+    "topic": "r_seating",
+    "difficulty": "medium",
+    "question": "7 persons Gauri, Himesh, Ishan, Juhi, Kabir, Lopa and Mohit sit around a circular table, all facing the centre. (1) Mohit sits second to the right of Lopa; (2) Gauri sits second to the right of Himesh; (3) Ishan sits second to the right of Kabir; (4) Himesh sits immediately to the left of Kabir. Who sits immediately to the right of Himesh?",
+    "options": [
+      "Mohit",
+      "Juhi",
+      "Lopa",
+      "Kabir"
+    ],
+    "answer": 3,
+    "explanation": "Seating clockwise (which is each person's left, because they face the centre) the arrangement is Gauri - Kabir - Himesh - Mohit - Juhi - Lopa - Ishan and back to the start, which satisfies every clue and no other arrangement does, so the answer is Kabir. Method: fix one person, place the opposite and neighbour pairs, then use the left/right clues to fix the direction.",
+    "high_yield": false,
+    "tags": [
+      "circular-seating"
+    ]
+  },
+  {
+    "id": "A-r_seating-015",
+    "section": "A",
+    "topic": "r_seating",
+    "difficulty": "hard",
+    "question": "8 persons Naina, Owen, Pranav, Quincy, Rhea, Sagar, Tanvi and Uzma sit around a circular table, all facing the centre. (1) Quincy sits immediately to the left of Tanvi; (2) Uzma sits immediately to the left of Pranav; (3) Sagar and Tanvi are not neighbours; (4) Owen sits opposite Quincy; (5) Rhea and Sagar are neighbours; (6) Tanvi sits opposite Uzma. Who sits opposite Pranav?",
+    "options": [
+      "Uzma",
+      "Quincy",
+      "Rhea",
+      "Sagar"
+    ],
+    "answer": 2,
+    "explanation": "Seating clockwise (which is each person's left, because they face the centre) the arrangement is Naina - Pranav - Uzma - Owen - Sagar - Rhea - Tanvi - Quincy and back to the start, which satisfies every clue and no other arrangement does, so the answer is Rhea. Method: fix one person, place the opposite and neighbour pairs, then use the left/right clues to fix the direction.",
+    "high_yield": false,
+    "tags": [
+      "circular-seating"
+    ]
+  },
+  {
+    "id": "A-r_seating-016",
+    "section": "A",
+    "topic": "r_seating",
+    "difficulty": "hard",
+    "question": "8 persons Vihaan, Waqar, Xavi, Yamini, Zubin, Ahana, Bharat and Cyrus sit around a circular table, all facing the centre. (1) Ahana sits immediately to the left of Xavi; (2) Waqar and Zubin are not neighbours; (3) Bharat and Yamini are neighbours; (4) Waqar sits immediately to the left of Bharat; (5) Vihaan and Xavi are neighbours; (6) Xavi sits second to the right of Yamini. Who sits second to the left of Waqar?",
+    "options": [
+      "Zubin",
+      "Vihaan",
+      "Cyrus",
+      "Xavi"
+    ],
+    "answer": 0,
+    "explanation": "Seating clockwise (which is each person's left, because they face the centre) the arrangement is Vihaan - Xavi - Ahana - Yamini - Bharat - Waqar - Cyrus - Zubin and back to the start, which satisfies every clue and no other arrangement does, so the answer is Zubin. Method: fix one person, place the opposite and neighbour pairs, then use the left/right clues to fix the direction.",
+    "high_yield": false,
+    "tags": [
+      "circular-seating"
+    ]
+  },
+  {
+    "id": "A-r_seating-017",
+    "section": "A",
+    "topic": "r_seating",
+    "difficulty": "easy",
+    "question": "Four friends Priya, Qadir, Rohan and Sneha have different jobs and each likes a different colour. (1) The pilot likes red; (2) The person who likes green is not the chef; (3) The person who likes green is not the tailor; (4) Sneha likes blue; (5) Priya likes green; (6) Qadir is not the chef; (7) The chef does not like blue. Who is the chef?",
+    "options": [
+      "Priya",
+      "Qadir",
+      "Rohan",
+      "Sneha"
+    ],
+    "answer": 2,
+    "explanation": "Combining the clues leaves exactly one consistent assignment (Priya: doctor, green; Qadir: pilot, red; Rohan: chef, yellow; Sneha: tailor, blue), so the answer is Rohan. All 576 possible assignments were tested.",
+    "high_yield": true,
+    "tags": [
+      "assignment-puzzle"
+    ],
+    "source_pattern": "small puzzle with grid"
+  },
+  {
+    "id": "A-r_seating-018",
+    "section": "A",
+    "topic": "r_seating",
+    "difficulty": "medium",
+    "question": "Tina, Uday, Vimal and Wafa have different jobs and are from different cities. (1) Tina is the coach; (2) The person from Pune is not the banker; (3) Tina is not from Goa; (4) Uday is from Delhi; (5) Wafa is the banker; (6) Tina is not from Pune; (7) Uday is not the artist. Which city is Vimal from?",
+    "options": [
+      "Pune",
+      "Goa",
+      "Delhi",
+      "Kochi"
+    ],
+    "answer": 0,
+    "explanation": "Combining the clues leaves exactly one consistent assignment (Tina: coach, Kochi; Uday: lawyer, Delhi; Vimal: artist, Pune; Wafa: banker, Goa), so the answer is Pune. All 576 possible assignments were tested.",
+    "high_yield": true,
+    "tags": [
+      "assignment-puzzle"
+    ],
+    "source_pattern": "small puzzle with grid"
+  },
+  {
+    "id": "A-r_seating-019",
+    "section": "A",
+    "topic": "r_seating",
+    "difficulty": "easy",
+    "question": "Xavier, Yogita, Zeeshan and Alka have different jobs and each likes a different colour. (1) The tutor likes white; (2) Xavier is not the driver; (3) The driver likes black; (4) Yogita is the tutor; (5) The writer likes orange; (6) Zeeshan likes orange. What is Zeeshan's job?",
+    "options": [
+      "nurse",
+      "driver",
+      "tutor",
+      "writer"
+    ],
+    "answer": 3,
+    "explanation": "Combining the clues leaves exactly one consistent assignment (Xavier: nurse, pink; Yogita: tutor, white; Zeeshan: writer, orange; Alka: driver, black), so the answer is writer. All 576 possible assignments were tested.",
+    "high_yield": false,
+    "tags": [
+      "assignment-puzzle"
+    ]
+  },
+  {
+    "id": "A-r_seating-020",
+    "section": "A",
+    "topic": "r_seating",
+    "difficulty": "hard",
+    "question": "Bina, Chirag, Dolly and Elan have different jobs, like different colours and are from different cities. (1) The judge likes grey; (2) The baker is not from Indore; (3) Elan is not from Patna; (4) The poet does not like teal; (5) Chirag is not the pilot; (6) Chirag is not from Indore; (7) The pilot is from Surat; (8) The judge is from Agra; (9) Chirag is not from Patna; (10) The person who likes pink is from Surat; (11) Bina is not from Surat; (12) Elan is not the pilot. Which city is Dolly from?",
+    "options": [
+      "Agra",
+      "Surat",
+      "Indore",
+      "Patna"
+    ],
+    "answer": 1,
+    "explanation": "Combining the clues leaves exactly one consistent assignment (Bina: baker, teal, Patna; Chirag: judge, grey, Agra; Dolly: pilot, pink, Surat; Elan: poet, gold, Indore), so the answer is Surat. All 13824 possible assignments were tested.",
+    "high_yield": false,
+    "tags": [
+      "assignment-puzzle"
+    ]
+  }
+]

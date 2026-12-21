@@ -1,0 +1,180 @@
+id: q_geom
+title: "Geometry & Mensuration"
+section: A
+group: "Quantitative Aptitude"
+summary: "A reading chapter on triangles, circles, polygons, areas and volumes, and coordinate geometry. It shows where each standard formula comes from and builds the scaling habit that answers many questions without computing a single area."
+est_minutes: 55
+concepts:
+  - heading: "Why geometry matters and how C-CAT tests it"
+    body_md: |
+      Geometry in an aptitude paper is a formula-recall and pattern-recognition topic. You will almost never be asked to prove anything. Instead you meet short questions with a diagram described in words: a tangent drawn from an outside point, two similar triangles with a given area ratio, a cone or cylinder with given dimensions, a rectangle whose sides change by a percentage. Each is solved by one or two formulas, provided you know which one to pick and keep the units straight.
+
+      The topic divides into five areas. Triangles (angle sums, Pythagoras, similarity, area formulas), circles (tangents, chords, angles subtended by arcs), polygons (angle sums, regular polygons), mensuration (areas and volumes of standard solids), and coordinate geometry (distance, midpoint, area from coordinates). After reading this chapter you should be able to recall every formula in these areas, explain in a sentence where it comes from, and apply the scaling rule that says how area and volume change when lengths change.
+
+      A useful framing is that most of these questions are small. A good candidate spends about a minute on each, draws a quick sketch with the given numbers marked, and does the calculation with simple fractions before multiplying out. The sketch is not decoration: it exposes the right-angled triangle hiding in a tangent question and prevents the confusion of height with slant height in a cone.
+
+  - heading: "Triangles: angles, Pythagoras and the Pythagorean triples"
+    body_md: |
+      The three interior angles of any triangle add up to 180°. The reason is that if you draw a line through one vertex parallel to the opposite side, the alternate angles formed equal the other two angles of the triangle, and together with the angle at the vertex they make a straight line of 180°. Questions that give angles in a ratio use this directly. If the angles are in the ratio 2 : 3 : 4, they are 2k, 3k and 4k with 9k = 180°, so k = 20° and the largest angle is 80°. The exterior angle of a triangle equals the sum of the two opposite interior angles, a fact that often shortcuts a longer calculation.
+
+      In a right-angled triangle, the square on the hypotenuse equals the sum of the squares on the other two sides: c² = a² + b². Memorise the common whole-number triples, since they make an answer appear without any square roots: (3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25), (9, 40, 41), and the multiples of each such as (6, 8, 10) and (9, 12, 15). When you see sides 13 and 5 in a question, think 12 immediately.
+
+      The area of a triangle is ½ × base × height, where the height is the perpendicular distance from the base to the opposite vertex. For an isosceles triangle with equal sides 13 cm and base 10 cm, the perpendicular from the apex bisects the base, so you have a right-angled triangle with hypotenuse 13 and one side 5. The height is therefore 12 (the (5, 12, 13) triple), and the area is ½ × 10 × 12 = 60 cm². For an equilateral triangle of side a the same method gives height (√3/2)a and area (√3/4)a², so with a = 12 the area is 36√3 ≈ 62.35 cm².
+
+      When all three sides are known and no right angle is obvious, use Heron's formula: with s = (a + b + c)/2 the area is √(s(s − a)(s − b)(s − c)). For the 13, 14, 15 triangle, s = 21 and the area is √(21 × 8 × 7 × 6) = √7056 = 84 cm². This particular triangle is worth remembering because its area, 84, is a whole number, so it turns up in practice problems on inradius and circumradius.
+
+  - heading: "Similar triangles and the scaling rule"
+    body_md: |
+      Two triangles are similar if their corresponding angles are equal, which forces their corresponding sides to be in the same ratio. Think of a photograph and its enlargement: every length is multiplied by the same factor, which we call the scale factor k, while the angles do not change. The test for similarity in an exam question is usually "the angles match" or "a line is drawn parallel to a side", and the second case is common: a line parallel to one side of a triangle cuts the other two sides in the same ratio and creates a smaller triangle similar to the whole.
+
+      The key consequence, which saves more time than any other fact in this chapter, is the **scaling rule**: if lengths are multiplied by k, then areas are multiplied by k² and volumes by k³. The reason is dimensional. Area is length times length, so scaling both lengths by k scales the area by k × k, and volume has three lengths. Applied to triangles, the ratio of the areas of similar triangles equals the square of the ratio of their corresponding sides. If the areas are in the ratio 9 : 16, the sides are in the ratio √9 : √16 = 3 : 4, and a 6 cm side on the smaller triangle corresponds to 6 × 4/3 = 8 cm on the larger.
+
+      The same idea answers the many percentage-change questions in this topic. If the edge of a cube is doubled, k = 2, so the surface area becomes 4 times the original, an increase of 300%, and the volume becomes 8 times. If the radius of a circle increases by 10%, k = 1.1 and the area is multiplied by 1.21, a 21% increase. These are faster than computing both areas and comparing.
+
+      For rectangles the lengths change independently, so you multiply the two factors rather than squaring one. If the length is increased by 20% and the breadth decreased by 10%, the area is multiplied by 1.2 × 0.9 = 1.08, an 8% increase. Notice that the net change is not 20 − 10 = 10%, because percentages compound. The general two-factor rule, x% and y% change giving x + y + xy/100 percent, gives 20 − 10 − 2 = 8, consistent with the direct calculation.
+
+  - heading: "Circles: tangents, chords and angles"
+    body_md: |
+      A circle is the set of points at a fixed distance, the radius r, from a centre. Its circumference is 2πr and its area is πr². The value of π to use is normally given in the question: 22/7 when the radius is a multiple of 7, and 3.14 otherwise. If it is not given, 22/7 is the safer assumption in a paper that expects hand calculation.
+
+      A tangent is a line that touches the circle at exactly one point, and the key property is that it is perpendicular to the radius drawn to that point. This produces a right-angled triangle every time a tangent question appears. If an external point P is 13 cm from the centre O of a circle of radius 5 cm, the triangle formed by O, P and the point of contact T has a right angle at T, with OT = 5 and OP = 13 as hypotenuse. The tangent length is √(13² − 5²) = √144 = 12 cm. Two tangents drawn from the same external point are equal in length, which is another frequently tested fact.
+
+      For chords, the perpendicular from the centre to a chord bisects the chord. This gives another right-angled triangle, with the radius as hypotenuse, the distance from the centre as one side, and half the chord as the other. A chord of 16 cm at a distance of 6 cm from the centre has half-length 8, so the radius is √(6² + 8²) = 10 cm. Conversely, with r = 10 and a distance of 6, the chord is 2 × √(100 − 36) = 16 cm.
+
+      The angle theorems are best remembered as three statements. The angle subtended by an arc at the centre is twice the angle it subtends at any point on the remaining circumference, so a 100° angle at the centre means 50° at the circumference. Angles in the same segment are equal. And the angle in a semicircle is 90°, which is the special case where the arc is a half-circle (180° at the centre). A cyclic quadrilateral, one whose four vertices lie on a circle, has opposite angles adding to 180°. For arcs and sectors, the arc length is (θ/360) × 2πr and the sector area is (θ/360) × πr², where θ is the angle at the centre in degrees. The area of a ring between concentric circles of radii R and r is π(R² − r²), which for 14 and 7 with π = 22/7 is (22/7)(196 − 49) = 462 cm².
+
+  - heading: "Polygons: angle sums and regular polygons"
+    body_md: |
+      A polygon with n sides can be divided into n − 2 triangles by drawing diagonals from one vertex, so the sum of its interior angles is (n − 2) × 180°. A hexagon therefore has an interior angle sum of 4 × 180° = 720°. The sum of the exterior angles, one taken at each vertex, is always 360° regardless of n, which you can picture as walking around the polygon and making one complete turn.
+
+      A regular polygon has all sides and all angles equal, so each exterior angle is 360°/n and each interior angle is 180° − 360°/n. This one relation answers both of the standard question forms. If the exterior angle is 40°, the polygon has 360/40 = 9 sides. If the question asks for the interior angle of a regular octagon, the exterior angle is 45° and the interior angle is 135°. The exterior-angle approach is quicker than the interior-angle sum formula because it needs only one division.
+
+      The number of diagonals of an n-sided polygon is n(n − 3)/2. The reasoning is that each vertex connects to n − 3 others by a diagonal (not to itself or its two neighbours), and each diagonal is counted from both ends, hence the division by 2. A hexagon has 6 × 3 / 2 = 9 diagonals and an octagon has 8 × 5 / 2 = 20.
+
+      Among quadrilaterals, remember the area formulas as one family. A parallelogram has area base × height; a rhombus has area ½ × d₁ × d₂ where d₁ and d₂ are its diagonals (which cross at right angles); a trapezium (trapezoid) with parallel sides a and b and perpendicular distance h between them has area ½(a + b)h, so for parallel sides 12 and 20 and h = 9, the area is ½ × 32 × 9 = 144 cm². The side of a rhombus with diagonals 2p and 2q is √(p² + q²), which is the hypotenuse of the small right-angled triangle formed by half of each diagonal.
+
+  - heading: "Mensuration of solids: from first principles"
+    body_md: |
+      Mensuration is the measurement of lengths, areas and volumes. For solids we distinguish the **curved (lateral) surface area**, the area of the sides only, from the **total surface area**, which adds the flat ends. Questions often hinge on this difference, so read whether the solid is open or closed. Volume is measured in cubic units and surface area in square units; if the question mixes units such as metres and centimetres, convert before computing.
+
+      The cuboid with length l, breadth b and height h has volume lbh, total surface area 2(lb + bh + hl), and space diagonal √(l² + b² + h²). A cube of edge a is the special case with volume a³, surface area 6a², and diagonal a√3. A cuboid with edges 3, 4 and 12 has a diagonal of √(9 + 16 + 144) = 13, again a neat triple extension.
+
+      A cylinder of radius r and height h is built from a rectangle rolled up: its curved surface is a rectangle of width 2πr (the circumference) and height h, so the curved area is 2πrh, and the two circular ends add 2πr². Total surface area is therefore 2πr(h + r) and the volume is πr²h, which is simply the base area times the height. For r = 7 and h = 10 with π = 22/7, the volume is 1540 cm³, the curved area is 440 cm², and the total area is 440 + 308 = 748 cm².
+
+      A cone of base radius r, vertical height h and slant height l, where l² = r² + h², has curved surface area πrl and volume ⅓πr²h. The factor ⅓ reflects the fact that a cone is one-third of the cylinder with the same base and height, and the same one-third relation holds between a pyramid and a prism. For r = 7, h = 12 and π = 22/7, the volume is ⅓ × (22/7) × 49 × 12 = 616 cm³. A sphere of radius r has surface area 4πr² and volume ⁴⁄₃πr³; a hemisphere has curved area 2πr², total area 3πr² and volume ⅔πr³.
+
+      The most common "twist" in mensuration is recasting: a solid is melted and reshaped, and the volume stays the same. A sphere of radius 6 melted into small spheres of radius 2 yields (6³)/(2³) = 216/8 = 27 spheres, since the volume of each sphere is proportional to the cube of its radius and the factor ⁴⁄₃π cancels. The same method works for a cylinder drawn into a wire: equate volumes and solve for the new length.
+
+  - heading: "Coordinate geometry: distance, midpoint and area"
+    body_md: |
+      In the coordinate plane each point is an ordered pair (x, y). The distance between (x₁, y₁) and (x₂, y₂) is √((x₂ − x₁)² + (y₂ − y₁)²). This is nothing more than Pythagoras applied to the horizontal difference and the vertical difference, so you can reconstruct it whenever needed. For (1, 2) and (7, 10) the differences are 6 and 8, and the distance is the (6, 8, 10) triple, so 10 units. The distance of a point from the origin is √(x² + y²), so (5, 12) is 13 units away.
+
+      The midpoint of the segment joining the two points is the average of the coordinates, ((x₁ + x₂)/2, (y₁ + y₂)/2); for the example above it is (4, 6). A point dividing the segment in the ratio m : n internally has coordinates ((mx₂ + nx₁)/(m + n), (my₂ + ny₁)/(m + n)), with the ratio weights applied to the *opposite* endpoints, which is the part most people reverse.
+
+      The slope of the line through two points is m = (y₂ − y₁)/(x₂ − x₁), which measures the rise per unit of run. Parallel lines have equal slopes; perpendicular lines have slopes whose product is −1. The equation of a line with slope m and y-intercept c is y = mx + c, and the line through (x₁, y₁) with slope m is y − y₁ = m(x − x₁). Three points are collinear exactly when the slopes between successive pairs are equal.
+
+      The area of a triangle with vertices (x₁, y₁), (x₂, y₂), (x₃, y₃) is ½ |x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)|. For the right-angled triangle with vertices (0, 0), (6, 0) and (0, 8), the formula gives ½ × |0 + 6 × 8 + 0| = 24, which agrees with ½ × 6 × 8. When one side is along an axis, the base-height method is quicker, so reserve the determinant formula for general positions.
+
+  - heading: "Typical exam patterns and how to attack each"
+    body_md: |
+      A **tangent-length or chord-distance** question has a right angle hidden in it; draw the radius and apply Pythagoras, looking for a standard triple. A **similar-triangles area-ratio** question is solved by taking the square root of the ratio to get the side ratio; do not apply the ratio of areas to the sides directly. A **percentage-change-in-area or volume** question is answered by the multiplier method: write each change as a factor (1.2, 0.9, 2), apply the right power, and read off the change. A **polygon** question is settled by the exterior angle, 360/n. A **cone, cylinder or sphere** question is a formula substitution; take care to distinguish height from slant height, and to check whether the solid is open or closed.
+
+      With the percentage questions in particular, avoid computing absolute areas unless you must. If a rectangle is 20 by 15, finding both areas takes longer than noting that the multiplier is 1.08. The same applies to questions about doubling the edge, tripling the radius, or halving the height: write the multiplier and finish.
+
+      Units are a quiet source of lost marks. When the dimensions are given in different units, for example a tank of 2 m × 1.5 m × 80 cm, convert to one unit first. For capacity questions, remember that 1 m³ = 1000 litres and 1 cm³ = 1 mL. For π, use 22/7 whenever a radius or diameter is a multiple of 7, because the 7 cancels and the arithmetic collapses. Finally, estimate before you finish: if the options differ by large factors, a rough calculation with π ≈ 3 eliminates the wrong ones, so you do not need exact arithmetic to pick the right option.
+
+  - heading: "If you remember only five things"
+    body_md: |
+      First, angles of a triangle add to 180°, the exterior angles of any polygon add to 360°, and a regular n-gon has an exterior angle of 360/n. Second, whenever a right angle appears (a tangent, a perpendicular from the centre to a chord, a height in an isosceles triangle), use Pythagoras and watch for the triples 3-4-5, 5-12-13, 8-15-17 and 7-24-25. Third, lengths scale by k, areas by k² and volumes by k³; for two percentage changes in a rectangle, multiply the two factors. Fourth, keep a clean list of formulas: πr² and 2πr; ½bh; ½(a + b)h; πr²h and 2πrh; ⅓πr²h and πrl; ⁴⁄₃πr³ and 4πr². Fifth, in coordinate geometry the distance formula is Pythagoras, the midpoint is an average, and the section formula uses weights on opposite ends. If you can reproduce these on a blank sheet, most of the section's geometry is already in your pocket.
+formulas:
+  - name: Circle
+    formula: "C = 2πr;  A = πr²;  arc = (θ/360)·2πr;  sector = (θ/360)·πr²"
+    note: "Ring area between radii R and r is π(R² − r²); tangent length from a point at distance d is √(d² − r²)."
+  - name: Triangle
+    formula: "A = ½·b·h;  equilateral A = (√3/4)a²;  Heron A = √(s(s−a)(s−b)(s−c))"
+    note: "Right triangle: c² = a² + b². Similar triangles: area ratio = (side ratio)²."
+  - name: Polygon angles
+    formula: "interior sum = (n−2)·180°;  regular exterior = 360°/n;  diagonals = n(n−3)/2"
+    note: "Exterior angles always sum to 360° whatever n is."
+  - name: Cylinder
+    formula: "V = πr²h;  curved = 2πrh;  total = 2πr(r + h)"
+    note: "Open at one end: subtract one πr² from the total."
+  - name: Cone
+    formula: "V = ⅓πr²h;  curved = πrl;  l = √(r² + h²);  total = πr(r + l)"
+    note: "A cone is one-third of the cylinder on the same base and height."
+  - name: Sphere and hemisphere
+    formula: "V = ⁴⁄₃πr³;  S = 4πr²;  hemisphere V = ⅔πr³, curved = 2πr², total = 3πr²"
+    note: "When a solid is melted and recast, equate volumes."
+  - name: Cuboid and cube
+    formula: "V = lbh;  S = 2(lb + bh + hl);  diagonal = √(l² + b² + h²);  cube V = a³, S = 6a², diagonal = a√3"
+    note: "Four walls of a room (no floor or ceiling): 2h(l + b)."
+  - name: Trapezium and rhombus
+    formula: "trapezium A = ½(a + b)h;  rhombus A = ½·d₁·d₂"
+    note: "Rhombus side = √((d₁/2)² + (d₂/2)²)."
+  - name: Coordinate geometry
+    formula: "d = √((x₂−x₁)² + (y₂−y₁)²);  midpoint = ((x₁+x₂)/2, (y₁+y₂)/2);  slope = Δy/Δx"
+    note: "Triangle area = ½|x₁(y₂−y₃) + x₂(y₃−y₁) + x₃(y₁−y₂)|."
+shortcuts:
+  - "If lengths scale by k, area scales by k² and volume by k³; write the multiplier instead of computing both quantities."
+  - "For two percentage changes x% and y% on a rectangle's sides, the area change is x + y + xy/100 percent."
+  - "Memorise the triples 3-4-5, 5-12-13, 8-15-17, 7-24-25 and their multiples; tangent and chord questions often use them."
+  - "Polygon questions: use the exterior angle 360/n, it needs a single division."
+  - "Use π = 22/7 when a radius is a multiple of 7; the sevens cancel."
+  - "Melted-and-recast problems: equate volumes, and cancel common factors like ⁴⁄₃π before computing."
+worked_examples:
+  - problem: "A triangle has sides 13 cm, 14 cm and 15 cm. Find its area, its inradius and its circumradius."
+    solution_md: |
+      The semi-perimeter is s = (13 + 14 + 15)/2 = 21. By Heron's formula, A = √(21 × 8 × 7 × 6) = √7056 = **84 cm²**.
+
+      The inradius is r = A/s = 84/21 = **4 cm**, because the area equals the semi-perimeter times the inradius (split the triangle into three triangles with the incircle centre as common apex).
+
+      The circumradius is R = abc/(4A) = (13 × 14 × 15)/(4 × 84) = 2730/336 = **8.125 cm**.
+  - problem: "A chord of length 16 cm is drawn at a distance of 6 cm from the centre of a circle. Find the radius and the area of the circle (π = 3.14)."
+    solution_md: |
+      The perpendicular from the centre bisects the chord, so half the chord is 8 cm. The radius is the hypotenuse of a right triangle with sides 6 and 8, so r = √(36 + 64) = **10 cm** (the 6-8-10 triple).
+
+      The area is πr² = 3.14 × 100 = **314 cm²**.
+  - problem: "A closed cylinder has radius 7 cm and height 10 cm. Find its volume, curved surface area and total surface area (π = 22/7)."
+    solution_md: |
+      Volume = πr²h = (22/7) × 49 × 10 = 22 × 7 × 10 = **1540 cm³**.
+
+      Curved surface area = 2πrh = 2 × (22/7) × 7 × 10 = **440 cm²**.
+
+      The two circular ends have area 2πr² = 2 × (22/7) × 49 = 308 cm². Total = 440 + 308 = **748 cm²**.
+  - problem: "A solid sphere of radius 6 cm is melted and recast into small spheres of radius 2 cm. How many small spheres are made?"
+    solution_md: |
+      Volume is conserved. The volume of a sphere is ⁴⁄₃πr³, so the number of small spheres is (6³)/(2³) = 216/8 = **27**.
+
+      No π is needed, because the factor ⁴⁄₃π appears on both sides and cancels. The cube of the radius ratio, 3³ = 27, is the same as the k³ rule.
+  - problem: "The radius of a circle is increased by 10%, and the length of a rectangle is increased by 20% while its breadth is reduced by 10%. Find the percentage change in the area of each."
+    solution_md: |
+      Circle: area scales with the square of the radius, so the multiplier is 1.1² = 1.21, an increase of **21%**.
+
+      Rectangle: the length and breadth change independently, so the multiplier is 1.2 × 0.9 = 1.08, an increase of **8%**.
+
+      The two cases are contrasted deliberately: in the circle, one length changes and is squared; in the rectangle two different lengths change and the factors are multiplied.
+  - problem: "Find the distance between A(1, 2) and B(7, 10), the midpoint of AB, and the area of the triangle formed by O(0, 0), P(6, 0) and Q(0, 8)."
+    solution_md: |
+      Differences: Δx = 6 and Δy = 8. Distance = √(36 + 64) = **10 units**.
+
+      Midpoint = ((1 + 7)/2, (2 + 10)/2) = **(4, 6)**.
+
+      For triangle OPQ the right angle is at the origin, with legs 6 and 8 along the axes, so the area is ½ × 6 × 8 = **24 square units**. The hypotenuse PQ is 10, the same 6-8-10 triple.
+traps:
+  - "Using the slant height in place of the vertical height in the cone volume ⅓πr²h, which overstates the volume because l is always greater than h."
+  - "Applying the area ratio directly to the sides of similar triangles; the side ratio is the square root of the area ratio."
+  - "Adding percentage changes (+20% and −10% giving +10%) instead of multiplying the factors (1.2 × 0.9 = 1.08)."
+  - "Mixing units, such as metres with centimetres, which scales the answer by 100 or 10,000 and lands on a distractor."
+  - "Forgetting the two circular ends in a total surface area, or including them for an open vessel where they do not exist."
+  - "Computing the interior angle of a regular polygon with the wrong formula; the exterior angle 360/n is the reliable starting point."
+  - "Taking the angle at the circumference as equal to the angle at the centre, when the centre angle is twice as large."
+  - "Reversing the weights in the section formula, so that the m : n ratio is applied to the nearer endpoint instead of the opposite one."
+high_yield:
+  - "Tangent length from an external point and chord-to-centre distance, solved with Pythagoras."
+  - "Area ratio of similar triangles and the resulting side ratio."
+  - "Percentage change in area when length and breadth change, and when an edge or radius is scaled."
+  - "Area of an isosceles or equilateral triangle, and Heron's formula."
+  - "Exterior angle of a regular polygon and the number of sides."
+  - "Volume and surface area of a cone, cylinder, sphere, and recasting problems."
+  - "Distance, midpoint and area of a triangle from coordinates."
+quiz_ids: [A-q_geom-001, A-q_geom-002, A-q_geom-003, A-q_geom-004, A-q_geom-005, A-q_geom-006, A-q_geom-007, A-q_geom-008, A-q_geom-009, A-q_geom-011, A-q_geom-012, A-q_geom-013]

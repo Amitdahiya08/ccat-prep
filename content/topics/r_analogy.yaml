@@ -1,0 +1,150 @@
+id: r_analogy
+title: Analogy
+section: A
+group: Reasoning
+summary: "An analogy asks you to find the exact relationship inside one pair and rebuild it with a new word, letter group or number. This chapter teaches the sentence method, the standard families of word relations, and a tested routine for letter-shift and number-rule analogies."
+est_minutes: 42
+concepts:
+  - heading: Why analogies matter and how C-CAT tests them
+    body_md: |
+      An analogy question gives you a complete pair, then a half pair, and asks you to complete it so that the two pairs have the same relationship. It is written as A : B :: C : ?, and read "A is to B as C is to what?". The questions are short, the answer options are short, and a well-prepared candidate can answer one in under twenty seconds, which makes analogies one of the cheapest sources of marks in the reasoning part of Section A.
+
+      The questions come in three costumes. The first is the **word analogy**, such as Pen : Write :: Knife : ?, where the relation is about meaning. The second is the **letter analogy**, such as CAT : ECV :: DOG : ?, where the relation is a rule acting on alphabet positions. The third is the **number analogy**, such as 5 : 30 :: 7 : ?, where the relation is an arithmetic rule. The same logical idea runs underneath all three: find the rule that turns the first member of the pair into the second, then apply that rule to the third item.
+
+      After reading this chapter you should be able to state any word relation as one precise sentence, run through the standard list of relation types, solve a letter analogy by writing positions, and test the usual number rules in a fixed order. You should also know the traps that exam setters build into the wrong options, because the distractors in an analogy question are never random: each is the answer to a slightly different relation.
+  - heading: The sentence method
+    body_md: |
+      The central technique is to turn the first pair into a sentence that names the relation, and then reuse the sentence unchanged with the third word. Suppose the pair is Pen : Write. A weak sentence is "a pen and writing go together", because that sentence also fits "pen : ink" and "pen : paper". A strong sentence is "a pen is the tool used to write". Now carry it over: "a knife is the tool used to ...", and the answer that completes it is Cut.
+
+      Working from the sentence has two benefits. It forces you to commit to a precise relation before the options tempt you with attractive but wrong words, and it gives you a test for the options. For each option, ask whether the completed sentence is true in the same sense as the original. In Doctor : Hospital :: Teacher : ?, the sentence "a doctor works in a hospital" becomes "a teacher works in a school", and School passes while Student, Book and Chalk fail.
+
+      Say the sentence aloud, or silently in full words, before you look at the options. A candidate who looks at the options first is already half persuaded by the nearest meaning. If two options still seem to fit, your sentence is too loose, and the next sections explain how to tighten it. Finally, always check the direction: the relation must run the same way in both pairs. A : B must match C : D, never D : C, and this is the commonest trap in the word analogies.
+  - heading: The standard families of word relations
+    body_md: |
+      Although the vocabulary changes from question to question, the relations that exam setters use come from a short, stable list. If you learn the list, you will recognise the type of a new question within a second, and the type tells you what kind of sentence to build.
+
+      The first family is **tool and function**: Pen : Write, Knife : Cut, Spade : Dig. The second is **worker and workplace**: Doctor : Hospital, Teacher : School, Actor : Stage. Third comes **creator and creation**: Author : Book, Sculptor : Statue, Architect : Building. Fourth is **creature and home**: Bird : Nest, Bee : Hive, Lion : Den.
+
+      The fifth family is **instrument and quantity measured**: Barometer : Pressure, Thermometer : Temperature, Ammeter : Current. The sixth is **part and whole, or unit and larger unit**: Day : Week, Month : Year, Page : Book. Seventh is the **young one of an animal**: Cow : Calf, Horse : Foal, Dog : Puppy. Eighth is **cause and effect or source and product**: Seed : Plant, Egg : Bird, Sun : Light, Fire : Smoke.
+
+      Ninth comes **synonym and antonym**: Tall : Short, Thick : Thin, Brave : Coward. Here the question usually shows an antonym pair, and the answer must also be an antonym; do not choose a synonym just because it is a familiar word. Finally, **computer pairs** are common in a computer-admission paper: Keyboard : Input, Monitor : Output, RAM : Volatile, ROM : Non-volatile, Compiler : Translate. Recognise these as ordinary relations (device and role, memory and property) and handle them with the same sentence method.
+  - heading: Making the relation precise
+    body_md: |
+      The most frequent reason to pick a wrong option is a relation that was stated too loosely. Words are connected in many ways, and the exam deliberately offers options connected to the third word in a different way from the one the first pair uses. For example, in Author : Book :: Sculptor : ?, the options might be Marble, Chisel, Statue and Museum. Every one is connected to a sculptor. Only the option with the same relation, creator to the thing created, works, so the answer is Statue. Marble is a material, Chisel is a tool and Museum is a place.
+
+      To tighten a relation, ask three questions of the first pair. What kind of thing is each word (a person, a tool, a place, a quantity)? What is the exact link (does, uses, lives in, measures, grows into)? And in which direction does it run? Then make the same type of word appear in the same slot of the second pair. If the first slot of the pair is a worker, the third word is a worker; if the second slot of the first pair is a place, the answer must be a place.
+
+      Pay special attention to **degree and category**. In Bird : Nest, the nest is the home built by the creature, so Bee : Hive fits, but Bee : Honey does not, since honey is a product. In Day : Week, the day is a smaller unit that makes up the bigger one, so Month : Year is correct and Month : Day is reversed. When the options include both a correct word and its reverse, direction is what is being tested.
+  - heading: Letter analogies
+    body_md: |
+      In a letter analogy such as CAT : ECV :: DOG : ?, the meaning of the words is irrelevant; the relation is a rule acting on each letter. Convert the first group and its partner to positions: C, A, T are 3, 1, 20 and E, C, V are 5, 3, 22. Each letter moved forward by 2, so apply +2 to DOG: D = 4 goes to 6 (F), O = 15 goes to 17 (Q), G = 7 goes to 9 (I). The answer is FQI.
+
+      The same approach handles other uniform shifts. In ACE : BDF every letter moves forward by 1, so GIK : ? is HJL. If the shifts differ from letter to letter, look for a pattern in the shifts themselves, such as +1, +2, +3 or alternating +2, -1. The test is to compute the shift for each letter of the first pair and see whether it is constant, alternates or grows.
+
+      Another frequent kind uses **opposite letters**. In AD : ZW the first letter A (position 1) became Z (position 26), and D (4) became W (23). In each case the two positions add to 27, which means each letter was replaced by its mirror in the alphabet. The opposite of a letter at position p is at 27 minus p. For BE : ?, the opposite of B (2) is position 25, which is Y, and the opposite of E (5) is position 22, which is V, so the answer is YV.
+
+      Beware of the temptation to compare only the first letter. A check of one letter pair can match more than one rule, so confirm the rule on the second and third letters before committing.
+  - heading: Number analogies
+    body_md: |
+      A number analogy gives you a pair of numbers, for example 5 : 30, and asks you to find the number that bears the same relation to a new one. The relation is an arithmetic rule, usually simple, and you find it by testing the common rules in a fixed order. Test whether the second number is the **square** (n squared), the **cube** (n cubed) or **n times (n + 1)** of the first. Then test the shifted forms: n squared minus 1, n cubed minus 1, 2n + 1.
+
+      Apply this to 5 : 30. Square is 25, which is not 30. Cube is 125, which is not 30. But 5 x 6 = 30, so the rule is n(n + 1), and 7 : ? is 7 x 8 = 56. Apply it to 8 : 64: the square matches (8 x 8), so 9 : ? is 81. Apply it to 6 : 215: the cube of 6 is 216, and 215 is one less, so the rule is n cubed minus 1, and for 7 it is 343 - 1 = 342. Apply it to 7 : 48: the square is 49 and 48 is one less, so the rule is n squared minus 1, and 8 : 63.
+
+      Some analogies have a linear rule. In 6 : 13, the rule 2n + 1 gives 13, so for 9 it gives 19. The risk with linear rules is that a single pair can fit more than one: 3 : 7 fits both 2n + 1 and n squared minus 2. If a second example is given it must settle the matter, and you should always test your rule against every example the question gives, since a rule that fits the first pair but breaks the second is wrong.
+  - heading: How wrong options are built
+    body_md: |
+      It helps to think like the person who writes the options. A good analogy question has one correct option and three **plausible wrong ones**, each built from a mistake you might make. Knowing these patterns lets you eliminate quickly.
+
+      In a word analogy the wrong options are typically: a word that is **associated** with the third word but is not in the same relation (Bee : Honey instead of Hive), a word that **reverses** the relation, a word from the **same category** as the second word of the first pair but unrelated to the third word, and a **generally related** word chosen only because it commonly appears next to the third word.
+
+      In a letter analogy, the wrong options are the results of **partial application**: the rule applied to only some of the letters, the shift applied in the wrong direction, a shift with no wrap-around or a mirror computed with 26 minus p instead of 27 minus p. In a number analogy, the wrong options come from a **neighbouring rule**: n squared instead of n squared minus 1, or n(n + 1) when the rule is n(n - 1).
+
+      Therefore, once you have computed your answer, look at how the other options differ from it. If you see your answer plus or minus one, or your answer with a letter changed, you are looking at the typical distractors, and the structure of the options gives you a little extra confidence that your rule is the intended one.
+  - heading: Computer-flavoured analogies
+    body_md: |
+      A paper for a computing course is likely to include analogies built from the subject itself. They are not harder than ordinary analogies; they only draw on vocabulary you already study. You may see device and role (Keyboard : Input, Monitor : Output, Printer : Output), memory and property (RAM : Volatile, ROM : Non-volatile) and software and purpose (Compiler : Translate, Operating system : Manage resources).
+
+      The method is unchanged. Take RAM : Volatile. The sentence is "RAM is memory whose contents are lost when power is off", so for ROM the property is the opposite: contents are retained, so ROM is non-volatile. This particular question contains a subtle trap: the relation is not "type of memory : another type of memory", but "memory : its volatility", and the answer is the property, not another memory name.
+
+      For Keyboard : Input :: Monitor : ?, the keyboard is a device whose job is to send data into the computer, and a monitor is a device whose job is to show data coming out, so the answer is Output. Prepare a short list of such pairs from your Computer Fundamentals study, as they are quick marks.
+  - heading: A one-minute attack plan
+    body_md: |
+      Begin by deciding which of the three costumes you are facing: words, letters or numbers. For words, state the first pair as a precise sentence, naming the type of each word and the direction of the link, then rebuild the sentence with the third word and test each option. For letters, write positions under both words and compute the shift for each letter; look for a constant shift, a growing shift, an alternating shift or a mirror (sum 27), then apply it. For numbers, test square, cube, n(n + 1), then the minus-one and plus-one forms, then linear rules, and verify against any second example.
+
+      If you have verified a rule and it gives one answer that is in the options, mark it and move on, since further doubt costs time. If two options still fit, return to the sentence and make it more specific by adding the function, place or material; the second option will almost always fail the more precise test. If you cannot find any rule in about 40 seconds, skip and come back, since a penalty of -1 for a wrong guess makes blind guessing on a four-option question unprofitable unless you can eliminate at least two options.
+  - heading: If you remember only five things
+    body_md: |
+      First, always turn a word pair into one precise sentence and reuse it; say what kind of word fills each slot and which way the relation runs. Second, know the standard families: tool and function, worker and workplace, creator and creation, creature and home, instrument and quantity, part and whole, young one, synonym and antonym, and computer pairs.
+
+      Third, for letter analogies write the positions and find the shift for each letter, remembering that opposite letters add to 27 and that you must confirm the rule on more than one letter. Fourth, for number analogies test squares, cubes and n(n + 1) first, then the minus-one forms, and check every example given. Fifth, expect the wrong options to be near misses of your rule (reversed, partially applied or one off), and use that knowledge to confirm that your rule is the intended one.
+formulas:
+  - name: Opposite letter
+    formula: "27 - p"
+    note: "Used in AD : ZW style questions. A (1) <-> Z (26), D (4) <-> W (23)."
+  - name: Letter shift
+    formula: "new position = old position + k (mod 26)"
+    note: "Compute k for each letter of the first pair; apply the same k to the third group."
+  - name: Common number relations
+    formula: "n^2, n^3, n(n+1), n^2 - 1, n^3 - 1, 2n + 1"
+    note: "Test them in this order on the first pair, then confirm on any second example given."
+  - name: Worked values of the common rules
+    formula: "7 -> 49 (n^2), 343 (n^3), 56 (n(n+1)), 48 (n^2 - 1), 342 (n^3 - 1)"
+    note: "A quick table to compare against the second number of a pair."
+shortcuts:
+  - "Say the relation aloud as a full sentence before looking at the options."
+  - "State the kind of word in each slot (person, tool, place, quantity); the answer must be the same kind."
+  - "If two options fit, make the relation more specific (function, place, material, direction)."
+  - "For letter analogies, compute the shift on the first letter, then verify on the others before choosing."
+  - "For number analogies, test squares and cubes first, then n(n+1), then the minus-one forms."
+  - "Check the direction of the pair: A : B must match C : D, never D : C."
+worked_examples:
+  - problem: "Pen : Write :: Knife : ?   (Options: Sharp, Cut, Steel, Kitchen)"
+    solution_md: |
+      State the first pair as a sentence: a pen is the tool used to write. Rebuild: a knife is the tool used to ... The function of a knife is to **cut**.
+
+      Test the others with the same sentence. "Sharp" is a property, not a function, "steel" is a material and "kitchen" is a place. Only Cut completes the sentence in the same sense.
+  - problem: "Author : Book :: Sculptor : ?   (Options: Marble, Chisel, Statue, Museum)"
+    solution_md: |
+      The first pair is creator and creation: an author makes a book. The third word is a creator, so the answer is the thing a sculptor makes: **Statue**.
+
+      Each distractor is tied to a sculptor in a different way: Marble is the material, Chisel is the tool and Museum is where work is displayed. None is the creation.
+  - problem: "CAT : ECV :: DOG : ?"
+    solution_md: |
+      Positions: C 3, A 1, T 20 become E 5, C 3, V 22. The shifts are +2, +2, +2, so every letter moves two forward.
+
+      Apply it: D (4) becomes 6 = F, O (15) becomes 17 = Q, G (7) becomes 9 = I. Answer: **FQI**.
+  - problem: "AD : ZW :: BE : ?"
+    solution_md: |
+      A (1) became Z (26) and D (4) became W (23). In each case the two positions add to 27, so the rule is mirror (opposite letter).
+
+      For B (2) the opposite is 27 - 2 = 25 = Y. For E (5) the opposite is 27 - 5 = 22 = V. Answer: **YV**.
+
+      If you used 26 - p you would get the wrong letters, an error that the exam setter plants as a distractor.
+  - problem: "5 : 30 :: 7 : ?"
+    solution_md: |
+      Test the rules on 5 : 30. The square is 25 and the cube is 125, so neither works. But 5 x 6 = 30, so the rule is n x (n + 1).
+
+      For 7: 7 x 8 = **56**.
+
+      A related question, 6 : 215 :: 7 : ?, uses n cubed minus 1: 6 cubed is 216 and 216 - 1 = 215, so for 7 it is 343 - 1 = 342.
+  - problem: "6 : 13 :: 9 : ?   and also   3 : 7 :: 4 : ?"
+    solution_md: |
+      For 6 : 13 the rule 2n + 1 fits (2 x 6 + 1 = 13). For 9: 2 x 9 + 1 = **19**.
+
+      In 3 : 7 the pair alone is ambiguous: 2n + 1 gives 7, and n squared - 2 also gives 7. With the target 4 : ?, the first rule gives 9 and the second gives 14, so a single pair is not enough. This is why a well-set question either gives a second example or uses a rule that is the only simple one that fits.
+traps:
+  - "Choosing a word that is merely related to the third word instead of one in the same relation, such as Bee : Honey for a Bird : Nest pair, because honey is a product and not a home."
+  - "Reversing the order of the relation, such as Month : Day for Day : Week, which makes the answer a smaller unit instead of a larger one."
+  - "Using a number rule that fits the first pair but breaks on a second example given in the question, since several simple rules fit one pair."
+  - "Forgetting that opposite letters add to 27, not 26, which makes every mirror letter one step off."
+  - "Checking only the first letter of a letter analogy, so that one rule is confused with another that gives the same first letter."
+  - "Ignoring the type of word in each slot, for example answering with a tool when the first pair asks for a place."
+  - "Treating a property question like RAM : Volatile as a pair of memory names and choosing another memory type instead of the property."
+  - "Failing to wrap around at Z when the shifted position goes above 26."
+high_yield:
+  - "Tool and function, worker and workplace, creator and creation word pairs."
+  - "Letter-shift analogies like CAT : ECV and GIK : HJL."
+  - "Mirror (opposite letter) analogies such as AD : ZW."
+  - "Number analogies based on squares, cubes, n(n+1) and n squared minus 1."
+  - "Computer-themed pairs such as RAM : Volatile and Keyboard : Input."
+quiz_ids: [A-r_analogy-001, A-r_analogy-002, A-r_analogy-003, A-r_analogy-005, A-r_analogy-007, A-r_analogy-008, A-r_analogy-009, A-r_analogy-013, A-r_analogy-014, A-r_analogy-501]

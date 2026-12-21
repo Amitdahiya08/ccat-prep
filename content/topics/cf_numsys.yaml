@@ -1,0 +1,184 @@
+id: cf_numsys
+title: Number Systems & Codes
+section: B
+group: Computer Fundamentals
+summary: How computers write numbers and characters - base conversions, signed representation and 2's complement arithmetic, BCD, excess-3, Gray, ASCII and parity, and the Boolean algebra and gates that sit underneath. Every method is built from first principles and then drilled on exam-style cases.
+est_minutes: 54
+concepts:
+  - heading: Why this matters and how C-CAT tests it
+    body_md: |
+      Number systems are the arithmetic of the machine. A computer stores everything - integers, letters, pictures - as patterns of bits, and the questions in this topic check whether you can move comfortably between the human way of writing numbers (decimal) and the machine way (binary, with octal and hexadecimal as shorthand). The paper rarely asks for theory. It asks for a conversion, a complement, a binary addition, the Gray code of a pattern, the ASCII value of a letter, or the simplification of a small Boolean expression.
+
+      Every one of these is a mechanical procedure, and the marks go to whoever has drilled the procedure until it is automatic. The aim of this chapter is to make each procedure feel obvious, by showing why it works, so that you can rebuild it if your memory blanks in the exam. A candidate who knows *why* repeated division by 2 gives the binary digits will never forget whether to read the remainders up or down.
+
+      After reading you should be able to do the following in under a minute each: convert any number between bases 2, 8, 10 and 16; write the 2's complement of a negative number in a given width; add and subtract in 2's complement and detect overflow; produce BCD, excess-3 and Gray codes; quote ASCII values for letters and digits; compute parity; and simplify a Boolean expression using a handful of identities. The chapter ends with the typical question patterns and a quick attack for each.
+
+      One habit helps throughout: always write the bit positions or the place values above the digits while working. Most errors in this topic are slips in alignment, not misunderstandings.
+  - heading: Positional notation and conversion to decimal
+    body_md: |
+      We write 345 meaning 3 hundreds, 4 tens and 5 units: each digit is multiplied by a power of ten that depends on its position. That is **positional notation**, and the number 10 is the **base** (or radix). The same idea works with any base b. A digit in position k, counting from 0 at the right, is worth digit x b^k. Binary has base 2 and digits 0 and 1; octal has base 8 and digits 0 to 7; hexadecimal has base 16 and digits 0 to 9 followed by A=10, B=11, C=12, D=13, E=14, F=15.
+
+      To convert *to* decimal you simply add up digit x place value. For binary 101101 the place values from the right are 1, 2, 4, 8, 16, 32, so the value is 32 + 0 + 8 + 4 + 0 + 1 = 45. For hexadecimal 2D the value is 2 x 16 + 13 = 45; for octal 55 it is 5 x 8 + 5 = 45. The same quantity, three spellings.
+
+      The same method answers "in which base is 29 written as 41?". The digits mean 4 x b + 1, and this must equal 29, so 4b = 28 and b = 7. And "the largest 3-digit hexadecimal number" is FFF, which is 15 x 256 + 15 x 16 + 15 = 4095, one less than 16^3 = 4096. In general, the largest n-digit number in base b is b^n - 1, which is why 8 bits hold values up to 255.
+
+      A short list of powers of two is worth memorising, because it makes every conversion faster: 2^0=1, 2^1=2, 2^2=4, 2^3=8, 2^4=16, 2^5=32, 2^6=64, 2^7=128, 2^8=256, 2^9=512, 2^10=1024, and 2^16=65,536. When you see a binary number you can read it as a sum of those weights directly.
+  - heading: Converting from decimal and between binary, octal and hexadecimal
+    body_md: |
+      To convert a decimal integer *to* base b, divide repeatedly by b and collect the remainders. Each division strips off the lowest-order digit (the units digit in base b), so the **first remainder is the least significant digit** and the last remainder is the most significant. That is why you read the remainders from bottom to top. For 45 in binary: 45/2 = 22 r 1; 22/2 = 11 r 0; 11/2 = 5 r 1; 5/2 = 2 r 1; 2/2 = 1 r 0; 1/2 = 0 r 1. Reading upward: 101101. An alternative that is faster for small numbers is to subtract weights: 45 = 32 + 8 + 4 + 1, so put 1s at the 32, 8, 4 and 1 positions: 101101.
+
+      Binary, octal and hexadecimal are related because 8 = 2^3 and 16 = 2^4. One octal digit is exactly three bits and one hex digit is exactly four bits. To go from binary to hex, group the bits in fours **starting from the right**, pad the left group with zeros, and replace each group by its hex digit. For 101101 you get 0010 1101, which is 2 and D, so 2D. For 156 the binary is 10011100, which groups as 1001 1100 = 9C. Going the other way, expand each hex digit to four bits, keeping the leading zeros inside the number: hex A5 becomes 1010 0101.
+
+      Octal works the same with groups of three. Binary 1011011 grouped from the right is 1 011 011, padded as 001 011 011, which is 1, 3, 3: octal 133. To go from hex to octal (or the reverse) pass through binary.
+
+      ```
+      Binary  :  1 0 1 1 0 1 1
+      Group 3 :  001 | 011 | 011      ->  octal 1 3 3
+      Group 4 :  0101 | 1011          ->  hex   5 B
+      ```
+
+      **Fractions.** The place values to the right of the binary point are 1/2, 1/4, 1/8 and so on. To convert a decimal fraction to binary, multiply by 2 repeatedly and collect the integer parts from top to bottom. For 0.625: 0.625 x 2 = 1.25 (digit 1), 0.25 x 2 = 0.5 (digit 0), 0.5 x 2 = 1.0 (digit 1), so 0.625 = 0.101 in binary. Note the direction: for the *integer* part you read remainders bottom-up, for the *fraction* part you read the integer parts top-down. To convert back, 1101.101 is 8 + 4 + 0 + 1 + 1/2 + 0 + 1/8 = 13.625.
+  - heading: Binary arithmetic
+    body_md: |
+      Binary addition follows the same carrying idea as decimal but with only two digits. The four basic facts are 0+0=0, 0+1=1, 1+0=1, and 1+1=10 (write 0, carry 1). With a carry coming in, 1+1+1=11 (write 1, carry 1). Work from the right, column by column, and write the carry above the next column. To add 1110 (14) and 1011 (11): the rightmost column 0+1=1; the next 1+1=0 carry 1; the next 1+0+1=0 carry 1; the next 1+1+1=1 carry 1; the carry spills into a new leftmost digit. The result is 11001, which is 25. Always check by converting: 14 + 11 = 25.
+
+      Binary subtraction can be done by borrowing, but computers (and quick exam solutions) prefer **subtraction by complement**: to compute A - B, add the 2's complement of B to A and discard the final carry. The reason is that in an n-bit register, the 2's complement of B is 2^n - B, so A + (2^n - B) = 2^n + (A - B), and the 2^n is exactly the carry that falls off the end. With 4 bits and unsigned numbers, 13 - 6: 13 = 1101, 6 = 0110, invert 6 to 1001 and add 1 to get 1010 (this is 16 - 6 = 10). Add: 1101 + 1010 = 10111; drop the carry to get 0111 = 7, which is 13 - 6.
+
+      For hex and octal addition, add in decimal inside each column and carry by the base. In hex, 2F + 3A: F + A = 15 + 10 = 25 = 16 + 9, so write 9 carry 1; 2 + 3 + 1 = 6; the result is 69 in hex (which is 47 + 58 = 105 = 0x69, a good check).
+
+      The logical operations AND, OR and XOR work bit by bit with no carries: 1100 AND 1010 = 1000; 1100 OR 1010 = 1110; 1100 XOR 1010 = 0110. These appear in questions that mix number systems with bitwise operations.
+  - heading: Signed numbers and 2's complement
+    body_md: |
+      A computer has no minus sign, so negative numbers need an encoding in a fixed number of bits. There are three classical schemes, and the exam wants to know how they differ.
+
+      In **sign-magnitude**, the leftmost bit is the sign (0 positive, 1 negative) and the remaining bits hold the magnitude. In **1's complement**, a negative number is obtained by inverting every bit of the positive one. Both of these have a flaw: they have *two zeros* (+0 and -0), which wastes a pattern and complicates comparisons. In **2's complement**, you invert all the bits and add 1. This has a single zero and makes subtraction the same hardware as addition, so it is what real machines use.
+
+      The rule to remember: to find the 8-bit 2's complement of -37, write +37 = 00100101, invert to 11011010, add 1 to get **11011011**. A check that always works: the pattern for -x in n bits is 2^n - x as an unsigned number, here 256 - 37 = 219 = 11011011. A quick manual shortcut: scan from the right, copy bits up to and including the first 1, and then invert all the bits to the left of it. For 00100101 the first 1 from the right is the last bit itself, so copy it and invert the rest, giving 11011011 again.
+
+      The range of n-bit 2's complement is **-2^(n-1) to 2^(n-1) - 1**. For 8 bits that is -128 to +127; the asymmetry arises because zero uses one of the non-negative patterns. The all-ones pattern is always -1 (11111111 for 8 bits), and 10000000 is the most negative number, -128. For sign-magnitude or 1's complement the range is symmetric, -(2^(n-1) - 1) to +(2^(n-1) - 1). The 2's complement of zero is zero again, in the same n bits.
+
+      To read a 2's complement pattern, look at the leftmost bit. If it is 0, read it normally. If it is 1, the number is negative: take its 2's complement to find the magnitude. For 11011011: invert to 00100100, add 1 to get 00100101 = 37, so the value is -37.
+  - heading: Overflow in signed addition
+    body_md: |
+      When two numbers are added, the true sum may be too large for the available bits. In unsigned arithmetic this shows up as a carry out of the leftmost bit. In signed arithmetic the carry is not the right indicator; instead we say **overflow** has occurred when the operands have the *same sign* but the result has the *opposite sign*. (Adding numbers of opposite signs can never overflow.)
+
+      Here is an example in 4-bit 2's complement, where the range is -8 to +7. Add 0111 (+7) and 0011 (+3). The binary sum is 1010. As a signed number that pattern is negative: invert to 0101, add 1 to get 0110 = 6, so the pattern means -6. Two positive numbers produced a negative result, so overflow occurred; the real answer, +10, does not fit in 4 bits. The same thing happens when adding two large negatives and getting a positive.
+
+      A convenient hardware test is that overflow happens when the carry into the sign bit differs from the carry out of it. For the example above, the carry into the sign bit is 1 (from 1+1 in bit 2) but the carry out is 0, so they differ.
+
+      Questions on this theme typically give two small numbers and a width, ask for the sum, and offer both the numerically correct answer and the wrapped-around value as options. The trap is to choose +10 when the register can only hold the wrapped pattern. Read the width first. Another variant asks, "how many bits are needed to store signed values from -100 to +100?" Since 2^7 = 128 covers -128 to +127, the answer is 8 bits.
+  - heading: Binary codes - BCD, excess-3, Gray, ASCII and parity
+    body_md: |
+      Not every bit pattern is a pure binary number; some are *codes*, agreed ways of representing symbols.
+
+      **BCD (binary-coded decimal, 8421 code)** writes each decimal digit separately in four bits. So decimal 25 is not 11001 but 0010 0101 (2 then 5). The patterns 1010 to 1111 are invalid in BCD. When BCD digits are added and a nibble exceeds 9, a correction of +6 is applied. **Excess-3** is BCD plus 3 for each digit, so 6 is 0110 + 0011 = 1001. It is *self-complementing*: the 9's complement of a digit is obtained by inverting its bits, a property useful in early decimal arithmetic.
+
+      **Gray code** is a code in which two successive values differ in exactly **one bit**, which prevents glitches in position encoders. To convert binary to Gray, keep the first bit and then XOR each bit with the bit before it (in binary): G = B XOR (B >> 1). For 1011: first bit 1; 1 XOR 0 = 1; 0 XOR 1 = 1; 1 XOR 1 = 0; the Gray code is **1110**. To go back, keep the first bit and XOR each Gray bit with the *previously decoded binary bit*: for 1110 the first binary bit is 1; 1 XOR 1 = 0; 0 XOR 1 = 1; 1 XOR 0 = 1; giving 1011. The 3-bit Gray sequence 000, 001, 011, 010, 110, 111, 101, 100 shows the one-bit-change property.
+
+      **ASCII** assigns each character a number using 7 bits (128 characters; the extended set uses 8). The three values worth remembering are '0' = 48, 'A' = 65, 'a' = 97. The rest follow in order: '9' = 57, 'Z' = 90, 'z' = 122, and a lowercase letter differs from its uppercase by 32. **EBCDIC** is an 8-bit IBM code; **Unicode** (UTF-8, UTF-16) covers all the world's scripts.
+
+      A **parity bit** is a single extra bit added to detect errors. With *even parity* the bit is chosen so that the total number of 1s (data plus parity) is even; with odd parity so that it is odd. The data 1011001 has four 1s, which is already even, so the even-parity bit is 0 and the transmitted word is 01011001. Parity detects any single-bit error but cannot correct it.
+  - heading: Boolean algebra, identities and simplification
+    body_md: |
+      Boolean algebra works with two values, 0 and 1, and three basic operations: AND (written as a product, A.B), OR (a sum, A+B) and NOT (a bar or prime, A'). Every digital circuit is a combination of these. Because the variables take only two values, any claim can be checked by a truth table with 2^n rows for n variables, which is your safety net in the exam.
+
+      Learn the identities as a small family. With a constant: A + 0 = A, A + 1 = 1, A.0 = 0, A.1 = A. With itself: A + A = A, A.A = A, A + A' = 1, A.A' = 0. Double negation: (A')' = A. **De Morgan's laws** say that complementing a sum gives the product of complements, and complementing a product gives the sum of complements: (A + B)' = A'.B' and (A.B)' = A' + B'. The memory hook is "break the bar, change the sign".
+
+      Two derived results appear constantly. **Absorption**: A + A.B = A, because A(1 + B) = A. And the **redundancy** rule A + A'B = A + B, which follows from the distributive law: A + A'B = (A + A')(A + B) = 1.(A + B) = A + B. You can confirm it by truth table: the left side is 0 only when A = 0 and B = 0, exactly like A + B.
+
+      Simplification proceeds by looking for these patterns. Take Y = A.B + A.B'. Factor A out: A(B + B') = A.1 = A. Or take Y = (A + B)(A + B'): expand to A + A.B' + A.B + B.B' = A + A(B' + B) + 0 = A + A = A. The art is to spot a factor that appears in both terms, or an x and its complement on the same level.
+
+      When the expression gets larger than three variables, a Karnaugh map is the usual tool, but for the paper the identities above, plus a quick truth table to check an answer, are usually enough. If two options both look plausible, plug in a few input rows and see which one disagrees.
+  - heading: Logic gates and adders
+    body_md: |
+      A gate is a circuit that implements a Boolean operation. **AND** outputs 1 only when all inputs are 1. **OR** outputs 1 when any input is 1. **NOT** inverts its input. Combining each with a NOT gives **NAND** and **NOR**, whose outputs are the complements of AND and OR. **XOR** outputs 1 when its two inputs *differ*; **XNOR** outputs 1 when they are *equal*. The XOR of a bit with 1 flips it, and with 0 leaves it alone, which is why XOR appears in Gray code, parity and adders.
+
+      | A | B | AND | OR | NAND | NOR | XOR | XNOR |
+      |---|---|---|---|---|---|---|---|
+      | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 1 |
+      | 0 | 1 | 0 | 1 | 1 | 0 | 1 | 0 |
+      | 1 | 0 | 0 | 1 | 1 | 0 | 1 | 0 |
+      | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 |
+
+      NAND and NOR are called **universal gates** because *any* Boolean function can be built using only one of them. For example, a NOT gate is a NAND with its two inputs tied together; an AND gate is a NAND followed by a NOT; and an OR gate is a NAND of inverted inputs, by De Morgan. This is a standard exam question ("which gate is universal?"), and the safe answer is "NAND or NOR, but not AND, OR or XOR".
+
+      A **half adder** adds two single bits: the Sum is A XOR B and the Carry is A AND B. It cannot accept a carry from a lower position, which is why a **full adder** exists: it adds A, B and a carry-in, with Sum = A XOR B XOR Cin and Carry-out = AB + Cin(A XOR B). Chaining n full adders gives an n-bit ripple-carry adder. The usual question is "the carry output of a half adder is produced by which gate?", and the answer is AND.
+  - heading: Question patterns and how to attack each
+    body_md: |
+      **Base conversion.** If the target is decimal, add weights. If the source is decimal and small, subtract weights; if large, divide and read remainders upward. If binary to hex or octal, group from the right, pad on the left, and translate. Always verify by converting back, or by checking that the last binary digit matches the parity of the decimal.
+
+      **Complements.** Identify which complement is asked (the 1's complement is just a bit inversion; the 2's complement adds one more step). Use the "copy up to the first 1, invert the rest" shortcut and then verify with 2^n - x. If the question asks for a *range*, use -2^(n-1) to 2^(n-1) - 1.
+
+      **Addition and overflow.** Add in binary, then decide whether the result fits. In signed arithmetic compare the signs of the operands with the sign of the result. If you see two positives giving a pattern that starts with 1, the answer is overflow.
+
+      **Codes.** For BCD, write each digit in its own nibble. For Gray, use "keep the first bit, XOR neighbours". For ASCII, anchor on '0' = 48, 'A' = 65, 'a' = 97 and count from there. For parity, count the 1s.
+
+      **Boolean simplification.** Look for a common factor, for A + A'B or A + AB, or for a term and its complement. If in doubt, test the options on the rows where they could differ; usually one row is enough.
+
+      A few quick eliminations are valid: an answer with an invalid BCD nibble (above 1001) cannot be a BCD code; a Gray code answer whose neighbours differ in two bits is wrong; a 2's complement answer with a leading 0 for a negative number is wrong; and a "universal gate" answer containing AND, OR or XOR is wrong.
+
+      If you remember only five things: remainders read bottom-up for integers and integer parts top-down for fractions; group bits in threes for octal and fours for hex; the 2's complement is invert plus one and has the range -2^(n-1) to 2^(n-1) - 1; Gray is B XOR (B >> 1) and BCD is one nibble per digit; and NAND and NOR are universal while De Morgan flips both the operator and the complements.
+formulas:
+  - name: Signed range
+    formula: -2^(n-1) to 2^(n-1) - 1
+    note: For n-bit 2's complement; sign-magnitude and 1's complement give -(2^(n-1) - 1) to +(2^(n-1) - 1).
+  - name: Bits for N items
+    formula: k = ceil(log2 N)
+    note: Smallest k with 2^k >= N.
+  - name: Gray from binary
+    formula: G = B XOR (B >> 1)
+    note: MSB stays the same; to decode XOR each Gray bit with the previous decoded binary bit.
+  - name: 2's complement
+    formula: 2^n - x
+    note: Gives the n-bit pattern for -x; equivalently invert and add 1.
+  - name: Largest n-digit number in base b
+    formula: b^n - 1
+    note: 8 bits give 255, three hex digits give 4095.
+  - name: Place value
+    formula: digit x base^position
+    note: Position counted from 0 at the right of the integer part; fractions use negative positions.
+shortcuts:
+  - For hex to binary, expand each digit to 4 bits and do not drop internal zeros.
+  - Memorise powers of two up to 2^16, then read binary numbers as sums of weights.
+  - For BCD, a nibble above 1001 is invalid.
+  - For 2's complement, copy bits from the right up to and including the first 1, then invert the rest.
+  - To find an unknown base, write the digits as a polynomial in b and solve (41 in base b equals 29 gives 4b + 1 = 29).
+  - Check any conversion by converting back, and check any signed addition by comparing the signs of the operands and the result.
+worked_examples:
+  - problem: Convert decimal 45 to binary, octal and hexadecimal.
+    solution_md: |
+      Subtract weights: 45 = 32 + 8 + 4 + 1, so the bit positions 5, 3, 2, 0 are 1 and the binary is **101101**. Group in threes from the right: 101 101, which is 5 and 5, so octal **55**. Group in fours and pad: 0010 1101, which is 2 and D, so hex **2D**. Check: 2 x 16 + 13 = 45, and 5 x 8 + 5 = 45.
+  - problem: Find the 8-bit 2's complement of -37 and verify it.
+    solution_md: |
+      +37 = 00100101. Invert every bit: 11011010. Add 1: **11011011**. Verify with the formula: 2^8 - 37 = 256 - 37 = 219, and 219 = 128 + 64 + 16 + 8 + 2 + 1 = 11011011. Both agree.
+  - problem: Add 0111 and 0011 as 4-bit 2's complement numbers. What is the result and has overflow occurred?
+    solution_md: |
+      0111 + 0011 = 1010. As a 4-bit signed pattern, 1010 has sign bit 1, so it is negative; its magnitude is invert (0101) plus 1 = 0110 = 6, so it represents -6. The operands (+7 and +3) were both positive and the result is negative, so **overflow** occurred. The true sum +10 lies outside the 4-bit range of -8 to +7.
+  - problem: Find the Gray code of binary 1011 and convert Gray 1101 back to binary.
+    solution_md: |
+      Forward: the first bit is 1; then 1 XOR 0 = 1, 0 XOR 1 = 1, 1 XOR 1 = 0, so **1110**. Backward for 1101: the first binary bit is 1; 1 XOR 1 = 0; 0 XOR 0 = 0; 0 XOR 1 = 1; so the binary is **1001**. Check by encoding 1001: 1, 1 XOR 0 = 1, 0 XOR 0 = 0, 0 XOR 1 = 1, which gives 1101 as required.
+  - problem: Convert 0.625 to binary and then evaluate binary 1101.101 in decimal.
+    solution_md: |
+      Multiply the fraction by 2 repeatedly and take the integer part each time: 0.625 x 2 = 1.25 (1); 0.25 x 2 = 0.5 (0); 0.5 x 2 = 1.0 (1). So 0.625 = **0.101**. For 1101.101, the integer part is 8 + 4 + 0 + 1 = 13 and the fraction is 1/2 + 0 + 1/8 = 0.625, so the value is **13.625**.
+  - problem: In which base is the decimal number 29 written as 41, and what is the even-parity bit for the 7-bit data 1011001?
+    solution_md: |
+      For the base: the digits 4 and 1 mean 4b + 1 = 29, so 4b = 28 and b = **7**. For the parity: 1011001 contains 1, 1, 1, 1, which is four 1s, an even count already, so the even-parity bit is **0**.
+traps:
+  - Reading the remainders from top to bottom in a division conversion, when the first remainder is the least significant digit and must be written last.
+  - Giving the 1's complement when the 2's complement is asked, which leaves out the final addition of 1 and changes the last bits of the answer.
+  - Writing the BCD of 25 as plain binary 11001, when BCD encodes each decimal digit in its own nibble, 0010 0101.
+  - Missing signed overflow when two positive numbers give a result starting with 1, or accepting the numerically correct sum that does not fit in the register.
+  - Grouping bits from the left instead of the right when converting to octal or hex, which shifts every group and gives a wrong answer for numbers whose length is not a multiple of 3 or 4.
+  - Claiming that 2's complement has a symmetric range, when the extra pattern 100...0 gives one more negative number than positive, so 8 bits run from -128 to +127.
+  - Calling XOR or OR a universal gate, when only NAND and NOR can build every other gate by themselves.
+  - Applying De Morgan's law by complementing the variables but leaving the operator unchanged, when the AND must become OR (and the reverse) as well.
+  - Treating Gray code as ordinary binary counting, when its defining property is a one-bit change between successive values.
+  - Mixing up 'A' = 65 and 'a' = 97, so that case-conversion and "next letter" questions are off by 32.
+high_yield:
+  - Binary, octal, hexadecimal and decimal conversions, including fractions
+  - 2's complement representation, range, and subtraction by addition
+  - Binary addition and overflow detection
+  - Gray code, BCD, excess-3 and ASCII values; parity bit calculation
+  - Boolean simplification with absorption and De Morgan laws
+  - Universal gates, half adder and full adder outputs
+quiz_ids: [B-cf_numsys-001, B-cf_numsys-002, B-cf_numsys-004, B-cf_numsys-006, B-cf_numsys-007, B-cf_numsys-008, B-cf_numsys-009, B-cf_numsys-010, B-cf_numsys-011, B-cf_numsys-012]

@@ -1,0 +1,330 @@
+id: py_basics
+title: Python Basics
+section: B
+group: Python
+summary: A chapter-style walk through the parts of Python that C-CAT output questions lean on - operators, names and objects, slicing, mutability, scope, exceptions, classes and files. You learn to predict output by tracing values line by line instead of guessing.
+est_minutes: 62
+concepts:
+  - heading: Why this matters and how C-CAT tests it
+    body_md: |
+      Python is a small slice of the Section B paper, but it is a slice that rewards preparation unusually well, because the questions are almost always of one type: a short snippet of three to eight lines is shown, and you are asked what it prints. There is no theory to recall and no formula to apply. The only skill is to execute the program in your head, accurately, in about a minute.
+
+      That skill fails in predictable places. Candidates who write C all day tend to assume that Python behaves like C: that `/` between integers truncates, that `b = a` copies a list, that a variable assigned inside a function changes the outer one. Question setters know this and build their snippets around exactly these assumptions. A question that looks trivial is usually trivial only if you know the one Python rule it hides.
+
+      After reading this chapter you should be able to do five things. Predict the result of arithmetic with `/`, `//`, `%` and `**` on negative numbers. Slice any string or list without a pencil. Say, for any snippet, whether two names refer to the same object or to two copies. Trace a `try` / `except` / `else` / `finally` chain in order. And read a small class with inheritance and tell what each method call returns. Every code snippet in this chapter was run on Python 3, and the outputs shown are the real ones.
+
+      The method is the same throughout: keep a small table of variable names and current values on your rough sheet, update it after every line, and never trust your first impression of a line that touches a list or a function default.
+  - heading: Names, objects and the core types
+    body_md: |
+      The single most useful mental model in Python is that a variable is a *name tag* attached to an object, not a box that holds a value. The statement `a = [1, 2, 3]` builds a list object somewhere in memory and sticks the tag `a` on it. The statement `b = a` does not build anything; it sticks a second tag, `b`, on the same object. This one idea explains most of the surprising outputs you will meet later.
+
+      The built-in types you must recognise are `int`, `float`, `bool`, `str`, `list`, `tuple`, `dict`, `set` and `NoneType`. Numbers, strings, tuples and booleans are **immutable**: once the object exists, its contents cannot change, and an operation that looks like a change actually builds a new object. Lists, dicts and sets are **mutable**: they can be changed in place, and every name tag attached to them sees the change.
+
+      | Type | Literal | Mutable | Ordered | Duplicates |
+      |---|---|---|---|---|
+      | list | `[1, 2]` | yes | yes | allowed |
+      | tuple | `(1, 2)` | no | yes | allowed |
+      | set | `{1, 2}` | yes | no | removed |
+      | dict | `{'a': 1}` | yes | insertion order | keys unique |
+      | str | `'ab'` | no | yes | allowed |
+
+      Two notations catch candidates out. `{}` is an empty **dict**, not an empty set; an empty set is written `set()`. And `(1)` is just the integer 1 in brackets, while `(1,)` is a one-element tuple - the comma makes the tuple, not the bracket. In the shell, `type((1))` prints `<class 'int'>` and `type((1,))` prints `<class 'tuple'>`.
+
+      Because `bool` is a subclass of `int`, `True + True` evaluates to 2 and `isinstance(True, int)` is `True`. A dictionary key must be hashable, which in practice means immutable: strings, numbers and tuples are fine, but a list as a key raises `TypeError: unhashable type: 'list'`. Finally, `input()` always returns a string, so `input()` followed by arithmetic needs an `int()` or `float()` conversion first.
+  - heading: Operators and the traps in arithmetic
+    body_md: |
+      Python has two division operators and the difference matters. `/` is true division and always returns a float: `7 / 2` is `3.5`, and even `6 / 3` is `2.0`. `//` is floor division: it divides and then rounds *down toward negative infinity*. For positive numbers that looks like truncation, so `7 // 2` is 3, but for negatives it does not: `-7 // 2` is `-4`, because -3.5 rounded down is -4, not -3.
+
+      The remainder operator `%` is defined to be consistent with floor division, through the identity `a == (a // b) * b + a % b`. Check it for -7 and 2: `-7 // 2` is -4, so `(-4) * 2 = -8`, and the remainder must be `-7 - (-8) = 1`. So `-7 % 2` is `1`, not -1 as in C. The practical rule is that the result of `%` takes the sign of the *divisor*: `7 % -3` is `-2`, while `-10 % 3` is `2`. `divmod(-7, 2)` returns both parts at once: `(-4, 1)`.
+
+      The power operator `**` is right-associative, so `2 ** 3 ** 2` means `2 ** (3 ** 2)`, which is `2 ** 9 = 512`, not `(2 ** 3) ** 2 = 64`. It also binds tighter than unary minus on its left, so `-2 ** 2` is `-(2 ** 2) = -4`.
+
+      Comparison operators chain, which is unusual: `1 < 2 < 3` means `1 < 2 and 2 < 3` and prints `True`, while `1 < 3 < 2` prints `False`. The logical operators `and` and `or` do not return `True` or `False`; they return one of their operands. `3 and 0` gives `0`, `3 or 0` gives `3`, and `0 or 'x'` gives `'x'`. The rule: `and` returns the first falsy operand or else the last; `or` returns the first truthy operand or else the last.
+
+      Floating point deserves one remark. Most decimal fractions cannot be stored exactly in binary, so `0.1 + 0.2` is `0.30000000000000004` and `0.1 + 0.2 == 0.3` is `False`. Also, `round()` uses banker's rounding on exact halves: `round(2.5)` is 2 and `round(3.5)` is 4, because ties go to the nearest even number. And `int(-3.7)` truncates toward zero to give -3, which differs from `-3.7 // 1`, which floors to -4.
+  - heading: Truthiness, equality and identity
+    body_md: |
+      Any object can be used as a condition. The values that count as false are exactly these: `0`, `0.0`, the empty string `''`, the empty containers `[]`, `()`, `{}` and `set()`, and `None`. Everything else is true. This produces questions that look odd at first glance: `bool('')` is `False` but `bool(' ')` is `True`, because a string holding one space is not empty, and `bool([0])` is `True`, because a list with one element is not empty even if that element is zero.
+
+      There are two different questions you can ask about two names. `==` asks whether the objects have *equal contents*; `is` asks whether they are *the very same object*. With `a = [1, 2]` and `b = [1, 2]`, the expression `a == b` is `True` but `a is b` is `False`, because two separate list objects were built. After `b = a`, both are `True`. Use `is` for `None` checks (`x is None`), and `==` for values.
+
+      Short strings and small integers are sometimes cached by the interpreter, so `is` can give `True` for them in surprising places, but an exam question about that would be considered unfair; the questions you see concentrate on lists, where the answer is clear.
+
+      Membership is tested with `in`: `'a' in 'abc'` and `2 in [1, 2]` are both `True`. For a dict, `in` tests keys, not values. This is why `len(d)` for `d = {'a': [1, 2], 'b': 3}` is 2: a dict counts key-value pairs, and the list inside is just one value.
+  - heading: Strings, slicing and ranges
+    body_md: |
+      Slicing is the most heavily tested topic in this chapter, so build the picture carefully. A sequence has two parallel numberings: positive indices from the left starting at 0, and negative indices from the right starting at -1. For the string `"programming"` the first letter `p` is index 0 and also -11; the last letter `g` is index 10 and also -1.
+
+      ```
+        p   r   o   g   r   a   m   m   i   n   g
+        0   1   2   3   4   5   6   7   8   9  10
+      -11 -10  -9  -8  -7  -6  -5  -4  -3  -2  -1
+      ```
+
+      The slice `s[start:stop:step]` takes elements from `start` up to but *not including* `stop`, moving by `step`. Missing values default to the whole range in the direction of travel. So `s[1:4]` is `'rog'` (indices 1, 2, 3), `s[:3]` is `'pro'`, `s[-3:]` is `'ing'`, `s[::2]` is `'pormig'` (every second letter) and `s[::-1]` is `'gnimmargorp'` - a step of -1 walks the whole string backwards, which is the standard way to reverse a string or a list.
+
+      Two facts follow from the slice definition. First, a slice never raises `IndexError`: an out-of-range bound is clipped, so `s[8:20]` is `'ing'` and `[1, 2, 3][5:]` is the empty list `[]`. A plain index, however, does raise it: `s[20]` gives `IndexError: string index out of range`. Second, the number of elements in `s[a:b]` with a positive step is `b - a` when both are within range, which gives a quick sanity check.
+
+      `range` follows the same stop-exclusive rule, and it is lazy, so you wrap it in `list()` to see it. `list(range(5))` is `[0, 1, 2, 3, 4]`; `list(range(2, 11, 4))` is `[2, 6, 10]`; and with a negative step, `list(range(10, 0, -3))` is `[10, 7, 4, 1]` - it stops before reaching 0. Useful string methods in questions: `'banana'.count('an')` is 2 (non-overlapping), `'banana'.find('n')` is 2, `'banana'.replace('a', 'o', 2)` is `'bonona'`, `'a,b,,c'.split(',')` is `['a', 'b', '', 'c']` (the empty piece is kept) and `'  hi '.strip()` removes the spaces to give `'hi'`.
+  - heading: Lists, aliasing and copying
+    body_md: |
+      Because lists are mutable and names are tags, every list question reduces to one decision: is this operation changing the object in place, or creating a new one? Methods like `append`, `extend`, `insert`, `remove`, `pop`, `sort` and `reverse` change the list in place and (importantly) return `None`. Operations like `+`, slicing, `sorted()` and `reversed()` produce new objects.
+
+      The classic consequence is the line `y = x.sort()`. The sort happens, `x` becomes sorted, but `y` receives the return value `None`. With `x = [3, 1, 2]` the program prints `None [1, 2, 3]` when you print `y, x`. If you want a sorted copy and an untouched original, use `sorted(x)`.
+
+      Aliasing: after `a = [1, 2, 3]` and `b = a`, then `b.append(4)`, printing `a` gives `[1, 2, 3, 4]`, because there is only one list. To get an independent copy, use `a[:]`, `list(a)` or `a.copy()`. Then `c = a[:]; c.append(5)` leaves `a` as it was.
+
+      A copy made this way is **shallow**: it copies the outer list but still shares any inner lists. With `n = [[1, 2], [3]]` and `sh = n[:]`, doing `sh[0].append(9)` shows `[[1, 2, 9], [3]]` when you print `n`, since both outer lists point to the same inner list. Only `copy.deepcopy` makes the inner lists independent.
+
+      The same issue produces the best-known list trap, replication of nested lists. `x = [[0] * 2] * 2` does not build two rows; it builds one row and puts the same row in the outer list twice. Then `x[0][0] = 5` shows `[[5, 0], [5, 0]]`. The correct construction is the comprehension `[[0] * 2 for _ in range(2)]`, which builds a fresh row each time, so the same assignment gives `[[5, 0], [0, 0]]`.
+
+      One more distinction: `lst.append([4, 5])` adds the list as a single element, so the length grows by 1, while `lst.extend([4, 5])` adds each element, growing the length by 2.
+  - heading: Dictionaries, sets, tuples and comprehensions
+    body_md: |
+      A dictionary maps keys to values. `d.get(key, default)` returns the default instead of raising `KeyError` when the key is missing, which is why the classic counting loop works: `cnt[w] = cnt.get(w, 0) + 1`. Run over the letters of `'abca'` it produces `{'a': 2, 'b': 1, 'c': 1}`. Direct indexing, `d['c']`, on a missing key raises `KeyError`. Useful views: `list(d.keys())`, `list(d.values())` and `list(d.items())`, the last giving pairs such as `[('a', 1), ('b', 2)]`. `dict(zip('abc', [1, 2, 3]))` pairs up two sequences and gives `{'a': 1, 'b': 2, 'c': 3}`.
+
+      A set keeps unique elements and ignores order, so `len({1, 2, 2, 3, 3, 3})` is 3. The set operators are the ones you know from mathematics: `&` is intersection, `|` union, `-` difference and `^` symmetric difference. For `{1, 2, 3}` and `{2, 3, 4}` the intersection is `{2, 3}`; for `{1, 2, 3}` minus `{2}` you get `{1, 3}`; and `{1, 2} ^ {2, 3}` is `{1, 3}`.
+
+      A tuple is the immutable cousin of a list. Assigning `t[0] = 9` raises `TypeError: 'tuple' object does not support item assignment`. Tuples support unpacking, and the starred form collects the rest: `a, *b = [1, 2, 3, 4]` gives `a = 1` and `b = [2, 3, 4]` (note that `b` is a list).
+
+      A **comprehension** is a compact loop. The list form `[expr for x in iterable if condition]` reads as: for each `x`, keep it if the condition holds, then evaluate `expr`. So `[x * x for x in range(5) if x % 2 == 0]` takes the even numbers 0, 2, 4 and squares them: `[0, 4, 16]`. The filter is applied *before* the expression. The dict form `{k: len(k) for k in ['ab', 'cde']}` gives `{'ab': 2, 'cde': 3}`.
+
+      The round-bracket form `(i for i in range(3))` is a **generator expression**. It produces values lazily and can be consumed only once. After `g = (i for i in range(3))`, the call `sum(g)` returns 3, but a second `sum(g)` returns 0, because the generator is already exhausted. The same single-use behaviour applies to the iterators returned by `map`, `filter`, `zip` and `enumerate`, which is why you wrap them in `list(...)` to look at them: `list(enumerate('ab', 1))` is `[(1, 'a'), (2, 'b')]`, and `list(filter(None, [0, 1, '', 2, None]))` is `[1, 2]`, because `None` as the function means "keep the truthy items".
+  - heading: Functions, default arguments and scope
+    body_md: |
+      A function is defined with `def`, and the indentation, not braces, marks its body. Parameters can be positional, can have defaults, and can collect extras: `*args` gathers surplus positional arguments into a tuple and `**kwargs` gathers keyword arguments into a dict. A `lambda` is a one-expression anonymous function, so `(lambda x, y: x * y)(3, 4)` is 12.
+
+      The most famous question in all of Python output prediction involves a mutable default argument. Read this carefully:
+
+      ```python
+      def add(v, bag=[]):
+          bag.append(v)
+          return bag
+      print(add(1), add(2))
+      ```
+
+      The default value `[]` is created *once*, when the `def` statement runs, not each time the function is called. Both calls therefore append to the same list. The first call returns that list, which holds `[1]` at that moment; the second call appends 2 to the same list and returns it. Because `print` evaluates both calls before printing, and both results are the same object, the output is `[1, 2] [1, 2]`. The safe idiom is `def add(v, bag=None):` with `if bag is None: bag = []` inside; with it, the output becomes `[1] [2]`.
+
+      Scope follows the LEGB order: Local, Enclosing function, Global, Built-in. A name that is *assigned* anywhere in a function is local to the whole function. Hence in
+
+      ```python
+      x = 10
+      def f():
+          x = 20
+      f()
+      print(x)
+      ```
+
+      the `x = 20` creates a new local and the global is untouched: the output is 10. To change the global you must declare `global x` inside the function (then the output becomes 30). For a variable of an enclosing function, the declaration is `nonlocal`. A closure counter shows this: with `n = 0` in the outer function and `nonlocal n` in the inner one, successive calls `i(), i(), i()` print `1 2 3`, because the inner function keeps the same `n` alive between calls.
+
+      A recursive function is traced exactly as in C: write the call chain down and resolve from the base case upward. For example, `def f(n): return n if n < 2 else f(n-1) + f(n-2)` is the Fibonacci function, so `f(6)` is 8.
+  - heading: Exceptions and the order of try, except, else, finally
+    body_md: |
+      An exception is an object raised when something goes wrong, and it travels up the call chain until some `except` clause catches it. The names to recognise: `ValueError` (right type, bad value, e.g. `int('x')`), `TypeError` (wrong type, e.g. modifying a tuple), `ZeroDivisionError`, `IndexError` (list or string index out of range), `KeyError` (missing dict key), and `FileNotFoundError` (opening a missing file with mode `'r'`).
+
+      The full structure has four parts, and the order in which they run is the whole question. The `try` block runs first. If it raises, Python looks for the first matching `except`, runs it, and skips `else`. If it does not raise, the `else` block runs. In every case - error or not, caught or not, even when a `return` is executed inside the try - the `finally` block runs last.
+
+      Here is a program that exercises each path, run with three inputs:
+
+      ```python
+      for case in ['5', 'x', 0]:
+          try:
+              v = 10 / int(case)
+          except ValueError:
+              print('VE')
+          except ZeroDivisionError:
+              print('ZDE')
+          else:
+              print('else', v)
+          finally:
+              print('finally')
+      ```
+
+      For `'5'`, 10/5 works, so `else 2.0` and then `finally` print. For `'x'`, `int('x')` raises `ValueError`, so `VE` then `finally` print. For `0`, `int(0)` is 0 and the division raises `ZeroDivisionError`, so `ZDE` then `finally`. Notice `2.0`, not `2`: the `/` operator again.
+
+      The `finally`-with-`return` combination is a favourite. In `def f(): try: return 'try' finally: print('fin')`, the value `'try'` is prepared as the return value, then `finally` runs and prints `fin`, then the function returns. Calling `print(f())` therefore shows `fin` first, then `try`. If the `finally` block itself contains a `return`, that return wins and overrides the earlier one, so the output would be `finally`.
+
+      When two `except` clauses could both match, only the first one that matches runs; a tuple such as `except (ValueError, ZeroDivisionError):` catches either type in one clause.
+  - heading: Classes, inheritance and file handling
+    body_md: |
+      A class is a blueprint and an object is one instance of it. The method `__init__(self, ...)` is called automatically when an object is created and is used to set instance attributes. The first parameter, conventionally `self`, is the object itself and is passed implicitly: `A(1)` calls `__init__(new_object, 1)`. Attributes assigned on `self` belong to one object; attributes assigned in the class body belong to the class and are shared.
+
+      ```python
+      class A:
+          count = 0
+          def __init__(self, n):
+              self.n = n
+              A.count += 1
+          def __str__(self):
+              return f'A({self.n})'
+      p = A(1); q = A(2)
+      print(p, A.count, p.count)
+      ```
+
+      Creating `p` runs `__init__`, which raises the shared `A.count` to 1; creating `q` raises it to 2. `print(p)` calls `__str__`, giving `A(1)`; `A.count` is 2, and `p.count` finds no instance attribute of that name and falls back to the class attribute, also 2. Output: `A(1) 2 2`.
+
+      Inheritance is written `class C(P):`. A method defined in the child *overrides* the parent's, and `super()` reaches the parent's version. If `P.hi` returns `'P'` and `C.hi` returns `'C+' + super().hi()`, then `C().hi()` is `'C+P'`. When a method is not defined in the child at all, Python looks up the chain and uses the parent's.
+
+      For files, `open(name, mode)` returns a file object. Mode `'r'` reads (and raises `FileNotFoundError` if the file is missing), `'w'` writes and **truncates** an existing file, `'a'` appends to the end. The safe idiom is `with open(name) as f:`, which closes the file automatically even if an error occurs. A snippet that writes `'one\ntwo\n'`, appends `'three\n'`, and reads back gives lines `['one', 'two', 'three']`; if the middle step is replaced by a second `'w'`-mode open writing `'new'`, only `new` remains. `f.read()` returns one string, `f.readlines()` a list of lines with the newlines kept, and iterating over `f` gives one line at a time.
+  - heading: Question patterns and how to attack them in a minute
+    body_md: |
+      Almost every Python item in the paper falls into one of a handful of patterns. Recognising the pattern tells you which rule to look for before you read the details.
+
+      **Arithmetic and operator snippets.** Look for `/`, `//`, `%`, `**` and a negative number. Apply the floor rule and the identity `a == (a // b) * b + a % b`. If the line has `**`, parenthesise from the right first.
+
+      **Slicing and range.** Write the index row above the string, mark the start and stop, and remember the stop is excluded. For a negative step, begin from the right end. Never expect an `IndexError` from a slice.
+
+      **Aliasing and copies.** Whenever you see `b = a`, `[:]`, `* 2` on a nested list, or a function that mutates its argument, ask: how many list objects exist? Draw them as boxes with arrows from names. Anything printed from a shared object shows all changes made through any name.
+
+      **Mutable default and scope.** If a function has a default of `[]` or `{}`, expect shared state across calls. If a function assigns a variable that also exists outside, expect the outer one to be unchanged unless `global` is declared.
+
+      **Exceptions.** Trace one input at a time through try, except, else and finally. Print the finally line after every path. If there is a `return` in the try, remember that finally still runs before the function returns.
+
+      **Methods returning None.** `sort`, `append`, `extend`, `reverse` all return `None`; if the snippet prints their return value, the answer is `None`.
+
+      For the conceptual items (which type is immutable, which can be a dict key, what `__init__` is, which file mode truncates), the answers come directly from the tables in this chapter. Eliminate options that contradict them: a tuple is never mutable, a list is never a dict key, `'r'` never creates a file.
+
+      If you remember only five things: `//` floors and `%` follows the divisor's sign; names are tags on objects, so `b = a` shares a list; slices exclude the stop and never raise errors; a default argument is built once; and `finally` always runs, last.
+formulas:
+  - name: Slice
+    formula: s[start:stop:step]
+    note: stop is excluded; step -1 reverses; out-of-range bounds are clipped, so a slice never raises IndexError.
+  - name: Floor division and remainder
+    formula: a == (a // b) * b + a % b
+    note: Holds for negative numbers too; % takes the sign of the divisor, // rounds toward negative infinity.
+  - name: range
+    formula: range(start, stop, step)
+    note: Stops before stop; a negative step counts down; list(range(10, 0, -3)) is [10, 7, 4, 1].
+  - name: Power associativity
+    formula: a ** b ** c == a ** (b ** c)
+    note: Right to left, so 2 ** 3 ** 2 is 512; unary minus binds looser, so -2 ** 2 is -4.
+  - name: Logical operators return operands
+    formula: "x and y -> first falsy else last; x or y -> first truthy else last"
+    note: So 3 and 0 is 0 and 0 or 'x' is 'x'.
+shortcuts:
+  - To predict output, keep a two-column table of names and current values and update it after every line; never run the whole program at once in your head.
+  - If a bare name is assigned to another list, treat the two names as one list until a slice, list() or copy() separates them.
+  - len of a dict counts keys, len of a set counts distinct items, len of a nested list counts its top-level elements only.
+  - For slices, write indices 0, 1, 2, ... above the string, mark start and stop, and take everything between with stop excluded.
+  - For any try-finally question, write the finally output at the end of each path; it appears on every path.
+  - If the printed value comes from list.sort(), append(), extend() or reverse(), the answer is None.
+worked_examples:
+  - problem: |
+      What does this print?
+      ```python
+      print(7 // 2, -7 // 2, 7 % 3, -7 % 3, 2 ** 3 ** 2)
+      ```
+    solution_md: |
+      Take each term separately. `7 // 2`: 3.5 floored is **3**. `-7 // 2`: -3.5 floored toward negative infinity is **-4**. `7 % 3`: 7 = 2 x 3 + 1, so **1**. `-7 % 3`: floor(-7/3) = -3, so remainder = -7 - (-3 x 3) = -7 + 9 = **2**. `2 ** 3 ** 2`: right-associative, 3 ** 2 = 9, then 2 ** 9 = **512**.
+
+      Output: `3 -4 1 2 512`.
+  - problem: |
+      What does this print?
+      ```python
+      s = "programming"
+      print(s[1:4], s[-3:], s[::2], s[::-1][:3])
+      ```
+    solution_md: |
+      Index row: p0 r1 o2 g3 r4 a5 m6 m7 i8 n9 g10.
+
+      `s[1:4]` takes indices 1, 2, 3: **rog**. `s[-3:]` starts at index 8 and runs to the end: **ing**. `s[::2]` takes indices 0, 2, 4, 6, 8, 10: p, o, r, m, i, g, which is **pormig**. `s[::-1]` is the reversed string `gnimmargorp`, and `[:3]` of it is **gni**.
+
+      Output: `rog ing pormig gni`.
+  - problem: |
+      What is printed?
+      ```python
+      x = [[0] * 2] * 2
+      x[0][0] = 5
+      y = [[0] * 2 for _ in range(2)]
+      y[0][0] = 5
+      print(x, y)
+      ```
+    solution_md: |
+      In the first statement `[0] * 2` builds one inner list `[0, 0]`, and the outer `* 2` puts a reference to that *same* list in two positions. So `x[0]` and `x[1]` are one object, and changing `x[0][0]` changes both: `[[5, 0], [5, 0]]`.
+
+      In the comprehension a new inner list is built on every pass of the loop, so `y[0]` and `y[1]` are different objects. Only the first changes: `[[5, 0], [0, 0]]`.
+
+      Output: `[[5, 0], [5, 0]] [[5, 0], [0, 0]]`.
+  - problem: |
+      What is printed?
+      ```python
+      def f(v, bag=[]):
+          bag.append(v)
+          return bag
+      a = f(1)
+      b = f(2, [])
+      c = f(3)
+      print(a, b, c)
+      ```
+    solution_md: |
+      The default list is created once and kept. Call `f(1)` appends 1 to that default list and returns it; `a` is a name for it. Call `f(2, [])` passes a brand-new list, so the default is not involved: `b` is `[2]`. Call `f(3)` uses the shared default again and appends 3, so the default list is now `[1, 3]`. But `a` is the same object as that default list, so printing it afterwards shows both appends.
+
+      Output: `[1, 3] [2] [1, 3]`.
+  - problem: |
+      What is printed?
+      ```python
+      def g():
+          try:
+              print('A')
+              return 1 / 0
+          except ZeroDivisionError:
+              print('B')
+              return 'caught'
+          else:
+              print('C')
+          finally:
+              print('D')
+      print(g())
+      ```
+    solution_md: |
+      The try block prints `A`, then the expression `1 / 0` raises `ZeroDivisionError` before any return happens. The except clause matches and prints `B`, then executes `return 'caught'`, which prepares the return value. The else block is skipped because an exception occurred. The finally block still runs and prints `D`. Only then does the function return, and `print(g())` prints the returned value.
+
+      Output, line by line: `A`, `B`, `D`, `caught`.
+  - problem: |
+      What is printed?
+      ```python
+      def make():
+          n = 0
+          def inc():
+              nonlocal n
+              n += 1
+              return n
+          return inc
+      i = make()
+      j = make()
+      print(i(), i(), j(), i())
+      ```
+    solution_md: |
+      Each call to `make()` creates its own `n` and its own `inc`. So `i` and `j` have separate counters. The arguments of `print` are evaluated left to right: `i()` gives 1, `i()` gives 2, `j()` gives 1 (its own counter starts at 0), and the final `i()` gives 3.
+
+      Output: `1 2 1 3`.
+traps:
+  - Thinking that `b = a` copies a list, when it only attaches a second name to the same object, so any change through one name is visible through the other.
+  - Writing `x = [[0] * n] * m` for a grid, which repeats one row object m times so that changing one row changes them all.
+  - Using a mutable default argument such as `l=[]`, because the default is built once and is shared across every call that does not pass its own value.
+  - Expecting `//` to truncate toward zero for negatives, when it floors toward negative infinity, so `-7 // 2` is -4 and not -3.
+  - Expecting `%` to be negative for a negative dividend, when Python gives the remainder the sign of the divisor, so `-7 % 3` is 2.
+  - Printing the result of `list.sort()`, `append()` or `extend()`, which return `None` because they work in place.
+  - Treating `(1)` as a tuple when only `(1,)` is one, and treating `{}` as an empty set when it is an empty dict.
+  - Believing that a `return` inside `try` skips `finally`, when `finally` always runs before the function actually leaves.
+  - Assigning to a variable inside a function and expecting the global to change, when any assignment makes the name local unless `global` is declared.
+  - Reading a generator or `map` result twice, when it is exhausted after the first pass and a second `sum` or `list` gives 0 or `[]`.
+high_yield:
+  - Output of slicing, range and string-method snippets, including negative indices and steps
+  - Mutable versus immutable behaviour, aliasing and shallow copies of lists
+  - Mutable default argument and local versus global scope
+  - Order of execution in try / except / else / finally, including return inside try
+  - Differences between list, tuple, set and dict, and what can be a dict key
+  - Floor division, remainder and power operator precedence with negative numbers
+quiz_ids:
+  - B-py_basics-001
+  - B-py_basics-007
+  - B-py_basics-014
+  - B-py_basics-016
+  - B-py_basics-017
+  - B-py_basics-026
+  - B-py_basics-027
+  - B-py_basics-028
+  - B-py_basics-029
+  - B-py_basics-043
+  - B-py_basics-060

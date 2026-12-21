@@ -1,0 +1,127 @@
+[
+  {
+    "id": "B-net_proto-500",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "hard",
+    "question": "A TCP sender starts with cwnd = 1 MSS and ssthresh = 16 MSS. cwnd doubles every RTT until it reaches ssthresh (never exceeding it) and then grows by 1 MSS per RTT. No loss occurs. What is cwnd after 6 RTTs?",
+    "options": [
+      "19 MSS",
+      "17 MSS",
+      "64 MSS",
+      "18 MSS"
+    ],
+    "answer": 3,
+    "explanation": "Sequence of cwnd values (MSS): 1, 2, 4, 8, 16, 17, 18. After 6 RTTs it is 18.",
+    "high_yield": true,
+    "tags": [
+      "slow-start",
+      "congestion-control"
+    ],
+    "source_pattern": "TCP slow start growth"
+  },
+  {
+    "id": "B-net_proto-501",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "hard",
+    "question": "A TCP sender starts with cwnd = 1 MSS and ssthresh = 8 MSS. cwnd doubles every RTT until it reaches ssthresh (never exceeding it) and then grows by 1 MSS per RTT. No loss occurs. What is cwnd after 7 RTTs?",
+    "options": [
+      "12 MSS",
+      "13 MSS",
+      "11 MSS",
+      "128 MSS"
+    ],
+    "answer": 0,
+    "explanation": "Sequence of cwnd values (MSS): 1, 2, 4, 8, 9, 10, 11, 12. After 7 RTTs it is 12.",
+    "high_yield": true,
+    "tags": [
+      "slow-start",
+      "congestion-control"
+    ],
+    "source_pattern": "TCP slow start growth"
+  },
+  {
+    "id": "B-net_proto-502",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "medium",
+    "question": "A TCP segment with sequence number 5000 carries 400 bytes of data and arrives intact. What acknowledgement number does the receiver send back?",
+    "options": [
+      "5401",
+      "5400",
+      "5399",
+      "5000"
+    ],
+    "answer": 1,
+    "explanation": "The ACK names the next byte expected: 5000 + 400 = 5400.",
+    "high_yield": true,
+    "tags": [
+      "tcp",
+      "sequence-number"
+    ],
+    "source_pattern": "TCP acknowledgement number"
+  },
+  {
+    "id": "B-net_proto-503",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "medium",
+    "question": "A TCP segment with sequence number 12000 carries 1460 bytes of data and arrives intact. What acknowledgement number does the receiver send back?",
+    "options": [
+      "13461",
+      "13459",
+      "13460",
+      "12000"
+    ],
+    "answer": 2,
+    "explanation": "The ACK names the next byte expected: 12000 + 1460 = 13460.",
+    "high_yield": true,
+    "tags": [
+      "tcp",
+      "sequence-number"
+    ],
+    "source_pattern": "TCP acknowledgement number"
+  },
+  {
+    "id": "B-net_proto-504",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "hard",
+    "question": "A TCP connection has an effective window of 64 KB and a round-trip time of 80 ms. What is the maximum throughput (1 KB = 1024 bytes, answer in Mbit/s, 1 Mbit = 10^6 bits)?",
+    "options": [
+      "0.82 Mbit/s",
+      "13.11 Mbit/s",
+      "3.28 Mbit/s",
+      "6.55 Mbit/s"
+    ],
+    "answer": 3,
+    "explanation": "One window is sent per RTT: 64 x 1024 x 8 bits / 0.08 s = 6.55 Mbit/s.",
+    "high_yield": false,
+    "tags": [
+      "window",
+      "throughput"
+    ]
+  },
+  {
+    "id": "B-net_proto-505",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "easy",
+    "question": "A sender has cwnd = 14 MSS and the receiver advertises rwnd = 22 MSS. How many MSS can it have in flight?",
+    "options": [
+      "14 MSS",
+      "22 MSS",
+      "36 MSS",
+      "8 MSS"
+    ],
+    "answer": 0,
+    "explanation": "Sending window = min(cwnd, rwnd) = min(14, 22) = 14.",
+    "high_yield": true,
+    "tags": [
+      "flow-control",
+      "congestion-control"
+    ],
+    "source_pattern": "min of cwnd and rwnd"
+  }
+]

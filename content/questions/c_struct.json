@@ -1,0 +1,595 @@
+[
+ {
+  "id": "B-c_struct-001",
+  "section": "B",
+  "topic": "c_struct",
+  "difficulty": "easy",
+  "question": "On a 64-bit gcc system (int aligned to 4 bytes), what is printed?\n\n```c\nstruct S { char c; int i; };\nint main(void) {\n    printf(\"%zu\", sizeof(struct S));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "5",
+   "4",
+   "6",
+   "8"
+  ],
+  "answer": 3,
+  "explanation": "`c` takes 1 byte, then 3 bytes of padding align `i` to offset 4, and `i` takes 4 more: 8 bytes in total. The struct's size is also a multiple of its largest alignment.",
+  "high_yield": true,
+  "tags": [
+   "struct",
+   "padding",
+   "sizeof"
+  ],
+  "source_pattern": "struct padding sizeof"
+ },
+ {
+  "id": "B-c_struct-002",
+  "section": "B",
+  "topic": "c_struct",
+  "difficulty": "hard",
+  "question": "On a 64-bit gcc system, what is printed?\n\n```c\nstruct A { char a; char b; int c; };\nstruct B { char a; int c; char b; };\nint main(void) {\n    printf(\"%zu %zu\", sizeof(struct A), sizeof(struct B));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "6 6",
+   "8 8",
+   "8 12",
+   "6 12"
+  ],
+  "answer": 2,
+  "explanation": "struct A: a at 0, b at 1, 2 bytes padding, c at 4: size 8. struct B: a at 0, 3 bytes padding, c at 4, b at 8, then 3 bytes of tail padding so the size is a multiple of 4: 12. Member order changes the size.",
+  "high_yield": true,
+  "tags": [
+   "struct",
+   "padding",
+   "member-order"
+  ],
+  "source_pattern": "struct member order changes size"
+ },
+ {
+  "id": "B-c_struct-003",
+  "section": "B",
+  "topic": "c_struct",
+  "difficulty": "hard",
+  "question": "On a 64-bit gcc system (double aligned to 8 bytes), what is printed?\n\n```c\nstruct X { char c; double d; int i; };\nstruct Y { double d; int i; char c; };\nint main(void) {\n    printf(\"%zu %zu\", sizeof(struct X), sizeof(struct Y));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "13 13",
+   "24 16",
+   "16 16",
+   "24 24"
+  ],
+  "answer": 1,
+  "explanation": "struct X: c at 0, 7 bytes padding, d at 8, i at 16, 4 bytes tail padding: 24. struct Y: d at 0, i at 8, c at 12, 3 bytes tail padding to a multiple of 8: 16. Sorting members by decreasing alignment minimises padding.",
+  "high_yield": false,
+  "tags": [
+   "struct",
+   "padding",
+   "alignment"
+  ]
+ },
+ {
+  "id": "B-c_struct-004",
+  "section": "B",
+  "topic": "c_struct",
+  "difficulty": "medium",
+  "question": "On a 64-bit gcc system, what does this print?\n\n```c\nstruct T { int a; char b[5]; };\nint main(void) {\n    printf(\"%zu\", sizeof(struct T));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "9",
+   "12",
+   "10",
+   "16"
+  ],
+  "answer": 1,
+  "explanation": "a occupies bytes 0-3 and b occupies bytes 4-8, a total of 9. The struct must be a multiple of its alignment (4), so 3 bytes of tail padding bring it to 12.",
+  "high_yield": false,
+  "tags": [
+   "struct",
+   "padding"
+  ]
+ },
+ {
+  "id": "B-c_struct-005",
+  "section": "B",
+  "topic": "c_struct",
+  "difficulty": "hard",
+  "question": "On a 64-bit gcc system, what is printed?\n\n```c\nunion U1 { int i; char c; double d; };\nunion U2 { char s[5]; int i; };\nint main(void) {\n    printf(\"%zu %zu\", sizeof(union U1), sizeof(union U2));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "8 8",
+   "13 9",
+   "8 5",
+   "4 4"
+  ],
+  "answer": 0,
+  "explanation": "A union is as large as its largest member, rounded up to its alignment. U1: the double gives 8. U2: the 5-byte array needs rounding up to a multiple of int's alignment (4), so 8.",
+  "high_yield": true,
+  "tags": [
+   "union",
+   "sizeof"
+  ],
+  "source_pattern": "sizeof union"
+ },
+ {
+  "id": "B-c_struct-006",
+  "section": "B",
+  "topic": "c_struct",
+  "difficulty": "hard",
+  "question": "On a little-endian machine such as x86-64, what is printed?\n\n```c\nunion U { int i; char c[4]; };\nint main(void) {\n    union U x;\n    x.i = 0x41424344;\n    printf(\"%c\", x.c[0]);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "answer": 3,
+  "explanation": "All members share the same storage. The int 0x41424344 is stored with its least significant byte (0x44 = 'D') at the lowest address on a little-endian machine, so c[0] is 'D'.",
+  "high_yield": false,
+  "tags": [
+   "union",
+   "endianness"
+  ]
+ },
+ {
+  "id": "B-c_struct-007",
+  "section": "B",
+  "topic": "c_struct",
+  "difficulty": "easy",
+  "question": "Which statement about a C union is correct?",
+  "options": [
+   "Each member has its own separate storage, like a struct",
+   "A union can store all its members at once if it is large enough",
+   "All members share the same memory, so only the most recently written member holds a meaningful value",
+   "The size of a union is the sum of its member sizes"
+  ],
+  "answer": 2,
+  "explanation": "Members of a union overlap at the same address. Writing one member and reading another reinterprets the bytes. The size is that of the largest member (plus any padding).",
+  "high_yield": true,
+  "tags": [
+   "union"
+  ],
+  "source_pattern": "union semantics"
+ },
+ {
+  "id": "B-c_struct-008",
+  "section": "B",
+  "topic": "c_struct",
+  "difficulty": "easy",
+  "question": "What is printed?\n\n```c\nenum E { A, B = 5, C, D };\nint main(void) {\n    printf(\"%d %d %d %d\", A, B, C, D);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "0 1 2 3",
+   "0 5 5 5",
+   "0 5 6 7",
+   "1 5 6 7"
+  ],
+  "answer": 2,
+  "explanation": "Enumerators start at 0 and each unassigned one is the previous value plus one. A = 0, B is set to 5, so C = 6 and D = 7.",
+  "high_yield": true,
+  "tags": [
+   "enum"
+  ],
+  "source_pattern": "enum values"
+ },
+ {
+  "id": "B-c_struct-009",
+  "section": "B",
+  "topic": "c_struct",
+  "difficulty": "medium",
+  "question": "What does this program print?\n\n```c\nenum color { RED = 1, GREEN, BLUE = GREEN + 3 };\nint main(void) {\n    printf(\"%d %d %d\", RED, GREEN, BLUE);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "1 2 3",
+   "1 2 5",
+   "0 1 5",
+   "1 2 4"
+  ],
+  "answer": 1,
+  "explanation": "RED = 1, GREEN follows as 2, and BLUE is explicitly GREEN + 3 = 5.",
+  "high_yield": false,
+  "tags": [
+   "enum"
+  ]
+ },
+ {
+  "id": "B-c_struct-010",
+  "section": "B",
+  "topic": "c_struct",
+  "difficulty": "easy",
+  "question": "What is printed?\n\n```c\nstruct P { int x, y; };\nint main(void) {\n    struct P p = {1, 2};\n    struct P *q = &p;\n    q->x += 5;\n    printf(\"%d %d\", p.x, (*q).y);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "6 2",
+   "1 2",
+   "6 6",
+   "5 2"
+  ],
+  "answer": 0,
+  "explanation": "`q->x` is the same as `(*q).x`, so the update changes p.x from 1 to 6. `(*q).y` reads p.y, which is 2.",
+  "high_yield": true,
+  "tags": [
+   "struct",
+   "arrow-operator"
+  ],
+  "source_pattern": "dot versus arrow"
+ },
+ {
+  "id": "B-c_struct-011",
+  "section": "B",
+  "topic": "c_struct",
+  "difficulty": "easy",
+  "question": "What does this program print?\n\n```c\nstruct P { int x, y; };\nint main(void) {\n    struct P a = {1, 2}, b;\n    b = a;\n    b.x = 9;\n    printf(\"%d %d\", a.x, b.x);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "9 9",
+   "1 1",
+   "9 1",
+   "1 9"
+  ],
+  "answer": 3,
+  "explanation": "Struct assignment copies every member, so b is an independent copy of a. Changing b.x does not affect a.x.",
+  "high_yield": false,
+  "tags": [
+   "struct",
+   "assignment"
+  ]
+ },
+ {
+  "id": "B-c_struct-012",
+  "section": "B",
+  "topic": "c_struct",
+  "difficulty": "easy",
+  "question": "What is printed?\n\n```c\nstruct S { int id; char c; };\nint main(void) {\n    struct S arr[] = { {1, 'a'}, {2, 'b'}, {3, 'c'} };\n    printf(\"%zu %d %c\", sizeof(arr) / sizeof(arr[0]), arr[1].id, arr[2].c);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "3 1 c",
+   "12 2 c",
+   "3 2 b",
+   "3 2 c"
+  ],
+  "answer": 3,
+  "explanation": "The initialiser has three elements, so the count is 3. arr[1].id is 2 and arr[2].c is 'c'.",
+  "high_yield": false,
+  "tags": [
+   "struct",
+   "arrays"
+  ]
+ },
+ {
+  "id": "B-c_struct-013",
+  "section": "B",
+  "topic": "c_struct",
+  "difficulty": "medium",
+  "question": "What does this program print?\n\n```c\nstruct P { int v; };\nvoid byval(struct P p) { p.v = 99; }\nvoid byptr(struct P *p) { p->v = 5; }\nint main(void) {\n    struct P s = {1};\n    byval(s);\n    printf(\"%d \", s.v);\n    byptr(&s);\n    printf(\"%d\", s.v);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "99 5",
+   "1 1",
+   "1 5",
+   "99 99"
+  ],
+  "answer": 2,
+  "explanation": "byval receives a copy, so the change to 99 is lost and s.v is still 1. byptr gets the address and modifies the original, making s.v 5.",
+  "high_yield": true,
+  "tags": [
+   "struct",
+   "call-by-value"
+  ],
+  "source_pattern": "struct by value versus pointer"
+ },
+ {
+  "id": "B-c_struct-014",
+  "section": "B",
+  "topic": "c_struct",
+  "difficulty": "easy",
+  "question": "What is printed?\n\n```c\nstruct A { int x; };\nstruct B { struct A a; int y; };\nint main(void) {\n    struct B b = { {1}, 2 };\n    b.a.x += b.y;\n    printf(\"%d\", b.a.x);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "1",
+   "3",
+   "2",
+   "4"
+  ],
+  "answer": 1,
+  "explanation": "Members of the nested struct are reached with chained dots: b.a.x starts at 1 and is increased by b.y = 2, giving 3.",
+  "high_yield": false,
+  "tags": [
+   "struct",
+   "nested"
+  ]
+ },
+ {
+  "id": "B-c_struct-015",
+  "section": "B",
+  "topic": "c_struct",
+  "difficulty": "medium",
+  "question": "Which struct definition is valid in C?",
+  "options": [
+   "struct node { int data; struct node *next; };",
+   "struct node { int data; struct node next; };",
+   "struct node { int data; node *next; };",
+   "struct node { int data; struct node *next };"
+  ],
+  "answer": 0,
+  "explanation": "A struct cannot contain itself (its size would be infinite), but it can hold a pointer to its own type, which is how linked lists are built. In C the type must be written `struct node *` unless a typedef exists, and the closing brace must be followed by a semicolon.",
+  "high_yield": false,
+  "tags": [
+   "struct",
+   "self-referential"
+  ]
+ },
+ {
+  "id": "B-c_struct-016",
+  "section": "B",
+  "topic": "c_struct",
+  "difficulty": "hard",
+  "question": "What is printed?\n\n```c\nstruct F { unsigned a : 3; unsigned b : 5; };\nint main(void) {\n    struct F f;\n    f.a = 9;\n    f.b = 3;\n    printf(\"%u %u\", f.a, f.b);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "1 3",
+   "9 3",
+   "0 3",
+   "7 3"
+  ],
+  "answer": 0,
+  "explanation": "A 3-bit unsigned field holds 0-7, so storing 9 keeps only the low 3 bits: 9 mod 8 = 1. The 5-bit field b holds 3 unchanged.",
+  "high_yield": false,
+  "tags": [
+   "bit-fields"
+  ]
+ },
+ {
+  "id": "B-c_struct-017",
+  "section": "B",
+  "topic": "c_struct",
+  "difficulty": "medium",
+  "question": "What is the output? (The program writes a file in the current directory.)\n\n```c\nint main(void) {\n    int a, b;\n    FILE *f = fopen(\"t12_nums.txt\", \"w\");\n    fprintf(f, \"%d %d\", 10, 20);\n    fclose(f);\n    f = fopen(\"t12_nums.txt\", \"r\");\n    fscanf(f, \"%d %d\", &a, &b);\n    fclose(f);\n    printf(\"%d\", a + b);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "1020",
+   "10",
+   "0",
+   "30"
+  ],
+  "answer": 3,
+  "explanation": "fprintf writes the text \"10 20\"; reopening in read mode and calling fscanf parses the same two integers back, so a + b = 30.",
+  "high_yield": true,
+  "tags": [
+   "file-io",
+   "fprintf",
+   "fscanf"
+  ],
+  "source_pattern": "file write and read back"
+ },
+ {
+  "id": "B-c_struct-018",
+  "section": "B",
+  "topic": "c_struct",
+  "difficulty": "medium",
+  "question": "What does this program print? (It creates a small text file first.)\n\n```c\nint main(void) {\n    char buf[20];\n    int lines = 0;\n    FILE *f = fopen(\"t12_lines.txt\", \"w\");\n    fputs(\"ab\\ncd\\n\", f);\n    fclose(f);\n    f = fopen(\"t12_lines.txt\", \"r\");\n    while (fgets(buf, sizeof buf, f)) lines++;\n    fclose(f);\n    printf(\"%d\", lines);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "1",
+   "3",
+   "2",
+   "6"
+  ],
+  "answer": 2,
+  "explanation": "The file holds two lines, \"ab\\n\" and \"cd\\n\". fgets returns one line per call and NULL at end of file, so the loop runs twice.",
+  "high_yield": false,
+  "tags": [
+   "file-io",
+   "fgets"
+  ]
+ },
+ {
+  "id": "B-c_struct-019",
+  "section": "B",
+  "topic": "c_struct",
+  "difficulty": "medium",
+  "question": "Which fopen mode opens an existing file for both reading and writing WITHOUT truncating it?",
+  "options": [
+   "\"w+\"",
+   "\"r+\"",
+   "\"w\"",
+   "\"a\""
+  ],
+  "answer": 1,
+  "explanation": "\"r+\" requires the file to exist and keeps its contents. \"w\" and \"w+\" truncate it to zero length, and \"a\" opens for appending only (writes always go to the end).",
+  "high_yield": true,
+  "tags": [
+   "file-io",
+   "fopen"
+  ],
+  "source_pattern": "fopen modes"
+ },
+ {
+  "id": "B-c_struct-020",
+  "section": "B",
+  "topic": "c_struct",
+  "difficulty": "easy",
+  "question": "What is printed?\n\n```c\nint main(void) {\n    FILE *f = fopen(\"no_such_dir/none.txt\", \"r\");\n    if (f == NULL) printf(\"fail\");\n    else printf(\"ok\");\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "ok",
+   "fail",
+   "No output",
+   "Segmentation fault"
+  ],
+  "answer": 1,
+  "explanation": "fopen returns NULL when it cannot open the file (missing directory or file). The program checks for it and prints fail. Using the NULL FILE pointer would crash.",
+  "high_yield": true,
+  "tags": [
+   "file-io",
+   "fopen"
+  ],
+  "source_pattern": "fopen returns NULL"
+ },
+ {
+  "id": "B-c_struct-021",
+  "section": "B",
+  "topic": "c_struct",
+  "difficulty": "hard",
+  "question": "What is printed? (It first writes the 11-byte text \"hello world\" to a file.)\n\n```c\nint main(void) {\n    FILE *f = fopen(\"t12_pos.txt\", \"w+\");\n    fputs(\"hello world\", f);\n    fseek(f, 0, SEEK_END);\n    printf(\"%ld \", ftell(f));\n    fseek(f, 6, SEEK_SET);\n    printf(\"%c\", fgetc(f));\n    fclose(f);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "11 w",
+   "10 w",
+   "11 o",
+   "11 h"
+  ],
+  "answer": 0,
+  "explanation": "After writing 11 bytes and seeking to the end, ftell reports 11. Seeking to offset 6 and reading one character returns 'w' (h-e-l-l-o-space occupies offsets 0-5).",
+  "high_yield": false,
+  "tags": [
+   "file-io",
+   "fseek",
+   "ftell"
+  ]
+ },
+ {
+  "id": "B-c_struct-022",
+  "section": "B",
+  "topic": "c_struct",
+  "difficulty": "hard",
+  "question": "Why does `fgetc` return `int` rather than `char`?",
+  "options": [
+   "Because characters are always stored in two bytes",
+   "Because a char cannot hold ASCII codes",
+   "To allow the function to return more than one character",
+   "So the special value EOF (-1) can be told apart from every valid character value"
+  ],
+  "answer": 3,
+  "explanation": "fgetc returns an unsigned char value converted to int (0-255) or EOF (negative). Storing the result in a plain char can make a legitimate byte look like EOF, or EOF look like a byte, which breaks `while ((c = fgetc(f)) != EOF)` loops.",
+  "high_yield": true,
+  "tags": [
+   "file-io",
+   "eof"
+  ],
+  "source_pattern": "fgetc returns int"
+ },
+ {
+  "id": "B-c_struct-023",
+  "section": "B",
+  "topic": "c_struct",
+  "difficulty": "medium",
+  "question": "What is printed?\n\n```c\n#define LEVEL 2\nint main(void) {\n#if LEVEL > 1\n    printf(\"high\");\n#else\n    printf(\"low\");\n#endif\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "low",
+   "highlow",
+   "high",
+   "No output"
+  ],
+  "answer": 2,
+  "explanation": "`#if` is evaluated by the preprocessor. LEVEL is 2, so the condition 2 > 1 is true and only the first printf remains in the code the compiler sees.",
+  "high_yield": false,
+  "tags": [
+   "preprocessor",
+   "conditional-compilation"
+  ]
+ },
+ {
+  "id": "B-c_struct-024",
+  "section": "B",
+  "topic": "c_struct",
+  "difficulty": "hard",
+  "question": "On a 64-bit gcc system, what is printed?\n\n```c\nstruct R { char *p; int n; };\nstruct Q { int a; char b; } arr[3];\nint main(void) {\n    printf(\"%zu %zu\", sizeof(struct R), sizeof(arr));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "12 12",
+   "16 15",
+   "16 24",
+   "12 24"
+  ],
+  "answer": 2,
+  "explanation": "struct R: an 8-byte pointer, a 4-byte int, then 4 bytes of tail padding to a multiple of 8: 16. struct Q is 4 + 1 + 3 padding = 8 bytes, so three of them occupy 24 bytes.",
+  "high_yield": false,
+  "tags": [
+   "struct",
+   "padding",
+   "sizeof"
+  ]
+ },
+ {
+  "id": "B-c_struct-025",
+  "section": "B",
+  "topic": "c_struct",
+  "difficulty": "hard",
+  "question": "On a 64-bit gcc system, what is printed?\n\n```c\nstruct S { char c; short s; int i; };\nint main(void) {\n    printf(\"%zu %zu %zu\", offsetof(struct S, s), offsetof(struct S, i), sizeof(struct S));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "1 3 6",
+   "2 4 8",
+   "1 2 7",
+   "2 4 7"
+  ],
+  "answer": 1,
+  "explanation": "c is at offset 0. The 2-byte short must be 2-aligned so it sits at offset 2 (1 byte of padding). The int must be 4-aligned, so it sits at offset 4. Total 8 with no tail padding needed.",
+  "high_yield": false,
+  "tags": [
+   "struct",
+   "offsetof"
+  ]
+ },
+ {
+  "id": "B-c_struct-026",
+  "section": "B",
+  "topic": "c_struct",
+  "difficulty": "medium",
+  "question": "What is printed?\n\n```c\nstruct P { int x, y; };\nint main(void) {\n    struct P a = {1};\n    struct P b = { .y = 5 };\n    printf(\"%d %d %d %d\", a.x, a.y, b.x, b.y);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "1 0 0 5",
+   "1 1 5 5",
+   "1 garbage garbage 5",
+   "1 0 5 0"
+  ],
+  "answer": 0,
+  "explanation": "Members left out of an initialiser are zero-initialised. a = {1} leaves y at 0, and the designated initialiser `.y = 5` sets only y, leaving x at 0.",
+  "high_yield": false,
+  "tags": [
+   "struct",
+   "initialisation"
+  ]
+ },
+ {
+  "id": "B-c_struct-027",
+  "section": "B",
+  "topic": "c_struct",
+  "difficulty": "hard",
+  "question": "What is printed? (Binary file I/O; the file size equals three 4-byte ints.)\n\n```c\nint main(void) {\n    int out[3] = {1, 2, 3}, in[3] = {0}, i, s = 0;\n    FILE *f = fopen(\"t12_bin.dat\", \"wb+\");\n    fwrite(out, sizeof(int), 3, f);\n    printf(\"%ld \", ftell(f));\n    rewind(f);\n    fread(in, sizeof(int), 3, f);\n    fclose(f);\n    for (i = 0; i < 3; i++) s += in[i];\n    printf(\"%d\", s);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "3 6",
+   "12 3",
+   "6 12",
+   "12 6"
+  ],
+  "answer": 3,
+  "explanation": "fwrite writes 3 * 4 = 12 bytes, so ftell reports 12. After rewind, fread restores the three ints and their sum is 6.",
+  "high_yield": false,
+  "tags": [
+   "file-io",
+   "fwrite",
+   "fread"
+  ]
+ },
+ {
+  "id": "B-c_struct-028",
+  "section": "B",
+  "topic": "c_struct",
+  "difficulty": "medium",
+  "question": "On a typical 64-bit gcc system, what is the size of this enum type?\n\n```c\nenum color { RED, GREEN, BLUE };\nint main(void) {\n    printf(\"%zu\", sizeof(enum color));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "1",
+   "3",
+   "8",
+   "4"
+  ],
+  "answer": 3,
+  "explanation": "In C an enumeration is compatible with an integer type, and gcc normally uses a 4-byte int for it. It is not 3 bytes (the number of enumerators).",
+  "high_yield": false,
+  "tags": [
+   "enum",
+   "sizeof"
+  ]
+ },
+ {
+  "id": "B-c_struct-029",
+  "section": "B",
+  "topic": "c_struct",
+  "difficulty": "easy",
+  "question": "What does `typedef unsigned int uint;` do?",
+  "options": [
+   "Creates a new variable named uint",
+   "Defines a macro that is replaced by the preprocessor",
+   "Creates an alias name for the type, so `uint x;` declares an unsigned int",
+   "Allocates storage for an unsigned int"
+  ],
+  "answer": 2,
+  "explanation": "typedef introduces a synonym for an existing type; it is handled by the compiler, not the preprocessor, and creates no object. A #define would be a textual replacement, which behaves differently in declarations such as `uint a, b;` versus pointer typedefs.",
+  "high_yield": false,
+  "tags": [
+   "typedef"
+  ]
+ }
+]

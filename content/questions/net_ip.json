@@ -1,0 +1,289 @@
+[
+  {
+    "id": "B-net_ip-001",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "easy",
+    "question": "To which address class does the IPv4 address 172.20.5.9 belong?",
+    "options": [
+      "Class A",
+      "Class B",
+      "Class C",
+      "Class D"
+    ],
+    "answer": 1,
+    "explanation": "Class B first octets run from 128 to 191, and 172 lies in that range. Class A is 1-126, class C 192-223, class D 224-239.",
+    "high_yield": true,
+    "tags": [
+      "classes"
+    ]
+  },
+  {
+    "id": "B-net_ip-002",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "easy",
+    "question": "What is the default subnet mask of a Class C network?",
+    "options": [
+      "255.255.0.0",
+      "255.0.0.0",
+      "255.255.255.0",
+      "255.255.255.192"
+    ],
+    "answer": 2,
+    "explanation": "Class C uses 24 network bits: /24 = 255.255.255.0.",
+    "high_yield": true,
+    "tags": [
+      "classes",
+      "subnet-mask"
+    ]
+  },
+  {
+    "id": "B-net_ip-003",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "medium",
+    "question": "Which of the following is a private IPv4 address?",
+    "options": [
+      "172.32.1.1",
+      "192.169.1.1",
+      "11.0.0.1",
+      "172.31.200.4"
+    ],
+    "answer": 3,
+    "explanation": "The private blocks are 10.0.0.0/8, 172.16.0.0-172.31.255.255 and 192.168.0.0/16. 172.32.1.1 and 192.169.1.1 fall just outside them.",
+    "high_yield": false,
+    "tags": [
+      "private-addresses"
+    ]
+  },
+  {
+    "id": "B-net_ip-004",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "easy",
+    "question": "Which address is the IPv4 loopback address commonly used for testing the local protocol stack?",
+    "options": [
+      "127.0.0.1",
+      "0.0.0.0",
+      "255.255.255.255",
+      "169.254.0.1"
+    ],
+    "answer": 0,
+    "explanation": "The 127.0.0.0/8 block is reserved for loopback; 127.0.0.1 is the usual address. 0.0.0.0 means 'this host' and 255.255.255.255 is the limited broadcast.",
+    "high_yield": true,
+    "tags": [
+      "special-addresses"
+    ]
+  },
+  {
+    "id": "B-net_ip-005",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "easy",
+    "question": "How many bits long is an IPv6 address?",
+    "options": [
+      "64",
+      "128",
+      "32",
+      "256"
+    ],
+    "answer": 1,
+    "explanation": "IPv6 addresses are 128 bits, written as eight groups of four hex digits.",
+    "high_yield": true,
+    "tags": [
+      "ipv6"
+    ]
+  },
+  {
+    "id": "B-net_ip-006",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "medium",
+    "question": "Which is a correct shortened form of 2001:0db8:0000:0000:0000:0000:0000:0001?",
+    "options": [
+      "2001:db8:1",
+      "2001:db8::0:1::",
+      "2001:db8::1",
+      "2001::db8::1"
+    ],
+    "answer": 2,
+    "explanation": "Leading zeros in each group drop and one run of all-zero groups becomes '::'. The '::' may appear only once, and 2001:db8:1 would have too few groups.",
+    "high_yield": false,
+    "tags": [
+      "ipv6"
+    ]
+  },
+  {
+    "id": "B-net_ip-007",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "easy",
+    "question": "Which protocol resolves a known IP address on the local network to a MAC address?",
+    "options": [
+      "RARP",
+      "DNS",
+      "ICMP",
+      "ARP"
+    ],
+    "answer": 3,
+    "explanation": "ARP broadcasts 'who has this IP' and the owner replies with its MAC. DNS maps names to IP addresses, not IPs to MACs.",
+    "high_yield": true,
+    "tags": [
+      "arp"
+    ]
+  },
+  {
+    "id": "B-net_ip-008",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "easy",
+    "question": "What is the main purpose of NAT at a home router?",
+    "options": [
+      "Translate private addresses to a public address so many hosts share it",
+      "Translate domain names to IP addresses",
+      "Assign IP addresses dynamically to hosts",
+      "Encrypt packets between two sites"
+    ],
+    "answer": 0,
+    "explanation": "NAT rewrites source addresses and ports of outgoing packets so private hosts share a public address. Name translation is DNS; address assignment is DHCP.",
+    "high_yield": true,
+    "tags": [
+      "nat"
+    ]
+  },
+  {
+    "id": "B-net_ip-009",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "medium",
+    "question": "What is the order of messages in the DHCP address-lease process?",
+    "options": [
+      "Request, Offer, Discover, Acknowledge",
+      "Discover, Offer, Request, Acknowledge",
+      "Discover, Request, Offer, Acknowledge",
+      "Offer, Discover, Acknowledge, Request"
+    ],
+    "answer": 1,
+    "explanation": "The client broadcasts Discover, a server answers with Offer, the client broadcasts Request for the chosen offer, and the server confirms with Acknowledge (DORA).",
+    "high_yield": false,
+    "tags": [
+      "dhcp"
+    ]
+  },
+  {
+    "id": "B-net_ip-010",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "medium",
+    "question": "The ping utility is built on which pair of ICMP messages?",
+    "options": [
+      "Destination unreachable and source quench",
+      "Time exceeded and redirect",
+      "Echo request and echo reply",
+      "Router solicitation and advertisement"
+    ],
+    "answer": 2,
+    "explanation": "ping sends an ICMP echo request and waits for an echo reply, measuring round-trip time.",
+    "high_yield": false,
+    "tags": [
+      "icmp"
+    ]
+  },
+  {
+    "id": "B-net_ip-011",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "medium",
+    "question": "A router receives an IPv4 packet whose TTL becomes 0 after decrement. What does it do?",
+    "options": [
+      "Forwards it to the default gateway",
+      "Sends it back with TTL reset to 64",
+      "Broadcasts it on all interfaces",
+      "Discards it and sends an ICMP Time Exceeded message to the source"
+    ],
+    "answer": 3,
+    "explanation": "TTL stops packets from looping forever. On reaching zero the router drops the packet and reports ICMP Time Exceeded, which traceroute exploits.",
+    "high_yield": true,
+    "tags": [
+      "ttl",
+      "icmp"
+    ]
+  },
+  {
+    "id": "B-net_ip-012",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "easy",
+    "question": "A destination address of 230.1.2.3 belongs to which class and what is it used for?",
+    "options": [
+      "Class D, multicast",
+      "Class C, unicast",
+      "Class E, experimental",
+      "Class D, broadcast"
+    ],
+    "answer": 0,
+    "explanation": "Class D covers 224.0.0.0-239.255.255.255 and is reserved for multicast groups.",
+    "high_yield": false,
+    "tags": [
+      "classes"
+    ]
+  },
+  {
+    "id": "B-net_ip-013",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "medium",
+    "question": "The network 192.168.1.0/24 is split into 4 equal subnets. What mask is used?",
+    "options": [
+      "255.255.255.224",
+      "255.255.255.192",
+      "255.255.255.128",
+      "255.255.255.240"
+    ],
+    "answer": 1,
+    "explanation": "Four subnets need 2 borrowed bits, so the prefix becomes /26 = 255.255.255.192 with 64 addresses per subnet.",
+    "high_yield": true,
+    "tags": [
+      "subnetting"
+    ]
+  },
+  {
+    "id": "B-net_ip-014",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "easy",
+    "question": "A host that fails to reach a DHCP server may configure an address in which block?",
+    "options": [
+      "127.0.0.0/8",
+      "224.0.0.0/4",
+      "169.254.0.0/16",
+      "10.0.0.0/8"
+    ],
+    "answer": 2,
+    "explanation": "Automatic private IP addressing (link-local) picks an address from 169.254.0.0/16 when DHCP is unavailable.",
+    "high_yield": false,
+    "tags": [
+      "special-addresses"
+    ]
+  },
+  {
+    "id": "B-net_ip-015",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "hard",
+    "question": "A 4000-byte IPv4 datagram (20-byte header) crosses a link with MTU 1500. Fragments carry 1480 data bytes each, except the last. What is the fragment offset field of the last fragment?",
+    "options": [
+      "185",
+      "296",
+      "1480",
+      "370"
+    ],
+    "answer": 3,
+    "explanation": "Data = 3980 bytes. Fragments carry 1480, 1480 and 1020 bytes. Offsets count 8-byte units: 0, 1480/8 = 185, 2960/8 = 370. The last fragment's offset is 370.",
+    "high_yield": false,
+    "tags": [
+      "fragmentation"
+    ]
+  }
+]

@@ -1,0 +1,232 @@
+[
+  {
+    "id": "A-q_work-001",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "easy",
+    "question": "A can finish a job in 20 days. What fraction of the job does A finish in 5 days?",
+    "options": [
+      "1/5",
+      "1/4",
+      "1/2",
+      "1/3"
+    ],
+    "answer": 1,
+    "explanation": "A does 1/20 a day, so in 5 days 5/20 = 1/4.",
+    "high_yield": false,
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "id": "A-q_work-002",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "easy",
+    "question": "Asha can complete a task in 8 days and Brij in 24 days. How many days will they take together?",
+    "options": [
+      "8 days",
+      "12 days",
+      "6 days",
+      "16 days"
+    ],
+    "answer": 2,
+    "explanation": "Rate = 1/8 + 1/24 = 4/24 = 1/6, so 6 days.",
+    "high_yield": true,
+    "tags": [
+      "together"
+    ]
+  },
+  {
+    "id": "A-q_work-003",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "medium",
+    "question": "A is twice as efficient as B. Together they finish a task in 12 days. How long would B take alone?",
+    "options": [
+      "18 days",
+      "24 days",
+      "72 days",
+      "36 days"
+    ],
+    "answer": 3,
+    "explanation": "Rates 2:1, combined 3 units a day for 12 days gives 36 units. B at 1 unit a day needs 36 days.",
+    "high_yield": true,
+    "tags": [
+      "efficiency"
+    ]
+  },
+  {
+    "id": "A-q_work-004",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "hard",
+    "question": "A and B can do a job in 12 days, B and C in 15 days, A and C in 20 days. In how many days can all three do it together?",
+    "options": [
+      "10 days",
+      "9 days",
+      "12 days",
+      "15 days"
+    ],
+    "answer": 0,
+    "explanation": "Adding the three pairs: 2(A + B + C) = 1/12 + 1/15 + 1/20 = 12/60 = 1/5, so A + B + C = 1/10 and all three take 10 days.",
+    "high_yield": true,
+    "tags": [
+      "three-workers"
+    ]
+  },
+  {
+    "id": "A-q_work-005",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "hard",
+    "question": "One tap fills a tank in 6 hours and a second fills it in 12 hours. A drain empties the full tank in 4 hours. If all three are opened together on an empty tank, what happens?",
+    "options": [
+      "It fills in 12 hours",
+      "The tank never fills",
+      "It fills in 6 hours",
+      "It fills in 8 hours"
+    ],
+    "answer": 1,
+    "explanation": "Net rate = 1/6 + 1/12 - 1/4 = 2/12 + 1/12 - 3/12 = 0. The outflow cancels the inflow exactly.",
+    "high_yield": true,
+    "tags": [
+      "pipes",
+      "cistern"
+    ]
+  },
+  {
+    "id": "A-q_work-006",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "easy",
+    "question": "Two pipes can fill a tank in 20 minutes and 30 minutes respectively. How long will they take if both are opened together?",
+    "options": [
+      "10 minutes",
+      "15 minutes",
+      "12 minutes",
+      "25 minutes"
+    ],
+    "answer": 2,
+    "explanation": "Rate = 1/20 + 1/30 = 5/60 = 1/12, so 12 minutes.",
+    "high_yield": true,
+    "tags": [
+      "pipes"
+    ]
+  },
+  {
+    "id": "A-q_work-007",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "medium",
+    "question": "A tap can fill a tank in 4 hours, but a leak at the bottom can empty the full tank in 12 hours. How long does the tank take to fill with the leak present?",
+    "options": [
+      "8 hours",
+      "5 hours",
+      "3 hours",
+      "6 hours"
+    ],
+    "answer": 3,
+    "explanation": "Net rate = 1/4 - 1/12 = 2/12 = 1/6, so 6 hours.",
+    "high_yield": true,
+    "tags": [
+      "pipes",
+      "leak"
+    ]
+  },
+  {
+    "id": "A-q_work-008",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "medium",
+    "question": "A can do a job in 20 days and B in 30 days. They work together for 6 days. What fraction of the job is left?",
+    "options": [
+      "1/2",
+      "3/5",
+      "1/3",
+      "2/5"
+    ],
+    "answer": 0,
+    "explanation": "Together: 1/20 + 1/30 = 1/12 a day. In 6 days: 6/12 = 1/2 done, so 1/2 is left.",
+    "high_yield": false,
+    "tags": [
+      "partial-work"
+    ]
+  },
+  {
+    "id": "A-q_work-009",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "easy",
+    "question": "8 men can complete a piece of work in 12 days. How many men are needed to finish it in 6 days?",
+    "options": [
+      "12 men",
+      "16 men",
+      "14 men",
+      "24 men"
+    ],
+    "answer": 1,
+    "explanation": "Man-days = 8 x 12 = 96. For 6 days: 96/6 = 16 men.",
+    "high_yield": true,
+    "tags": [
+      "man-days"
+    ]
+  },
+  {
+    "id": "A-q_work-010",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "hard",
+    "question": "6 men or 9 women can build a wall in 20 days. How long will 4 men and 6 women take?",
+    "options": [
+      "12 days",
+      "18 days",
+      "15 days",
+      "10 days"
+    ],
+    "answer": 2,
+    "explanation": "6 men = 9 women, so 4 men = 6 women. The group is 12 women. 9 women take 20 days, so 12 women take 20 x 9/12 = 15 days.",
+    "high_yield": true,
+    "tags": [
+      "men-women"
+    ]
+  },
+  {
+    "id": "A-q_work-011",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "medium",
+    "question": "A is 50% more efficient than B. B alone can finish a job in 30 days. How long does A take alone?",
+    "options": [
+      "45 days",
+      "15 days",
+      "25 days",
+      "20 days"
+    ],
+    "answer": 3,
+    "explanation": "A's rate is 1.5 times B's, so A's time = 30/1.5 = 20 days. Not 15: 50% more speed is not 50% fewer days.",
+    "high_yield": true,
+    "tags": [
+      "efficiency"
+    ]
+  },
+  {
+    "id": "A-q_work-012",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "medium",
+    "question": "Asha alone takes 10 days and Brij alone takes 15 days to finish a job. They are paid Rs 6000 for doing it together. How much should Asha get?",
+    "options": [
+      "Rs 3600",
+      "Rs 3000",
+      "Rs 2400",
+      "Rs 4000"
+    ],
+    "answer": 0,
+    "explanation": "Wages share by work done, rates 1/10 : 1/15 = 3:2. Asha = 3/5 x 6000 = 3600.",
+    "high_yield": false,
+    "tags": [
+      "wages"
+    ]
+  }
+]

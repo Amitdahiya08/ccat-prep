@@ -1,0 +1,306 @@
+# Researched on 2026-12-21; official figures come from cdac.in pages and the Feb-2027 Admission Booklet.
+retrieved_on: "2026-12-21"
+disclaimer: >-
+  Compiled from C-DAC's own pages and third-party reports on the retrieval date. C-DAC revises dates, fees and
+  rules every cycle, so confirm everything on cdac.in / acts.cdac.in before acting. Anything marked
+  "not found / unverified" could not be confirmed from a source. These are original practice questions modelled
+  on question patterns that candidates commonly report for C-CAT. They are not real past papers.
+sections:
+  - id: about_cdac_acts
+    title: What C-DAC and ACTS are
+    body_md: |
+      **C-DAC** (Centre for Development of Advanced Computing) is an Indian government R&D organisation in IT and
+      electronics. Its **ACTS** (Advanced Computing Training School, Pune) runs the admission process for
+      C-DAC's post-graduate programmes through the **C-DAC Common Admission Test (C-CAT)**. ACTS Pune handles
+      C-CAT registration, ranking, online counselling and fee collection; the courses themselves are delivered at
+      many C-DAC and authorised training centres across India.
+
+      The official page now describes the former "PG Diploma" courses as **NCVET-approved 1200-hour Post Graduate
+      Certificate Programmes (PGCP) of 40 credits** (older material and most coaching sites still say PG-DAC,
+      PG-DBDA and so on). The Feb-2027 batch page speaks of 12 such courses; nine are listed under Category II
+      and two under Category III on the admission page.
+    sources:
+      - {title: "C-DAC ACTS landing page (acts.cdac.in redirects here)", url: "https://cdac.in/index.aspx?id=acts", retrieved: "2026-12-21"}
+      - {title: "Admission Booklet, Feb 2027 batch, v1.0", url: "https://cdac.in/index.aspx?id=acts_photo&dynamicid=PDF/Admission%20Booklet%20V1_0.pdf", retrieved: "2026-12-21"}
+    conflicts:
+      - "Landing page says '12 advanced ICT skill development courses'; the admission page tabulates 11 (nine Category II + two Category III). The gap is not explained on the pages read."
+  - id: ccat_overview
+    title: C-CAT overview
+    body_md: |
+      C-CAT is a computer-based test held at C-DAC test centres in several cities (three city choices are made at
+      registration). For the Feb-2027 batch it is on **9 and 10 January 2027**, English medium, with three
+      one-hour papers (Section A, B, C). A candidate sits only the papers of the chosen category:
+
+      - **Category II**: Section A + Section B
+      - **Category III**: Section A + Section B + Section C
+
+      Rank lists are valid only for the batch of that cycle. Appearing in C-CAT or being on a rank list does not by
+      itself guarantee admission. C-CAT is the only entry route for these programmes.
+
+      **Official syllabus (indicative):**
+
+      - Section A: English, Quantitative Aptitude, Reasoning, **Computer Fundamentals & Concepts of Programming**
+      - Section B: C Programming, Data Structures, OOP Concepts using C++, Operating Systems & Networking,
+        Basics of Big Data & Artificial Intelligence
+      - Section C: Computer Architecture, Digital Electronics, Microprocessors
+    sources:
+      - {title: "Admission page, Feb 2027 batch (course list, categories, pattern)", url: "https://cdac.in/index.aspx?id=edu_acts_PGDiplomaAdmission", retrieved: "2026-12-21"}
+      - {title: "Admission Booklet, Feb 2027 batch, v1.0 (section 7.2, section 10)", url: "https://cdac.in/index.aspx?id=acts_photo&dynamicid=PDF/Admission%20Booklet%20V1_0.pdf", retrieved: "2026-12-21"}
+    conflicts:
+      - "Official booklet puts Computer Fundamentals in Section A and lists C++ (not Java) and 'Big Data & AI' in Section B; this app's taxonomy files Computer Fundamentals under Section B and adds Python and Java topics from third-party reports. Treat Computer Fundamentals as needed for both papers, and Python/Java as extras not in the official syllabus."
+  - id: courses
+    title: Official course list and papers needed
+    body_md: |
+      Feb-2027 batch (names as on the official admission page; the old short names in brackets are the common
+      equivalents and the mapping is our inference from the names, not stated by C-DAC):
+
+      | Course | Papers | Delivery |
+      |---|---|---|
+      | PGCP-AC Advanced Computing (old PG-DAC) | A + B | Online and physical |
+      | PGCP-BDA Big Data Analytics (old PG-DBDA) | A + B | Online and physical |
+      | PGCP-AI Artificial Intelligence (old PG-DAI) | A + B | Online and physical |
+      | PGCP-MC Mobile Computing | A + B | Physical only |
+      | PGCP-ITISS IT Infrastructure, Systems & Security (old PG-DITISS) | A + B | Physical only |
+      | PGCP-ASSD Advanced Secure Software Development | A + B | Physical only |
+      | PGCP-HPCSA HPC System Administration (old PG-DHPCSA) | A + B | Physical only |
+      | PGCP-CSF Cyber Security & Forensics | A + B | Online and physical |
+      | PGCP-RAT Robotics & Allied Technologies (old PG-DRAT) | A + B | Physical only |
+      | PGCP-ESD Embedded Systems Design (old PG-DESD) | A + B + C | Physical only |
+      | PGCP-VLSI VLSI Design (old PG-DVLSI) | A + B + C | Physical only |
+
+      The 900-hour "PG Diploma" label has been replaced by the 1200-hour PG Certificate label.
+    sources:
+      - {title: "Admission page, Feb 2027 batch (Table 1 and category tables)", url: "https://cdac.in/index.aspx?id=edu_acts_PGDiplomaAdmission", retrieved: "2026-12-21"}
+      - {title: "Admission Booklet, Feb 2027 batch, v1.0 (section 7.1)", url: "https://cdac.in/index.aspx?id=acts_photo&dynamicid=PDF/Admission%20Booklet%20V1_0.pdf", retrieved: "2026-12-21"}
+    conflicts:
+      - "Older third-party pages still describe a 'PG-DAC' needing A + B and a 'PG-DBDA'; the official page now uses the PGCP-* names. Courses vary by cycle, so recheck the list for the batch you target."
+  - id: eligibility
+    title: Eligibility
+    body_md: |
+      **Common criterion (all courses):** an Engineering/Technology graduate (10+2+4 or 10+3+3) in IT, Computer
+      Science, Electronics, Telecommunications, Electrical or Instrumentation, **or** an MSc/MS (10+2+3+2) in
+      Computer Science, IT or Electronics. Minimum marks follow the norms of the graduating university.
+
+      **Course-specific (official admission page, Feb 2027):**
+
+      - PGCP-AC, PGCP-BDA, PGCP-MC, PGCP-CSF: any engineering graduate; MCA/MCM; PG in Physics/Maths/Statistics;
+        (AC/BDA/MC also PG in Management with an IT/CS/CA graduation). Minimum **55%**.
+      - PGCP-AI: any engineering graduate; MCA/MCM; PG in Physics/Maths/Statistics. Minimum **60%**.
+      - PGCP-ITISS: PG in Maths/Statistics; MCA. 55%.
+      - PGCP-ASSD: MCA. 55%.
+      - PGCP-HPCSA: PG in Maths or allied areas; MCA. 55%.
+      - PGCP-RAT: graduate in Mechatronics or Mechanical Engineering. 55%.
+      - PGCP-ESD, PGCP-VLSI: common criteria only. 55%.
+
+      There is no stated age limit in the sources read (not found on the official pages; one third-party report
+      says none). Candidates in their final year can usually apply subject to the cycle's rules: **not found /
+      unverified** on the pages read, check the booklet.
+    sources:
+      - {title: "Admission page, Feb 2027 batch", url: "https://cdac.in/index.aspx?id=edu_acts_PGDiplomaAdmission", retrieved: "2026-12-21"}
+      - {title: "ACTS landing page (eligibility summary)", url: "https://cdac.in/index.aspx?id=acts", retrieved: "2026-12-21"}
+    conflicts:
+      - "A third-party search summary quoted 55% for ESD/VLSI as unverified; the official admission page confirms 55%."
+  - id: exam_pattern
+    title: Exam pattern and conflicting figures
+    body_md: |
+      **Official (Feb-2027 admission page and booklet):** each section is a **1-hour** computerised paper of
+      **50 objective questions**, four options, one correct. Marking is **+3 for a correct answer, -1 for a
+      wrong answer, 0 for unattempted**, so the maximum is **150 marks per section**. Section A runs
+      9:30-10:30 am or 2:00-3:00 pm, Section B 10:45-11:45 am or 3:15-4:15 pm (Section C 12:00-1:00 pm or
+      4:30-5:30 pm); the exact slot is printed on the admit card.
+
+      **What this app follows:** 50 questions, 150 marks, 60 minutes per section, +3 / -1, Section A then
+      Section B. This matches the official figures. Section-wise question counts inside a paper (for example 15
+      English, 20 quant, 15 reasoning) are **not published** by C-DAC; the app's mock blueprint is an estimate
+      from third-party reports.
+
+      | Item | Official (cdac.in, Feb 2027) | Third-party reports read | App follows |
+      |---|---|---|---|
+      | Questions per section | 50 | 50 | 50 |
+      | Marks per section | 150 | 150 | 150 |
+      | Duration per section | 60 min | 60 min | 60 min |
+      | Marking | +3 / -1 / 0 | +3 / -1 | +3 / -1 / 0 |
+      | Tie-break | Higher Section A marks first (see below) | Some say higher Section B marks | Section A first (official) |
+      | Section A content | English, Quant, Reasoning, Computer Fundamentals & Programming Concepts | English, Quant, Reasoning | Official |
+      | Section B content | C, DS, C++ OOP, OS & Networking, Big Data & AI basics | C, DS, OOP, OS, Networking, DBMS/SQL, Python (varies by listing) | Official core plus extras |
+      | Section C | A, B, C only for ESD/VLSI | 'Section C for DESD/DVLSI/DRAT' | Official |
+      | Mode | Computerised at test centres | Online | Test-centre CBT |
+      | Questions per topic | Not published | Varies by site | Estimate only |
+
+      The app's tie-break wording in earlier planning notes ("higher Section B marks") conflicts with the
+      official booklet and should be corrected to match the official rule.
+    sources:
+      - {title: "Admission page, Feb 2027 batch", url: "https://cdac.in/index.aspx?id=edu_acts_PGDiplomaAdmission", retrieved: "2026-12-21"}
+      - {title: "Admission Booklet, Feb 2027 batch, v1.0 (sections 7.2, 7.3, 10)", url: "https://cdac.in/index.aspx?id=acts_photo&dynamicid=PDF/Admission%20Booklet%20V1_0.pdf", retrieved: "2026-12-21"}
+      - {title: "Shiksha C-CAT exam pattern (search snippet only; page returned 403 to fetch)", url: "https://www.shiksha.com/college/centre-for-development-of-advanced-computing/cdac-c-cat-exam-pattern", retrieved: "2026-12-21"}
+    conflicts:
+      - "Tie-break: official booklet = more marks in Section A first, then correct/attempted ratio in the required sections; earlier project notes (Testbook 2023 summary) say higher Section B marks. The app follows the official booklet."
+      - "Official syllabus lists C++ for OOP; many third-party listings mention Java and Python. The app keeps Java/Python only as optional extra practice."
+      - "Number of questions per topic inside a paper is not published anywhere official; any topic weightage is an estimate."
+  - id: tie_break
+    title: Ranking, qualifying rules and tie-breaks
+    body_md: |
+      Rules from the Feb-2027 booklet (section 10):
+
+      - Ranks are given on **Sections A+B** (Category II) and **A+B+C** (Category III).
+      - The **lowest 10% performers in Section A** are not qualified for ranking; candidates with **zero or
+        negative marks in Section B** (or in C for Category III) are not ranked either. Failing the cut in
+        Section A or B means no rank even with good marks elsewhere.
+      - **Tie-break:** same total, then **more marks in Section A** gets the higher rank. If still tied, the
+        higher ratio of *correct answers / attempted questions* in the sections required for that category wins.
+        Candidates equal on all of these share the same rank.
+
+      Practical consequence: do not leave Section A weak, and do not guess blindly, since wrong answers cost 1
+      mark each and the accuracy ratio decides final ties.
+    sources:
+      - {title: "Admission Booklet, Feb 2027 batch, v1.0 (section 10)", url: "https://cdac.in/index.aspx?id=acts_photo&dynamicid=PDF/Admission%20Booklet%20V1_0.pdf", retrieved: "2026-12-21"}
+    conflicts:
+      - "Third-party summaries claim Section B is the tie-break; the booklet says Section A."
+  - id: dates_cycle
+    title: Important dates and admission cycle
+    body_md: |
+      **Dated (Feb-2027 batch, official calendar):**
+
+      | Event | Date |
+      |---|---|
+      | Registration and application open | 25 November 2026 |
+      | Registration, application and fee payment close | 29 December 2026 |
+      | Admit card download | 5-9 January 2027 |
+      | C-CAT | 9 and 10 January 2027 |
+      | Rank announcement | 21 January 2027 |
+      | 1st counselling | 21-28 January 2027 |
+      | Round 1 seat allocation | 29 January 2027 |
+      | Round 2 seat allocation | 6 February 2027 |
+      | 2nd counselling | 11-16 February 2027 |
+      | Round 3 seat allocation | 17 February 2027 |
+      | Balance fee deadline | 22 February 2027 |
+      | Last date for student registration | 23 February 2027 |
+      | Programmes start / end | 24 February 2027 / 10 August 2027 |
+
+      **Typical (inferred pattern, not a commitment):** two intakes a year, a February batch with a January C-CAT
+      and an August batch with a July C-CAT. Third-party headlines for 2026 (not fetched in full) report a January
+      2026 test on 10-11 January and an August-batch test on 4-5 July 2026, with registration from 26 May.
+      The August 2027 dates are **not found / unverified**.
+    sources:
+      - {title: "Admission calendar, Feb 2027", url: "https://cdac.in/index.aspx?id=edu_acts_PGCPAdmission&impdate=true", retrieved: "2026-12-21"}
+      - {title: "Careers360 news: C-CAT 2026 August session (headline from search results)", url: "https://news.careers360.com/cdac-c-cat-2026-august-registration-from-may-26-eligibility-application-fees-exam-pattern-date-diploma-certificate-courses/amp", retrieved: "2026-12-21"}
+      - {title: "Careers360 news: C-CAT 2026 January (headline from search results)", url: "https://news.careers360.com/cdac-c-cat-2026-registration-begins-eligibility-application-fee-pattern-cbt-mode-pg-diploma-certificate-courses-exam-date", retrieved: "2026-12-21"}
+    conflicts:
+      - "The 2026 dates come from search-result headlines only (the pages returned 403 when fetched), so they are lower confidence than the official 2027 calendar."
+  - id: registration_fees
+    title: Registration and fees
+    body_md: |
+      **C-CAT fee (incl. GST, non-refundable):** Rs 1,550 for Category II (A+B); Rs 1,750 for Category III
+      (A+B+C).
+
+      **Registration steps (official):** register on cdac.in or acts.cdac.in to get a Form Number (your login);
+      fill personal and qualifying-degree details (must match your documents at admission); choose Category II or
+      III (cannot be changed after submission); upload a passport photograph; choose three exam cities; pay the
+      fee online (netbanking, UPI, cards); save or print the application. Help: actssupport@cdac.in, 020-25503143.
+
+      **Course fees (+GST), Feb 2027:** PGCP-AC Rs 84,150 online / Rs 99,000 physical; PGCP-BDA Rs 97,750 online /
+      Rs 1,15,000 physical; PGCP-AI Rs 1,27,500 online / Rs 1,50,000 physical; PGCP-CSF Rs 84,150 online /
+      Rs 99,000 physical; PGCP-MC, ITISS, ASSD, HPCSA, RAT, ESD, VLSI Rs 99,000 physical only. First instalment
+      Rs 15,000 + GST; caution deposit for the 2nd counselling Rs 15,000 + GST.
+    sources:
+      - {title: "Admission page, Feb 2027 batch", url: "https://cdac.in/index.aspx?id=edu_acts_PGDiplomaAdmission", retrieved: "2026-12-21"}
+      - {title: "Admission calendar, Feb 2027 (fees)", url: "https://cdac.in/index.aspx?id=edu_acts_PGCPAdmission&impdate=true", retrieved: "2026-12-21"}
+      - {title: "Admission Booklet, Feb 2027 batch, v1.0 (section 8, table 9)", url: "https://cdac.in/index.aspx?id=acts_photo&dynamicid=PDF/Admission%20Booklet%20V1_0.pdf", retrieved: "2026-12-21"}
+    conflicts:
+      - "One third-party result quoted Rs 90,000 + GST for ESD/VLSI; the official page shows Rs 99,000 + GST (the app uses the official figure)."
+  - id: counselling
+    title: Counselling and seat allotment
+    body_md: |
+      The process has **2 counselling sessions and 3 rounds** of seat allocation. Counselling means filling
+      preferences of courses and centres online.
+
+      1. **1st counselling** (21-28 Jan 2027): choose courses (only those you are eligible for) and any number of
+         centres, in order of preference.
+      2. **Round 1** (29 Jan): seats are allotted strictly by C-CAT rank and your preference order. Pay the first
+         instalment (Rs 15,000 + GST) by 4 Feb 5 pm; paying lets you **lock/freeze** the Round 1 seat even if it
+         is not your top choice. If you do not lock, you are considered in Round 2.
+      3. **Round 2** (6 Feb): can improve you to a higher preference. Round-2 seats are final; first-time
+         allocations pay the first instalment by 10 Feb 5 pm.
+      4. **2nd counselling** (11-16 Feb): last chance for vacant seats, with a Rs 15,000 + GST caution deposit and
+         fresh preferences. **Round 3** result on 17 Feb. The caution deposit is refunded only if no seat is
+         allotted in Round 3.
+      5. Balance fee by 22 Feb, student registration by 23 Feb, course starts 24 Feb 2027.
+
+      A candidate cannot join a lower preference after being allotted a higher one. No seat is allotted outside
+      the preferences filled. **Withdrawal penalties** (booklet table 12): Rs 1,000 + GST (29 Jan-4 Feb),
+      Rs 5,000 (5-10 Feb), Rs 10,000 (11-16 Feb), Rs 15,000 (17-23 Feb), 50% of course fee (24 Feb-23 Mar), full fee
+      after 23 March (all + GST). A separate reporting date was not listed on the pages read.
+    sources:
+      - {title: "Admission Booklet, Feb 2027 batch, v1.0 (sections 11, 13)", url: "https://cdac.in/index.aspx?id=acts_photo&dynamicid=PDF/Admission%20Booklet%20V1_0.pdf", retrieved: "2026-12-21"}
+      - {title: "Admission page, Feb 2027 batch", url: "https://cdac.in/index.aspx?id=edu_acts_PGDiplomaAdmission", retrieved: "2026-12-21"}
+    conflicts: []
+  - id: cutoffs
+    title: Cut-off trends
+    body_md: |
+      **C-DAC publishes no centre-wise or course-wise closing ranks or marks cut-offs** in the official pages read
+      (not found / unverified). Only the qualifying rules in the ranking section are official.
+
+      Unofficial, unverified, year-mixed student reports (2016 to 2025) say, qualitatively: the Pune centres
+      (ACTS Pune, Sunbeam Pune/Karad, IACSD Akurdi) close at the best ranks, Bangalore and Hyderabad centres at
+      mid-range ranks, and many other centres accept far larger ranks; closing ranks move with the year, round and
+      course (PG-DAC is generally more sought after than other courses). These reports quote contradictory
+      numbers, so **no numeric cut-off is reproduced here**.
+    sources:
+      - {title: "Careers360 Q&A: C-CAT rank 1206, July 2025 (search snippet)", url: "https://www.careers360.com/question-my-rank-is-1206-in-ccat-2025-july-examination-i-prefer-dai-and-dbda-courses-which-institutes-i-might-get-into-and-what-is-the-cutoff-for-dai-course-in-pune", retrieved: "2026-12-21"}
+      - {title: "Blog: CDAC institute cutoff (unofficial, search snippet)", url: "https://howrm.blogspot.com/2019/07/cdac-institute-cutoff.html", retrieved: "2026-12-21"}
+    conflicts:
+      - "Sources disagree widely on closing ranks for the same centre (for example Hyderabad), so the app shows none."
+  - id: books
+    title: Recommended reference books
+    body_md: |
+      Official list from the Feb-2027 booklet (table 6b); C-DAC advises reading more than these:
+
+      | Topic | Book |
+      |---|---|
+      | English | Any high-school grammar book (e.g. Wren & Martin) |
+      | Quantitative Aptitude & Reasoning | Quantitative Aptitude Fully Solved (R. S. Aggarwal); Quantitative Aptitude (M. Tyra); Barron's New GRE |
+      | Computer Fundamentals & Concepts of Programming | Foundations of Computing (Pradeep Sinha & Priti Sinha) |
+      | C Programming | The C Programming Language (Kernighan & Ritchie); Let Us C (Yashavant Kanetkar) |
+      | Data Structures | Data Structures Through C in Depth (S. K. Srivastava) |
+      | Operating Systems | Operating System Principles (Silberschatz, Galvin, Gagne) |
+      | Networking | Data Communication & Networking (Forouzan) |
+      | OOP using C++ | Test Your C++ Skills (Yashavant Kanetkar) |
+      | Big Data & AI basics | Fundamentals of Data Engineering (Reis, Housley); Artificial Intelligence for Dummies (Mueller, Massaron) |
+      | Section C | Computer Organization & Architecture (Stallings); Digital Design (Morris Mano); Microprocessor Architecture with 8085 (Gaonkar) |
+
+      The booklet spells two authors "Aggrawal" and "M Tyara"; the usual spellings are used above.
+    sources:
+      - {title: "Admission Booklet, Feb 2027 batch, v1.0 (table 6b)", url: "https://cdac.in/index.aspx?id=acts_photo&dynamicid=PDF/Admission%20Booklet%20V1_0.pdf", retrieved: "2026-12-21"}
+    conflicts:
+      - "Booklet author spellings differ slightly from the commonly used spellings (R. S. Aggarwal, M. Tyra)."
+  - id: strategy
+    title: Preparation strategy summary
+    body_md: |
+      This is advice from the app's authors, not an official or sourced claim.
+
+      - Section A decides rank eligibility (bottom 10% are dropped) and breaks ties, so give English, quant and
+        reasoning a steady daily slot from day 1.
+      - Use the official syllabus as the spine: C, data structures, C++/OOP, OS and networking carry Section B.
+      - Negative marking is -1 against +3, so guess only when you can eliminate options; track accuracy, since
+        correct/attempted is the final tie-break.
+      - Study in the 20-day plan order, take each mock under the timed screen-lock, then review every wrong answer
+        and note the topic, not just the question.
+      - Learn the fundamentals tested repeatedly (number-system conversion, scheduling, tree traversals, pointer
+        output questions, syllogisms, blood relations) until they are routine.
+    sources: []
+    conflicts: []
+  - id: past_papers
+    title: Past papers and what this app's questions are
+    body_md: |
+      **No official past C-CAT papers are published.** Only memory-based recollections circulate on forums and
+      coaching sites, and those are not reliable or authorised; this app does not copy them.
+
+      Every question in this app is **original** and written to match the topics and styles that candidates
+      commonly report. Questions modelled on frequently reported patterns are flagged **high-yield**. The mocks'
+      "repeat rate" is the share of those high-yield pattern questions and re-used questions across mocks; it
+      is **never** a claim that C-CAT repeats these exact items. Topic weightage in the app is an estimate from
+      third-party reports, not an official figure.
+    sources:
+      - {title: "Admission Booklet, Feb 2027 batch (syllabus is indicative; no papers published)", url: "https://cdac.in/index.aspx?id=acts_photo&dynamicid=PDF/Admission%20Booklet%20V1_0.pdf", retrieved: "2026-12-21"}
+    conflicts:
+      - "Some coaching sites advertise 'previous year papers'; these are memory-based and unofficial."

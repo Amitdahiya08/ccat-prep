@@ -1,0 +1,196 @@
+id: c_struct
+title: Structures, Unions, Enums & File I/O
+section: B
+group: C Programming
+summary: 'A reading chapter on user-defined data in C: structures and how to reach their members, the padding rules that make sizeof larger than the sum of the parts (with a method you can apply in ten seconds), unions that share storage, enums, typedef and bit fields, then text and binary file handling with fopen modes, fgets/fscanf, fseek/ftell, and conditional compilation.'
+est_minutes: 64
+concepts:
+- heading: Why this chapter matters and how C-CAT tests it
+  body_md: |
+    Until now every variable in this course has been a single number or a row of identical numbers. Real data is rarely like that: a student has a name, a roll number and a mark; a point has two coordinates. A **structure** lets you bundle values of different types under one name. A **union** lets different views share the same bytes. An **enum** gives names to small integer constants, and file I/O lets the data survive after the program ends.
+
+    In a C-CAT style paper this chapter produces a recognisable set of questions. The most reliable is the `sizeof` of a structure, where the answer is not the sum of the members because of padding; the second is the `sizeof` of a union, which is the size of its largest member (rounded up); the third is output prediction with enum values, struct copying, `.` versus `->`, and passing a structure by value versus by pointer. File questions are shorter: which `fopen` mode, what `fgetc` returns, what `fopen` returns on failure, and what a short write-then-read program prints.
+
+    After reading, you should be able to compute the offsets and the total size of a structure on a 64-bit machine, say what a union holds after a write, list the values of an enum with explicit assignments, and follow a program that writes a file and reads it back. As before, we assume 64-bit gcc: `char` is 1 byte (alignment 1), `short` is 2 (alignment 2), `int` and `float` are 4 (alignment 4), and `long`, `double` and pointers are 8 (alignment 8).
+- heading: Structures and member access
+  body_md: |
+    A **structure** is a user-defined type that groups named members, possibly of different types, in one block of memory. You declare the shape with `struct P { int x, y; };`. This creates a type `struct P` (the tag is `P`), but no variable yet; the semicolon after the closing brace is mandatory and forgetting it is a classic compile error. You then declare variables, `struct P a;`, or you can do both at once.
+
+    Members are reached with the **dot operator**: `a.x = 3;`. When you hold a pointer to a structure, you reach members with the **arrow operator**: if `q = &a;` then `q->x` is the same as `(*q).x`. The parentheses in the long form matter because `.` binds tighter than `*`; `*q.x` would mean `*(q.x)` and be an error. The rule of thumb for exams: a structure variable takes a dot, a pointer to a structure takes an arrow. My test with `struct P a = {1, 2}; struct P *q = &a; q->x += 5;` printed 6 for `a.x` and 2 for `(*q).y`.
+
+    Initialisation uses braces in member order: `struct P a = {1, 2};`. If you supply fewer values, the rest are zero, so `struct P z = {7};` gives x = 7 and y = 0. C99 added **designated initialisers**: `struct P w = { .y = 9 };` sets y to 9 and leaves x at 0. My run printed `7 0 0 9` for the two. Without any initialiser, a local structure holds garbage, while a global or static one is zeroed, exactly as with other variables.
+
+    Structures nest naturally. With `struct R { struct P tl, br; };`, a rectangle with corners `{0,0}` and `{4,3}`, you write `r.br.x` to reach the x of the bottom-right corner, and the area computed from the members is 12. An array of structures is declared like any other array, `struct P arr[3]`, indexed as `arr[1].x`, and the element count is `sizeof(arr) / sizeof(arr[0])`. A pointer into the array steps a whole structure at a time: after `pp = arr; pp++;` the expression `pp->x` is the x of the second element.
+- heading: Copying, passing and returning structures
+  body_md: |
+    One feature distinguishes structures from arrays: a structure can be **assigned as a whole**. `b = a;` copies every member of `a` into `b`, and afterwards the two are independent. In my test, after `b = a; b.x = 0;` the original `a.x` was still 6. This works even when the structure contains an array member, which is a standard trick for copying an array: wrap it in a structure. You cannot, however, compare two structures with `==`; you must compare members one by one.
+
+    Passing a structure to a function follows the same rule as everything else in C: it is **passed by value**, so the entire structure is copied into the parameter. A function `void byval(struct P p) { p.x = 99; }` changes only its copy, and the caller's value is untouched. To let the function modify the original, pass a pointer: `void byptr(struct P *p) { p->x = 5; }` called as `byptr(&a)`. My program printed `6 5` for the caller's `a.x` after those two calls. For large structures a pointer is also cheaper, because only 8 bytes are copied instead of the whole thing; `const struct P *p` promises the function will not modify it.
+
+    A function may also return a structure by value: `struct P mk(int a, int b) { struct P t = {a, b}; return t; }` is legal and safe, because the value is copied out. Returning a *pointer* to such a local `t` would not be safe, for the reason given in the pointers chapter.
+
+    Contrast arrays: an array passed to a function decays to a pointer, so the callee changes the original, while a structure containing the same array is copied whole. That asymmetry is a favourite true/false item.
+- heading: Self-referential structures and linked lists
+  body_md: |
+    A structure may not contain a member of its own type, because the compiler would need infinite space: `struct node { int data; struct node inner; };` is invalid. But it may contain a **pointer** to its own type, because a pointer has a fixed size. This one idea builds linked lists, trees and graphs: `struct node { int data; struct node *next; };` is valid, and the exam's standard "which definition is valid?" item has exactly this answer.
+
+    ```
+    head --> [ 30 | * ]--> [ 20 | * ]--> [ 10 | NULL ]
+    each box is one struct node: data, then the address of the next
+    ```
+
+    A list is built by allocating nodes on the heap. To add at the front: `n = malloc(sizeof(struct node)); n->data = v; n->next = head; head = n;`. I inserted 10, 20, 30 this way, and walking the list with `for (t = head; t; t = t->next)` printed `30 20 10`, the reverse of the insertion order, with a sum of 60. The loop condition `t` stops at the NULL that ends the list. To free the list you must save `next` before freeing each node, since the node is gone afterwards. On a 64-bit machine `sizeof(struct node)` is 16: 4 bytes for the int, 4 bytes of padding, 8 bytes for the pointer, as the next sections explain.
+- heading: Padding and alignment, and how to compute sizeof
+  body_md: |
+    The size of a structure is usually more than the sum of its members, because processors read memory fastest when a value of size n sits at an address divisible by n. The compiler therefore inserts unused **padding** bytes. The rule that governs this has two parts, and with it you can compute any structure size by hand.
+
+    **Rule 1:** each member is placed at the next offset that is a multiple of its own alignment (for ordinary types, its own size). **Rule 2:** the total size is then rounded up to a multiple of the largest alignment among the members, so that an array of the structure keeps every element aligned.
+
+    Apply this to `struct A { char c; int i; };`. The `char` sits at offset 0. The `int` needs an offset divisible by 4, so three padding bytes are inserted and it lands at 4. The members end at 8, which is already a multiple of 4. Size: 8. Now reorder, `struct C { char a; int i; char b; };`: `a` at 0, `i` at 4, `b` at 8, ending at 9; round up to a multiple of 4 and the size is 12. Finally, `struct B { char a; char b; int i; };` has `a` at 0, `b` at 1, padding to 4, `i` at 4: size 8. The only thing that changed is the order, and the size went from 12 to 8.
+
+    | Structure | Offsets | Size |
+    |---|---|---|
+    | `{char c; int i;}` | 0, 4 | 8 |
+    | `{char a; char b; int i;}` | 0, 1, 4 | 8 |
+    | `{char a; int i; char b;}` | 0, 4, 8 | 12 |
+    | `{int i; char a; char b;}` | 0, 4, 5 | 8 |
+    | `{char c; double d; int i;}` | 0, 8, 16 | 24 |
+    | `{double d; int i; char c;}` | 0, 8, 12 | 16 |
+    | `{char name[5]; int age;}` | 0, 8 | 12 |
+    | `{char a, b, c;}` | 0, 1, 2 | 3 |
+
+    The last-but-one row shows the effect of an array member: `char name[5]` occupies bytes 0 to 4, and `age` needs the next multiple of 4, which is 8, so the size is 12. The all-`char` structure needs no padding at all, size 3. A structure of a pointer and an int, `{char *p; int n;}`, is 8 + 4 = 12, rounded up to 16 because of the 8-byte alignment. All these numbers were printed by the compiler on my 64-bit machine. In the same way, `struct I { char a; short s; int i; }` has `offsetof(s) = 2`, `offsetof(i) = 4` and size 8, and a structure `{int a; double b; char c; short d;}` has offsets 0, 8, 16, 18 and size 24.
+
+    Two consequences are worth saying aloud. To minimise size, order members from largest alignment to smallest. And never assume `sizeof(struct)` equals the sum of the members, which is the single most common wrong option in these questions. The macro `offsetof(type, member)` from `<stddef.h>` gives the offset of a member.
+- heading: Unions
+  body_md: |
+    A **union** looks like a structure but works very differently: **all members share the same memory**. `union U { int i; char c; double d; };` has three names for one storage area. Its size is the size of the largest member, rounded up to the largest alignment, so for this union it is 8 (the double). The size of `union { char s[5]; int i; }` is 8 as well: the array needs 5 bytes, the int needs alignment 4, and the total is rounded up from 5 to 8. I confirmed both with the compiler.
+
+    Writing to one member overwrites the others. Only the member written last holds a meaningful value; reading a different member reinterprets the same bytes. This is how you peek at the byte layout. On a little-endian machine, if `union V { int i; char c[4]; }` has `v.i = 0x41424344`, then `c[0]` is the low byte 0x44, which is the character `D`, then `c[1]` is `C`, `c[2]` is `B` and `c[3]` is `A`. The program printed `D C B A`. Setting `v.i = 65` makes `v.c[0]` equal to `'A'`. On a big-endian machine the order would be reversed; exam questions say which one to assume, and the default for questions on common PCs is little-endian.
+
+    Unions are used to save space when only one of several alternatives is ever needed (for instance a value that is either an integer or a float, together with a tag saying which one), and to inspect the representation of data. Writing a float and reading it back as an int shows the bit pattern: 1.0f has the pattern `3f800000`, as my run printed. A union can be initialised only through its first member.
+
+    The contrast to remember: in a structure every member has its own storage and all of them are valid at once; in a union they overlap, so only one is valid. A structure's size is at least the sum of its parts, a union's size is the largest part.
+- heading: Enums, typedef and bit fields
+  body_md: |
+    An **enumeration** defines a set of named integer constants: `enum E { A, B = 5, C, D };`. If you give no value, the first name is 0, and each later name is one more than the previous one. An explicit value resets the counter, so `A` is 0, `B` is 5, `C` is 6 and `D` is 7, which the program printed as `0 5 6 7`. A value can use an earlier name: `enum color { RED = 1, GREEN, BLUE = GREEN + 3 };` gives 1, 2 and 5. Enumerators are ordinary `int` constants, so you can do arithmetic with them and use them as `case` labels. The size of an enum type is that of an `int` (4) on typical compilers. In C there is no type checking against values outside the list: a variable of enum type can be assigned any int, and `d++` on a day-of-week variable just adds one.
+
+    **typedef** creates an alias for a type; it does not create a new type or a variable. `typedef unsigned int uint;` lets you write `uint x;` to mean `unsigned int x;`. It is most useful with structures: `typedef struct { int x; } PT;` allows `PT p = {3};` without writing the word `struct` each time. Unlike `#define`, a typedef is understood by the compiler, so it works correctly with pointers: `typedef char *str;` followed by `str a, b;` makes both pointers, whereas `#define str char *` would make only `a` a pointer.
+
+    A **bit field** packs small integer members into a given number of bits: `struct F { unsigned a : 3; unsigned b : 5; };`. Member `a` can hold 0 to 7, and `b` can hold 0 to 31. Assigning 9 to a 3-bit field keeps only the low three bits (9 is binary 1001, which becomes 001), so `f.a = 9` stores 1; in my test it printed `1 3`. Similarly a 5-bit field assigned 33 stores 1. The whole structure above fits in one `unsigned`, so its size is 4. You cannot take the address of a bit field, and the layout between compilers differs, so bit fields are rarely relied upon outside hardware code.
+- heading: Files and the fopen modes
+  body_md: |
+    A file is a named sequence of bytes on disk. C works with files through a `FILE *`, a handle returned by `fopen`. You must include `<stdio.h>`. The call `FILE *f = fopen("data.txt", "r");` opens the file; if it cannot be opened (the file is missing for reading, a directory does not exist, or permission is denied), `fopen` returns **NULL**. A program must therefore test the result before using it. My test on `"nodir/x.txt"` returned NULL, so a program printing "fail" for that case is correct. When done, you call `fclose(f)`, which flushes buffered data and releases the handle.
+
+    The second argument is the mode, and a wrong choice destroys data, so know the table.
+
+    | Mode | Meaning | If the file exists | If it does not exist |
+    |---|---|---|---|
+    | `"r"` | read | opened at start | fails (NULL) |
+    | `"w"` | write | **truncated to empty** | created |
+    | `"a"` | append | writes go to the end | created |
+    | `"r+"` | read and write | opened, not truncated | fails (NULL) |
+    | `"w+"` | read and write | **truncated** | created |
+    | `"a+"` | read and append | writes go to the end | created |
+
+    Adding `b` (`"rb"`, `"wb"`) selects binary mode, which matters on systems that translate line endings. The question "which mode opens an existing file for reading and writing without erasing it?" has the answer `"r+"`; the most common wrong choice is `"w+"`, which truncates. I checked the effect: opening an existing 17-byte file with `"w"` and closing it left a file of size 0.
+- heading: Reading and writing text files
+  body_md: |
+    Text files are handled with the file versions of the functions you already know. `fprintf(f, ...)` writes formatted text, `fscanf(f, ...)` reads formatted text and returns the number of items converted (or EOF), `fputs(s, f)` writes a string, `fputc(c, f)` writes a character, `fgetc(f)` reads one character, and `fgets(buf, n, f)` reads a line of at most n-1 characters, keeping the newline, and returns NULL at the end of the file. The standard streams are the same machinery: `stdin`, `stdout` and `stderr` are `FILE *` values, and `printf(...)` is `fprintf(stdout, ...)`.
+
+    Consider this sequence from my test: write `"10 20\n"` with `fprintf`, then `"line two\n"` with `fputs`, then one `'Z'` with `fputc`, and close. That file has 6 + 9 + 1 = 16 bytes. Reading it back, `fscanf(f, "%d %d", &a, &b)` gets 10 and 20, whose sum is 30. The scan stops just before the newline, so the first `fgets` returns only that leftover `"\n"`, and the second `fgets` returns `"line two\n"`. A loop of `fgetc` calls then reads the single remaining character `'Z'` before reaching the end. Reopening with `"a"` and writing `"!"` made the size 17.
+
+    The important detail about `fgetc` is that it returns an **int**, not a char. The special end-of-file value `EOF` is typically -1, and it must be distinguishable from every real byte value 0 to 255. If you store the result in a plain `char`, either the real byte 255 is mistaken for EOF, or, on a platform where `char` is unsigned, EOF is never detected and the loop never ends. So the correct loop is `int c; while ((c = fgetc(f)) != EOF) ...`. The function `feof(f)` becomes true only *after* a read has hit the end, so a loop written as `while (!feof(f))` runs once too often; test the return value of the read instead.
+
+    To count lines with `fgets`, increment a counter while `fgets(buf, size, f) != NULL`. A file `"ab\ncd\n"` gives 2.
+- heading: Binary files, fseek and ftell
+  body_md: |
+    For data that is not text, such as whole arrays or structures, use `fwrite(ptr, size, count, f)` and `fread(ptr, size, count, f)`. Both move `count` items of `size` bytes each between memory and the file in their raw representation, and return the number of items actually transferred. Writing three ints, `fwrite(out, sizeof(int), 3, f)`, produces a file of exactly 12 bytes, and reading them back with `fread` returned 3 items whose sum, for the values 1, 2 and 3, was 6. A binary file is not human-readable, and it depends on the machine's type sizes and byte order, which is why such files are not portable.
+
+    A file has a current **position**, the byte offset at which the next read or write happens. `ftell(f)` reports it. `fseek(f, offset, origin)` moves it, where the origin is `SEEK_SET` (start of file), `SEEK_CUR` (current position) or `SEEK_END` (end). `rewind(f)` returns to the start. A common idiom for the file size is `fseek(f, 0, SEEK_END); n = ftell(f);`. In my test with the 17-byte file, `fseek(f, 0, SEEK_END)` followed by `ftell` printed 17, and after `fseek(f, 3, SEEK_SET)` the next `fgetc` returned the character at offset 3, which is the `'2'` of `"10 20"`, and `ftell` then reported 4, since reading advances the position by one.
+
+    In update modes such as `"r+"` and `"w+"`, you must call `fseek`, `rewind` or `fflush` between a write and a following read (and the other way round), a detail that occasionally appears as a "why does this program misbehave" item.
+- heading: Conditional compilation
+  body_md: |
+    The preprocessor can include or remove parts of the program before compilation, based on macros. `#ifdef NAME` keeps the following lines if `NAME` is defined, `#ifndef NAME` keeps them if it is not, and `#if expression` keeps them if a constant integer expression is nonzero; `#elif`, `#else` and `#endif` complete the structure. Inside `#if` you may use `defined(NAME)` and the usual operators, but not variables, because the preprocessor runs before any variable exists.
+
+    The same program source can therefore build a debug and a release version. With `#define DEBUG 1` and `#define VER 3`, the lines under `#ifdef DEBUG` and `#ifndef RELEASE` compile, and `#if VER >= 3 && defined(DEBUG)` is true; my program printed `debug on not release v3+`. A question like `#define LEVEL 2` followed by `#if LEVEL > 1 printf("high"); #else printf("low"); #endif` simply prints `high`, since the discarded branch is never even compiled.
+
+    The same mechanism guards header files against being included twice: a header begins with `#ifndef MYHEADER_H`, then `#define MYHEADER_H`, and ends with `#endif`, so the second inclusion expands to nothing. Remember that this is not a run-time `if`: the dead branch need not even be valid code.
+- heading: Attacking structure, union and file questions
+  body_md: |
+    For **sizeof of a structure**, write the members in a column with their sizes, assign offsets using Rule 1, then round the total up using Rule 2; do not trust any answer you reached by adding sizes. For a **union**, take the largest member and round up to the largest alignment. For **struct output** questions, ask for each assignment whether it works on a copy (by-value parameter, assignment `b = a`) or on the original (pointer, arrow operator).
+
+    For **enums**, write the sequence of values: the first is 0, each name is the previous plus one, and an explicit value resets the count. For **bit fields**, take the assigned value modulo 2 to the power of the width. For **file** questions, track three things on paper: the file's content after each step, the current position, and what the function returns at the end of the data. Be especially alert for `"w"` truncation, a missing `fclose` before reopening, and a read that hits EOF.
+
+    The usual wrong options are predictable. For sizes, the plain sum of the members. For unions, the sum instead of the maximum. For `fgetc`, `char` instead of `int`. For `fopen` on a missing file, "creates it" instead of NULL (this is true only for `w` and `a` modes). If your answer equals one of these, stop and recheck.
+- heading: If you remember only five things
+  body_md: |
+    First, a structure variable takes `.`, a pointer to a structure takes `->`, a structure is copied whole on assignment and when passed or returned by value, and it can contain a pointer to its own type but never itself. Second, to find `sizeof(struct)`, place each member at a multiple of its alignment and round the total up to a multiple of the largest alignment; reordering members changes the size.
+
+    Third, a union's members overlap, so its size is that of the largest member (rounded up), and only the last-written member is meaningful. Fourth, enum values count up from 0 or from the last explicit value, `typedef` makes an alias, and a bit field keeps only as many low bits as its width. Fifth, `fopen` returns NULL on failure, `"w"` erases an existing file while `"r+"` and `"a"` do not, `fgetc` returns an int so that it can return EOF, and `ftell` after `fseek(f, 0, SEEK_END)` is the file size.
+formulas:
+- name: Member offset rule
+  formula: offset = next multiple of alignment(member) at or after the end of the previous member
+  note: Alignment equals size for ordinary scalar types; arrays use the element's alignment.
+- name: Struct size rule
+  formula: sizeof(struct) = end of last member rounded up to a multiple of max alignment
+  note: Reordering members from largest to smallest alignment minimises padding.
+- name: Union size
+  formula: sizeof(union) = largest member size rounded up to the largest alignment
+  note: union { char s[5]; int i; } has size 8.
+- name: Bit field range
+  formula: an n-bit unsigned field stores value mod 2^n and holds 0 .. 2^n - 1
+  note: 9 in a 3-bit field becomes 1; 33 in a 5-bit field becomes 1.
+- name: Enum values
+  formula: each enumerator = previous + 1, starting at 0 unless set explicitly
+  note: enum { A, B = 5, C, D } gives 0, 5, 6, 7.
+- name: File size from the stream
+  formula: fseek(f, 0, SEEK_END); size = ftell(f)
+  note: Binary write of n items of s bytes yields a file of n*s bytes.
+shortcuts:
+- 'For sizeof(struct): list members, give each an offset divisible by its own size, then round the total up to the biggest member size.'
+- 'A struct containing a double on a 64-bit system is a multiple of 8; with only char, short and int, a multiple of 4 at most.'
+- 'Union sizeof: take the biggest member, then round up to the largest alignment (char[5] with an int gives 8).'
+- 'Arrow is for pointers, dot is for variables; (*p).x and p->x are the same thing.'
+- 'fopen modes: w truncates, a appends, r+ keeps content and needs the file to exist.'
+- 'fgetc returns int so EOF (-1) cannot be confused with a data byte; test the return value, not feof first.'
+- 'Enum values: count from 0, an explicit value resets the count, later names continue from it.'
+worked_examples:
+- problem: 'On a 64-bit gcc system find sizeof(struct S) and sizeof(struct T): struct S { char a; int b; char c; };  struct T { int b; char a; char c; };'
+  solution_md: |
+    For `S`: `a` at offset 0; `b` needs a multiple of 4, so it goes to offset 4 (three padding bytes); `c` at offset 8. The members end at 9, and the largest alignment is 4, so the size is rounded up to 12. For `T`: `b` at 0, `a` at 4, `c` at 5. The members end at 6, rounded up to 8. So `sizeof(struct S) = 12` and `sizeof(struct T) = 8`. Same members, different order, 4 bytes saved.
+- problem: 'union W { struct S s; double d; };  with the struct S above. What is sizeof(union W)?'
+  solution_md: |
+    The union is as large as its largest member, rounded to the largest alignment. `struct S` is 12 bytes with alignment 4, and `double` is 8 bytes with alignment 8. The largest member is 12 bytes, but the union's alignment is 8, so its size is rounded up from 12 to 16. Answer: 16. A frequent mistake is to answer 12, forgetting the rounding.
+- problem: 'struct K { int a; double b; char c; short d; };  Give the offset of each member and sizeof(struct K) on 64-bit gcc.'
+  solution_md: |
+    `a` is at 0 (4 bytes). `b` is a double, aligned to 8, so it goes to offset 8 (4 padding bytes) and ends at 16. `c` is at 16 and ends at 17. `d` is a short, aligned to 2, so it goes to offset 18 (1 padding byte) and ends at 20. The largest alignment is 8, so the size is rounded up from 20 to 24. Offsets: 0, 8, 16, 18. Size: 24. The compiler printed `8 16 18` for the last three offsets and 24 for the size.
+- problem: 'enum day { MON, TUE = 4, WED, THU = WED + 2, FRI }; printf("%d %d %d", WED, THU, FRI);'
+  solution_md: |
+    `MON` is 0. `TUE` is set to 4. `WED` has no value, so it is `TUE + 1 = 5`. `THU` is set to `WED + 2 = 7`. `FRI` follows `THU`, so it is 8. Output: `5 7 8`. A reader who restarts the count after each name would give wrong values; the counter only resets at an explicit value.
+- problem: 'A program runs: f = fopen("t.txt","w"); fprintf(f,"12 5\n"); fputs("ok\n",f); fclose(f); f = fopen("t.txt","a"); fputc(''!'',f); fclose(f); f = fopen("t.txt","r"); fseek(f,0,SEEK_END); printf("%ld", ftell(f)); What is printed?'
+  solution_md: |
+    Count the bytes written. `"12 5\n"` is five characters (1, 2, space, 5, newline). `"ok\n"` is three. The append adds one byte for `'!'`. The total is `5 + 3 + 1 = 9`, and after `fseek` to the end, `ftell` reports 9. Output: `9`. Note that opening with `"a"` kept the earlier content; with `"w"` the final size would have been 1.
+- problem: 'struct Q { int id; char grade; };  void up2(struct Q q) { q.id++; }  void up(struct Q *q) { q->id++; q->grade = ''B''; }  With x = {1, ''A''}: up2(x); then print x.id and x.grade; then up(&x); then print again.'
+  solution_md: |
+    `up2` receives a copy, so after `up2(x)` the original is unchanged: `1 A`. `up` receives the address, so `q->id++` changes the original id to 2 and `q->grade = 'B'` sets the grade. After `up(&x)`: `2 B`. Output of the two prints: `1 A` and then `2 B`.
+traps:
+- Assuming `sizeof(struct)` equals the sum of the member sizes ignores padding and the final round-up, and is the most common wrong option.
+- Using `.` where `->` is needed (or the reverse) is a compile error, since a pointer has no members of its own.
+- Forgetting the semicolon after a struct definition causes a confusing compile error on the next line.
+- 'Treating union members as independent is wrong because they overlap, so writing one destroys the value of another.'
+- Not checking `fopen` for NULL leads to a crash on the first use of the handle when the file is missing or unreadable.
+- 'Using `"w"` when the old contents must be kept truncates the file to empty the moment it is opened; use `"a"` or `"r+"` instead.'
+- 'Storing the result of `fgetc` in a plain `char` can make EOF undetectable or confuse a real byte with EOF; use an `int`.'
+- 'A structure passed by value is copied, so the callee''s changes are lost; an array member inside it is copied too, unlike a bare array parameter.'
+- Looping on `while (!feof(f))` processes one extra item, because the flag is set only after a read has already failed.
+high_yield:
+- Struct padding and sizeof with different member orders.
+- sizeof for unions, including char array plus int.
+- enum value assignment with explicit values.
+- Struct by value versus by pointer, and . versus ->.
+- fopen modes, fgetc and EOF, and fopen returning NULL.
+- Linked-list style self-referential struct.
+- Bit field value after truncation.
+quiz_ids: [B-c_struct-001, B-c_struct-002, B-c_struct-003, B-c_struct-005, B-c_struct-007, B-c_struct-008, B-c_struct-010, B-c_struct-013, B-c_struct-015, B-c_struct-018, B-c_struct-020, B-c_struct-024, B-c_struct-025]

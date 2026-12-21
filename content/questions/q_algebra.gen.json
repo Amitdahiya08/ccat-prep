@@ -1,0 +1,258 @@
+[
+  {
+    "id": "A-q_algebra-500",
+    "section": "A",
+    "topic": "q_algebra",
+    "difficulty": "easy",
+    "question": "Solve for x: 8x + 6 = 3x + 66",
+    "options": [
+      "12",
+      "-12",
+      "13",
+      "10"
+    ],
+    "answer": 0,
+    "explanation": "Collect x terms: (8 − 3)x = 66 - 6 ⇒ 5x = 60 ⇒ x = 12. A sign slip when moving 6 across is the usual error.",
+    "high_yield": false,
+    "tags": [
+      "linear-equation"
+    ]
+  },
+  {
+    "id": "A-q_algebra-501",
+    "section": "A",
+    "topic": "q_algebra",
+    "difficulty": "medium",
+    "question": "The larger root of the equation x² - x - 56 = 0 is:",
+    "options": [
+      "-7",
+      "8",
+      "-8",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "Factorise: (x + 7)(x - 8) = 0, roots -7 and 8. Sum = 1 and product = -56 match the coefficients. Larger root = 8.",
+    "high_yield": true,
+    "tags": [
+      "quadratic",
+      "factorisation"
+    ],
+    "source_pattern": "roots of a quadratic"
+  },
+  {
+    "id": "A-q_algebra-502",
+    "section": "A",
+    "topic": "q_algebra",
+    "difficulty": "easy",
+    "question": "What is the product of the roots of 2x² - 3x - 4 = 0?",
+    "options": [
+      "-3/2",
+      "2",
+      "-2",
+      "-1"
+    ],
+    "answer": 2,
+    "explanation": "For ax² + bx + c = 0 the sum of roots is −b/a and the product is c/a. Here a = 2, b = -3, c = -4, so the product is -2. Forgetting the minus sign in −b/a is common.",
+    "high_yield": true,
+    "tags": [
+      "quadratic",
+      "roots"
+    ],
+    "source_pattern": "sum and product of roots"
+  },
+  {
+    "id": "A-q_algebra-503",
+    "section": "A",
+    "topic": "q_algebra",
+    "difficulty": "medium",
+    "question": "For what positive value of k does x² + kx + 4 = 0 have two equal roots?",
+    "options": [
+      "2",
+      "8",
+      "5",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "Equal roots need discriminant k² − 4·4 = 0, so k² = 16 and k = 4 (positive). Setting k = 2 halves the required value.",
+    "high_yield": true,
+    "tags": [
+      "discriminant"
+    ],
+    "source_pattern": "condition for equal roots"
+  },
+  {
+    "id": "A-q_algebra-504",
+    "section": "A",
+    "topic": "q_algebra",
+    "difficulty": "easy",
+    "question": "The first term of an AP is 13 and the common difference is 7. What is its 16th term?",
+    "options": [
+      "118",
+      "125",
+      "111",
+      "196"
+    ],
+    "answer": 0,
+    "explanation": "nth term = a + (n − 1)d = 13 + 15 × 7 = 118. Using n instead of n − 1 overshoots by 7.",
+    "high_yield": true,
+    "tags": [
+      "ap"
+    ],
+    "source_pattern": "nth term of an AP"
+  },
+  {
+    "id": "A-q_algebra-505",
+    "section": "A",
+    "topic": "q_algebra",
+    "difficulty": "medium",
+    "question": "Find the sum of the first 10 terms of the AP 6, 12, 18, …",
+    "options": [
+      "360",
+      "330",
+      "600",
+      "340"
+    ],
+    "answer": 1,
+    "explanation": "S_n = n/2 × [2a + (n − 1)d] = 10/2 × [12 + 54] = 330. n × last term double-counts the pairing.",
+    "high_yield": false,
+    "tags": [
+      "ap",
+      "sum"
+    ]
+  },
+  {
+    "id": "A-q_algebra-506",
+    "section": "A",
+    "topic": "q_algebra",
+    "difficulty": "medium",
+    "question": "Find the sum of the first 5 terms of the GP 1, 3, 9, …",
+    "options": [
+      "243",
+      "81",
+      "121",
+      "122"
+    ],
+    "answer": 2,
+    "explanation": "S_n = a(r^n − 1)/(r − 1) = 1(3^5 − 1)/2 = 121. 81 is only the last term.",
+    "high_yield": false,
+    "tags": [
+      "gp",
+      "sum"
+    ]
+  },
+  {
+    "id": "A-q_algebra-507",
+    "section": "A",
+    "topic": "q_algebra",
+    "difficulty": "easy",
+    "question": "How many terms are there in the AP 12, 19, 26, …, 257?",
+    "options": [
+      "35",
+      "37",
+      "70",
+      "36"
+    ],
+    "answer": 3,
+    "explanation": "n = (last − first)/d + 1 = (257 − 12)/7 + 1 = 36. Omitting the +1 undercounts the first term.",
+    "high_yield": false,
+    "tags": [
+      "ap"
+    ]
+  },
+  {
+    "id": "A-q_algebra-508",
+    "section": "A",
+    "topic": "q_algebra",
+    "difficulty": "easy",
+    "question": "If x + y = 19 and x − y = -5, find xy.",
+    "options": [
+      "84",
+      "-95",
+      "38",
+      "91"
+    ],
+    "answer": 0,
+    "explanation": "Add the equations: 2x = 14 so x = 7; then y = 19 − 7 = 12. xy = 84. Giving x² − y² = -95 just multiplies the two equations.",
+    "high_yield": false,
+    "tags": [
+      "simultaneous"
+    ]
+  },
+  {
+    "id": "A-q_algebra-509",
+    "section": "A",
+    "topic": "q_algebra",
+    "difficulty": "hard",
+    "question": "How many integers x satisfy -2 < 3x - 2 ≤ 23?",
+    "options": [
+      "9",
+      "8",
+      "7",
+      "10"
+    ],
+    "answer": 1,
+    "explanation": "Add 2 throughout: 0 < 3x ≤ 25. Divide by 3: 0 < x ≤ 25/3. Counting integers in that interval (open on the left, closed on the right) gives 8.",
+    "high_yield": false,
+    "tags": [
+      "inequality"
+    ]
+  },
+  {
+    "id": "A-q_algebra-510",
+    "section": "A",
+    "topic": "q_algebra",
+    "difficulty": "medium",
+    "question": "If f(x) = 4x + 3 and g(x) = x² + 1, then f(g(2)) equals:",
+    "options": [
+      "83",
+      "12",
+      "23",
+      "13"
+    ],
+    "answer": 2,
+    "explanation": "First g(2) = 2² + 1 = 5. Then f(5) = 4 × 5 + 3 = 23. Applying f first would give g(f(2)) instead.",
+    "high_yield": false,
+    "tags": [
+      "functions"
+    ]
+  },
+  {
+    "id": "A-q_algebra-511",
+    "section": "A",
+    "topic": "q_algebra",
+    "difficulty": "hard",
+    "question": "If x + 1/x = 8, find x³ + 1/x³.",
+    "options": [
+      "512",
+      "504",
+      "536",
+      "488"
+    ],
+    "answer": 3,
+    "explanation": "Cube both sides: x³ + 1/x³ + 3(x + 1/x) = 512, so x³ + 1/x³ = 512 − 3×8 = 488.",
+    "high_yield": true,
+    "tags": [
+      "identities"
+    ],
+    "source_pattern": "x + 1/x identity"
+  },
+  {
+    "id": "A-q_algebra-512",
+    "section": "A",
+    "topic": "q_algebra",
+    "difficulty": "easy",
+    "question": "The sum of three consecutive integers is 123. What is the largest of them?",
+    "options": [
+      "42",
+      "41",
+      "43",
+      "40"
+    ],
+    "answer": 0,
+    "explanation": "The middle number is 123/3 = 41; the integers are 40, 41, 42. The largest is 42; the middle value 41 is the average.",
+    "high_yield": false,
+    "tags": [
+      "linear-equation"
+    ]
+  }
+]

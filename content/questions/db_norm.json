@@ -1,0 +1,592 @@
+[
+  {
+    "id": "B-db_norm-001",
+    "section": "B",
+    "topic": "db_norm",
+    "difficulty": "easy",
+    "question": "R(A, B, C, D) has FDs A -> B, B -> C, C -> D. What is the closure {A}+ ?",
+    "options": [
+      "{A, B}",
+      "{A, B, C, D}",
+      "{A, B, C}",
+      "{A}"
+    ],
+    "answer": 1,
+    "explanation": "Start {A}; A->B adds B; B->C adds C; C->D adds D. {A}+ = {A, B, C, D}, so A is a key.",
+    "high_yield": true,
+    "tags": [
+      "closure"
+    ],
+    "source_pattern": "attribute closure"
+  },
+  {
+    "id": "B-db_norm-002",
+    "section": "B",
+    "topic": "db_norm",
+    "difficulty": "medium",
+    "question": "R(A, B, C, D) has FDs AB->C, C->D, D->A. What is {A, B}+ ?",
+    "options": [
+      "{A, B, C}",
+      "{A, B, D}",
+      "{A, B, C, D}",
+      "{A, B}"
+    ],
+    "answer": 2,
+    "explanation": "AB -> C gives C; C -> D gives D; D -> A adds nothing new. Closure = {A, B, C, D}.",
+    "high_yield": true,
+    "tags": [
+      "closure"
+    ],
+    "source_pattern": "attribute closure"
+  },
+  {
+    "id": "B-db_norm-003",
+    "section": "B",
+    "topic": "db_norm",
+    "difficulty": "medium",
+    "question": "R(A, B, C, D, E) has FDs A->B, C->D, E->A. What is {E, C}+ ?",
+    "options": [
+      "{A, B, C, D, E}",
+      "{E, C, A}",
+      "{E, C, D}",
+      "{A, B, C, D}"
+    ],
+    "answer": 0,
+    "explanation": "EC gives E, C; E->A adds A; A->B adds B; C->D adds D. Closure = {A, B, C, D, E}.",
+    "high_yield": true,
+    "tags": [
+      "closure"
+    ]
+  },
+  {
+    "id": "B-db_norm-004",
+    "section": "B",
+    "topic": "db_norm",
+    "difficulty": "medium",
+    "question": "R(A, B, C, D) has FDs A->B, B->C, AC->D. Which of these FDs does NOT follow from the set?",
+    "options": [
+      "A -> D",
+      "A -> C",
+      "D -> A",
+      "AB -> D"
+    ],
+    "answer": 2,
+    "explanation": "{A}+ = {A, B, C, D}, so A->D, A->C and AB->D all follow. {D}+ = {D}, so D->A does not.",
+    "high_yield": false,
+    "tags": [
+      "closure",
+      "implication"
+    ]
+  },
+  {
+    "id": "B-db_norm-005",
+    "section": "B",
+    "topic": "db_norm",
+    "difficulty": "easy",
+    "question": "Consider a chain of dependencies A->B, B->C, C->D over the attributes A, B, C, D. Count the candidate keys of this relation.",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "1"
+    ],
+    "answer": 3,
+    "explanation": "{A}+ = {A, B, C, D}. No other single attribute determines A, so A is the only candidate key.",
+    "high_yield": true,
+    "tags": [
+      "candidate-key"
+    ],
+    "source_pattern": "count candidate keys"
+  },
+  {
+    "id": "B-db_norm-006",
+    "section": "B",
+    "topic": "db_norm",
+    "difficulty": "medium",
+    "question": "R(A, B, C, D, E) has FDs A->B, BC->D, E->A. What is the candidate key of R?",
+    "options": [
+      "AC",
+      "BCE",
+      "ACE",
+      "CE"
+    ],
+    "answer": 3,
+    "explanation": "C and E never appear on any right-hand side, so both are in every key. {C, E}+ : E->A, A->B, BC->D gives {A, B, C, D, E}. CE is minimal; ACE and BCE are only superkeys.",
+    "high_yield": true,
+    "tags": [
+      "candidate-key"
+    ]
+  },
+  {
+    "id": "B-db_norm-007",
+    "section": "B",
+    "topic": "db_norm",
+    "difficulty": "medium",
+    "question": "A relation over attributes A, B, C, D satisfies exactly AB->C, C->D and D->A. How many different candidate keys can be formed?",
+    "options": [
+      "3",
+      "1",
+      "2",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "B is on no right-hand side so it is in every key. {A,B}+ = ABCD, {B,C}+ = ABCD (C->D, D->A), {B,D}+ = ABCD (D->A, AB->C). Keys: AB, BC, BD = 3.",
+    "high_yield": true,
+    "tags": [
+      "candidate-key"
+    ],
+    "source_pattern": "count candidate keys"
+  },
+  {
+    "id": "B-db_norm-008",
+    "section": "B",
+    "topic": "db_norm",
+    "difficulty": "hard",
+    "question": "Two attribute pairs are equivalent: A and B determine each other, and so do C and D. Taking R(A, B, C, D) with only these four FDs, find the number of candidate keys.",
+    "options": [
+      "2",
+      "4",
+      "3",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "A and B are interchangeable, as are C and D, but one attribute from each pair is needed: AC, AD, BC, BD = 4 keys.",
+    "high_yield": true,
+    "tags": [
+      "candidate-key"
+    ]
+  },
+  {
+    "id": "B-db_norm-009",
+    "section": "B",
+    "topic": "db_norm",
+    "difficulty": "medium",
+    "question": "R(A, B, C) has FDs AB->C and C->A. How many candidate keys does R have?",
+    "options": [
+      "1",
+      "3",
+      "2",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "B is in every key. AB determines C; BC determines A through C->A. Keys: AB and BC.",
+    "high_yield": false,
+    "tags": [
+      "candidate-key"
+    ]
+  },
+  {
+    "id": "B-db_norm-010",
+    "section": "B",
+    "topic": "db_norm",
+    "difficulty": "hard",
+    "question": "R(A, B, C, D, E, F) has FDs AB->C, C->D, D->E, B->F. How many attributes appear in the candidate key?",
+    "options": [
+      "3",
+      "1",
+      "2",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "A and B appear on no right-hand side (F comes from B). {A,B}+ : C, then D, E, plus F via B->F = all six. Only key is AB, so 2 attributes.",
+    "high_yield": false,
+    "tags": [
+      "candidate-key",
+      "prime-attribute"
+    ]
+  },
+  {
+    "id": "B-db_norm-011",
+    "section": "B",
+    "topic": "db_norm",
+    "difficulty": "medium",
+    "question": "In a relation, an attribute that is part of at least one candidate key is called",
+    "options": [
+      "a prime attribute",
+      "a non-prime attribute",
+      "a derived attribute",
+      "a foreign attribute"
+    ],
+    "answer": 0,
+    "explanation": "Prime attributes belong to some candidate key; the rest are non-prime. The definitions of 2NF and 3NF depend on this split.",
+    "high_yield": false,
+    "tags": [
+      "prime-attribute"
+    ]
+  },
+  {
+    "id": "B-db_norm-012",
+    "section": "B",
+    "topic": "db_norm",
+    "difficulty": "easy",
+    "question": "Which normal form requires that every attribute value is atomic (no repeating groups or multivalued cells)?",
+    "options": [
+      "Second normal form",
+      "First normal form",
+      "Third normal form",
+      "BCNF"
+    ],
+    "answer": 1,
+    "explanation": "1NF forbids composite or multivalued cell values. Higher normal forms assume 1NF already holds.",
+    "high_yield": true,
+    "tags": [
+      "1nf"
+    ]
+  },
+  {
+    "id": "B-db_norm-013",
+    "section": "B",
+    "topic": "db_norm",
+    "difficulty": "medium",
+    "question": "R(StudentID, CourseID, StudentName) has key {StudentID, CourseID} and FD StudentID -> StudentName. Which is the highest normal form satisfied?",
+    "options": [
+      "2NF",
+      "3NF",
+      "BCNF",
+      "1NF"
+    ],
+    "answer": 3,
+    "explanation": "StudentName depends on only part of the key (StudentID), a partial dependency. That violates 2NF, so the highest form is 1NF.",
+    "high_yield": true,
+    "tags": [
+      "2nf",
+      "partial-dependency"
+    ],
+    "source_pattern": "partial dependency detection"
+  },
+  {
+    "id": "B-db_norm-014",
+    "section": "B",
+    "topic": "db_norm",
+    "difficulty": "medium",
+    "question": "R(EmpID, DeptID, DeptName) has key EmpID with FDs EmpID->DeptID and DeptID->DeptName. The relation is in",
+    "options": [
+      "1NF but not 2NF",
+      "3NF but not BCNF",
+      "BCNF",
+      "2NF but not 3NF"
+    ],
+    "answer": 3,
+    "explanation": "The key is a single attribute so no partial dependency exists: 2NF holds. DeptID->DeptName is a transitive dependency of a non-prime attribute, violating 3NF.",
+    "high_yield": true,
+    "tags": [
+      "3nf",
+      "transitive"
+    ],
+    "source_pattern": "transitive dependency detection"
+  },
+  {
+    "id": "B-db_norm-015",
+    "section": "B",
+    "topic": "db_norm",
+    "difficulty": "hard",
+    "question": "R(A, B, C) has FDs AB->C, C->B. Which statement is true?",
+    "options": [
+      "R is in BCNF",
+      "R is in 3NF but not in BCNF",
+      "R is in 2NF but not 3NF",
+      "R is only in 1NF"
+    ],
+    "answer": 1,
+    "explanation": "Keys are AB and AC, so A, B, C are all prime. C->B has a non-superkey determinant (C+ = {B,C}), so BCNF fails; but B is prime, so 3NF holds.",
+    "high_yield": true,
+    "tags": [
+      "bcnf",
+      "3nf"
+    ],
+    "source_pattern": "3NF but not BCNF"
+  },
+  {
+    "id": "B-db_norm-016",
+    "section": "B",
+    "topic": "db_norm",
+    "difficulty": "medium",
+    "question": "A relation is in BCNF when, for every non-trivial FD X -> Y that holds,",
+    "options": [
+      "Y is a prime attribute",
+      "X is a superkey",
+      "X is a candidate key and Y is a key",
+      "Y is a single attribute"
+    ],
+    "answer": 1,
+    "explanation": "BCNF demands every determinant be a superkey. 3NF relaxes it by also allowing Y to be prime.",
+    "high_yield": true,
+    "tags": [
+      "bcnf"
+    ]
+  },
+  {
+    "id": "B-db_norm-017",
+    "section": "B",
+    "topic": "db_norm",
+    "difficulty": "easy",
+    "question": "Which of the following statements is always true?",
+    "options": [
+      "Every relation in 3NF is also in BCNF",
+      "Every relation in 1NF is in 2NF",
+      "Every relation in BCNF is also in 3NF",
+      "BCNF and 4NF are the same"
+    ],
+    "answer": 2,
+    "explanation": "The hierarchy is 1NF ⊇ 2NF ⊇ 3NF ⊇ BCNF. The converse of the BCNF->3NF implication fails, as the AB->C, C->B example shows.",
+    "high_yield": false,
+    "tags": [
+      "normal-forms"
+    ]
+  },
+  {
+    "id": "B-db_norm-018",
+    "section": "B",
+    "topic": "db_norm",
+    "difficulty": "medium",
+    "question": "R(A, B, C) has the single FD A -> B and key AC. Which normal form is violated first?",
+    "options": [
+      "3NF",
+      "2NF",
+      "BCNF",
+      "1NF"
+    ],
+    "answer": 1,
+    "explanation": "B depends on A, a proper subset of key AC: a partial dependency, which breaks 2NF (and so also 3NF and BCNF).",
+    "high_yield": false,
+    "tags": [
+      "2nf"
+    ]
+  },
+  {
+    "id": "B-db_norm-019",
+    "section": "B",
+    "topic": "db_norm",
+    "difficulty": "medium",
+    "question": "A relation with only two attributes is always in",
+    "options": [
+      "BCNF",
+      "Only 1NF",
+      "2NF but not necessarily 3NF",
+      "3NF but not necessarily BCNF"
+    ],
+    "answer": 0,
+    "explanation": "With two attributes, any non-trivial FD has a single attribute on each side and that determinant must be a key, so BCNF always holds.",
+    "high_yield": false,
+    "tags": [
+      "bcnf"
+    ]
+  },
+  {
+    "id": "B-db_norm-020",
+    "section": "B",
+    "topic": "db_norm",
+    "difficulty": "medium",
+    "question": "R(A, B, C) with FDs A->B, B->C is decomposed into R1(A, B) and R2(B, C). The decomposition is",
+    "options": [
+      "lossless and dependency preserving",
+      "lossy but dependency preserving",
+      "lossless but not dependency preserving",
+      "lossy and not dependency preserving"
+    ],
+    "answer": 0,
+    "explanation": "R1 ∩ R2 = {B}, and B -> C makes B a key of R2, so the join is lossless. A->B lives in R1 and B->C in R2, so both FDs are preserved.",
+    "high_yield": true,
+    "tags": [
+      "decomposition",
+      "lossless"
+    ],
+    "source_pattern": "lossless decomposition test"
+  },
+  {
+    "id": "B-db_norm-021",
+    "section": "B",
+    "topic": "db_norm",
+    "difficulty": "hard",
+    "question": "R(A, B, C, D) has FDs A->B, C->D. It is decomposed into R1(A, B) and R2(C, D). The decomposition is",
+    "options": [
+      "lossless, because every FD is preserved",
+      "lossy, because R1 ∩ R2 is empty",
+      "lossless, because R1 and R2 are in BCNF",
+      "lossy, because B and D are not keys"
+    ],
+    "answer": 1,
+    "explanation": "Lossless binary decomposition needs the common attributes to be a key of R1 or R2. Here there are none, so the join is a Cartesian product with spurious tuples.",
+    "high_yield": true,
+    "tags": [
+      "decomposition",
+      "lossless"
+    ]
+  },
+  {
+    "id": "B-db_norm-022",
+    "section": "B",
+    "topic": "db_norm",
+    "difficulty": "hard",
+    "question": "R(A, B, C) has FDs AB->C and C->A. It is decomposed into R1(A, C) and R2(B, C). Which statement holds?",
+    "options": [
+      "Lossless, but AB->C is not preserved",
+      "Lossless and dependency preserving",
+      "Lossy and dependency preserving",
+      "Lossy and not dependency preserving"
+    ],
+    "answer": 0,
+    "explanation": "R1 ∩ R2 = {C} and C -> A makes C a key of R1, so the join is lossless. AB->C cannot be checked inside R1 or R2 alone, so it is lost.",
+    "high_yield": true,
+    "tags": [
+      "decomposition",
+      "dependency-preservation"
+    ],
+    "source_pattern": "BCNF decomposition loses an FD"
+  },
+  {
+    "id": "B-db_norm-023",
+    "section": "B",
+    "topic": "db_norm",
+    "difficulty": "medium",
+    "question": "For a binary decomposition of R into R1 and R2 to be lossless-join, which condition is necessary and sufficient?",
+    "options": [
+      "R1 ∪ R2 equals R",
+      "R1 and R2 are both in BCNF",
+      "R1 ∩ R2 → R1 or R1 ∩ R2 → R2 holds in R",
+      "R1 ∩ R2 is empty"
+    ],
+    "answer": 2,
+    "explanation": "The common attributes must functionally determine all of R1 or all of R2. Union equals R is required but not sufficient.",
+    "high_yield": false,
+    "tags": [
+      "decomposition",
+      "lossless"
+    ]
+  },
+  {
+    "id": "B-db_norm-024",
+    "section": "B",
+    "topic": "db_norm",
+    "difficulty": "medium",
+    "question": "Which statement about decomposition into normal forms is correct?",
+    "options": [
+      "A lossless, dependency-preserving decomposition into 3NF always exists",
+      "A lossless, dependency-preserving decomposition into BCNF always exists",
+      "Decomposing into BCNF can never lose a dependency",
+      "3NF decomposition may be lossy by necessity"
+    ],
+    "answer": 0,
+    "explanation": "The 3NF synthesis algorithm (from a minimal cover) guarantees both properties. BCNF guarantees losslessness but sometimes sacrifices dependency preservation.",
+    "high_yield": false,
+    "tags": [
+      "decomposition",
+      "3nf"
+    ]
+  },
+  {
+    "id": "B-db_norm-025",
+    "section": "B",
+    "topic": "db_norm",
+    "difficulty": "easy",
+    "question": "Armstrong's axioms consist of",
+    "options": [
+      "union, decomposition and pseudotransitivity",
+      "reflexivity, projection and join",
+      "reflexivity, augmentation and transitivity",
+      "augmentation, selection and union"
+    ],
+    "answer": 2,
+    "explanation": "The three primary axioms are reflexivity, augmentation and transitivity. Union, decomposition and pseudotransitivity are derived rules.",
+    "high_yield": true,
+    "tags": [
+      "armstrong"
+    ]
+  },
+  {
+    "id": "B-db_norm-026",
+    "section": "B",
+    "topic": "db_norm",
+    "difficulty": "easy",
+    "question": "If X -> Y and X -> Z hold, then X -> YZ follows by which rule?",
+    "options": [
+      "Decomposition rule",
+      "Pseudotransitivity",
+      "Augmentation only",
+      "Union rule"
+    ],
+    "answer": 3,
+    "explanation": "Union: X->Y and X->Z imply X->YZ. Decomposition is the reverse direction.",
+    "high_yield": false,
+    "tags": [
+      "armstrong"
+    ]
+  },
+  {
+    "id": "B-db_norm-027",
+    "section": "B",
+    "topic": "db_norm",
+    "difficulty": "medium",
+    "question": "FD set F = {A->B, B->C} and G = {A->B, B->C, A->C}. Which statement is correct?",
+    "options": [
+      "F and G are equivalent",
+      "F covers G but G does not cover F",
+      "G covers F but F does not cover G",
+      "They are not equivalent"
+    ],
+    "answer": 0,
+    "explanation": "A->C is already implied by A->B and B->C in F, so every FD of G follows from F, and F ⊆ G. Hence F and G are equivalent.",
+    "high_yield": false,
+    "tags": [
+      "fd-equivalence"
+    ]
+  },
+  {
+    "id": "B-db_norm-028",
+    "section": "B",
+    "topic": "db_norm",
+    "difficulty": "medium",
+    "question": "A minimal (canonical) cover of an FD set must satisfy which condition?",
+    "options": [
+      "Only the candidate key on each left side",
+      "Every FD is in BCNF form",
+      "No attribute appears on both sides of any FD",
+      "Single attribute on each right side, no extraneous left attributes, no redundant FDs"
+    ],
+    "answer": 3,
+    "explanation": "The three steps: split right sides, remove extraneous left-hand attributes, remove redundant FDs.",
+    "high_yield": false,
+    "tags": [
+      "minimal-cover"
+    ]
+  },
+  {
+    "id": "B-db_norm-029",
+    "section": "B",
+    "topic": "db_norm",
+    "difficulty": "medium",
+    "question": "Which of the following is a trivial functional dependency?",
+    "options": [
+      "A -> AB",
+      "A -> B",
+      "B -> AB",
+      "AB -> A"
+    ],
+    "answer": 3,
+    "explanation": "X -> Y is trivial when Y ⊆ X. Only AB -> A qualifies.",
+    "high_yield": false,
+    "tags": [
+      "fd-basics"
+    ]
+  },
+  {
+    "id": "B-db_norm-030",
+    "section": "B",
+    "topic": "db_norm",
+    "difficulty": "hard",
+    "question": "A relation has multivalued dependency E ->> P and E ->> H where P and H are independent facts about E (e.g. skills and hobbies). Removing this redundancy requires",
+    "options": [
+      "Decomposition into 2NF only",
+      "4NF decomposition into (E, P) and (E, H)",
+      "Adding more FDs to the relation",
+      "Merging P and H into a single column"
+    ],
+    "answer": 1,
+    "explanation": "Independent multivalued facts force cross-product duplication of tuples. 4NF splits them into separate relations.",
+    "high_yield": false,
+    "tags": [
+      "4nf",
+      "mvd"
+    ]
+  }
+]

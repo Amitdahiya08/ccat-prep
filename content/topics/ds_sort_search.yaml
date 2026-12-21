@@ -1,0 +1,168 @@
+id: ds_sort_search
+title: Sorting & Searching
+section: B
+group: Data Structures
+summary: How the standard sorting and searching algorithms actually move data. You will trace bubble, selection,
+  insertion, merge and quick sort pass by pass, count comparisons and swaps through inversions, know which sorts are
+  stable or in place, and trace binary search probe by probe.
+est_minutes: 60
+concepts:
+- heading: Why this matters and how C-CAT tests it
+  body_md: |
+    Sorting and searching is the most reliably tested part of Data Structures, because the algorithms are old, standard and easy to turn into a short trace question. The typical items are these: what does the array look like after k passes of bubble, selection or insertion sort; what does one partition step of quick sort produce; how many swaps or comparisons does a given sort make on a given input; which of these sorts is stable, or in place, or has a bad worst case; which probes does binary search make for a given key. A smaller number ask for complexities or for the best algorithm in a situation, such as almost-sorted data or very expensive writes.
+
+    You will answer these quickly if you hold two things together: the exact mechanical rule of each algorithm, and a one-line character sketch of it ("selection sort: always the same number of comparisons, very few swaps"; "insertion sort: fast when the data is nearly sorted"). The rule lets you trace; the sketch lets you eliminate wrong options without tracing at all.
+
+    By the end of this chapter you should be able to trace each of the main sorts on a small array, state its best, average and worst time, its extra space and whether it is stable, count swaps and shifts through the idea of inversions, perform a partition by either scheme, trace binary search with its mid-point rule, and name the algorithm that fits a situation.
+- heading: What a sorting algorithm promises
+  body_md: |
+    To **sort** is to rearrange a sequence into non-decreasing order. Algorithms differ along several axes that the exam uses as option labels. A sort is **comparison-based** if it only learns about the data by comparing two elements; all the sorts in the first half of this chapter are. It is **in place** if it needs only a constant amount (or at most O(log n) for the recursion stack) of extra memory beyond the array. And it is **stable** if equal keys keep the relative order they had in the input.
+
+    Stability sounds like a technicality, but it matters whenever you sort records by one field after another. Suppose the records are (B, 2), (A, 1), (C, 2), (D, 1) and you sort by the number. A stable sort puts the 1s first in their original order, A then D, and the 2s in their original order, B then C. An unstable sort might return D before A. Selection sort is unstable because of its long-distance swap: on the pairs (2a), (2b), (1c) it swaps the first 2 with the 1 and produces (1c), (2b), (2a), where the two 2s have changed their order.
+
+    A concept that explains the cost of simple sorts is the **inversion**: a pair of positions i < j with a[i] > a[j], an out-of-order pair. A sorted array has zero inversions; a reverse-sorted array of n elements has n(n-1)/2, the maximum. Sorts that move only adjacent elements (bubble and insertion) can fix at most one inversion per swap or shift, so the number of swaps or shifts they perform equals the number of inversions exactly. We will use the example array **7 3 9 2 6 1** throughout the elementary sorts. Its inversions are (7,3), (7,2), (7,6), (7,1), (3,2), (3,1), (9,2), (9,6), (9,1), (2,1) and (6,1), which makes 11.
+- heading: Bubble sort
+  body_md: |
+    Bubble sort makes repeated passes over the array. In each pass it compares each adjacent pair from the left and swaps them if the left one is larger. The effect is that large values "bubble" to the right: after the first pass the largest element is certainly in its final place at the end; after k passes the k largest are in place, so each later pass can stop one position earlier.
+
+    Here is the full trace on 7 3 9 2 6 1. Pass 1 compares (7,3) and swaps, (7,9) keeps, (9,2) swaps, (9,6) swaps, (9,1) swaps, giving **3 7 2 6 1 9**. Pass 2 gives 3 2 6 1 7 9. Pass 3 gives 2 3 1 6 7 9. Pass 4 gives 2 1 3 6 7 9. Pass 5 gives 1 2 3 6 7 9, which is sorted. I ran the algorithm to confirm each line. The total number of swaps over all passes is 11, equal to the number of inversions. The total number of comparisons in the plain version with two nested loops is (n-1) + (n-2) + ... + 1 = n(n-1)/2, which is 15 for n = 6, whatever the data.
+
+    An **optimised** bubble sort stops when a full pass makes no swap. On already sorted data it makes one pass with n - 1 comparisons and no swaps, so its best case is O(n). Its worst and average cases are O(n^2), it uses O(1) extra space, and it is stable (equal neighbours are never swapped). On a reversed array of 4 elements it makes 4 * 3 / 2 = 6 swaps, the maximum.
+- heading: Selection sort
+  body_md: |
+    Selection sort divides the array into a sorted prefix and an unsorted rest. In each pass it finds the smallest element of the unsorted part and swaps it into the first unsorted position. So after pass k, the k smallest elements are in their final places, in order.
+
+    On 7 3 9 2 6 1: pass 1 finds the minimum 1 at the end and swaps it with 7, giving **1 3 9 2 6 7**. Pass 2: the minimum of 3 9 2 6 7 is 2, at index 3, which swaps with the 3 at index 1, giving 1 2 9 3 6 7. Pass 3 finds 3 and swaps with 9: 1 2 3 9 6 7. Pass 4 finds 6: 1 2 3 6 9 7. Pass 5 finds 7: 1 2 3 6 7 9. Five swaps for six elements.
+
+    The defining facts are that selection sort makes exactly n(n-1)/2 comparisons whatever the input (it must scan the whole unsorted part each time to be sure of the minimum), so its best, average and worst time are all O(n^2), and that it makes at most n - 1 swaps, which is the smallest number of writes among the simple sorts. So when a question says writing is very expensive, for example writing to flash memory, selection sort is the intended answer. It is not stable because of the long-distance swap. It is in place. For n = 10 the maximum number of swaps is 9 and the number of comparisons is 45; for n = 8 the comparisons are 28.
+- heading: Insertion sort
+  body_md: |
+    Insertion sort works the way most people sort playing cards in their hand. The first element is a sorted prefix of length one. Take the next element, and slide it leftwards past every larger element of the prefix until it fits; the prefix is now one longer. Repeat until all elements are inserted. To slide an element left, larger elements are shifted one place to the right to make room.
+
+    On 7 3 9 2 6 1: after inserting index 1 (value 3) the array is 3 7 9 2 6 1. Index 2 (value 9) already fits: 3 7 9 2 6 1. Index 3 (value 2) shifts 9, 7 and 3 to the right: **2 3 7 9 6 1**. Index 4 (value 6) shifts 9 and 7: 2 3 6 7 9 1. Index 5 (value 1) shifts everything: 1 2 3 6 7 9. The total number of shifts is 11, again the number of inversions. Be careful with the vocabulary of "passes": the first element needs no pass, so the exam usually says "after inserting the elements at indices 1, 2 and 3", and you must use exactly that count.
+
+    The cost of insertion sort is proportional to n plus the number of inversions. On sorted data there are no shifts and only n - 1 comparisons, so the best case is O(n). On reversed data every pair is an inversion, so it is O(n^2). It is stable (equal elements are never jumped over), in place, and **online** (it can sort items as they arrive). It is the preferred sort for small or nearly sorted inputs, and any question that asks "which algorithm runs in O(n) on already sorted data" among the sorts has insertion sort (or optimised bubble sort) as its answer.
+- heading: Merge sort
+  body_md: |
+    Merge sort uses divide and conquer. Split the array into two halves, sort each half recursively, and then **merge** the two sorted halves into one. Merging two sorted lists is a simple process with two fingers: compare the front items of both lists, move the smaller to the output, and repeat; when one list is empty copy the rest of the other.
+
+    The merge of 2 5 9 12 with 1 3 4 20 compares 2 vs 1 (take 1), 2 vs 3 (take 2), 5 vs 3 (take 3), 5 vs 4 (take 4), 5 vs 20 (take 5), 9 vs 20 (take 9), 12 vs 20 (take 12), and then the remaining 20 is copied without comparison: **7 comparisons**, which is the worst case m + n - 1 for lists of sizes m and n. The best case is when one list is entirely smaller than the other: merging 1 2 3 4 with 5 6 7 8 takes only 4 comparisons.
+
+    The recurrence is T(n) = 2T(n/2) + n, so the time is Theta(n log n) in the best, average and worst case alike. The array of 8 elements is divided down to single elements and merged back in three levels; the total number of merge operations (each combining two sub-arrays) is n - 1 = 7 (four merges of pairs, two of fours, one final). Merge sort is **stable** when the merge takes from the left list on ties, but it is **not in place**: it needs O(n) extra space for the merge buffer. For linked lists the extra space can be avoided, which makes it a favourite there.
+- heading: Quick sort
+  body_md: |
+    Quick sort also divides and conquers, but it does the work in the dividing step. It chooses a **pivot**, **partitions** the array so that elements not larger than the pivot are on its left and larger ones on its right (the pivot is now in its final place), and then sorts the two sides recursively. No merge is needed.
+
+    The **Lomuto** partition uses the last element as pivot. A marker i tracks the end of the "small" region, starting before the array. Scan j from the left; whenever a[j] is not greater than the pivot, advance i and swap a[i] with a[j]. At the end, swap the pivot with a[i + 1]. On 8 3 9 2 6 1 5 with pivot 5: 8 is larger, skip; 3 is small, i = 0, swap with itself; 9 is larger; 2 is small, i = 1, swap with 8, giving 3 2 9 8 6 1 5; 6 is larger; 1 is small, i = 2, swap with 9, giving 3 2 1 8 6 9 5; finally swap the pivot with position 3: **3 2 1 5 6 9 8**, and the pivot sits at index 3.
+
+    The classic two-pointer (**Hoare**-style) partition with the first element as pivot moves i rightwards while a[i] is not larger than the pivot, and j leftwards while a[j] is larger; if i < j it swaps them, and when the pointers cross it swaps the pivot with a[j]. On 6 2 9 4 7 1 8 3 with pivot 6: i stops at 9 (index 2) and j at 3 (index 7), swap to get 6 2 3 4 7 1 8 9; i stops at 7 (index 4), j at 1 (index 5), swap to get 6 2 3 4 1 7 8 9; then the pointers cross with j at index 4, and the pivot swaps with the 1: **1 2 3 4 6 7 8 9**, pivot at index 4. Different partition schemes give different intermediate arrays, so always use the one that the question names.
+
+    The running time depends on how balanced the partitions are. With balanced splits it is T(n) = 2T(n/2) + n, so O(n log n) on average. If the pivot is always the smallest or largest, one side is empty and T(n) = T(n-1) + n, giving **O(n^2)**. With the first or last element as pivot this happens exactly on already sorted (or reverse-sorted) input, which is the classic exam trap, because it feels like the easiest input. Quick sort is in place apart from the recursion stack (O(log n) on average) and it is not stable.
+- heading: Heap sort, counting sort and radix sort
+  body_md: |
+    **Heap sort** first turns the array into a max-heap in O(n) by bottom-up construction. Then it repeats n - 1 times: swap the root (the maximum) with the last element of the heap, shrink the heap by one, and sift the new root down. Each extraction costs O(log n), so the whole sort is O(n log n) in every case, in place, and not stable. The heap structure is explained in the Trees chapter.
+
+    A comparison-based algorithm cannot do better than O(n log n) in the worst case. The reason is a counting argument: n distinct elements can be arranged in n! orders, each comparison has two outcomes, so a decision tree with n! leaves needs height at least log2(n!), which grows like n log n. The exact minimum number of comparisons needed to sort n elements is at least ceil(log2 n!): 5 for 4 elements, 7 for 5, and 10 for 6 elements.
+
+    Some sorts avoid comparisons and are therefore not bound by that limit. **Counting sort** sorts integers in the range 0 to k by counting how many times each value occurs and computing output positions from the running totals; it runs in O(n + k) and is stable when the output is filled from the back. **Radix sort** sorts numbers digit by digit, from the least significant digit to the most significant, using a **stable** sort (usually counting sort) for each digit; it runs in O(d(n + k)) for d digits. Take 329, 457, 657, 839, 436, 720, 355. After the pass on units digits: 720 355 436 457 657 329 839. After the pass on tens digits: 720 329 436 839 355 457 657. After the pass on hundreds digits: 329 355 436 457 657 720 839, sorted. The stability of each pass is what makes the final result correct: the tens pass must keep the units order among equal tens digits. Shell sort is insertion sort on elements a gap apart, with a shrinking gap, ending with gap 1.
+- heading: Searching
+  body_md: |
+    **Linear search** examines elements one by one. It works on any sequence, sorted or not, and costs O(n): one comparison in the best case, n in the worst case, and on average, if the key is present and equally likely to be anywhere, (n + 1)/2 comparisons. For 99 distinct elements that is 50.
+
+    **Binary search** requires a sorted array with random access. Keep a range [low, high]. Probe the middle index mid = floor((low + high) / 2). If the element equals the key, stop. If it is smaller than the key, the key can only be to the right, so set low = mid + 1; otherwise set high = mid - 1. Each probe halves the range, so the worst case is floor(log2 n) + 1 probes: 10 for n = 1000, 4 for n = 11. Take the sorted array 4 9 13 17 22 28 31 36 40 45 52 (11 elements, indices 0 to 10). Searching for 36 probes index 5 (28, too small), then index 8 (40, too big), then index 6 (31, too small), then index 7: found in 4 probes. Searching for 45 probes indices 5, 8, 9: 3 probes. Searching for 10, which is absent, probes indices 5, 2, 0, 1 and then the range is empty. The expression `mid = low + (high - low) / 2` gives the same value but avoids overflow when low + high would exceed the largest integer, which is the only reason to prefer it.
+
+    **Interpolation search** guesses the position from the key's value, like looking near the end of a dictionary for a word starting with W; on uniformly distributed sorted data it takes O(log log n) probes on average, but O(n) in the worst case. **Jump search** jumps ahead in blocks of sqrt(n) and then scans one block linearly, giving O(sqrt n). Binary search is not applicable to an unsorted array or, efficiently, to a linked list, because it needs O(1) access to the middle.
+- heading: Exam patterns and how to attack each one
+  body_md: |
+    **Array after k passes.** Write the array again after every pass; never skip one, even if you see the pattern. For bubble sort after pass k the last k elements are final. For selection sort after pass k the first k are final. For insertion sort after inserting index i the first i + 1 are sorted among themselves, though they need not be final.
+
+    **Counting swaps or shifts.** For bubble and insertion sort the count equals the number of inversions of the input, so count the out-of-order pairs. For a reversed array of n elements that is n(n-1)/2. For selection sort count the passes whose minimum is not already in place; the maximum is n - 1.
+
+    **Counting comparisons.** Selection sort and plain bubble sort: n(n-1)/2. Insertion sort best case n - 1. Merge of m and n elements: at most m + n - 1. Binary search worst case: floor(log2 n) + 1.
+
+    **Partitions.** Use the scheme named. Lomuto: pivot is the last element, i marks the small region. Two-pointer: pivot is the first element, pointers move inwards. Check by confirming that everything left of the pivot is not larger and everything right is larger.
+
+    **Properties.** Stable among the standard ones: bubble, insertion, merge, counting and radix. Not stable: selection, quick, heap, shell. Not in place: merge, counting. Always n log n: merge and heap. Worst-case n squared: bubble, selection, insertion, quick.
+
+    **Choosing.** Nearly sorted data: insertion. Minimal writes: selection. Guaranteed n log n and stable: merge. Fast average, in place: quick. Integers in a small range: counting. Binary search: only on sorted random-access data.
+- heading: If you remember only five things
+  body_md: |
+    First, an inversion is an out-of-order pair; bubble and insertion sort perform exactly as many swaps or shifts as there are inversions, and a reversed array of n elements has n(n-1)/2. Second, selection sort always makes n(n-1)/2 comparisons but at most n - 1 swaps and is not stable, while insertion sort is O(n) on sorted input and is stable. Third, merge sort is O(n log n) in every case, stable, but needs O(n) extra space, and merging m and n elements takes at most m + n - 1 comparisons. Fourth, quick sort partitions around a pivot, averages O(n log n), degrades to O(n^2) on sorted input with a first- or last-element pivot, and is not stable; use the partition scheme the question names. Fifth, binary search needs sorted data with random access and takes at most floor(log2 n) + 1 probes, and no comparison sort can beat ceil(log2 n!) comparisons in the worst case.
+formulas:
+- name: Bubble and selection comparisons
+  formula: n(n-1)/2
+  note: Selection sort always; bubble sort without early exit.
+- name: Maximum inversions
+  formula: n(n-1)/2
+  note: Reverse-sorted array; swaps in bubble sort and shifts in insertion sort equal inversions.
+- name: Binary search worst case
+  formula: floor(log2 n) + 1
+  note: Probes or comparisons; 10 for n = 1000.
+- name: Comparison sort lower bound
+  formula: ceil(log2 n!)
+  note: Decision-tree height; Theta(n log n). Gives 7 for n = 5.
+- name: Merge comparisons
+  formula: at most m + n - 1
+  note: Merging sorted lists of sizes m and n; best case min(m, n).
+- name: Merge sort recurrence
+  formula: T(n) = 2T(n/2) + n
+  note: Solves to Theta(n log n); quick sort worst case is T(n) = T(n-1) + n, which is Theta(n^2).
+- name: Radix sort cost
+  formula: O(d(n + k))
+  note: d digits, each stable pass costs O(n + k).
+shortcuts:
+- Write the array after every pass; do not skip, even if you see the pattern.
+- Swaps in bubble sort and shifts in insertion sort equal the number of inversions of the input.
+- 'Quick sort worst case: already sorted (or reversed) input with a first- or last-element pivot.'
+- 'Stable: bubble, insertion, merge, counting, radix. Unstable: selection, quick, heap, shell.'
+- 'Binary search: write low, high and mid for every probe; stop when low exceeds high.'
+- 'Partition check: everything left of the pivot is not larger, everything right is larger.'
+worked_examples:
+- problem: Trace bubble sort on 7 3 9 2 6 1. Give the array after pass 2, the total number of swaps and the total number of comparisons in the plain two-loop version.
+  solution_md: |
+    Pass 1 swaps (7,3), (9,2), (9,6) and (9,1), giving 3 7 2 6 1 9. Pass 2 starts with (3,7) which is in order, then swaps (7,2), (7,6) and (7,1), giving **3 2 6 1 7 9**. Continuing: pass 3 gives 2 3 1 6 7 9, pass 4 gives 2 1 3 6 7 9, pass 5 gives 1 2 3 6 7 9. The swaps over all passes are 4 + 3 + 2 + 1 + 1 = 11, which equals the number of inversions of the original array (counted pair by pair, also 11). The plain version compares 5 + 4 + 3 + 2 + 1 = 15 = 6 * 5 / 2 times.
+- problem: Run selection sort on 7 3 9 2 6 1. Show the array after each pass and count swaps. Then give the number of comparisons.
+  solution_md: |
+    Pass 1: the minimum of the whole array is 1 (index 5); swap with index 0: 1 3 9 2 6 7. Pass 2: minimum of 3 9 2 6 7 is 2 (index 3); swap with index 1: 1 2 9 3 6 7. Pass 3: minimum of 9 3 6 7 is 3; swap with index 2: 1 2 3 9 6 7. Pass 4: minimum of 9 6 7 is 6; swap with index 3: 1 2 3 6 9 7. Pass 5: minimum of 9 7 is 7; swap with index 4: **1 2 3 6 7 9**. That is **5 swaps** and 5 + 4 + 3 + 2 + 1 = **15 comparisons**, regardless of the input order.
+- problem: Insertion sort on 7 3 9 2 6 1. Give the array after inserting the elements at indices 1, 2 and 3, and the total number of shifts needed to sort the whole array.
+  solution_md: |
+    Insert index 1 (value 3): 7 moves right, giving 3 7 9 2 6 1 (1 shift). Insert index 2 (value 9): nothing is larger in the prefix, so no shift, still 3 7 9 2 6 1. Insert index 3 (value 2): 9, 7 and 3 all shift, giving **2 3 7 9 6 1** (3 shifts). Insert index 4 (value 6): 9 and 7 shift, giving 2 3 6 7 9 1 (2 shifts). Insert index 5 (value 1): all five shift, giving 1 2 3 6 7 9 (5 shifts). Total shifts 1 + 0 + 3 + 2 + 5 = **11**, equal to the inversion count.
+- problem: Partition 8 3 9 2 6 1 5 with the Lomuto scheme (pivot is the last element). Give the resulting array and the pivot's final index. Then explain what happens when the same procedure is applied to an already sorted array.
+  solution_md: |
+    The pivot is 5 and the marker i starts at -1. Scanning j: 8 > 5 skip; 3 <= 5 so i = 0 and the swap with itself changes nothing; 9 skip; 2 <= 5 so i = 1 and swap a[1] with a[3], giving 3 2 9 8 6 1 5; 6 skip; 1 <= 5 so i = 2 and swap a[2] with a[5], giving 3 2 1 8 6 9 5. Finally swap the pivot with a[i + 1] = a[3]: **3 2 1 5 6 9 8**, pivot index **3**. On an already sorted array of n elements the last element is the maximum, so every other element goes to the small side and the pivot ends at the last index; the partition leaves a sub-problem of size n - 1, and the recurrence T(n) = T(n-1) + n gives O(n^2).
+- problem: Merge sort is applied to 7 3 9 2 6 1 8 4. Give the number of merge operations, and the number of comparisons needed to merge 2 3 7 9 with 1 4 6 8.
+  solution_md: |
+    Eight elements are split to single elements and merged upwards: four merges of pairs, two merges of fours and one final merge, so **7** merge operations, which is n - 1. For the final merge, compare 2 vs 1 (take 1), 2 vs 4 (take 2), 3 vs 4 (take 3), 7 vs 4 (take 4), 7 vs 6 (take 6), 7 vs 8 (take 7), 9 vs 8 (take 8); then the 9 is copied without a comparison. That is **7 comparisons**, which is the worst case m + n - 1 = 4 + 4 - 1.
+- problem: A sorted array has 11 elements, 4 9 13 17 22 28 31 36 40 45 52. List the probes made by binary search for 36, and give the largest number of probes any key (present or absent) can need.
+  solution_md: |
+    Start with low = 0, high = 10. mid = 5, a[5] = 28 < 36, so low = 6. mid = floor(16 / 2) = 8, a[8] = 40 > 36, so high = 7. mid = floor(13 / 2) = 6, a[6] = 31 < 36, so low = 7. mid = 7, a[7] = 36, found. The probes are indices **5, 8, 6, 7**, 4 in all. The worst case is floor(log2 11) + 1 = 3 + 1 = **4** probes, so 36 is a worst-case key here; searching for 10 also needs 4 (indices 5, 2, 0, 1) before the range empties.
+traps:
+- Counting passes wrongly, for example treating the first element of insertion sort as a pass, or forgetting that bubble sort's k-th pass fixes the k-th largest.
+- Assuming merge sort is in place; it needs O(n) extra space.
+- Believing quick sort is O(n log n) in every case, when sorted input with a first- or last-element pivot is O(n^2).
+- Forgetting that binary search needs sorted input and random access.
+- Mixing up stable and in place; they are independent properties, and selection sort is in place but not stable.
+- Using the wrong partition scheme; Lomuto and the two-pointer scheme give different arrays for the same input.
+- Giving selection sort a best case of O(n); it makes n(n-1)/2 comparisons even on sorted data.
+- Counting swaps in bubble sort by looking at the passes rather than counting inversions, which is much faster.
+- Forgetting that the maximum number of comparisons in binary search is floor(log2 n) + 1, not log2 n.
+high_yield:
+- Array state after k passes of bubble, selection or insertion sort.
+- Quick sort partition result and its worst case.
+- Stable versus unstable sorts and the best, worst and space table.
+- Binary search probe sequence and worst-case comparisons.
+- Bubble sort swaps and insertion sort shifts equal inversions.
+- Comparisons for merging two sorted lists, and number of merges in merge sort.
+quiz_ids:
+- B-ds_sort_search-001
+- B-ds_sort_search-002
+- B-ds_sort_search-003
+- B-ds_sort_search-005
+- B-ds_sort_search-006
+- B-ds_sort_search-009
+- B-ds_sort_search-011
+- B-ds_sort_search-013
+- B-ds_sort_search-014
+- B-ds_sort_search-016
+- B-ds_sort_search-017
+- B-ds_sort_search-019

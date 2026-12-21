@@ -1,0 +1,192 @@
+id: ds_tree
+title: Trees, BST & Heaps
+section: B
+group: Data Structures
+summary: Binary trees from the ground up. You will learn to read and produce the four traversal orders, rebuild a
+  tree from two traversals, insert into and delete from a binary search tree, count nodes with the standard formulas,
+  repair an AVL tree with rotations, and manipulate heaps stored in arrays.
+est_minutes: 62
+concepts:
+- heading: Why this matters and how C-CAT tests it
+  body_md: |
+    Trees are the part of Data Structures where marks are won or lost on care, not on cleverness. The questions are nearly always a procedure applied to a small concrete example: build a binary search tree from a list of keys and write its postorder, rebuild a tree from two traversals, delete a node, say which rotation fixes an AVL tree, show the array after inserting into a heap, or plug into a counting formula for leaves and nodes. A candidate who draws the tree every time, slowly, scores almost all of these. A candidate who tries to do it in the head produces the plausible wrong answer that the options are designed to catch.
+
+    This chapter first defines the vocabulary, then the four traversals and what they tell you, then binary search trees and their operations, the counting formulas, AVL trees, heaps and finally a brief look at B-trees. A single running tree is used for the traversal and BST sections so that you can see the same shape from several angles.
+
+    By the end you should be able to do these things with confidence: write any of the four traversals of a drawn tree; build a BST from an insertion sequence and read it; rebuild a unique binary tree from preorder and inorder, or from postorder and inorder; delete from a BST by the inorder-successor rule; name the AVL rotation from the shape of the imbalance; produce the array after heap insertions, bottom-up construction or a delete; and recall the node-count formulas without hesitation.
+- heading: Vocabulary and shapes of trees
+  body_md: |
+    A **tree** is a set of nodes joined by edges so that there is one special starting node, the **root**, and every other node has exactly one **parent**, the node above it. A node with no children is a **leaf**; a node with at least one child is internal. The **depth** of a node is the number of edges from the root to it, and the **height** of a tree is the largest depth of any node. In these notes and in most exam questions a single node has height 0, and the height counts **edges**. Some textbooks count nodes and make a single node height 1, which shifts every formula by one; if a question states its convention, follow it, and if it does not, assume edges.
+
+    A **binary tree** restricts every node to at most two children, called left and right. The order matters: a node with only a left child is a different tree from the same node with only a right child. A binary tree is **full** if every node has either 0 or 2 children. It is **complete** if every level is filled except possibly the last, and the last level is filled from the left. It is **perfect** if all leaves are on one level and all internal nodes have two children. Complete trees matter because they can be stored in arrays with no gaps, which is exactly how heaps work.
+
+    Here is the running example. It is a binary search tree, which you will meet properly in a moment, built by inserting 40, 25, 60, 15, 30, 50, 70, 28, 35, 65 in that order:
+
+    ```
+                    40
+                 /      \
+               25        60
+              /  \      /  \
+            15    30   50    70
+                 /  \       /
+               28    35   65
+    ```
+
+    It has ten nodes, five leaves (15, 28, 35, 50 and 65) and height 3.
+- heading: The four traversals
+  body_md: |
+    A traversal visits every node exactly once in some systematic order. The three depth-first orders differ only in when the root is visited relative to its two subtrees, and each is defined recursively. **Preorder** visits the root first, then the left subtree, then the right subtree. **Inorder** visits the left subtree, then the root, then the right subtree. **Postorder** visits the left subtree, then the right subtree, and the root last. A good way to remember them is that the name tells where the root goes: pre means before, in means in between, post means after.
+
+    For the tree above, preorder is 40 25 15 30 28 35 60 50 70 65. Start at the root 40, then recursively do the whole left subtree (25, then its left 15, then its right subtree 30 with 28 and 35), and then the right subtree (60, then 50, then 70 with its left child 65). Inorder is 15 25 28 30 35 40 50 60 65 70, which is the keys in sorted order, and postorder is 15 28 35 30 25 50 65 70 60 40, which ends with the root. I generated all three with a short program to be sure of them.
+
+    The fourth order is **level order** (breadth-first): visit the root, then all nodes at depth 1 from left to right, then depth 2, and so on. For our tree it is 40 25 60 15 30 50 70 28 35 65. Unlike the other three, it is not recursive in the same way; you implement it with a **queue**: take a node from the front, visit it, and put its children at the back.
+
+    A trick for writing postorder or preorder quickly on paper is to run a finger around the outside of the drawn tree starting at the left of the root and going anticlockwise; a node is visited in preorder the first time the finger passes it on its left side, in inorder when it passes underneath, and in postorder on its right side. The recursive definition is safer, but the finger gives a good sanity check.
+- heading: Rebuilding a tree from traversals
+  body_md: |
+    Two traversals can pin down a binary tree, but not any two. The key facts are these. The first item of a preorder is the root. The last item of a postorder is the root. In the inorder sequence everything to the left of the root belongs to the left subtree and everything to the right belongs to the right subtree. So preorder with inorder, or postorder with inorder, determines the tree uniquely. **Preorder with postorder does not**, because they never tell you which side a lone child is on: a root A with only a child B gives preorder A B and postorder B A whether B is the left or the right child.
+
+    The procedure is recursive. Take the root from the preorder, find it in the inorder sequence, cut the inorder sequence into a left part and a right part, count how many nodes are in the left part, and use that count to cut the preorder sequence into two pieces too. Then repeat on each side. Here is an example with preorder M K H L R P T and inorder H K L M P R T. The root is M. In the inorder sequence, H K L are to its left and P R T to its right. The preorder splits the same way: K H L for the left subtree, R P T for the right. In the left part the root is K, with H on its left and L on its right. In the right part the root is R, with P on the left and T on the right. The tree is perfect with three levels, and its postorder is H L K P T R M. A program run confirmed this.
+
+    For postorder plus inorder, work from the other end: the last element of the postorder is the root, and then peel the right subtree off first, since it occupies the end of the remaining postorder. Whichever pair you are given, the inorder sequence is the essential ingredient. A very common multiple-choice question states which pair of traversals uniquely identifies a binary tree and offers preorder with postorder as a wrong option.
+- heading: Binary search trees and their operations
+  body_md: |
+    A **binary search tree** (BST) is a binary tree with an ordering rule at every node: all keys in the left subtree are smaller than the node's key and all keys in the right subtree are larger. That one rule makes searching as quick as binary search. To find a key, compare with the root; if equal you are done, if smaller go left, if larger go right, and repeat until you either find it or fall off the tree. A direct consequence is that the inorder traversal of a BST visits the keys in increasing order.
+
+    **Insertion** is the same walk: compare, go left or right, and when you fall off the tree at an empty place attach the new key there as a leaf. The shape of a BST therefore depends on the insertion order. The sequence 40, 25, 60, 15, 30, 50, 70 yields a nicely balanced tree. The sequence 1, 2, 3, 4, 5, 6 yields a tree in which every node has only a right child, a chain of height 5, and searching it is as slow as walking along a list. Search and insertion cost O(h), where h is the height: O(log n) for a balanced tree and O(n) for the degenerate one. This is the reason AVL and other balanced trees exist.
+
+    **Deletion** has three cases depending on how many children the doomed node has. A leaf is simply removed. A node with one child is replaced by that child (the child's subtree is spliced into the parent). A node with two children cannot be removed directly, because there is no single child to take its place; instead we overwrite its key with the key of its **inorder successor**, the smallest key in its right subtree, and then delete that successor node from the right subtree, which is an easy case because the successor has no left child. The symmetric option is the **inorder predecessor**, the largest key of the left subtree. The question will tell you which rule to use, and the two rules can produce different trees.
+
+    Using our tree, deleting 25 (children 15 and 30) uses the successor 28, the smallest key in the subtree rooted at 30. The result has 28 where 25 was, and the preorder becomes 40 28 15 30 35 60 50 70 65. Deleting the root 40 uses the successor 50, giving the preorder 50 25 15 30 28 35 60 70 65. Deleting 60 gives 65 as the replacement of that node and the preorder 40 25 15 30 28 35 65 50 70. The **inorder successor** of a node with a right subtree is the leftmost node of that subtree; of a node without one it is the nearest ancestor for which the node lies in the left subtree.
+- heading: Counting formulas for binary trees
+  body_md: |
+    Several questions in the paper are pure formulas, and each can be derived in a sentence. Take height h as the number of edges on the longest path from the root.
+
+    A binary tree has at most 2^k nodes at depth k, because each node can have two children. Adding up depths 0 to h gives the maximum number of nodes in a tree of height h: 1 + 2 + 4 + ... + 2^h = 2^(h+1) - 1. For h = 4 that is 31. If levels are numbered from 1 at the root, level L holds at most 2^(L-1) nodes, so level 5 holds at most 16. Turning the formula around, a tree with n nodes has height at least floor(log2 n): 20 nodes can fit in height 4 (a perfect tree of height 4 holds 31), so the minimum height is 4. The maximum height is n - 1, the chain.
+
+    For any binary tree, the number of leaves is one more than the number of nodes with two children: n0 = n2 + 1. The reason is a counting argument: every node except the root has a parent edge, so edges = n - 1, and edges are also n1 + 2 * n2; subtracting gives n0 = n2 + 1. So 11 nodes of degree two mean 12 leaves. A full binary tree with 8 leaves has 7 nodes of degree two and so 15 nodes in total. The same style of argument for a tree in which every internal node has exactly k children gives leaves = (k - 1) * internal + 1; with k = 3 and 10 internal nodes that is 21 leaves.
+
+    Count the empty child slots as **null pointers**: a binary tree of n nodes has 2n child slots, of which n - 1 are occupied by actual children, leaving n + 1 null pointers. For 12 nodes that is 13. This n + 1 is what threaded binary trees reuse to store traversal links, so that inorder traversal needs no stack or recursion. For a complete tree with n nodes, the height is floor(log2 n); 1000 nodes give height 9. The number of leaves is ceil(n/2): 50 for n = 100 and 6 for n = 11. Finally, the number of structurally different binary trees (or BSTs) on n keys is the Catalan number C(2n, n) / (n + 1): 5 for n = 3, 14 for n = 4, 42 for n = 5.
+- heading: AVL trees and rotations
+  body_md: |
+    A BST is only fast if it stays reasonably balanced. An **AVL tree** guarantees this by enforcing, at every node, a balance factor = height(left subtree) - height(right subtree) that is -1, 0 or +1. After each insertion or deletion, if any node's balance factor becomes +2 or -2, a rotation restores balance. Because the height of an AVL tree with n nodes is O(log n), search, insert and delete are all O(log n) in the worst case.
+
+    The rotation depends on where the extra height is. Look at the unbalanced node and its heavy child. **Left-Left (LL)**: the heavy side is the left child's left subtree; fix with one **right rotation** at the unbalanced node. **Right-Right (RR)**: the heavy side is the right child's right subtree; fix with a single **left rotation**. **Left-Right (LR)**: the heavy side is the right subtree of the left child, so first rotate the child left, which turns it into an LL case, then rotate the node right. **Right-Left (RL)**: the mirror image; rotate the child right, then the node left. The double rotations are just two single rotations in sequence, and in the end the middle key of the three involved becomes the new subtree root.
+
+    That last fact gives you the quickest way to answer the small questions. Inserting 10, 20, 30 gives a right-right chain, a left rotation at 10, and the new root is 20 with children 10 and 30. Inserting 30, 10, 20 gives a left-right shape; the middle value 20 becomes the root again. In every one of the four orderings of three keys that cause imbalance, the median ends up on top, with the smaller on its left and the larger on its right. A larger example: inserting 50, 20, 60, 10, 30, 25 in that order makes node 50 unbalanced after 25 arrives, because its left subtree has height 2 and its right only 0, and the heavy path goes left then right, so it is an LR case. After the double rotation 30 is the root, with 20 (children 10 and 25) on its left and 50 (with right child 60) on its right, so the preorder is 30 20 10 25 50 60.
+
+    The minimum number of nodes N(h) in an AVL tree of height h satisfies N(h) = N(h-1) + N(h-2) + 1, because the sparsest tree has one subtree of height h-1 and the other of height h-2. With N(0) = 1 and N(1) = 2 the values go 1, 2, 4, 7, 12, 20, so a height-4 AVL tree needs at least 12 nodes.
+- heading: Heaps stored in arrays
+  body_md: |
+    A **heap** is a complete binary tree with an ordering property. In a **max-heap** each parent is at least as large as its children, so the maximum is at the root; in a **min-heap** each parent is no larger than its children, so the minimum is at the root. Since the tree is complete, it is stored level by level in an array without gaps. With 0-based indices, the children of node i are at 2i + 1 and 2i + 2, and its parent is at (i - 1) / 2 using integer division. With 1-based indexing the children are 2i and 2i + 1 and the parent is i / 2. A valid heap array can be checked by testing the property for each node against its children.
+
+    To **insert**, append the new key at the end of the array (the next free position, which keeps the tree complete) and **sift it up**: while it is larger than its parent in a max-heap, swap them. To **delete the root** (the maximum in a max-heap), move the last element of the array to the root, shrink the array by one and **sift it down**: swap it with its larger child as long as a child is larger. Each of these operations walks along one root-to-leaf path, so it costs O(log n).
+
+    A good exam example: insert 12, 30, 8, 45, 20, 50 one by one into an empty max-heap. After 12: [12]. After 30: it climbs above 12, [30, 12]. After 8: [30, 12, 8]. After 45: it starts at index 3, climbs past 12 and past 30, [45, 30, 8, 12]. After 20: [45, 30, 8, 12, 20]. After 50: index 5, parent index 2 holds 8, swap; then the parent index 0 holds 45, swap; the final array is [50, 30, 45, 12, 20, 8]. Deleting the maximum then moves 8 to the root and sifts it down past its larger child 45 to give [45, 30, 8, 12, 20].
+
+    **Building a heap from an existing array** can be done faster than n insertions: start from the last non-leaf node (index n/2 - 1 in 0-based form) and sift down each node, going back to the root. This bottom-up method is O(n). It can produce a **different** array than repeated insertion for the same input. For [12, 30, 8, 45, 20, 50] the bottom-up method gives [50, 45, 12, 30, 20, 8] while the insertion method gave [50, 30, 45, 12, 20, 8]. Both are valid max-heaps; make sure you use the method the question names. Heap sort builds a max-heap and then repeatedly swaps the root with the last element and sifts down, taking O(n log n) in every case, in place, but it is not stable.
+- heading: B-trees in brief
+  body_md: |
+    A **B-tree** is a multiway search tree designed for disks and databases, where one node corresponds to one disk block and reads are expensive. In a B-tree of order m, a node has at most m children and so at most m - 1 keys. Every node except the root has at least ceil(m/2) children, which means at least ceil(m/2) - 1 keys. The root may have as few as two children. For order 5 this means a non-root node holds between 2 and 4 keys. All the leaves are on the same level, so the tree is perfectly balanced.
+
+    Insertion always goes into a leaf. If the leaf becomes overfull (it would have m keys), it **splits**: the median key moves up into the parent, and the other keys form two nodes. If the parent overflows in turn, it splits too, and if the split reaches the root, a new root is created and the tree grows by one level. Because the growth occurs at the root, all leaves stay at equal depth. As an example, for order 3 (at most two keys per node) insert 10, 20, 30, 40, 50. After 10 and 20 the root is [10, 20]. Adding 30 overfills it, the median 20 rises and the tree is root [20] with leaves [10] and [30]. Adding 40 gives leaf [30, 40]. Adding 50 overfills that leaf, median 40 rises, and the root is [20, 40] with leaves [10], [30], [50]. A small simulation reproduced this result.
+- heading: Exam patterns and how to attack each one
+  body_md: |
+    **Traversal of a BST built from a sequence.** Draw the tree as you insert, one key at a time, and do not shortcut. Only then read the traversal. The most common error is to read off a traversal of a tree that was built in a different order from the one stated.
+
+    **Reconstruction.** Take the root from preorder (first) or postorder (last), split the inorder around it, and recurse. If the question gives preorder and postorder only, the tree is not unique, and a statement that it is unique is false.
+
+    **Deletion.** Identify the case (leaf, one child, two children) and the rule (successor or predecessor). Write the replacement key and then re-draw. Check that the inorder sequence is still sorted.
+
+    **Counting.** Write the formula you need: 2^(h+1) - 1, n0 = n2 + 1, n + 1 null pointers, Catalan. Be certain about whether height counts edges or nodes. If the question says "root at level 1" use 2^(L-1).
+
+    **AVL.** Find the lowest node whose balance factor is out of range, decide from the path (left-left, left-right and so on), and remember that the median of the three keys becomes the subtree root.
+
+    **Heap.** State whether it is insertion or bottom-up; state max or min. Write the array after each operation. For the positions, parent and child indices come from the 0-based or 1-based formulas, and mixing them up is the commonest slip.
+
+    **Validity checks.** To test whether a sequence can be the preorder of a BST, treat the first key as the root, and make sure that after the first key larger than the root, no later key is smaller than the root; apply the same rule inside each subtree.
+- heading: If you remember only five things
+  body_md: |
+    First, preorder is root-left-right, inorder is left-root-right, postorder is left-right-root, and level order uses a queue; the inorder of a BST is the sorted key list. Second, the first item of preorder and the last of postorder are the root, inorder splits the rest, and preorder plus postorder cannot identify a tree. Third, a BST insert attaches a leaf after comparisons, and deleting a node with two children replaces its key with the inorder successor (the leftmost node of the right subtree) and deletes that successor; a sorted insertion order makes a chain of height n - 1. Fourth, with edge-height h a binary tree has at most 2^(h+1) - 1 nodes, leaves equal degree-two nodes plus one, n nodes have n + 1 null pointers, and distinct shapes are counted by Catalan numbers; an AVL tree repairs balance factors of +2 or -2 with LL, RR, LR or RL rotations and the median key becomes the new subtree root. Fifth, a heap is a complete tree in an array with children at 2i + 1 and 2i + 2 (0-based); insert is append and sift up, delete is move the last to the root and sift down, and bottom-up building can give a different array from repeated insertion.
+formulas:
+- name: Max nodes by height
+  formula: 2^(h+1) - 1
+  note: Height of a single node = 0. Level L (root = 1) holds at most 2^(L-1) nodes.
+- name: Minimum height of n nodes
+  formula: floor(log2 n)
+  note: Also the height of a complete tree with n nodes.
+- name: Leaves vs degree-2 nodes
+  formula: n0 = n2 + 1
+  note: Any binary tree. For k-ary full trees, leaves = (k - 1) * internal + 1.
+- name: Null pointers
+  formula: n + 1
+  note: A binary tree with n nodes has n + 1 empty child slots.
+- name: Distinct BSTs
+  formula: C(2n, n) / (n + 1)
+  note: Catalan number; n = 3 gives 5, n = 4 gives 14, n = 5 gives 42.
+- name: AVL minimum nodes
+  formula: N(h) = N(h-1) + N(h-2) + 1
+  note: N(0) = 1, N(1) = 2, then 4, 7, 12, 20.
+- name: Heap indices (0-based)
+  formula: children 2i + 1 and 2i + 2; parent (i - 1) / 2
+  note: For 1-based arrays use 2i, 2i + 1 and i / 2. Leaves of an n-node heap number ceil(n/2).
+- name: B-tree of order m
+  formula: at most m children and m - 1 keys; non-root at least ceil(m/2) children
+  note: Order 5 gives 2 to 4 keys in a non-root node.
+shortcuts:
+- 'Preorder: the first item is the root. Postorder: the last item is the root. Inorder: the root splits left from right.'
+- 'Redraw the BST for each insert sequence before reading any traversal; never read from memory.'
+- 'In an AVL double rotation the median of the three keys becomes the new root of the subtree.'
+- 'For heap questions, check whether insertion or bottom-up heapify is being used; the arrays can differ.'
+- 'Delete with two children: take the leftmost node of the right subtree (successor) or the rightmost of the left (predecessor).'
+- 'A sorted insertion order makes a BST a chain; height n - 1 edges.'
+worked_examples:
+- problem: Insert 40, 25, 60, 15, 30, 50, 70, 28, 35, 65 into an empty BST. Give the preorder, the postorder, the height in edges and the number of leaves.
+  solution_md: |
+    Insert one at a time. 40 is the root. 25 < 40 goes left; 60 goes right. 15 < 40, < 25, so it is the left child of 25. 30 < 40, > 25, so it is the right child of 25. 50 is the left child of 60 and 70 the right child. 28 goes left of 40, right of 25, left of 30. 35 goes right of 30. 65 goes right of 40, right of 60, left of 70. Preorder (root, left, right): **40 25 15 30 28 35 60 50 70 65**. Postorder (left, right, root): **15 28 35 30 25 50 65 70 60 40**. The longest paths, for example 40-25-30-28, have 3 edges, so the height is **3**. The leaves are 15, 28, 35, 50 and 65, so there are **5**. Inorder is 15 25 28 30 35 40 50 60 65 70, which is sorted as it should be.
+- problem: A binary tree has preorder M K H L R P T and inorder H K L M P R T. Find its postorder.
+  solution_md: |
+    The first preorder item M is the root. In the inorder sequence H K L lies left of M and P R T lies right of it. Three nodes on each side, so the preorder remainder splits into K H L (left) and R P T (right). Left subtree: root K, and in the inorder H K L the key H is left of K and L is right of it, so H and L are leaves. Right subtree: root R, with P left of R and T right of R. Postorder is left subtree, right subtree, root: H L K for the left, P T R for the right, then M, giving **H L K P T R M**. A program that rebuilds the tree gives the same answer.
+- problem: In the BST of the first example, delete the node 25 using the inorder successor and write the preorder of the result. Then delete the root 40 (from the original tree) the same way.
+  solution_md: |
+    The node 25 has two children, 15 and 30. Its inorder successor is the smallest key in its right subtree, whose root is 30; going left from 30 reaches 28, which has no left child, so the successor is 28. Copy 28 into the node that held 25, then delete the original 28 node (a leaf). The tree now has 28 with children 15 and 30, and 30 has only the right child 35. Preorder: **40 28 15 30 35 60 50 70 65**. For the root 40 in the original tree the successor is the smallest key of the right subtree rooted at 60, which is 50. The root becomes 50, and 50's old leaf position disappears. Preorder: **50 25 15 30 28 35 60 70 65**.
+- problem: Insert 50, 20, 60, 10, 30, 25 into an AVL tree. Which rotation occurs, and what is the preorder of the final tree?
+  solution_md: |
+    The first five keys give 50 with left child 20 (children 10 and 30) and right child 60, which is balanced. Inserting 25 sends it left of 50, right of 20, left of 30. Now the balance factor of 20 is -1 (its left subtree has height 0 and its right subtree, 30 with the child 25, has height 1), which is acceptable. At 50 the left subtree rooted at 20 has height 2 and the right subtree rooted at 60 has height 0, so the balance factor is +2. The heavy path from 50 goes left to 20 and then right to 30, which is the left-right shape, so this is an **LR** case. Rotate 20 left so that 30 takes its place, then rotate 50 right. The median of 20, 30, 50 is 30, which becomes the root of the subtree, with 20 on its left (children 10 and 25) and 50 on its right (child 60). Preorder: **30 20 10 25 50 60**.
+- problem: Insert 12, 30, 8, 45, 20, 50 into an empty max-heap one at a time, then delete the maximum. Compare with building the heap bottom-up from the array [12, 30, 8, 45, 20, 50].
+  solution_md: |
+    Insertion gives [12]; [30, 12]; [30, 12, 8]; [45, 30, 8, 12]; [45, 30, 8, 12, 20]; and finally [50, 30, 45, 12, 20, 8]. Deleting the maximum: move the last element 8 to the root giving [8, 30, 45, 12, 20], sift down by swapping with the larger child 45 to get **[45, 30, 8, 12, 20]**. For the bottom-up method, n = 6 so the last non-leaf is index 2 (value 8). Sift down 8: its only child is 50 at index 5, swap, giving [12, 30, 50, 45, 20, 8]. Index 1 (30): children 45 and 20; swap with 45, giving [12, 45, 50, 30, 20, 8]. Index 0 (12): children 45 and 50; swap with 50, giving [50, 45, 12, 30, 20, 8], and then 12 has the child 8 which is smaller, so it stays. Result **[50, 45, 12, 30, 20, 8]**, a different valid heap.
+- problem: A complete binary tree has 1000 nodes. Give its height and, for a heap of 100 nodes, the number of leaves. Then give the maximum nodes in a binary tree of height 4 and the number of leaves of a full binary tree with 11 nodes of degree two.
+  solution_md: |
+    Height of a complete tree with n nodes is floor(log2 n); log2 1000 is about 9.97, so the height is **9** edges. The leaves of a heap number ceil(n/2), so for 100 nodes that is **50**. A binary tree of height 4 holds at most 2^5 - 1 = **31** nodes. A binary tree with 11 nodes of degree two has n0 = 11 + 1 = **12** leaves.
+traps:
+- Counting height in nodes instead of edges, which shifts every counting formula by one.
+- Reading a traversal off a tree that was not actually built in the stated insertion order.
+- Believing preorder and postorder together identify a binary tree; only a pair that includes inorder does.
+- Confusing the successor-based and predecessor-based deletion rules, which give different trees.
+- Using repeated insertion when the question asks for bottom-up heap construction, or the reverse, since the arrays can differ.
+- Naming the rotation by the position of the new key rather than by the heavy path from the unbalanced node.
+- Mixing 0-based and 1-based heap index formulas, so children are taken at 2i and 2i + 1 in a 0-based array.
+- Forgetting that a BST built from sorted input is a chain, and quoting O(log n) search for it.
+- Taking the root of a postorder sequence from the front instead of the back.
+high_yield:
+- Traversals of a BST built from an insertion sequence.
+- Tree reconstruction from preorder with inorder or postorder with inorder.
+- BST deletion of a node with two children using the inorder successor.
+- AVL rotation type and the resulting root after inserting three or more keys.
+- Heap array after insertion, build-heap or delete.
+- Node-count formulas (leaves = n2 + 1, 2^(h+1) - 1, n + 1 null pointers, Catalan numbers).
+- B-tree order, key limits and the effect of a split.
+quiz_ids:
+- B-ds_tree-001
+- B-ds_tree-002
+- B-ds_tree-003
+- B-ds_tree-004
+- B-ds_tree-005
+- B-ds_tree-006
+- B-ds_tree-008
+- B-ds_tree-009
+- B-ds_tree-011
+- B-ds_tree-014
+- B-ds_tree-015
+- B-ds_tree-018

@@ -1,0 +1,125 @@
+[
+  {
+    "id": "B-cf_office-500",
+    "section": "B",
+    "topic": "cf_office",
+    "difficulty": "medium",
+    "question": "A 50 MB file is downloaded at a steady 20 Mbps. Time taken (ignore overheads)?",
+    "options": [
+      "2.5 s",
+      "40 s",
+      "20 s",
+      "10 s"
+    ],
+    "answer": 2,
+    "explanation": "50 MB = 400 megabits; time = 400 / 20 = 20 s. Forgetting bytes-to-bits gives 2.5.",
+    "high_yield": true,
+    "tags": [
+      "bandwidth"
+    ],
+    "source_pattern": "download time from size and speed"
+  },
+  {
+    "id": "B-cf_office-501",
+    "section": "B",
+    "topic": "cf_office",
+    "difficulty": "medium",
+    "question": "A 120 MB file is downloaded at a steady 80 Mbps. Time taken (ignore overheads)?",
+    "options": [
+      "12 s",
+      "1.5 s",
+      "24 s",
+      "6 s"
+    ],
+    "answer": 0,
+    "explanation": "120 MB = 960 megabits; time = 960 / 80 = 12 s. Forgetting bytes-to-bits gives 1.5.",
+    "high_yield": true,
+    "tags": [
+      "bandwidth"
+    ],
+    "source_pattern": "download time from size and speed"
+  },
+  {
+    "id": "B-cf_office-502",
+    "section": "B",
+    "topic": "cf_office",
+    "difficulty": "medium",
+    "question": "How many usable host addresses does an IPv4 /24 network have?",
+    "options": [
+      "256",
+      "255",
+      "1",
+      "254"
+    ],
+    "answer": 3,
+    "explanation": "Host bits = 32 - 24 = 8; 2^8 = 256 minus network and broadcast = 254.",
+    "high_yield": true,
+    "tags": [
+      "ip",
+      "subnet"
+    ],
+    "source_pattern": "usable hosts in a subnet"
+  },
+  {
+    "id": "B-cf_office-503",
+    "section": "B",
+    "topic": "cf_office",
+    "difficulty": "medium",
+    "question": "How many usable host addresses does an IPv4 /27 network have?",
+    "options": [
+      "32",
+      "30",
+      "31",
+      "8"
+    ],
+    "answer": 1,
+    "explanation": "Host bits = 32 - 27 = 5; 2^5 = 32 minus network and broadcast = 30.",
+    "high_yield": true,
+    "tags": [
+      "ip",
+      "subnet"
+    ],
+    "source_pattern": "usable hosts in a subnet"
+  },
+  {
+    "id": "B-cf_office-504",
+    "section": "B",
+    "topic": "cf_office",
+    "difficulty": "hard",
+    "question": "An uncompressed 1024 x 768 image uses 24 bits per pixel. Its size in KB is:",
+    "options": [
+      "18432",
+      "2304",
+      "768",
+      "4608"
+    ],
+    "answer": 1,
+    "explanation": "Pixels = 786432; bytes = 786432 x 3; KB = 2304. Skipping the divide-by-8 gives 18432.",
+    "high_yield": false,
+    "tags": [
+      "image",
+      "units"
+    ],
+    "source_pattern": "uncompressed image size"
+  },
+  {
+    "id": "B-cf_office-505",
+    "section": "B",
+    "topic": "cf_office",
+    "difficulty": "easy",
+    "question": "How many distinct colours can a 12-bit colour depth represent?",
+    "options": [
+      "144",
+      "24",
+      "2048",
+      "4096"
+    ],
+    "answer": 3,
+    "explanation": "12 bits give 2^12 = 4096 combinations.",
+    "high_yield": false,
+    "tags": [
+      "image"
+    ],
+    "source_pattern": "colour depth"
+  }
+]

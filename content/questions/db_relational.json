@@ -1,0 +1,566 @@
+[
+  {
+    "id": "B-db_relational-001",
+    "section": "B",
+    "topic": "db_relational",
+    "difficulty": "easy",
+    "question": "R(A, B, C, D) has A as its only candidate key. How many superkeys does R have?",
+    "options": [
+      "4",
+      "15",
+      "8",
+      "16"
+    ],
+    "answer": 2,
+    "explanation": "A superkey is any attribute set containing a key. Sets containing A: A plus any subset of {B, C, D} = 2^3 = 8.",
+    "high_yield": true,
+    "tags": [
+      "superkey"
+    ],
+    "source_pattern": "count superkeys"
+  },
+  {
+    "id": "B-db_relational-002",
+    "section": "B",
+    "topic": "db_relational",
+    "difficulty": "medium",
+    "question": "R(A, B, C, D) has candidate keys {A} and {B}. How many superkeys does R have?",
+    "options": [
+      "8",
+      "14",
+      "12",
+      "15"
+    ],
+    "answer": 2,
+    "explanation": "Sets containing A: 8. Sets containing B: 8. Both: 4. Union = 8 + 8 - 4 = 12.",
+    "high_yield": true,
+    "tags": [
+      "superkey"
+    ],
+    "source_pattern": "count superkeys"
+  },
+  {
+    "id": "B-db_relational-003",
+    "section": "B",
+    "topic": "db_relational",
+    "difficulty": "medium",
+    "question": "Consider a three-attribute schema with attributes A, B, C where each of A and B alone is a candidate key. Find the total number of superkeys.",
+    "options": [
+      "6",
+      "4",
+      "7",
+      "8"
+    ],
+    "answer": 0,
+    "explanation": "Sets containing A: 4; containing B: 4; containing both: 2. 4 + 4 - 2 = 6 (all subsets except {}, {C}).",
+    "high_yield": false,
+    "tags": [
+      "superkey"
+    ]
+  },
+  {
+    "id": "B-db_relational-004",
+    "section": "B",
+    "topic": "db_relational",
+    "difficulty": "hard",
+    "question": "R(A, B, C, D) has a single candidate key {A, B}. How many superkeys does R have?",
+    "options": [
+      "2",
+      "8",
+      "12",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "A superkey must contain both A and B, plus any subset of {C, D}: 2^2 = 4.",
+    "high_yield": true,
+    "tags": [
+      "superkey"
+    ]
+  },
+  {
+    "id": "B-db_relational-005",
+    "section": "B",
+    "topic": "db_relational",
+    "difficulty": "easy",
+    "question": "Which statement about keys is correct?",
+    "options": [
+      "Every candidate key is a superkey, but not every superkey is a candidate key",
+      "Every superkey is a candidate key",
+      "A candidate key may contain a removable attribute",
+      "A relation can have only one superkey"
+    ],
+    "answer": 0,
+    "explanation": "A candidate key is a minimal superkey. Adding any attribute to a key yields a non-minimal superkey.",
+    "high_yield": false,
+    "tags": [
+      "keys"
+    ]
+  },
+  {
+    "id": "B-db_relational-006",
+    "section": "B",
+    "topic": "db_relational",
+    "difficulty": "easy",
+    "question": "In a relation, the primary key must satisfy which condition?",
+    "options": [
+      "Values must be unique but may be NULL",
+      "Values must be unique and not NULL",
+      "Values may repeat but not be NULL",
+      "Values must be numeric"
+    ],
+    "answer": 1,
+    "explanation": "Entity integrity requires primary key values to be unique and never NULL.",
+    "high_yield": true,
+    "tags": [
+      "integrity",
+      "keys"
+    ],
+    "source_pattern": "entity integrity"
+  },
+  {
+    "id": "B-db_relational-007",
+    "section": "B",
+    "topic": "db_relational",
+    "difficulty": "medium",
+    "question": "A foreign key in table S references the primary key of table R. Referential integrity requires each foreign key value in S to be",
+    "options": [
+      "Always NULL",
+      "Unique within S",
+      "Equal to the primary key of S",
+      "NULL or an existing primary key value of R"
+    ],
+    "answer": 3,
+    "explanation": "A foreign key value is either NULL (when allowed) or must match some existing key in the referenced relation.",
+    "high_yield": true,
+    "tags": [
+      "integrity",
+      "foreign-key"
+    ],
+    "source_pattern": "referential integrity"
+  },
+  {
+    "id": "B-db_relational-008",
+    "section": "B",
+    "topic": "db_relational",
+    "difficulty": "medium",
+    "question": "Which operation on the referenced (parent) table can violate referential integrity with default RESTRICT behaviour?",
+    "options": [
+      "Inserting a new parent row",
+      "Selecting parent rows",
+      "Adding a column to the child",
+      "Deleting a parent row that still has child rows"
+    ],
+    "answer": 3,
+    "explanation": "Deleting a referenced key would leave dangling foreign key values. Inserting parents never breaks references.",
+    "high_yield": false,
+    "tags": [
+      "integrity"
+    ]
+  },
+  {
+    "id": "B-db_relational-009",
+    "section": "B",
+    "topic": "db_relational",
+    "difficulty": "easy",
+    "question": "The number of attributes in a relation is called its",
+    "options": [
+      "cardinality",
+      "domain",
+      "degree",
+      "arity of the schema key"
+    ],
+    "answer": 2,
+    "explanation": "Degree = number of columns; cardinality = number of tuples.",
+    "high_yield": false,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "B-db_relational-010",
+    "section": "B",
+    "topic": "db_relational",
+    "difficulty": "easy",
+    "question": "In relational terminology, a row of a table is called a",
+    "options": [
+      "tuple",
+      "attribute",
+      "domain",
+      "schema"
+    ],
+    "answer": 0,
+    "explanation": "A tuple is a row; an attribute is a column; the set of permitted values for an attribute is its domain.",
+    "high_yield": false,
+    "tags": [
+      "terminology"
+    ]
+  },
+  {
+    "id": "B-db_relational-011",
+    "section": "B",
+    "topic": "db_relational",
+    "difficulty": "easy",
+    "question": "Relation R has 7 tuples and 3 attributes; S has 4 tuples and 2 attributes. How many tuples and attributes does R × S have?",
+    "options": [
+      "11 tuples, 5 attributes",
+      "28 tuples, 6 attributes",
+      "28 tuples, 5 attributes",
+      "11 tuples, 6 attributes"
+    ],
+    "answer": 2,
+    "explanation": "Cartesian product multiplies tuple counts (7 x 4 = 28) and adds degrees (3 + 2 = 5).",
+    "high_yield": true,
+    "tags": [
+      "cartesian-product"
+    ],
+    "source_pattern": "cross product size"
+  },
+  {
+    "id": "B-db_relational-012",
+    "section": "B",
+    "topic": "db_relational",
+    "difficulty": "medium",
+    "question": "R has 10 tuples and S has 6. The natural join R ⋈ S has no common attribute names. How many tuples can the result have?",
+    "options": [
+      "16",
+      "10",
+      "0",
+      "60"
+    ],
+    "answer": 3,
+    "explanation": "With no common attributes, natural join degenerates to the Cartesian product: 10 x 6 = 60.",
+    "high_yield": true,
+    "tags": [
+      "natural-join"
+    ]
+  },
+  {
+    "id": "B-db_relational-013",
+    "section": "B",
+    "topic": "db_relational",
+    "difficulty": "hard",
+    "question": "R(A, B) has 8 tuples and S(B, C) has 5 tuples, where B is the primary key of S and R.B is a foreign key to S.B (no NULLs). How many tuples does R ⋈ S have?",
+    "options": [
+      "8",
+      "40",
+      "5",
+      "13"
+    ],
+    "answer": 0,
+    "explanation": "Each R tuple matches exactly one S tuple (key and total reference), so the join has as many tuples as R: 8.",
+    "high_yield": true,
+    "tags": [
+      "natural-join",
+      "foreign-key"
+    ],
+    "source_pattern": "join size with FK"
+  },
+  {
+    "id": "B-db_relational-014",
+    "section": "B",
+    "topic": "db_relational",
+    "difficulty": "medium",
+    "question": "R and S are union-compatible with 12 and 9 tuples and 4 tuples in common. How many tuples does R ∪ S have?",
+    "options": [
+      "21",
+      "17",
+      "13",
+      "9"
+    ],
+    "answer": 1,
+    "explanation": "|R ∪ S| = 12 + 9 - 4 = 17; union removes duplicates.",
+    "high_yield": true,
+    "tags": [
+      "set-ops"
+    ],
+    "source_pattern": "union cardinality"
+  },
+  {
+    "id": "B-db_relational-015",
+    "section": "B",
+    "topic": "db_relational",
+    "difficulty": "medium",
+    "question": "With the same R (12 tuples), S (9 tuples) and 4 common tuples, how many tuples does R − S have?",
+    "options": [
+      "8",
+      "3",
+      "5",
+      "12"
+    ],
+    "answer": 0,
+    "explanation": "R − S removes the common tuples from R: 12 - 4 = 8.",
+    "high_yield": false,
+    "tags": [
+      "set-ops"
+    ]
+  },
+  {
+    "id": "B-db_relational-016",
+    "section": "B",
+    "topic": "db_relational",
+    "difficulty": "medium",
+    "question": "R has 12 tuples, S has 9 and 4 are common. How many tuples does R ∩ S have?",
+    "options": [
+      "21",
+      "4",
+      "8",
+      "17"
+    ],
+    "answer": 1,
+    "explanation": "Intersection is exactly the common tuples: 4.",
+    "high_yield": false,
+    "tags": [
+      "set-ops"
+    ]
+  },
+  {
+    "id": "B-db_relational-017",
+    "section": "B",
+    "topic": "db_relational",
+    "difficulty": "hard",
+    "question": "R has m tuples and S has n tuples (m, n > 0). What is the maximum number of tuples in R ⋈ S where the join is on a common attribute?",
+    "options": [
+      "m × n",
+      "m + n",
+      "max(m, n)",
+      "min(m, n)"
+    ],
+    "answer": 0,
+    "explanation": "In the worst case every R tuple matches every S tuple (same join value), giving m x n.",
+    "high_yield": false,
+    "tags": [
+      "natural-join"
+    ]
+  },
+  {
+    "id": "B-db_relational-018",
+    "section": "B",
+    "topic": "db_relational",
+    "difficulty": "hard",
+    "question": "With the same R (m tuples) and S (n tuples), what is the minimum number of tuples in an equi-join R ⋈ S on a common attribute?",
+    "options": [
+      "1",
+      "min(m, n)",
+      "m + n",
+      "0"
+    ],
+    "answer": 3,
+    "explanation": "If no join values match, the result is empty.",
+    "high_yield": false,
+    "tags": [
+      "natural-join"
+    ]
+  },
+  {
+    "id": "B-db_relational-019",
+    "section": "B",
+    "topic": "db_relational",
+    "difficulty": "hard",
+    "question": "R(A, B) = {(a1,b1), (a1,b2), (a2,b1), (a2,b2), (a2,b3), (a3,b1)} and S(B) = {b1, b2}. What is R ÷ S?",
+    "options": [
+      "{a1, a2, a3}",
+      "{a1, a2}",
+      "{a2}",
+      "{a1, a3}"
+    ],
+    "answer": 1,
+    "explanation": "R ÷ S returns the A values paired with every B in S. a1 has b1 and b2; a2 has b1, b2 (and b3); a3 has only b1. Result {a1, a2}.",
+    "high_yield": true,
+    "tags": [
+      "division"
+    ],
+    "source_pattern": "relational division"
+  },
+  {
+    "id": "B-db_relational-020",
+    "section": "B",
+    "topic": "db_relational",
+    "difficulty": "medium",
+    "question": "Relation R(A) = {1, 1, 2, 3, 3, 3} is given as a multiset in SQL. In pure relational algebra, π_A(R) yields how many tuples?",
+    "options": [
+      "6",
+      "2",
+      "3",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "Relational algebra works on sets, so projection removes duplicates: {1, 2, 3}.",
+    "high_yield": false,
+    "tags": [
+      "projection"
+    ]
+  },
+  {
+    "id": "B-db_relational-021",
+    "section": "B",
+    "topic": "db_relational",
+    "difficulty": "easy",
+    "question": "Which relational algebra operator is written with the Greek letter sigma (σ)?",
+    "options": [
+      "Selection",
+      "Projection",
+      "Join",
+      "Rename"
+    ],
+    "answer": 0,
+    "explanation": "σ selects rows satisfying a predicate; π (pi) projects columns; ⋈ joins; ρ renames.",
+    "high_yield": true,
+    "tags": [
+      "selection"
+    ],
+    "source_pattern": "operator symbols"
+  },
+  {
+    "id": "B-db_relational-022",
+    "section": "B",
+    "topic": "db_relational",
+    "difficulty": "easy",
+    "question": "Which operator removes columns from a relation (and eliminates duplicates)?",
+    "options": [
+      "Projection (π)",
+      "Selection (σ)",
+      "Union (∪)",
+      "Division (÷)"
+    ],
+    "answer": 0,
+    "explanation": "Projection keeps listed attributes; selection filters tuples.",
+    "high_yield": true,
+    "tags": [
+      "projection"
+    ]
+  },
+  {
+    "id": "B-db_relational-023",
+    "section": "B",
+    "topic": "db_relational",
+    "difficulty": "medium",
+    "question": "Which of the following is a fundamental (non-derived) relational algebra operator?",
+    "options": [
+      "Natural join",
+      "Set difference",
+      "Intersection",
+      "Division"
+    ],
+    "answer": 1,
+    "explanation": "The basic set is select, project, union, set difference, Cartesian product and rename. Join, intersection and division are derived from them.",
+    "high_yield": false,
+    "tags": [
+      "fundamental-ops"
+    ]
+  },
+  {
+    "id": "B-db_relational-024",
+    "section": "B",
+    "topic": "db_relational",
+    "difficulty": "medium",
+    "question": "Two relations are union-compatible when they",
+    "options": [
+      "have the same number of tuples",
+      "have the same number of attributes with matching domains",
+      "share a primary key",
+      "have different attribute names"
+    ],
+    "answer": 1,
+    "explanation": "Union, intersection and difference need the same arity and compatible domains position by position.",
+    "high_yield": false,
+    "tags": [
+      "set-ops"
+    ]
+  },
+  {
+    "id": "B-db_relational-025",
+    "section": "B",
+    "topic": "db_relational",
+    "difficulty": "medium",
+    "question": "An equi-join is a theta join in which the condition uses",
+    "options": [
+      "only inequality comparisons",
+      "only equality comparisons between attributes",
+      "no comparison at all",
+      "only the primary key"
+    ],
+    "answer": 1,
+    "explanation": "θ can be any comparison; equi-join restricts θ to =. A natural join is an equi-join on all common attributes with duplicate columns removed.",
+    "high_yield": false,
+    "tags": [
+      "join"
+    ]
+  },
+  {
+    "id": "B-db_relational-026",
+    "section": "B",
+    "topic": "db_relational",
+    "difficulty": "medium",
+    "question": "Which join keeps all tuples of the left relation, padding unmatched ones with NULLs?",
+    "options": [
+      "Inner join",
+      "Natural join",
+      "Left outer join",
+      "Right outer join"
+    ],
+    "answer": 2,
+    "explanation": "A left outer join preserves every left tuple; right outer join preserves every right tuple.",
+    "high_yield": true,
+    "tags": [
+      "outer-join"
+    ]
+  },
+  {
+    "id": "B-db_relational-027",
+    "section": "B",
+    "topic": "db_relational",
+    "difficulty": "hard",
+    "question": "Which equivalence between relational algebra expressions is valid?",
+    "options": [
+      "π_A(σ_p(R)) always equals σ_p(π_A(R))",
+      "R − S = S − R",
+      "R × S has the same degree as R",
+      "σ_p(σ_q(R)) = σ_q(σ_p(R))"
+    ],
+    "answer": 3,
+    "explanation": "Selections commute. Swapping π and σ is only valid when p uses attributes in A, set difference is not symmetric, and degrees add under ×.",
+    "high_yield": false,
+    "tags": [
+      "equivalence",
+      "selection"
+    ]
+  },
+  {
+    "id": "B-db_relational-028",
+    "section": "B",
+    "topic": "db_relational",
+    "difficulty": "medium",
+    "question": "Which operator is used to rename a relation or its attributes in relational algebra?",
+    "options": [
+      "σ (sigma)",
+      "π (pi)",
+      "τ (tau)",
+      "ρ (rho)"
+    ],
+    "answer": 3,
+    "explanation": "ρ renames. It is what makes self-joins expressible.",
+    "high_yield": false,
+    "tags": [
+      "rename"
+    ]
+  },
+  {
+    "id": "B-db_relational-029",
+    "section": "B",
+    "topic": "db_relational",
+    "difficulty": "medium",
+    "question": "Which statement distinguishes relational algebra from relational calculus?",
+    "options": [
+      "Algebra is declarative, calculus is procedural",
+      "Calculus cannot express selection",
+      "Algebra is procedural, calculus is declarative",
+      "They have different expressive power in the safe form"
+    ],
+    "answer": 2,
+    "explanation": "Algebra specifies a sequence of operations; calculus states what to retrieve. Safe calculus and algebra are equally expressive (Codd's theorem).",
+    "high_yield": false,
+    "tags": [
+      "calculus"
+    ]
+  }
+]

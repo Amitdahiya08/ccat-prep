@@ -1,0 +1,164 @@
+id: eng_vocab
+title: "Vocabulary: Synonyms & Antonyms"
+section: A
+group: English
+summary: A reading chapter on how to answer synonym, antonym, meaning-in-context and confusable-word questions by decoding roots, reading tone and testing words in sentences, instead of memorising endless lists. It ends with a compact core list of the formal words that C-CAT-style papers keep returning to.
+est_minutes: 58
+concepts:
+  - heading: Why vocabulary matters and how it is tested
+    body_md: |
+      Vocabulary questions are the cheapest marks in the English half of Section A. A synonym or antonym item can be settled in ten or fifteen seconds if you know the word, and a reading passage or error-spotting item can take two minutes. With the paper marked +3 for a correct answer and -1 for a wrong one, a quick, confident vocabulary item is worth more per second than almost anything else in the English block. The aim of this chapter is that, after reading it, you can do four things: decode a word you have never seen from its parts, tell what a word *feels* like (approving or disapproving), choose between near-synonyms using a sentence, and avoid the handful of mistakes that examiners deliberately build into the options.
+
+      The question types you will meet are few. The first is the **synonym** item: a word in capitals and four options, one of which means almost the same. The second is the **antonym** item, the same layout with the opposite requested. The third is **meaning in context**, where a word sits in quotation marks inside a sentence and you choose its sense. The fourth is the **confusable-word** item, where a sentence has a blank and the options are look-alike words such as *affect* and *effect*. Everything in this chapter serves one of those four.
+
+      It helps to be honest about what vocabulary preparation can and cannot do. You cannot learn the whole English language in a few weeks, and you do not need to. The words that appear in these papers are overwhelmingly the formal, slightly literary words that educated writers use in newspaper editorials: *candid, prudent, verbose, ephemeral, mitigate, obsolete*. A focused list of a few hundred such words, learned properly with their roots and a sentence each, covers most of what you will see. The rest you handle by decoding and elimination.
+  - heading: Words are made of parts
+    body_md: |
+      Think of an unfamiliar word the way a mechanic thinks of an unfamiliar engine: it is an assembly of parts you have probably met before. English borrowed most of its formal vocabulary from Latin and Greek, and those languages build words by joining a **root** (the core meaning) to a **prefix** (in front) and a **suffix** (behind). If you know a few dozen of these parts, you can often guess the meaning of a word on sight.
+
+      Take *benevolent*. The prefix-like root *bene-* means good or well; *-volent* comes from a word meaning to wish. So a benevolent person is someone who wishes well, which is why the word means kind and generous. Its mirror image is *malevolent*, built from *mal-* (bad) and the same *-volent*, meaning wishing harm. Once you see that one pattern, you have unlocked a whole family: *benefit, benefactor, benign* on the good side; *malice, malicious, malfunction, malnutrition* on the bad side.
+
+      The negative prefixes deserve special care because they flip meaning. *In-* and its spelling variants *il-, im-, ir-* all mean not: *illegible* (not readable), *immature, irregular, inactive*. *Un-* and *non-* do the same job. But be careful: the prefix *in-* can also mean *into* or *in* (*invade, inhale*), and a few words begin with *in-* without being negative at all. The word *innocuous* does contain the idea of not: *in-* plus a root meaning to harm, so it means not harmful. Other parts worth knowing are *omni-* (all: *omniscient*, all-knowing), *loqu-* (speak: *loquacious*, talkative; *eloquent*), *ten-/tain* (hold: *tenacious*, holding firmly), *dict-* (say), *spec-* (look: *inspect, spectator, spectacle*) and *chron-* (time).
+
+      A short table of the commonest parts is a good thing to copy into your own notebook and add to as you meet new words:
+
+      | Part | Meaning | Words |
+      |---|---|---|
+      | bene- | good | benevolent, benefit, benign |
+      | mal- | bad | malicious, malfunction, malign |
+      | omni- | all | omniscient, omnipotent |
+      | loqu- | speak | loquacious, eloquent |
+      | ten-/tain | hold | tenacious, retain, tenant |
+      | -phobia | fear | claustrophobia |
+      | -cide | killing | pesticide, suicide |
+      | -ous | full of | verbose, ambitious |
+
+      A warning: roots give you the *direction* of a word, not always its exact meaning. Use them to narrow four options to two, then settle the matter with context.
+  - heading: Synonyms and antonyms, step by step
+    body_md: |
+      A **synonym** is a word with nearly the same meaning as another; an **antonym** is a word with the opposite meaning. The word *nearly* matters. English has very few perfect synonyms, and the examiner needs only the option that is *closest*, not an identical twin. If you find two options that both seem acceptable, ask which one you would be comfortable swapping into a sentence containing the original word.
+
+      A reliable routine takes about fifteen seconds. First, read the instruction line again; this costs two seconds and prevents the most common error in the entire section, which is answering a synonym question with an antonym or the reverse. Examiners know this, so in an antonym item one of the four options is almost always a synonym of the stem word, placed there as bait. Second, recall the meaning of the capitalised word, and if you cannot, produce a sentence in which it might appear (*the storm began to abate*). Third, compare each option to that sentence. Fourth, check the direction again: same or opposite?
+
+      Consider the stem word *abate*. If you picture a storm or a fever abating, you see it growing weaker, so the synonym is *subside* and the antonym would be *intensify*. Notice that a distractor in the synonym version of this question is exactly the antonym. This is the pattern: wrong options are rarely random. They are the opposite, a word that sounds similar, or a word that is related in topic but not in meaning.
+
+      Antonym questions have their own pleasant shortcut. If three options are near-synonyms of one another, none of them can be the opposite of the stem word, and the odd one out is probably the answer. The pair *zenith* (the highest point) and *nadir* (the lowest point) is a good illustration: if the options are *summit*, *peak*, *climax* and *nadir*, the first three all mean the highest point, so the unlike word *nadir* is the key.
+  - heading: Tone and shades of meaning
+    body_md: |
+      Words carry a feeling as well as a meaning. Linguists call this **connotation**. *Frugal* and *miserly* both describe someone who spends little, but frugal is approving (a careful, sensible person), whereas miserly is disapproving (someone mean about money). *Obstinate* and *persistent* both describe someone who will not give up; calling someone persistent is a compliment, calling them obstinate is a complaint. If you pick a word with the right meaning but the wrong feeling, the sentence sounds strange, and the examiner has probably placed that word among the options precisely for that reason.
+
+      Tone is also your fastest elimination tool. Suppose the stem word is *pernicious*. You may not recall its exact meaning, but you remember seeing it in sentences about disease and corruption, so you know it is negative. Immediately you can strike out any option such as *beneficial* or *pleasant*. With two options left, even a rough guess is a coin toss that you can afford. Develop the habit of asking first, *is this word good, bad or neutral?*, before you try to recall the dictionary meaning.
+
+      Here is the same idea in a small table, using words that commonly appear:
+
+      | Approving | Neutral | Disapproving |
+      |---|---|---|
+      | frugal | economical | miserly |
+      | candid | frank | blunt, tactless |
+      | determined | firm | obstinate, stubborn |
+      | prudent | careful | timid |
+      | confident | self-assured | arrogant |
+
+      When two options are on the same row of such a table, the question usually turns on a finer distinction, and a sentence test will settle it.
+  - heading: Meaning in context
+    body_md: |
+      In a context question the word sits inside a sentence and you must say what it means *there*. The writer has nearly always given you help, and learning to see it is the entire skill. The help comes in three forms. The first is a **contrast signal** such as *but, yet, although, despite, however*. If a sentence says *the manager's terse reply left no room for further discussion*, the second half tells you the reply closed the conversation, which fits *brief and curt* far better than *friendly and detailed*. The second form is a **result or reason signal** such as *so, because, therefore*. *The merger talks ended in acrimony, and the two firms stopped speaking* tells you acrimony is something that makes companies stop speaking: bitter ill feeling. The third form is a **defining example** in the same sentence, as in *the farmer earned a meagre income from the dry season's crop*, where the dry season suggests a small, inadequate amount.
+
+      Procedure: cover the options, read the sentence, and predict the meaning in your own words. Then uncover the options and pick the one closest to your prediction. If you read the options first they will tug your thinking in several directions, and the distractors are designed to be attractive. Finally, substitute your chosen option into the sentence and read it aloud in your head. If it does not preserve the writer's logic and tone, reconsider.
+
+      Words with several meanings are the real danger. *Scrutinise* means to examine closely; *the detective scrutinised the footprints* gives you this at once. But a word such as *lauded* needs the surrounding scene: volunteers in a flood who showed courage are being *praised*, not blamed or ignored. The sentence always tells you, and the lesson is simply not to answer from memory of the word alone when a sentence is available.
+  - heading: Commonly confused words
+    body_md: |
+      A separate class of questions uses words that sound alike or look alike but differ in meaning or part of speech. Examiners love them because a candidate who learned the word only by ear will pick wrongly. The way to solve them is not memorising meanings in isolation, but asking first what *part of speech* the blank needs.
+
+      *Affect* and *effect* are the standard pair. As a verb, **affect** means to influence (*the new tax will affect small traders*); as a noun, **effect** means a result (*the sudden rise in fuel prices had a serious effect on transport*). A memory hook: **A**ffect is an **A**ction, **E**ffect is the **E**nd result. There is a rare use of *effect* as a verb meaning to bring about (*to effect a change*), but exam sentences rarely rely on it.
+
+      *Accept* means to receive willingly (*please accept my apology*); *except* means excluding (*everyone except Rohan*). *Principal* is a head of a school or the main thing (*the principal reason*); *principle* is a rule or belief, and it is always a noun (*she refused to compromise her principles*). *Stationary* means not moving, while *stationery* means paper and pens; the hook is that stationery has the **e** of an **e**nvelope. *Complement* means something that completes (*the sauce is a perfect complement to the grilled fish*), but *compliment* is praise; the hook is that a compliment begins like **I** like it, so the spelling has an **i**. *Council* is a group of people who govern, but *counsel* is advice (*he sought legal counsel*). Finally, *elicit* means to draw out (*the lawyer's questions were designed to elicit the truth*), whereas *illicit* means illegal.
+
+      In each case you succeed by writing the sentence's required part of speech above the blank and noticing which of the two words can occupy it. A noun that means advice can only be *counsel*; a verb that means to draw out can only be *elicit*.
+  - heading: Look-alike traps set by the examiner
+    body_md: |
+      Setters deliberately include options that exploit the way our memory works under time pressure. The first trap is the **sound-alike**: *mitigate* (to lessen) is offered beside *militate* (to work against), *eligible* beside *illegible*, *prescribe* beside *proscribe*. The wrong option sounds familiar, and the unprepared candidate confuses familiarity with correctness. The cure is to apply your sentence test: put the stem word into a sentence you are certain of and see whether the option fits that same sentence.
+
+      The second trap is the **partial overlap**. *Obstinate* and *persistent*, *cautious* and *timid*, and *thrifty* and *stingy* overlap in meaning but differ in feeling. If the question asks for the *closest* meaning, prefer the option that matches both the sense and the tone. The third trap is the **topic neighbour**: the stem word is about weather, and one option is another weather word that does not mean the same thing. The fourth trap, as discussed, is the **reversal**: an antonym placed in a synonym question or a synonym in an antonym question.
+
+      Notice that all four traps are defeated by the same two habits: re-read the instruction, and test the word in a sentence.
+  - heading: Building a core list that sticks
+    body_md: |
+      Memorising a long list of words with one-word glosses works badly because the brain stores a gloss without a *situation*. A better method for each new word is a three-step card. Write the word, write a short sentence of your own that shows its meaning, and write one synonym and one antonym. For *candid*: *Please give me your candid opinion of the plan*; frank; evasive. Review five or ten cards every day rather than a hundred once a week, because spaced repetition is what moves a word from recognition to recall.
+
+      Group words by theme to build connections: words about speech (*verbose, laconic, taciturn, loquacious, reticent*), words about money (*frugal, thrifty, miserly, lavish*), words about time (*ephemeral, obsolete, perennial, ancient*), words about worsening and improving (*exacerbate, aggravate, mitigate, alleviate, abate*). A group learned together lets you rely on contrasts, which are far easier to remember than isolated definitions.
+
+      Here is a compact core list. Every word below is tested in this course's practice questions or is a close neighbour of one that is. Say each one aloud with its gloss: *abate* (grow less), *candid* (frank), *diligent* (hardworking), *ephemeral* (short-lived), *frugal* (thrifty), *meticulous* (very careful about detail), *obsolete* (out of date), *prudent* (careful, sensible), *tacit* (unspoken), *verbose* (wordy), *zenith* (highest point), *benevolent* (kind), *ambiguous* (having more than one meaning, unclear), *mitigate* (lessen), *exacerbate* (make worse), *taciturn* (saying little), *pernicious* (harmful), *sagacious* (wise), *innocuous* (harmless), *alleviate* (relieve), *lucid* (clear), *terse* (brief), *acrimony* (bitterness), *alacrity* (eager promptness), *prolix* (long-winded), *meagre* (scanty), *loquacious* (talkative), *dearth* (scarcity), *flamboyant* (showy).
+  - heading: How to attack the four question types in under a minute
+    body_md: |
+      For a **synonym** question: read the instruction, recall or invent a sentence for the stem word, judge its tone, eliminate options of the wrong tone, and select the nearest of what remains. If you do not know the word at all, decode its parts; if that fails, eliminate the options you can classify and guess from the rest. A guess among two options has a positive expected value under +3/-1 marking, since two options give an expected return of (0.5 x 3) - (0.5 x 1) = +1, but a blind guess among four gives (0.25 x 3) - (0.75 x 1) = 0, which is break-even. So narrow first, then answer.
+
+      For an **antonym** question: find the meaning, and then immediately mentally note the synonym, because it will be among the options and you must not select it. Look for the option that is opposite along the same dimension: *generous* and *miserly* are opposed on spending, *transparent* and *opaque* on letting light pass, *loquacious* and *reticent* on speech, *dearth* and *abundance* on quantity.
+
+      For a **context** question: cover the options, predict, uncover, match, substitute. For a **confusable-word** question: name the part of speech of the blank, then pick the word that can fill it.
+
+      Time yourself. A vocabulary item should take no longer than 20 seconds; if a word is beyond you after 15 seconds of decoding and elimination, guess among the remaining options or mark it and move on, since a minute spent here is a minute not spent on a quant question worth the same marks.
+  - heading: If you remember only five things
+    body_md: |
+      First, always re-read whether the question asks for the same or the opposite meaning, because the wrong-direction option is always planted in the list. Second, judge tone before meaning: a word is approving, disapproving or neutral, and the tone alone removes about half of the options. Third, use roots and prefixes to guess unfamiliar words, but treat them as a direction, not a final answer. Fourth, in context questions predict the meaning from the surrounding clues before you look at the options. Fifth, for confusable pairs, decide the part of speech of the blank first, and use the memory hooks: **A**ffect is the **A**ction and **E**ffect is the **E**nd result; **stationery** has an **e** like **e**nvelope; **counsel** is advice.
+formulas: []
+shortcuts:
+  - Judge tone first. If the stem word is clearly negative, strike every positive option before comparing meanings.
+  - In an antonym question, if three options are near-synonyms of each other, the odd one out is probably the answer (summit, peak, climax versus nadir).
+  - An antonym question always contains the synonym as bait, so after you find a candidate, check once more that it is the opposite and not the same.
+  - Prefixes in-, il-, im-, ir-, un- usually flip meaning, so a word beginning with one often pairs with its plain stem as an antonym (legible, illegible).
+  - Put the stem word in a sentence of your own; a sentence is faster and more reliable than an abstract definition.
+  - For confusable words, write the part of speech above the blank first (noun, verb, adjective) and see which of the pair can stand there.
+  - Under +3/-1 marking, a blind four-way guess is break-even but a two-way guess after elimination is worth about +1 on average, so always narrow first.
+worked_examples:
+  - problem: "Choose the word closest in meaning to MITIGATE: (a) justify (b) intensify (c) lessen (d) delay"
+    solution_md: |
+      **Step 1, direction:** the question asks for the closest meaning, a synonym.
+
+      **Step 2, recall and sentence:** to mitigate is to make something less severe, as in *the company took steps to mitigate the risk*. The word comes from a Latin root meaning mild or soft.
+
+      **Step 3, options:** *intensify* is the opposite, planted as bait. *Justify* only echoes the sound of the stem, and *delay* is about time, not severity. That leaves **(c) lessen**.
+  - problem: "Choose the word opposite in meaning to ZENITH: (a) summit (b) nadir (c) peak (d) climax"
+    solution_md: |
+      **Step 1, direction:** an antonym is wanted.
+
+      **Step 2, meaning:** the zenith is the highest point, for example the sun at its highest position or a career at its height.
+
+      **Step 3, options:** summit, peak and climax all mean the highest point, so each is a synonym, not an opposite. Three options sharing one meaning cannot be the key. The remaining word, **(b) nadir**, is the lowest point and is the true antonym.
+  - problem: "Choose the word closest in meaning to the word in quotes: The merger talks ended in 'acrimony', and the two firms stopped speaking. (a) mutual respect (b) bitter ill feeling (c) quiet agreement (d) financial loss"
+    solution_md: |
+      **Step 1, predict before looking:** the talks *ended* and the companies *stopped speaking*, so the quoted word must name something negative that causes a break in relations.
+
+      **Step 2, check the options:** *mutual respect* and *quiet agreement* are positive, which contradicts the result clause, and *financial loss* is not a feeling between firms. The word *acrimony* means bitterness in speech or manner, so **(b) bitter ill feeling**.
+  - problem: "Choose the correct word: The sudden rise in fuel prices had a serious ____ on transport costs. (affect / effect)"
+    solution_md: |
+      **Step 1, part of speech:** the blank follows *a serious*, an article plus an adjective, and that pattern needs a noun to complete it.
+
+      **Step 2, which word:** *affect* is normally a verb; *effect* is the noun meaning result. So the answer is **effect**.
+
+      A quick cross-check: if the blank came after *will* (*the price rise will ____ transport costs*), a verb would be needed, and the answer would be *affect*.
+  - problem: "Choose the word opposite in meaning to FLAMBOYANT: (a) showy (b) subdued (c) colourful (d) extravagant"
+    solution_md: |
+      **Step 1:** flamboyant describes something or someone deliberately striking and attention-seeking, such as a brightly dressed performer.
+
+      **Step 2, bait check:** showy, colourful and extravagant are all synonyms or close neighbours of the stem, so none can be the opposite.
+
+      **Step 3:** the quiet, restrained opposite is **(b) subdued**. This is also an example of the odd-one-out shortcut, because three options share the same direction.
+traps:
+  - Picking the synonym when the question asks for the antonym (or the reverse), because the planted bait option is exactly the word you recalled first.
+  - Choosing a word that merely sounds like the stem word (mitigate and militate, eligible and illegible), since sound-alikes are placed in the options precisely to catch candidates who recognise a word but do not know it.
+  - Ignoring tone in context questions, for example choosing a positive meaning for a sentence full of complaints, when the surrounding words clearly signal criticism.
+  - Treating partial synonyms as exact, such as equating obstinate with persistent, when one carries blame and the other carries praise.
+  - Reading the options before predicting the meaning in a context question, which lets an attractive distractor shape your thinking.
+  - Using affect as a noun or effect as a verb in confusable-word blanks, instead of first naming the part of speech the blank needs.
+  - Assuming every in- word is negative, when a few such as invade or inhale use in- in the sense of into.
+  - Spending more than twenty seconds on a single word you plainly do not know, instead of eliminating by tone and moving on.
+high_yield:
+  - "Antonyms of common formal words: generous/miserly, ancient/modern, expand/contract, vice/virtue, transparent/opaque, zenith/nadir, hostile/amicable, conceal/reveal, diligent/indolent, scarce/plentiful, loquacious/reticent."
+  - "Synonyms of frequent adjectives such as candid, prudent, verbose, lucid, ephemeral, meticulous, obsolete, benevolent, frugal, obstinate."
+  - "The abate/mitigate/alleviate/exacerbate family: words about making things better or worse."
+  - "Confusable pairs: affect/effect, accept/except, principal/principle, stationary/stationery, complement/compliment, council/counsel, elicit/illicit."
+  - "Meaning-in-context items with words such as terse, lauded, acrimony, alacrity, prolix, meagre, scrutinised."
+  - "Short core list to know cold: abate (lessen), candid (frank), diligent (hardworking), ephemeral (short-lived), frugal (thrifty), meticulous (careful), obsolete (outdated), prudent (cautious), tacit (unspoken), verbose (wordy), zenith (peak), benevolent (kind), ambiguous (unclear), mitigate (lessen), exacerbate (worsen)."
+quiz_ids: [A-eng_vocab-002, A-eng_vocab-004, A-eng_vocab-014, A-eng_vocab-019, A-eng_vocab-022, A-eng_vocab-024, A-eng_vocab-031, A-eng_vocab-038, A-eng_vocab-041, A-eng_vocab-044, A-eng_vocab-046]

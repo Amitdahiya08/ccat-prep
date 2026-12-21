@@ -1,0 +1,246 @@
+[
+  {
+    "id": "A-q_geom-500",
+    "section": "A",
+    "topic": "q_geom",
+    "difficulty": "easy",
+    "question": "Find the area of a circle of radius 7 cm (use π = 22/7).",
+    "options": [
+      "154 cm²",
+      "44 cm²",
+      "308 cm²",
+      "77 cm²"
+    ],
+    "answer": 0,
+    "explanation": "Area = πr² = (22/7) × 7 × 7 = 154 cm². 44 is the circumference, not the area.",
+    "high_yield": true,
+    "tags": [
+      "circle",
+      "area"
+    ],
+    "source_pattern": "area of a circle"
+  },
+  {
+    "id": "A-q_geom-501",
+    "section": "A",
+    "topic": "q_geom",
+    "difficulty": "medium",
+    "question": "The circumference of a circular park is 176 m. What is its area? (π = 22/7)",
+    "options": [
+      "9856 m²",
+      "2464 m²",
+      "4928 m²",
+      "1232 m²"
+    ],
+    "answer": 1,
+    "explanation": "2πr = 176 gives r = 176 × 7 / 44 = 28 m. Area = (22/7) × 28² = 2464 m². Using the diameter as the radius quadruples the answer.",
+    "high_yield": false,
+    "tags": [
+      "circle",
+      "circumference"
+    ]
+  },
+  {
+    "id": "A-q_geom-502",
+    "section": "A",
+    "topic": "q_geom",
+    "difficulty": "medium",
+    "question": "A rectangle has a diagonal of 75 cm and one side 21 cm. What is its area?",
+    "options": [
+      "1575 cm²",
+      "5400 cm²",
+      "1512 cm²",
+      "186 cm²"
+    ],
+    "answer": 2,
+    "explanation": "Other side = √(75² − 21²) = 72 cm. Area = 21 × 72 = 1512 cm². The perimeter is a different quantity.",
+    "high_yield": false,
+    "tags": [
+      "rectangle",
+      "pythagoras"
+    ]
+  },
+  {
+    "id": "A-q_geom-503",
+    "section": "A",
+    "topic": "q_geom",
+    "difficulty": "hard",
+    "question": "Find the area of a triangle with sides 14 cm, 30 cm and 40 cm.",
+    "options": [
+      "174 cm²",
+      "336 cm²",
+      "210 cm²",
+      "168 cm²"
+    ],
+    "answer": 3,
+    "explanation": "Semi-perimeter s = 42. Heron: √[s(s−a)(s−b)(s−c)] = √28224 = 168 cm². ½ab is only valid for a right angle between those sides.",
+    "high_yield": true,
+    "tags": [
+      "triangle",
+      "heron"
+    ],
+    "source_pattern": "Heron's formula"
+  },
+  {
+    "id": "A-q_geom-504",
+    "section": "A",
+    "topic": "q_geom",
+    "difficulty": "medium",
+    "question": "Find the volume of a cylinder with base radius 7 cm and height 9 cm (π = 22/7).",
+    "options": [
+      "1386 cm³",
+      "1540 cm³",
+      "462 cm³",
+      "396 cm³"
+    ],
+    "answer": 0,
+    "explanation": "V = πr²h = (22/7) × 7² × 9 = 1386 cm³. Dividing by 3 would be a cone; 396 is the curved surface area.",
+    "high_yield": false,
+    "tags": [
+      "cylinder",
+      "volume"
+    ]
+  },
+  {
+    "id": "A-q_geom-505",
+    "section": "A",
+    "topic": "q_geom",
+    "difficulty": "hard",
+    "question": "A cone has base radius 14 cm and height 48 cm. Find its curved surface area (π = 22/7).",
+    "options": [
+      "2112 cm²",
+      "2200 cm²",
+      "2816 cm²",
+      "9856 cm²"
+    ],
+    "answer": 1,
+    "explanation": "Slant height l = √(14² + 48²) = 50 cm. CSA = πrl = (22/7) × 14 × 50 = 2200 cm². Using the height instead of slant height, or adding the base, gives a different value.",
+    "high_yield": false,
+    "tags": [
+      "cone",
+      "surface-area"
+    ]
+  },
+  {
+    "id": "A-q_geom-506",
+    "section": "A",
+    "topic": "q_geom",
+    "difficulty": "easy",
+    "question": "The volume of a cube is 27 cm³. What is its total surface area?",
+    "options": [
+      "36 cm²",
+      "9 cm²",
+      "54 cm²",
+      "162 cm²"
+    ],
+    "answer": 2,
+    "explanation": "Edge = ∛27 = 3 cm. Total surface area = 6a² = 6 × 9 = 54 cm². 4a² counts only the four lateral faces.",
+    "high_yield": false,
+    "tags": [
+      "cube",
+      "surface-area"
+    ]
+  },
+  {
+    "id": "A-q_geom-507",
+    "section": "A",
+    "topic": "q_geom",
+    "difficulty": "medium",
+    "question": "Find the length of the longest rod that fits in a cuboid room measuring 6 m × 6 m × 7 m.",
+    "options": [
+      "19 m",
+      "12 m",
+      "10 m",
+      "11 m"
+    ],
+    "answer": 3,
+    "explanation": "The longest rod is the space diagonal √(l² + b² + h²) = √(36 + 36 + 49) = 11 m. Adding the dimensions overestimates.",
+    "high_yield": false,
+    "tags": [
+      "cuboid",
+      "diagonal"
+    ]
+  },
+  {
+    "id": "A-q_geom-508",
+    "section": "A",
+    "topic": "q_geom",
+    "difficulty": "easy",
+    "question": "What is each interior angle of a regular polygon with 6 sides?",
+    "options": [
+      "120°",
+      "60°",
+      "132°",
+      "110°"
+    ],
+    "answer": 0,
+    "explanation": "Sum of interior angles = (n−2) × 180 = 720°. Each angle = 720/6 = 120°. 60° is the exterior angle.",
+    "high_yield": true,
+    "tags": [
+      "polygon",
+      "angles"
+    ],
+    "source_pattern": "interior angle of regular polygon"
+  },
+  {
+    "id": "A-q_geom-509",
+    "section": "A",
+    "topic": "q_geom",
+    "difficulty": "easy",
+    "question": "How many diagonals does a polygon with 9 sides have?",
+    "options": [
+      "36",
+      "27",
+      "54",
+      "18"
+    ],
+    "answer": 1,
+    "explanation": "Diagonals = n(n−3)/2 = 9 × 6 / 2 = 27. n(n−1)/2 also counts the sides (9).",
+    "high_yield": true,
+    "tags": [
+      "polygon",
+      "diagonals"
+    ],
+    "source_pattern": "number of diagonals"
+  },
+  {
+    "id": "A-q_geom-510",
+    "section": "A",
+    "topic": "q_geom",
+    "difficulty": "medium",
+    "question": "Find the distance between the points (6, 6) and (1, -6).",
+    "options": [
+      "17",
+      "14",
+      "13",
+      "7"
+    ],
+    "answer": 2,
+    "explanation": "Distance = √[(Δx)² + (Δy)²] = √(5² + 12²) = √169 = 13. Adding the differences gives 17, which ignores the square root.",
+    "high_yield": false,
+    "tags": [
+      "coordinate",
+      "distance"
+    ]
+  },
+  {
+    "id": "A-q_geom-511",
+    "section": "A",
+    "topic": "q_geom",
+    "difficulty": "hard",
+    "question": "Find the point that divides the line joining (-3, 4) and (3, 1) internally in the ratio 2:1.",
+    "options": [
+      "(-1, 3)",
+      "(0, 5)",
+      "(2, 1)",
+      "(1, 2)"
+    ],
+    "answer": 3,
+    "explanation": "Section formula: x = (2×3 + 1×-3)/3 = 1, y = (2×1 + 1×4)/3 = 2. Swapping m and n gives the point on the other side of the midpoint.",
+    "high_yield": false,
+    "tags": [
+      "coordinate",
+      "section-formula"
+    ]
+  }
+]

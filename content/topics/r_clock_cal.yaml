@@ -1,0 +1,181 @@
+id: r_clock_cal
+title: Clocks & Calendars
+section: A
+group: Reasoning
+summary: Clock questions ask for angles, coincidences and faulty watches; calendar questions ask for the weekday of a date. This chapter derives the angle formula from the speeds of the two hands, explains odd days from the 7-day cycle, and gives the rules for leap years and repeating calendars so you can rebuild every shortcut yourself.
+est_minutes: 27
+concepts:
+- heading: "Why this topic matters and how C-CAT tests it"
+  body_md: |
+    Clocks and calendars are among the most mechanical topics in the reasoning part of Section A. Nothing here asks for insight, and almost every question is solved by one formula or one short count. That is exactly why they are worth mastering: a candidate who has the machinery ready can finish such a question in under a minute and bank the marks for harder items.
+
+    Candidates commonly report the following shapes. On the clock side: the angle between the hands at a given time, the time at which the hands coincide or are opposite or at right angles, the mirror image of a clock face, and a clock that gains or loses time. On the calendar side: the weekday of a given date, the weekday after a given number of days, the number of odd days in a period, whether a year is a leap year, and which later year has the same calendar as a given one. Questions on "yesterday, today and tomorrow" in day-name puzzles appear in the same group.
+
+    After this chapter you should be able to derive the angle formula without looking it up, to find a meeting time between any two hours, to carry out a calendar count with odd days in a few lines, and to recognise the patterns that the setters reuse.
+- heading: "The two hands as two runners"
+  body_md: |
+    Treat the minute hand and the hour hand as two runners going round a circular track of 360 degrees. The minute hand completes a full circle in 60 minutes, so it runs at 360 / 60 = 6 degrees per minute. The hour hand completes a circle in 12 hours, which is 720 minutes, so it runs at 360 / 720 = 0.5 degree per minute. The minute hand therefore gains on the hour hand at 6 - 0.5 = 5.5 degrees per minute. Every shortcut in clock problems follows from these three numbers.
+
+    To find the angle between the hands at H hours and M minutes, measure each hand from the 12 mark. The hour hand has moved 30 degrees for every full hour, since 360 / 12 = 30, plus half a degree for each minute, so it stands at 30H + 0.5M. The minute hand stands at 6M. The angle between them is the difference, 6M - (30H + 0.5M) = 5.5M - 30H, taken in absolute value. If this exceeds 180, the angle the question wants, the smaller one, is 360 minus it.
+
+    ```
+    angle = | 30 H  -  5.5 M |        (H = hour, M = minutes)
+    if angle > 180 :  angle = 360 - angle
+    ```
+
+    Try 2:35. Here 30H = 60 and 5.5M = 192.5, so the difference is 132.5 degrees, which is already less than 180. Try 8:12. 30H = 240 and 5.5M = 66, so the angle is 174 degrees. Try 3:40: 30H = 90 and 5.5M = 220, the difference is 130 degrees. In each case you can check roughly by eye: at 3:40 the minute hand points at 8, that is 240 degrees from 12, and the hour hand is a third of the way from 3 to 4, at about 110 degrees; 240 - 110 = 130.
+
+    For an hour reading beyond 12, replace H by H - 12; the formula is periodic and repeats every 12 hours.
+- heading: "When the hands coincide, oppose or form a right angle"
+  body_md: |
+    To find when the hands meet, set the angle to zero. Starting at H o'clock, the minute hand is at 12 and the hour hand is 30H degrees ahead. The minute hand must gain 30H degrees at 5.5 degrees per minute, which takes 30H / 5.5 = 60H / 11 minutes. So between H and H + 1 o'clock the hands coincide at 60H / 11 minutes past H. For H = 9 this is 540 / 11 = 49 1/11, so the hands meet at 9:49 1/11. For H = 4 the time is 4:21 9/11.
+
+    For the hands to be opposite, the minute hand must be 180 degrees ahead of the hour hand. That requires a gain of 30H + 180 if that is under 360, that is for H less than 6, or 30H - 180 for H from 6 to 11. The times are (60H + 360) / 11 minutes past H, or (60H - 360) / 11. For H = 3 the time is 540 / 11 = 49 1/11, so 3:49 1/11. For H = 8 it is 120 / 11 = 10 10/11, so 8:10 10/11.
+
+    For a right angle, the gain must be 30H plus or minus 90, so M = (60H plus or minus 180) / 11, whichever value lies between 0 and 60. After 7 o'clock the hands first form a right angle at (60 x 7 - 180) / 11 = 240 / 11 = 21 9/11 minutes past 7, and again at (60 x 7 + 180) / 11 = 600 / 11 = 54 6/11 minutes past 7.
+
+    The count of such events is a favourite question. In 12 hours the minute hand laps the hour hand 11 times, because it gains 11 complete laps while the hour hand makes one, so the hands coincide 11 times in 12 hours and 22 times in a day. The reason for 11 and not 12 is that the 12 o'clock meeting at the start of the cycle is the same as the one at the end. By the same logic the hands are opposite 11 times in 12 hours and at right angles 22 times in 12 hours, 44 times in a day. The time between two consecutive coincidences is the time to gain 360 degrees, which is 360 / 5.5 = 720 / 11 = 65 5/11 minutes.
+- heading: "Faulty clocks"
+  body_md: |
+    A clock that gains or loses time can be handled as a ratio problem. If a watch loses 4 minutes every hour, then in each true hour it shows 56 minutes. Set it right at 6 a.m. and ask what it shows when the true time is 4 p.m., which is 10 hours later. It shows 10 x 56 = 560 minutes, which is 9 hours 20 minutes, so it reads 3:20 p.m. If instead a watch gains 5 minutes per hour, then in each true hour it shows 65 minutes. From 6 a.m. to 6 p.m. is 12 true hours, so it shows 12 x 65 = 780 minutes, which is 13 hours, and it reads 7:00 p.m.
+
+    A more elaborate question uses the 65 5/11 figure. The hands of a correct clock coincide every 65 5/11 minutes of that clock's own time. Suppose the hands of a certain clock coincide every 66 minutes of true time. Then that clock shows 65 5/11 minutes while true time advances 66 minutes, so its time runs at (720 / 11) / 66 = 120 / 121 of the true rate. It loses 1/121 of any interval, and in a full day of 1440 minutes it loses 1440 / 121 = 11 109/121 minutes. The clock is slow, since it needs more than the usual 65 5/11 true minutes to complete a lap.
+
+    The mirror image of a clock face follows a simple rule. A plane mirror reflects left and right, so a time T appears as 12:00 minus T, which is the same as subtracting from 11:60. The mirror of 4:25 is 7:35, since 12:00 minus 4:25 is 7:35. The mirror of 8:20 is 3:40. When the hands are exactly on the 12 and 6 line, such as 6:00, the image is the same time; for 12:00 the image is 12:00.
+- heading: "Calendars: the 7-day cycle and odd days"
+  body_md: |
+    The whole of calendar arithmetic rests on the fact that weekdays repeat every 7 days. When you move forward N days, only the remainder of N when divided by 7 matters. These remainders are called odd days. If today is Wednesday, then 100 days later is 100 mod 7 = 2 days further along the week, so Friday, because 100 = 14 x 7 + 2.
+
+    A common year has 365 days, which is 52 weeks and 1 day, so a common year has 1 odd day: the same date falls one weekday later next year. A leap year has 366 days, so 2 odd days. Months give their own odd days: a 31-day month has 3 odd days, a 30-day month has 2, February has 0 in a common year and 1 in a leap year.
+
+    A leap year is a year divisible by 4, with the century rule that a century year such as 1900 or 2100 is a leap year only if divisible by 400. Thus 2000 and 1600 are leap years while 1900, 2100 and 2023 are not, and 2024 is. The centuries reduce to a short table of odd days: 100 years contain 24 leap years and 76 ordinary ones, which is 5 odd days; 200 years give 3; 300 years give 1; 400 years give 0, since 400 years contain 97 leap years and 400 x 365 + 97 = 146097 days, an exact multiple of 7. The 400-year pattern is why the calendar repeats exactly every 400 years.
+
+    ```
+    Years        Odd days
+    100          5
+    200          3
+    300          1
+    400          0
+    Common year  1        Leap year  2
+    ```
+
+    For ordinary years of the 1900s, the number of odd days in n years is the remainder of (n + number of leap years among them) when divided by 7.
+- heading: "Finding the weekday of a date"
+  body_md: |
+    Number the weekdays with Sunday as 0, Monday 1, up to Saturday 6. To find the weekday of a date, count the odd days from a known reference to the date and take the result modulo 7. The reference that works for any date in the 1900s or 2000s is the start of a century year divisible by 400, because 400 years give 0 odd days.
+
+    Here is a full calculation for 15 August 1947. The 1600 years from the start of year 1 to the end of 1600 give 0 odd days, because 1600 is a multiple of 400. The next 300 years, 1601 to 1900, give 1 odd day. Now take the years 1901 to 1946, which is 46 years of which 11 are leap years, so the odd days are (46 + 11) mod 7 = 57 mod 7 = 1. Then count the days in 1947 up to 15 August: January to July have 31 + 28 + 31 + 30 + 31 + 30 + 31 = 212 days, which gives 212 mod 7 = 2 odd days, and 15 more days give 15 mod 7 = 1. Total odd days are 0 + 1 + 1 + 2 + 1 = 5, which is a Friday. So 15 August 1947 was a Friday, and this agrees with a direct check.
+
+    When you already know one date, move from it instead of starting from the beginning of the century. If 5 March 2023 was a Sunday, then 5 March 2024 would be Monday plus the leap day: the interval from 5 March 2023 to 5 March 2024 includes 29 February 2024, so it is 366 days, 2 odd days, and the weekday is Tuesday. The interval to 5 March 2025 is 365 more days, 1 odd day, giving Wednesday. Thus the weekday moves forward by 1 for each common year and 2 for each leap year, counting the leap day if it lies between the two dates.
+- heading: "Repeating calendars and other calendar patterns"
+  body_md: |
+    Two years have the same calendar when they start on the same weekday and are of the same type, both leap or both common. For a common year starting on a given weekday, the next year starts one weekday later, then two, then three, and so on; the shifts accumulate, and the calendar repeats after 6, 11 or 28 years depending on where the leap years fall. The simple rule is to add 1 odd day for each common year and 2 for each leap year, and stop when the total reaches a multiple of 7 with the leap-year type matching.
+
+    For 2015, a common year, the years 2015 to 2025 add odd days of 1 per common year and 2 per leap year (2016, 2020, 2024). Count: 2015, 2016, ... 2025, eleven years, of which three are leap, so the shift is 11 + 3 = 14, a multiple of 7, and the next year, 2026, starts on the same weekday as 2015. Since 2026 is also a common year, its calendar is identical to that of 2015. For a leap year such as 2016 the usual wait is 28 years, giving 2044, because within 28 years there are 7 leap years and 28 + 7 = 35, a multiple of 7.
+
+    Other typical calendar facts follow from the 7-day cycle. A month of 31 days has 4 weeks and 3 extra days, so three weekdays occur five times, namely the first day of the month and the next two. A month of 31 days that begins on a Thursday has five Thursdays, Fridays and Saturdays, and four Sundays. February in a leap year has exactly four of every weekday. In a given year, a 13th falls on a Friday only in some months; in 2026 it does so in February, March and November, three times in all.
+- heading: "Day-name puzzles"
+  body_md: |
+    Some questions disguise the calendar as a little riddle: "If the day after tomorrow is Monday, what day was it yesterday?" The method is to anchor on today and count in days. If the day after tomorrow is Monday, then tomorrow is Sunday, today is Saturday, and yesterday was Friday. Another form is "If the day before yesterday was Saturday, what day will it be five days after tomorrow?" Here yesterday was Sunday, so today is Monday, tomorrow is Tuesday, and five days after tomorrow is Sunday.
+
+    Write a small line of weekdays on your sheet and mark today; moving left or right is far more reliable than doing the sum in your head, since these puzzles include several back-and-forth steps. A related type asks what day it will be after some large number of days, and for that the remainder method does the work: reduce the number of days modulo 7 and move that many days forward.
+
+    Watch for the phrases "leap year" and "between the two dates", because a hidden 29 February adds an extra odd day, and for questions that span a century year such as 1900 or 2100, because those years are not leap years even though they are divisible by 4.
+- heading: "Attacking each pattern in under a minute"
+  body_md: |
+    For an angle, use |30H - 5.5M| and reduce to the smaller angle; compute it on paper to avoid sign slips, and check the answer against the position of the hands as a mental sketch. For a coincidence, opposite position or right angle, use M = 60H/11 for coincidence, (60H plus or minus 360) / 11 for opposite, and (60H plus or minus 180) / 11 for a right angle, then pick the value between 0 and 60. For a faulty watch, convert the gain or loss to a rate and multiply by the true time. For a mirror image, subtract the time from 12:00.
+
+    For a calendar question, decide whether the target date is near a known date, in which case move forward or backward and count odd days, or whether it is far, in which case use the century table. In both cases write the odd days as a column of numbers and add them at the end. Check the leap-year rule whenever a century year is involved.
+
+    For elimination in a calendar question, count the odd days for the first part of the interval only; that often rules out half of the options before you finish the count. With a +3 and -1 marking scheme, these questions are almost always worth attempting, since a formula-based answer is rarely uncertain.
+- heading: "If you remember only five things"
+  body_md: |
+    First, the minute hand moves 6 degrees a minute and the hour hand half a degree, so the angle is |30H - 5.5M|, reduced to the smaller value. Second, the hands coincide at 60H/11 minutes past H, 11 times in 12 hours and 22 times in a day, and the gap between coincidences is 65 5/11 minutes. Third, a plane mirror shows the time as 12:00 minus the time. Fourth, a common year has 1 odd day and a leap year 2, and the centuries have 5, 3, 1 and 0 odd days for 100, 200, 300 and 400 years; century years are leap years only when divisible by 400. Fifth, move from the nearest known date by adding odd days, and do not forget a hidden 29 February.
+formulas:
+- name: Angle between the hands
+  formula: angle = | 30H - 5.5M |, then take the smaller of angle and 360 - angle
+  note: H is the hour (0-11) and M the minutes.
+- name: Hands coincide
+  formula: M = 60H / 11 minutes past H
+  note: 11 times in 12 hours, 22 times in 24 hours.
+- name: Hands opposite
+  formula: M = (60H + 360) / 11 for H < 6, M = (60H - 360) / 11 for H >= 6
+  note: 11 times in 12 hours.
+- name: Hands at right angles
+  formula: M = (60H +/- 180) / 11, choose the value in [0, 60)
+  note: 22 times in 12 hours, 44 times in 24 hours.
+- name: Gap between coincidences
+  formula: 720 / 11 = 65 5/11 minutes
+  note: For a clock that shows a different gap, the clock is fast or slow in the ratio of the gaps.
+- name: Mirror image of a clock
+  formula: mirror time = 12:00 - time (or 11:60 - time)
+  note: Works for every time; write the result in hours and minutes.
+- name: Odd days
+  formula: "common year 1, leap year 2; 100 years 5, 200 years 3, 300 years 1, 400 years 0"
+  note: Odd days are the remainder of days when divided by 7.
+- name: Leap year test
+  formula: divisible by 4, but century years only if divisible by 400
+  note: 1900 and 2100 are not leap years; 1600 and 2000 are.
+shortcuts:
+- To check an angle, picture where each hand points; the minute hand is at 6M degrees and the hour hand at 30H + 0.5M.
+- The hands coincide at 60H/11 past H; memorise 12:00, 1:05 5/11, 2:10 10/11 and so on, each 65 5/11 minutes apart.
+- For a mirror image, subtract the time from 12:00; do it in minutes if the hour borrow confuses you.
+- Reduce long day counts modulo 7 at once; only the remainder matters.
+- For same-calendar questions, add 1 odd day per common year and 2 per leap year until the total is a multiple of 7.
+worked_examples:
+- problem: What is the smaller angle between the hands of a clock at 2:35?
+  solution_md: |
+    Use angle = |30H - 5.5M| with H = 2 and M = 35. Then 30H = 60 and 5.5M = 192.5, so the difference is 132.5 degrees.
+
+    This is less than 180, so it is the smaller angle: **132.5 degrees**. A sketch agrees: the minute hand is at 7, which is 210 degrees from 12, while the hour hand is at 77.5 degrees, and 210 - 77.5 = 132.5.
+- problem: At what time between 9 and 10 o'clock do the hands of a clock coincide?
+  solution_md: |
+    The hands coincide at 60H / 11 minutes past H, with H = 9. That is 540 / 11 = 49 1/11 minutes past 9.
+
+    So the hands coincide at **9:49 1/11**. Check: at this moment the minute hand is at 49 1/11 x 6 = 294.5 degrees, and the hour hand is at 270 + 0.5 x 49 1/11 = 294.5 degrees.
+- problem: After 7 o'clock, when do the hands of a clock first form a right angle?
+  solution_md: |
+    A right angle needs the minute hand to be 90 degrees ahead of or behind the hour hand. At 7:00 the hour hand is 210 degrees ahead of the minute hand, so the minute hand must first gain 210 - 90 = 120 degrees.
+
+    At 5.5 degrees per minute this takes 120 / 5.5 = 240 / 11 = 21 9/11 minutes. The hands first form a right angle at **7:21 9/11**, and again 180/5.5 = 32 8/11 minutes later, at 7:54 6/11.
+- problem: A watch loses 4 minutes every hour. It is set right at 6 a.m. What does it show when the true time is 4 p.m. the same day?
+  solution_md: |
+    From 6 a.m. to 4 p.m. is 10 true hours. In each true hour the watch shows 60 - 4 = 56 minutes, so in 10 hours it shows 10 x 56 = 560 minutes.
+
+    560 minutes is 9 hours 20 minutes, so the watch shows **3:20 p.m.**
+- problem: What is the mirror image of a clock that shows 4:25?
+  solution_md: |
+    The mirror image of a time T is 12:00 minus T. Computing, 12:00 - 4:25 = 7:35.
+
+    The mirror image is **7:35**. As a check in degrees, the original hour hand is at 4 x 30 + 12.5 = 132.5 degrees, and its mirror position is 360 - 132.5 = 227.5 degrees, which is 7 x 30 + 17.5, the hour hand at 7:35.
+- problem: On what day of the week did 15 August 1947 fall?
+  solution_md: |
+    The 1600 years up to 1600 have 0 odd days. The 300 years from 1601 to 1900 have 1 odd day. The 46 years 1901 to 1946 contain 11 leap years, so they have (46 + 11) mod 7 = 1 odd day.
+
+    The days of 1947 up to 15 August are 212 (January to July) + 15 = 227, and 227 mod 7 = 3, since 2 + 1 = 3 from the separate remainders. The total odd days are 0 + 1 + 1 + 3 = 5, which is Friday on the scale Sunday = 0. The date was a **Friday**.
+traps:
+- Giving the larger angle, such as 225 degrees, when the question asks for the smaller one and the formula must be reduced.
+- Forgetting that the hour hand moves between the numbers, so that at 3:40 it is not on the 3.
+- Using the 60H/11 formula for coincidence in a question about opposite hands or right angles, where an extra 360 or 180 appears.
+- Believing the hands coincide 12 times in 12 hours, when 12:00 at the start and end of the cycle is the same event, so the count is 11.
+- Subtracting a mirror time from 11:60 correctly but forgetting to rewrite the result in hours and minutes, so a borrow is lost.
+- Treating every year divisible by 4 as a leap year, even century years such as 1900 or 2100, which are not.
+- Missing a hidden 29 February between two dates, so the count of odd days is one too low.
+- Dropping the starting date, or including it twice, when counting days up to and including a given date.
+high_yield:
+- The smaller angle between the hands at a given time such as 3:40 or 7:20.
+- The time between two hours when the hands coincide, are opposite or form a right angle.
+- Weekday of a historical date and the number of odd days in a century.
+- Leap-year tests and the later year that repeats a given calendar.
+- Watch gaining or losing time per hour, and mirror image of a clock reading.
+quiz_ids:
+- A-r_clock_cal-001
+- A-r_clock_cal-002
+- A-r_clock_cal-004
+- A-r_clock_cal-007
+- A-r_clock_cal-009
+- A-r_clock_cal-010
+- A-r_clock_cal-011
+- A-r_clock_cal-013
+- A-r_clock_cal-017
+- A-r_clock_cal-018

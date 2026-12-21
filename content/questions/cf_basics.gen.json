@@ -1,0 +1,203 @@
+[
+  {
+    "id": "B-cf_basics-500",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "How many address lines are needed to address a byte-addressable memory of 4 KB?",
+    "options": [
+      "11",
+      "13",
+      "12",
+      "14"
+    ],
+    "answer": 2,
+    "explanation": "4 KB = 4 x 1024 = 4096 bytes = 2^12, so 12 address lines.",
+    "high_yield": true,
+    "tags": [
+      "address-lines"
+    ],
+    "source_pattern": "address lines for memory size"
+  },
+  {
+    "id": "B-cf_basics-501",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "How many address lines are needed to address a byte-addressable memory of 64 KB?",
+    "options": [
+      "16",
+      "15",
+      "17",
+      "18"
+    ],
+    "answer": 0,
+    "explanation": "64 KB = 64 x 1024 = 65536 bytes = 2^16, so 16 address lines.",
+    "high_yield": true,
+    "tags": [
+      "address-lines"
+    ],
+    "source_pattern": "address lines for memory size"
+  },
+  {
+    "id": "B-cf_basics-502",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "How many address lines are needed to address a byte-addressable memory of 256 KB?",
+    "options": [
+      "17",
+      "19",
+      "20",
+      "18"
+    ],
+    "answer": 3,
+    "explanation": "256 KB = 256 x 1024 = 262144 bytes = 2^18, so 18 address lines.",
+    "high_yield": true,
+    "tags": [
+      "address-lines"
+    ],
+    "source_pattern": "address lines for memory size"
+  },
+  {
+    "id": "B-cf_basics-503",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "A memory has 10 address lines and a 8-bit word. Its capacity in KB is:",
+    "options": [
+      "2",
+      "1",
+      "0",
+      "8"
+    ],
+    "answer": 1,
+    "explanation": "Locations = 2^10 = 1024; bytes = 1024 x 1 = 1024; KB = 1.",
+    "high_yield": true,
+    "tags": [
+      "capacity"
+    ],
+    "source_pattern": "memory capacity from address lines"
+  },
+  {
+    "id": "B-cf_basics-504",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "A memory has 14 address lines and a 16-bit word. Its capacity in KB is:",
+    "options": [
+      "64",
+      "32",
+      "16",
+      "256"
+    ],
+    "answer": 1,
+    "explanation": "Locations = 2^14 = 16384; bytes = 16384 x 2 = 32768; KB = 32.",
+    "high_yield": true,
+    "tags": [
+      "capacity"
+    ],
+    "source_pattern": "memory capacity from address lines"
+  },
+  {
+    "id": "B-cf_basics-505",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "How many kilobytes are there in 6 MB (binary convention)?",
+    "options": [
+      "6000",
+      "768",
+      "48",
+      "6144"
+    ],
+    "answer": 3,
+    "explanation": "1 MB = 1024 KB so 6 MB = 6 x 1024 = 6144 KB.",
+    "high_yield": false,
+    "tags": [
+      "units"
+    ],
+    "source_pattern": "unit conversion"
+  },
+  {
+    "id": "B-cf_basics-506",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "How many kilobytes are there in 20 MB (binary convention)?",
+    "options": [
+      "20480",
+      "20000",
+      "2560",
+      "160"
+    ],
+    "answer": 0,
+    "explanation": "1 MB = 1024 KB so 20 MB = 20 x 1024 = 20480 KB.",
+    "high_yield": false,
+    "tags": [
+      "units"
+    ],
+    "source_pattern": "unit conversion"
+  },
+  {
+    "id": "B-cf_basics-507",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "A text file holds 2048 ASCII characters at 1 byte each. Its size in KB is:",
+    "options": [
+      "3",
+      "4",
+      "2",
+      "256"
+    ],
+    "answer": 2,
+    "explanation": "2048 bytes / 1024 = 2 KB.",
+    "high_yield": false,
+    "tags": [
+      "units"
+    ],
+    "source_pattern": "text file size"
+  },
+  {
+    "id": "B-cf_basics-508",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "A text file holds 20480 ASCII characters at 1 byte each. Its size in KB is:",
+    "options": [
+      "21",
+      "40",
+      "20",
+      "2560"
+    ],
+    "answer": 2,
+    "explanation": "20480 bytes / 1024 = 20 KB.",
+    "high_yield": false,
+    "tags": [
+      "units"
+    ],
+    "source_pattern": "text file size"
+  },
+  {
+    "id": "B-cf_basics-509",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "How many different values can 12 bits hold?",
+    "options": [
+      "4096",
+      "144",
+      "24",
+      "2048"
+    ],
+    "answer": 0,
+    "explanation": "Each bit doubles the choices: 2^12 = 4096.",
+    "high_yield": false,
+    "tags": [
+      "units",
+      "bits"
+    ],
+    "source_pattern": "values in n bits"
+  }
+]

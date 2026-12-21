@@ -1,0 +1,829 @@
+[
+ {
+  "id": "B-c_basics-001",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "easy",
+  "question": "What is printed by the following program?\n\n```c\nint main(void) {\n    int x = 5 + 3 * 2 - 4 / 2;\n    printf(\"%d\", x);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "7",
+   "12",
+   "10",
+   "9"
+  ],
+  "answer": 3,
+  "explanation": "`*` and `/` bind tighter than `+` and `-`: 3*2 = 6 and 4/2 = 2, so x = 5 + 6 - 2 = 9. Evaluating strictly left to right gives 12, which is the usual wrong pick.",
+  "high_yield": true,
+  "tags": [
+   "precedence"
+  ],
+  "source_pattern": "operator precedence output"
+ },
+ {
+  "id": "B-c_basics-002",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "easy",
+  "question": "What does this program print?\n\n```c\nint main(void) {\n    int a = 7, b = 2;\n    printf(\"%d %d %.1f\", a / b, a % b, (float)a / b);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "3.5 1 3.5",
+   "3 1 3.0",
+   "3 1 3.5",
+   "4 1 3.5"
+  ],
+  "answer": 2,
+  "explanation": "Both `a` and `b` are int, so `a / b` is integer division = 3 and `a % b` = 1. The cast applies to `a` before the division, so `(float)a / b` = 7.0/2 = 3.5.",
+  "high_yield": true,
+  "tags": [
+   "integer-division",
+   "cast"
+  ],
+  "source_pattern": "integer vs float division"
+ },
+ {
+  "id": "B-c_basics-003",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "easy",
+  "question": "Find the output.\n\n```c\nint main(void) {\n    int i = 5;\n    int a = i++;\n    int b = ++i;\n    printf(\"%d %d %d\", a, b, i);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "5 6 7",
+   "5 7 7",
+   "6 7 7",
+   "5 7 6"
+  ],
+  "answer": 1,
+  "explanation": "`i++` yields the old value 5 and then i becomes 6, so a = 5. `++i` makes i = 7 first and yields 7, so b = 7. Finally i = 7.",
+  "high_yield": false,
+  "tags": [
+   "increment"
+  ]
+ },
+ {
+  "id": "B-c_basics-004",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "medium",
+  "question": "What is the output?\n\n```c\nint main(void) {\n    printf(\"%d\", 10 > 5 > 2);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "1",
+   "0",
+   "10",
+   "5"
+  ],
+  "answer": 1,
+  "explanation": "Relational operators associate left to right: `10 > 5` is 1, then `1 > 2` is 0. It is not a chained mathematical comparison.",
+  "high_yield": true,
+  "tags": [
+   "relational",
+   "associativity"
+  ],
+  "source_pattern": "chained comparison"
+ },
+ {
+  "id": "B-c_basics-005",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "easy",
+  "question": "What is printed?\n\n```c\nint main(void) {\n    int x = 0;\n    if (x = 5)\n        printf(\"yes\");\n    else\n        printf(\"no\");\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "yes",
+   "no",
+   "yesno",
+   "Compilation error"
+  ],
+  "answer": 0,
+  "explanation": "`x = 5` is an assignment, not a comparison. It stores 5 in x and the expression's value is 5, which is non-zero and therefore true. The program compiles (usually with a warning).",
+  "high_yield": true,
+  "tags": [
+   "assignment",
+   "if"
+  ],
+  "source_pattern": "= versus == in condition"
+ },
+ {
+  "id": "B-c_basics-006",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "easy",
+  "question": "What does the switch statement print?\n\n```c\nint main(void) {\n    int n = 2;\n    switch (n) {\n        case 1: printf(\"A\");\n        case 2: printf(\"B\");\n        case 3: printf(\"C\"); break;\n        default: printf(\"D\");\n    }\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "B",
+   "BCD",
+   "C",
+   "BC"
+  ],
+  "answer": 3,
+  "explanation": "Execution jumps to `case 2` and prints B. With no `break`, control falls through into `case 3`, printing C, and the `break` there leaves the switch. `default` is never reached.",
+  "high_yield": false,
+  "tags": [
+   "switch",
+   "fall-through"
+  ]
+ },
+ {
+  "id": "B-c_basics-007",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "medium",
+  "question": "Predict the output.\n\n```c\nint main(void) {\n    switch (5) {\n        default: printf(\"D\");\n        case 1: printf(\"1\"); break;\n        case 2: printf(\"2\");\n    }\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "D",
+   "D12",
+   "D1",
+   "1"
+  ],
+  "answer": 2,
+  "explanation": "No case matches 5, so control jumps to `default` wherever it is written. It prints D and, having no `break`, falls through into `case 1`, printing 1, then `break` exits.",
+  "high_yield": true,
+  "tags": [
+   "switch",
+   "default"
+  ],
+  "source_pattern": "switch default fall-through"
+ },
+ {
+  "id": "B-c_basics-008",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "medium",
+  "question": "What is printed?\n\n```c\nint main(void) {\n    unsigned char c = 250;\n    c += 10;\n    printf(\"%d\", c);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "260",
+   "-6",
+   "4",
+   "10"
+  ],
+  "answer": 2,
+  "explanation": "An unsigned char holds 0-255 and wraps modulo 256. The sum 260 is converted back to unsigned char: 260 mod 256 = 4.",
+  "high_yield": false,
+  "tags": [
+   "unsigned",
+   "overflow"
+  ]
+ },
+ {
+  "id": "B-c_basics-009",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "medium",
+  "question": "What does this program output?\n\n```c\nint main(void) {\n    unsigned int u = 0;\n    u--;\n    printf(\"%u\", u);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "-1",
+   "4294967295",
+   "0",
+   "65535"
+  ],
+  "answer": 1,
+  "explanation": "Unsigned arithmetic wraps modulo 2^32 (a 32-bit int is assumed), so 0 - 1 = 2^32 - 1 = 4294967295.",
+  "high_yield": false,
+  "tags": [
+   "unsigned",
+   "wraparound"
+  ]
+ },
+ {
+  "id": "B-c_basics-010",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "medium",
+  "question": "Find the output.\n\n```c\nint main(void) {\n    printf(\"%d %d\", -5 / 2, -5 % 2);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "-2 -1",
+   "-3 1",
+   "-2 1",
+   "-3 -1"
+  ],
+  "answer": 0,
+  "explanation": "C99 truncates integer division toward zero, so -5/2 = -2. The remainder satisfies (a/b)*b + a%b == a, so -5%2 = -5 - (-2*2) = -1; the remainder takes the sign of the dividend.",
+  "high_yield": true,
+  "tags": [
+   "modulus",
+   "negative"
+  ],
+  "source_pattern": "negative division and modulus"
+ },
+ {
+  "id": "B-c_basics-011",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "medium",
+  "question": "Assuming a 64-bit gcc (LP64) system, what is printed?\n\n```c\nint main(void) {\n    printf(\"%zu %zu %zu\", sizeof('a'), sizeof(1.5), sizeof(1.5f));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "1 8 4",
+   "1 4 4",
+   "4 4 4",
+   "4 8 4"
+  ],
+  "answer": 3,
+  "explanation": "In C a character constant has type int, so sizeof('a') = 4 (it would be 1 in C++). An unsuffixed floating constant is double (8 bytes); the `f` suffix makes it float (4 bytes).",
+  "high_yield": true,
+  "tags": [
+   "sizeof",
+   "constants"
+  ],
+  "source_pattern": "sizeof of constants"
+ },
+ {
+  "id": "B-c_basics-012",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "medium",
+  "question": "What is the output?\n\n```c\nint main(void) {\n    printf(\"%d %d %d %d\", 5 & 3, 5 | 3, 5 ^ 3, ~5);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "1 7 6 -5",
+   "1 7 2 -6",
+   "4 7 6 6",
+   "1 7 6 -6"
+  ],
+  "answer": 3,
+  "explanation": "5 = 101, 3 = 011. AND = 001 = 1, OR = 111 = 7, XOR = 110 = 6. `~5` flips every bit; in two's complement ~n = -(n+1), so ~5 = -6.",
+  "high_yield": false,
+  "tags": [
+   "bitwise"
+  ]
+ },
+ {
+  "id": "B-c_basics-013",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "hard",
+  "question": "Find the output.\n\n```c\nint main(void) {\n    int x = 4;\n    if (x & 1 == 0)\n        printf(\"even\");\n    else\n        printf(\"odd\");\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "even",
+   "evenodd",
+   "odd",
+   "No output"
+  ],
+  "answer": 2,
+  "explanation": "`==` has higher precedence than `&`, so the test is `x & (1 == 0)` = `4 & 0` = 0, which is false. The program prints odd even though 4 is even; the correct test needs parentheses: `(x & 1) == 0`.",
+  "high_yield": true,
+  "tags": [
+   "precedence",
+   "bitwise"
+  ],
+  "source_pattern": "precedence of & versus =="
+ },
+ {
+  "id": "B-c_basics-014",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "medium",
+  "question": "What is printed?\n\n```c\nint main(void) {\n    int a = 0, b = 0;\n    if (a++ && b++)\n        printf(\"T\");\n    printf(\"%d %d\", a, b);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "1 1",
+   "1 0",
+   "0 0",
+   "T1 1"
+  ],
+  "answer": 1,
+  "explanation": "`a++` yields 0 (a becomes 1). `&&` short-circuits: the left operand is false, so `b++` is never evaluated and b stays 0. The if body is skipped.",
+  "high_yield": true,
+  "tags": [
+   "short-circuit",
+   "logical"
+  ],
+  "source_pattern": "short-circuit evaluation"
+ },
+ {
+  "id": "B-c_basics-015",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "medium",
+  "question": "What does this print?\n\n```c\nint main(void) {\n    int a = 1, b = 2, c = 3;\n    printf(\"%d\", c > b > a);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "0",
+   "1",
+   "3",
+   "2"
+  ],
+  "answer": 0,
+  "explanation": "`c > b` is 1 (true). Then `1 > a` is `1 > 1`, which is false (0).",
+  "high_yield": false,
+  "tags": [
+   "relational"
+  ]
+ },
+ {
+  "id": "B-c_basics-016",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "medium",
+  "question": "What is the value printed?\n\n```c\nint main(void) {\n    int x = 10;\n    printf(\"%d\", x > 5 ? x < 8 ? 1 : 2 : 3);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "2",
+   "1",
+   "3",
+   "10"
+  ],
+  "answer": 0,
+  "explanation": "The conditional operator groups right to left: `x > 5 ? (x < 8 ? 1 : 2) : 3`. x > 5 is true, so the inner expression is evaluated; x < 8 is false, giving 2.",
+  "high_yield": false,
+  "tags": [
+   "ternary"
+  ]
+ },
+ {
+  "id": "B-c_basics-017",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "hard",
+  "question": "What does the program print?\n\n```c\nint main(void) {\n    int a, b;\n    a = (2, 5);\n    b = 2, 5;\n    printf(\"%d %d\", a, b);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "2 5",
+   "5 5",
+   "2 2",
+   "5 2"
+  ],
+  "answer": 3,
+  "explanation": "The comma operator evaluates left to right and yields the last value, so `(2, 5)` is 5 and a = 5. In `b = 2, 5;` the comma has the lowest precedence, so it parses as `(b = 2), 5` and b stays 2.",
+  "high_yield": true,
+  "tags": [
+   "comma-operator"
+  ],
+  "source_pattern": "comma operator precedence"
+ },
+ {
+  "id": "B-c_basics-018",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "easy",
+  "question": "What is printed?\n\n```c\nint main(void) {\n    int i;\n    for (i = 0; i < 5; i++) {\n        if (i == 2) continue;\n        if (i == 4) break;\n        printf(\"%d\", i);\n    }\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "0123",
+   "01",
+   "013",
+   "0134"
+  ],
+  "answer": 2,
+  "explanation": "i = 0, 1 are printed. At i = 2 `continue` skips the print. i = 3 prints 3. At i = 4 `break` leaves the loop before printing.",
+  "high_yield": false,
+  "tags": [
+   "loops",
+   "break-continue"
+  ]
+ },
+ {
+  "id": "B-c_basics-019",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "easy",
+  "question": "What does this program print?\n\n```c\nint main(void) {\n    int i;\n    for (i = 0; i < 3; i++);\n    printf(\"%d\", i);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "012",
+   "3",
+   "2",
+   "0"
+  ],
+  "answer": 1,
+  "explanation": "The stray `;` makes the loop body empty, so the loop only increments i until the test i < 3 fails at i = 3. The printf then runs once and prints 3.",
+  "high_yield": true,
+  "tags": [
+   "loops",
+   "empty-body"
+  ],
+  "source_pattern": "stray semicolon after for"
+ },
+ {
+  "id": "B-c_basics-020",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "medium",
+  "question": "Find the output.\n\n```c\nint main(void) {\n    int n = 3;\n    while (n--)\n        printf(\"%d \", n);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "3 2 1",
+   "2 1 0",
+   "2 1",
+   "3 2 1 0"
+  ],
+  "answer": 1,
+  "explanation": "The test `n--` uses the old value and then decrements. Pass 1: test 3 (true), n = 2, prints 2. Then 1, then 0. At n = 0 the test is false (n becomes -1) and the loop ends.",
+  "high_yield": true,
+  "tags": [
+   "while",
+   "decrement"
+  ],
+  "source_pattern": "while(n--) countdown"
+ },
+ {
+  "id": "B-c_basics-021",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "easy",
+  "question": "What is printed?\n\n```c\nint main(void) {\n    int i = 10;\n    do {\n        printf(\"%d \", i);\n        i++;\n    } while (i < 5);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "10",
+   "No output",
+   "10 11 12 13 14",
+   "10 11"
+  ],
+  "answer": 0,
+  "explanation": "A do-while checks its condition after the body, so the body runs once and prints 10. Then i = 11 and `11 < 5` is false.",
+  "high_yield": false,
+  "tags": [
+   "do-while"
+  ]
+ },
+ {
+  "id": "B-c_basics-022",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "medium",
+  "question": "What is printed? (The `|` characters mark the field edges.)\n\n```c\nint main(void) {\n    printf(\"|%5d|%-5d|%05d|\", 42, 42, 42);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "|42   |   42|42000|",
+   "|   42|   42|00042|",
+   "|42|42|42|",
+   "|   42|42   |00042|"
+  ],
+  "answer": 3,
+  "explanation": "`%5d` right-justifies in width 5, `%-5d` left-justifies in width 5, and `%05d` pads with leading zeros to width 5.",
+  "high_yield": true,
+  "tags": [
+   "printf",
+   "format-specifiers"
+  ],
+  "source_pattern": "printf width and flags"
+ },
+ {
+  "id": "B-c_basics-023",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "easy",
+  "question": "What is the output?\n\n```c\nint main(void) {\n    printf(\"%x %o %X\", 255, 8, 255);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "FF 8 ff",
+   "ff 8 FF",
+   "ff 10 FF",
+   "255 10 ff"
+  ],
+  "answer": 2,
+  "explanation": "255 in hexadecimal is ff (%x lower case, %X upper case). 8 in octal is 10.",
+  "high_yield": true,
+  "tags": [
+   "printf",
+   "number-bases"
+  ],
+  "source_pattern": "printf hex and octal"
+ },
+ {
+  "id": "B-c_basics-024",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "medium",
+  "question": "What does the following print?\n\n```c\nint main(void) {\n    printf(\"%.2f %e\", 3.14159, 1234.5);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "3.15 1.2345e+03",
+   "3.14 1.234500e+02",
+   "3.14 1.234500e+03",
+   "3.141 1.2345e+3"
+  ],
+  "answer": 2,
+  "explanation": "`%.2f` rounds to two decimals: 3.14. `%e` uses scientific notation with six decimals by default: 1.234500e+03.",
+  "high_yield": false,
+  "tags": [
+   "printf",
+   "floating"
+  ]
+ },
+ {
+  "id": "B-c_basics-025",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "easy",
+  "question": "What is printed?\n\n```c\nint main(void) {\n    printf(\"%c %d\", 'A' + 2, 'A' + 2);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "C C",
+   "C 67",
+   "67 67",
+   "A 67"
+  ],
+  "answer": 1,
+  "explanation": "'A' is 65, so 'A' + 2 = 67 (an int). `%c` prints the character with code 67, which is C; `%d` prints 67.",
+  "high_yield": false,
+  "tags": [
+   "char",
+   "ascii"
+  ]
+ },
+ {
+  "id": "B-c_basics-026",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "easy",
+  "question": "What does this program print?\n\n```c\nint main(void) {\n    int n = printf(\"abc\");\n    printf(\"%d\", n);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "abc3",
+   "abc",
+   "3",
+   "abc0"
+  ],
+  "answer": 0,
+  "explanation": "printf returns the number of characters written. The first call prints abc and returns 3, which the second call prints.",
+  "high_yield": true,
+  "tags": [
+   "printf",
+   "return-value"
+  ],
+  "source_pattern": "printf return value"
+ },
+ {
+  "id": "B-c_basics-027",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "medium",
+  "question": "Find the output of this classic.\n\n```c\nint main(void) {\n    printf(\"%d\", printf(\"%d\", 10));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "10",
+   "1010",
+   "210",
+   "102"
+  ],
+  "answer": 3,
+  "explanation": "The inner printf runs first (arguments are evaluated before the outer call): it prints 10 and returns 2. The outer printf then prints 2, so the output is 102.",
+  "high_yield": false,
+  "tags": [
+   "printf",
+   "return-value"
+  ]
+ },
+ {
+  "id": "B-c_basics-028",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "hard",
+  "question": "What is printed?\n\n```c\nint main(void) {\n    float f = 0.1;\n    if (f == 0.1)\n        printf(\"eq\");\n    else\n        printf(\"ne\");\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "eq",
+   "eqne",
+   "Compilation error",
+   "ne"
+  ],
+  "answer": 3,
+  "explanation": "`f` holds the float nearest 0.1, which is slightly different from the double 0.1. In the comparison f is converted to double, so the two values differ and the else branch runs. Compare floating-point values with a tolerance.",
+  "high_yield": true,
+  "tags": [
+   "float",
+   "precision"
+  ],
+  "source_pattern": "float equality comparison"
+ },
+ {
+  "id": "B-c_basics-029",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "easy",
+  "question": "What is printed?\n\n```c\nint main(void) {\n    float r = 5 / 2;\n    printf(\"%.1f\", r);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "2.5",
+   "3.0",
+   "2.0",
+   "2"
+  ],
+  "answer": 2,
+  "explanation": "5 / 2 is evaluated in integers, giving 2, and only then converted to float. Hence r = 2.0.",
+  "high_yield": true,
+  "tags": [
+   "integer-division",
+   "float"
+  ],
+  "source_pattern": "integer division assigned to float"
+ },
+ {
+  "id": "B-c_basics-030",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "medium",
+  "question": "What is the value of x?\n\n```c\nint main(void) {\n    int x = 010 + 10;\n    printf(\"%d\", x);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "20",
+   "18",
+   "11",
+   "100"
+  ],
+  "answer": 1,
+  "explanation": "A literal with a leading 0 is octal, so 010 = 8. Then 8 + 10 = 18.",
+  "high_yield": false,
+  "tags": [
+   "octal",
+   "constants"
+  ]
+ },
+ {
+  "id": "B-c_basics-031",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "medium",
+  "question": "What does this program print?\n\n```c\nint main(void) {\n    int a = 20 / 3 * 3 % 5;\n    printf(\"%d\", a);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "3",
+   "1",
+   "6",
+   "0"
+  ],
+  "answer": 0,
+  "explanation": "`/`, `*` and `%` share one precedence level and associate left to right: 20/3 = 6, 6*3 = 18, 18 % 5 = 3.",
+  "high_yield": true,
+  "tags": [
+   "precedence",
+   "associativity"
+  ],
+  "source_pattern": "left-to-right arithmetic chain"
+ },
+ {
+  "id": "B-c_basics-032",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "medium",
+  "question": "Find the output.\n\n```c\nint main(void) {\n    int i, j, c = 0;\n    for (i = 0; i < 3; i++)\n        for (j = 0; j < 3; j++) {\n            if (j == 1) break;\n            c++;\n        }\n    printf(\"%d\", c);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "3",
+   "9",
+   "6",
+   "1"
+  ],
+  "answer": 0,
+  "explanation": "`break` leaves only the inner loop. For each of the 3 values of i the inner loop counts j = 0 (c++) and then breaks at j = 1, so c ends at 3.",
+  "high_yield": false,
+  "tags": [
+   "nested-loops",
+   "break"
+  ]
+ },
+ {
+  "id": "B-c_basics-033",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "medium",
+  "question": "What is printed?\n\n```c\nint main(void) {\n    int a = (int)7.9;\n    int b = (int)-2.7;\n    int c = (int)(7.9 + 0.9);\n    printf(\"%d %d %d\", a, b, c);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "8 -3 9",
+   "7 -3 8",
+   "8 -2 8",
+   "7 -2 8"
+  ],
+  "answer": 3,
+  "explanation": "Conversion from floating point to int truncates toward zero: 7.9 -> 7 and -2.7 -> -2. The cast applies to the whole parenthesised sum 8.8, giving 8.",
+  "high_yield": false,
+  "tags": [
+   "cast",
+   "truncation"
+  ]
+ },
+ {
+  "id": "B-c_basics-034",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "easy",
+  "question": "What is printed?\n\n```c\nint main(void) {\n    char ch = 'a';\n    ch++;\n    printf(\"%c %c\", ch, 'z' - 25);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "b z",
+   "a a",
+   "b a",
+   "b 97"
+  ],
+  "answer": 2,
+  "explanation": "Characters are small integers: 'a' + 1 is 'b'. 'z' is 122 and 122 - 25 = 97, which is 'a'.",
+  "high_yield": false,
+  "tags": [
+   "char"
+  ]
+ },
+ {
+  "id": "B-c_basics-035",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "easy",
+  "question": "Which of the following is NOT a valid C identifier?",
+  "options": [
+   "_count",
+   "2nd_value",
+   "total_2",
+   "Int"
+  ],
+  "answer": 1,
+  "explanation": "An identifier must start with a letter or underscore, so `2nd_value` is invalid. `Int` is valid because C is case sensitive and only lower-case `int` is the keyword.",
+  "high_yield": true,
+  "tags": [
+   "identifiers"
+  ],
+  "source_pattern": "valid identifier"
+ },
+ {
+  "id": "B-c_basics-036",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "easy",
+  "question": "Which of these is NOT a keyword in C?",
+  "options": [
+   "register",
+   "elif",
+   "volatile",
+   "goto"
+  ],
+  "answer": 1,
+  "explanation": "C has no `elif` (it uses `else if`). `register`, `volatile` and `goto` are all reserved keywords.",
+  "high_yield": false,
+  "tags": [
+   "keywords"
+  ]
+ },
+ {
+  "id": "B-c_basics-037",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "medium",
+  "question": "What does `scanf` return?",
+  "options": [
+   "The number of input items successfully assigned",
+   "The number of characters read",
+   "Always 1 on success",
+   "The first value read"
+  ],
+  "answer": 0,
+  "explanation": "scanf returns how many conversions were stored (or EOF if input ends before the first conversion). `scanf(\"%d %d\", &a, &b)` returns 2 when both are read.",
+  "high_yield": true,
+  "tags": [
+   "scanf",
+   "return-value"
+  ],
+  "source_pattern": "scanf return value"
+ },
+ {
+  "id": "B-c_basics-038",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "easy",
+  "question": "Under a typical 8-bit `unsigned char`, what is the maximum value it can store?",
+  "options": [
+   "127",
+   "256",
+   "128",
+   "255"
+  ],
+  "answer": 3,
+  "explanation": "Eight bits give 2^8 = 256 patterns, so an unsigned char stores 0 to 255. 127 is the maximum of a signed char.",
+  "high_yield": false,
+  "tags": [
+   "data-types"
+  ]
+ },
+ {
+  "id": "B-c_basics-039",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "medium",
+  "question": "What is the output?\n\n```c\nint main(void) {\n    int a = 4;\n    a *= 3 + 2;\n    printf(\"%d\", a);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "14",
+   "17",
+   "20",
+   "12"
+  ],
+  "answer": 2,
+  "explanation": "The right side of a compound assignment is evaluated completely first: `a *= (3 + 2)` is a = 4 * 5 = 20, not 4*3 + 2 = 14.",
+  "high_yield": false,
+  "tags": [
+   "compound-assignment"
+  ]
+ },
+ {
+  "id": "B-c_basics-040",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "medium",
+  "question": "What does this print?\n\n```c\nint main(void) {\n    int x = 5, y = 0;\n    int z = !x + !y + !!7;\n    printf(\"%d\", z);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "3",
+   "1",
+   "2",
+   "7"
+  ],
+  "answer": 2,
+  "explanation": "`!x` is 0 (x is non-zero), `!y` is 1, and `!!7` is !(0) = 1. The sum is 0 + 1 + 1 = 2.",
+  "high_yield": false,
+  "tags": [
+   "logical-not"
+  ]
+ },
+ {
+  "id": "B-c_basics-041",
+  "section": "B",
+  "topic": "c_basics",
+  "difficulty": "hard",
+  "question": "Predict the output.\n\n```c\nint main(void) {\n    int x = 3;\n    x = x++ > 3 ? 10 : 20;\n    printf(\"%d\", x);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "options": [
+   "10",
+   "20",
+   "4",
+   "3"
+  ],
+  "answer": 1,
+  "explanation": "The condition compares the old value: `3 > 3` is false, so the result is 20. The increment of x is sequenced before the conditional's chosen branch, and the later assignment stores 20.",
+  "high_yield": false,
+  "tags": [
+   "ternary",
+   "increment"
+  ]
+ }
+]

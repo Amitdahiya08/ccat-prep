@@ -1,0 +1,279 @@
+[
+  {
+    "id": "A-q_numsys-001",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "easy",
+    "question": "Which of the following numbers is divisible by 8?",
+    "options": [
+      "25812",
+      "25816",
+      "25814",
+      "25818"
+    ],
+    "answer": 1,
+    "explanation": "A number is divisible by 8 if its last three digits are. 816 ÷ 8 = 102, while 812, 814 and 818 leave remainders 4, 6 and 2. Checking only the last two digits is not enough for 8.",
+    "high_yield": false,
+    "tags": [
+      "divisibility-8"
+    ]
+  },
+  {
+    "id": "A-q_numsys-002",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "medium",
+    "question": "Two numbers have HCF 5 and LCM 60, and their sum is 35. What is the sum of their reciprocals?",
+    "options": [
+      "7/12",
+      "1/12",
+      "7/60",
+      "67/60"
+    ],
+    "answer": 2,
+    "explanation": "Product of the numbers = HCF × LCM = 5 × 60 = 300. 1/a + 1/b = (a + b)/ab = 35/300 = 7/60 (the numbers are 15 and 20).",
+    "high_yield": true,
+    "tags": [
+      "hcf-lcm-product"
+    ],
+    "source_pattern": "HCF x LCM = product of numbers"
+  },
+  {
+    "id": "A-q_numsys-003",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "medium",
+    "question": "How many numbers from 1 to 100 are divisible by neither 2 nor 3?",
+    "options": [
+      "34",
+      "17",
+      "31",
+      "33"
+    ],
+    "answer": 3,
+    "explanation": "Divisible by 2: 50; by 3: 33; by both (6): 16. Divisible by 2 or 3 = 50 + 33 − 16 = 67, so neither = 100 − 67 = 33. Forgetting to add back the overlap gives 17.",
+    "high_yield": false,
+    "tags": [
+      "inclusion-exclusion"
+    ]
+  },
+  {
+    "id": "A-q_numsys-004",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "medium",
+    "question": "What is the sum of the digits of the smallest four-digit number divisible by 12?",
+    "options": [
+      "9",
+      "85",
+      "10",
+      "12"
+    ],
+    "answer": 0,
+    "explanation": "1000 ÷ 12 leaves remainder 4, so the next multiple is 1000 + 8 = 1008. Digit sum = 1 + 0 + 0 + 8 = 9.",
+    "high_yield": false,
+    "tags": [
+      "divisibility",
+      "multiples"
+    ]
+  },
+  {
+    "id": "A-q_numsys-005",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "hard",
+    "question": "For every integer n, the expression n³ − n is always divisible by:",
+    "options": [
+      "4",
+      "6",
+      "8",
+      "9"
+    ],
+    "answer": 1,
+    "explanation": "n³ − n = (n−1)·n·(n+1) is a product of three consecutive integers, so it is divisible by 2 and by 3, i.e. by 6. n = 2 gives 6, which is not a multiple of 4, 8 or 9.",
+    "high_yield": false,
+    "tags": [
+      "divisibility",
+      "consecutive-integers"
+    ]
+  },
+  {
+    "id": "A-q_numsys-006",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "hard",
+    "question": "What are the last two digits of 35^20?",
+    "options": [
+      "75",
+      "35",
+      "25",
+      "05"
+    ],
+    "answer": 2,
+    "explanation": "35² = 1225 ends in 25, and any number ending in 25 multiplied by 35 alternates between 75 and 25: 35^1 → 35, 35^2 → 25, 35^3 → 75, 35^4 → 25. Even powers end in 25, so 35^20 ends in 25.",
+    "high_yield": false,
+    "tags": [
+      "last-two-digits"
+    ]
+  },
+  {
+    "id": "A-q_numsys-007",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "hard",
+    "question": "Find the HCF of 2/3, 8/9 and 16/21.",
+    "options": [
+      "16/3",
+      "2/3",
+      "1/63",
+      "2/63"
+    ],
+    "answer": 3,
+    "explanation": "HCF of fractions = HCF of numerators ÷ LCM of denominators = HCF(2, 8, 16) ÷ LCM(3, 9, 21) = 2 ÷ 63. 16/3 is the LCM (LCM of numerators ÷ HCF of denominators).",
+    "high_yield": false,
+    "tags": [
+      "hcf-fractions"
+    ]
+  },
+  {
+    "id": "A-q_numsys-008",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "easy",
+    "question": "What is the largest four-digit number exactly divisible by 15?",
+    "options": [
+      "9990",
+      "9999",
+      "9995",
+      "9985"
+    ],
+    "answer": 0,
+    "explanation": "9999 ÷ 15 leaves remainder 9. Subtract it: 9999 − 9 = 9990, and 9990 = 15 × 666. 9999 is a multiple of 9 but not of 5.",
+    "high_yield": false,
+    "tags": [
+      "divisibility",
+      "largest-number"
+    ]
+  },
+  {
+    "id": "A-q_numsys-009",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "easy",
+    "question": "How many prime numbers are there between 40 and 60?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "answer": 1,
+    "explanation": "Test odd numbers against 3, 5 and 7: the primes are 41, 43, 47, 53 and 59, which is 5. 49 = 7² and 57 = 3 × 19 are the usual false primes.",
+    "high_yield": false,
+    "tags": [
+      "primes"
+    ]
+  },
+  {
+    "id": "A-q_numsys-010",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "medium",
+    "question": "What is the sum of all positive factors of 36?",
+    "options": [
+      "81",
+      "90",
+      "91",
+      "96"
+    ],
+    "answer": 2,
+    "explanation": "36 = 2² × 3². Sum of factors = (1 + 2 + 4)(1 + 3 + 9) = 7 × 13 = 91. Listing: 1, 2, 3, 4, 6, 9, 12, 18, 36 also totals 91 (90 forgets the factor 1).",
+    "high_yield": false,
+    "tags": [
+      "factors"
+    ]
+  },
+  {
+    "id": "A-q_numsys-011",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "easy",
+    "question": "Two bells ring together at 9:00 a.m. and then at intervals of 12 minutes and 18 minutes. When will they next ring together?",
+    "options": [
+      "9:30 a.m.",
+      "9:54 a.m.",
+      "9:06 a.m.",
+      "9:36 a.m."
+    ],
+    "answer": 3,
+    "explanation": "They coincide after LCM(12, 18) = 36 minutes, i.e. at 9:36 a.m. The sum 30 or the product 216 are not common multiples of both gaps in the smallest sense.",
+    "high_yield": true,
+    "tags": [
+      "lcm",
+      "word-problem"
+    ],
+    "source_pattern": "bells ringing together"
+  },
+  {
+    "id": "A-q_numsys-012",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "medium",
+    "question": "Add the binary numbers 1011 and 1101.",
+    "options": [
+      "11000",
+      "10110",
+      "11001",
+      "10100"
+    ],
+    "answer": 0,
+    "explanation": "Convert: 1011 = 11 and 1101 = 13, sum 24 = 16 + 8 = 11000 in binary. Column addition: 1+1 = 10 carries ripple through to a fifth digit.",
+    "high_yield": true,
+    "tags": [
+      "binary",
+      "addition"
+    ],
+    "source_pattern": "binary arithmetic"
+  },
+  {
+    "id": "A-q_numsys-013",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "medium",
+    "question": "The decimal number 83 is written in octal as:",
+    "options": [
+      "132",
+      "123",
+      "321",
+      "143"
+    ],
+    "answer": 1,
+    "explanation": "83 ÷ 8 = 10 remainder 3; 10 ÷ 8 = 1 remainder 2; 1 ÷ 8 = 0 remainder 1. Read bottom-up: 123. Check: 64 + 16 + 3 = 83.",
+    "high_yield": true,
+    "tags": [
+      "octal",
+      "base-conversion"
+    ],
+    "source_pattern": "decimal to octal"
+  },
+  {
+    "id": "A-q_numsys-014",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "medium",
+    "question": "How many two-digit numbers leave remainder 3 when divided by 7?",
+    "options": [
+      "12",
+      "14",
+      "13",
+      "15"
+    ],
+    "answer": 2,
+    "explanation": "Such numbers are 7k + 3. For 10 ≤ 7k + 3 ≤ 99 we need k from 1 to 13 (10, 17, …, 94), which is 13 numbers.",
+    "high_yield": false,
+    "tags": [
+      "remainder",
+      "counting"
+    ]
+  }
+]

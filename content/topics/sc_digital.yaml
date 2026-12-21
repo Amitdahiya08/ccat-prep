@@ -1,0 +1,198 @@
+id: sc_digital
+title: Digital Electronics
+section: C
+group: Computer Architecture & Electronics
+summary: A chapter on how logic is built from gates - Boolean laws and simplification, Karnaugh maps, adders, multiplexers and decoders, then flip-flops, counters and the number codes (two's complement, Gray, BCD) that digital circuits use. Each block is explained from its purpose before the exam patterns are drilled.
+est_minutes: 46
+concepts:
+  - heading: Why this matters and how the Section C paper tests it
+    body_md: |
+      Digital electronics is the layer between the physics of transistors and the architecture of a processor. Every computing device is built from circuits whose signals are one of two levels, which we call 0 and 1. The subject answers two questions: how can we combine such signals to compute things (combinational logic), and how can we make a circuit remember something (sequential logic)? The Section C questions are short and mostly mechanical: simplify an expression, name the gate that is universal, give the outputs of a half adder, count the select lines of a multiplexer, find the number of flip-flops for a counter, convert a number to Gray code or two's complement.
+
+      The most helpful way to read this chapter is as a toolbox in two drawers. The first drawer, *combinational circuits*, holds gates, Boolean algebra, adders, multiplexers and decoders; the output depends only on the present inputs. The second drawer, *sequential circuits*, holds flip-flops, registers and counters; the output depends on the present inputs *and* on stored history, and a clock tells the circuit when to update.
+
+      After this chapter you should be able to: apply the Boolean identities to simplify an expression and check it with a truth table; draw or read a two- or three-variable Karnaugh map; write the outputs of half and full adders; size a multiplexer or decoder; describe the behaviour of SR, D, JK and T flip-flops; work out how many flip-flops a counter needs; and convert numbers between binary, Gray and two's complement representations.
+
+      Every worked example below is small enough to be checked by a truth table, and that is the habit to build: when two answers look plausible, test them on every input row, since a two- or three-variable table takes under a minute.
+  - heading: Logic gates and universal gates
+    body_md: |
+      A **gate** is a circuit that computes a Boolean function of its inputs. The three basic gates are **AND** (output 1 only if all inputs are 1), **OR** (output 1 if any input is 1) and **NOT** (output is the opposite of the input). From them come **NAND** (AND followed by NOT), **NOR** (OR followed by NOT), **XOR** (output 1 when the inputs differ) and **XNOR** (output 1 when the inputs are equal).
+
+      | A | B | AND | OR | NAND | NOR | XOR | XNOR |
+      |---|---|---|---|---|---|---|---|
+      | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 1 |
+      | 0 | 1 | 0 | 1 | 1 | 0 | 1 | 0 |
+      | 1 | 0 | 0 | 1 | 1 | 0 | 1 | 0 |
+      | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 |
+
+      A gate type is **universal** if every other gate, and so every Boolean function, can be built from it alone. NAND and NOR are universal, and that is why chip designers can make an entire processor from one gate type. To see this for NAND: tying the two inputs of a NAND together gives NOT, because NAND(A, A) = (A.A)' = A'. An AND is then a NAND followed by that NOT, because A.B = ((A.B)')'. An OR is a NAND of the inverted inputs, because A + B = (A'.B')' by De Morgan's law. Since AND, OR and NOT are enough for any function, NAND is enough too, and the argument for NOR is the mirror image.
+
+      The usual exam question is "which gate is universal?" and the safe answer is "NAND (and NOR)". AND, OR, XOR and NOT alone are not universal: for example, NOT, AND and OR together are, but any one of AND or OR alone cannot make an inverter.
+
+      XOR deserves a moment. It is 1 when an odd number of inputs are 1, so it measures *difference*. XOR with 1 inverts a bit and XOR with 0 passes it unchanged, which makes it the heart of adders, parity generators and Gray-code converters.
+  - heading: Boolean algebra and simplification
+    body_md: |
+      Boolean algebra lets us rewrite a logic expression into a smaller one that needs fewer gates. The variables are 0 or 1; multiplication means AND, addition means OR and a prime or bar means NOT. A complete check of any identity is a truth table with 2^n rows for n variables.
+
+      The identities fall into a few families. With constants: A + 0 = A, A + 1 = 1, A.0 = 0, A.1 = A. With itself: A + A = A, A.A = A, A + A' = 1, A.A' = 0. The laws of arithmetic carry over: commutative, associative, and distributive in both directions, so A + BC = (A + B)(A + C), which has no counterpart in ordinary algebra. **De Morgan's laws** are (A + B)' = A'.B' and (A.B)' = A' + B': the complement of an OR is the AND of the complements, and the other way round. The memory hook is "break the line, change the sign", and the common error is to complement the variables but forget to switch the operator.
+
+      Two consequences are used constantly. **Absorption**: A + AB = A, since A(1 + B) = A.1 = A. And **A + A'B = A + B**, which can be shown by the distributive law: A + A'B = (A + A')(A + B) = 1.(A + B). A truth-table check agrees: both sides are 0 only for A = 0 and B = 0.
+
+      A few full simplifications show the method. Y = AB + AB' = A(B + B') = A. Next, Y = AB + A'C + BC: the consensus term BC is redundant, because it is covered by the other two, so Y = AB + A'C. Finally, Y = A + A'B + A'B' = A + A'(B + B') = A + A' = 1.
+
+      When an expression is given in terms of NAND or NOR gates, apply De Morgan in reverse to translate it back to sum-of-products. A sum-of-products (SOP) expression is an OR of AND terms, and each AND term that includes every variable is a **minterm**; a product-of-sums (POS) expression is an AND of OR terms, whose full terms are **maxterms**. A function that is 1 for rows 1, 3, 5 and 7 of a three-variable table can be written as the sum of minterms, written Σm(1, 3, 5, 7).
+  - heading: Karnaugh maps
+    body_md: |
+      A **Karnaugh map (K-map)** is a picture of a truth table arranged so that neighbouring cells differ in exactly one variable. It turns simplification from algebra into pattern recognition. The trick is the labelling of rows and columns in **Gray-code order** (00, 01, 11, 10), not binary order, which keeps adjacent cells one bit apart. The edges wrap around, so the left column is adjacent to the right column and the top row to the bottom row.
+
+      To simplify, mark the 1s, then cover them with the largest possible rectangular groups whose sizes are powers of two (1, 2, 4, 8). Each group becomes one product term containing only the variables that do *not* change inside the group. Larger groups give smaller terms, and every 1 must be covered at least once; overlap between groups is allowed and is often needed.
+
+      Here is a three-variable function F(A, B, C) = Σm(1, 3, 5, 6, 7), with rows A and columns BC in the order 00, 01, 11, 10.
+
+      ```
+              BC:   00   01   11   10
+      A = 0         0    1    1    0
+      A = 1         0    1    1    1
+      ```
+
+      The four 1s in the columns 01 and 11 form a group of four in which only C is constant (C = 1), so that group gives the term C. The remaining 1, at A = 1, BC = 10 (minterm 6), pairs with the 1 at A = 1, BC = 11 above, a group of two with A = 1 and B = 1 constant, giving AB. So F = C + AB. You can verify with algebra: the minterms 1, 3, 5, 7 are exactly C, and 6, 7 are AB.
+
+      "Don't care" conditions (inputs that never occur) can be treated as either 0 or 1, whichever makes the groups larger. For four variables the map has 16 cells and the same grouping rules apply. Beyond four variables a tabular method is used, and exam questions rarely go further.
+  - heading: Combinational building blocks - adders, multiplexers and decoders
+    body_md: |
+      The **half adder** adds two bits A and B. The sum is 1 when the inputs differ and the carry is 1 only when both are 1, so **Sum = A XOR B** and **Carry = A AND B**. It cannot accept an incoming carry, so it can only be used at the least significant position. The **full adder** adds A, B and a carry-in Cin: **Sum = A XOR B XOR Cin** and **Cout = AB + Cin(A XOR B)**. Chaining n full adders, each feeding its carry-out to the next one's carry-in, produces an n-bit **ripple-carry adder**; its delay grows with n because each carry must ripple through, which is why faster adders use carry look-ahead.
+
+      A **multiplexer (MUX)** selects one of several data inputs and sends it to a single output, under the control of select lines. With n select lines it can choose among 2^n inputs, so a 2-to-1 MUX has 1 select line, a 4-to-1 has 2, and an **8-to-1 has 3**. The relation is inputs = 2^(select lines), or select lines = log2(inputs). A MUX can also implement any Boolean function: a 2^n-to-1 MUX with the variables on the select lines and the function values wired to the data inputs realises any n-variable function. A **demultiplexer** does the reverse, routing one input to one of several outputs.
+
+      A **decoder** takes an n-bit binary code and activates exactly one of 2^n outputs (a *one-hot* output). A 3-to-8 decoder has three inputs and eight outputs, and each output is a minterm of the inputs, so OR-ing selected decoder outputs gives any function in sum-of-minterms form. An **encoder** does the opposite, producing a binary code for whichever input is active. A **comparator** says whether A is greater than, equal to or less than B.
+
+      | Block | Inputs | Outputs | Count rule |
+      |---|---|---|---|
+      | Half adder | 2 | Sum, Carry | - |
+      | Full adder | 3 | Sum, Cout | - |
+      | MUX | 2^n data + n select | 1 | n = log2(inputs) |
+      | Decoder | n | 2^n | one-hot |
+
+      The exam asks for the count of select lines, for the outputs of a half adder, and for which gate produces the carry (AND). When given a decoder or MUX of one size, remember that a larger one can be built from smaller ones; for example, two 4-to-1 MUXes and a 2-to-1 MUX make an 8-to-1.
+  - heading: Flip-flops and latches
+    body_md: |
+      A combinational circuit forgets its input as soon as the input changes. To store a bit we need feedback, and the basic storage element is the **latch**, made from two cross-coupled NOR or NAND gates. A **flip-flop** is a latch whose changes are allowed only at a clock edge, so that a whole system can be synchronised to one clock. Each flip-flop stores one bit.
+
+      The four types are distinguished by their input behaviour on a clock pulse. The **SR flip-flop** has Set and Reset inputs: S = 1, R = 0 sets Q to 1; S = 0, R = 1 resets Q to 0; S = R = 0 holds; and S = R = 1 is *forbidden* because it gives an undefined result. The **D flip-flop** removes the forbidden case by using a single input: the next Q equals D, so it simply stores the data. The **JK flip-flop** is the improved SR: J acts like S, K like R, and J = K = 1, instead of being forbidden, makes the output **toggle**. The **T flip-flop** has one input: T = 1 toggles, T = 0 holds, and it is a JK with J and K tied together.
+
+      | Flip-flop | Inputs | Next state Q+ |
+      |---|---|---|
+      | SR | S, R | S + R'Q (with SR = 0) |
+      | D | D | D |
+      | JK | J, K | JQ' + K'Q |
+      | T | T | T xor Q |
+
+      With J = K = 1 on a clock pulse, the JK output switches to the opposite value every time: Q = 0 becomes 1, then 0, and so on. A toggling flip-flop divides the clock frequency by two, which is the basis of the counter.
+
+      A group of flip-flops sharing a clock forms a **register**, which stores a word; a **shift register** moves the bits one place per clock pulse and is used for serial-to-parallel conversion. The distinction to remember between latch and flip-flop is *level-triggered* versus *edge-triggered*: a latch follows its input while enabled, whereas a flip-flop samples only at the clock edge.
+  - heading: Counters
+    body_md: |
+      A **counter** is a register that steps through a sequence of states with each clock pulse. A **binary counter** with n flip-flops counts from 0 to 2^n - 1 and then wraps around, so it has 2^n states; this is called a **modulo-2^n** counter. For a **mod-N** counter, which has N states, the number of flip-flops needed is the smallest n with 2^n >= N, that is **n = ceil(log2 N)**. A mod-12 counter needs 4 flip-flops, since 2^3 = 8 is too few and 2^4 = 16 suffices; the unused four states are skipped by resetting the counter when it reaches 12 (decimal counters, mod-10, also use 4 flip-flops).
+
+      There are two organisations. In an **asynchronous (ripple) counter** the clock drives only the first flip-flop, and each later flip-flop is clocked by the output of the one before it. It is simple, but the change ripples through the chain, so the delay accumulates and the counter is slow, and brief false states can appear. In a **synchronous counter** all flip-flops share the same clock and extra gates decide which ones toggle, so all change together and the counter can run faster at the cost of more logic.
+
+      An n-bit ripple counter divides the clock frequency by 2^n at its last output: a 4-bit counter fed with a 16 kHz clock gives 1 kHz at the most significant output. Counters whose sequence is not the natural binary count include the **ring counter**, a circulating single 1 that needs N flip-flops for N states, and the **Johnson (twisted-ring) counter**, which has 2N states from N flip-flops. Both are one-hot or near one-hot and need no decoding.
+
+      A **down counter** counts backwards and an **up/down counter** can do either. The exam questions on counters are nearly always "how many flip-flops for mod-N" or "what is the final count after k pulses of a 3-bit counter" (the answer is k mod 8).
+  - heading: Number representation for digital systems
+    body_md: |
+      Circuits treat numbers as bit patterns, and a few encodings appear in every paper. In **sign-magnitude** the top bit is the sign. In **1's complement** a negative number is the bitwise inversion of the positive. In **2's complement** a negative number is the inversion plus one, equivalently 2^n - x for an n-bit word. Two's complement is the standard, because it has a single zero, makes subtraction an addition, and covers the range **-2^(n-1) to 2^(n-1) - 1**. To write -5 in 8 bits, start from +5 = 00000101, invert to 11111010, add 1 to get **11111011**. As a check, 256 - 5 = 251 = 11111011.
+
+      **Gray code** is a code in which consecutive values differ by exactly one bit, which avoids glitches in mechanical and counter circuits. From binary B it is G = B XOR (B >> 1): the top bit is copied and each other bit is the XOR of the corresponding binary bit and the binary bit to its left. So binary 1011 gives Gray 1110. To decode, copy the top bit and XOR each Gray bit with the previously decoded binary bit. The 2-bit Gray sequence is 00, 01, 11, 10.
+
+      **BCD** uses 4 bits per decimal digit, so 47 is 0100 0111; the codes 1010 to 1111 are invalid. **Excess-3** adds 3 to each digit. **Hexadecimal** is shorthand for groups of four bits. Parity bits add one bit to make the number of 1s even or odd, giving single-error detection.
+
+      A relationship that links this chapter to the arithmetic circuits: a 2's complement subtractor is an adder with the second operand inverted and the carry-in set to 1, since A - B = A + (B') + 1. An XOR on each bit of B, controlled by a "subtract" line, lets one adder do both operations. Overflow in signed addition occurs when two operands of the same sign give a result of the opposite sign.
+  - heading: Question patterns and how to attack each
+    body_md: |
+      **Which gate is universal / build X from Y.** Say NAND or NOR. To build NOT from NAND, tie the inputs together; to build AND, add a NOT after the NAND.
+
+      **Simplify the expression.** Look for a factor common to two terms (AB + AB' = A), for the pattern A + A'B (= A + B), or for A + AB (= A). If none shows, make a truth table and read off the result. When the answer options are given, evaluate each option on the rows where the original is 1 and where it is 0; one mismatching row eliminates an option.
+
+      **Adder outputs.** Half adder: Sum is XOR and Carry is AND. Full adder: Sum is a three-way XOR and Cout is the majority of the three inputs.
+
+      **Counting select lines, outputs or flip-flops.** MUX select lines = log2(inputs); decoder outputs = 2^(inputs); mod-N flip-flops = ceil(log2 N). Always round the log up, never down.
+
+      **Flip-flop behaviour.** For J = K = 1 the answer is toggle; for S = R = 1 on an SR flip-flop it is forbidden; for a D flip-flop the next state equals D; for T = 1 toggle.
+
+      **Code conversion.** For Gray, keep the first bit and XOR neighbours; for two's complement, invert and add one, then verify with 2^n - x; for BCD, one nibble per digit.
+
+      A time-saving elimination: an answer that gives a MUX with the wrong power of two (for example 2 select lines for 8 inputs) can be rejected without any computation, and a Gray-code answer whose neighbouring codes differ in two bits cannot be right.
+
+      If you remember only five things: NAND and NOR are universal; A + A'B = A + B and De Morgan flips the operator; half adder Sum = XOR and Carry = AND; select lines = log2(inputs) and mod-N counter flip-flops = ceil(log2 N); and JK with J = K = 1 toggles.
+formulas:
+  - name: Mux select lines
+    formula: n = log2(inputs)
+    note: 8:1 mux has 3 select lines; a decoder with n inputs has 2^n outputs.
+  - name: Counter size
+    formula: FF = ceil(log2 N)
+    note: For a mod-N counter; a mod-12 counter needs 4 flip-flops.
+  - name: Gray code
+    formula: g = b XOR (b >> 1)
+    note: MSB is copied unchanged.
+  - name: Two's complement
+    formula: -x = ~x + 1
+    note: Within a fixed word size; equal to 2^n - x.
+  - name: Full adder
+    formula: Sum = A xor B xor Cin; Cout = AB + Cin(A xor B)
+    note: The half adder is the same with Cin = 0.
+  - name: Ripple counter frequency division
+    formula: f_out = f_clock / 2^n
+    note: At the most significant output of an n-bit ripple counter.
+shortcuts:
+  - To check a simplification, test all input rows of the truth table (2 or 3 variables is fast).
+  - 'Gray to binary: XOR each Gray bit with the previously decoded binary bit.'
+  - For De Morgan, break the bar and change the sign, then complement each variable.
+  - For counters, round log2(N) up; a mod-N counter never needs fewer than ceil(log2 N) flip-flops.
+  - In a K-map, bigger groups mean fewer literals; always check that edges wrap around.
+  - A JK flip-flop with J = K is a T flip-flop; with J = K = 1 it toggles every clock.
+worked_examples:
+  - problem: Simplify A + A'B and verify with a truth table.
+    solution_md: |
+      A + A'B = (A + A')(A + B) by the distributive law, and A + A' = 1, so the result is **A + B**. Truth table: for (A, B) = (0,0) both sides are 0; (0,1) both are 1; (1,0) both are 1; (1,1) both are 1. The two columns agree on every row.
+  - problem: Find the 8-bit two's complement representation of -5.
+    solution_md: |
+      +5 = 00000101. Invert: 11111010. Add 1: **11111011**. Check: 2^8 - 5 = 251 = 128 + 64 + 32 + 16 + 8 + 2 + 1 = 11111011.
+  - problem: Convert binary 1011 to Gray code and then convert it back.
+    solution_md: |
+      Forward: keep the top bit 1; 1 XOR 0 = 1; 0 XOR 1 = 1; 1 XOR 1 = 0, so Gray = **1110**. Backward: the top bit is 1; 1 XOR 1 = 0; 0 XOR 1 = 1; 1 XOR 0 = 1, giving 1011 again, which confirms the conversion.
+  - problem: Simplify F(A, B, C) = Σm(1, 3, 5, 6, 7) with a K-map.
+    solution_md: |
+      Minterms 1, 3, 5, 7 are the cells where C = 1; they form a group of four, giving the term C. The remaining minterm 6 (A = 1, B = 1, C = 0) pairs with minterm 7 (A = 1, B = 1, C = 1) to give the term AB. So **F = C + AB**. Check minterm 6: C = 0 but AB = 1, so F = 1 as required; minterm 2 (A = 0, B = 1, C = 0): both terms are 0, so F = 0 as required.
+  - problem: What is the minimum number of flip-flops needed for a mod-12 counter, and what output frequency does a 4-bit ripple counter give from a 16 kHz clock?
+    solution_md: |
+      A mod-12 counter has 12 states. Three flip-flops give only 2^3 = 8 states, four give 2^4 = 16 >= 12, so **4** flip-flops. A 4-bit ripple counter divides the clock by 2^4 = 16, so the last output is 16 kHz / 16 = **1 kHz**.
+  - problem: A JK flip-flop has Q = 0 and receives J = 1, K = 1 on three consecutive clock pulses. What are the outputs after each pulse?
+    solution_md: |
+      With J = K = 1 the flip-flop toggles every pulse. Starting from Q = 0, the outputs after the three pulses are **1, 0, 1**.
+traps:
+  - Confusing one's complement with two's complement, and so leaving out the final addition of 1 when writing a negative number.
+  - Counting flip-flops as N instead of ceil(log2 N), when a mod-N counter needs only enough bits to hold N states.
+  - Forgetting that De Morgan's law flips the operator as well as complementing the inputs, and writing (A + B)' as A' + B'.
+  - Using binary ordering for the rows and columns of a K-map, when they must be in Gray-code order for neighbouring cells to differ by one variable.
+  - Treating XOR as a universal gate, when only NAND and NOR can build every other gate alone.
+  - Assuming S = R = 1 on an SR flip-flop is a valid command, when it is a forbidden input and only the JK design gives it a meaning (toggle).
+  - Counting select lines as the number of inputs divided by two, when an n-to-1 multiplexer needs log2(n) select lines.
+  - Mistaking the carry of a half adder for an XOR output, when Sum is the XOR and Carry is the AND.
+  - Ignoring that K-map edges wrap around, so that groups across the left and right edges are missed and the result is not minimal.
+high_yield:
+  - Universal gates and building other gates from NAND
+  - Boolean simplification with absorption and De Morgan laws
+  - Half adder, full adder, multiplexer and decoder sizes
+  - Flip-flop truth tables, especially JK toggle
+  - Flip-flops needed for a mod-N counter
+  - Two's complement, Gray code and BCD conversions
+quiz_ids:
+  - C-sc_digital-001
+  - C-sc_digital-002
+  - C-sc_digital-003
+  - C-sc_digital-004
+  - C-sc_digital-005
+  - C-sc_digital-006
+  - C-sc_digital-007
+  - C-sc_digital-008

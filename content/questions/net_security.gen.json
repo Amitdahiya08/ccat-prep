@@ -1,0 +1,204 @@
+[
+  {
+    "id": "B-net_security-500",
+    "section": "B",
+    "topic": "net_security",
+    "difficulty": "hard",
+    "question": "In a toy RSA setup p = 3, q = 11 and public exponent e = 7. What is the private exponent d?",
+    "options": [
+      "4",
+      "3",
+      "7",
+      "17"
+    ],
+    "answer": 1,
+    "explanation": "n = 33, phi = (3-1)(11-1) = 20. d is the inverse of 7 mod 20: 7 x 3 = 21 = 1 mod 20.",
+    "high_yield": true,
+    "tags": [
+      "rsa"
+    ],
+    "source_pattern": "RSA private key computation"
+  },
+  {
+    "id": "B-net_security-501",
+    "section": "B",
+    "topic": "net_security",
+    "difficulty": "hard",
+    "question": "With RSA public key (e = 7, n = 33), what is the ciphertext of the message m = 4?",
+    "options": [
+      "17",
+      "28",
+      "16",
+      "32"
+    ],
+    "answer": 2,
+    "explanation": "c = m^e mod n = 4^7 mod 33 = 16.",
+    "high_yield": true,
+    "tags": [
+      "rsa"
+    ],
+    "source_pattern": "RSA encryption"
+  },
+  {
+    "id": "B-net_security-502",
+    "section": "B",
+    "topic": "net_security",
+    "difficulty": "hard",
+    "question": "Primes 5 and 11 are chosen for a small RSA key with e = 3. Find the decryption exponent d.",
+    "options": [
+      "28",
+      "3",
+      "13",
+      "27"
+    ],
+    "answer": 3,
+    "explanation": "n = 55, phi = (5-1)(11-1) = 40. d is the inverse of 3 mod 40: 3 x 27 = 81 = 1 mod 40.",
+    "high_yield": true,
+    "tags": [
+      "rsa"
+    ],
+    "source_pattern": "RSA private key computation"
+  },
+  {
+    "id": "B-net_security-503",
+    "section": "B",
+    "topic": "net_security",
+    "difficulty": "hard",
+    "question": "With RSA public key (e = 3, n = 55), what is the ciphertext of the message m = 9?",
+    "options": [
+      "14",
+      "15",
+      "27",
+      "28"
+    ],
+    "answer": 0,
+    "explanation": "c = m^e mod n = 9^3 mod 55 = 14.",
+    "high_yield": true,
+    "tags": [
+      "rsa"
+    ],
+    "source_pattern": "RSA encryption"
+  },
+  {
+    "id": "B-net_security-504",
+    "section": "B",
+    "topic": "net_security",
+    "difficulty": "easy",
+    "question": "Encrypt NETWORK with a Caesar cipher using a right shift of 3.",
+    "options": [
+      "RIXASVO",
+      "QHWZRUN",
+      "PGVYQTM",
+      "SJYBTWP"
+    ],
+    "answer": 1,
+    "explanation": "Shift each letter 3 places forward (wrapping after Z): NETWORK -> QHWZRUN.",
+    "high_yield": false,
+    "tags": [
+      "caesar",
+      "substitution-cipher"
+    ],
+    "source_pattern": "Caesar cipher encryption"
+  },
+  {
+    "id": "B-net_security-505",
+    "section": "B",
+    "topic": "net_security",
+    "difficulty": "easy",
+    "question": "Encrypt PACKET with a Caesar cipher using a right shift of 5.",
+    "options": [
+      "VGIQKZ",
+      "TEGOIX",
+      "UFHPJY",
+      "WHJRLA"
+    ],
+    "answer": 2,
+    "explanation": "Shift each letter 5 places forward (wrapping after Z): PACKET -> UFHPJY.",
+    "high_yield": false,
+    "tags": [
+      "caesar",
+      "substitution-cipher"
+    ],
+    "source_pattern": "Caesar cipher encryption"
+  },
+  {
+    "id": "B-net_security-506",
+    "section": "B",
+    "topic": "net_security",
+    "difficulty": "hard",
+    "question": "In Diffie-Hellman with p = 23 and g = 5, Alice's secret is 6 and Bob's secret is 15. What is the shared secret key?",
+    "options": [
+      "3",
+      "8",
+      "19",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "Alice sends A = 5^6 mod 23 = 8, Bob sends B = 5^15 mod 23 = 19. Key = B^6 mod 23 = 2 (= A^15 mod 23).",
+    "high_yield": true,
+    "tags": [
+      "diffie-hellman"
+    ],
+    "source_pattern": "Diffie-Hellman shared secret"
+  },
+  {
+    "id": "B-net_security-507",
+    "section": "B",
+    "topic": "net_security",
+    "difficulty": "hard",
+    "question": "In Diffie-Hellman with p = 13 and g = 2, Alice's secret is 5 and Bob's secret is 7. What is the shared secret key?",
+    "options": [
+      "7",
+      "8",
+      "6",
+      "11"
+    ],
+    "answer": 0,
+    "explanation": "Alice sends A = 2^5 mod 13 = 6, Bob sends B = 2^7 mod 13 = 11. Key = B^5 mod 13 = 7 (= A^7 mod 13).",
+    "high_yield": true,
+    "tags": [
+      "diffie-hellman"
+    ],
+    "source_pattern": "Diffie-Hellman shared secret"
+  },
+  {
+    "id": "B-net_security-508",
+    "section": "B",
+    "topic": "net_security",
+    "difficulty": "medium",
+    "question": "20 users want to communicate pairwise using symmetric-key cryptography. How many secret keys are needed in total?",
+    "options": [
+      "40",
+      "190",
+      "380",
+      "20"
+    ],
+    "answer": 1,
+    "explanation": "One key per pair: n(n-1)/2 = 20 x 19 / 2 = 190. Public-key cryptography would need only 40 keys.",
+    "high_yield": true,
+    "tags": [
+      "key-management"
+    ],
+    "source_pattern": "number of symmetric keys for n users"
+  },
+  {
+    "id": "B-net_security-509",
+    "section": "B",
+    "topic": "net_security",
+    "difficulty": "medium",
+    "question": "50 users want to communicate pairwise using symmetric-key cryptography. How many secret keys are needed in total?",
+    "options": [
+      "100",
+      "2450",
+      "1225",
+      "50"
+    ],
+    "answer": 2,
+    "explanation": "One key per pair: n(n-1)/2 = 50 x 49 / 2 = 1225. Public-key cryptography would need only 100 keys.",
+    "high_yield": true,
+    "tags": [
+      "key-management"
+    ],
+    "source_pattern": "number of symmetric keys for n users"
+  }
+]

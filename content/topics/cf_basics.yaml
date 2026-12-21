@@ -1,0 +1,207 @@
+id: cf_basics
+title: Computer Basics, Generations & Hardware
+section: B
+group: Computer Fundamentals
+summary: A readable chapter on how a computer is organised - the five generations, the CPU and its registers, the instruction cycle, the memory hierarchy, I/O devices, system software and translators, and storage units. It ends with the cache and address-line calculations that C-CAT likes.
+est_minutes: 52
+concepts:
+  - heading: Why this matters and how C-CAT tests it
+    body_md: |
+      The Computer Fundamentals questions in Section B are the most "recall-friendly" part of the paper. A typical item asks for a one-line fact: which technology defined the third generation, which register holds the next instruction address, which memory is volatile, what a linker does. A smaller number are short calculations: the number of address lines for a given memory, or the average access time of a cache. Because the facts are few and fixed, this topic is the cheapest source of marks in the paper, provided you learn it as a connected picture rather than as isolated lists.
+
+      The connecting idea is simple. A computer takes input, stores instructions and data in memory, processes them in the CPU, and sends results to output. Every fact in this chapter is a detail of one of those four boxes: the CPU (registers, ALU, control unit, buses), memory (the hierarchy from registers to tape), input and output devices, and the software that makes the hardware useful (operating system, translators, utilities).
+
+      After this chapter you should be able to answer a recall question in under fifteen seconds, and finish an address-line or cache question in under a minute. The best way to read is to keep one running example in mind: you type a small program, the compiler translates it, the loader places it in main memory, and the CPU fetches and executes its instructions one by one. Each section below explains one step of that story.
+
+      A last orientation: this material is also the foundation for the OS and architecture chapters. The memory hierarchy returns in virtual memory, the instruction cycle returns in pipelining, and translators return in compiler questions. Time spent here is not wasted.
+  - heading: The five generations of computers
+    body_md: |
+      Computers are grouped into generations by the main electronic technology used to build them. The idea is that each new component made machines smaller, faster, cheaper and more reliable than the one before. The exam almost always asks you to pair a generation with its technology, so the safest memory aid is the sequence of components themselves: **tube, transistor, IC, microprocessor, AI-oriented**.
+
+      The **first generation** used vacuum tubes. These machines filled rooms, generated enormous heat, failed often and were programmed in machine language. The **second generation** replaced tubes with transistors, which are small, cool and reliable; assembly language and the first high-level languages (such as early FORTRAN and COBOL) belong here. The **third generation** used integrated circuits, which put many transistors on one chip (small- and medium-scale integration); keyboards, monitors and real operating systems with multiprogramming arrived. The **fourth generation** used the microprocessor, an entire CPU on one chip (large- and very-large-scale integration); this is the generation of personal computers and graphical user interfaces. The **fifth generation** is described by aims rather than a single part: ULSI chips, parallel processing, artificial intelligence and natural-language interaction.
+
+      | Generation | Core technology | Typical software or feature |
+      |---|---|---|
+      | 1st | Vacuum tubes | Machine language, huge and hot |
+      | 2nd | Transistors | Assembly, early high-level languages |
+      | 3rd | Integrated circuits | Operating systems, keyboard and monitor |
+      | 4th | Microprocessor (LSI/VLSI) | Personal computer, GUI |
+      | 5th | ULSI, AI | Parallel processing, natural language |
+
+      The commonest slip is to assign the microprocessor to the third generation because "integrated" sounds similar. Keep the order straight: the IC is a chip with many transistors; the microprocessor is a chip with a whole CPU, which is a bigger step and therefore comes later.
+
+      A related fact: the **stored-program concept**, in which instructions are kept in memory alongside data, is credited to John von Neumann, and a machine built this way is called a von Neumann machine. Charles Babbage, who designed the Analytical Engine, is called the father of the computer in the mechanical sense.
+  - heading: Inside the CPU - ALU, control unit and registers
+    body_md: |
+      The central processing unit has three cooperating parts. The **arithmetic logic unit (ALU)** performs arithmetic (add, subtract) and logical (AND, OR, compare) operations. The **control unit (CU)** does not compute anything; it reads each instruction, decides what must happen, and sends timed signals to the other parts so that it does. The **registers** are a handful of very small, very fast storage cells inside the CPU that hold the values currently being worked on.
+
+      A good analogy is a kitchen. The ALU is the chef's hands and tools, the control unit is the chef reading the recipe and deciding the next step, and the registers are the chopping board where the ingredients being used right now sit. The cupboard that stores everything else is main memory.
+
+      The registers you must know by name have very specific jobs. The **program counter (PC)** holds the address of the *next* instruction to be fetched. The **instruction register (IR)** holds the instruction *currently* being decoded and executed. The **memory address register (MAR)** holds the address of the memory location about to be read or written. The **memory data register (MDR)**, also called the memory buffer register (MBR), holds the data that has just been read or is about to be written. The **accumulator (ACC)** holds intermediate arithmetic results.
+
+      The easiest way to keep MAR and MDR apart is to remember that the address register holds *where* and the data register holds *what*. Candidates lose marks by swapping them, because both sit between the CPU and memory.
+
+      The CPU is connected to memory and I/O through three groups of wires called buses. The **address bus** carries the address from the CPU to memory and is one-way (unidirectional). The **data bus** carries data both ways and so is bidirectional. The **control bus** carries signals such as read, write and interrupt. The width of the address bus decides how much memory can be addressed; the width of the data bus decides how many bits move at a time.
+  - heading: The instruction cycle
+    body_md: |
+      A running program is nothing more than the CPU repeating one loop, billions of times a second: **fetch, decode, execute**. Understanding the loop makes the register roles obvious.
+
+      In the **fetch** phase the CPU copies the PC into the MAR, the memory returns the instruction into the MDR, the instruction is moved to the IR, and the PC is incremented so that it points to the next instruction. In the **decode** phase the control unit examines the opcode in the IR and works out which operation is required and where the operands are. In the **execute** phase the ALU or the memory system performs the operation, and any result is written to a register or to memory. Then the loop begins again with the new PC.
+
+      ```
+        +-----> FETCH  (PC -> MAR, memory -> MDR -> IR, PC + 1)
+        |          |
+        |          v
+        |       DECODE (control unit reads opcode in IR)
+        |          |
+        |          v
+        +------ EXECUTE (ALU / memory / I/O does the work)
+      ```
+
+      The exam asks two things about this loop. One is the plain order: fetch, decode, execute (never "decode, fetch"). The other is which register changes when: the PC always moves to the next instruction after the fetch, unless the executed instruction is a jump or a call, in which case the execute phase overwrites the PC with a target address. That is precisely how loops and function calls work at the hardware level.
+
+      A word on speed. The **clock speed** is the number of clock pulses per second, measured in hertz (GHz for modern machines); one cycle at 2 GHz lasts 0.5 ns. **MIPS** (million instructions per second) measures how many instructions are executed per second. Two machines with the same clock speed can have different MIPS, because instructions take different numbers of cycles.
+  - heading: Memory and the memory hierarchy
+    body_md: |
+      We want memory that is fast, large and cheap, but physics gives us only two out of three at a time. The solution is a **hierarchy**: a small amount of very fast memory near the CPU, backed by larger and slower levels further away. If the program mostly finds what it needs in the fast levels, the system behaves as if all memory were fast. That works because programs show *locality*: they reuse the same data and nearby data again and again.
+
+      From the fastest to the slowest the levels are: **registers**, **cache memory** (SRAM), **main memory** (DRAM), **secondary storage** (SSD and hard disk), and **tertiary storage** (tape and optical media). As you go down, capacity grows, cost per bit falls, and access time rises.
+
+      ```
+      Fast, small, costly       Registers      (inside the CPU)
+              |                 Cache (SRAM)   (L1, L2, L3)
+              |                 Main memory    (DRAM, the "RAM")
+              v                 SSD / HDD      (secondary storage)
+      Slow, large, cheap        Tape / optical (tertiary, archival)
+      ```
+
+      Two cell technologies matter. **SRAM** (static RAM) stores a bit in a flip-flop, is fast and expensive, and is used for cache. **DRAM** (dynamic RAM) stores a bit as charge in a tiny capacitor, which leaks, so it must be **refreshed** periodically; it is cheaper and denser and is used for main memory.
+
+      Next comes the volatility question. Volatile memory loses its contents when power is off: registers, cache and RAM. Non-volatile memory keeps them: ROM, flash, SSD, hard disk and tape. The ROM family is worth knowing: **ROM** is fixed at manufacture; **PROM** can be programmed once; **EPROM** is erased with ultraviolet light and reprogrammed; **EEPROM** is erased electrically. The start-up firmware (BIOS) lives in ROM or flash so that the machine can boot. The word "memory" in "read-only memory" does not make it volatile; this is a trap that appears regularly.
+
+      Finally, **virtual memory** is a technique by which part of the disk is used as an extension of RAM, so that programs larger than physical memory can run. It belongs to the operating system chapter, but the idea fits the hierarchy: the disk acts as the slower level behind main memory.
+  - heading: Cache performance and address-line calculations
+    body_md: |
+      Two small calculations appear again and again, and both reduce to a single formula each.
+
+      **Effective (average) access time with a cache.** If a fraction *h* of accesses hit the cache (taking time *Tc*) and the remaining fraction *(1 - h)* go to main memory (taking time *Tm*), then the average time per access is the weighted average:
+
+      EAT = h x Tc + (1 - h) x Tm
+
+      With a cache of 10 ns, memory of 100 ns and a hit ratio of 0.9, EAT = 0.9 x 10 + 0.1 x 100 = 9 + 10 = **19 ns**. Notice how close that is to the cache time: even a modest hit ratio brings the average down sharply, which is the entire point of a cache.
+
+      Some questions state that on a miss the cache is searched *first* and then memory is read, so a miss costs both times. Then the miss term is (1 - h) x (Tc + Tm). With a cache of 5 ns, memory of 100 ns and h = 0.9, EAT = 0.9 x 5 + 0.1 x 105 = 4.5 + 10.5 = **15 ns**. The only danger is applying the wrong version; read the wording about what a miss costs before you write anything.
+
+      **Address lines.** A memory with N locations needs log2(N) address lines, since each line carries one bit of the address and k bits can name 2^k locations. If the memory is byte-addressable, N is the number of bytes. For 64 KB, N = 64 x 1024 = 65,536 = 2^16, so 16 lines. For 4 GB, N = 2^32 and 32 lines are needed. Going the other way, 12 address lines give 2^12 = 4,096 locations, and if each location is a 16-bit (2-byte) word, the capacity is 4,096 x 2 = 8,192 bytes = 8 KB.
+
+      The safe procedure is: convert everything to bytes, write the number as a power of two, and read off the exponent. Do not try to "divide" lines by powers of ten; the power-of-two convention is the exam's convention.
+  - heading: Secondary storage and input-output devices
+    body_md: |
+      Secondary storage is where programs and data live permanently. The **hard disk** stores data magnetically on spinning platters and is cheap per byte but slow because a read-write head must physically move. The **SSD** uses flash memory with no moving parts and is far faster. **Optical discs** (CD, DVD, Blu-ray) are read by a laser; **magnetic tape** is sequential and is used for backups and archives. A **pen drive** is a portable flash device.
+
+      Input devices carry data *into* the computer. The ones that appear in the paper are the keyboard, mouse, trackball, joystick, light pen, scanner, microphone, webcam and touch pad. A group of special-purpose readers is asked about frequently, so learn what each reads: **OMR** (optical mark recognition) reads pencil marks, such as the bubbles on an answer sheet; **OCR** (optical character recognition) reads printed characters; **MICR** (magnetic ink character recognition) reads the magnetic-ink characters printed on bank cheques; a **barcode reader** reads the bars on products.
+
+      Output devices present results. The monitor, printer, plotter and speaker are the ones to know. For printers, the **dot matrix** printer is impact-based and can print multiple carbon copies; the **inkjet** sprays ink; the **laser** printer uses a laser and toner and is fast and quiet. A **plotter** draws large drawings and engineering plans with pens. A **touch screen** is both an input and an output device, which is the standard answer to "which of the following is both".
+
+      Resolution matters for displays: a monitor is described by pixels (for example 1920 x 1080). Printers are rated in dots per inch (DPI). The relationship to remember is that more pixels or dots mean a sharper picture.
+  - heading: Software - system, application, and the translators
+    body_md: |
+      Software is divided into two broad families. **System software** manages and supports the hardware and other software: the operating system, device drivers, translators (compilers, interpreters, assemblers), linkers, loaders and utility programs such as antivirus and disk defragmenters. **Application software** performs a task for the user: a word processor, a spreadsheet, a web browser, a game. A quick test is to ask whether the program serves the machine or the user.
+
+      Firmware is a special case: software stored permanently in non-volatile hardware, such as the BIOS in a ROM chip. It sits between hardware and software.
+
+      The language ladder matters for translators. **Machine language** (binary) is the only level the CPU executes directly. **Assembly language** uses mnemonics such as ADD and MOV and needs an assembler. **High-level languages** (C, Java, Python) are closer to human thought and need a compiler or an interpreter.
+
+      The translators have precise definitions that exam setters like to confuse. A **compiler** translates the whole high-level program to machine code (an object file) *before* execution and reports all errors afterwards; the compiled program then runs fast and independently. An **interpreter** translates and runs the program line by line, with no separate object file; it stops at the first error but makes debugging easy. An **assembler** translates assembly language, not a high-level language, into machine code.
+
+      Two more system programs complete the toolchain. A **linker** combines several object modules and library routines into one executable file. A **loader** places that executable into main memory and starts it. The full journey of a C program is therefore: source, compiler, object module, linker, executable, loader, running process. Operating systems such as Windows, Linux, macOS and Android are system software; MS Word and Chrome are not.
+  - heading: Units of storage and how to convert them
+    body_md: |
+      The smallest unit is the **bit**, a single 0 or 1. Four bits make a **nibble** and eight bits make a **byte**, which is usually one character. In computing, the large units follow powers of two in the exam convention: 1 KB = 1024 bytes, 1 MB = 1024 KB, 1 GB = 1024 MB and 1 TB = 1024 GB. So 1 TB equals 1024 GB, and 1 GB equals 2^30 bytes.
+
+      | Unit | In smaller units | In bytes |
+      |---|---|---|
+      | Nibble | 4 bits | 0.5 |
+      | Byte | 8 bits | 1 |
+      | KB | 1024 bytes | 2^10 |
+      | MB | 1024 KB | 2^20 |
+      | GB | 1024 MB | 2^30 |
+      | TB | 1024 GB | 2^40 |
+
+      Storage questions are about careful unit handling. Converting from a larger unit to a smaller one multiplies by 1024 for each step down; converting upward divides. A 2 MB file is 2 x 1024 KB = 2048 KB. Speed units are different: network speeds are quoted in bits per second, so a download calculation needs the file in bits (multiply bytes by 8) before dividing by the speed. That small trap belongs to the Office and Internet chapter, but note it here because it is the same units issue.
+
+      Do not confuse bits with bytes in the case of letters: a lowercase *b* is bits and an uppercase *B* is bytes. A 100 Mbps link moves at most 12.5 MB per second.
+  - heading: Question patterns and how to attack each
+    body_md: |
+      Most items in this topic fall into four patterns.
+
+      **Pairing questions** ("which technology defines generation 3", "which device reads cheques"). These are direct recall. Eliminate by the sequence: tube, transistor, IC, microprocessor. For readers, map OMR to marks, OCR to printed text, MICR to cheques, barcode to bars.
+
+      **Ordering questions** ("arrange in decreasing order of speed", "which is the fastest"). Put registers first, disk last, and slot cache and RAM between. If tape or optical appears, it goes after the hard disk.
+
+      **Classification questions** ("which is NOT system software", "which is volatile", "which is an output device"). Take each option and ask the one defining question: does it serve the machine, does it lose data without power, does it show results? A single mismatch decides.
+
+      **Small calculations** (address lines, capacity, effective access time). Convert to bytes, take the power of two, and apply the weighted average. For cache problems, underline the phrase that tells you what a miss costs.
+
+      Quick elimination tricks that are really valid: an answer containing the word "assembler" is wrong for any question on translating a high-level language; "unidirectional" belongs to the address bus; the "program counter" is about the next instruction, never about data; and "refresh" belongs to DRAM, never to SRAM or ROM.
+
+      If you remember only five things: tube, transistor, IC, microprocessor in that order; PC holds the next instruction address, MAR holds an address, MDR holds data; speed falls and capacity rises from registers to tape; a compiler translates all at once and an interpreter line by line; and address lines are log2 of the number of locations.
+formulas:
+  - name: Effective access time (cache, parallel memory start)
+    formula: EAT = h x Tcache + (1 - h) x Tmem
+    note: Use when a miss costs only the memory time; check the wording.
+  - name: Effective access time (miss pays both)
+    formula: EAT = h x Tcache + (1 - h) x (Tcache + Tmem)
+    note: Use when the cache is searched first and memory is read after a miss.
+  - name: Address lines
+    formula: lines = log2(number of locations)
+    note: Memory size in bytes = 2^lines x word size in bytes.
+  - name: Storage units
+    formula: 1 nibble = 4 bits, 1 byte = 8 bits, 1 KB = 1024 B, 1 MB = 1024 KB, 1 GB = 1024 MB, 1 TB = 1024 GB
+    note: Exam convention is powers of two.
+  - name: Clock period
+    formula: period = 1 / frequency
+    note: 2 GHz gives 0.5 ns per cycle.
+shortcuts:
+  - Generation question? Map tube, transistor, IC, microprocessor to 1, 2, 3, 4 in that order.
+  - For "fastest to slowest" lists, put registers first and disk last, then slot cache and RAM between.
+  - Convert to bytes first, then take the log2 for address lines.
+  - For "which is NOT" system software, look for the option that a user would open to do their own work (word processor, game, browser).
+  - If a cache question gives no hint about a miss, use the simple weighted average and state it.
+worked_examples:
+  - problem: How many address lines does a 64 KB byte-addressable memory need?
+    solution_md: |
+      Convert to bytes: 64 KB = 64 x 1024 = 65,536 bytes. Express as a power of two: 65,536 = 2^16. The number of lines is the exponent, so **16** address lines are needed.
+  - problem: A cache has access time 10 ns and main memory 100 ns. The hit ratio is 90% and a miss costs only the memory time. Find the average access time.
+    solution_md: |
+      EAT = 0.9 x 10 + 0.1 x 100 = 9 + 10 = **19 ns**. Compare with the cache time (10 ns) and memory time (100 ns): 19 lies between them and close to the cache time, which is what a high hit ratio should produce.
+  - problem: Cache hit time 5 ns, memory 100 ns, hit ratio 0.9, and on a miss the cache is checked first and then memory is read. Find the average access time.
+    solution_md: |
+      A miss costs 5 + 100 = 105 ns. EAT = 0.9 x 5 + 0.1 x 105 = 4.5 + 10.5 = **15 ns**. Had you used the simple formula, you would have got 0.9 x 5 + 0.1 x 100 = 14.5 ns, which is the tempting wrong option.
+  - problem: A memory has 12 address lines and a 16-bit word. What is its capacity in KB?
+    solution_md: |
+      Locations = 2^12 = 4,096. Each location holds 16 bits = 2 bytes, so total bytes = 4,096 x 2 = 8,192. In KB: 8,192 / 1,024 = **8 KB**.
+  - problem: Arrange these in decreasing order of access speed - hard disk, cache, registers, RAM.
+    solution_md: |
+      Follow the hierarchy from the CPU outward. Registers sit inside the CPU and are fastest; cache (SRAM) is next; RAM (DRAM) is slower; the hard disk with its moving parts is slowest. The order is **registers, cache, RAM, hard disk**.
+  - problem: A processor runs at 2.5 GHz. How long does one clock cycle last?
+    solution_md: |
+      Period = 1 / frequency = 1 / (2.5 x 10^9) s = 0.4 x 10^-9 s = **0.4 ns**.
+traps:
+  - Assigning the microprocessor to the third generation, when integrated circuits are third and the microprocessor, a whole CPU on one chip, is fourth.
+  - Calling the assembler a translator for high-level languages, when it translates assembly language only and compilers and interpreters handle high-level code.
+  - Mixing up MAR and MDR, when the address register holds where to access and the data register holds the data being moved.
+  - Assuming ROM is volatile because it is called memory, when ROM, flash and disks keep their contents without power.
+  - Treating the address bus as bidirectional, when it carries addresses only from the CPU to memory and only the data bus works both ways.
+  - Using the simple cache formula when the question says a miss pays for the cache lookup and then the memory read, which needs the (Tc + Tm) term.
+  - Forgetting to convert KB or MB to bytes before taking log2, which gives an exponent that is off by 10 or 20.
+  - Saying that a compiler runs the program line by line, when that is the interpreter's behaviour and the compiler translates the whole program first.
+  - Naming the hard disk as primary memory, when primary memory means RAM and ROM and the disk is secondary storage.
+high_yield:
+  - Generation to technology mapping
+  - Memory hierarchy ordering and which memories are volatile
+  - Compiler versus interpreter versus assembler versus linker versus loader
+  - Registers PC, IR, MAR, MDR and the instruction cycle order
+  - Cache effective access time and address-line calculations
+  - Input device identification (OMR, OCR, MICR, barcode) and storage unit conversions
+quiz_ids: [B-cf_basics-001, B-cf_basics-002, B-cf_basics-005, B-cf_basics-006, B-cf_basics-009, B-cf_basics-011, B-cf_basics-021, B-cf_basics-022, B-cf_basics-025, B-cf_basics-027]

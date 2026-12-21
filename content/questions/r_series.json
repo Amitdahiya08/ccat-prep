@@ -1,0 +1,246 @@
+[
+  {
+    "id": "A-r_series-001",
+    "section": "A",
+    "topic": "r_series",
+    "difficulty": "easy",
+    "question": "Find the next term: B, E, H, K, ?",
+    "options": [
+      "M",
+      "O",
+      "N",
+      "P"
+    ],
+    "answer": 2,
+    "explanation": "Positions 2, 5, 8, 11 rise by 3 each time. Next position is 14, which is N. M or O come from slipping a step.",
+    "high_yield": true,
+    "tags": [
+      "letter-series"
+    ],
+    "source_pattern": "letter series with constant step"
+  },
+  {
+    "id": "A-r_series-002",
+    "section": "A",
+    "topic": "r_series",
+    "difficulty": "medium",
+    "question": "Find the next term: Z, X, U, Q, ?",
+    "options": [
+      "L",
+      "K",
+      "M",
+      "N"
+    ],
+    "answer": 0,
+    "explanation": "Positions 26, 24, 21, 17 fall by 2, 3, 4, so the next fall is 5: 17-5=12, which is L.",
+    "high_yield": true,
+    "tags": [
+      "letter-series",
+      "decreasing-gap"
+    ],
+    "source_pattern": "letter series with growing gaps"
+  },
+  {
+    "id": "A-r_series-003",
+    "section": "A",
+    "topic": "r_series",
+    "difficulty": "easy",
+    "question": "Find the next term: AZ, BY, CX, DW, ?",
+    "options": [
+      "EU",
+      "FV",
+      "EW",
+      "EV"
+    ],
+    "answer": 3,
+    "explanation": "First letters run A, B, C, D, E forward; second letters run Z, Y, X, W, V backward. The next group is EV.",
+    "high_yield": true,
+    "tags": [
+      "opposite-letter",
+      "pair-series"
+    ],
+    "source_pattern": "forward-backward letter pairs"
+  },
+  {
+    "id": "A-r_series-004",
+    "section": "A",
+    "topic": "r_series",
+    "difficulty": "easy",
+    "question": "What comes next? 2, 6, 12, 20, 30, ?",
+    "options": [
+      "40",
+      "42",
+      "44",
+      "48"
+    ],
+    "answer": 1,
+    "explanation": "Terms are 1x2, 2x3, 3x4, 4x5, 5x6, so the next is 6x7=42. Differences 4, 6, 8, 10, 12 also give 30+12=42.",
+    "high_yield": true,
+    "tags": [
+      "number-series"
+    ],
+    "source_pattern": "product of consecutive numbers"
+  },
+  {
+    "id": "A-r_series-005",
+    "section": "A",
+    "topic": "r_series",
+    "difficulty": "medium",
+    "question": "Find the next group: ACE, FHJ, KMO, ?",
+    "options": [
+      "PQR",
+      "QSU",
+      "PRT",
+      "PRS"
+    ],
+    "answer": 2,
+    "explanation": "Each group skips one letter (A C E). The next group starts with the letter after the previous group's last letter: E then F, J then K, O then P. So P, R, T.",
+    "high_yield": false,
+    "tags": [
+      "group-series"
+    ]
+  },
+  {
+    "id": "A-r_series-006",
+    "section": "A",
+    "topic": "r_series",
+    "difficulty": "medium",
+    "question": "Find the next term: J, K, M, P, T, ?",
+    "options": [
+      "Y",
+      "X",
+      "Z",
+      "W"
+    ],
+    "answer": 0,
+    "explanation": "Positions 10, 11, 13, 16, 20 differ by 1, 2, 3, 4, so the next difference is 5: 20+5=25, which is Y.",
+    "high_yield": true,
+    "tags": [
+      "letter-series",
+      "increasing-step"
+    ],
+    "source_pattern": "letter series with growing gaps"
+  },
+  {
+    "id": "A-r_series-007",
+    "section": "A",
+    "topic": "r_series",
+    "difficulty": "medium",
+    "question": "Find the next term: A, C, F, J, O, ?",
+    "options": [
+      "T",
+      "V",
+      "S",
+      "U"
+    ],
+    "answer": 3,
+    "explanation": "Positions 1, 3, 6, 10, 15 are triangular numbers; the next is 21, which is U. Differences 2, 3, 4, 5, then 6.",
+    "high_yield": true,
+    "tags": [
+      "letter-series",
+      "triangular"
+    ],
+    "source_pattern": "letter series with growing gaps"
+  },
+  {
+    "id": "A-r_series-008",
+    "section": "A",
+    "topic": "r_series",
+    "difficulty": "medium",
+    "question": "Find the missing term: B, D, G, __, P",
+    "options": [
+      "J",
+      "K",
+      "L",
+      "M"
+    ],
+    "answer": 1,
+    "explanation": "Positions 2, 4, 7, ?, 16. Differences 2, 3, 4, 5 give 7+4=11 (K) and 11+5=16 (P), which matches.",
+    "high_yield": false,
+    "tags": [
+      "letter-series",
+      "missing-term"
+    ]
+  },
+  {
+    "id": "A-r_series-009",
+    "section": "A",
+    "topic": "r_series",
+    "difficulty": "easy",
+    "question": "Find the next term: 1A, 3C, 5E, 7G, ?",
+    "options": [
+      "8H",
+      "9H",
+      "9I",
+      "10I"
+    ],
+    "answer": 2,
+    "explanation": "Numbers are consecutive odd numbers (1, 3, 5, 7, 9) and the letters are every second letter (A, C, E, G, I). Next is 9I.",
+    "high_yield": true,
+    "tags": [
+      "alphanumeric-series"
+    ],
+    "source_pattern": "alphanumeric series"
+  },
+  {
+    "id": "A-r_series-010",
+    "section": "A",
+    "topic": "r_series",
+    "difficulty": "medium",
+    "question": "Find the missing group: ZA, YB, XC, __, VE",
+    "options": [
+      "WD",
+      "WE",
+      "VD",
+      "XD"
+    ],
+    "answer": 0,
+    "explanation": "First letters go Z, Y, X, W, V (backwards); second letters go A, B, C, D, E (forwards). The missing group is WD.",
+    "high_yield": false,
+    "tags": [
+      "pair-series",
+      "missing-term"
+    ]
+  },
+  {
+    "id": "A-r_series-011",
+    "section": "A",
+    "topic": "r_series",
+    "difficulty": "medium",
+    "question": "In the sequence K E T K O L K A P K R K U, how many K's are immediately followed by a vowel?",
+    "options": [
+      "3",
+      "5",
+      "2",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "Check each K: K-E (vowel), K-O (vowel), K-A (vowel), K-R (not a vowel), K-U (vowel). That makes 4.",
+    "high_yield": true,
+    "tags": [
+      "counting-in-series"
+    ],
+    "source_pattern": "counting letters followed by a vowel"
+  },
+  {
+    "id": "A-r_series-012",
+    "section": "A",
+    "topic": "r_series",
+    "difficulty": "hard",
+    "question": "Find the next term: A, D, I, P, ?",
+    "options": [
+      "X",
+      "Y",
+      "Z",
+      "W"
+    ],
+    "answer": 1,
+    "explanation": "Positions 1, 4, 9, 16 are the squares 1^2, 2^2, 3^2, 4^2. The next square is 5^2=25, which is Y (Z would be 26).",
+    "high_yield": true,
+    "tags": [
+      "letter-series",
+      "squares"
+    ],
+    "source_pattern": "letter series on squares"
+  }
+]

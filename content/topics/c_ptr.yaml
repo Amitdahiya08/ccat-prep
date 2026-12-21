@@ -1,0 +1,198 @@
+id: c_ptr
+title: Pointers & Dynamic Memory
+section: B
+group: C Programming
+summary: 'A reading chapter that builds pointers from the idea of a house address: what a pointer holds, how * and & undo each other, how pointer arithmetic scales by element size, why arrays and pointers are close cousins but not twins, pointer-to-pointer, const placement, and the malloc/calloc/realloc/free lifecycle. It ends with the classic *p++ family and string-copy idioms that exam setters love.'
+est_minutes: 62
+concepts:
+- heading: Why this chapter matters and how C-CAT tests it
+  body_md: |
+    Pointers have a reputation for being hard, and the reputation comes from the notation, not the idea. The idea is small: a pointer is a variable that holds the address of another variable. Everything else, arithmetic on pointers, arrays decaying to pointers, pointers to pointers, `malloc`, is a consequence of that one sentence plus the fact that C knows the type of the thing the pointer points at.
+
+    In a C-CAT style paper the pointer questions are among the most predictable. You will see a small program with a pointer walking over an array and printing something; a combination of `*`, `++` and parentheses such as `*p++`, `(*p)++` and `*++p`; a `sizeof` that contrasts an array with a pointer to it; a pointer to a pointer assigned through a function; a `const` declaration with the question "which line is illegal?"; and a short `malloc`/`calloc`/`realloc` program or a conceptual question on what `free` does. There is nothing here you cannot trace on paper once you draw boxes and arrows.
+
+    After reading, you should be able to draw a memory picture for any such program, explain the difference between `const int *p` and `int *const p`, predict the effect of each of the three `++` forms on a pointer, and describe what happens at run time when memory is allocated, resized and freed. We assume a 64-bit gcc: a pointer is 8 bytes, `int` is 4, `char` is 1, `double` is 8.
+- heading: 'What a pointer is: addresses, & and *'
+  body_md: |
+    Every variable lives somewhere in memory, and every byte of memory has a number, its **address**, just as every house on a street has a number. A variable named `x` is a convenient name for the box at some address; a **pointer** is a second box whose contents are an address. Declaring `int *p;` says "p can hold the address of an int". The star in the declaration is part of the type; it does not yet do anything.
+
+    Two operators connect the worlds. The **address-of** operator `&` applied to a variable gives its address: `p = &x;` stores the address of `x` in `p`. The **dereference** (indirection) operator `*` applied to a pointer follows the address and reaches the object itself: `*p` means "the int that p points to". They are inverses: `*&x` is `x`, and `&*p` is `p`. Because `*p` is the actual object, you can read it (`y = *p;`) or write it (`*p = 5;`), and the original `x` changes.
+
+    ```
+    int x = 10;      address 1000:  [ 10 ]  <- x
+    int *p = &x;     address 1008:  [1000]  <- p   (p points to x)
+
+    *p += 5;         follows 1000, so x becomes 15
+    ```
+
+    In my test, `*p += 5` followed by `**q += 1` (with `q` a pointer to `p`, discussed later) took x from 10 to 16, and `x`, `*p` and `**q` all printed 16.
+
+    The size of a pointer does not depend on what it points to: on a 64-bit machine `sizeof(int *)`, `sizeof(char *)` and `sizeof(double *)` are all 8, whereas `sizeof(*p)` is the size of the target, so for `int *p` it is 4 and for `char *c` it is 1. A question that prints `sizeof(d), sizeof(*d), sizeof(c), sizeof(*c)` for `double *d; char *c;` expects `8 8 8 1`.
+
+    A pointer that points to nothing valid is dangerous. An **uninitialised** pointer holds garbage, so dereferencing it is undefined behaviour. A **null pointer** (`NULL`, address 0) is the agreed value for "points nowhere"; dereferencing it crashes with a segmentation fault on typical systems, which is why `int *p = NULL; *p = 5;` compiles but fails when run. Always test a pointer against NULL before using the result of an allocation or search function.
+- heading: Pointer arithmetic
+  body_md: |
+    You may add an integer to a pointer, subtract an integer from it, and subtract two pointers of the same array. The rule that makes it all work is **scaling**: `p + n` does not add n bytes; it moves n *elements*, so the address changes by `n * sizeof(*p)`. For an `int *`, `p + 1` is 4 bytes further on, and for a `char *` it is 1 byte further. This is the same scaling that turns `a[i]` into `*(a + i)`.
+
+    Take `int a[] = {10, 20, 30, 40, 50}; int *p = a; p += 2;`. Now `*p` is 30, `*(p - 1)` is 20 and `p[1]` is 40, since `p[1]` means `*(p + 1)`. A negative subscript is therefore legal as long as it stays inside the array: with `ptr = v + 3`, `ptr[-1]` is the element before. The distance between two pointers is also scaled: if `e` is `&a[4]` and `p` is `&a[2]`, then `e - p` is 2 (elements), not 8 (bytes). The type of the difference is `ptrdiff_t`, printed with `%ld` after a cast to long. The byte distance is only seen by casting to `char *` first: in my run, `(char *)(p + 1) - (char *)p` was 4 for an int pointer and 1 for a char pointer.
+
+    The valid operations are few. You can compare two pointers into the same array (`p < q`), and you can subtract them. You **cannot** add two pointers, multiply or divide a pointer, and you should not step more than one past the end of an array. Moving a pointer outside the array is undefined behaviour even if you never dereference it.
+
+    A quick memory aid: pointer arithmetic is "array indexing without the brackets". If you convert every `*(p + k)` into `p[k]` and every `p++` into "now index 0 is the old index 1", the traces become routine.
+- heading: 'The three faces of ++: *p++, (*p)++ and *++p'
+  body_md: |
+    Because `++` and `*` are both unary, and the postfix `++` binds tighter than `*`, three similar-looking expressions mean quite different things. This is the single most common pointer pattern in output questions, so it deserves a careful treatment.
+
+    `*p++` parses as `*(p++)`. The postfix increment yields the old pointer value, so the expression reads the element that `p` pointed to *before*, and then `p` moves to the next element. The value read is the old element; the object changed is the pointer.
+
+    `(*p)++` has parentheses that force the dereference first. It reads the element that `p` points at, uses that value, and then increments **the element**, not the pointer. The pointer stays where it is. `*++p` parses as `*(++p)`: the pointer moves first and then the new element is read. Finally `++*p` (prefix on the dereferenced object) increments the element first and then yields its new value.
+
+    I traced these on `int a[] = {5, 6, 7, 8}; int *p = a;` with a table, one statement at a time:
+
+    | Statement | Value obtained | State afterwards |
+    |---|---|---|
+    | `x = *p++;` | 5 (old element) | p at `a[1]`, array unchanged |
+    | `y = (*p)++;` | 6 | `a[1]` becomes 7, p still at `a[1]` |
+    | `z = *++p;` | 7 | p moves to `a[2]` |
+    | `w = ++*p;` | 8 | `a[2]` becomes 8, p still at `a[2]` |
+
+    The program printed `5 6 | 6 7 | 7 7 | 8 8` (each pair being the value obtained and the next relevant value), matching each row. The recipe when you meet one of these: write down which object each `++` is attached to (pointer or element), then decide whether the value is taken before or after the increment (postfix before, prefix after). Never combine two such operations on the same pointer inside one expression, because the order of evaluation is then unspecified.
+- heading: Arrays versus pointers
+  body_md: |
+    An array and a pointer are often interchangeable in expressions, because in most places an array name **decays** into a pointer to its first element. That is why `p = a;` works without an ampersand, and why `a[i]` and `p[i]` give the same value. But they are different objects. An array is the block of storage itself; a pointer is a separate variable that holds an address. Three differences show up in exams.
+
+    First, **sizeof**. For `int a[5]; int *p = a;` the expression `sizeof(a)` is 20 (the whole array) and `sizeof(p)` is 8 (just the pointer). Second, **assignment**: a pointer can be reassigned (`p++`, `p = other`), while an array name cannot (`a++` or `a = b` is a compile error, since the array name is not a modifiable lvalue). Third, **address-of**: `&a` is a pointer to the *whole array*, of type `int (*)[5]`, while `&p` is a pointer to a pointer. This leads to the popular pair `a + 1` versus `&a + 1`. The value `a + 1` is one *element* further (4 bytes for ints), whereas `&a + 1` is one whole *array* further (20 bytes). My program measured exactly `4 20`.
+
+    The same distinction explains the string declarations of the previous chapter. `char s[] = "abc"` is an array that you own and may modify, while `char *p = "abc"` is a pointer to a literal that you must not modify.
+
+    When an array is passed to a function it decays to a pointer, so the callee sees only the address. This is why `sizeof` on the parameter is 8, and why the callee can write into the caller's array. It also explains the equivalence of the declarations `void f(int a[])`, `void f(int a[5])` and `void f(int *a)`: in a parameter list all three mean the pointer form.
+- heading: Pointers and functions, pointer to pointer
+  body_md: |
+    A function receives copies of its arguments, so a pointer parameter is a **copy** of the caller's pointer. Writing through it (`*p = 100`) changes the caller's target, because both copies hold the same address. But changing the pointer parameter itself, `p++`, changes only the local copy. In my test, a function `mv(int *p) { p++; *p = 100; }` called with `r` pointing at `a[0]` wrote 100 into `a[1]`, yet in the caller `r` still pointed at `a[0]`, with `r - a` equal to 0.
+
+    To let a function change the *caller's pointer*, pass the address of the pointer, a **pointer to pointer**, declared with two stars. In `void mv2(int **p) { (*p)++; }` the call `mv2(&r)` moves the caller's `r` by one element, and afterwards `r - a` was 1. The same trick lets a function allocate memory for the caller: `void alloc(int **pp) { *pp = malloc(sizeof(int)); **pp = 42; }` called as `alloc(&q)` leaves `q` pointing at a heap int that holds 42.
+
+    ```
+    int x = 5;  int *p = &x;  int **q = &p;
+
+     q          p          x
+    [&p] ---> [&x] ---> [ 5 ]
+    **q  is  *p  is  x
+    ```
+
+    Reading the chain is mechanical. One star removes one level of indirection: `q` is the address of `p`, `*q` is `p` (the address of `x`), `**q` is `x`. So with `x = 3`, the expression `**q * *p + 1` is `3 * 3 + 1 = 10`: the two stars in the middle are a multiplication followed by a dereference, which a space makes easy to read.
+
+    Arrays of pointers combine with strings. With `char *n[] = {"Ann", "Bob", "Cy"};` the expression `**n` is `'A'`, `*(*(n + 2) + 1)` is `'y'`, and `*(n + 1) + 1` is the string `"ob"`, since `*(n + 1)` is `"Bob"` and adding 1 moves past `B`. The array `n` holds three 8-byte pointers, so `sizeof(n)` is 24.
+- heading: Pointers into 2D arrays and void pointers
+  body_md: |
+    For `int a[2][3]`, the name `a` decays to a pointer to the first *row*, a pointer to an array of three ints, written `int (*pr)[3] = a;`. The parentheses are essential: `int *pr[3]` would be an array of three pointers. Adding 1 to `pr` skips a whole row of 3 ints (12 bytes), so `pr[1][1]` is `a[1][1]` and `sizeof(*pr)` is 12. In my run, `pr[1][1]` gave 5, `(*(pr + 1))[2]` gave 6 and `sizeof(*pr)` gave 12. Since the elements are contiguous, `int *fl = &a[0][0];` lets you walk the data as a flat list: `*(fl + 4)` is the fifth element, 5.
+
+    A **void pointer**, `void *`, can hold the address of any object type but has no known element size, so you cannot dereference it or do arithmetic on it without first casting to a real pointer type. That is the function of the cast in `*(char *)v`. On a little-endian machine such as x86-64, the lowest-addressed byte of an int is its least significant byte, so reading the first byte of the integer 65 through a `char *` gives 65, the character `'A'`. For `int x = 0x41424344;` the first byte is 0x44 (`'D'`) and the last byte (offset 3) is 0x41 (`'A'`), which the program showed.
+
+    The functions `malloc`, `calloc` and `realloc` return `void *`, and in C you do not need a cast when assigning the result to a typed pointer. In C++ the cast is mandatory, a contrast that appears in OOP questions.
+- heading: const and pointers
+  body_md: |
+    Two different things can be constant: the data that is pointed to, and the pointer itself. The placement of `const` relative to the star decides which. Read the declaration from the name outward, right to left.
+
+    `const int *a` (or `int const *a`) reads "a is a pointer to a constant int". The data cannot be changed through `a`, so `*a = 5;` is illegal, but `a` may be pointed somewhere else, `a = &y;`. `int *const b` reads "b is a constant pointer to an int". The pointer is fixed, so `b = &y;` is illegal, but the data can be changed, `*b = 5;` is fine. `const int *const c` makes both fixed.
+
+    A good one-line memory: **const to the left of the star protects the data; const to the right of the star protects the pointer.** In my test I made `a = &y;` and `*b = 5;`, both legal, and the program ran. The exam question "which of the following statements is illegal?" therefore has the answer `*a = 5;` for `const int *a` and `b = &y;` for `int *const b`.
+
+    Beyond this, `const` on a function parameter such as `const char *s` is a promise by the function not to modify the text, and it allows passing string literals without warnings. It is common in library signatures (`strlen(const char *)`).
+- heading: 'Dynamic memory: malloc, calloc, realloc and free'
+  body_md: |
+    Local variables vanish when their function returns, and their size must be known when the program is compiled. When you need memory whose size is decided at run time, or that must outlive the function, you ask the system for a block from the **heap**. The four functions live in `<stdlib.h>`.
+
+    `malloc(n)` reserves n bytes and returns a `void *` to the first one, or NULL if the system is out of memory. The contents are **uninitialised garbage**. The idiom is `int *p = malloc(count * sizeof(int));`, and you must multiply by `sizeof` because the function counts bytes. `calloc(count, size)` does the same but sets every byte to zero; my `calloc(3, sizeof(int))` printed `0 0 0`. `realloc(p, newBytes)` resizes a previously allocated block, preserving the old contents up to the smaller size; it may move the block to a new address, so always assign the result back (`p = realloc(p, ...)`) and never keep using the old address. In my test, a three-int block holding 1, 2, 3, grown to five ints and filled with 4 and 5, summed to 15. Finally `free(p)` returns the block. Afterwards `p` still contains the old address, which now **dangles**; it is not set to NULL automatically, and using it is undefined. A common defensive habit is `free(p); p = NULL;`, since `free(NULL)` is harmless.
+
+    Common errors are worth listing because they appear as true/false items: forgetting to free (a **memory leak**), freeing the same block twice (**double free**), freeing a pointer that did not come from `malloc`, writing past the end of the block, and using the block after freeing it. None of them is reported by the compiler.
+
+    A two-dimensional dynamic array is built as an array of row pointers: `int **m = malloc(2 * sizeof(int *));` followed by `m[i] = calloc(3, sizeof(int));` for each row. Then `m[1][2] = 7;` works with ordinary double-subscript syntax, and everything must be freed in the reverse order: rows first, then the pointer array. Strings are dynamic in the same way, remembering the terminator: `malloc(strlen(s) + 1)`.
+
+    Never return the address of a local variable: `int *bad(void) { int local = 5; return &local; }` returns a pointer into a frame that is gone. Return the value, or return a pointer to heap or static storage.
+- heading: Pointer idioms with strings, and library helpers
+  body_md: |
+    Pointers make very short string routines possible, and the exam likes them. The classic is the copy loop `while ((*d++ = *s++));` (the extra parentheses silence a warning). Each pass copies one character from source to destination, then advances both pointers; the value of the assignment expression is the copied character, so the loop stops after copying the terminating `'\0'`, since 0 is false. My program copied `"abc"` this way and printed `abc`.
+
+    A length function can be written without an index: `char *p = s; while (*p) p++; return p - s;` walks to the terminator and subtracts. For `"pointer"` it returns 7. Reversing an int array in place uses two pointers moving toward each other: `l` at the start and `r` at the end, swapping and stepping, until `l < r` fails. For `{3, 6, 9, 12}` my version produced `12 9 6 3`. A pointer-based sum, `while (n--) s += *a++;`, adds the elements, giving 30 for the same array.
+
+    The functions `memcpy(dst, src, n)` and `memset(p, value, n)` work on raw bytes. `memcpy` copies n bytes between non-overlapping blocks, so `memcpy(b, a, sizeof a)` copies a whole int array, after which changing `b[0]` leaves `a[0]` alone. `memset(s, 'x', 5)` fills five bytes; it is meant for byte values, so `memset(arr, 1, sizeof arr)` on an int array does not make each int equal to 1. Both functions take a count of *bytes*, which is why `sizeof` appears in the calls.
+
+    One more practical point: when `scanf` reads an integer, it needs `&n`, the address of `n`, precisely because `scanf` receives a pointer and writes through it. A string array already decays to a pointer, so `scanf("%s", s)` has no ampersand.
+- heading: Attacking pointer questions
+  body_md: |
+    Always draw. Make a row of boxes for the array, write the values, and draw an arrow from each pointer to the box it points at. Then execute the statements one by one, moving arrows and changing values. This takes thirty seconds, and it removes nearly all the mistakes in the `*p++` family and the arithmetic ones.
+
+    For `sizeof` questions, decide for each expression whether you are looking at an array (full size) or a pointer (8). For `const` questions, apply the right-to-left reading. For pointer-to-pointer questions, count the stars: one star removes one level of indirection. For `malloc` questions, look for the classic faults: missing `sizeof`, missing NULL check, use after free, uninitialised malloc contents, and leaking.
+
+    Elimination: when four numeric options differ by a factor of the element size (4 versus 1, or 20 versus 4), the question is almost always testing the scaling rule. And when an option reads "undefined behaviour" or "garbage value", check whether the program really reads an uninitialised or freed object; if it does, that option is probably right, even if it looks like a cop-out.
+- heading: If you remember only five things
+  body_md: |
+    First, a pointer holds an address, `&` gets an address and `*` follows one, and a pointer to a type moves in steps of that type's size, so `p + 1` on an `int *` is 4 bytes ahead. Second, `a[i]` is `*(a + i)`, an array name decays to a pointer, but `sizeof(array)` is 40 where `sizeof(pointer)` is 8, and `a + 1` differs from `&a + 1`.
+
+    Third, `*p++` reads then moves the pointer, `(*p)++` changes the element, `*++p` moves then reads. Fourth, `const` left of the star protects the data and right of the star protects the pointer, and a function changes the caller's pointer only through a pointer to pointer. Fifth, `malloc` gives uninitialised bytes, `calloc` gives zeros, `realloc` may move the block, `free` leaves a dangling pointer, and a pointer to a local variable must never be returned.
+formulas:
+- name: Pointer arithmetic scaling
+  formula: p + n = address(p) + n * sizeof(*p)
+  note: 'int *: steps of 4; char *: steps of 1; double *: steps of 8.'
+- name: Pointer difference
+  formula: (q - p) = (address(q) - address(p)) / sizeof(*p)
+  note: Counts elements, not bytes; both pointers must point into the same array.
+- name: Array indexing identity
+  formula: a[i] == *(a + i) == *(i + a) == i[a]
+  note: This is why a negative or reversed index can look legal.
+- name: Pointer sizes
+  formula: sizeof(any pointer) = 8 on 64-bit; sizeof(*p) = size of the target type
+  note: sizeof(int *[5]) = 40, sizeof(int (*)[5]) = 8.
+- name: Whole-array pointer step
+  formula: (&a + 1) - &a covers sizeof(a) bytes
+  note: For int a[5], a + 1 is 4 bytes ahead and &a + 1 is 20 bytes ahead.
+- name: Allocation size
+  formula: bytes = count * sizeof(type)
+  note: malloc and calloc count bytes; forgetting sizeof allocates too little.
+shortcuts:
+- Draw boxes and arrows; update them statement by statement for any *p++ style question.
+- Postfix ++ on a pointer moves the pointer after use; (*p)++ changes the element instead.
+- const to the left of the star protects data; const to the right protects the pointer.
+- Count the stars; each * removes one level of indirection.
+- 'In char-pointer questions, p + k just skips k characters, so %s prints the tail of the string.'
+- 'If options differ by a factor of sizeof(element), the question is testing pointer scaling.'
+- 'A calloc block is all zeros; a malloc block is garbage, so printing it is undefined.'
+worked_examples:
+- problem: 'int a[] = {2, 4, 6, 8, 10}; int *p = a + 1; int x = *p++; int y = *p; int z = (*p)++; printf("%d %d %d %d %ld", x, y, z, *p, (long)(p - a));  What is printed?'
+  solution_md: |
+    Go statement by statement with the pointer at index 1. `x = *p++` reads `a[1] = 4` and then moves p to index 2, so x = 4. `y = *p` reads `a[2] = 6`. `z = (*p)++` yields the old value 6 and changes the element `a[2]` to 7; the pointer does not move. At the print, `*p` is therefore 7, and `p - a` is 2. Output: `4 6 6 7 2`. Each statement touches the pointer or the element, never both at once, so the result is well defined.
+- problem: 'int a[] = {10, 20, 30, 40, 50}; int *p = a + 4; int *q = a + 1; printf("%ld %d %d", (long)(p - q), *(p - 2), q[2]);  What is printed?'
+  solution_md: |
+    The pointer difference counts elements: `p` is at index 4 and `q` at index 1, so `p - q = 3`. `p - 2` is at index 2, and its value is 30. `q[2]` is `*(q + 2)`, index 3, so 40. Output: `3 30 40`. If you answered 12 for the first value you measured bytes instead of elements.
+- problem: 'int x = 7; int *p = &x; int **q = &p; **q = **q + *p; printf("%d %d", x, *p == **q);'
+  solution_md: |
+    `**q` is `x`, and `*p` is also `x`. The assignment becomes `x = x + x`, which is 14. Then `*p == **q` compares x with x, so it is 1. Output: `14 1`.
+- problem: 'char *s = "pointers"; char *t = s + 3; printf("%s %c %ld", t, *(t - 1), (long)(t - s));  What is printed?'
+  solution_md: |
+    The string is `p o i n t e r s` with indexes 0 to 7. `s + 3` points to index 3, the letter `n`, so `%s` prints `nters`. `t - 1` is index 2, the letter `i`. The pointer difference `t - s` is 3. Output: `nters i 3`.
+- problem: 'int *p = malloc(4 * sizeof(int)); int i; for (i = 0; i < 4; i++) p[i] = i * i; p = realloc(p, 6 * sizeof(int)); p[4] = 100; int s = 0; for (i = 0; i < 5; i++) s += p[i]; printf("%d", s);'
+  solution_md: |
+    The first loop fills 0, 1, 4, 9. `realloc` grows the block to six ints and keeps the first four values (the contents of the two new slots are indeterminate, but we only set `p[4]`). Setting `p[4] = 100` and summing the first five: `0 + 1 + 4 + 9 + 100 = 114`. Output: `114`. The sixth element is never read, so the garbage in it does not matter.
+- problem: 'void f(int *p) { *p = 5; p = NULL; }  int main(void) { int a = 1; int *q = &a; f(q); printf("%d %d", a, q == NULL); }'
+  solution_md: |
+    The call copies the pointer. Inside `f`, `*p = 5` writes through the copy to the caller's `a`, so `a` becomes 5. Then `p = NULL` changes only the local copy. In `main`, `q` still points to `a`, so `q == NULL` is 0. Output: `5 0`. To change `q` itself the function would need an `int **` parameter.
+traps:
+- Dereferencing a NULL, uninitialised or freed pointer is undefined behaviour and usually crashes, even though the code compiles cleanly.
+- Returning the address of a local variable hands back memory from a frame that no longer exists, so the pointer dangles.
+- 'Treating `sizeof(p)` as the array size when `p` is a pointer gives 8, not the element count times the element size.'
+- 'Confusing `a + 1` with `&a + 1`: the first moves one element, the second moves past the whole array.'
+- 'A callee''s `p++` does not move the caller''s pointer, because the pointer was passed by value; use a pointer to pointer for that.'
+- Using the result of malloc without checking for NULL fails exactly when memory is scarce, and malloc memory is uninitialised until you write it.
+- '`const int *p` protects the data but lets the pointer move, whereas `int *const p` fixes the pointer but lets the data change.'
+- 'Mixing up `*p++` (read, then move the pointer) with `(*p)++` (increment the element) changes both the value printed and the array contents.'
+- Pointer subtraction gives a count of elements, not bytes, and is defined only for pointers into the same array.
+high_yield:
+- '`*p++`, `(*p)++`, `*++p` outputs on an int array.'
+- Pointer arithmetic on int and char arrays, including `p[-1]`.
+- sizeof array versus pointer (40 versus 8), and a + 1 versus &a + 1.
+- Pointer to pointer dereferencing and passing `&p` to a function.
+- malloc/calloc/realloc/free behaviour and dangling pointers.
+- 'String copy with `while (*d++ = *s++)` and pointer-based strlen.'
+- const int *p versus int *const p.
+quiz_ids: [B-c_ptr-002, B-c_ptr-003, B-c_ptr-004, B-c_ptr-006, B-c_ptr-008, B-c_ptr-011, B-c_ptr-015, B-c_ptr-016, B-c_ptr-019, B-c_ptr-022, B-c_ptr-025, B-c_ptr-028, B-c_ptr-029]

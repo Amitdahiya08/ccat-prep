@@ -1,0 +1,800 @@
+[
+  {
+    "id": "A-eng_idioms-001",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "easy",
+    "question": "Choose the option that best gives the meaning of the idiom: to bite the bullet",
+    "options": [
+      "to eat in a hurry",
+      "to start a quarrel",
+      "to face a painful situation bravely",
+      "to avoid a danger"
+    ],
+    "answer": 2,
+    "explanation": "The phrase comes from enduring pain without flinching. It means to accept and go through something unpleasant with courage.",
+    "high_yield": true,
+    "tags": [
+      "idiom"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-002",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "easy",
+    "question": "Choose the option that best gives the meaning of the idiom: a blessing in disguise",
+    "options": [
+      "a hidden danger",
+      "a fake gift",
+      "a misfortune that turns out to be useful",
+      "a prayer for success"
+    ],
+    "answer": 2,
+    "explanation": "The bad event looks harmful at first but later brings good results. 'Hidden danger' reverses the sense.",
+    "high_yield": true,
+    "tags": [
+      "idiom"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-003",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "easy",
+    "question": "Choose the option that best gives the meaning of the idiom: to let the cat out of the bag",
+    "options": [
+      "to rescue a pet",
+      "to cause a big mess",
+      "to plan a surprise",
+      "to reveal a secret by mistake"
+    ],
+    "answer": 3,
+    "explanation": "The idiom means a secret is given away, usually accidentally. A surprise that is planned is the opposite.",
+    "high_yield": true,
+    "tags": [
+      "idiom"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-004",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "easy",
+    "question": "Choose the option that best gives the meaning of the idiom: once in a blue moon",
+    "options": [
+      "every month",
+      "very rarely",
+      "at night",
+      "without warning"
+    ],
+    "answer": 1,
+    "explanation": "A blue moon is an uncommon event, so the idiom means almost never. 'Every month' is the wrong, opposite sense.",
+    "high_yield": true,
+    "tags": [
+      "idiom"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-005",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "medium",
+    "question": "Choose the option that best gives the meaning of the idiom: to beat around the bush",
+    "options": [
+      "to search a garden",
+      "to avoid coming to the main point",
+      "to attack someone",
+      "to hurry through a task"
+    ],
+    "answer": 1,
+    "explanation": "A person who beats around the bush talks about everything except the issue. The cure is to speak directly.",
+    "high_yield": true,
+    "tags": [
+      "idiom"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-006",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "medium",
+    "question": "Choose the option that best gives the meaning of the idiom: to burn the midnight oil",
+    "options": [
+      "to work or study late into the night",
+      "to waste fuel",
+      "to start a fire",
+      "to wake up early"
+    ],
+    "answer": 0,
+    "explanation": "Oil lamps once let people work after dark, so the phrase means working until very late.",
+    "high_yield": true,
+    "tags": [
+      "idiom"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-007",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "medium",
+    "question": "Choose the option that best gives the meaning of the idiom: a red herring",
+    "options": [
+      "a misleading clue",
+      "a rare delicacy",
+      "an expensive item",
+      "a clear warning"
+    ],
+    "answer": 0,
+    "explanation": "A red herring draws attention away from the real issue, as in a detective story. It is not a warning; it misleads.",
+    "high_yield": false,
+    "tags": [
+      "idiom"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-008",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "medium",
+    "question": "Choose the option that best gives the meaning of the idiom: to turn a blind eye",
+    "options": [
+      "to lose one's sight",
+      "to deliberately ignore something wrong",
+      "to look at a thing closely",
+      "to take a sudden decision"
+    ],
+    "answer": 1,
+    "explanation": "The person sees the fault but pretends not to. Missing it by chance is not what the idiom means.",
+    "high_yield": true,
+    "tags": [
+      "idiom"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-009",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "hard",
+    "question": "Choose the option that best gives the meaning of the idiom: at sixes and sevens",
+    "options": [
+      "in perfect agreement",
+      "playing dice",
+      "working quickly",
+      "in a state of confusion"
+    ],
+    "answer": 3,
+    "explanation": "The phrase describes disorder or being unable to decide. It has no link to numbers or games.",
+    "high_yield": false,
+    "tags": [
+      "idiom"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-010",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "medium",
+    "question": "Choose the option that best gives the meaning of the idiom: to cry over spilt milk",
+    "options": [
+      "to be careless in the kitchen",
+      "to complain about food",
+      "to feel sorry for others",
+      "to regret what cannot be undone"
+    ],
+    "answer": 3,
+    "explanation": "Spilt milk cannot be recovered; the idiom advises against useless regret.",
+    "high_yield": false,
+    "tags": [
+      "idiom"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-011",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "easy",
+    "question": "Choose the option that best gives the meaning of the idiom: to hit the nail on the head",
+    "options": [
+      "to damage a wall",
+      "to make a mistake",
+      "to work very hard",
+      "to say exactly the right thing"
+    ],
+    "answer": 3,
+    "explanation": "Striking the nail squarely is the best way to drive it in, so the idiom means being exactly right.",
+    "high_yield": false,
+    "tags": [
+      "idiom"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-012",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "medium",
+    "question": "Choose the option that best gives the meaning of the idiom: the lion's share",
+    "options": [
+      "the largest part",
+      "a fair portion",
+      "a tiny portion",
+      "the final portion"
+    ],
+    "answer": 0,
+    "explanation": "In the old fable the lion took almost all of the hunt. 'A fair portion' is wrong because the idiom implies unfairness.",
+    "high_yield": false,
+    "tags": [
+      "idiom"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-013",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "medium",
+    "question": "Choose the option that best gives the meaning of the idiom: to cut corners",
+    "options": [
+      "to do something cheaply by skipping steps",
+      "to design a building",
+      "to save time by planning",
+      "to trim edges neatly"
+    ],
+    "answer": 0,
+    "explanation": "Skipping necessary steps to save money or time usually lowers quality, which is the idiom's sense.",
+    "high_yield": false,
+    "tags": [
+      "idiom"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-014",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "hard",
+    "question": "Choose the option that best gives the meaning of the idiom: a white elephant",
+    "options": [
+      "a rare and precious gift",
+      "a symbol of peace",
+      "a costly possession that is of little use",
+      "a very large animal"
+    ],
+    "answer": 2,
+    "explanation": "Rulers once gifted sacred white elephants, whose upkeep ruined the receiver. Now it means an expensive burden.",
+    "high_yield": false,
+    "tags": [
+      "idiom"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-015",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "easy",
+    "question": "Choose the option that best gives the meaning of the idiom: to pull someone's leg",
+    "options": [
+      "to help someone walk",
+      "to tease someone playfully",
+      "to hurt someone",
+      "to defeat someone"
+    ],
+    "answer": 1,
+    "explanation": "The idiom means to joke by telling something untrue. There is no physical meaning.",
+    "high_yield": false,
+    "tags": [
+      "idiom"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-016",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "easy",
+    "question": "Choose the one word that can replace the given group of words: a person who can speak two languages fluently",
+    "options": [
+      "polyglot",
+      "bilingual",
+      "linguist",
+      "interpreter"
+    ],
+    "answer": 1,
+    "explanation": "Bi- means two, so bilingual is correct. A polyglot knows many languages and a linguist studies language scientifically.",
+    "high_yield": true,
+    "tags": [
+      "one-word"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-017",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "hard",
+    "question": "Choose the one word that can replace the given group of words: a government run by a small group of powerful people",
+    "options": [
+      "monarchy",
+      "democracy",
+      "anarchy",
+      "oligarchy"
+    ],
+    "answer": 3,
+    "explanation": "Oligarchy (oligos = few) means rule by a small group. Monarchy is rule by one person, democracy by the people, and anarchy is the absence of government.",
+    "high_yield": false,
+    "tags": [
+      "one-word"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-018",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "medium",
+    "question": "Choose the one word that can replace the given group of words: fear of open or crowded public places",
+    "options": [
+      "agoraphobia",
+      "claustrophobia",
+      "acrophobia",
+      "xenophobia"
+    ],
+    "answer": 0,
+    "explanation": "Agora is the Greek market place, so agoraphobia is the fear of open spaces. Claustrophobia is fear of closed spaces; acrophobia is fear of heights.",
+    "high_yield": true,
+    "tags": [
+      "one-word"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-019",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "medium",
+    "question": "Choose the one word that can replace the given group of words: a person who loves mankind and helps others with money",
+    "options": [
+      "misanthrope",
+      "philanthropist",
+      "humorist",
+      "optimist"
+    ],
+    "answer": 1,
+    "explanation": "Philo- (loving) + anthropos (man) gives philanthropist. A misanthrope hates people.",
+    "high_yield": true,
+    "tags": [
+      "one-word"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-020",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "medium",
+    "question": "Choose the one word that can replace the given group of words: a person who knows everything",
+    "options": [
+      "omnipotent",
+      "omniscient",
+      "omnivorous",
+      "omnipresent"
+    ],
+    "answer": 1,
+    "explanation": "Omni- (all) + scient (knowing). Omnipotent means all-powerful and omnipresent means present everywhere.",
+    "high_yield": false,
+    "tags": [
+      "one-word"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-021",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "medium",
+    "question": "Choose the one word that can replace the given group of words: a speech delivered without any preparation",
+    "options": [
+      "extempore",
+      "monologue",
+      "oration",
+      "soliloquy"
+    ],
+    "answer": 0,
+    "explanation": "Extempore means spoken or done on the spur of the moment. A monologue is a long speech by one person, whether prepared or not.",
+    "high_yield": true,
+    "tags": [
+      "one-word"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-022",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "easy",
+    "question": "Choose the one word that can replace the given group of words: a place where birds are kept",
+    "options": [
+      "aviary",
+      "apiary",
+      "aquarium",
+      "kennel"
+    ],
+    "answer": 0,
+    "explanation": "Avis is Latin for bird. An apiary houses bees and an aquarium holds fish.",
+    "high_yield": false,
+    "tags": [
+      "one-word"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-023",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "hard",
+    "question": "Choose the one word that can replace the given group of words: the killing of a king",
+    "options": [
+      "homicide",
+      "fratricide",
+      "regicide",
+      "suicide"
+    ],
+    "answer": 2,
+    "explanation": "Rex/regis is Latin for king, so regicide. Fratricide is killing one's brother.",
+    "high_yield": false,
+    "tags": [
+      "one-word"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-024",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "hard",
+    "question": "Choose the one word that can replace the given group of words: a person or habit that cannot be corrected",
+    "options": [
+      "incurable",
+      "irreparable",
+      "infallible",
+      "incorrigible"
+    ],
+    "answer": 3,
+    "explanation": "Incorrigible describes faults or people that cannot be reformed. Incurable is used for illness; infallible means never wrong.",
+    "high_yield": true,
+    "tags": [
+      "one-word"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-025",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "medium",
+    "question": "Choose the one word that can replace the given group of words: that which cannot be read easily",
+    "options": [
+      "illegible",
+      "eligible",
+      "inaudible",
+      "invisible"
+    ],
+    "answer": 0,
+    "explanation": "Illegible means unclear enough to be unreadable (handwriting). Eligible is a spelling and sound trap that means qualified.",
+    "high_yield": false,
+    "tags": [
+      "one-word"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-026",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "easy",
+    "question": "Choose the one word that can replace the given group of words: a person who does not believe in the existence of God",
+    "options": [
+      "atheist",
+      "agnostic",
+      "pagan",
+      "fanatic"
+    ],
+    "answer": 0,
+    "explanation": "An atheist denies God. An agnostic says it cannot be known, which is the common wrong pick.",
+    "high_yield": false,
+    "tags": [
+      "one-word"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-027",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "medium",
+    "question": "Choose the one word that can replace the given group of words: the study of the origin and history of words",
+    "options": [
+      "entomology",
+      "etymology",
+      "ethnology",
+      "philology"
+    ],
+    "answer": 1,
+    "explanation": "Etymology deals with word origins. Entomology is the study of insects and ethnology of races and cultures.",
+    "high_yield": false,
+    "tags": [
+      "one-word"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-028",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "easy",
+    "question": "Choose the option that best replaces the phrasal verb in the sentence. The organisers decided to call off the match because of heavy rain.",
+    "options": [
+      "postpone",
+      "begin",
+      "cancel",
+      "visit"
+    ],
+    "answer": 2,
+    "explanation": "To call off is to cancel. 'Postpone' means to move to a later time, which is a different idea.",
+    "high_yield": true,
+    "tags": [
+      "phrasal-verb"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-029",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "easy",
+    "question": "Choose the option that best replaces the phrasal verb in the sentence. I cannot put up with this constant noise any longer.",
+    "options": [
+      "produce",
+      "oppose",
+      "enjoy",
+      "tolerate"
+    ],
+    "answer": 3,
+    "explanation": "To put up with something is to tolerate it despite annoyance.",
+    "high_yield": true,
+    "tags": [
+      "phrasal-verb"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-030",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "medium",
+    "question": "Choose the option that best replaces the phrasal verb in the sentence. The police will look into the complaint of missing funds.",
+    "options": [
+      "ignore",
+      "observe",
+      "investigate",
+      "dismiss"
+    ],
+    "answer": 2,
+    "explanation": "To look into a matter is to examine or investigate it.",
+    "high_yield": false,
+    "tags": [
+      "phrasal-verb"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-031",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "medium",
+    "question": "Choose the option that best replaces the phrasal verb in the sentence. She was brought up by her grandparents in a small village.",
+    "options": [
+      "raised",
+      "promoted",
+      "adopted",
+      "punished"
+    ],
+    "answer": 0,
+    "explanation": "To bring up a child is to raise it. 'Adopted' refers to legal parenthood, not upbringing.",
+    "high_yield": false,
+    "tags": [
+      "phrasal-verb"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-032",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "easy",
+    "question": "Choose the option that best replaces the phrasal verb in the sentence. After a long siege the defenders finally gave in.",
+    "options": [
+      "resisted",
+      "surrendered",
+      "attacked",
+      "escaped"
+    ],
+    "answer": 1,
+    "explanation": "To give in is to yield or surrender. The sentence says 'finally' after a siege, which fits yielding.",
+    "high_yield": false,
+    "tags": [
+      "phrasal-verb"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-033",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "medium",
+    "question": "Choose the option that best replaces the phrasal verb in the sentence. On the way to work I ran into an old classmate.",
+    "options": [
+      "met by chance",
+      "collided with",
+      "avoided",
+      "hurried after"
+    ],
+    "answer": 0,
+    "explanation": "'Run into' (a person) means to meet unexpectedly. Colliding is the literal meaning of 'run into' a wall.",
+    "high_yield": true,
+    "tags": [
+      "phrasal-verb"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-034",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "easy",
+    "question": "Choose the option that best replaces the phrasal verb in the sentence. Our car broke down on the highway last night.",
+    "options": [
+      "met with an accident",
+      "started moving",
+      "stopped working",
+      "was sold"
+    ],
+    "answer": 2,
+    "explanation": "To break down means a machine fails to work. It does not necessarily mean a crash.",
+    "high_yield": false,
+    "tags": [
+      "phrasal-verb"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-035",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "medium",
+    "question": "Choose the option that best replaces the phrasal verb in the sentence. The committee turned down the proposal for lack of funds.",
+    "options": [
+      "supported",
+      "reduced",
+      "postponed",
+      "rejected"
+    ],
+    "answer": 3,
+    "explanation": "To turn down is to refuse or reject an offer or request.",
+    "high_yield": true,
+    "tags": [
+      "phrasal-verb"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-036",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "easy",
+    "question": "Choose the option that best gives the meaning of the proverb: A stitch in time saves nine.",
+    "options": [
+      "Sewing needs patience",
+      "Nine workers finish faster",
+      "Acting promptly prevents bigger trouble later",
+      "Small tasks can be ignored"
+    ],
+    "answer": 2,
+    "explanation": "Mending a small tear at once saves many stitches later; promptness avoids bigger problems.",
+    "high_yield": true,
+    "tags": [
+      "proverb"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-037",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "medium",
+    "question": "Choose the option that best gives the meaning of the proverb: Too many cooks spoil the broth.",
+    "options": [
+      "Cooking needs many ingredients",
+      "A good cook should be paid well",
+      "Too many people on one task ruins the result",
+      "Soup is hard to prepare"
+    ],
+    "answer": 2,
+    "explanation": "When many people manage one job without coordination, quality suffers.",
+    "high_yield": true,
+    "tags": [
+      "proverb"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-038",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "easy",
+    "question": "Choose the option that best gives the meaning of the proverb: Birds of a feather flock together.",
+    "options": [
+      "Birds migrate in groups",
+      "People with similar tastes keep company",
+      "Opposites attract each other",
+      "Feathers show a bird's age"
+    ],
+    "answer": 1,
+    "explanation": "Like attracts like: people of similar nature associate with each other. 'Opposites attract' states the reverse.",
+    "high_yield": false,
+    "tags": [
+      "proverb"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-039",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "medium",
+    "question": "Choose the option that best gives the meaning of the proverb: A rolling stone gathers no moss.",
+    "options": [
+      "Stones are very hard to move",
+      "Constant effort brings wealth",
+      "Old buildings are always damp",
+      "A person who keeps changing never settles or builds anything"
+    ],
+    "answer": 3,
+    "explanation": "Moss grows on a stone that stays put. In the proverb, moss stands for stability and the rolling stone for restlessness.",
+    "high_yield": false,
+    "tags": [
+      "proverb"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-040",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "medium",
+    "question": "Choose the option that best gives the meaning of the proverb: Empty vessels make the most noise.",
+    "options": [
+      "Hollow objects are cheap",
+      "Silence is always golden",
+      "Wise people avoid crowds",
+      "Those with little knowledge talk the loudest"
+    ],
+    "answer": 3,
+    "explanation": "An empty vessel resounds when struck; it hints that boastful people often lack substance.",
+    "high_yield": false,
+    "tags": [
+      "proverb"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-041",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "hard",
+    "question": "Choose the option that best gives the meaning of the idiom: to add insult to injury",
+    "options": [
+      "to apologise after a quarrel",
+      "to make a bad situation worse by further harm",
+      "to treat a wound",
+      "to give a gift to an enemy"
+    ],
+    "answer": 1,
+    "explanation": "Someone is already hurt and then insulted as well. The idiom is about piling a second wrong on a first.",
+    "high_yield": true,
+    "tags": [
+      "idiom"
+    ]
+  },
+  {
+    "id": "A-eng_idioms-042",
+    "section": "A",
+    "topic": "eng_idioms",
+    "difficulty": "medium",
+    "question": "Choose the option that best gives the meaning of the proverb: Make hay while the sun shines.",
+    "options": [
+      "Farming is hard in summer",
+      "Work only in fair weather",
+      "Use a good opportunity while it lasts",
+      "Dry grass is valuable"
+    ],
+    "answer": 2,
+    "explanation": "Hay can only be dried in sunshine, so the farmer must act at once. The proverb urges using favourable conditions.",
+    "high_yield": false,
+    "tags": [
+      "proverb"
+    ]
+  }
+]

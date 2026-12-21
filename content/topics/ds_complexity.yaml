@@ -1,0 +1,188 @@
+id: ds_complexity
+title: Complexity Analysis & Basics
+section: B
+group: Data Structures
+summary: How to measure an algorithm by counting what it does as the input grows. You will count loop iterations
+  (including logarithmic and triangular loops), solve the recurrences that C-CAT keeps asking about, rank growth
+  rates, and compute array addresses in row-major and column-major order.
+est_minutes: 55
+concepts:
+- heading: Why this matters and how C-CAT tests it
+  body_md: |
+    Every Data Structures question in the paper eventually asks the same thing in a different costume: how much work does this piece of code do when the input gets big? Complexity analysis is the vocabulary for that question. If you can read a loop and say "this runs about n log n times", you can answer the sorting, searching, tree and hash questions later in this section in half the time, because you already know which algorithms are cheap and which are not.
+
+    In a C-CAT style paper this topic shows up in four recurring shapes. First, a short C loop with a multiplicative or dependent step, and you must pick its order of growth. Second, a recurrence such as T(n) = 2T(n/2) + n, and you must pick its solution. Third, a ranking question: arrange n log n, n squared, 2^n and n in increasing order. Fourth, the plain arithmetic of arrays: given a base address, an element size and the indices, find the address of an element. None of these needs deep theory. All of them need a habit of working a tiny example by hand before trusting a formula.
+
+    After this chapter you should be able to do five things without hesitation. Read a loop and give its iteration count for a concrete n and its order of growth in general. Recognise the three or four recurrences that cover almost every question and write their solutions from memory. Rank any list of standard functions. Say what O, Omega and Theta mean without mixing them. Compute the address of any element of a one- or two-dimensional array under either storage order.
+- heading: What "complexity" actually measures
+  body_md: |
+    Suppose you time a program on your laptop and a friend times it on a phone. The numbers differ, so wall-clock time cannot be a property of the algorithm. What does not change from machine to machine is how the amount of work grows as the input grows. Complexity analysis throws away the machine and counts basic steps: comparisons, assignments, array reads. It then asks how that count scales with the input size n.
+
+    Two resources are usually counted. **Time complexity** counts steps. **Space complexity** counts the extra memory the algorithm needs beyond the input itself, which is called auxiliary space. A recursive function that calls itself n times deep before returning keeps n stack frames alive at once, so its auxiliary space is proportional to n even if it allocates no arrays. An in-place sort that only swaps elements uses constant auxiliary space.
+
+    The same algorithm can behave differently on different inputs of the same size. Linear search on an array of n elements does one comparison if the key sits at index 0 and n comparisons if it sits at the end or is absent. We therefore speak about three cases: the **best case** (the luckiest input), the **worst case** (the unluckiest) and the **average case** (an average over some assumed distribution of inputs). The best case for linear search is O(1), the worst is O(n), and if the key is equally likely to be anywhere the average is about (n + 1)/2 comparisons, which is still O(n). Exam questions that say "complexity" without qualification almost always mean the worst case.
+
+    Finally, notice that we care about large n. For small inputs an algorithm with a bad growth rate can easily beat one with a good rate, because constants matter. Complexity analysis is a statement about the long run, and the long run is dominated by the fastest-growing term.
+- heading: "Asymptotic notation: O, Omega and Theta"
+  body_md: |
+    Think of the running time as a function f(n). The three notations are three kinds of promise about f relative to a simpler comparison function g(n), usually something like n, n log n or n squared.
+
+    **Big-O** is an upper bound. Saying f(n) = O(g(n)) means that for large enough n, f(n) never exceeds some constant multiple of g(n). It is a ceiling. Because it is only a ceiling, every linear algorithm is also O(n^2) and O(2^n), and that is not wrong, merely loose. **Big-Omega** is the mirror image: a floor. f(n) = Omega(g(n)) means f is at least a constant multiple of g for large n. **Big-Theta** is both at once: a tight bound, a ceiling and a floor of the same shape. f(n) = Theta(g(n)) means f grows exactly like g, up to constants.
+
+    The rules for simplifying are mechanical. Drop constant factors, because a program that does 5n steps and one that does n steps scale in the same way. Drop lower-order terms, because for large n the biggest term swallows the rest. So 5n^3 + 2n^2 log n + 100 is Theta(n^3): the n^3 term wins against n^2 log n, and 100 is a constant. A sum is as big as its biggest term, and a product is as big as the product of the biggest terms.
+
+    Two small statements trip up many candidates. The first is that best, worst and average case are about inputs, while O, Omega and Theta are about functions. You can say "the worst case of insertion sort is Theta(n^2)" and "the best case of insertion sort is Theta(n)". Both are tight bounds, each on a different function. The second is that "the algorithm is O(n^2)" is true of a linear algorithm, so when an exam asks for a tight bound the answer uses Theta, and when it asks for "the order of growth" it means the tight one.
+- heading: Ranking growth rates
+  body_md: |
+    You must be able to put the standard functions in order without calculation. The chain to memorise is:
+
+    ```
+    1 < log n < sqrt(n) < n < n log n < n^2 < n^3 < 2^n < n! < n^n
+    ```
+
+    The way to feel why this chain is right is to read it in three families. The first family is slow-growing: constants and logarithms. Doubling n adds only one step to log n, so searching a million sorted items by halving takes about 20 steps. The second family is polynomial: n, n log n, n^2, n^3. These are what we regard as practical algorithms, with a clear ranking by the exponent. The third family is exponential and worse: 2^n, n! and n^n. Their growth is so fierce that they are only usable for tiny inputs.
+
+    A short table makes the gap concrete. Look at what happens already at n = 20 and n = 30:
+
+    | n | n^2 | 2^n | n! |
+    |---|-----|-----|----|
+    | 10 | 100 | 1,024 | 3,628,800 |
+    | 20 | 400 | 1,048,576 | about 2.4 x 10^18 |
+    | 30 | 900 | about 1.07 x 10^9 | about 2.7 x 10^32 |
+
+    When two functions look similar, use a quick test: take the ratio and see whether it grows without bound. n log n against n^2: the ratio is (log n)/n, which shrinks to zero, so n log n is the smaller. An exponential always beats any polynomial in the long run, and a factorial always beats an exponential with a fixed base. The oddball is sqrt(n), which sits between log n and n; any positive power of n beats any power of log n, though exam questions rarely go that far.
+- heading: Counting loop iterations
+  body_md: |
+    Most complexity questions in the paper are a loop in disguise, and the way to defeat the disguise is to ask two things about the loop variable: where does it start and stop, and how does it change each time. There are only three patterns worth knowing.
+
+    **Additive step.** `for (i = 0; i < n; i += c)` runs about n/c times. With c a constant this is O(n). Changing the step from 1 to 2 or to 5 does not change the order of growth.
+
+    **Multiplicative step.** `for (i = 1; i < n; i *= 2)` multiplies i by 2 each time, so i takes the values 1, 2, 4, 8 and so on, and the loop stops when 2^k reaches n. That happens after about log2 n steps. The same holds for `i /= 2`: starting from n and halving down to 1 also takes about log2 n steps. Replace 2 by any constant c greater than 1 and you get log base c of n, which differs from log2 n only by a constant factor, so the order is O(log n) whatever the constant is. The exact count for a concrete n is a favourite exam variation, so work it out: with `i = 1; i < 16; i *= 2` the values are 1, 2, 4, 8, so the body runs 4 times; with `i = 1; i <= 100; i *= 3` the values are 1, 3, 9, 27, 81, so it runs 5 times. And `while (n > 0) n = n / 2;` starting from 1000 runs 10 times, because 1000 halves down through 500, 250, 125, 62, 31, 15, 7, 3, 1, 0 using integer division. Notice the ten steps agree with floor(log2 1000) + 1 = 10.
+
+    **Nested loops.** If the inner loop's bound does not depend on the outer variable, multiply the counts. An outer loop that runs n times around an inner loop that runs log n times gives n log n. If the inner bound does depend on the outer variable, you must add up the series. With `for (i = 0; i < 10; i++) for (j = 0; j <= i; j++) x++;` the inner loop runs 1, 2, 3, up to 10 times, so x++ executes 1 + 2 + ... + 10 = 55 times. In general this is n(n+1)/2, which is Theta(n^2); the shape of the loop is a triangle, and the area of a triangle is half of base times height.
+
+    A harder-looking version is `for (i = 1; i <= n; i++) for (j = 1; j <= n; j += i) work();`. For a fixed i the inner loop runs about n/i times, so the total is n/1 + n/2 + n/3 + ... + n/n, which is n times the harmonic number and works out to Theta(n log n). For n = 16 the exact count is 61, close to n times ln n plus a bit. You are not expected to prove this, only to recognise that dividing by the loop index gives n log n and not n squared.
+- heading: Recurrences for recursive algorithms
+  body_md: |
+    A recursive algorithm solves a problem by calling itself on smaller inputs, so its running time is described by an equation that refers to itself, called a recurrence. Binary search looks at the middle element and then recurses on one half, so T(n) = T(n/2) + 1. Merge sort splits into two halves, sorts each and merges them in linear time, so T(n) = 2T(n/2) + n. A function that walks a list recursively one node at a time satisfies T(n) = T(n-1) + 1.
+
+    The honest way to solve a recurrence is to unroll it. Take T(n) = T(n-1) + n. Replace T(n-1) by T(n-2) + (n-1), and so on, and you get n + (n-1) + (n-2) + ... + 1, which is n(n+1)/2, so T(n) is Theta(n^2). For T(n) = T(n/2) + n the unrolled sum is n + n/2 + n/4 + ..., a geometric series that adds up to less than 2n, so T(n) is Theta(n), dominated by the very first call. For T(n) = 2T(n-1) + 1 each level doubles the number of calls, giving 1 + 2 + 4 + ... = 2^n - 1, so T(n) is Theta(2^n). I checked these against a direct computation: for T(n) = 2T(n/2) + n with T(1) = 1 and n = 1024 the exact value is 11,264, which is n log2 n + n; for T(n) = 2T(n-1) + 1 with T(0) = 0 and n = 10 the value is 1,023 = 2^10 - 1.
+
+    For recurrences of the divide-and-conquer form **T(n) = aT(n/b) + f(n)** there is a shortcut, the Master theorem. First compute the benchmark n^(log_b a), which is the amount of work done at the leaves of the recursion tree. Then compare f(n), the work done at the top level, with that benchmark. If the benchmark is bigger, the leaves dominate and T(n) = Theta(n^(log_b a)). If they are the same size, every level of the tree contributes equally and you multiply by the number of levels: T(n) = Theta(f(n) log n). If f(n) is bigger (by a polynomial factor), the top dominates and T(n) = Theta(f(n)).
+
+    Try it on the standard ones. T(n) = 2T(n/2) + n: a = 2, b = 2, benchmark n^1 = n, equals f(n) = n, so Theta(n log n). T(n) = T(n/2) + 1: benchmark n^0 = 1 equals f = 1, so Theta(log n). T(n) = 4T(n/2) + n: benchmark n^2 beats n, so Theta(n^2). T(n) = 3T(n/3) + n^2: benchmark n^1 is smaller than n^2, so Theta(n^2). T(n) = T(n/2) + n: benchmark 1 is smaller than n, so Theta(n). T(n) = 2T(n/2) + 1: benchmark n beats 1, so Theta(n). The Master theorem does not apply to T(n) = T(n-1) + n, because the subproblem is not a fixed fraction of n; unroll those.
+- heading: Space, recursion and amortized cost
+  body_md: |
+    Two more ideas appear in small questions. The first is recursion depth. A recursive factorial `fact(n)` that calls `fact(n-1)` until n reaches 1 creates n stack frames at the deepest point, each holding a return address and a parameter, so its auxiliary space is O(n). A loop that computes the same product uses O(1). When a question asks about "stack space used by recursion", count the depth, not the total number of calls: a function that makes two recursive calls but whose depth is log n, such as merge sort, uses O(log n) stack on top of any arrays it allocates.
+
+    The second idea is **amortized cost**. Imagine a dynamic array that starts with one slot and doubles its capacity whenever it is full. Most appends take one step, but occasionally an append triggers a copy of the whole array. If you add up the copying for 16 appends you get 1 + 2 + 4 + 8 = 15 element moves, which is less than 16. In general the copying over n appends adds up to less than 2n, so each append costs a constant amount when averaged over the whole sequence. That is why we say the amortized cost of appending is O(1), even though a single unlucky append costs O(n). Amortized is not the same as average case: it is a guarantee about a worst-case sequence of operations, averaged over the sequence, with no probability involved.
+
+    A related practical question is scaling. If an O(n^2) algorithm takes 4 ms for n = 1000, then for n = 3000 the input is three times larger and the work is nine times larger, so about 36 ms. For an algorithm of order n^k, multiplying n by f multiplies the time by f^k. For n log n the ratio is slightly more than f; doubling n from 1000 to 2000 multiplies n log2 n by about 2.2, not 4.
+- heading: Abstract data types and the shape of data
+  body_md: |
+    An **abstract data type** (ADT) is a description of what a data structure can do, and says nothing about how it stores its data. A stack ADT says there are push, pop and top operations and that pop returns the item pushed most recently. Whether the stack lives in an array or in a linked list is an implementation decision, and the ADT is deliberately silent about it. When a multiple-choice question asks what an ADT specifies, the answer is the set of operations and their behaviour, not the memory layout.
+
+    Data structures are also classified by shape. **Linear** structures arrange items in a sequence, with a first and a last, each item having at most one successor: arrays, linked lists, stacks and queues. **Non-linear** structures let an item connect to several others: trees and graphs. A hash table is its own kind of thing, organised by a computed index rather than by position or by links. Questions of the type "which of the following is non-linear" are asking for the tree or the graph.
+- heading: Address arithmetic for arrays
+  body_md: |
+    An array is a block of consecutive memory cells of equal size. If the first element sits at address `base` and each element takes `size` bytes, then the element with 0-based index i sits at base + i * size. For an int array (4 bytes) starting at 2000, A[7] is at 2000 + 7 * 4 = 2028. If the array's lower bound is not 0 but, say, 1, subtract the lower bound first: A[7] is then 6 elements from the start, at 2024.
+
+    Two-dimensional arrays must be flattened into one run of memory, and there are two conventions. **Row-major** order (C and C++) stores the first row completely, then the second row, and so on. To reach element [i][j] you skip i complete rows, each of `cols` elements, and then j more elements in row i: address = base + (i * cols + j) * size. **Column-major** order (Fortran) stores the first column completely, then the second, so you skip j complete columns of `rows` elements and then i more: address = base + (j * rows + i) * size. The two formulas look alike and exchange the roles of i, j and the two dimensions; most mistakes come from using `rows` where `cols` belongs.
+
+    Take int B[6][8] with 4-byte elements at base 3000, and ask for B[4][5]. Row-major: (4 * 8 + 5) = 37 elements from the start, 37 * 4 = 148 bytes, so address 3148. Column-major: (5 * 6 + 4) = 34 elements, 34 * 4 = 136 bytes, so 3136. The two answers differ, which is exactly why an exam can offer both as options. For a second check, a 5 x 6 array of 2-byte elements at base 1000: M[3][4] row-major is 1000 + (3 * 6 + 4) * 2 = 1044, column-major is 1000 + (4 * 5 + 3) * 2 = 1046.
+
+    A quick sanity test avoids almost every error: the very first element [0][0] must come out at the base address, and the last element [rows-1][cols-1] must come out at base + (rows * cols - 1) * size under either order. Plug those two in before you trust the formula you wrote.
+- heading: Exam patterns and how to attack each one
+  body_md: |
+    **Loop with a multiplicative step.** Look at the update expression. If it multiplies or divides, the answer is log n; do not be fooled by an n in the condition. If a log loop sits inside an n loop, multiply: n log n. If the question gives a concrete n and asks "how many times", simulate the loop on paper; there are only a handful of iterations.
+
+    **Dependent nested loops.** The inner bound mentions the outer variable. Write down how many times the inner loop runs for the first few outer values and add them up. 1 + 2 + ... + n is n(n+1)/2 and the order is n^2. If the inner step is i, so the inner runs n/i times, the total is n log n.
+
+    **Recurrences.** First look at the shape. T(n) = aT(n/b) + f(n): do the Master comparison. T(n) = T(n-1) + something: unroll; with + 1 you get linear, with + n you get quadratic. T(n) = 2T(n-1) + 1: exponential. A common mistake is to apply the Master theorem to a subtract-one recurrence; check for the "n/b" before you reach for it.
+
+    **Ranking.** Write the chain from memory and place each option. Watch for options that mix log with a power, and for 2^n against n^2: the exponential always wins in the long run, though at n = 3 the square is bigger.
+
+    **Which function is NOT O(...)?** Check the biggest term against the bound. 3n^2 + 5n is O(n^2); n^2 log n is not, because of the extra log; 2^n is not O(n^2) at all. Remember that O is only an upper bound, so n log n is O(n^2) but not the other way round.
+
+    **Address questions.** Identify row-major or column-major, identify whether indices are 0-based or 1-based, write the formula, and plug in. Compute the offset in elements first, then multiply by the element size once.
+- heading: If you remember only five things
+  body_md: |
+    First, complexity counts how steps grow with n; drop constants and lower-order terms, and when no case is named, assume the worst case. Second, O is a ceiling, Omega a floor and Theta both; best, worst and average are cases of the input, not notations. Third, a loop that multiplies or divides its variable runs about log n times, a loop nested with a dependent bound is a triangle that sums to n(n+1)/2, and a loop whose step is the outer variable gives n log n. Fourth, learn the recurrences by their answers: T(n) = 2T(n/2) + n gives n log n, T(n) = T(n/2) + 1 gives log n, T(n) = T(n/2) + n gives n, T(n) = T(n-1) + n gives n^2, T(n) = 2T(n-1) + 1 gives 2^n; the Master theorem compares n^(log_b a) with f(n) and the bigger side wins, with a log factor when they tie. Fifth, the row-major address of [i][j] is base + (i * cols + j) * size and the column-major address is base + (j * rows + i) * size; test the formula on [0][0] before using it.
+formulas:
+- name: Triangular sum
+  formula: 1 + 2 + ... + n = n(n+1)/2
+  note: Dependent nested loops give Theta(n^2).
+- name: Geometric sum
+  formula: 1 + 2 + 4 + ... + 2^(k-1) = 2^k - 1
+  note: Doubling recursion or doubling copies; also n + n/2 + n/4 + ... < 2n.
+- name: Multiplicative loop count
+  formula: "iterations of i = 1; i < n; i *= c is ceil(log_c n)"
+  note: For n = 16 and c = 2 the body runs 4 times; check with a small example.
+- name: Master theorem
+  formula: "T(n) = aT(n/b) + f(n); compare f(n) with n^(log_b a)"
+  note: n^(log_b a) bigger gives Theta(n^(log_b a)); equal gives Theta(f(n) log n); f(n) bigger gives Theta(f(n)).
+- name: Row-major address
+  formula: base + (i * cols + j) * size
+  note: 0-based indices; subtract lower bounds first when indices start at 1.
+- name: Column-major address
+  formula: base + (j * rows + i) * size
+  note: Skip j whole columns of length rows, then i more cells.
+- name: Scaling an O(n^k) algorithm
+  formula: time ratio = f^k when n grows by factor f
+  note: An O(n^2) job of 4 ms at n = 1000 takes about 36 ms at n = 3000.
+shortcuts:
+- 'Doubling or halving loop variable: the answer is log n. Constants other than 2 only change the base.'
+- 'Inner loop bound depends on the outer variable: write the first few counts and add them up as a series.'
+- 'Master theorem in one line: the bigger of n^(log_b a) and f(n) wins; if they tie, multiply by log n.'
+- 'Subtract-one recurrences: + 1 gives n, + n gives n^2, doubling gives 2^n.'
+- 'To count loop runs for a concrete n, write the successive values of the loop variable on paper.'
+- 'Address check: [0][0] must give the base address and [rows-1][cols-1] the last element.'
+worked_examples:
+- problem: 'State the complexity of: for (i = 1; i <= n; i++) for (j = 1; j <= n; j *= 2) work();'
+  solution_md: |
+    The outer loop runs n times and its bound does not depend on anything else. For each i the inner loop starts at j = 1 and doubles, so j takes the values 1, 2, 4, 8, and so on up to n. That is about log2 n values (for n = 16 it is five values: 1, 2, 4, 8, 16). The inner bound does not depend on i, so we multiply: n times log n. For n = 16 the exact count is 16 * 5 = 80. The complexity is **O(n log n)**.
+- problem: 'How many times does the body execute for n = 1000? while (n > 0) { n = n / 2; steps++; }'
+  solution_md: |
+    Integer division makes n take the values 1000, 500, 250, 125, 62, 31, 15, 7, 3, 1 before the next halving gives 0. Each pass of the loop body performs one halving, and the body runs once for each of those ten values of n that is greater than 0, so steps ends at **10**. In general the count is floor(log2 n) + 1, and floor(log2 1000) = 9, so 9 + 1 = 10 agrees.
+- problem: 'Find the order of T(n) = 3T(n/3) + n^2 with the Master theorem, and then of T(n) = T(n/2) + n.'
+  solution_md: |
+    For the first recurrence a = 3 and b = 3, so the benchmark is n^(log_3 3) = n. The top-level work f(n) = n^2 grows faster than n by a polynomial factor, so the root dominates and T(n) = **Theta(n^2)**. For the second, a = 1 and b = 2, so the benchmark is n^(log_2 1) = n^0 = 1. Here f(n) = n is far bigger, so again the top wins and T(n) = **Theta(n)**. You can confirm the second by unrolling: n + n/2 + n/4 + ... is a geometric series that adds up to less than 2n; for n = 1024 the exact value is 2047 = 2n - 1.
+- problem: 'The loop for (i = 0; i < n; i++) for (j = 0; j < i; j++) x++; is run with n = 10. How many times does x++ run, and what is the general order?'
+  solution_md: |
+    When i = 0 the inner loop runs 0 times (j < 0 is false). For i = 1 it runs once, for i = 2 twice, and so on up to i = 9 which runs 9 times. The total is 0 + 1 + 2 + ... + 9 = 45, which is n(n-1)/2 for n = 10. The inner bound depends on the outer variable, so we do not multiply n by n but sum the series. The general order is **Theta(n^2)**, and the exact count for n = 10 is **45**. Be careful with `j < i` versus `j <= i`: the second form gives 55.
+- problem: 'A 6 x 8 int array B (4 bytes per element) begins at address 3000. Find the address of B[4][5] in row-major and in column-major order, both 0-based.'
+  solution_md: |
+    Row-major: skip 4 full rows of 8 elements, that is 32 elements, then 5 more, 37 elements in all. 37 * 4 = 148 bytes, so the address is 3000 + 148 = **3148**. Column-major: skip 5 full columns of 6 elements, that is 30 elements, then 4 more, 34 elements in all. 34 * 4 = 136 bytes, so the address is 3000 + 136 = **3136**. Sanity check: B[0][0] gives offset 0 under both formulas, and the last element B[5][7] gives offset 47 in both (5 * 8 + 7 = 47 and 7 * 6 + 5 = 47), which is correct for 48 elements.
+- problem: 'An O(n^2) algorithm takes 4 ms for n = 1000. Estimate the time for n = 3000. Then do the same if the algorithm were O(n log n).'
+  solution_md: |
+    For a quadratic algorithm the time scales with the square of the size, so tripling n multiplies the time by 9 and the estimate is 4 * 9 = **36 ms**. For an n log n algorithm that took 4 ms at n = 1000, compute the ratio (3000 * log2 3000) / (1000 * log2 1000). With log2 3000 about 11.55 and log2 1000 about 9.97 the ratio is about 3.5, so the time is about 14 ms. The contrast, 36 ms against 14 ms, is the whole point of preferring n log n.
+traps:
+- Treating i *= 2 or i /= 2 as a linear loop, when it runs only about log n times.
+- Multiplying two loop bounds when the inner bound depends on the outer variable, instead of summing the series (for j < i the sum is n(n-1)/2, and for j <= i it is n(n+1)/2).
+- Applying the Master theorem to T(n) = T(n-1) + n, which is not of the form aT(n/b) + f(n); unroll it to get n(n+1)/2 instead.
+- Mixing up row-major and column-major, or using rows where cols belongs in the address formula.
+- Confusing O (an upper bound, possibly loose) with Theta (a tight bound), so that "linear is O(n^2)" looks wrong when it is merely not tight.
+- Forgetting that the loop condition decides the last value, so i < 16 gives 4 doublings (1, 2, 4, 8) while i <= 16 gives 5.
+- Calling a recursive function's space O(1) because it declares no arrays, when its call stack grows with the recursion depth.
+- Believing amortized O(1) means every operation is O(1); a single append that triggers a resize still costs O(n).
+- Forgetting to subtract the lower bound when an array is indexed from 1 and the address formula assumes 0.
+high_yield:
+- Loop iteration counts with multiplicative steps (i *= 2, i /= 2, i *= 3).
+- Triangular and dependent nested loops, including the n/i harmonic form.
+- T(n) = 2T(n/2) + n, T(n) = T(n/2) + 1, T(n) = T(n-1) + n, T(n) = 2T(n-1) + 1.
+- Ranking n log n, n^2, 2^n, n and similar by growth rate.
+- Array element address in row-major and column-major order.
+- Meaning of O, Omega and Theta; best, average and worst case.
+quiz_ids:
+- B-ds_complexity-001
+- B-ds_complexity-002
+- B-ds_complexity-003
+- B-ds_complexity-004
+- B-ds_complexity-005
+- B-ds_complexity-006
+- B-ds_complexity-010
+- B-ds_complexity-013
+- B-ds_complexity-019
+- B-ds_complexity-023
+- B-ds_complexity-024
+- B-ds_complexity-007

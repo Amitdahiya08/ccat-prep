@@ -1,0 +1,24 @@
+/* Plan, profile and settings pages. Uses theme.css tokens only. */
+.plan-summary { display: grid; grid-template-columns: auto 1fr; gap: var(--space-5); align-items: center; }
+.plan-days { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.day-card { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); }
+.day-card.is-today { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft), var(--shadow-sm); }
+.day-card.is-done { background: var(--success-soft); }
+.day-card.is-behind { border-color: var(--warning); }
+.day-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-2); }
+.day-num { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.day-title { margin: 0; font-size: 1rem; }
+.task-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.task-item { display: flex; gap: var(--space-2); align-items: flex-start; }
+.task-item input { width: 18px; height: 18px; margin-top: .2rem; flex: none; accent-color: var(--primary); }
+.task-item.is-checked .task-label { text-decoration: line-through; color: var(--muted); }
+.task-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.task-links { display: flex; gap: var(--space-2); flex-wrap: wrap; font-size: .82rem; }
+.profile-grid { display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
+.settings-stack { max-width: 760px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: var(--space-5); }
+.setting-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-4); }
+.reset-zone { border-color: var(--danger); }
+.about-list { margin: 0 0 var(--space-3); padding-left: 1.3rem; display: flex; flex-direction: column; gap: var(--space-2); }
+@media (max-width: 760px) {
+  .plan-summary, .profile-grid { grid-template-columns: 1fr; }
+}

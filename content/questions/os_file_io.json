@@ -1,0 +1,238 @@
+[
+  {
+    "id": "B-os_file_io-001",
+    "section": "B",
+    "topic": "os_file_io",
+    "difficulty": "easy",
+    "question": "Which file allocation method suffers from poor random (direct) access?",
+    "options": [
+      "Linked allocation",
+      "Contiguous allocation",
+      "Indexed allocation",
+      "Allocation with a single extent"
+    ],
+    "answer": 0,
+    "explanation": "To reach block k in a linked file the system must follow k pointers from the start. Contiguous and indexed allocation compute the block address directly.",
+    "high_yield": true,
+    "tags": [
+      "allocation"
+    ],
+    "source_pattern": "linked allocation drawback"
+  },
+  {
+    "id": "B-os_file_io-002",
+    "section": "B",
+    "topic": "os_file_io",
+    "difficulty": "easy",
+    "question": "Contiguous file allocation has the drawback of",
+    "options": [
+      "slow sequential access",
+      "external fragmentation and difficulty growing files",
+      "pointer storage in each block",
+      "no direct access"
+    ],
+    "answer": 1,
+    "explanation": "Files need runs of adjacent blocks, so free space fragments into unusable holes, and growth may need relocation. Access is fast, both sequential and direct.",
+    "high_yield": false,
+    "tags": [
+      "allocation"
+    ]
+  },
+  {
+    "id": "B-os_file_io-003",
+    "section": "B",
+    "topic": "os_file_io",
+    "difficulty": "medium",
+    "question": "Indexed allocation stores the pointers to a file's blocks in",
+    "options": [
+      "the blocks themselves",
+      "the directory entry only",
+      "an index block",
+      "the boot block"
+    ],
+    "answer": 2,
+    "explanation": "One index block holds the list of data-block addresses, which gives direct access without external fragmentation. Large files need multi-level or linked index blocks.",
+    "high_yield": false,
+    "tags": [
+      "allocation"
+    ]
+  },
+  {
+    "id": "B-os_file_io-004",
+    "section": "B",
+    "topic": "os_file_io",
+    "difficulty": "medium",
+    "question": "In a UNIX file system, the inode does NOT contain",
+    "options": [
+      "the file's size",
+      "the owner and permissions",
+      "pointers to data blocks",
+      "the file's name"
+    ],
+    "answer": 3,
+    "explanation": "File names live in directory entries that map a name to an inode number, which is why one inode can have several names (hard links).",
+    "high_yield": true,
+    "tags": [
+      "inode"
+    ],
+    "source_pattern": "inode contents"
+  },
+  {
+    "id": "B-os_file_io-005",
+    "section": "B",
+    "topic": "os_file_io",
+    "difficulty": "medium",
+    "question": "Two hard links to the same file share the same",
+    "options": [
+      "inode",
+      "directory entry",
+      "file name",
+      "parent directory"
+    ],
+    "answer": 0,
+    "explanation": "A hard link is just another directory entry pointing to the same inode, so the data is freed only when the link count reaches zero. A symbolic link is a separate file holding a path.",
+    "high_yield": true,
+    "tags": [
+      "links"
+    ],
+    "source_pattern": "hard vs soft link"
+  },
+  {
+    "id": "B-os_file_io-006",
+    "section": "B",
+    "topic": "os_file_io",
+    "difficulty": "medium",
+    "question": "Which directory structure allows a file to be shared by several users without copying it?",
+    "options": [
+      "Single-level directory",
+      "Acyclic-graph directory",
+      "Two-level directory",
+      "Flat file with no names"
+    ],
+    "answer": 1,
+    "explanation": "Links in an acyclic graph let one file or directory appear in several places. Single- and two-level structures give each name exactly one place.",
+    "high_yield": false,
+    "tags": [
+      "directories"
+    ]
+  },
+  {
+    "id": "B-os_file_io-007",
+    "section": "B",
+    "topic": "os_file_io",
+    "difficulty": "easy",
+    "question": "RAID 0 provides",
+    "options": [
+      "mirroring of every disk",
+      "single-parity fault tolerance",
+      "striping for performance but no redundancy",
+      "double-parity fault tolerance"
+    ],
+    "answer": 2,
+    "explanation": "Blocks are spread over all disks, which speeds up transfers, but one disk failure loses the whole array.",
+    "high_yield": true,
+    "tags": [
+      "raid"
+    ],
+    "source_pattern": "RAID level features"
+  },
+  {
+    "id": "B-os_file_io-008",
+    "section": "B",
+    "topic": "os_file_io",
+    "difficulty": "medium",
+    "question": "Which disk-scheduling algorithm can cause starvation of requests far from the head?",
+    "options": [
+      "FCFS",
+      "C-SCAN",
+      "LOOK",
+      "SSTF"
+    ],
+    "answer": 3,
+    "explanation": "Shortest seek first keeps choosing nearby requests, so a distant request can wait indefinitely under heavy load. FCFS is fair and the elevator variants bound the wait.",
+    "high_yield": true,
+    "tags": [
+      "disk-scheduling",
+      "sstf"
+    ],
+    "source_pattern": "SSTF starvation"
+  },
+  {
+    "id": "B-os_file_io-009",
+    "section": "B",
+    "topic": "os_file_io",
+    "difficulty": "medium",
+    "question": "A disk spins at 7200 RPM. The average rotational latency is about",
+    "options": [
+      "4.17 ms",
+      "8.33 ms",
+      "2.08 ms",
+      "16.67 ms"
+    ],
+    "answer": 0,
+    "explanation": "One rotation takes 60000/7200 = 8.33 ms. On average the target sector is half a rotation away: 8.33/2 = 4.17 ms.",
+    "high_yield": true,
+    "tags": [
+      "rotational-latency"
+    ],
+    "source_pattern": "rotational latency computation"
+  },
+  {
+    "id": "B-os_file_io-010",
+    "section": "B",
+    "topic": "os_file_io",
+    "difficulty": "medium",
+    "question": "Total disk access time is best expressed as",
+    "options": [
+      "seek time x rotational latency",
+      "seek time + rotational latency + transfer time",
+      "transfer time only",
+      "seek time - transfer time"
+    ],
+    "answer": 1,
+    "explanation": "The arm moves to the cylinder (seek), the platter rotates to the sector (latency), then the data is read (transfer). Seek usually dominates.",
+    "high_yield": false,
+    "tags": [
+      "disk-access-time"
+    ]
+  },
+  {
+    "id": "B-os_file_io-011",
+    "section": "B",
+    "topic": "os_file_io",
+    "difficulty": "medium",
+    "question": "A File Allocation Table (FAT) file system records the chain of blocks of a file",
+    "options": [
+      "inside each data block only",
+      "in the inode's direct pointers",
+      "in a table kept at the start of the volume, one entry per cluster",
+      "in the boot sector"
+    ],
+    "answer": 2,
+    "explanation": "The directory entry stores the first cluster, and each FAT entry gives the next cluster, so following the chain in the (cached) table avoids reading the data blocks themselves.",
+    "high_yield": false,
+    "tags": [
+      "fat"
+    ]
+  },
+  {
+    "id": "B-os_file_io-012",
+    "section": "B",
+    "topic": "os_file_io",
+    "difficulty": "easy",
+    "question": "Direct Memory Access (DMA) is used so that",
+    "options": [
+      "the CPU can read the disk directly",
+      "caches are bypassed for instructions",
+      "interrupts are disabled",
+      "a device controller can transfer data to memory without CPU involvement for every byte"
+    ],
+    "answer": 3,
+    "explanation": "The CPU programs the DMA controller once, and it moves the block and raises a single interrupt when finished, freeing the CPU for other work.",
+    "high_yield": false,
+    "tags": [
+      "io",
+      "dma"
+    ]
+  }
+]

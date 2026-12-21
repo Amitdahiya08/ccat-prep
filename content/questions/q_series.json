@@ -1,0 +1,339 @@
+[
+  {
+    "id": "A-q_series-001",
+    "section": "A",
+    "topic": "q_series",
+    "difficulty": "easy",
+    "question": "Find the next term: 2, 6, 12, 20, 30, ?",
+    "options": [
+      "42",
+      "40",
+      "44",
+      "38"
+    ],
+    "answer": 0,
+    "explanation": "Terms are n(n+1): 1x2, 2x3, 3x4, 4x5, 5x6. Next 6x7 = 42. Differences 4, 6, 8, 10 then 12 agree: 30 + 12 = 42.",
+    "high_yield": true,
+    "tags": [
+      "pronic"
+    ],
+    "source_pattern": "n(n+1) series"
+  },
+  {
+    "id": "A-q_series-002",
+    "section": "A",
+    "topic": "q_series",
+    "difficulty": "easy",
+    "question": "Find the next term: 1, 8, 27, 64, ?",
+    "options": [
+      "100",
+      "125",
+      "216",
+      "121"
+    ],
+    "answer": 1,
+    "explanation": "Perfect cubes 1^3, 2^3, 3^3, 4^3. Next is 5^3 = 125.",
+    "high_yield": false,
+    "tags": [
+      "cubes"
+    ],
+    "source_pattern": "perfect cubes"
+  },
+  {
+    "id": "A-q_series-003",
+    "section": "A",
+    "topic": "q_series",
+    "difficulty": "medium",
+    "question": "Find the next term: 3, 6, 11, 18, 27, ?",
+    "options": [
+      "36",
+      "40",
+      "39",
+      "38"
+    ],
+    "answer": 3,
+    "explanation": "Terms are n^2 + 2 for n = 1..5: 3, 6, 11, 18, 27. Next n = 6: 36 + 2 = 38. Differences 3, 5, 7, 9 then 11 give the same.",
+    "high_yield": true,
+    "tags": [
+      "squares"
+    ],
+    "source_pattern": "squares plus a constant"
+  },
+  {
+    "id": "A-q_series-004",
+    "section": "A",
+    "topic": "q_series",
+    "difficulty": "medium",
+    "question": "Find the next term: 7, 13, 25, 49, 97, ?",
+    "options": [
+      "194",
+      "195",
+      "193",
+      "189"
+    ],
+    "answer": 2,
+    "explanation": "Each term = 2 x previous - 1: 2x7-1 = 13, 2x13-1 = 25, 2x49-1 = 97. Next = 2 x 97 - 1 = 193.",
+    "high_yield": false,
+    "tags": [
+      "multiply-subtract"
+    ],
+    "source_pattern": "double and subtract"
+  },
+  {
+    "id": "A-q_series-005",
+    "section": "A",
+    "topic": "q_series",
+    "difficulty": "easy",
+    "question": "Find the next term: 5, 6, 8, 11, 15, ?",
+    "options": [
+      "19",
+      "21",
+      "22",
+      "20"
+    ],
+    "answer": 3,
+    "explanation": "Differences 1, 2, 3, 4 rise by 1, so the next difference is 5: 15 + 5 = 20.",
+    "high_yield": true,
+    "tags": [
+      "second-difference"
+    ],
+    "source_pattern": "differences rise by one"
+  },
+  {
+    "id": "A-q_series-006",
+    "section": "A",
+    "topic": "q_series",
+    "difficulty": "easy",
+    "question": "Find the next term: 1, 1, 2, 3, 5, 8, ?",
+    "options": [
+      "13",
+      "11",
+      "12",
+      "14"
+    ],
+    "answer": 0,
+    "explanation": "Fibonacci: each term is the sum of the two before it. 5 + 8 = 13.",
+    "high_yield": false,
+    "tags": [
+      "fibonacci"
+    ]
+  },
+  {
+    "id": "A-q_series-007",
+    "section": "A",
+    "topic": "q_series",
+    "difficulty": "easy",
+    "question": "Find the next term: 2, 3, 5, 7, 11, 13, ?",
+    "options": [
+      "15",
+      "16",
+      "17",
+      "21"
+    ],
+    "answer": 2,
+    "explanation": "Consecutive primes; after 13 comes 17 (15 and 16 are composite).",
+    "high_yield": true,
+    "tags": [
+      "primes"
+    ],
+    "source_pattern": "prime number series"
+  },
+  {
+    "id": "A-q_series-008",
+    "section": "A",
+    "topic": "q_series",
+    "difficulty": "medium",
+    "question": "Find the next term: 1, 3, 7, 15, 31, ?",
+    "options": [
+      "62",
+      "63",
+      "64",
+      "47"
+    ],
+    "answer": 1,
+    "explanation": "Each term is double the previous plus 1 (also 2^n - 1). 31 x 2 + 1 = 63.",
+    "high_yield": false,
+    "tags": [
+      "double-plus-one"
+    ],
+    "source_pattern": "2^n - 1 series"
+  },
+  {
+    "id": "A-q_series-009",
+    "section": "A",
+    "topic": "q_series",
+    "difficulty": "hard",
+    "question": "Find the next term: 0, 6, 24, 60, 120, ?",
+    "options": [
+      "196",
+      "210",
+      "216",
+      "240"
+    ],
+    "answer": 1,
+    "explanation": "Terms are n^3 - n: 1-1 = 0, 8-2 = 6, 27-3 = 24, 64-4 = 60, 125-5 = 120. Next n = 6: 216 - 6 = 210.",
+    "high_yield": false,
+    "tags": [
+      "cubes"
+    ]
+  },
+  {
+    "id": "A-q_series-010",
+    "section": "A",
+    "topic": "q_series",
+    "difficulty": "medium",
+    "question": "Find the next term: 1, 2, 6, 24, 120, ?",
+    "options": [
+      "720",
+      "240",
+      "600",
+      "360"
+    ],
+    "answer": 0,
+    "explanation": "Factorials 1!, 2!, 3!, 4!, 5!. Next 6! = 720; the multipliers are 2, 3, 4, 5 then 6.",
+    "high_yield": false,
+    "tags": [
+      "factorial"
+    ],
+    "source_pattern": "factorial series"
+  },
+  {
+    "id": "A-q_series-011",
+    "section": "A",
+    "topic": "q_series",
+    "difficulty": "hard",
+    "question": "Find the next term: 120, 99, 80, 63, 48, 35, ?",
+    "options": [
+      "25",
+      "26",
+      "24",
+      "21"
+    ],
+    "answer": 2,
+    "explanation": "Terms are n^2 - 1 for n = 11, 10, 9, 8, 7, 6. Next n = 5: 25 - 1 = 24. Differences 21, 19, 17, 15, 13 then 11 give the same.",
+    "high_yield": false,
+    "tags": [
+      "squares",
+      "decreasing"
+    ]
+  },
+  {
+    "id": "A-q_series-012",
+    "section": "A",
+    "topic": "q_series",
+    "difficulty": "easy",
+    "question": "Find the next term: 4, 9, 16, 25, 36, ?",
+    "options": [
+      "48",
+      "47",
+      "50",
+      "49"
+    ],
+    "answer": 3,
+    "explanation": "Squares of 2, 3, 4, 5, 6. Next is 7^2 = 49.",
+    "high_yield": false,
+    "tags": [
+      "squares"
+    ],
+    "source_pattern": "perfect squares"
+  },
+  {
+    "id": "A-q_series-013",
+    "section": "A",
+    "topic": "q_series",
+    "difficulty": "medium",
+    "question": "Find the wrong term in the series: 3, 6, 12, 24, 50, 96, 192",
+    "options": [
+      "24",
+      "50",
+      "96",
+      "192"
+    ],
+    "answer": 1,
+    "explanation": "Each term doubles: 3, 6, 12, 24, 48, 96, 192. The term 50 should be 48.",
+    "high_yield": false,
+    "tags": [
+      "wrong-term"
+    ],
+    "source_pattern": "wrong term in a geometric series"
+  },
+  {
+    "id": "A-q_series-014",
+    "section": "A",
+    "topic": "q_series",
+    "difficulty": "medium",
+    "question": "Find the wrong term in the series: 2, 5, 10, 17, 26, 38, 50",
+    "options": [
+      "38",
+      "26",
+      "17",
+      "50"
+    ],
+    "answer": 0,
+    "explanation": "Terms are n^2 + 1: 2, 5, 10, 17, 26, 37, 50. The sixth term should be 37, not 38.",
+    "high_yield": false,
+    "tags": [
+      "wrong-term",
+      "squares"
+    ],
+    "source_pattern": "wrong term in a squares series"
+  },
+  {
+    "id": "A-q_series-015",
+    "section": "A",
+    "topic": "q_series",
+    "difficulty": "medium",
+    "question": "Find the next term: 8, 12, 9, 13, 10, 14, ?",
+    "options": [
+      "15",
+      "16",
+      "11",
+      "12"
+    ],
+    "answer": 2,
+    "explanation": "Two interleaved series: 8, 9, 10, ... (+1) and 12, 13, 14, ... (+1). The next term is the odd-place 11.",
+    "high_yield": true,
+    "tags": [
+      "interleaved"
+    ],
+    "source_pattern": "two interleaved series"
+  },
+  {
+    "id": "A-q_series-016",
+    "section": "A",
+    "topic": "q_series",
+    "difficulty": "hard",
+    "question": "Find the next term: 2, 7, 14, 23, 34, 47, ?",
+    "options": [
+      "60",
+      "61",
+      "64",
+      "62"
+    ],
+    "answer": 3,
+    "explanation": "Differences 5, 7, 9, 11, 13 rise by 2, so the next difference is 15: 47 + 15 = 62. (Terms are n^2 + 2n - 1.)",
+    "high_yield": false,
+    "tags": [
+      "second-difference"
+    ]
+  },
+  {
+    "id": "A-q_series-017",
+    "section": "A",
+    "topic": "q_series",
+    "difficulty": "easy",
+    "question": "Find the next term: 5, 10, 20, 40, 80, ?",
+    "options": [
+      "160",
+      "120",
+      "100",
+      "90"
+    ],
+    "answer": 0,
+    "explanation": "Each term is double the previous one: 80 x 2 = 160.",
+    "high_yield": false,
+    "tags": [
+      "geometric"
+    ]
+  }
+]

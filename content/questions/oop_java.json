@@ -1,0 +1,734 @@
+[
+ {
+  "id": "B-oop_java-001",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "easy",
+  "question": "What is the output?\n```java\nString s1=\"hi\"; String s2=\"hi\"; String s3=new String(\"hi\");\nSystem.out.println((s1==s2)+\" \"+(s1==s3)+\" \"+s1.equals(s3));\n```",
+  "options": [
+   "true true true",
+   "true false true",
+   "false false true",
+   "true false false"
+  ],
+  "answer": 1,
+  "explanation": "Identical literals share one pooled object, so s1==s2 is true. new String creates a separate heap object, so s1==s3 compares different references (false), while equals compares contents (true).",
+  "high_yield": true,
+  "tags": [
+   "string-pool",
+   "equals"
+  ],
+  "source_pattern": "string pool"
+ },
+ {
+  "id": "B-oop_java-002",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "medium",
+  "question": "What is printed?\n```java\nstatic int f(){ try{ return 1; } finally{ System.out.print(\"F \"); } }\nSystem.out.println(f());\n```",
+  "options": [
+   "1 F",
+   "1",
+   "F",
+   "F 1"
+  ],
+  "answer": 3,
+  "explanation": "The return value is computed, then finally runs and prints F, and only then does the method return to the caller. println then prints 1.",
+  "high_yield": true,
+  "tags": [
+   "finally",
+   "return"
+  ],
+  "source_pattern": "finally"
+ },
+ {
+  "id": "B-oop_java-003",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "hard",
+  "question": "What does g() return?\n```java\nstatic int g(){ int x=1; try{ return x; } finally{ x=5; } }\n```",
+  "options": [
+   "1",
+   "5",
+   "6",
+   "Compile error"
+  ],
+  "answer": 0,
+  "explanation": "The value of x (1) is saved for the return before finally runs. Changing the local variable x afterwards does not alter the saved value.",
+  "high_yield": true,
+  "tags": [
+   "finally",
+   "return"
+  ],
+  "source_pattern": "finally"
+ },
+ {
+  "id": "B-oop_java-004",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "hard",
+  "question": "What is the output?\n```java\nclass P{ static{System.out.print(\"Ps \");} {System.out.print(\"Pi \");} P(){System.out.print(\"Pc \");} }\nclass C extends P{ static{System.out.print(\"Cs \");} {System.out.print(\"Ci \");} C(){System.out.print(\"Cc \");} }\nnew C();\n```",
+  "options": [
+   "Ps Cs Pi Pc Ci Cc",
+   "Pi Pc Ci Cc Ps Cs",
+   "Ps Pi Pc Cs Ci Cc",
+   "Cs Ps Ci Cc Pi Pc"
+  ],
+  "answer": 0,
+  "explanation": "On first use, class loading runs the static blocks parent first (Ps, Cs). Then for the new object: parent instance initialiser and constructor (Pi, Pc), then the child's (Ci, Cc). A second new C() would print only Pi Pc Ci Cc.",
+  "high_yield": false,
+  "tags": [
+   "initialization-order"
+  ]
+ },
+ {
+  "id": "B-oop_java-005",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "hard",
+  "question": "What is the output?\n```java\nclass P{ int x=1; int get(){return x;} }\nclass C extends P{ int x=2; int get(){return x;} }\nP p=new C(); System.out.println(p.x+\" \"+p.get());\n```",
+  "options": [
+   "2 2",
+   "1 1",
+   "1 2",
+   "2 1"
+  ],
+  "answer": 2,
+  "explanation": "Fields are not polymorphic: p.x uses the declared type P, so 1. The method get is overridden and dispatched on the real type C, returning C's x, which is 2.",
+  "high_yield": false,
+  "tags": [
+   "field-hiding",
+   "polymorphism"
+  ]
+ },
+ {
+  "id": "B-oop_java-006",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "medium",
+  "question": "What is the output?\n```java\nInteger i1=127,i2=127,i3=128,i4=128;\nSystem.out.println((i1==i2)+\" \"+(i3==i4)+\" \"+i3.equals(i4));\n```",
+  "options": [
+   "true true true",
+   "false false true",
+   "true false false",
+   "true false true"
+  ],
+  "answer": 3,
+  "explanation": "Autoboxing reuses cached Integer objects for values from -128 to 127, so 127 gives the same object while 128 creates two different objects. equals compares the numeric value.",
+  "high_yield": true,
+  "tags": [
+   "wrapper",
+   "integer-cache"
+  ],
+  "source_pattern": "wrapper"
+ },
+ {
+  "id": "B-oop_java-007",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "medium",
+  "question": "What are the two lines printed?\n```java\nSystem.out.println(\"1\"+2+3);\nSystem.out.println(1+2+\"3\");\n```",
+  "options": [
+   "123 and 33",
+   "123 and 123",
+   "6 and 33",
+   "15 and 6"
+  ],
+  "answer": 0,
+  "explanation": "Evaluation is left to right. \"1\"+2 is the string \"12\", then +3 gives \"123\". In 1+2+\"3\" the integers add first (3), then the string concatenation gives \"33\".",
+  "high_yield": true,
+  "tags": [
+   "string",
+   "concatenation"
+  ],
+  "source_pattern": "string"
+ },
+ {
+  "id": "B-oop_java-008",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "medium",
+  "question": "What is the output?\n```java\nclass P{ static void s(){System.out.print(\"P \");} void i(){System.out.print(\"Pi \");} }\nclass C extends P{ static void s(){System.out.print(\"C \");} void i(){System.out.print(\"Ci \");} }\nP p=new C(); p.s(); p.i();\n```",
+  "options": [
+   "C Ci",
+   "P Pi",
+   "P Ci",
+   "C Pi"
+  ],
+  "answer": 2,
+  "explanation": "Static methods are not overridden, they are hidden, and the one used depends on the reference type P. The instance method i is overridden, so the object's real type C decides.",
+  "high_yield": false,
+  "tags": [
+   "static",
+   "method-hiding"
+  ]
+ },
+ {
+  "id": "B-oop_java-009",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "medium",
+  "question": "What is the output?\n```java\ntry{ int[] x=new int[2]; x[2]=1; System.out.print(\"A \"); }\ncatch(ArithmeticException e){ System.out.print(\"B \"); }\ncatch(RuntimeException e){ System.out.print(\"C \"); }\nfinally{ System.out.print(\"D \"); }\nSystem.out.print(\"E\");\n```",
+  "options": [
+   "A D E",
+   "C D E",
+   "B D E",
+   "C E"
+  ],
+  "answer": 1,
+  "explanation": "Index 2 is out of bounds for an array of length 2, throwing ArrayIndexOutOfBoundsException. It is not an ArithmeticException but is a RuntimeException, so C prints, finally prints D and execution continues with E.",
+  "high_yield": false,
+  "tags": [
+   "exceptions",
+   "catch-order"
+  ]
+ },
+ {
+  "id": "B-oop_java-010",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "medium",
+  "question": "What does the list hold at the end?\n```java\nList<Integer> l=new ArrayList<>(Arrays.asList(10,20,30,40));\nl.remove(1); l.remove(Integer.valueOf(40));\nSystem.out.println(l);\n```",
+  "options": [
+   "[10, 30]",
+   "[10, 20, 30]",
+   "[20, 30]",
+   "[10, 20]"
+  ],
+  "answer": 0,
+  "explanation": "remove(1) with an int argument removes the element at index 1 (20). remove(Integer.valueOf(40)) removes the element whose value is 40. [10, 30] remains.",
+  "high_yield": false,
+  "tags": [
+   "collections",
+   "arraylist"
+  ]
+ },
+ {
+  "id": "B-oop_java-011",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "medium",
+  "question": "What does the output look like?\n```java\nSet<String> s=new HashSet<>(); s.add(\"a\"); s.add(\"b\"); s.add(\"a\");\nMap<String,Integer> m=new TreeMap<>(); m.put(\"z\",1); m.put(\"c\",2); m.put(\"z\",3);\nSystem.out.println(s.size()+\" \"+m);\n```",
+  "options": [
+   "3 {z=3, c=2}",
+   "2 {c=2, z=3}",
+   "2 {z=1, c=2}",
+   "2 {z=3, c=2}"
+  ],
+  "answer": 1,
+  "explanation": "A set ignores duplicates, so size is 2. A TreeMap keeps keys sorted (c before z) and put on an existing key overwrites the value (z=3).",
+  "high_yield": false,
+  "tags": [
+   "collections",
+   "set",
+   "treemap"
+  ]
+ },
+ {
+  "id": "B-oop_java-012",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "hard",
+  "question": "What is printed?\n```java\nstatic void f(long x){System.out.print(\"long \");}\nstatic void f(Integer x){System.out.print(\"Integer \");}\nstatic void f(Object x){System.out.print(\"Object \");}\nf(5); f(\"s\"); byte b=1; f(b);\n```",
+  "options": [
+   "Integer Object long",
+   "long Object Object",
+   "Integer String long",
+   "long Object long"
+  ],
+  "answer": 3,
+  "explanation": "Java prefers widening over boxing. f(5) widens int to long, so long. A String fits only Object. A byte also widens to long.",
+  "high_yield": true,
+  "tags": [
+   "overload-resolution"
+  ],
+  "source_pattern": "overload resolution"
+ },
+ {
+  "id": "B-oop_java-013",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "hard",
+  "question": "What is the output?\n```java\nclass P{ P(){ System.out.print(\"P \"); show(); } void show(){ System.out.print(\"Pshow \"); } }\nclass C extends P{ int v=5; C(){ super(); System.out.print(\"C \"+v+\" \"); } void show(){ System.out.print(\"Cshow\"+v+\" \"); } }\nnew C();\n```",
+  "options": [
+   "P Pshow C 5",
+   "P Cshow0 C 5",
+   "P Cshow5 C 5",
+   "Cshow0 P C 5"
+  ],
+  "answer": 1,
+  "explanation": "The parent constructor runs first and calls the overridden show, so Cshow is used, but C's field v has not been initialised yet and shows 0. Afterwards v becomes 5 and C's constructor prints C 5.",
+  "high_yield": true,
+  "tags": [
+   "constructor",
+   "polymorphism"
+  ],
+  "source_pattern": "constructor"
+ },
+ {
+  "id": "B-oop_java-014",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "medium",
+  "question": "What is printed?\n```java\nfinal int[] x={1,2}; x[0]=9; System.out.println(x[0]+x[1]);\nStringBuilder sb=new StringBuilder(\"abc\"); sb.append(\"d\").reverse().insert(1,\"-\");\nSystem.out.println(sb);\nString s=\"abc\"; s.concat(\"d\"); System.out.println(s);\n```",
+  "options": [
+   "3, d-cba, abcd",
+   "11, d-cba, abc",
+   "11, abcd-, abcd",
+   "11, d-cba, abcd"
+  ],
+  "answer": 1,
+  "explanation": "final makes the reference constant, not the array contents, so x[0]=9 is legal and the sum is 11. The builder goes abcd, dcba, d-cba. Strings are immutable: concat returns a new string that is discarded, so s is still abc.",
+  "high_yield": false,
+  "tags": [
+   "final",
+   "stringbuilder"
+  ]
+ },
+ {
+  "id": "B-oop_java-015",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "easy",
+  "question": "What is printed when n is 2?\n```java\nswitch(n){ case 1: System.out.print(\"one \"); case 2: System.out.print(\"two \"); case 3: System.out.print(\"three \"); break; default: System.out.print(\"def \"); }\n```",
+  "options": [
+   "two three",
+   "two",
+   "one two three",
+   "two three def"
+  ],
+  "answer": 0,
+  "explanation": "Execution enters at case 2 and, with no break, falls through into case 3 where break stops it. default is skipped.",
+  "high_yield": true,
+  "tags": [
+   "switch",
+   "fallthrough"
+  ],
+  "source_pattern": "switch"
+ },
+ {
+  "id": "B-oop_java-016",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "medium",
+  "question": "What is printed by this code?\n```java\nstatic int div(int a,int b){ try{ return a/b; }catch(ArithmeticException e){ return -1; }finally{ System.out.print(\"fin \"); } }\nSystem.out.println(div(6,3)+\" \"+div(1,0));\n```",
+  "options": [
+   "2 -1 fin fin",
+   "fin 2 fin -1",
+   "fin fin 2 -1",
+   "2 fin -1 fin"
+  ],
+  "answer": 2,
+  "explanation": "Both calls are evaluated before println runs, and each prints fin from its finally block. The first returns 2; the second hits division by zero, is caught and returns -1.",
+  "high_yield": false,
+  "tags": [
+   "exceptions",
+   "finally",
+   "arithmetic"
+  ]
+ },
+ {
+  "id": "B-oop_java-017",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "medium",
+  "question": "What is printed?\n```java\nSystem.out.println(10/4+\" \"+10%4+\" \"+10/4.0+\" \"+(-7)/2+\" \"+(-7)%3);\n```",
+  "options": [
+   "2.5 2 2.5 -4 2",
+   "2 2 2.5 -3 -1",
+   "2 2 2.5 -4 2",
+   "2 2 2 -3 -1"
+  ],
+  "answer": 1,
+  "explanation": "Integer division truncates toward zero: 10/4=2 and -7/2=-3. The remainder takes the sign of the dividend: 10%4=2 and -7%3=-1. 10/4.0 is a double 2.5.",
+  "high_yield": false,
+  "tags": [
+   "arithmetic",
+   "operators"
+  ]
+ },
+ {
+  "id": "B-oop_java-018",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "medium",
+  "question": "What is printed?\n```java\nabstract class S{ abstract double area(); public String toString(){ return \"A=\"+area(); } }\nclass Sq extends S{ double s; Sq(double s){this.s=s;} double area(){return s*s;} }\nSystem.out.println(new Sq(3));\n```",
+  "options": [
+   "A=9",
+   "A=3.0",
+   "Compile error",
+   "A=9.0"
+  ],
+  "answer": 3,
+  "explanation": "println calls toString, which calls the overridden area giving 3*3 as a double, printed as 9.0.",
+  "high_yield": false,
+  "tags": [
+   "abstract",
+   "tostring"
+  ]
+ },
+ {
+  "id": "B-oop_java-019",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "easy",
+  "question": "What is printed?\n```java\nString s=\"Java\";\nSystem.out.println(s.charAt(2)+\" \"+s.substring(1,3)+\" \"+s.indexOf('v')+\" \"+s.length());\n```",
+  "options": [
+   "a va 1 4",
+   "v ava 2 3",
+   "v av 2 4",
+   "a av 2 4"
+  ],
+  "answer": 2,
+  "explanation": "Index 2 holds 'v'. substring(1,3) takes indices 1 and 2: \"av\". indexOf('v') is 2 and the length is 4.",
+  "high_yield": false,
+  "tags": [
+   "string-methods"
+  ]
+ },
+ {
+  "id": "B-oop_java-020",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "hard",
+  "question": "What does the program print?\n```java\nint x=10; x+=x++ + ++x; System.out.println(x);\nbyte b=(byte)130; System.out.println(b);\n```",
+  "options": [
+   "31 then 130",
+   "32 then 126",
+   "32 then -126",
+   "33 then -126"
+  ],
+  "answer": 2,
+  "explanation": "x += expr is x = x + expr with the old x (10) saved first. Then x++ gives 10 (x=11) and ++x gives 12, so expr=22 and x=32. A byte holds -128..127, so 130 wraps to 130-256=-126.",
+  "high_yield": false,
+  "tags": [
+   "operators",
+   "precedence",
+   "casting"
+  ]
+ },
+ {
+  "id": "B-oop_java-021",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "easy",
+  "question": "Which statement about JDK, JRE and JVM is correct?",
+  "options": [
+   "The JDK contains the JRE, which contains the JVM",
+   "The JVM contains the JDK and JRE",
+   "The JRE contains the compiler javac",
+   "The JDK is needed only to run programs"
+  ],
+  "answer": 0,
+  "explanation": "The JVM executes bytecode; the JRE adds the standard class libraries needed to run programs; the JDK adds development tools such as javac. Running needs only the JRE, compiling needs the JDK.",
+  "high_yield": true,
+  "tags": [
+   "jvm",
+   "jre",
+   "jdk"
+  ],
+  "source_pattern": "jvm"
+ },
+ {
+  "id": "B-oop_java-022",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "easy",
+  "question": "Java is called platform independent because:",
+  "options": [
+   "The source code is compiled directly to machine code for every OS",
+   "The compiler produces bytecode that any JVM can run",
+   "It needs no runtime",
+   "It has no standard library"
+  ],
+  "answer": 1,
+  "explanation": "javac produces platform-neutral bytecode. Each platform's JVM interprets or JIT-compiles it, so the same .class file runs anywhere a JVM exists.",
+  "high_yield": true,
+  "tags": [
+   "bytecode",
+   "platform-independence"
+  ],
+  "source_pattern": "bytecode"
+ },
+ {
+  "id": "B-oop_java-023",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "medium",
+  "question": "Which description of final, finally and finalize is right?",
+  "options": [
+   "final is a modifier, finally is an exception-handling block, finalize is a method called by the garbage collector",
+   "All three are keywords for exception handling",
+   "final is a method, finalize is a modifier",
+   "finally is run only when an exception occurs"
+  ],
+  "answer": 0,
+  "explanation": "final prevents reassignment, overriding or inheritance. finally always runs after try (and catch). finalize() is an Object method the GC may call before reclaiming an object, and is deprecated.",
+  "high_yield": true,
+  "tags": [
+   "final",
+   "finally",
+   "finalize"
+  ],
+  "source_pattern": "final"
+ },
+ {
+  "id": "B-oop_java-024",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "medium",
+  "question": "Why is the String class immutable in Java?",
+  "options": [
+   "It is stored in a CPU register",
+   "It is declared with the volatile keyword",
+   "Its methods are all static",
+   "Its contents cannot change after creation, which allows pooling and safe sharing"
+  ],
+  "answer": 3,
+  "explanation": "Once created, a String's characters never change; operations return new strings. That lets the JVM share literals in the string pool and makes strings safe as map keys and across threads.",
+  "high_yield": true,
+  "tags": [
+   "string",
+   "immutability"
+  ],
+  "source_pattern": "string"
+ },
+ {
+  "id": "B-oop_java-025",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "medium",
+  "question": "Which of the following is a checked exception in Java?",
+  "options": [
+   "NullPointerException",
+   "ArithmeticException",
+   "ArrayIndexOutOfBoundsException",
+   "IOException"
+  ],
+  "answer": 3,
+  "explanation": "Checked exceptions extend Exception (but not RuntimeException) and must be caught or declared with throws. The other three are unchecked RuntimeExceptions.",
+  "high_yield": false,
+  "tags": [
+   "exceptions",
+   "checked"
+  ]
+ },
+ {
+  "id": "B-oop_java-026",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "easy",
+  "question": "The keyword used in a method signature to declare the exceptions it may pass to its caller is:",
+  "options": [
+   "throw",
+   "throws",
+   "throwable",
+   "try"
+  ],
+  "answer": 1,
+  "explanation": "`throws` appears in the declaration, listing exception types. `throw` is the statement that actually raises an exception object.",
+  "high_yield": false,
+  "tags": [
+   "exceptions",
+   "throw",
+   "throws"
+  ]
+ },
+ {
+  "id": "B-oop_java-027",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "easy",
+  "question": "In Java, memory occupied by objects that are no longer reachable is reclaimed by:",
+  "options": [
+   "The programmer with free()",
+   "The compiler at compile time",
+   "The garbage collector",
+   "The operating system after each statement"
+  ],
+  "answer": 2,
+  "explanation": "Java has no explicit deallocation. The garbage collector finds unreachable objects on the heap and reclaims them. System.gc() is only a hint.",
+  "high_yield": false,
+  "tags": [
+   "garbage-collection"
+  ]
+ },
+ {
+  "id": "B-oop_java-028",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "medium",
+  "question": "Java supports multiple inheritance of type through:",
+  "options": [
+   "Extending several classes",
+   "Abstract constructors",
+   "Static blocks",
+   "Interfaces"
+  ],
+  "answer": 3,
+  "explanation": "A class may extend only one class but implement any number of interfaces, which avoids the diamond problem of state.",
+  "high_yield": true,
+  "tags": [
+   "interface",
+   "multiple-inheritance"
+  ],
+  "source_pattern": "interface"
+ },
+ {
+  "id": "B-oop_java-029",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "easy",
+  "question": "Which statement about Java packages is true?",
+  "options": [
+   "A package must contain exactly one class",
+   "import statements are required to use classes of java.lang",
+   "A package groups related classes and avoids name conflicts",
+   "The package statement can appear anywhere in the file"
+  ],
+  "answer": 2,
+  "explanation": "Packages organise classes into namespaces. java.lang is imported automatically. The package declaration must be the first statement in the source file.",
+  "high_yield": false,
+  "tags": [
+   "packages"
+  ]
+ },
+ {
+  "id": "B-oop_java-030",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "medium",
+  "question": "The correct entry point signature for a standard Java application is:",
+  "options": [
+   "public void main(String args)",
+   "static int main(String[] args)",
+   "public static void Main(String args)",
+   "public static void main(String[] args)"
+  ],
+  "answer": 3,
+  "explanation": "The JVM calls a public static method named main with a String array parameter and void return, without creating an object. Java is case-sensitive, so Main would not do.",
+  "high_yield": false,
+  "tags": [
+   "main-method"
+  ]
+ },
+ {
+  "id": "B-oop_java-031",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "easy",
+  "question": "Which class is the root of the class hierarchy in Java?",
+  "options": [
+   "java.lang.Object",
+   "java.lang.Class",
+   "java.lang.System",
+   "java.util.Root"
+  ],
+  "answer": 0,
+  "explanation": "Every class directly or indirectly extends Object, which supplies methods such as toString, equals and hashCode.",
+  "high_yield": false,
+  "tags": [
+   "object-class"
+  ]
+ },
+ {
+  "id": "B-oop_java-032",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "medium",
+  "question": "Which statement about HashMap and TreeMap is correct?",
+  "options": [
+   "HashMap keeps keys sorted and disallows null",
+   "TreeMap is faster than HashMap for lookups in general",
+   "Both preserve insertion order",
+   "HashMap allows one null key and has no sorted order; TreeMap keeps keys sorted"
+  ],
+  "answer": 3,
+  "explanation": "HashMap hashes the keys (average O(1) access, order not guaranteed, one null key allowed). TreeMap is a red-black tree with O(log n) operations and sorted keys.",
+  "high_yield": false,
+  "tags": [
+   "collections",
+   "hashmap"
+  ]
+ },
+ {
+  "id": "B-oop_java-033",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "easy",
+  "question": "In a Java constructor, a call to super(...) must be:",
+  "options": [
+   "The last statement of the constructor",
+   "Placed inside a static block",
+   "The first statement of the constructor",
+   "Written only in abstract classes"
+  ],
+  "answer": 2,
+  "explanation": "The parent part of an object must be built before the child, so an explicit super(...) or this(...) call has to be the first statement. If it is omitted, the compiler inserts a call to super().",
+  "high_yield": false,
+  "tags": [
+   "super",
+   "this"
+  ]
+ },
+ {
+  "id": "B-oop_java-034",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "medium",
+  "question": "Which statement about ArrayList and Vector in Java is correct?",
+  "options": [
+   "ArrayList is synchronized and Vector is not",
+   "Neither can grow beyond its initial size",
+   "Vector methods are synchronized, whereas ArrayList methods are not",
+   "Both are fixed-size arrays"
+  ],
+  "answer": 2,
+  "explanation": "Both are growable arrays backed by an array, but Vector's methods are synchronized (thread-safe, slower) while ArrayList's are not.",
+  "high_yield": false,
+  "tags": [
+   "collections",
+   "vector",
+   "arraylist"
+  ]
+ },
+ {
+  "id": "B-oop_java-035",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "easy",
+  "question": "Which of the following can be instantiated directly with `new` in Java?",
+  "options": [
+   "A concrete class",
+   "An interface",
+   "An abstract class",
+   "An enum type's constructor from outside"
+  ],
+  "answer": 0,
+  "explanation": "An interface and an abstract class are incomplete types and can only be instantiated through a concrete subclass or implementation (or an anonymous class). A concrete class has all methods defined.",
+  "high_yield": false,
+  "tags": [
+   "abstract",
+   "interface"
+  ]
+ },
+ {
+  "id": "B-oop_java-036",
+  "section": "B",
+  "topic": "oop_java",
+  "difficulty": "medium",
+  "question": "A Java member declared without any access modifier is visible:",
+  "options": [
+   "Everywhere",
+   "Within its own package only",
+   "Only inside its own class",
+   "In its package and in subclasses in other packages"
+  ],
+  "answer": 1,
+  "explanation": "The default (package-private) access allows classes in the same package. protected additionally allows subclasses outside the package, while private limits to the class.",
+  "high_yield": false,
+  "tags": [
+   "access-modifiers"
+  ]
+ }
+]

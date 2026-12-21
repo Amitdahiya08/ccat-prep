@@ -1,0 +1,211 @@
+id: sc_arch
+title: Computer Architecture
+section: C
+group: Computer Architecture & Electronics
+summary: A chapter for the optional Section C paper on how a processor is organised and made fast - the memory hierarchy and cache mapping, the address split, pipelining and its hazards, CPI and the CPU time equation, RISC versus CISC, and addressing modes. Each calculation is derived before it is drilled.
+est_minutes: 44
+concepts:
+  - heading: Why this matters and how the Section C paper tests it
+    body_md: |
+      Computer architecture is the study of how the pieces of a processor and its memory are arranged to run programs quickly. Section C is optional, and its architecture questions are of two kinds: short definitions (what is a structural hazard, which addressing mode keeps the operand in the instruction, what marks a RISC design) and short calculations (effective access time, the tag-index-offset split of an address, pipeline speedup, average CPI, address lines for a memory size). Both kinds are quick once the underlying picture is clear, and both are easy to get wrong if you only memorise formulas.
+
+      The picture to hold in mind is a speed gap. The processor can perform an operation in a fraction of a nanosecond, but main memory takes tens or hundreds of times longer to answer. Almost all of the ideas in this chapter exist to hide that gap or to keep the processor busy while it waits. A cache keeps recently used data close to the processor. A pipeline overlaps the stages of consecutive instructions so that something useful happens in every cycle. A simple, regular instruction set (RISC) makes both of those easier to build. Addressing modes decide how an instruction names its data.
+
+      After reading you should be able to do these things in under a minute each: compute the average access time of a memory system, split a 32-bit address for a direct-mapped or set-associative cache, work out the time and speedup of a pipelined run, average the cycles per instruction of an instruction mix, and name the hazard in a short instruction sequence. You should also be able to classify an instruction by its addressing mode.
+
+      The chapter assumes only the basic CPU picture - registers, ALU, control unit, buses and the fetch-decode-execute cycle - from the Computer Fundamentals topic.
+  - heading: Memory hierarchy and the principle of locality
+    body_md: |
+      No single kind of memory is at once fast, large and cheap, so computers combine several in a hierarchy. At the top are the registers inside the CPU, which are tiny and answer within a cycle. Next is the cache, built from fast SRAM and often arranged in levels L1, L2 and L3. Below that is main memory (DRAM), then secondary storage such as SSD and disk. Moving down the hierarchy, capacity grows, cost per bit falls and access time rises.
+
+      The hierarchy works because of **locality of reference**, a property of real programs. *Temporal locality* means that a location used now is likely to be used again soon (a loop counter, an instruction inside a loop). *Spatial locality* means that locations near a used one are likely to be used soon (the next element of an array, the next instruction). A cache exploits both: it keeps recently used items (temporal) and it fetches a whole **block** of neighbouring bytes on each miss (spatial).
+
+      When the processor requests an address and the data is found in the cache, that is a **hit**; otherwise it is a **miss**, and the block is brought in from the next level. The **hit ratio** h is the fraction of accesses that hit, and the **miss ratio** is 1 - h.
+
+      The performance measure is the **effective (average) access time**. If a hit takes tc and a miss takes extra time to reach memory, then EAT = h x tc + (1 - h) x (tc + tm) when the cache is searched first and memory is read only after the miss, with tm the memory access time. If the system starts the memory access in parallel with the cache lookup, a miss costs only tm and EAT = h x tc + (1 - h) x tm. The wording of the question decides which formula to use; the first is the usual textbook default for "memory is accessed after a miss".
+
+      For tc = 10 ns, tm = 100 ns and h = 0.9 with memory accessed after the miss: EAT = 0.9 x 10 + 0.1 x (10 + 100) = 9 + 11 = 20 ns. With the parallel version it would be 9 + 10 = 19 ns. The two differ by one miss-ratio times tc, so the choice matters in an exam where the options are close.
+  - heading: Cache organisation - mapping and the address split
+    body_md: |
+      A cache holds blocks (also called lines) of a fixed size, for example 32 bytes. The question the hardware must answer for every address is: *where in the cache could this block be?* The three mapping schemes give three different answers.
+
+      In **direct mapping** every memory block has exactly one possible cache line, chosen by the block number modulo the number of lines. It is simple and fast but suffers conflicts: two blocks that map to the same line keep evicting each other even if the rest of the cache is empty. In **fully associative** mapping a block may go in any line, which removes conflicts but requires comparing the address against every line's tag at once, which is expensive. **Set-associative** mapping is the compromise: the cache is divided into sets, a block maps to exactly one set, and it may occupy any line (way) within that set. A cache with k lines per set is called k-way set-associative; direct mapping is the 1-way case and fully associative is the case with a single set.
+
+      An address is divided into three fields, from the right: the **offset** selects the byte within a block, the **index** selects the line (or set), and the **tag** is the remaining high-order part stored with the line so that the hardware can check that the line really holds the requested block.
+
+      ```
+       31                                              0
+      +----------------+-------------------+-------------+
+      |      TAG       |   INDEX (line)    |   OFFSET    |
+      +----------------+-------------------+-------------+
+        what is left      log2(#lines/sets)   log2(block)
+      ```
+
+      The bit counts are found in that order. Offset bits = log2(block size). Number of lines = cache size / block size. For direct mapping, index bits = log2(lines). For k-way set-associative, sets = lines / k and index bits = log2(sets). Tag bits = address bits - index bits - offset bits.
+
+      For a 16 KB direct-mapped cache with 32-byte blocks and 32-bit addresses: offset = log2(32) = 5; lines = 16384 / 32 = 512, so index = 9; tag = 32 - 9 - 5 = 18. For a 32 KB four-way cache with 64-byte blocks: offset = 6; lines = 32768 / 64 = 512; sets = 512 / 4 = 128, so index = 7; tag = 32 - 7 - 6 = 19. Notice that raising the associativity shrinks the index and so lengthens the tag.
+
+      On a miss when the cache is full, a **replacement policy** picks the victim: LRU (least recently used), FIFO or random. For writes, **write-through** updates the cache and memory together, while **write-back** updates only the cache and marks the line dirty, copying it to memory on eviction.
+  - heading: Pipelining - the idea and the arithmetic
+    body_md: |
+      Think of a laundry with a washer, a dryer and a folding table. Running one load completely before starting the next leaves two of the three machines idle at any moment. If instead you start the second load in the washer as soon as the first moves to the dryer, all three work at once, and one load finishes every cycle after the start-up. A **pipeline** does this with instructions: the work of one instruction is divided into stages (for example fetch, decode, execute, memory access, write-back), and a different instruction occupies each stage in every clock cycle.
+
+      ```
+      cycle:   1    2    3    4    5    6    7
+      I1       IF   ID   EX   MEM  WB
+      I2            IF   ID   EX   MEM  WB
+      I3                 IF   ID   EX   MEM  WB
+      ```
+
+      Pipelining does not make a single instruction faster; it raises **throughput**. With k stages and n instructions, and no stalls, the first instruction needs k cycles to emerge, and each of the remaining n - 1 needs one more cycle. So the pipelined time is **(k + n - 1) cycles**. An unpipelined processor that takes k cycles per instruction needs **n x k** cycles. The speedup is therefore S = n x k / (k + n - 1), which tends to k as n becomes large.
+
+      For a five-stage pipeline running 100 instructions: pipelined = 5 + 99 = 104 cycles, unpipelined = 500, speedup = 500 / 104 = 4.81. Note how close this is to the ideal of 5, and that the (k - 1) = 4 cycles of fill time are the only loss. For only 5 instructions the speedup would be 25 / 9 = 2.78, which shows why the start-up cost matters for short runs.
+
+      In real pipelines the stages are not equally long, and the clock must be as slow as the slowest stage (plus register overhead). Throughput is then one instruction per clock period, and the ideal CPI of a pipeline is 1. Any stall adds to that CPI: if 20% of instructions are branches each costing 2 stall cycles, the average CPI becomes 1 + 0.2 x 2 = 1.4.
+  - heading: Pipeline hazards and how they are handled
+    body_md: |
+      A **hazard** is a situation that prevents the next instruction from executing in its planned cycle. There are three kinds, and naming the kind from a short example is a typical question.
+
+      A **structural hazard** arises when two instructions need the same hardware resource in the same cycle, for example a single memory port used both to fetch an instruction and to load data. The cure is to duplicate the resource (separate instruction and data caches) or to stall one instruction.
+
+      A **data hazard** arises when an instruction depends on the result of an earlier one that has not yet completed. There are three flavours, named by the order of the accesses. **RAW (read after write)** is the true dependency: I2 reads a register that I1 is going to write, so I2 might read the old value. This is the common one. **WAR (write after read)** and **WAW (write after write)** are name dependencies that matter mainly when instructions can be reordered or complete out of order. For example, `ADD R1, R2, R3` followed by `SUB R4, R1, R5` has a RAW hazard on R1. The usual cures are **forwarding (bypassing)**, which routes the ALU result straight to the next instruction's input without waiting for write-back, and **stalling** (inserting bubbles) when forwarding cannot help, as in a load followed immediately by its use.
+
+      A **control hazard** arises from branches: the pipeline fetches the instructions that follow a branch before it knows whether the branch will be taken. The cure is to predict the outcome (a **branch predictor**), to flush the wrongly fetched instructions when the prediction fails, or to use a delayed branch where the compiler fills the slot after the branch with a useful instruction.
+
+      The relationship to performance is direct: every stall cycle adds to the CPI. The three hazard names map to the three causes of waiting, resource, data and control, and that classification alone answers most definition questions.
+  - heading: Performance - CPI, clock rate and CPU time
+    body_md: |
+      The time a program takes depends on three things, and the **CPU time equation** puts them together: CPU time = instruction count x CPI x clock period, which is the same as instruction count x CPI / clock rate. *Instruction count* depends on the program, the compiler and the instruction set. *CPI* (cycles per instruction) depends on the organisation and the instruction mix. The *clock period* depends on the technology and the design.
+
+      Because instructions are of different kinds with different costs, the CPI of a program is a **weighted average**: CPI = sum of (fraction of instructions of type i) x (CPI of type i). It is not the plain mean of the CPIs. Suppose 40% of instructions have CPI 1, 30% have CPI 2 and 30% have CPI 3. The average is 0.4 x 1 + 0.3 x 2 + 0.3 x 3 = 0.4 + 0.6 + 0.9 = 1.9. The plain mean of 1, 2 and 3 would be 2.0, which is the tempting wrong option.
+
+      Using that CPI, a program of 2 x 10^9 instructions on a 2 GHz machine takes 2 x 10^9 x 1.9 / (2 x 10^9) = 1.9 seconds. **MIPS** is the instruction rate, clock rate / (CPI x 10^6), and the warning with MIPS is that it does not compare machines with different instruction sets fairly.
+
+      A principle worth knowing is **Amdahl's law**: if a fraction f of the run time is improved by a factor s, the overall speedup is 1 / ((1 - f) + f / s). Speeding up 40% of a program by a factor of 4 gives 1 / (0.6 + 0.1) = 1.43, not 4. The unimproved part limits the gain.
+
+      Address lines follow from memory size: a byte-addressable memory of N bytes needs log2(N) address lines. For 64 MB = 2^26 bytes, that is 26 lines.
+  - heading: Instruction set design - RISC versus CISC
+    body_md: |
+      Two design philosophies are contrasted in nearly every paper. **RISC (Reduced Instruction Set Computer)** uses a small set of simple instructions, all of the same length, and executes most of them in one cycle. Memory is accessed only by explicit **load** and **store** instructions (a load-store architecture), and arithmetic works on registers, of which there are many. Control is **hardwired**, and the regularity makes pipelining easy. ARM and MIPS are RISC designs. **CISC (Complex Instruction Set Computer)** has many instructions of variable length, including complex ones that perform a memory access and an operation together, many addressing modes, and usually **microprogrammed** control. The aim was compact code and a smaller gap between assembly and high-level language. x86 is the classic CISC family.
+
+      | Feature | RISC | CISC |
+      |---|---|---|
+      | Instruction length | Fixed | Variable |
+      | Instructions | Few, simple | Many, complex |
+      | Memory access | Load/store only | Many instructions touch memory |
+      | Registers | Many | Fewer |
+      | Control unit | Hardwired | Microprogrammed |
+      | Pipelining | Easy | Harder |
+      | Code size | Larger | Smaller |
+
+      The exam's typical statement is "which of the following is a characteristic of RISC?", and the safe answers are fixed-length instructions, load/store architecture, many registers and a simple instruction decoder. Variable-length instructions, complex addressing modes and microcode all point to CISC.
+
+      Instructions may also be classified by the number of address fields: zero-address (stack) machines, one-address (accumulator) machines, two-address and three-address machines. The three-address form `ADD R1, R2, R3` names both sources and the destination, which is typical of RISC.
+  - heading: Addressing modes
+    body_md: |
+      An **addressing mode** is the rule an instruction uses to locate its operand. The commonest modes, in increasing order of memory references, are these.
+
+      In **immediate** mode the operand is part of the instruction itself, as in `ADD R1, #5`. It needs no memory reference for the operand but the constant is limited by the instruction width. In **register** mode the operand is in a named register, which is fast. In **direct (absolute)** mode the instruction contains the memory address of the operand, so one memory access fetches it. In **register indirect** mode the instruction names a register that holds the *address* of the operand, which is the basis of pointers. In **indirect** mode the instruction holds an address whose memory contents are themselves the operand's address, costing two memory accesses. In **indexed** mode the effective address is a base given in the instruction plus the contents of an index register, which suits arrays. In **relative** mode the effective address is the program counter plus an offset, which suits branches and position-independent code.
+
+      | Mode | Operand is found... | Typical use |
+      |---|---|---|
+      | Immediate | in the instruction | constants |
+      | Register | in a register | temporaries |
+      | Direct | at the address given | global variables |
+      | Register indirect | at the address held in a register | pointers |
+      | Indexed | at base + index register | array elements |
+      | Relative | at PC + offset | branches |
+
+      To identify a mode from an example, ask what the operand field contains: the value itself (immediate), a register name (register), a memory address (direct), or a register in brackets (register indirect). The question "in which mode is the operand stored inside the instruction?" is always immediate.
+  - heading: Question patterns and how to attack each
+    body_md: |
+      **Effective access time.** Underline what a miss costs. If the question says memory is accessed *after* the miss (or "the cache is checked first"), use h x tc + (1 - h) x (tc + tm). If it states a plain average, or that both are started together, use h x tc + (1 - h) x tm. Sanity-check that the answer lies between tc and the miss cost.
+
+      **Cache address split.** Do the three subtractions in a fixed order: offset from the block size, lines from the cache size divided by the block size, index from lines (or sets), tag as the leftover. Write the bit counts under a diagram like the one in this chapter.
+
+      **Pipeline time and speedup.** Pipelined cycles are k + n - 1; unpipelined are n x k; speedup is their ratio. Do not forget that fill cost of k - 1 cycles. If the stage times differ, the clock is the longest stage.
+
+      **CPI.** Multiply each fraction by its CPI and add. Never take the plain mean. Then CPU time = instructions x CPI x period.
+
+      **Hazards.** Look for what is shared or what depends on what: shared hardware is structural, a register written then read is a data (RAW) hazard, and a branch is a control hazard.
+
+      **RISC versus CISC and addressing modes.** Keyword matching works: fixed length, load/store and many registers mean RISC; variable length, microcode and complex modes mean CISC; value inside the instruction means immediate; address in a register means register indirect.
+
+      If you remember only five things: a cache hit avoids memory and EAT is a weighted average with a careful miss term; the address splits into tag, index and offset with offset = log2(block) and index = log2(lines or sets); a k-stage pipeline needs k + n - 1 cycles for n instructions; CPI is a weighted average and CPU time is instructions x CPI x period; and the three hazards are structural, data and control.
+formulas:
+  - name: Effective access time
+    formula: EAT = h*tc + (1-h)*(tc + tm)
+    note: Use h*tc + (1-h)*tm only if memory is accessed in parallel or the question says a miss costs only tm.
+  - name: Pipeline time
+    formula: T = (k + n - 1) cycles
+    note: k stages, n instructions, no stalls.
+  - name: Speedup
+    formula: S = n*k / (k + n - 1)
+    note: Approaches k as n grows.
+  - name: Cache index bits
+    formula: index = log2(cache size / block size)
+    note: Direct mapped; offset = log2(block size); for k-way divide the number of lines by k first.
+  - name: Tag bits
+    formula: tag = address bits - index bits - offset bits
+    note: Higher associativity shortens the index and lengthens the tag.
+  - name: Average CPI
+    formula: CPI = sum(fraction_i * CPI_i)
+    note: Weighted, not a plain mean.
+  - name: CPU time
+    formula: CPU time = instruction count x CPI x clock period
+    note: Equivalently instruction count x CPI / clock rate.
+  - name: Amdahl's law
+    formula: Speedup = 1 / ((1 - f) + f / s)
+    note: f is the fraction improved and s the factor by which it is improved.
+shortcuts:
+  - Address lines = log2(memory size in bytes).
+  - For tag size subtract index and offset bits from the address width.
+  - Pipeline speedup for large n is close to the number of stages; compute exactly only when n is small.
+  - A hazard question is solved by asking what is shared (structural), what depends on a register (data) or what is a branch (control).
+  - To spot RISC, look for fixed length, load/store and many registers.
+  - A weighted CPI always lies between the smallest and largest CPI in the mix; use that to reject options.
+worked_examples:
+  - problem: Cache 10 ns, memory 100 ns, hit ratio 0.9, memory accessed after a miss. Find the effective access time.
+    solution_md: |
+      A miss costs the cache lookup plus the memory read: 10 + 100 = 110 ns. EAT = 0.9 x 10 + 0.1 x 110 = 9 + 11 = **20 ns**. If the question had said memory is started in parallel, the miss would cost 100 ns and the answer would be 19 ns.
+  - problem: A 16 KB direct-mapped cache has 32-byte blocks and the address is 32 bits. Find the tag, index and offset widths.
+    solution_md: |
+      Offset = log2(32) = 5 bits. Lines = 16384 / 32 = 512, so index = log2(512) = 9 bits. Tag = 32 - 9 - 5 = **18 bits**. The split is 18 | 9 | 5.
+  - problem: A 32 KB four-way set-associative cache has 64-byte blocks and 32-bit addresses. Find the tag, index and offset widths.
+    solution_md: |
+      Offset = log2(64) = 6. Lines = 32768 / 64 = 512. Sets = 512 / 4 = 128, so index = 7. Tag = 32 - 7 - 6 = **19 bits**. The split is 19 | 7 | 6.
+  - problem: A 5-stage pipeline executes 100 instructions with no stalls. What is the speedup over a non-pipelined unit that takes 5 cycles per instruction?
+    solution_md: |
+      Pipelined cycles = 5 + 100 - 1 = 104. Non-pipelined cycles = 100 x 5 = 500. Speedup = 500 / 104 = **4.81**.
+  - problem: A program has 40% instructions of CPI 1, 30% of CPI 2 and 30% of CPI 3. Find the average CPI, and the run time of 2 x 10^9 instructions on a 2 GHz clock.
+    solution_md: |
+      CPI = 0.4 x 1 + 0.3 x 2 + 0.3 x 3 = 0.4 + 0.6 + 0.9 = **1.9**. Time = instruction count x CPI / clock rate = 2 x 10^9 x 1.9 / (2 x 10^9) = **1.9 s**.
+  - problem: How many address lines does a 64 MB byte-addressable memory need? And what hazard exists between ADD R1,R2,R3 followed by SUB R4,R1,R5 in a simple pipeline?
+    solution_md: |
+      64 MB = 64 x 2^20 = 2^6 x 2^20 = 2^26 bytes, so **26** address lines. In the pair of instructions, the SUB reads R1, which the ADD has not yet written back, so this is a **RAW (read-after-write) data hazard**, normally removed by forwarding the ADD result.
+traps:
+  - Mixing up the two effective-access-time formulas, when the wording about whether memory is accessed after a miss decides which miss cost applies.
+  - Taking a plain average of the CPI values instead of weighting each by its fraction of the instruction mix.
+  - Forgetting the k - 1 fill cycles of the pipeline and writing n cycles, which makes the speedup exactly k and contradicts the real figure.
+  - Computing the index bits from the cache size alone, when the number of lines is cache size divided by block size and, for set-associative caches, divided again by the associativity.
+  - Counting address lines from the size in kilobytes or megabytes without converting to bytes first.
+  - Calling any dependency a structural hazard, when a structural hazard means a hardware resource conflict and register dependencies are data hazards.
+  - Believing pipelining shortens the time of a single instruction, when it only improves throughput and each instruction still takes k stages.
+  - Assigning microprogrammed control and variable-length instructions to RISC, when those are CISC characteristics.
+  - Confusing register indirect with register mode, when register mode names the operand's register and register indirect names a register that holds the operand's address.
+high_yield:
+  - Effective access time with hit ratio
+  - Cache address split into tag, index and offset
+  - Pipeline time, speedup and hazard types
+  - Weighted CPI and the CPU time equation
+  - RISC versus CISC characteristics
+  - Addressing mode identification
+quiz_ids:
+  - C-sc_arch-001
+  - C-sc_arch-002
+  - C-sc_arch-003
+  - C-sc_arch-004
+  - C-sc_arch-005
+  - C-sc_arch-006
+  - C-sc_arch-007
+  - C-sc_arch-008

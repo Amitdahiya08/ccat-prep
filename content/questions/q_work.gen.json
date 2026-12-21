@@ -1,0 +1,362 @@
+[
+  {
+    "id": "A-q_work-500",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "easy",
+    "question": "Ravi can paint a hall in 12 days and Sana can do it in 24 days. Working together, how many days will they need?",
+    "options": [
+      "8 days",
+      "18 days",
+      "9 days",
+      "12 days"
+    ],
+    "answer": 0,
+    "explanation": "Daily rates add: 1/12 + 1/24 = 1/8 per day, so together they need 12 x 24/36 = 8 days.",
+    "high_yield": true,
+    "tags": [
+      "together"
+    ],
+    "source_pattern": "two workers together"
+  },
+  {
+    "id": "A-q_work-501",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "easy",
+    "question": "Ravi can paint a hall in 14 days and Sana can do it in 21 days. Working together, how many days will they need?",
+    "options": [
+      "17.5 days",
+      "8.4 days",
+      "9.4 days",
+      "7 days"
+    ],
+    "answer": 1,
+    "explanation": "Daily rates add: 1/14 + 1/21 = 5/42 per day, so together they need 14 x 21/35 = 8.4 days.",
+    "high_yield": true,
+    "tags": [
+      "together"
+    ],
+    "source_pattern": "two workers together"
+  },
+  {
+    "id": "A-q_work-502",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "easy",
+    "question": "Ravi can lay a pavement in 10 days and Sana can do it in 15 days. Working together, how many days will they need?",
+    "options": [
+      "12.5 days",
+      "7 days",
+      "6 days",
+      "5 days"
+    ],
+    "answer": 2,
+    "explanation": "Daily rates add: 1/10 + 1/15 = 1/6 per day, so together they need 10 x 15/25 = 6 days.",
+    "high_yield": true,
+    "tags": [
+      "together"
+    ],
+    "source_pattern": "two workers together"
+  },
+  {
+    "id": "A-q_work-503",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "medium",
+    "question": "A and B together finish a job in 11 days. A alone can finish it in 22 days. How long would B take alone?",
+    "options": [
+      "11 days",
+      "24 days",
+      "7.33 days",
+      "22 days"
+    ],
+    "answer": 3,
+    "explanation": "1/B = 1/11 - 1/22 = 1/22, so B = 242/11 = 22 days. Subtracting the days (11) is not valid; rates subtract, not days.",
+    "high_yield": true,
+    "tags": [
+      "find-partner"
+    ],
+    "source_pattern": "combined time given, one alone given"
+  },
+  {
+    "id": "A-q_work-504",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "medium",
+    "question": "A and B together finish a job in 12 days. A alone can finish it in 13 days. How long would B take alone?",
+    "options": [
+      "156 days",
+      "1 days",
+      "158 days",
+      "6.24 days"
+    ],
+    "answer": 0,
+    "explanation": "1/B = 1/12 - 1/13 = 1/156, so B = 156/1 = 156 days. Subtracting the days (1) is not valid; rates subtract, not days.",
+    "high_yield": true,
+    "tags": [
+      "find-partner"
+    ],
+    "source_pattern": "combined time given, one alone given"
+  },
+  {
+    "id": "A-q_work-505",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "medium",
+    "question": "A and B together finish a job in 12 days. A alone can finish it in 28 days. How long would B take alone?",
+    "options": [
+      "16 days",
+      "21 days",
+      "23 days",
+      "8.4 days"
+    ],
+    "answer": 1,
+    "explanation": "1/B = 1/12 - 1/28 = 1/21, so B = 336/16 = 21 days. Subtracting the days (16) is not valid; rates subtract, not days.",
+    "high_yield": true,
+    "tags": [
+      "find-partner"
+    ],
+    "source_pattern": "combined time given, one alone given"
+  },
+  {
+    "id": "A-q_work-506",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "hard",
+    "question": "A can complete a task in 30 days and B in 15 days. They start together, but A quits after 6 days. In how many more days does B finish the remaining work?",
+    "options": [
+      "8 days",
+      "9 days",
+      "6 days",
+      "5 days"
+    ],
+    "answer": 2,
+    "explanation": "Work done together in 6 days = 6 x (0.1) = 0.6. Remaining = 0.4; B's rate is 1/15, so B needs 6 days.",
+    "high_yield": true,
+    "tags": [
+      "partial-work"
+    ],
+    "source_pattern": "one worker leaves midway"
+  },
+  {
+    "id": "A-q_work-507",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "hard",
+    "question": "A can complete a task in 20 days and B in 30 days. They start together, but A quits after 4 days. In how many more days does B finish the remaining work?",
+    "options": [
+      "22 days",
+      "26 days",
+      "19 days",
+      "20 days"
+    ],
+    "answer": 3,
+    "explanation": "Work done together in 4 days = 4 x (0.08) = 0.33. Remaining = 0.67; B's rate is 1/30, so B needs 20 days.",
+    "high_yield": true,
+    "tags": [
+      "partial-work"
+    ],
+    "source_pattern": "one worker leaves midway"
+  },
+  {
+    "id": "A-q_work-508",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "hard",
+    "question": "A can complete a task in 12 days and B in 15 days. They start together, but A quits after 4 days. In how many more days does B finish the remaining work?",
+    "options": [
+      "6 days",
+      "8 days",
+      "11 days",
+      "5 days"
+    ],
+    "answer": 0,
+    "explanation": "Work done together in 4 days = 4 x (0.15) = 0.6. Remaining = 0.4; B's rate is 1/15, so B needs 6 days.",
+    "high_yield": true,
+    "tags": [
+      "partial-work"
+    ],
+    "source_pattern": "one worker leaves midway"
+  },
+  {
+    "id": "A-q_work-509",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "medium",
+    "question": "An inlet pipe fills an empty tank in 4 hours and an outlet pipe empties a full tank in 8 hours. If both are opened together, how many hours will the tank take to fill?",
+    "options": [
+      "2.67 hours",
+      "8 hours",
+      "4 hours",
+      "10 hours"
+    ],
+    "answer": 1,
+    "explanation": "Net rate = 1/4 - 1/8 = 1/8 per hour, so time = 32/4 = 8 hours. Adding the rates is wrong because the outlet works against the inlet.",
+    "high_yield": true,
+    "tags": [
+      "pipes",
+      "cistern"
+    ],
+    "source_pattern": "inlet and outlet together"
+  },
+  {
+    "id": "A-q_work-510",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "medium",
+    "question": "An inlet pipe fills an empty tank in 10 hours and an outlet pipe empties a full tank in 35 hours. If both are opened together, how many hours will the tank take to fill?",
+    "options": [
+      "7.78 hours",
+      "25 hours",
+      "14 hours",
+      "16 hours"
+    ],
+    "answer": 2,
+    "explanation": "Net rate = 1/10 - 1/35 = 1/14 per hour, so time = 350/25 = 14 hours. Adding the rates is wrong because the outlet works against the inlet.",
+    "high_yield": true,
+    "tags": [
+      "pipes",
+      "cistern"
+    ],
+    "source_pattern": "inlet and outlet together"
+  },
+  {
+    "id": "A-q_work-511",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "medium",
+    "question": "An inlet pipe fills an empty tank in 14 hours and an outlet pipe empties a full tank in 16 hours. If both are opened together, how many hours will the tank take to fill?",
+    "options": [
+      "7.47 hours",
+      "2 hours",
+      "114 hours",
+      "112 hours"
+    ],
+    "answer": 3,
+    "explanation": "Net rate = 1/14 - 1/16 = 1/112 per hour, so time = 224/2 = 112 hours. Adding the rates is wrong because the outlet works against the inlet.",
+    "high_yield": true,
+    "tags": [
+      "pipes",
+      "cistern"
+    ],
+    "source_pattern": "inlet and outlet together"
+  },
+  {
+    "id": "A-q_work-512",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "medium",
+    "question": "Two workers, one taking 10 days and the other 30 days to complete a job alone, finish it together and are paid Rs 20000. How much does the faster worker get?",
+    "options": [
+      "Rs 15000",
+      "Rs 10000",
+      "Rs 5000",
+      "Rs 15500"
+    ],
+    "answer": 0,
+    "explanation": "Wages follow work done, i.e. rates 1/10 : 1/30 = 30:10. The faster worker's share is 30/40 of 20000 = 15000. Equal split ignores the speed difference.",
+    "high_yield": false,
+    "tags": [
+      "wages"
+    ]
+  },
+  {
+    "id": "A-q_work-513",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "medium",
+    "question": "A contractor pays Rs 20000 to two masons who together complete a wall; working alone they would need 20 days and 30 days. What is the share of the quicker mason?",
+    "options": [
+      "Rs 10000",
+      "Rs 12000",
+      "Rs 8000",
+      "Rs 12400"
+    ],
+    "answer": 1,
+    "explanation": "Wages follow work done, i.e. rates 1/20 : 1/30 = 30:20. The faster worker's share is 30/50 of 20000 = 12000. Equal split ignores the speed difference.",
+    "high_yield": false,
+    "tags": [
+      "wages"
+    ]
+  },
+  {
+    "id": "A-q_work-514",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "medium",
+    "question": "Together, two painters finish a house and receive Rs 8800. Alone one needs 10 days, the other 12 days. How much of the money goes to the faster painter?",
+    "options": [
+      "Rs 4400",
+      "Rs 4000",
+      "Rs 4800",
+      "Rs 5200"
+    ],
+    "answer": 2,
+    "explanation": "Wages follow work done, i.e. rates 1/10 : 1/12 = 12:10. The faster worker's share is 12/22 of 8800 = 4800. Equal split ignores the speed difference.",
+    "high_yield": false,
+    "tags": [
+      "wages"
+    ]
+  },
+  {
+    "id": "A-q_work-515",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "hard",
+    "question": "30 men can finish a road in 30 days. After 6 days, 6 more men join. How many days in all are taken to finish the road?",
+    "options": [
+      "30 days",
+      "20 days",
+      "27 days",
+      "26 days"
+    ],
+    "answer": 3,
+    "explanation": "Total work = 30 x 30 = 900 man-days; done = 30 x 6 = 180; left = 720. With 36 men that takes 20 days, so the total is 6 + 20 = 26. Quoting only the remaining days misses the first 6.",
+    "high_yield": true,
+    "tags": [
+      "man-days"
+    ],
+    "source_pattern": "workers added midway"
+  },
+  {
+    "id": "A-q_work-516",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "hard",
+    "question": "A gang of 15 labourers is hired to dig a canal in 24 days. 10 days in, 6 extra labourers arrive. In how many days in total is the canal finished?",
+    "options": [
+      "20 days",
+      "24 days",
+      "10 days",
+      "21 days"
+    ],
+    "answer": 0,
+    "explanation": "Total work = 15 x 24 = 360 man-days; done = 15 x 10 = 150; left = 210. With 21 men that takes 10 days, so the total is 10 + 10 = 20. Quoting only the remaining days misses the first 10.",
+    "high_yield": true,
+    "tags": [
+      "man-days"
+    ],
+    "source_pattern": "workers added midway"
+  },
+  {
+    "id": "A-q_work-517",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "hard",
+    "question": "20 workers would take 40 days to plaster a building. After 4 days 4 more workers are added. What is the total time to complete the plastering?",
+    "options": [
+      "40 days",
+      "34 days",
+      "30 days",
+      "35 days"
+    ],
+    "answer": 1,
+    "explanation": "Total work = 20 x 40 = 800 man-days; done = 20 x 4 = 80; left = 720. With 24 men that takes 30 days, so the total is 4 + 30 = 34. Quoting only the remaining days misses the first 4.",
+    "high_yield": true,
+    "tags": [
+      "man-days"
+    ],
+    "source_pattern": "workers added midway"
+  }
+]

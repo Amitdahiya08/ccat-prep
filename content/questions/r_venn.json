@@ -1,0 +1,301 @@
+[
+  {
+    "id": "A-r_venn-001",
+    "section": "A",
+    "topic": "r_venn",
+    "difficulty": "easy",
+    "question": "Which description correctly shows the relationship among Surgeons, Doctors and Humans?",
+    "options": [
+      "Three separate circles that do not touch one another",
+      "Doctors inside Surgeons inside Humans",
+      "Three circles, one inside the next: Surgeons inside Doctors inside Humans",
+      "Surgeons and Doctors overlap, and Humans is a separate circle"
+    ],
+    "answer": 2,
+    "explanation": "Every surgeon is a doctor and every doctor is a human, so the sets are nested with Surgeons innermost and Humans outermost.",
+    "high_yield": true,
+    "tags": [
+      "nested-sets"
+    ],
+    "source_pattern": "relationship diagram"
+  },
+  {
+    "id": "A-r_venn-002",
+    "section": "A",
+    "topic": "r_venn",
+    "difficulty": "easy",
+    "question": "Which description best represents Pens, Pencils and Stationery?",
+    "options": [
+      "Pens and Pencils are two separate circles, both inside the Stationery circle",
+      "Pens and Pencils overlap, and both are outside Stationery",
+      "Pens inside Pencils inside Stationery",
+      "Three circles that all overlap one another partly"
+    ],
+    "answer": 0,
+    "explanation": "No pen is a pencil, so those two circles stay apart, but each is an item of stationery, so both sit inside the larger circle.",
+    "high_yield": true,
+    "tags": [
+      "disjoint-in-superset"
+    ],
+    "source_pattern": "relationship diagram"
+  },
+  {
+    "id": "A-r_venn-003",
+    "section": "A",
+    "topic": "r_venn",
+    "difficulty": "medium",
+    "question": "Which description best represents Mothers, Women and Doctors?",
+    "options": [
+      "Mothers, Women and Doctors as three nested circles",
+      "Doctors inside Women, and Mothers separate from both",
+      "Women inside Mothers, and Doctors separate from both",
+      "Mothers inside Women, and Doctors overlapping both circles partly"
+    ],
+    "answer": 3,
+    "explanation": "Every mother is a woman, so Mothers is inside Women. Some doctors are women and some of those are mothers, while some doctors are men, so the Doctors circle cuts across both without containing either.",
+    "high_yield": true,
+    "tags": [
+      "partial-overlap"
+    ],
+    "source_pattern": "relationship diagram"
+  },
+  {
+    "id": "A-r_venn-004",
+    "section": "A",
+    "topic": "r_venn",
+    "difficulty": "medium",
+    "question": "Which description best represents Males, Fathers and Brothers?",
+    "options": [
+      "Fathers and Brothers are separate circles inside Males",
+      "Fathers and Brothers overlap each other, and both are inside Males",
+      "Brothers inside Fathers inside Males",
+      "Fathers and Brothers overlap each other, and both are partly outside Males"
+    ],
+    "answer": 1,
+    "explanation": "Fathers and brothers are always male, so both circles lie inside Males. A man can be both a father and a brother, so the two circles must overlap.",
+    "high_yield": false,
+    "tags": [
+      "partial-overlap"
+    ]
+  },
+  {
+    "id": "A-r_venn-005",
+    "section": "A",
+    "topic": "r_venn",
+    "difficulty": "easy",
+    "question": "In a group of 60 students, 35 play chess, 30 play carrom and 10 play neither game. How many play both?",
+    "options": [
+      "10",
+      "20",
+      "25",
+      "15"
+    ],
+    "answer": 3,
+    "explanation": "Students playing at least one game = 60 - 10 = 50. Both = 35 + 30 - 50 = 15.",
+    "high_yield": true,
+    "tags": [
+      "two-set"
+    ],
+    "source_pattern": "two-set both count"
+  },
+  {
+    "id": "A-r_venn-006",
+    "section": "A",
+    "topic": "r_venn",
+    "difficulty": "easy",
+    "question": "Of 100 people surveyed, 60 like tea, 50 like coffee and 20 like neither. How many like only tea?",
+    "options": [
+      "10",
+      "30",
+      "20",
+      "40"
+    ],
+    "answer": 1,
+    "explanation": "Like at least one = 100 - 20 = 80. Both = 60 + 50 - 80 = 30. Only tea = 60 - 30 = 30.",
+    "high_yield": true,
+    "tags": [
+      "two-set"
+    ],
+    "source_pattern": "two-set only count"
+  },
+  {
+    "id": "A-r_venn-007",
+    "section": "A",
+    "topic": "r_venn",
+    "difficulty": "easy",
+    "question": "In a town, 40% of the people read newspaper A, 50% read newspaper B and 15% read both. What percentage read neither?",
+    "options": [
+      "25%",
+      "15%",
+      "35%",
+      "45%"
+    ],
+    "answer": 0,
+    "explanation": "Read at least one = 40 + 50 - 15 = 75%. Neither = 100 - 75 = 25%.",
+    "high_yield": true,
+    "tags": [
+      "percentage",
+      "two-set"
+    ],
+    "source_pattern": "two-set neither"
+  },
+  {
+    "id": "A-r_venn-008",
+    "section": "A",
+    "topic": "r_venn",
+    "difficulty": "medium",
+    "question": "In a hall, 45 people speak Hindi, 38 speak Tamil and 12 speak both. How many speak exactly one of the two languages?",
+    "options": [
+      "71",
+      "47",
+      "59",
+      "50"
+    ],
+    "answer": 2,
+    "explanation": "Hindi only = 45 - 12 = 33 and Tamil only = 38 - 12 = 26. Exactly one = 33 + 26 = 59. Adding 45 + 38 = 83 double counts the 12 who speak both.",
+    "high_yield": false,
+    "tags": [
+      "exactly-one"
+    ]
+  },
+  {
+    "id": "A-r_venn-009",
+    "section": "A",
+    "topic": "r_venn",
+    "difficulty": "medium",
+    "question": "In a club, 55 members play badminton and 48 play squash. 20 play both and every member plays at least one game. How many members play exactly one game?",
+    "options": [
+      "63",
+      "83",
+      "103",
+      "68"
+    ],
+    "answer": 0,
+    "explanation": "Badminton only = 55 - 20 = 35, squash only = 48 - 20 = 28. Exactly one = 35 + 28 = 63. Total members would be 63 + 20 = 83, which is the trap option.",
+    "high_yield": false,
+    "tags": [
+      "exactly-one"
+    ]
+  },
+  {
+    "id": "A-r_venn-010",
+    "section": "A",
+    "topic": "r_venn",
+    "difficulty": "medium",
+    "question": "In a group of 50 people, 30 like cricket and 25 like football. What is the least possible number who like both?",
+    "options": [
+      "0",
+      "25",
+      "5",
+      "30"
+    ],
+    "answer": 2,
+    "explanation": "The union cannot exceed 50, and union = 30 + 25 - both, so 55 - both <= 50 and both >= 5. The most possible would be 25, when every football fan also likes cricket.",
+    "high_yield": true,
+    "tags": [
+      "minimum-overlap"
+    ],
+    "source_pattern": "minimum overlap"
+  },
+  {
+    "id": "A-r_venn-011",
+    "section": "A",
+    "topic": "r_venn",
+    "difficulty": "medium",
+    "question": "In a class of 70, 25 study French only, 20 study German only and 10 study both. How many study neither language?",
+    "options": [
+      "10",
+      "15",
+      "20",
+      "25"
+    ],
+    "answer": 1,
+    "explanation": "At least one language: 25 + 20 + 10 = 55. Neither = 70 - 55 = 15.",
+    "high_yield": false,
+    "tags": [
+      "region-count"
+    ]
+  },
+  {
+    "id": "A-r_venn-012",
+    "section": "A",
+    "topic": "r_venn",
+    "difficulty": "hard",
+    "question": "In a survey of 100 people, 45 like A, 40 like B and 35 like C. 15 like both A and B, 12 like both B and C, 10 like both A and C, and 5 like all three. How many like none of the three?",
+    "options": [
+      "8",
+      "18",
+      "23",
+      "12"
+    ],
+    "answer": 3,
+    "explanation": "Union = 45 + 40 + 35 - 15 - 12 - 10 + 5 = 88. None = 100 - 88 = 12.",
+    "high_yield": true,
+    "tags": [
+      "three-set",
+      "inclusion-exclusion"
+    ],
+    "source_pattern": "three-set inclusion-exclusion"
+  },
+  {
+    "id": "A-r_venn-013",
+    "section": "A",
+    "topic": "r_venn",
+    "difficulty": "hard",
+    "question": "In a survey of 100 people, 45 like A, 40 like B and 35 like C. 15 like both A and B, 12 like both B and C, 10 like both A and C, and 5 like all three. How many like exactly two of the three?",
+    "options": [
+      "37",
+      "22",
+      "27",
+      "17"
+    ],
+    "answer": 1,
+    "explanation": "Exactly two = (15 - 5) + (12 - 5) + (10 - 5) = 10 + 7 + 5 = 22. The pair counts of 15, 12 and 10 each include the 5 who like all three, so subtract 5 from each.",
+    "high_yield": false,
+    "tags": [
+      "three-set",
+      "exactly-two"
+    ]
+  },
+  {
+    "id": "A-r_venn-014",
+    "section": "A",
+    "topic": "r_venn",
+    "difficulty": "hard",
+    "question": "Every person in a group of 120 likes at least one of three drinks. 70 like X, 60 like Y, 50 like Z, 30 like both X and Y, 25 like both Y and Z, and 20 like both X and Z. How many like all three?",
+    "options": [
+      "10",
+      "20",
+      "25",
+      "15"
+    ],
+    "answer": 3,
+    "explanation": "Union = 120 = 70 + 60 + 50 - 30 - 25 - 20 + all, so 120 = 105 + all, and all = 15. Check: X only 35, Y only 20, Z only 20, XY only 15, YZ only 10, XZ only 5, all 15 sum to 120.",
+    "high_yield": true,
+    "tags": [
+      "three-set",
+      "inclusion-exclusion"
+    ],
+    "source_pattern": "three-set unknown triple overlap"
+  },
+  {
+    "id": "A-r_venn-015",
+    "section": "A",
+    "topic": "r_venn",
+    "difficulty": "hard",
+    "question": "Among a group of people, 40 own a car, 35 own a bike and 30 own a scooter. 12 own both a car and a bike, 10 own both a bike and a scooter, 8 own both a car and a scooter, and 4 own all three. How many people own at least one vehicle?",
+    "options": [
+      "83",
+      "75",
+      "79",
+      "87"
+    ],
+    "answer": 2,
+    "explanation": "At least one = 40 + 35 + 30 - 12 - 10 - 8 + 4 = 79. Forgetting to add back the 4 who own all three gives 75.",
+    "high_yield": false,
+    "tags": [
+      "three-set",
+      "inclusion-exclusion"
+    ]
+  }
+]

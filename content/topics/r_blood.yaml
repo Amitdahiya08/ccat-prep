@@ -1,0 +1,194 @@
+id: r_blood
+title: Blood Relations
+section: A
+group: Reasoning
+summary: A blood-relation question is a small family tree described in words. This chapter teaches you to turn the words into a drawing, to know which words fix gender and which do not, and to decode pointing-at statements and symbol codes without losing your place.
+est_minutes: 24
+concepts:
+- heading: "Why this topic matters and how C-CAT tests it"
+  body_md: |
+    Blood-relation questions are among the most dependable marks in the reasoning part of Section A. They need no formula and no arithmetic; they need a clean method and a calm head. Candidates commonly report three recurring shapes: a pointing-at statement ("pointing at a man, she says...") whose answer is a single relation word, a chain of statements such as "A is the father of B, B is the sister of C", and a coded version in which symbols like `#`, `$` or `+` stand for relations. Occasionally there is also a counting question: how many males, how many cousins, or the least number of people in a group.
+
+    All of these are the same activity in different clothes. You are given a few facts about how people are connected and asked what follows. The facts are easy; the trouble is that the mind is poor at holding five relations at once, and the questions are written so that one slip, such as treating a sister as a brother or a maternal uncle as a paternal one, lands you on an option that is sitting right there waiting. The cure is mechanical: draw a tree, give a person a gender only when the words really fix it, and read the answer off the finished picture.
+
+    After this chapter you should be able to do four things. Translate any English relation phrase into a one-step move on a family tree. Decide the generation and the side of the family of any person in a chain. Decode a symbol expression two symbols at a time. And notice, before you draw anything, when a question is likely to loop back to the speaker, which many of them do.
+- heading: "The family as a map"
+  body_md: |
+    Think of a family as a street map. Every person is a house, and each relation word is a direction you walk: "father of" is one step up, "son of" is one step down, "sister of" is a sideways step to a house on the same street. A long phrase such as "my mother's brother's daughter" is simply a route: go up to the mother, sideways to her brother, down to his daughter. Once you see relations as routes, the answer to "how is she related to me?" is just the name for the whole route.
+
+    To draw the map, use the usual conventions, because they keep the picture readable under time pressure. Draw a square for a male and a circle for a female. Join a married couple with a double horizontal line (`=`), join brothers and sisters with a single horizontal line, and drop a vertical line from a parent or a couple to their children. Parents sit above children, so the vertical direction is always generation and the horizontal direction is always the same generation.
+
+    ```
+        Grandfather = Grandmother          generation +2
+              |
+      +-------+--------+
+      |                |
+    Father = Mother   Aunt                 generation +1
+      |
+    +-+------+
+    |        |
+    You    Sister                          generation 0
+    |
+    Daughter                               generation -1
+    ```
+
+    Add the facts to the picture one statement at a time, in the order given, and do not decide the answer until all the facts are drawn. If a person's gender is not yet known, draw a plain dot and turn it into a square or a circle when a later word fixes it. When two descriptions turn out to name the same person, for instance "the only son of my father" and "I", merge them into one node.
+- heading: "Words that give gender and words that do not"
+  body_md: |
+    The commonest reason for a wrong option is that the candidate quietly assigned a gender that the question never gave. So check, word by word, what each term really tells you. Father, brother, son, husband, uncle, nephew, grandfather and grandson are male. Mother, sister, daughter, wife, aunt, niece, grandmother and granddaughter are female. These words fix the gender of the person they describe.
+
+    A second group says nothing about gender: cousin, sibling, spouse, parent, child, grandchild, friend, relative, and personal names such as Kiran, Sam or Chandan. A name by itself is never evidence of gender in these questions. When you read "A is the cousin of B", you know nothing about the sex of either.
+
+    One more subtlety concerns who is described. In "P is the sister of Q" the word sister fixes P as female but leaves Q open, because Q could be a brother or a sister. In "P is the brother of Q" P is male and Q is again open. This is why, in coded questions, a symbol reveals the gender of its left letter only. Whenever you must decide between "son" and "daughter" and the sentence has not told you, look for another statement that does before you commit.
+- heading: "Generations and sides of the family"
+  body_md: |
+    Every relation has two properties: how many generations it lies from you, and which side of the family it belongs to. Track the first with a simple scale: you are generation 0, your parents +1, your grandparents +2, your children -1. Brothers, sisters and cousins are all generation 0, which is why a "cousin" question can never end in a parent or a child.
+
+    The side of the family matters from uncle and aunt upwards, and it is decided by the parent through whom you reach the person. Relatives reached through your mother are maternal and those reached through your father are paternal.
+
+    | Phrase | Relation |
+    |---|---|
+    | Father's brother | Paternal uncle |
+    | Father's sister | Paternal aunt |
+    | Mother's brother | Maternal uncle |
+    | Mother's sister | Maternal aunt |
+    | Father's father | Paternal grandfather |
+    | Mother's father | Maternal grandfather |
+    | Brother's or sister's son | Nephew |
+    | Brother's or sister's daughter | Niece |
+    | Uncle's or aunt's child | Cousin |
+    | Grandparent's brother | Grand-uncle |
+
+    The "great" prefix is the next trap. A great-grandfather is your parent's grandfather, so he sits at generation +3, and a great-granddaughter of a woman sits at -3 from her. When a question links two people through a chain of four or five statements, count the links, work out the generation gap, and add "great" once for every generation beyond the second.
+- heading: "The in-law vocabulary"
+  body_md: |
+    In-law relations come through marriage. Your spouse's parents are your father-in-law and mother-in-law, and your spouse's brothers and sisters are your brother-in-law and sister-in-law. The words brother-in-law and sister-in-law also name your sibling's spouse, so one word covers more than one route: your wife's brother and your sister's husband are both your brothers-in-law. An option reading "brother-in-law" is therefore often correct, and you should not be suspicious of it merely because it is vague.
+
+    A son's wife is a daughter-in-law and a daughter's husband is a son-in-law. For a phrase like "wife's maternal uncle" read from the last word backwards to the first: he is the maternal uncle of the wife, so he is her mother's brother, and from your side he is an in-law.
+
+    The working rule is this. When the route from one person to another crosses a marriage, the final relation must carry "in-law" unless the person is also a blood relative. A mother's brother is simply an uncle, but a wife's mother's brother is the wife's maternal uncle, and for you an uncle-in-law.
+- heading: "Pointing-at statements and the \"only son\" loop"
+  body_md: |
+    The classic opening is "Pointing at a girl, Kiran says, 'Her father is the only son of my father's father.'" Unpack the sentence from the innermost phrase outwards, one possessive at a time. Kiran's father's father is Kiran's paternal grandfather. His only son is Kiran's father, because Kiran's father is a son of that grandfather and the word "only" leaves room for no other. So "her father" is Kiran's father, and the girl, who shares that father, is Kiran's sister.
+
+    Why did the phrase loop back to a person already known? Because the word "only" turns two apparently different descriptions into the same individual. "The only son of my father" is the speaker himself when the speaker is male. "The only daughter of my mother" is the speaker herself when the speaker is female. When the speaker has the other gender, the same phrase points to a sibling instead, so check the speaker's gender before collapsing.
+
+    Take a second case. "Introducing a woman, Arun says, 'She is the wife of the only son of my mother.'" Arun's mother has exactly one son and Arun is a son of hers, so the only son is Arun himself and the woman is his wife. A candidate who answers "brother's wife" has forgotten to ask who the only son is.
+
+    The habit to build is to resolve every "X's only son" and "X's only daughter" before moving on, and ask whether it collapses onto somebody already on your tree.
+- heading: "Coded relations"
+  body_md: |
+    In a coded-relations question each symbol stands for a relation. You may be told that `P * Q` means P is the father of Q, `P / Q` means P is the brother of Q and `P = Q` means P is the wife of Q. The question then gives an expression such as `A / B * C = D` and asks how two of its letters are related.
+
+    The safe method has four steps. First write the key on your rough sheet, noting the gender each symbol fixes: here `*` and `/` fix the left letter as male and `=` fixes it as female. Second, translate the expression left to right into plain statements: A is the brother of B, B is the father of C, C is the wife of D. Third, draw the tree: A and B are brothers, B is C's father, C is D's wife. Fourth, read the answer from the drawing.
+
+    Suppose the question asks how B is related to D. B is the father of D's wife, so B is D's father-in-law. If it asks how A is related to C, A is the brother of C's father, so A is C's paternal uncle. All the genders you needed came from the symbols, and that is no accident: the left letter of each symbol is the one whose gender is fixed, and the right letter is left open.
+
+    For long chains, collapse two symbols at a time. In `A / B * C`, A is the brother of B and B is the father of C, so A is the paternal uncle of C, and the expression shrinks to a single relation between A and C. Replace each pair with one relation until a single relation is left.
+
+    When the question runs the other way, for example "which expression means P is the paternal aunt of Q?", work backwards. Write what the relation needs in plain statements (P is a sister of Q's father), choose symbols for those statements, and then test each option with the same left-to-right translation.
+- heading: "Counting and minimum-person questions"
+  body_md: |
+    A smaller family of questions asks you to count: how many males in a family of seven, how many first cousins a girl has, or the minimum number of people in a group that has "two fathers, two sons and one grandson". For counting, list every person on the tree with a gender, and then count. For cousins, remember that first cousins are the children of your parent's brothers and sisters. If your father has one brother with three children and your mother has no siblings, you have three first cousins.
+
+    The minimum-number questions rest on one idea: a single person may play several roles at once. A grandfather, his son and his grandson are three men. The grandfather is a father, the son is both a father and a son, and the grandson is a son and a grandson. That gives two fathers, two sons and one grandson with only three people. Where roles are nested through generations, the answer is the number of generations involved, not the sum of the roles.
+
+    For a plain counting question do not answer from memory, even when only seven people are listed. Write them out. The usual trap is that someone, such as a spouse's brother, is described but never entered in the count.
+- heading: "Attacking each pattern in under a minute"
+  body_md: |
+    For a pointing-at statement, start with the innermost phrase, collapse every "only son" or "only daughter", and draw a tree of three or four nodes at most. This pattern deserves about a minute. For a chain of statements, redraw after every two lines so that you never carry more than two relations in your head, and write each person's gender next to the letter as soon as it is fixed.
+
+    For a coded question, write the key, translate left to right and collapse pairs. It takes a minute and a half because the translation looks long, but it is almost mechanical and very few candidates go wrong once they have written the key.
+
+    On elimination: options often contain both the maternal and the paternal version of a relation, and both a relation and its in-law version. As soon as you know the side or the in-law status, you can strike half of the options before the last step of the drawing. With +3 for a correct answer and -1 for a wrong one, a drawing that brings the options down to two is worth finishing.
+- heading: "If you remember only five things"
+  body_md: |
+    First, draw the tree with squares for males and circles for females, and add one statement at a time. Second, treat gender as unknown unless a word such as brother, father, sister or wife has fixed it; cousin, spouse and sibling fix nothing. Third, resolve "only son" and "only daughter" at once, because they often loop back to the speaker or to someone already drawn. Fourth, decide the side of the family (maternal or paternal) before the final label, and attach "in-law" whenever the route crosses a marriage. Fifth, in coded questions write the key, translate left to right, and collapse two symbols at a time.
+formulas:
+- name: Mother's brother
+  formula: Maternal uncle
+  note: Mother's sister is the maternal aunt; her husband is also called uncle.
+- name: Father's brother
+  formula: Paternal uncle
+  note: Father's sister is the paternal aunt.
+- name: Father's father or mother's father
+  formula: Paternal or maternal grandfather
+  note: Their brothers are grand-uncles, one generation further up.
+- name: Sibling's child
+  formula: Nephew (male) or niece (female)
+  note: Children of an uncle or aunt are cousins, not nephews or nieces.
+- name: Spouse's parent
+  formula: Father-in-law or mother-in-law
+  note: A son's wife is a daughter-in-law; a daughter's husband is a son-in-law.
+- name: Spouse's sibling, or sibling's spouse
+  formula: Brother-in-law or sister-in-law
+  note: One word covers several routes, so it is often the correct option.
+- name: Generation counter
+  formula: "You = 0; parents +1; grandparents +2; children -1; grandchildren -2"
+  note: Siblings and cousins are always at generation 0.
+- name: The 'only' loop
+  formula: "The only son of my father = I (if I am male)"
+  note: Resolve every 'only son' or 'only daughter' phrase before continuing.
+shortcuts:
+- A relation ending in -in-law means the route crossed a marriage; check that your final answer carries it.
+- In a coded chain, the left letter of every symbol is the one whose gender is fixed.
+- For minimum-people questions, let one person play several roles by stretching the chain over generations.
+- If two options differ only as maternal and paternal, decide by asking through which parent the route passes.
+- Redraw the tree after every two statements in a long chain so your picture never lags behind the text.
+worked_examples:
+- problem: Pointing at a man, Rina says, "He is the husband of my mother's only sister." How is the man related to Rina?
+  solution_md: |
+    Start with the innermost phrase. "My mother's only sister" is Rina's maternal aunt, and the man is that aunt's husband.
+
+    The husband of one's aunt is called an uncle. He is not a blood relation, but the word uncle covers him, so the answer is **uncle**.
+- problem: A is the father of B. B is the sister of C. C is the son of D. E is the father of D. How is A related to E?
+  solution_md: |
+    B and C are siblings, so D is a parent of both. A is B's father and is a different person from D, so D must be the mother. E is the father of D.
+
+    A is therefore the husband of E's daughter, which makes A the **son-in-law** of E.
+- problem: In a certain code, `P # Q` means P is the father of Q, `P $ Q` means P is the sister of Q, and `P @ Q` means P is the wife of Q. In `M # N $ O @ T`, how is M related to T?
+  solution_md: |
+    Translate left to right. M is the father of N. N is the sister of O. O is the wife of T.
+
+    N and O are siblings, so M, who is N's father, is also O's father. O is T's wife, so M is the father of T's wife, that is, T's **father-in-law**.
+
+    Collapsing pairs gives the same result: `M # N $ O` becomes "M is the father of O", and "M is the father of O, O is the wife of T" gives father-in-law.
+- problem: Pointing at a girl, Mohan says, "She is the daughter of my father's only son." How is the girl related to Mohan?
+  solution_md: |
+    "My father's only son" is Mohan himself, since Mohan is a son of his father and the word "only" leaves no other son. The girl is therefore Mohan's daughter.
+
+    The answer is **daughter**. Had the phrase been "my father's only daughter", the girl would have been Mohan's niece, because the person would then be Mohan's sister; the gender in the phrase decides.
+- problem: In a code, `A & B` means A is the mother of B, `A % B` means A is the brother of B, and `A * B` means A is the husband of B. In `A & B % C * D`, how is A related to D?
+  solution_md: |
+    Translate. A is the mother of B. B is the brother of C. C is the husband of D.
+
+    B and C are brothers, so A is also the mother of C. C is the husband of D, so D is A's son's wife, her daughter-in-law. From D's side, A is the mother of D's husband, so A is D's **mother-in-law**.
+- problem: In a group there are two mothers, two daughters and one granddaughter. What is the minimum number of people in the group?
+  solution_md: |
+    Let people play several roles. Take a grandmother, her daughter, and that daughter's daughter: three women across three generations.
+
+    The grandmother is a mother. Her daughter is both a mother and a daughter. The youngest is a daughter and, to the grandmother, a granddaughter. That gives two mothers, two daughters and one granddaughter. Two people cannot do it, since a granddaughter needs three generations. The minimum is **3**.
+traps:
+- Reading "the only son of my father" as a different person from the speaker, when the word "only" is exactly what makes the two descriptions one person.
+- Assuming the gender of a cousin, sibling, spouse or child that the question never fixed, which spoils a correct drawing at the last step.
+- Mixing up maternal and paternal sides when the chain passes through a brother or sister, because the side is set by the parent through whom you reached the person.
+- Forgetting the in-law label when a marriage lies on the route, since a wife's brother and a sister's husband are in-laws and not plain brothers.
+- Counting one person twice when two descriptions name the same individual, which inflates the answer in counting questions.
+- Reading "wife's maternal uncle" forwards instead of backwards, so that the roles of the two people are swapped.
+- Leaving out the generation gap in grand-uncle and great-grandfather questions, so the answer is a generation too high or too low.
+- Working a pointing-at question in your head for several minutes when thirty seconds of drawing would remove the guesswork.
+high_yield:
+- "Pointing-at statements with 'only son' or 'only daughter' where the answer loops back to the speaker."
+- Coded relations with three symbols in a left-to-right chain.
+- Generation chains of four to six lines (great-granddaughter, grand-uncle, maternal uncle).
+- Counting members, males, females or cousins in a described family.
+- Minimum-person puzzles where one individual plays several roles.
+quiz_ids:
+- A-r_blood-001
+- A-r_blood-002
+- A-r_blood-003
+- A-r_blood-006
+- A-r_blood-007
+- A-r_blood-010
+- A-r_blood-012
+- A-r_blood-018

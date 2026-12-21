@@ -1,0 +1,388 @@
+[
+  {
+    "id": "B-net_models-001",
+    "section": "B",
+    "topic": "net_models",
+    "difficulty": "easy",
+    "question": "Which OSI layer is responsible for end-to-end delivery of data between processes, including segmentation and reassembly?",
+    "options": [
+      "Transport layer",
+      "Network layer",
+      "Session layer",
+      "Data link layer"
+    ],
+    "answer": 0,
+    "explanation": "The transport layer (TCP/UDP) provides process-to-process delivery and segments the data. The network layer only moves packets host to host and does not know about processes.",
+    "high_yield": true,
+    "tags": [
+      "osi",
+      "pdu"
+    ]
+  },
+  {
+    "id": "B-net_models-002",
+    "section": "B",
+    "topic": "net_models",
+    "difficulty": "medium",
+    "question": "What is the protocol data unit (PDU) at the network layer called?",
+    "options": [
+      "Frame",
+      "Packet",
+      "Segment",
+      "Bit"
+    ],
+    "answer": 1,
+    "explanation": "Layer 3 PDUs are packets (datagrams). Frames belong to the data link layer, segments to the transport layer and bits to the physical layer.",
+    "high_yield": true,
+    "tags": [
+      "pdu"
+    ]
+  },
+  {
+    "id": "B-net_models-003",
+    "section": "B",
+    "topic": "net_models",
+    "difficulty": "easy",
+    "question": "How many layers are there in the OSI reference model and in the classic TCP/IP model respectively?",
+    "options": [
+      "7 and 5",
+      "5 and 4",
+      "7 and 4",
+      "4 and 7"
+    ],
+    "answer": 2,
+    "explanation": "OSI has seven layers (physical, data link, network, transport, session, presentation, application). The classic TCP/IP model merges them into four: link, internet, transport, application.",
+    "high_yield": false,
+    "tags": [
+      "osi",
+      "tcpip"
+    ]
+  },
+  {
+    "id": "B-net_models-004",
+    "section": "B",
+    "topic": "net_models",
+    "difficulty": "medium",
+    "question": "A network switch primarily operates at which OSI layer?",
+    "options": [
+      "Physical layer",
+      "Network layer",
+      "Transport layer",
+      "Data link layer"
+    ],
+    "answer": 3,
+    "explanation": "A switch forwards frames using MAC addresses, which are layer 2 information. A hub is the layer 1 device and a router the layer 3 device.",
+    "high_yield": true,
+    "tags": [
+      "devices"
+    ]
+  },
+  {
+    "id": "B-net_models-005",
+    "section": "B",
+    "topic": "net_models",
+    "difficulty": "easy",
+    "question": "At which OSI layer does a router make its forwarding decision?",
+    "options": [
+      "Network layer",
+      "Data link layer",
+      "Transport layer",
+      "Physical layer"
+    ],
+    "answer": 0,
+    "explanation": "Routers examine the destination IP address in the packet header, which is logical addressing at the network layer.",
+    "high_yield": true,
+    "tags": [
+      "devices"
+    ]
+  },
+  {
+    "id": "B-net_models-006",
+    "section": "B",
+    "topic": "net_models",
+    "difficulty": "medium",
+    "question": "Data encryption, compression and character-code translation are functions of which OSI layer?",
+    "options": [
+      "Session layer",
+      "Presentation layer",
+      "Application layer",
+      "Transport layer"
+    ],
+    "answer": 1,
+    "explanation": "The presentation layer handles syntax and representation of data: translation, encryption and compression. The session layer only manages dialogs.",
+    "high_yield": false,
+    "tags": [
+      "osi"
+    ]
+  },
+  {
+    "id": "B-net_models-007",
+    "section": "B",
+    "topic": "net_models",
+    "difficulty": "easy",
+    "question": "Which OSI layer establishes, maintains and terminates dialogs (sessions) between applications and provides synchronisation checkpoints?",
+    "options": [
+      "Presentation layer",
+      "Transport layer",
+      "Session layer",
+      "Application layer"
+    ],
+    "answer": 2,
+    "explanation": "Dialog control and checkpoints are the signature duties of the session layer (layer 5).",
+    "high_yield": false,
+    "tags": [
+      "osi"
+    ]
+  },
+  {
+    "id": "B-net_models-008",
+    "section": "B",
+    "topic": "net_models",
+    "difficulty": "medium",
+    "question": "The OSI session, presentation and application layers correspond to which single layer of the classic TCP/IP model?",
+    "options": [
+      "Transport layer",
+      "Internet layer",
+      "Link layer",
+      "Application layer"
+    ],
+    "answer": 3,
+    "explanation": "TCP/IP has no separate session or presentation layers; their duties are handled by the application protocols themselves, so all three map to the Application layer.",
+    "high_yield": false,
+    "tags": [
+      "tcpip",
+      "osi"
+    ]
+  },
+  {
+    "id": "B-net_models-009",
+    "section": "B",
+    "topic": "net_models",
+    "difficulty": "easy",
+    "question": "A hub operates at which layer of the OSI model?",
+    "options": [
+      "Physical layer",
+      "Data link layer",
+      "Network layer",
+      "Transport layer"
+    ],
+    "answer": 0,
+    "explanation": "A hub just repeats electrical signals on all ports without reading any address, which is a layer 1 behaviour.",
+    "high_yield": true,
+    "tags": [
+      "devices"
+    ]
+  },
+  {
+    "id": "B-net_models-010",
+    "section": "B",
+    "topic": "net_models",
+    "difficulty": "medium",
+    "question": "In which topology does the failure of the central connecting device bring the whole network down?",
+    "options": [
+      "Mesh",
+      "Star",
+      "Ring with dual rings",
+      "Fully connected mesh"
+    ],
+    "answer": 1,
+    "explanation": "In a star every node connects only to the central hub or switch, so that device is a single point of failure. Mesh topologies have several redundant paths.",
+    "high_yield": true,
+    "tags": [
+      "topology"
+    ]
+  },
+  {
+    "id": "B-net_models-011",
+    "section": "B",
+    "topic": "net_models",
+    "difficulty": "medium",
+    "question": "Which topology needs terminators at both ends of the cable to prevent signal reflection?",
+    "options": [
+      "Star",
+      "Ring",
+      "Bus",
+      "Mesh"
+    ],
+    "answer": 2,
+    "explanation": "A shared-backbone bus uses 50-ohm terminators at the ends to absorb the signal; star, ring and mesh use point-to-point links.",
+    "high_yield": false,
+    "tags": [
+      "topology"
+    ]
+  },
+  {
+    "id": "B-net_models-012",
+    "section": "B",
+    "topic": "net_models",
+    "difficulty": "medium",
+    "question": "A full mesh topology connects 8 devices. How many cables are needed?",
+    "options": [
+      "56",
+      "8",
+      "7",
+      "28"
+    ],
+    "answer": 3,
+    "explanation": "n(n-1)/2 = 8 x 7 / 2 = 28. A common slip is 56, which counts every link twice.",
+    "high_yield": true,
+    "tags": [
+      "topology"
+    ]
+  },
+  {
+    "id": "B-net_models-013",
+    "section": "B",
+    "topic": "net_models",
+    "difficulty": "medium",
+    "question": "A tree topology is best described as a combination of which two topologies?",
+    "options": [
+      "Star and bus",
+      "Ring and mesh",
+      "Bus and ring",
+      "Star and mesh"
+    ],
+    "answer": 0,
+    "explanation": "A tree connects star-configured groups of nodes to a linear bus backbone, so it is a hierarchical star-bus hybrid.",
+    "high_yield": false,
+    "tags": [
+      "topology"
+    ]
+  },
+  {
+    "id": "B-net_models-014",
+    "section": "B",
+    "topic": "net_models",
+    "difficulty": "medium",
+    "question": "A MAC address belongs to which layer, and how long is it?",
+    "options": [
+      "Network layer, 32 bits",
+      "Data link layer, 48 bits",
+      "Data link layer, 32 bits",
+      "Network layer, 48 bits"
+    ],
+    "answer": 1,
+    "explanation": "MAC (physical) addresses are layer 2 identifiers 48 bits (6 bytes) long. IPv4 addresses are 32-bit network layer addresses.",
+    "high_yield": true,
+    "tags": [
+      "addressing"
+    ]
+  },
+  {
+    "id": "B-net_models-015",
+    "section": "B",
+    "topic": "net_models",
+    "difficulty": "medium",
+    "question": "Which sequence shows the PDUs created as data moves down the stack from the application to the wire?",
+    "options": [
+      "Data, packet, segment, frame, bits",
+      "Data, frame, packet, segment, bits",
+      "Data, segment, packet, frame, bits",
+      "Data, segment, frame, packet, bits"
+    ],
+    "answer": 2,
+    "explanation": "The transport layer makes segments, the network layer packets, the data link layer frames, and the physical layer sends bits. Swapping segment and packet is the usual error.",
+    "high_yield": false,
+    "tags": [
+      "encapsulation",
+      "pdu"
+    ]
+  },
+  {
+    "id": "B-net_models-016",
+    "section": "B",
+    "topic": "net_models",
+    "difficulty": "medium",
+    "question": "In the TCP/IP model, which layer corresponds to the OSI data link and physical layers combined?",
+    "options": [
+      "Internet layer",
+      "Transport layer",
+      "Application layer",
+      "Network access (link) layer"
+    ],
+    "answer": 3,
+    "explanation": "The classic TCP/IP model has a single bottom layer, called network access or link layer, covering both OSI layers 1 and 2.",
+    "high_yield": false,
+    "tags": [
+      "tcpip"
+    ]
+  },
+  {
+    "id": "B-net_models-017",
+    "section": "B",
+    "topic": "net_models",
+    "difficulty": "medium",
+    "question": "Port numbers are used to identify the destination application process. At which layer are they carried?",
+    "options": [
+      "Transport layer",
+      "Network layer",
+      "Session layer",
+      "Data link layer"
+    ],
+    "answer": 0,
+    "explanation": "TCP and UDP headers carry source and destination port numbers. IP addresses at layer 3 only find the host.",
+    "high_yield": false,
+    "tags": [
+      "osi"
+    ]
+  },
+  {
+    "id": "B-net_models-018",
+    "section": "B",
+    "topic": "net_models",
+    "difficulty": "medium",
+    "question": "Node-to-node flow control and error control over a single link are functions primarily of which layer?",
+    "options": [
+      "Network layer",
+      "Data link layer",
+      "Transport layer",
+      "Session layer"
+    ],
+    "answer": 1,
+    "explanation": "Framing, link-level flow control and error detection are layer 2 duties. The transport layer does these end to end, not node to node.",
+    "high_yield": true,
+    "tags": [
+      "osi",
+      "error-control"
+    ]
+  },
+  {
+    "id": "B-net_models-019",
+    "section": "B",
+    "topic": "net_models",
+    "difficulty": "hard",
+    "question": "Which statement about layers and devices is correct?",
+    "options": [
+      "A bridge forwards packets based on IP addresses",
+      "A repeater filters traffic by MAC address",
+      "A layer 3 switch can route using IP addresses, while a plain layer 2 switch cannot",
+      "A router forwards frames based on MAC address only"
+    ],
+    "answer": 2,
+    "explanation": "A layer 3 switch combines switching with routing. Bridges filter on MAC addresses, repeaters regenerate signals without filtering, and routers use IP addresses.",
+    "high_yield": true,
+    "tags": [
+      "osi",
+      "devices"
+    ]
+  },
+  {
+    "id": "B-net_models-020",
+    "section": "B",
+    "topic": "net_models",
+    "difficulty": "hard",
+    "question": "Which of these is NOT a function of the OSI network layer?",
+    "options": [
+      "Logical addressing",
+      "Routing of packets",
+      "Fragmentation to fit link MTU",
+      "Reliable byte-stream delivery with retransmission"
+    ],
+    "answer": 3,
+    "explanation": "Reliable delivery with retransmission is a transport layer (TCP) function. The network layer offers best-effort delivery, addressing, routing and fragmentation.",
+    "high_yield": false,
+    "tags": [
+      "osi"
+    ]
+  }
+]

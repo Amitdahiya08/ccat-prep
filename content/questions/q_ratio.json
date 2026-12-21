@@ -1,0 +1,232 @@
+[
+  {
+    "id": "A-q_ratio-001",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "easy",
+    "question": "If 3:5 = x:35, what is x?",
+    "options": [
+      "15",
+      "21",
+      "25",
+      "18"
+    ],
+    "answer": 1,
+    "explanation": "Cross-multiply: 5x = 3 x 35 = 105, so x = 21.",
+    "high_yield": false,
+    "tags": [
+      "proportion"
+    ]
+  },
+  {
+    "id": "A-q_ratio-002",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "easy",
+    "question": "Rs 3600 is divided among three people in the ratio 2:3:4. What does the person with the smallest share get?",
+    "options": [
+      "Rs 1200",
+      "Rs 1600",
+      "Rs 800",
+      "Rs 400"
+    ],
+    "answer": 2,
+    "explanation": "Parts = 9, one part = 400, smallest share = 2 x 400 = 800.",
+    "high_yield": true,
+    "tags": [
+      "sharing"
+    ]
+  },
+  {
+    "id": "A-q_ratio-003",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "easy",
+    "question": "The ages of a father and his son are in the ratio 7:2 and they add up to 54 years. How old is the father?",
+    "options": [
+      "36 years",
+      "12 years",
+      "48 years",
+      "42 years"
+    ],
+    "answer": 3,
+    "explanation": "One part = 54/9 = 6, father = 7 x 6 = 42 years.",
+    "high_yield": false,
+    "tags": [
+      "ages",
+      "sharing"
+    ]
+  },
+  {
+    "id": "A-q_ratio-004",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "easy",
+    "question": "Find the fourth proportional to 4, 9 and 12.",
+    "options": [
+      "27",
+      "25",
+      "3",
+      "48"
+    ],
+    "answer": 0,
+    "explanation": "The fourth proportional x satisfies 4:9 = 12:x, so x = 9 x 12/4 = 27.",
+    "high_yield": false,
+    "tags": [
+      "proportion"
+    ]
+  },
+  {
+    "id": "A-q_ratio-005",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "easy",
+    "question": "What is the mean proportional between 9 and 16?",
+    "options": [
+      "12.5",
+      "12",
+      "144",
+      "7"
+    ],
+    "answer": 1,
+    "explanation": "Mean proportional = sqrt(9 x 16) = sqrt(144) = 12. The arithmetic mean 12.5 is the usual wrong pick.",
+    "high_yield": false,
+    "tags": [
+      "proportion"
+    ]
+  },
+  {
+    "id": "A-q_ratio-006",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "medium",
+    "question": "If A:B = 2:3 and B:C = 4:5, what is A:B:C?",
+    "options": [
+      "2:3:5",
+      "8:15:12",
+      "8:12:15",
+      "8:12:20"
+    ],
+    "answer": 2,
+    "explanation": "Make B equal: A:B = 8:12 (x4) and B:C = 12:15 (x3). So A:B:C = 8:12:15.",
+    "high_yield": true,
+    "tags": [
+      "compound-ratio"
+    ]
+  },
+  {
+    "id": "A-q_ratio-007",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "hard",
+    "question": "The present ages of two friends are in the ratio 5:7. After 6 years the ratio will be 7:9. What is the present age of the younger friend?",
+    "options": [
+      "21 years",
+      "18 years",
+      "30 years",
+      "15 years"
+    ],
+    "answer": 3,
+    "explanation": "(5k + 6)/(7k + 6) = 7/9 gives 45k + 54 = 49k + 42, so k = 3 and the younger is 5 x 3 = 15. The older is 21.",
+    "high_yield": true,
+    "tags": [
+      "ages",
+      "ratio-change"
+    ]
+  },
+  {
+    "id": "A-q_ratio-008",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "medium",
+    "question": "A 60-litre mixture has milk and water in the ratio 7:3. How many litres of water must be added to make the ratio 7:5?",
+    "options": [
+      "12 litres",
+      "10 litres",
+      "18 litres",
+      "15 litres"
+    ],
+    "answer": 0,
+    "explanation": "Milk = 42 L, water = 18 L. For 7:5 water must be 42 x 5/7 = 30 L, so add 12 L. Milk does not change.",
+    "high_yield": true,
+    "tags": [
+      "mixture"
+    ]
+  },
+  {
+    "id": "A-q_ratio-009",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "easy",
+    "question": "Two partners invest Rs 8000 and Rs 12000 for the same period. The profit is Rs 15000. What is the first partner's share?",
+    "options": [
+      "Rs 7500",
+      "Rs 6000",
+      "Rs 9000",
+      "Rs 5000"
+    ],
+    "answer": 1,
+    "explanation": "Ratio 8:12 = 2:3. First share = 2/5 x 15000 = 6000.",
+    "high_yield": true,
+    "tags": [
+      "partnership"
+    ]
+  },
+  {
+    "id": "A-q_ratio-010",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "medium",
+    "question": "Hari invests Rs 5000 for 8 months and Gita invests Rs 4000 for 12 months. They earn Rs 9900. What is Hari's share?",
+    "options": [
+      "Rs 4000",
+      "Rs 4950",
+      "Rs 4500",
+      "Rs 5400"
+    ],
+    "answer": 2,
+    "explanation": "Capital x time: 40000 : 48000 = 5:6. Hari = 5/11 x 9900 = 4500.",
+    "high_yield": true,
+    "tags": [
+      "partnership"
+    ]
+  },
+  {
+    "id": "A-q_ratio-011",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "hard",
+    "question": "A purse holds Rs 1, Rs 2 and Rs 5 coins in the ratio 6:3:2 and the total value is Rs 242. How many Rs 5 coins are there?",
+    "options": [
+      "11",
+      "66",
+      "44",
+      "22"
+    ],
+    "answer": 3,
+    "explanation": "Value per unit = 6 x 1 + 3 x 2 + 2 x 5 = 22, so the multiplier is 242/22 = 11. Rs 5 coins = 2 x 11 = 22. The ratio is of numbers, not values.",
+    "high_yield": true,
+    "tags": [
+      "coins"
+    ]
+  },
+  {
+    "id": "A-q_ratio-012",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "medium",
+    "question": "In what ratio must water be mixed with milk costing Rs 60 per litre so that the mixture is worth Rs 48 per litre? (water : milk)",
+    "options": [
+      "1:4",
+      "4:1",
+      "1:5",
+      "5:4"
+    ],
+    "answer": 0,
+    "explanation": "Alligation with water at 0: water : milk = (60 - 48) : (48 - 0) = 12:48 = 1:4.",
+    "high_yield": true,
+    "tags": [
+      "alligation"
+    ]
+  }
+]

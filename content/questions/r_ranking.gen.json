@@ -1,0 +1,278 @@
+[
+  {
+    "id": "A-r_ranking-500",
+    "section": "A",
+    "topic": "r_ranking",
+    "difficulty": "easy",
+    "question": "Tarun ranks 18th from the top and 12th from the bottom in a class. How many students are in the class?",
+    "options": [
+      "30",
+      "29",
+      "31",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": "Total = top rank + bottom rank - 1 = 18 + 12 - 1 = 29.",
+    "high_yield": true,
+    "tags": [
+      "total-from-ranks"
+    ],
+    "source_pattern": "total students from two ranks"
+  },
+  {
+    "id": "A-r_ranking-501",
+    "section": "A",
+    "topic": "r_ranking",
+    "difficulty": "easy",
+    "question": "Nitin ranks 15th from the top and 14th from the bottom in a class. How many students are in the class?",
+    "options": [
+      "29",
+      "30",
+      "1",
+      "28"
+    ],
+    "answer": 3,
+    "explanation": "Total = top rank + bottom rank - 1 = 15 + 14 - 1 = 28.",
+    "high_yield": true,
+    "tags": [
+      "total-from-ranks"
+    ],
+    "source_pattern": "total students from two ranks"
+  },
+  {
+    "id": "A-r_ranking-502",
+    "section": "A",
+    "topic": "r_ranking",
+    "difficulty": "easy",
+    "question": "Nitin ranks 16th from the top and 18th from the bottom in a class. How many students are in the class?",
+    "options": [
+      "33",
+      "34",
+      "35",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "Total = top rank + bottom rank - 1 = 16 + 18 - 1 = 33.",
+    "high_yield": true,
+    "tags": [
+      "total-from-ranks"
+    ],
+    "source_pattern": "total students from two ranks"
+  },
+  {
+    "id": "A-r_ranking-503",
+    "section": "A",
+    "topic": "r_ranking",
+    "difficulty": "easy",
+    "question": "In a row of 44 students, Farhan is 17th from the left end. What is Farhan's position from the right end?",
+    "options": [
+      "27",
+      "29",
+      "28",
+      "61"
+    ],
+    "answer": 2,
+    "explanation": "Position from right = total - position from left + 1 = 44 - 17 + 1 = 28.",
+    "high_yield": true,
+    "tags": [
+      "other-end-rank"
+    ],
+    "source_pattern": "position from the other end"
+  },
+  {
+    "id": "A-r_ranking-504",
+    "section": "A",
+    "topic": "r_ranking",
+    "difficulty": "easy",
+    "question": "In a row of 52 students, Kavya is 20th from the left end. What is Kavya's position from the right end?",
+    "options": [
+      "32",
+      "33",
+      "34",
+      "72"
+    ],
+    "answer": 1,
+    "explanation": "Position from right = total - position from left + 1 = 52 - 20 + 1 = 33.",
+    "high_yield": true,
+    "tags": [
+      "other-end-rank"
+    ],
+    "source_pattern": "position from the other end"
+  },
+  {
+    "id": "A-r_ranking-505",
+    "section": "A",
+    "topic": "r_ranking",
+    "difficulty": "hard",
+    "question": "In a line, Uma is 10th from the left and Tarun is 9th from the right. If they swap places, Uma becomes 14th from the left. How many people are in the line?",
+    "options": [
+      "23",
+      "18",
+      "24",
+      "22"
+    ],
+    "answer": 3,
+    "explanation": "Uma now stands where Tarun stood, so Tarun's old place is 14th from the left and 9th from the right. Total = 14 + 9 - 1 = 22.",
+    "high_yield": true,
+    "tags": [
+      "swap-positions"
+    ],
+    "source_pattern": "swap places, find total"
+  },
+  {
+    "id": "A-r_ranking-506",
+    "section": "A",
+    "topic": "r_ranking",
+    "difficulty": "hard",
+    "question": "In a line, Isha is 10th from the left and Sneha is 8th from the right. If they swap places, Isha becomes 18th from the left. How many people are in the line?",
+    "options": [
+      "25",
+      "26",
+      "17",
+      "27"
+    ],
+    "answer": 0,
+    "explanation": "Isha now stands where Sneha stood, so Sneha's old place is 18th from the left and 8th from the right. Total = 18 + 8 - 1 = 25.",
+    "high_yield": true,
+    "tags": [
+      "swap-positions"
+    ],
+    "source_pattern": "swap places, find total"
+  },
+  {
+    "id": "A-r_ranking-507",
+    "section": "A",
+    "topic": "r_ranking",
+    "difficulty": "hard",
+    "question": "In a line, Sneha is 17th from the left and Isha is 12th from the right. If they swap places, Sneha becomes 21st from the left. How many people are in the line?",
+    "options": [
+      "33",
+      "28",
+      "32",
+      "34"
+    ],
+    "answer": 2,
+    "explanation": "Sneha now stands where Isha stood, so Isha's old place is 21st from the left and 12th from the right. Total = 21 + 12 - 1 = 32.",
+    "high_yield": true,
+    "tags": [
+      "swap-positions"
+    ],
+    "source_pattern": "swap places, find total"
+  },
+  {
+    "id": "A-r_ranking-508",
+    "section": "A",
+    "topic": "r_ranking",
+    "difficulty": "medium",
+    "question": "In a class of 55, Arun ranks 9th from the top and Meera ranks 17th from the bottom. How many students rank between them?",
+    "options": [
+      "30",
+      "29",
+      "28",
+      "31"
+    ],
+    "answer": 1,
+    "explanation": "Meera's rank from the top = 55 - 17 + 1 = 39. Students between = 39 - 9 - 1 = 29.",
+    "high_yield": true,
+    "tags": [
+      "between-ranks"
+    ],
+    "source_pattern": "students between two ranks"
+  },
+  {
+    "id": "A-r_ranking-509",
+    "section": "A",
+    "topic": "r_ranking",
+    "difficulty": "medium",
+    "question": "In a class of 45, Sneha ranks 7th from the top and Bhavna ranks 17th from the bottom. How many students rank between them?",
+    "options": [
+      "22",
+      "20",
+      "23",
+      "21"
+    ],
+    "answer": 3,
+    "explanation": "Bhavna's rank from the top = 45 - 17 + 1 = 29. Students between = 29 - 7 - 1 = 21.",
+    "high_yield": true,
+    "tags": [
+      "between-ranks"
+    ],
+    "source_pattern": "students between two ranks"
+  },
+  {
+    "id": "A-r_ranking-510",
+    "section": "A",
+    "topic": "r_ranking",
+    "difficulty": "medium",
+    "question": "Bhavna is taller than Farhan. Farhan is taller than Lokesh. Esha is taller than Bhavna. Who is the tallest?",
+    "options": [
+      "Esha",
+      "Bhavna",
+      "Farhan",
+      "Lokesh"
+    ],
+    "answer": 0,
+    "explanation": "Chain the statements: Esha > Bhavna > Farhan > Lokesh. The tallest is Esha.",
+    "high_yield": false,
+    "tags": [
+      "order-by-comparison"
+    ]
+  },
+  {
+    "id": "A-r_ranking-511",
+    "section": "A",
+    "topic": "r_ranking",
+    "difficulty": "medium",
+    "question": "Uma is taller than Pooja. Lokesh is taller than Chetan. Pooja is taller than Lokesh. Who is the tallest?",
+    "options": [
+      "Pooja",
+      "Lokesh",
+      "Uma",
+      "Chetan"
+    ],
+    "answer": 2,
+    "explanation": "Chain the statements: Uma > Pooja > Lokesh > Chetan. The tallest is Uma.",
+    "high_yield": false,
+    "tags": [
+      "order-by-comparison"
+    ]
+  },
+  {
+    "id": "A-r_ranking-512",
+    "section": "A",
+    "topic": "r_ranking",
+    "difficulty": "medium",
+    "question": "Arun is taller than Farhan. Meera is taller than Arun. Farhan is taller than Sneha. Who is the tallest?",
+    "options": [
+      "Arun",
+      "Meera",
+      "Farhan",
+      "Sneha"
+    ],
+    "answer": 1,
+    "explanation": "Chain the statements: Meera > Arun > Farhan > Sneha. The tallest is Meera.",
+    "high_yield": false,
+    "tags": [
+      "order-by-comparison"
+    ]
+  },
+  {
+    "id": "A-r_ranking-513",
+    "section": "A",
+    "topic": "r_ranking",
+    "difficulty": "medium",
+    "question": "Pooja is taller than Chetan. Farhan is taller than Jatin. Jatin is taller than Pooja. Who is the tallest?",
+    "options": [
+      "Jatin",
+      "Pooja",
+      "Chetan",
+      "Farhan"
+    ],
+    "answer": 3,
+    "explanation": "Chain the statements: Farhan > Jatin > Pooja > Chetan. The tallest is Farhan.",
+    "high_yield": false,
+    "tags": [
+      "order-by-comparison"
+    ]
+  }
+]

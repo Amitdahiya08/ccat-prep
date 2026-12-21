@@ -1,0 +1,82 @@
+[
+  {
+    "id": "A-q_trig-500",
+    "section": "A",
+    "topic": "q_trig",
+    "difficulty": "medium",
+    "question": "Evaluate: sec 60° × cos 60° + tan 45°",
+    "options": [
+      "2",
+      "7/2",
+      "1",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "Use standard values: sec 60° = 2, cos 60° = 1/2, tan 45° = 1. Product 1 plus 1 gives 2.",
+    "high_yield": true,
+    "tags": [
+      "standard-values"
+    ],
+    "source_pattern": "standard-angle values"
+  },
+  {
+    "id": "A-q_trig-501",
+    "section": "A",
+    "topic": "q_trig",
+    "difficulty": "medium",
+    "question": "If sin θ = 5/13 and θ is acute, what is the value of cos θ?",
+    "options": [
+      "5/13",
+      "12/13",
+      "13/12",
+      "12/5"
+    ],
+    "answer": 1,
+    "explanation": "With opposite = 5 and hypotenuse = 13, the adjacent side is √(13² − 5²) = 12. So cos θ = 12/13. Swapping the numerator and denominator gives the reciprocal ratio.",
+    "high_yield": false,
+    "tags": [
+      "ratios",
+      "pythagorean-triple"
+    ]
+  },
+  {
+    "id": "A-q_trig-502",
+    "section": "A",
+    "topic": "q_trig",
+    "difficulty": "medium",
+    "question": "From a point 15 m from the foot of a tower, the angle of elevation of the top is 60°. What is the height of the tower?",
+    "options": [
+      "15 m",
+      "15/√3 m",
+      "15√3 m",
+      "30 m"
+    ],
+    "answer": 2,
+    "explanation": "tan 60° = height / 15, so height = 15√3 m. 15/√3 comes from using tan 30° by mistake.",
+    "high_yield": true,
+    "tags": [
+      "heights-distances"
+    ],
+    "source_pattern": "height from angle of elevation"
+  },
+  {
+    "id": "A-q_trig-503",
+    "section": "A",
+    "topic": "q_trig",
+    "difficulty": "easy",
+    "question": "A 16 m ladder leans against a wall at 30° to the ground. How high up the wall does it reach?",
+    "options": [
+      "8√3 m",
+      "16 m",
+      "10 m",
+      "8 m"
+    ],
+    "answer": 3,
+    "explanation": "Height = ladder × sin 30° = 16 × 1/2 = 8 m. 8√3 m would be the horizontal distance at 30°.",
+    "high_yield": false,
+    "tags": [
+      "heights-distances",
+      "ladder"
+    ]
+  }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "A-r_classify-500",
+    "section": "A",
+    "topic": "r_classify",
+    "difficulty": "medium",
+    "question": "Pick the odd one out: 367, 41, 379, 299",
+    "options": [
+      "367",
+      "299",
+      "41",
+      "379"
+    ],
+    "answer": 1,
+    "explanation": "Three of the numbers share the property 'prime'; 299 does not, so it is the odd one out.",
+    "high_yield": true,
+    "tags": [
+      "number-odd-one-out",
+      "prime"
+    ],
+    "source_pattern": "numeric odd one out"
+  },
+  {
+    "id": "A-r_classify-501",
+    "section": "A",
+    "topic": "r_classify",
+    "difficulty": "medium",
+    "question": "Pick the odd one out: 100, 144, 16, 180",
+    "options": [
+      "100",
+      "144",
+      "16",
+      "180"
+    ],
+    "answer": 3,
+    "explanation": "Three of the numbers share the property 'perfect square'; 180 does not, so it is the odd one out.",
+    "high_yield": true,
+    "tags": [
+      "number-odd-one-out",
+      "perfect square"
+    ],
+    "source_pattern": "numeric odd one out"
+  },
+  {
+    "id": "A-r_classify-502",
+    "section": "A",
+    "topic": "r_classify",
+    "difficulty": "medium",
+    "question": "Pick the odd one out: 216, 80, 125, 27",
+    "options": [
+      "80",
+      "216",
+      "125",
+      "27"
+    ],
+    "answer": 0,
+    "explanation": "Three of the numbers share the property 'perfect cube'; 80 does not, so it is the odd one out.",
+    "high_yield": true,
+    "tags": [
+      "number-odd-one-out",
+      "perfect cube"
+    ],
+    "source_pattern": "numeric odd one out"
+  },
+  {
+    "id": "A-r_classify-503",
+    "section": "A",
+    "topic": "r_classify",
+    "difficulty": "medium",
+    "question": "Pick the odd one out: 266, 203, 86, 217",
+    "options": [
+      "266",
+      "203",
+      "86",
+      "217"
+    ],
+    "answer": 2,
+    "explanation": "Three of the numbers share the property 'multiple of 7'; 86 does not, so it is the odd one out.",
+    "high_yield": false,
+    "tags": [
+      "number-odd-one-out",
+      "multiple of 7"
+    ],
+    "source_pattern": "numeric odd one out"
+  },
+  {
+    "id": "A-r_classify-504",
+    "section": "A",
+    "topic": "r_classify",
+    "difficulty": "medium",
+    "question": "Pick the odd one out: 141, 342, 333, 306",
+    "options": [
+      "342",
+      "141",
+      "333",
+      "306"
+    ],
+    "answer": 1,
+    "explanation": "Three of the numbers share the property 'multiple of 9'; 141 does not, so it is the odd one out.",
+    "high_yield": false,
+    "tags": [
+      "number-odd-one-out",
+      "multiple of 9"
+    ],
+    "source_pattern": "numeric odd one out"
+  },
+  {
+    "id": "A-r_classify-505",
+    "section": "A",
+    "topic": "r_classify",
+    "difficulty": "medium",
+    "question": "Pick the odd one out: 227, 101, 282, 222",
+    "options": [
+      "101",
+      "282",
+      "222",
+      "227"
+    ],
+    "answer": 3,
+    "explanation": "Three of the numbers share the property 'palindrome'; 227 does not, so it is the odd one out.",
+    "high_yield": false,
+    "tags": [
+      "number-odd-one-out",
+      "palindrome"
+    ],
+    "source_pattern": "numeric odd one out"
+  },
+  {
+    "id": "A-r_classify-506",
+    "section": "A",
+    "topic": "r_classify",
+    "difficulty": "medium",
+    "question": "Pick the odd one out: 91, 21, 120, 260",
+    "options": [
+      "260",
+      "91",
+      "21",
+      "120"
+    ],
+    "answer": 0,
+    "explanation": "Three of the numbers share the property 'triangular number'; 260 does not, so it is the odd one out.",
+    "high_yield": false,
+    "tags": [
+      "number-odd-one-out",
+      "triangular number"
+    ],
+    "source_pattern": "numeric odd one out"
+  },
+  {
+    "id": "A-r_classify-507",
+    "section": "A",
+    "topic": "r_classify",
+    "difficulty": "medium",
+    "question": "Pick the odd one out: 72, 286, 198, 176",
+    "options": [
+      "286",
+      "198",
+      "72",
+      "176"
+    ],
+    "answer": 2,
+    "explanation": "Three of the numbers share the property 'multiple of 11'; 72 does not, so it is the odd one out.",
+    "high_yield": false,
+    "tags": [
+      "number-odd-one-out",
+      "multiple of 11"
+    ],
+    "source_pattern": "numeric odd one out"
+  }
+]

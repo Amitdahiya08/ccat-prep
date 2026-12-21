@@ -1,0 +1,232 @@
+[
+  {
+    "id": "A-q_tsd-001",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "easy",
+    "question": "Convert a speed of 72 km/h into metres per second.",
+    "options": [
+      "15 m/s",
+      "20 m/s",
+      "18 m/s",
+      "22 m/s"
+    ],
+    "answer": 1,
+    "explanation": "Multiply by 5/18: 72 x 5/18 = 20 m/s.",
+    "high_yield": true,
+    "tags": [
+      "conversion"
+    ]
+  },
+  {
+    "id": "A-q_tsd-002",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "easy",
+    "question": "A car covers 150 km in 2.5 hours. What is its average speed?",
+    "options": [
+      "55 km/h",
+      "65 km/h",
+      "60 km/h",
+      "75 km/h"
+    ],
+    "answer": 2,
+    "explanation": "Speed = distance/time = 150/2.5 = 60 km/h.",
+    "high_yield": false,
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "id": "A-q_tsd-003",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "easy",
+    "question": "A bus runs at 45 km/h. How far does it travel in 40 minutes?",
+    "options": [
+      "18 km",
+      "36 km",
+      "25 km",
+      "30 km"
+    ],
+    "answer": 3,
+    "explanation": "40 minutes = 2/3 h, so distance = 45 x 2/3 = 30 km. Using 40 as hours is the slip.",
+    "high_yield": false,
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "id": "A-q_tsd-004",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "medium",
+    "question": "A person walks 20 km at 5 km/h and then another 20 km at 10 km/h. What is the average speed for the whole 40 km?",
+    "options": [
+      "6.67 km/h",
+      "7.5 km/h",
+      "8 km/h",
+      "6 km/h"
+    ],
+    "answer": 0,
+    "explanation": "Time = 4 + 2 = 6 h, so average = 40/6 = 6.67 km/h. The mean 7.5 is wrong because the slower leg takes longer.",
+    "high_yield": true,
+    "tags": [
+      "average-speed"
+    ]
+  },
+  {
+    "id": "A-q_tsd-005",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "easy",
+    "question": "A train 150 m long passes a pole in 10 seconds. What is its speed in km/h?",
+    "options": [
+      "15 km/h",
+      "54 km/h",
+      "45 km/h",
+      "60 km/h"
+    ],
+    "answer": 1,
+    "explanation": "Speed = 150/10 = 15 m/s = 15 x 18/5 = 54 km/h. The length alone is covered when passing a pole.",
+    "high_yield": true,
+    "tags": [
+      "train"
+    ]
+  },
+  {
+    "id": "A-q_tsd-006",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "hard",
+    "question": "Two trains, each 100 m long, run in the same direction at 60 km/h and 42 km/h. How many seconds does the faster train take to pass the slower one completely?",
+    "options": [
+      "20 s",
+      "30 s",
+      "40 s",
+      "50 s"
+    ],
+    "answer": 2,
+    "explanation": "Relative speed = 18 km/h = 5 m/s. Distance = 100 + 100 = 200 m. Time = 200/5 = 40 s.",
+    "high_yield": true,
+    "tags": [
+      "train",
+      "relative-speed"
+    ]
+  },
+  {
+    "id": "A-q_tsd-007",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "hard",
+    "question": "A 180 m long train crosses a man walking at 6 km/h in the same direction in 12 seconds. What is the speed of the train?",
+    "options": [
+      "54 km/h",
+      "48 km/h",
+      "66 km/h",
+      "60 km/h"
+    ],
+    "answer": 3,
+    "explanation": "Relative speed = 180/12 = 15 m/s = 54 km/h. Train speed = 54 + 6 = 60 km/h. The man walks the same way so his speed is added back.",
+    "high_yield": true,
+    "tags": [
+      "train",
+      "relative-speed"
+    ]
+  },
+  {
+    "id": "A-q_tsd-008",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "easy",
+    "question": "A boat's speed in still water is 12 km/h and the stream flows at 4 km/h. How long does it take to go 48 km downstream?",
+    "options": [
+      "3 hours",
+      "4 hours",
+      "6 hours",
+      "2 hours"
+    ],
+    "answer": 0,
+    "explanation": "Downstream speed = 12 + 4 = 16 km/h. Time = 48/16 = 3 hours.",
+    "high_yield": true,
+    "tags": [
+      "boat-stream"
+    ]
+  },
+  {
+    "id": "A-q_tsd-009",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "easy",
+    "question": "A boat goes downstream at 20 km/h and upstream at 12 km/h. What is the speed of the stream?",
+    "options": [
+      "8 km/h",
+      "4 km/h",
+      "16 km/h",
+      "2 km/h"
+    ],
+    "answer": 1,
+    "explanation": "Stream = (downstream - upstream)/2 = 8/2 = 4 km/h. Boat in still water = 16 km/h.",
+    "high_yield": true,
+    "tags": [
+      "boat-stream"
+    ]
+  },
+  {
+    "id": "A-q_tsd-010",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "hard",
+    "question": "A rower can row 5 km/h in still water. Going upstream takes three times as long as going downstream over the same distance. What is the speed of the stream?",
+    "options": [
+      "1.5 km/h",
+      "2 km/h",
+      "2.5 km/h",
+      "3 km/h"
+    ],
+    "answer": 2,
+    "explanation": "Equal distance, so downstream speed = 3 x upstream speed: 5 + s = 3(5 - s), 4s = 10, s = 2.5 km/h.",
+    "high_yield": true,
+    "tags": [
+      "boat-stream"
+    ]
+  },
+  {
+    "id": "A-q_tsd-011",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "medium",
+    "question": "Two towns are 330 km apart. Two cars leave them at the same time towards each other at 50 km/h and 60 km/h. After how many hours do they meet?",
+    "options": [
+      "5.5 hours",
+      "6.6 hours",
+      "4 hours",
+      "3 hours"
+    ],
+    "answer": 3,
+    "explanation": "They close the gap at 50 + 60 = 110 km/h, so time = 330/110 = 3 hours.",
+    "high_yield": false,
+    "tags": [
+      "meeting"
+    ]
+  },
+  {
+    "id": "A-q_tsd-012",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "medium",
+    "question": "A vehicle's speed is reduced by 20%. By what percent does the time to cover the same distance increase?",
+    "options": [
+      "25%",
+      "20%",
+      "30%",
+      "15%"
+    ],
+    "answer": 0,
+    "explanation": "New speed = 0.8 of old, so time = 1/0.8 = 1.25 of old, a 25% increase. The percent change is not symmetric.",
+    "high_yield": true,
+    "tags": [
+      "speed-time"
+    ]
+  }
+]

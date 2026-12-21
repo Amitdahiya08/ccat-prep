@@ -1,0 +1,159 @@
+id: ds_hash
+title: Hashing
+section: B
+group: Data Structures
+summary: How a hash table finds a key in nearly constant time by computing its position. You will learn the common
+  hash functions, why collisions are unavoidable, how separate chaining and open addressing (linear, quadratic and
+  double hashing) resolve them, how clustering and deletion cause trouble, and how load factor controls cost.
+est_minutes: 52
+concepts:
+- heading: Why this matters and how C-CAT tests it
+  body_md: |
+    Searching an unsorted list costs O(n) and searching a sorted array costs O(log n). Hashing tries for something better: it computes, from the key itself, the place where the key should be stored, so that on average you go straight there in O(1). That is the idea behind dictionaries, sets and caches in every modern language, and it is why hashing earns a place in the C-CAT Data Structures section.
+
+    The exam questions are procedural and short. You are given a table size, a hash function and a list of keys, and you must say at which index a particular key ends up under linear probing, quadratic probing or double hashing; or you must list the chains for separate chaining and report the longest chain or the number of comparisons for a search; or you must compute a load factor, or name the problem (primary clustering, secondary clustering) that a method suffers from. A few questions test the hash functions themselves: division, mid-square and folding. Nothing here needs any theory beyond careful simulation, and the safest method is always the same: draw the table with its indices first, then insert the keys one by one.
+
+    After this chapter you should be able to compute hash values by the division, mid-square and folding methods, simulate insertion by chaining and by each open-addressing method including wrap-around, say why deletion needs a special marker, explain clustering, compute load factor and know how it relates to expected search cost, and know when a table is rehashed.
+- heading: The idea of a hash table and why collisions happen
+  body_md: |
+    A **hash table** is an array of m slots, together with a **hash function** h that maps any key to an index from 0 to m - 1. To store a key k you compute h(k) and put the key in that slot; to look it up, you compute h(k) again and look in that slot. Both steps take constant time, however many keys the table holds. Think of a hotel where the guest's name is turned by a fixed rule into a room number: the receptionist never searches the building, she just calculates the room.
+
+    The catch is that there are far more possible keys than slots, so two different keys will sometimes produce the same index. This is called a **collision**. It is not a rare accident that a cleverer function can avoid; if you store more keys than there are slots, collisions are certain by the pigeonhole principle. Eleven distinct keys in a table of ten slots, for instance, must put at least two keys in the same slot. Even with far fewer keys than slots, collisions are common: this is the same effect that makes it likely that two people in a room of 23 share a birthday. So every hash table needs a **collision resolution** strategy, and the rest of this chapter is mostly about those strategies.
+
+    A good hash function must be **deterministic** (the same key always gives the same index, or lookups would fail) and should be fast to compute and spread keys **uniformly** over the slots, so that few keys collide. Being reversible or giving sorted output is not required.
+- heading: Hash functions
+  body_md: |
+    The **division method** is h(k) = k mod m. It is fast and simple. Its quality depends on m: if m is a power of two, h(k) just takes the low-order bits of the key, and keys that share their low bits all collide; if m shares a factor with a pattern in the keys (for example if all keys are multiples of 10 and m = 10, every key goes to slot 0), the distribution is terrible. For this reason the table size is usually chosen to be a **prime number** not close to a power of two, since a prime shares no factor with the regular patterns in typical data and so spreads the keys more evenly.
+
+    The **mid-square method** squares the key and extracts the middle digits as the index. For key 47 and a table of 100 slots, 47 squared is 2209, and the middle two digits are 20, so h(47) = 20. The middle digits depend on all the digits of the key, which mixes them well.
+
+    The **folding method** splits the key's digits into equal parts, adds the parts, and keeps as many low-order digits as the table size requires. For the key 123456789 and a table of 1000 slots, the parts are 123, 456 and 789, which sum to 1368, and keeping three digits gives 368. For key 12345678 and a table of 100 slots, the parts 12, 34, 56, 78 sum to 180, and reducing modulo 100 gives 80. Variations such as reversing alternate parts before adding exist, but the exam normally states the exact recipe.
+- heading: Separate chaining
+  body_md: |
+    The simplest way to handle collisions is to let each slot hold not a single key but a **list** of the keys that hash there. This is **separate chaining** (or open hashing). Insertion computes the index and adds the key to that list; search computes the index and walks the list; deletion removes the key from the list. Because lists can grow without limit, the table never becomes "full": the number of keys can exceed the number of slots.
+
+    The key quantity is the **load factor** a = n / m, the number of keys per slot. In chaining the average chain has a keys, so an unsuccessful search examines about a keys and a successful search about 1 + a/2, so the expected cost is O(1 + a). If the table is kept at a bounded load factor, with a good hash function, search, insert and delete are all O(1) on average. In the worst case, when every key lands in the same chain, search degrades to O(n).
+
+    Here is a worked example. The table has 7 slots, h(k) = k mod 7, and the keys 15, 22, 29, 8, 36, 44, 9, 17 are inserted in this order, each new key added at the **front** of its chain. The remainders are 15 -> 1, 22 -> 1, 29 -> 1, 8 -> 1, 36 -> 1, 44 -> 2, 9 -> 2 and 17 -> 3. The chains are: slot 1: 36, 8, 29, 22, 15 (five keys); slot 2: 9, 44; slot 3: 17; the rest empty. The longest chain has length 5, and the load factor is 8 / 7, about 1.14, which is above 1 and perfectly legal for chaining. Searching for 29 inspects 36, 8, 29: three comparisons. If the keys were added at the tail instead, slot 1 would read 15, 22, 29, 8, 36 and the search for 29 would need three comparisons too, but searching for 22 would take two rather than four. The exam states whether new keys go to the front or the back of a chain; read it.
+- heading: Open addressing and linear probing
+  body_md: |
+    In **open addressing** (or closed hashing) there are no lists. Every key lives in the table array itself, so the table can never hold more keys than it has slots, and the load factor is at most 1. When the home slot h(k) is occupied, we look at a sequence of other slots, called the **probe sequence**, until we find an empty one. Searching follows the same sequence: you inspect slots in order until you find the key or reach an empty slot, which proves that the key is not present.
+
+    **Linear probing** uses the sequence h(k), h(k) + 1, h(k) + 2, ... all taken modulo m, so the search simply moves to the next slot and wraps around from the end of the table to the beginning. Insert 27, 18, 29, 28, 39, 13, 16 in a table of 11 slots with h(k) = k mod 11. 27 goes to slot 5, 18 to slot 7. 29 has home 7, which is taken, so it goes to 8. 28 goes to 6. 39 has home 6, then tries 7, 8, then lands in 9, after four probes. 13 goes to 2. 16 has home 5, and then tries 6, 7, 8, 9 before reaching slot 10: six probes. The final table is [-, -, 13, -, -, 27, 28, 18, 29, 39, 16]. Notice how the keys form a long solid run from slot 5 to slot 10.
+
+    The wrap-around matters. In a table of 7 slots with h(k) = k mod 7, insert 20, 35, 5, 12 and 27. 20 goes to slot 6, 35 to slot 0, 5 to slot 5. 12 has home 5, then tries 6 and 0, both taken, and reaches 1. 27 has home 6, tries 0 and 1, and lands in 2. Forgetting that slot 6 is followed by slot 0 is one of the common slips.
+- heading: Clustering, quadratic probing and double hashing
+  body_md: |
+    The solid run in the previous example illustrates **primary clustering**: in linear probing, any key that hashes into an existing run, or just before it, extends the run, so long runs grow and grow, and every later insertion that lands in a run must scan to its end. Keys with different home slots end up fighting over the same probe path, and search times degrade quickly as the table fills.
+
+    **Quadratic probing** reduces this by spreading the probes: the i-th probe is at (h(k) + i^2) mod m, for i = 0, 1, 2, 3, ..., so the offsets from the home slot are 0, 1, 4, 9, 16 and so on. Two keys with different home slots no longer follow the same path after their first collision, so primary clustering disappears. But two keys with the **same** home slot still follow exactly the same probe sequence; this milder effect is **secondary clustering**. Take a table of 13 slots and h(k) = k mod 13. The keys 18, 31, 5, 44, 57 all have home slot 5. The first goes to slot 5. The second probes 5, then 6 and is placed at 6. The third probes 5, 6, then 5 + 4 = 9 and lands at 9. The fourth probes 5, 6, 9, then 5 + 9 = 14, which wraps to 1, and lands at 1. The fifth probes 5, 6, 9, 1, then 5 + 16 = 21, which is 8 modulo 13, and lands at 8. The final positions are 18 at 5, 31 at 6, 5 at 9, 44 at 1 and 57 at 8. One caution about quadratic probing: it need not visit every slot, so with a badly chosen table size an insertion can fail even though empty slots remain; a prime size with the load factor kept below one half guarantees success.
+
+    **Double hashing** uses a second hash function to set the step: the i-th probe is at (h1(k) + i * h2(k)) mod m. Because the step depends on the key, keys with the same home slot usually get different probe sequences, which removes both kinds of clustering. The second function must never give 0, which is why it is often written as something like 7 - (k mod 7). In a table of 11 slots with h1(k) = k mod 11 and h2(k) = 7 - (k mod 7), insert 15, 26, 37, 48, 6. 15 goes to slot 4. 26 has home 4, taken; h2 = 7 - 5 = 2, so the next probe is 6, free. 37 has home 4, taken; h2 = 7 - 2 = 5, so the next probe is 9, free. 48 has home 4, taken; h2 = 7 - 6 = 1, so it goes to 5. 6 has home 6, taken; h2 = 7 - 6 = 1, so it goes to 7. A program run produced exactly these positions.
+- heading: Load factor, expected cost and rehashing
+  body_md: |
+    The load factor a = n / m controls everything. A table of 20 slots holding 15 keys has a = 0.75. In chaining the expected cost grows gently with a. In open addressing it grows steeply as a approaches 1, because the probability of landing on an occupied slot rises and probe sequences lengthen. For linear probing, the textbook estimates for the expected number of probes are 0.5 (1 + 1 / (1 - a)) for a successful search and 0.5 (1 + 1 / (1 - a)^2) for an unsuccessful one. At a = 0.5 these are 1.5 and 2.5. At a = 0.75 they are 2.5 and 8.5, and at a = 0.9 they are 5.5 and 50.5. The message is that an open-addressed table should be kept well below full, usually under about 0.7.
+
+    That is the reason for **rehashing**. When the load factor passes a threshold, typically around 0.7 to 0.75, the table is rebuilt with a larger size (often roughly double, again a prime) and every key is inserted afresh with the new modulus. You cannot copy the old positions, since h(k) = k mod m depends on m. For a table of 10 slots with a 0.7 threshold, seven keys give a = 0.7, which is not above the threshold, and the eighth key would push a to 0.8 and trigger rehashing; always check whether the question says "exceeds" or "reaches".
+
+    Averaged over the keys, and with a good hash function and a bounded load factor, search, insertion and deletion are all **O(1)** on average. The worst case is O(n), when everything collides. Hash tables do not keep keys in order, so operations such as "find the smallest key" or "list the keys in sorted order" are not efficient on them.
+- heading: Deletion in open addressing
+  body_md: |
+    Deleting from a chained table is easy: remove the key from its list. Deleting from an open-addressed table is a trap. Suppose the table has 7 slots with h(k) = k mod 7 and the keys 14, 21 and 7 are inserted. All three have home slot 0, so they sit in slots 0, 1 and 2. Now delete 21 by simply marking slot 1 as empty. A search for 7 starts at slot 0 (holds 14, not 7), moves to slot 1, finds it empty, and concludes that 7 is not in the table, though it sits in slot 2. The empty slot has cut the probe chain.
+
+    The fix is a **tombstone** (also called a deleted marker): a special value that means "something was here but has been removed". A search treats a tombstone as occupied and keeps probing past it, while an insertion may reuse it. Over time, lots of tombstones degrade searches, and a rehash clears them out. The exam statement is usually "what problem occurs if a deleted slot is simply set to empty", with the answer that later searches may wrongly fail.
+- heading: Exam patterns and how to attack each one
+  body_md: |
+    **Position of a key after a sequence of insertions.** Draw the table as a row of boxes labelled with the indices 0 to m - 1. Insert the keys one at a time in the stated order, writing each key in its final slot. For each key, compute the home slot, check it, and apply the probing rule. Do not look for a shortcut, since the order of insertion decides who gets the home slot. Wrap around at the end of the table.
+
+    **Probes for a search.** Count slots examined, including the final empty one for an unsuccessful search, and including the slot where the key is found for a successful one. Read whether "probes" and "comparisons" are being used as the same thing; they usually are for a successful search.
+
+    **Chaining questions.** List the chains per index and then answer: the longest chain, the number of comparisons for a given key, whether load factor can exceed 1 (yes). Note whether insertion is at the front or the back.
+
+    **Probe formulas.** Linear: h + i. Quadratic: h + i squared (first probe i = 0 is the home slot). Double: h1 + i times h2. All modulo m. A frequent error is to start counting at i = 1 and skip the home slot.
+
+    **Concept questions.** Primary clustering belongs to linear probing; secondary clustering to quadratic probing (and the same-home-slot problem); double hashing avoids both. A prime table size spreads keys better under the division method. Pigeonhole: more keys than slots forces a collision. Average O(1), worst O(n).
+
+    **Hash function arithmetic.** For mid-square, square the key, then take the stated middle digits. For folding, split into the stated parts, add, and reduce as asked.
+- heading: If you remember only five things
+  body_md: |
+    First, a hash table computes an index from the key, so lookups average O(1), but collisions are unavoidable (pigeonhole) and must be resolved. Second, separate chaining keeps a list per slot, allows a load factor above 1, averages O(1 + a) per search and is O(n) in the worst case when all keys share a chain. Third, open addressing keeps every key in the table, so the load factor is at most 1; linear probing steps by 1 and wraps around, causing primary clustering, quadratic probing steps by i squared starting from i = 0 and causes only secondary clustering, and double hashing steps by a second hash function and avoids both. Fourth, deleting in open addressing needs a tombstone, because marking the slot empty breaks the probe chains of keys stored after it. Fifth, the load factor is n / m; keep it below roughly 0.7 for open addressing and rehash into a larger table, recomputing every key's position, when the threshold is passed; the division method works best with a prime m.
+formulas:
+- name: Load factor
+  formula: a = n / m
+  note: n keys, m slots. Can exceed 1 only with chaining.
+- name: Division hash
+  formula: h(k) = k mod m
+  note: Choose m prime and away from powers of two.
+- name: Linear probe
+  formula: (h(k) + i) mod m
+  note: i = 0, 1, 2, ...; wraps around.
+- name: Quadratic probe
+  formula: (h(k) + i^2) mod m
+  note: i = 0, 1, 2, ...; offsets 0, 1, 4, 9, 16.
+- name: Double hashing
+  formula: (h1(k) + i * h2(k)) mod m
+  note: h2(k) must never be 0.
+- name: Linear probing, successful search
+  formula: 0.5 (1 + 1/(1 - a))
+  note: Expected probes; 1.5 at a = 0.5, 2.5 at a = 0.75.
+- name: Linear probing, unsuccessful search
+  formula: 0.5 (1 + 1/(1 - a)^2)
+  note: Expected probes; 2.5 at a = 0.5, 8.5 at a = 0.75.
+- name: Chaining cost
+  formula: O(1 + a) average, O(n) worst
+  note: Unsuccessful search examines about a keys.
+shortcuts:
+- Draw the table with its indices before inserting; write each key in its final slot as you go.
+- Wrap around with mod m; after the last index comes index 0.
+- For chaining, list the chains per index first, then answer the question.
+- Probe numbering starts at i = 0, which is the home slot itself.
+- If many keys share one home slot, expect a long chain in chaining and a run of probes in open addressing.
+worked_examples:
+- problem: A table of 11 slots uses h(k) = k mod 11 and linear probing. Insert 27, 18, 29, 28, 39, 13, 16 in this order. Give the final table and the number of probes needed to insert 16.
+  solution_md: |
+    27 mod 11 = 5, so slot 5. 18 mod 11 = 7, slot 7. 29 mod 11 = 7 is taken, so slot 8. 28 mod 11 = 6, slot 6. 39 mod 11 = 6 is taken, then 7 and 8 are taken, so slot 9. 13 mod 11 = 2, slot 2. 16 mod 11 = 5 is taken; slots 6, 7, 8 and 9 are taken; slot 10 is free. The table is [-, -, 13, -, -, 27, 28, 18, 29, 39, 16]. For 16 the probed slots are 5, 6, 7, 8, 9, 10: **6 probes**. Slots 5 to 10 form one solid run, which is primary clustering.
+- problem: A table has 7 slots, h(k) = k mod 7 and linear probing with wrap-around. Insert 20, 35, 5, 12, 27. At which index is each key stored?
+  solution_md: |
+    20 mod 7 = 6, so index 6. 35 mod 7 = 0, index 0. 5 mod 7 = 5, index 5. 12 mod 7 = 5 is occupied; next 6 is occupied; next wraps to 0, occupied; next is 1, free: index **1**. 27 mod 7 = 6 is occupied; 0 is occupied; 1 is occupied; 2 is free: index **2**. Final table [35, 12, 27, -, -, 5, 20]. Without wrap-around the keys 12 and 27 would have had nowhere to go.
+- problem: A table of 13 slots uses h(k) = k mod 13 with quadratic probing (h + i^2). Insert 18, 31, 5, 44, 57, all of which have home slot 5. Where does each end up?
+  solution_md: |
+    18 goes to 5 (i = 0). 31: slot 5 is taken; i = 1 gives 6, free, so 6. 5: slots 5 and 6 are taken; i = 2 gives 5 + 4 = 9, free, so 9. 44: 5, 6, 9 are taken; i = 3 gives 5 + 9 = 14, which is 1 modulo 13; slot 1 is free, so **1**. 57: 5, 6, 9, 1 are taken; i = 4 gives 5 + 16 = 21, which is 8 modulo 13, free, so **8**. The positions are 18 at 5, 31 at 6, 5 at 9, 44 at 1 and 57 at 8. All five keys followed the same probe sequence, which is secondary clustering.
+- problem: A table of 11 slots uses double hashing with h1(k) = k mod 11 and h2(k) = 7 - (k mod 7). Insert 15, 26, 37, 48, 6 and give the position of each.
+  solution_md: |
+    15 mod 11 = 4, so slot 4. 26: home 4 is taken; h2 = 7 - (26 mod 7) = 7 - 5 = 2, so the next probe is 4 + 2 = 6, free: slot **6**. 37: home 4 taken; h2 = 7 - 2 = 5, probe 9, free: slot **9**. 48: home 4 taken; h2 = 7 - 6 = 1, probe 5, free: slot **5**. 6: home 6 is taken; h2 = 7 - 6 = 1, probe 7, free: slot **7**. Four keys with the same home slot or colliding slots were spread in different directions because the step depends on the key.
+- problem: With separate chaining on 7 slots, h(k) = k mod 7, and new keys added at the front, insert 15, 22, 29, 8, 36, 44, 9, 17. Give the chains, the longest chain, the load factor, and the number of comparisons to find 29.
+  solution_md: |
+    Remainders: 15, 22, 29, 8 and 36 all give 1; 44 and 9 give 2; 17 gives 3. With front insertion, slot 1 reads 36, 8, 29, 22, 15; slot 2 reads 9, 44; slot 3 reads 17; slots 0, 4, 5 and 6 are empty. The longest chain has **5** keys. The load factor is 8 / 7, about **1.14**, legal for chaining. To find 29 you inspect 36, 8 and 29, which is **3 comparisons**.
+- problem: Evaluate the hash value by mid-square (middle two digits, table of 100 slots) for key 47, and by folding for key 123456789 (parts of three digits, table of 1000 slots). Also give the load factor for 30 keys in 40 slots.
+  solution_md: |
+    47 squared is 2209; its middle two digits are 2 and 0, so the hash value is **20**. For folding, 123 + 456 + 789 = 1368, and keeping the last three digits gives **368**. The load factor is 30 / 40 = **0.75**.
+traps:
+- Forgetting wrap-around in linear probing, so that the search runs off the end of the table instead of continuing at index 0.
+- Starting quadratic probing at i = 1 instead of i = 0, which skips the home slot.
+- Treating a deleted slot as empty in open addressing, which breaks the probe chains of keys stored after it.
+- Assuming chaining forbids a load factor above 1; it does not, only open addressing does.
+- Inserting keys in the wrong order, even though the order decides which key gets the home slot.
+- Confusing primary clustering (linear probing, runs grow) with secondary clustering (same home slot, same probe sequence).
+- Forgetting whether a chain adds new keys at the front or at the back, which changes the comparison counts.
+- Rehashing by copying old positions instead of recomputing every key with the new table size.
+- Choosing a table size that shares a factor with the keys, for example every key a multiple of 10 in a table of 10 slots.
+high_yield:
+- Positions after inserting keys with linear probing, including wrap-around.
+- Longest chain and chain contents in separate chaining.
+- Quadratic probing positions and double hashing positions.
+- Primary versus secondary clustering.
+- Load factor computation and its effect on probe counts.
+- Why deletion needs a tombstone; average O(1) and worst O(n) cost.
+quiz_ids:
+- B-ds_hash-001
+- B-ds_hash-002
+- B-ds_hash-004
+- B-ds_hash-006
+- B-ds_hash-007
+- B-ds_hash-008
+- B-ds_hash-010
+- B-ds_hash-013
+- B-ds_hash-014
+- B-ds_hash-021
+- B-ds_hash-022
+- B-ds_hash-003

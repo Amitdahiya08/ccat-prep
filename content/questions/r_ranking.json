@@ -1,0 +1,160 @@
+[
+  {
+    "id": "A-r_ranking-001",
+    "section": "A",
+    "topic": "r_ranking",
+    "difficulty": "easy",
+    "question": "Neha is 7th from the top and 18th from the bottom in a class. How many students are in the class?",
+    "options": [
+      "25",
+      "26",
+      "24",
+      "11"
+    ],
+    "answer": 2,
+    "explanation": "Total = top rank + bottom rank - 1 = 7 + 18 - 1 = 24.",
+    "high_yield": true,
+    "tags": [
+      "total-from-ranks"
+    ],
+    "source_pattern": "total students from two ranks"
+  },
+  {
+    "id": "A-r_ranking-002",
+    "section": "A",
+    "topic": "r_ranking",
+    "difficulty": "easy",
+    "question": "Ravi ranks 12th from the top in a class of 40. What is his rank from the bottom?",
+    "options": [
+      "29",
+      "28",
+      "27",
+      "30"
+    ],
+    "answer": 0,
+    "explanation": "Rank from bottom = total - rank from top + 1 = 40 - 12 + 1 = 29.",
+    "high_yield": true,
+    "tags": [
+      "other-end-rank"
+    ],
+    "source_pattern": "position from the other end"
+  },
+  {
+    "id": "A-r_ranking-003",
+    "section": "A",
+    "topic": "r_ranking",
+    "difficulty": "easy",
+    "question": "In a row, Sita is 9th from the left and Gita is 14th from the left. How many people are between them?",
+    "options": [
+      "5",
+      "3",
+      "6",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "People between = 14 - 9 - 1 = 4.",
+    "high_yield": true,
+    "tags": [
+      "between-ranks"
+    ],
+    "source_pattern": "people between two positions"
+  },
+  {
+    "id": "A-r_ranking-004",
+    "section": "A",
+    "topic": "r_ranking",
+    "difficulty": "medium",
+    "question": "P is taller than Q, Q is taller than R, S is shorter than R and T is taller than P. Who is in the middle by height?",
+    "options": [
+      "P",
+      "Q",
+      "R",
+      "S"
+    ],
+    "answer": 1,
+    "explanation": "Chain: T > P > Q > R > S. With five people the middle (3rd) one is Q.",
+    "high_yield": false,
+    "tags": [
+      "order-by-comparison"
+    ]
+  },
+  {
+    "id": "A-r_ranking-005",
+    "section": "A",
+    "topic": "r_ranking",
+    "difficulty": "hard",
+    "question": "Anil is 11th from the left and Bimal is 17th from the right in a line. After they exchange places, Anil is 19th from the left. How many people are in the line?",
+    "options": [
+      "36",
+      "34",
+      "35",
+      "37"
+    ],
+    "answer": 2,
+    "explanation": "Anil now stands where Bimal stood, so Bimal's old place is 19th from the left and 17th from the right. Total = 19 + 17 - 1 = 35.",
+    "high_yield": true,
+    "tags": [
+      "swap-positions"
+    ],
+    "source_pattern": "swap places, find total"
+  },
+  {
+    "id": "A-r_ranking-006",
+    "section": "A",
+    "topic": "r_ranking",
+    "difficulty": "easy",
+    "question": "Kiran ranks 6 places above Leela, and Leela ranks 15th from the top. What is Kiran's rank from the top?",
+    "options": [
+      "9",
+      "21",
+      "8",
+      "10"
+    ],
+    "answer": 0,
+    "explanation": "Above means a better (smaller) rank number: 15 - 6 = 9.",
+    "high_yield": false,
+    "tags": [
+      "rank-difference"
+    ]
+  },
+  {
+    "id": "A-r_ranking-007",
+    "section": "A",
+    "topic": "r_ranking",
+    "difficulty": "medium",
+    "question": "In a class of 45, Arjun ranks 8th from the top and Beena ranks 12th from the bottom. How many students are between them?",
+    "options": [
+      "24",
+      "26",
+      "27",
+      "25"
+    ],
+    "answer": 3,
+    "explanation": "Beena's rank from the top = 45 - 12 + 1 = 34. Students between = 34 - 8 - 1 = 25.",
+    "high_yield": true,
+    "tags": [
+      "between-ranks"
+    ],
+    "source_pattern": "students between two ranks"
+  },
+  {
+    "id": "A-r_ranking-008",
+    "section": "A",
+    "topic": "r_ranking",
+    "difficulty": "medium",
+    "question": "How many letters of the English alphabet lie between the 5th letter from the left and the 8th letter from the right?",
+    "options": [
+      "12",
+      "13",
+      "14",
+      "11"
+    ],
+    "answer": 1,
+    "explanation": "5th from the left is E (position 5). 8th from the right has position 26 - 8 + 1 = 19, which is S. Letters between = 19 - 5 - 1 = 13.",
+    "high_yield": true,
+    "tags": [
+      "alphabet-position"
+    ],
+    "source_pattern": "alphabet rank from both ends"
+  }
+]

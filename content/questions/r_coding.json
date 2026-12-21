@@ -1,0 +1,199 @@
+[
+  {
+    "id": "A-r_coding-001",
+    "section": "A",
+    "topic": "r_coding",
+    "difficulty": "easy",
+    "question": "In a code language, BOOK is written as CPPL. How is PAGE written in that code?",
+    "options": [
+      "QBGF",
+      "OZFD",
+      "QBHF",
+      "QAHF"
+    ],
+    "answer": 2,
+    "explanation": "B->C, O->P, O->P, K->L shows every letter moves 1 forward. P->Q, A->B, G->H, E->F gives QBHF.",
+    "high_yield": true,
+    "tags": [
+      "letter-shift"
+    ],
+    "source_pattern": "letter shift code"
+  },
+  {
+    "id": "A-r_coding-002",
+    "section": "A",
+    "topic": "r_coding",
+    "difficulty": "easy",
+    "question": "If TABLE is coded as 20-1-2-12-5, how is CHAIR coded?",
+    "options": [
+      "3-8-1-9-18",
+      "3-8-1-9-17",
+      "3-7-1-9-18",
+      "3-8-2-9-18"
+    ],
+    "answer": 0,
+    "explanation": "TABLE uses alphabet positions (T=20, A=1, B=2, L=12, E=5). C=3, H=8, A=1, I=9, R=18 gives 3-8-1-9-18.",
+    "high_yield": true,
+    "tags": [
+      "number-code"
+    ],
+    "source_pattern": "alphabet position code"
+  },
+  {
+    "id": "A-r_coding-003",
+    "section": "A",
+    "topic": "r_coding",
+    "difficulty": "easy",
+    "question": "If MOTHER is written as REHTOM, how is SISTER written in the same way?",
+    "options": [
+      "RETSSI",
+      "RESTIS",
+      "RETISS",
+      "RETSIS"
+    ],
+    "answer": 3,
+    "explanation": "The code reverses the whole word. Reading SISTER backwards: R, E, T, S, I, S gives RETSIS.",
+    "high_yield": false,
+    "tags": [
+      "reverse-word"
+    ]
+  },
+  {
+    "id": "A-r_coding-004",
+    "section": "A",
+    "topic": "r_coding",
+    "difficulty": "medium",
+    "question": "In a code, A is written as Z, B as Y, C as X and so on. How is CODE written?",
+    "options": [
+      "XLVW",
+      "XLWV",
+      "DPEF",
+      "XMWV"
+    ],
+    "answer": 1,
+    "explanation": "Opposite letter has position 27 - p: C(3)->X, O(15)->L, D(4)->W, E(5)->V. Result XLWV.",
+    "high_yield": true,
+    "tags": [
+      "opposite-letter"
+    ],
+    "source_pattern": "opposite letter code"
+  },
+  {
+    "id": "A-r_coding-005",
+    "section": "A",
+    "topic": "r_coding",
+    "difficulty": "medium",
+    "question": "In a code, red means green, green means blue and blue means yellow. What colour is the sky called in that code?",
+    "options": [
+      "Red",
+      "Green",
+      "Yellow",
+      "Blue"
+    ],
+    "answer": 2,
+    "explanation": "The sky is really blue, and blue is called yellow in this code. Always translate the real object first, then its code name.",
+    "high_yield": true,
+    "tags": [
+      "word-substitution"
+    ],
+    "source_pattern": "colour substitution code"
+  },
+  {
+    "id": "A-r_coding-006",
+    "section": "A",
+    "topic": "r_coding",
+    "difficulty": "medium",
+    "question": "In a code, 'pit na' means 'good day', 'na ki' means 'day is' and 'ki so' means 'is bright'. Which word means 'good'?",
+    "options": [
+      "pit",
+      "na",
+      "ki",
+      "so"
+    ],
+    "answer": 0,
+    "explanation": "'Day' is common to the first two messages and 'na' is common too, so na = day, which makes pit = good.",
+    "high_yield": true,
+    "tags": [
+      "message-code"
+    ],
+    "source_pattern": "common-word message code"
+  },
+  {
+    "id": "A-r_coding-007",
+    "section": "A",
+    "topic": "r_coding",
+    "difficulty": "hard",
+    "question": "In a code, 5 + 3 is written 28, 6 + 2 is written 48. Using the same rule, how is 9 + 4 written?",
+    "options": [
+      "135",
+      "413",
+      "1313",
+      "513"
+    ],
+    "answer": 3,
+    "explanation": "The code writes (first - second) then (first + second): 5,3 -> 2 and 8 -> 28; 6,2 -> 4 and 8 -> 48. For 9,4 -> 5 and 13 -> 513.",
+    "high_yield": false,
+    "tags": [
+      "number-rule-code"
+    ]
+  },
+  {
+    "id": "A-r_coding-008",
+    "section": "A",
+    "topic": "r_coding",
+    "difficulty": "medium",
+    "question": "If DELHI is coded as CDKGH, how is MUMBAI coded?",
+    "options": [
+      "NVNCBJ",
+      "LTLAZH",
+      "LTLAYH",
+      "LSLAZH"
+    ],
+    "answer": 1,
+    "explanation": "Each letter moves one step back: D->C, E->D, L->K, H->G, I->H. So M->L, U->T, M->L, B->A, A->Z, I->H gives LTLAZH.",
+    "high_yield": true,
+    "tags": [
+      "letter-shift"
+    ],
+    "source_pattern": "letter shift code (backward)"
+  },
+  {
+    "id": "A-r_coding-009",
+    "section": "A",
+    "topic": "r_coding",
+    "difficulty": "hard",
+    "question": "If + means x, - means /, x means - and / means +, what is the value of 12 + 3 - 4 x 5 / 2?",
+    "options": [
+      "8",
+      "10",
+      "6",
+      "-4"
+    ],
+    "answer": 2,
+    "explanation": "Replace the symbols with the real operations: 12 x 3 / 4 - 5 + 2. That is 36/4 = 9, then 9 - 5 + 2 = 6.",
+    "high_yield": true,
+    "tags": [
+      "symbol-substitution"
+    ],
+    "source_pattern": "operator swap"
+  },
+  {
+    "id": "A-r_coding-010",
+    "section": "A",
+    "topic": "r_coding",
+    "difficulty": "easy",
+    "question": "In a code, the first and last letters of a word are swapped and the others stay put. How is PLANET written?",
+    "options": [
+      "TLANEP",
+      "TENALP",
+      "PLANET",
+      "QLANEU"
+    ],
+    "answer": 0,
+    "explanation": "Swap P and T and leave L, A, N, E in place: T L A N E P.",
+    "high_yield": false,
+    "tags": [
+      "letter-rearrange"
+    ]
+  }
+]

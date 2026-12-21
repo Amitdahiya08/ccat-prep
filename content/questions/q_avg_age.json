@@ -1,0 +1,230 @@
+[
+  {
+    "id": "A-q_avg_age-001",
+    "section": "A",
+    "topic": "q_avg_age",
+    "difficulty": "easy",
+    "question": "Find the average of 12, 15, 18, 20 and 25.",
+    "options": [
+      "17",
+      "18",
+      "19",
+      "20"
+    ],
+    "answer": 1,
+    "explanation": "Sum = 90, divided by 5 gives 18.",
+    "high_yield": false,
+    "tags": [
+      "basic"
+    ]
+  },
+  {
+    "id": "A-q_avg_age-002",
+    "section": "A",
+    "topic": "q_avg_age",
+    "difficulty": "easy",
+    "question": "The mean of six numbers is 24. Five of them add up to 100. What is the sixth?",
+    "options": [
+      "24",
+      "34",
+      "44",
+      "54"
+    ],
+    "answer": 2,
+    "explanation": "Total = 6 x 24 = 144. Sixth = 144 - 100 = 44.",
+    "high_yield": false,
+    "tags": [
+      "missing-value"
+    ]
+  },
+  {
+    "id": "A-q_avg_age-003",
+    "section": "A",
+    "topic": "q_avg_age",
+    "difficulty": "medium",
+    "question": "What is the average of the first 20 even natural numbers?",
+    "options": [
+      "20",
+      "22",
+      "10.5",
+      "21"
+    ],
+    "answer": 3,
+    "explanation": "Sum = 2 + 4 + ... + 40 = 20 x 21 = 420. Average = 420/20 = 21, i.e. the mean of the first and last terms (2 + 40)/2.",
+    "high_yield": true,
+    "tags": [
+      "series-average"
+    ]
+  },
+  {
+    "id": "A-q_avg_age-004",
+    "section": "A",
+    "topic": "q_avg_age",
+    "difficulty": "easy",
+    "question": "The average of three numbers is 20 and the average of two of them is 18. What is the third number?",
+    "options": [
+      "24",
+      "22",
+      "26",
+      "20"
+    ],
+    "answer": 0,
+    "explanation": "Total = 60, two numbers total 36, so the third = 24.",
+    "high_yield": false,
+    "tags": [
+      "missing-value"
+    ]
+  },
+  {
+    "id": "A-q_avg_age-005",
+    "section": "A",
+    "topic": "q_avg_age",
+    "difficulty": "hard",
+    "question": "The average age of a family of 5 is 24 years and the youngest member is 8. What was the average age of the family just before the youngest was born?",
+    "options": [
+      "16 years",
+      "20 years",
+      "22 years",
+      "24 years"
+    ],
+    "answer": 1,
+    "explanation": "Other four total 120 - 8 = 112 now. Eight years ago each was 8 younger: 112 - 32 = 80. Average = 80/4 = 20 years.",
+    "high_yield": true,
+    "tags": [
+      "family-age"
+    ]
+  },
+  {
+    "id": "A-q_avg_age-006",
+    "section": "A",
+    "topic": "q_avg_age",
+    "difficulty": "medium",
+    "question": "The average of 7 numbers is 15. Each number is multiplied by 3 and then 5 is added. What is the new average?",
+    "options": [
+      "45",
+      "53",
+      "50",
+      "60"
+    ],
+    "answer": 2,
+    "explanation": "The average goes through the same operations: 15 x 3 + 5 = 50.",
+    "high_yield": false,
+    "tags": [
+      "transform"
+    ]
+  },
+  {
+    "id": "A-q_avg_age-007",
+    "section": "A",
+    "topic": "q_avg_age",
+    "difficulty": "medium",
+    "question": "The average mark of 40 students is 55. Ten of them leave, and their average mark was 40. What is the average of the 30 who remain?",
+    "options": [
+      "50",
+      "58",
+      "65",
+      "60"
+    ],
+    "answer": 3,
+    "explanation": "Total = 2200, leavers total 400, remaining 1800 over 30 students = 60.",
+    "high_yield": true,
+    "tags": [
+      "leaving-group"
+    ]
+  },
+  {
+    "id": "A-q_avg_age-008",
+    "section": "A",
+    "topic": "q_avg_age",
+    "difficulty": "medium",
+    "question": "A cricketer has an average of 40 after 10 innings. How many runs must he score in the next innings to raise the average by 2?",
+    "options": [
+      "62 runs",
+      "60 runs",
+      "64 runs",
+      "52 runs"
+    ],
+    "answer": 0,
+    "explanation": "Needed average 42 over 11 innings = 462. He has 400, so he needs 62.",
+    "high_yield": true,
+    "tags": [
+      "batting-average"
+    ]
+  },
+  {
+    "id": "A-q_avg_age-009",
+    "section": "A",
+    "topic": "q_avg_age",
+    "difficulty": "easy",
+    "question": "The sum of the present ages of Aman and Beena is 50 years. Aman is 6 years older than Beena. How old is Aman?",
+    "options": [
+      "22 years",
+      "28 years",
+      "26 years",
+      "25 years"
+    ],
+    "answer": 1,
+    "explanation": "Aman = (50 + 6)/2 = 28, Beena = 22.",
+    "high_yield": false,
+    "tags": [
+      "ages"
+    ]
+  },
+  {
+    "id": "A-q_avg_age-010",
+    "section": "A",
+    "topic": "q_avg_age",
+    "difficulty": "medium",
+    "question": "A father is three times as old as his son. After 10 years he will be twice as old. How old is the son now?",
+    "options": [
+      "15 years",
+      "12 years",
+      "10 years",
+      "8 years"
+    ],
+    "answer": 2,
+    "explanation": "3s + 10 = 2(s + 10) gives s = 10.",
+    "high_yield": true,
+    "tags": [
+      "ages"
+    ]
+  },
+  {
+    "id": "A-q_avg_age-011",
+    "section": "A",
+    "topic": "q_avg_age",
+    "difficulty": "hard",
+    "question": "Five years ago A was three times as old as B. Five years from now A will be twice as old as B. How old is A now?",
+    "options": [
+      "30 years",
+      "40 years",
+      "45 years",
+      "35 years"
+    ],
+    "answer": 3,
+    "explanation": "A - 5 = 3(B - 5) and A + 5 = 2(B + 5). Then 3B - 10 = 2B + 5, so B = 15 and A = 35.",
+    "high_yield": true,
+    "tags": [
+      "ages"
+    ]
+  },
+  {
+    "id": "A-q_avg_age-012",
+    "section": "A",
+    "topic": "q_avg_age",
+    "difficulty": "medium",
+    "question": "10 kg of sugar at Rs 40 per kg is mixed with 15 kg at Rs 50 per kg. At what price per kg must the mixture be sold to neither gain nor lose?",
+    "options": [
+      "Rs 46",
+      "Rs 45",
+      "Rs 47",
+      "Rs 46.5"
+    ],
+    "answer": 0,
+    "explanation": "Cost = 400 + 750 = 1150 for 25 kg = Rs 46 per kg. The simple mean 45 ignores the quantities.",
+    "high_yield": true,
+    "tags": [
+      "mixture"
+    ]
+  }
+]

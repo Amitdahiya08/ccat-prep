@@ -1,0 +1,830 @@
+[
+  {
+    "id": "A-eng_grammar-001",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "medium",
+    "question": "Neither the manager nor the employees ____ present at the meeting.",
+    "options": [
+      "were",
+      "was",
+      "is",
+      "has been"
+    ],
+    "answer": 0,
+    "explanation": "In a neither...nor pair the verb agrees with the nearer subject. 'Employees' is plural and the event is in the past, so 'were'. 'Was' would suit a singular nearer subject.",
+    "high_yield": true,
+    "tags": [
+      "subject-verb agreement",
+      "neither-nor"
+    ],
+    "source_pattern": "neither-nor verb agreement"
+  },
+  {
+    "id": "A-eng_grammar-002",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "easy",
+    "question": "Each of the candidates ____ given a separate seat.",
+    "options": [
+      "were",
+      "was",
+      "have been",
+      "are"
+    ],
+    "answer": 1,
+    "explanation": "'Each' is singular however many follow in 'of the...', so the verb is singular: 'was'. The plural 'candidates' is the distractor.",
+    "high_yield": true,
+    "tags": [
+      "subject-verb agreement",
+      "each"
+    ],
+    "source_pattern": "each of + plural noun"
+  },
+  {
+    "id": "A-eng_grammar-003",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "medium",
+    "question": "She has been living in Pune ____ 2019.",
+    "options": [
+      "for",
+      "from",
+      "since",
+      "during"
+    ],
+    "answer": 2,
+    "explanation": "'Since' marks the starting point (2019); 'for' needs a length of time such as 'five years'.",
+    "high_yield": true,
+    "tags": [
+      "prepositions",
+      "since-for"
+    ],
+    "source_pattern": "since vs for"
+  },
+  {
+    "id": "A-eng_grammar-004",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "medium",
+    "question": "He is ____ honest man.",
+    "options": [
+      "a",
+      "the",
+      "no article",
+      "an"
+    ],
+    "answer": 3,
+    "explanation": "'Honest' begins with a silent h, so it starts with a vowel sound; the article is 'an'.",
+    "high_yield": false,
+    "tags": [
+      "articles",
+      "vowel sound"
+    ],
+    "source_pattern": "a/an by sound"
+  },
+  {
+    "id": "A-eng_grammar-005",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "medium",
+    "question": "I look forward to ____ you next week.",
+    "options": [
+      "meeting",
+      "meet",
+      "have met",
+      "be meeting"
+    ],
+    "answer": 0,
+    "explanation": "In 'look forward to' the 'to' is a preposition, so the verb takes -ing: 'meeting'.",
+    "high_yield": true,
+    "tags": [
+      "gerund",
+      "prepositions"
+    ],
+    "source_pattern": "look forward to + -ing"
+  },
+  {
+    "id": "A-eng_grammar-006",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "easy",
+    "question": "If I ____ the answer, I would tell you.",
+    "options": [
+      "know",
+      "knew",
+      "had known",
+      "will know"
+    ],
+    "answer": 1,
+    "explanation": "'Would tell' in the main clause signals a type-2 (unreal present) conditional, so the if-clause takes simple past: 'knew'.",
+    "high_yield": false,
+    "tags": [
+      "conditionals"
+    ],
+    "source_pattern": "type 2 conditional"
+  },
+  {
+    "id": "A-eng_grammar-007",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "easy",
+    "question": "The news ____ not true.",
+    "options": [
+      "are",
+      "were",
+      "is",
+      "have been"
+    ],
+    "answer": 2,
+    "explanation": "'News' looks plural but is an uncountable singular noun, so it takes 'is'.",
+    "high_yield": false,
+    "tags": [
+      "subject-verb agreement",
+      "uncountable"
+    ]
+  },
+  {
+    "id": "A-eng_grammar-008",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "medium",
+    "question": "By the time we reached the station, the train ____.",
+    "options": [
+      "has left",
+      "was leaving",
+      "leaves",
+      "had left"
+    ],
+    "answer": 3,
+    "explanation": "Two past actions: the train leaving came first, so it takes past perfect 'had left'; the reaching is simple past.",
+    "high_yield": false,
+    "tags": [
+      "tenses",
+      "past perfect"
+    ]
+  },
+  {
+    "id": "A-eng_grammar-009",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "medium",
+    "question": "Choose the correct passive form: The committee will announce the results tomorrow.",
+    "options": [
+      "The results will be announced by the committee tomorrow.",
+      "The results will announced by the committee tomorrow.",
+      "The results would be announced by the committee tomorrow.",
+      "The results are announced by the committee tomorrow."
+    ],
+    "answer": 0,
+    "explanation": "Future active 'will announce' becomes 'will be announced' (will + be + past participle). The other options drop 'be', change the modal or change the tense.",
+    "high_yield": true,
+    "tags": [
+      "voice",
+      "future passive"
+    ],
+    "source_pattern": "active to passive conversion"
+  },
+  {
+    "id": "A-eng_grammar-010",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "hard",
+    "question": "Choose the correct passive form: The chef is preparing a special dish.",
+    "options": [
+      "A special dish is prepared by the chef.",
+      "A special dish is being prepared by the chef.",
+      "A special dish has been prepared by the chef.",
+      "A special dish was being prepared by the chef."
+    ],
+    "answer": 1,
+    "explanation": "Present continuous passive = is/are + being + past participle. 'Is prepared' changes it to simple present, 'has been prepared' to present perfect and 'was being' to the past.",
+    "high_yield": false,
+    "tags": [
+      "voice",
+      "continuous passive"
+    ],
+    "source_pattern": "active to passive conversion"
+  },
+  {
+    "id": "A-eng_grammar-011",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "medium",
+    "question": "Change into indirect speech: He said, \"I am tired.\"",
+    "options": [
+      "He said that he is tired.",
+      "He said that I was tired.",
+      "He said that he was tired.",
+      "He said that he has been tired."
+    ],
+    "answer": 2,
+    "explanation": "Reporting verb 'said' is past, so present 'am' backshifts to 'was', and the pronoun 'I' becomes 'he'.",
+    "high_yield": true,
+    "tags": [
+      "narration",
+      "backshift"
+    ],
+    "source_pattern": "direct to indirect speech"
+  },
+  {
+    "id": "A-eng_grammar-012",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "hard",
+    "question": "Change into indirect speech: She said to him, \"Where do you live?\"",
+    "options": [
+      "She asked him where did he live.",
+      "She asked him where he lives.",
+      "She told him that where he lived.",
+      "She asked him where he lived."
+    ],
+    "answer": 3,
+    "explanation": "A wh-question is reported with 'asked', in statement word order (no 'did'), and the verb backshifts: 'where he lived'. 'Told' is for statements.",
+    "high_yield": false,
+    "tags": [
+      "narration",
+      "interrogative"
+    ],
+    "source_pattern": "direct to indirect speech"
+  },
+  {
+    "id": "A-eng_grammar-013",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "medium",
+    "question": "She is good ____ mathematics.",
+    "options": [
+      "at",
+      "in",
+      "on",
+      "with"
+    ],
+    "answer": 0,
+    "explanation": "The fixed collocation is 'good at' a subject or skill.",
+    "high_yield": true,
+    "tags": [
+      "prepositions",
+      "adjective+preposition"
+    ],
+    "source_pattern": "fixed prepositions"
+  },
+  {
+    "id": "A-eng_grammar-014",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "easy",
+    "question": "The teacher was angry ____ the students for being late.",
+    "options": [
+      "to",
+      "with",
+      "for",
+      "of"
+    ],
+    "answer": 1,
+    "explanation": "With a person, 'angry with'; with the thing that caused it, 'angry at/about'. Here the object is people, so 'with'.",
+    "high_yield": false,
+    "tags": [
+      "prepositions",
+      "adjective+preposition"
+    ],
+    "source_pattern": "fixed prepositions"
+  },
+  {
+    "id": "A-eng_grammar-015",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "medium",
+    "question": "He insisted ____ paying the bill.",
+    "options": [
+      "to",
+      "for",
+      "on",
+      "at"
+    ],
+    "answer": 2,
+    "explanation": "'Insist on' is followed by a gerund; the other prepositions do not collocate with 'insist'.",
+    "high_yield": false,
+    "tags": [
+      "prepositions",
+      "verb+preposition"
+    ],
+    "source_pattern": "fixed prepositions"
+  },
+  {
+    "id": "A-eng_grammar-016",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "medium",
+    "question": "He was accused ____ stealing the money.",
+    "options": [
+      "for",
+      "with",
+      "on",
+      "of"
+    ],
+    "answer": 3,
+    "explanation": "The fixed pattern is 'accuse someone of' an act; 'for' is not used.",
+    "high_yield": false,
+    "tags": [
+      "prepositions",
+      "verb+preposition"
+    ]
+  },
+  {
+    "id": "A-eng_grammar-017",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "easy",
+    "question": "Mathematics ____ my favourite subject.",
+    "options": [
+      "is",
+      "are",
+      "were",
+      "have been"
+    ],
+    "answer": 0,
+    "explanation": "Names of subjects that end in -s (mathematics, physics, economics) are singular, so 'is'.",
+    "high_yield": true,
+    "tags": [
+      "subject-verb agreement",
+      "singular nouns in -s"
+    ],
+    "source_pattern": "singular nouns ending in -s"
+  },
+  {
+    "id": "A-eng_grammar-018",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "medium",
+    "question": "The number of applicants ____ increased this year.",
+    "options": [
+      "have",
+      "has",
+      "are",
+      "were"
+    ],
+    "answer": 1,
+    "explanation": "'The number of' takes a singular verb because 'number' is the head noun; 'A number of' would be plural. 'Has' also fits 'this year' (present perfect).",
+    "high_yield": true,
+    "tags": [
+      "subject-verb agreement",
+      "the number of"
+    ],
+    "source_pattern": "the number of vs a number of"
+  },
+  {
+    "id": "A-eng_grammar-019",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "medium",
+    "question": "A number of students ____ absent today.",
+    "options": [
+      "is",
+      "was",
+      "are",
+      "has been"
+    ],
+    "answer": 2,
+    "explanation": "'A number of' means 'several' and takes a plural verb; with 'today' the tense is present, so 'are'.",
+    "high_yield": false,
+    "tags": [
+      "subject-verb agreement",
+      "a number of"
+    ],
+    "source_pattern": "the number of vs a number of"
+  },
+  {
+    "id": "A-eng_grammar-020",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "hard",
+    "question": "Either of the two roads ____ to the lake.",
+    "options": [
+      "lead",
+      "are leading",
+      "have led",
+      "leads"
+    ],
+    "answer": 3,
+    "explanation": "'Either' (one of two) is singular, so the verb takes -s: 'leads'.",
+    "high_yield": true,
+    "tags": [
+      "subject-verb agreement",
+      "either"
+    ],
+    "source_pattern": "either/neither take singular verbs"
+  },
+  {
+    "id": "A-eng_grammar-021",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "medium",
+    "question": "I wish I ____ a bird.",
+    "options": [
+      "were",
+      "am",
+      "will be",
+      "have been"
+    ],
+    "answer": 0,
+    "explanation": "After 'wish' for an unreal present, use the subjunctive past 'were' for all persons.",
+    "high_yield": false,
+    "tags": [
+      "subjunctive",
+      "wish"
+    ],
+    "source_pattern": "wish + were"
+  },
+  {
+    "id": "A-eng_grammar-022",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "medium",
+    "question": "She told me that she ____ the report the previous day.",
+    "options": [
+      "has finished",
+      "had finished",
+      "finishes",
+      "will finish"
+    ],
+    "answer": 1,
+    "explanation": "'The previous day' with a past reporting verb signals backshift: the direct speech 'I finished' or 'I have finished' becomes past perfect.",
+    "high_yield": false,
+    "tags": [
+      "narration",
+      "past perfect"
+    ]
+  },
+  {
+    "id": "A-eng_grammar-023",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "hard",
+    "question": "Hardly had he reached the station ____ the train started.",
+    "options": [
+      "than",
+      "then",
+      "when",
+      "as soon"
+    ],
+    "answer": 2,
+    "explanation": "'Hardly' and 'scarcely' pair with 'when'; 'no sooner' pairs with 'than'. Both begin with the past perfect.",
+    "high_yield": true,
+    "tags": [
+      "correlatives",
+      "hardly-when"
+    ],
+    "source_pattern": "hardly...when / no sooner...than"
+  },
+  {
+    "id": "A-eng_grammar-024",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "medium",
+    "question": "No sooner did he arrive ____ it began to rain.",
+    "options": [
+      "when",
+      "then",
+      "that",
+      "than"
+    ],
+    "answer": 3,
+    "explanation": "'No sooner' takes 'than'; the auxiliary 'did' comes before the subject after the negative adverb.",
+    "high_yield": true,
+    "tags": [
+      "correlatives",
+      "no-sooner-than"
+    ],
+    "source_pattern": "hardly...when / no sooner...than"
+  },
+  {
+    "id": "A-eng_grammar-025",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "medium",
+    "question": "____ sun rises in the east.",
+    "options": [
+      "The",
+      "A",
+      "An",
+      "No article"
+    ],
+    "answer": 0,
+    "explanation": "The sun is unique, so it takes the definite article 'the'.",
+    "high_yield": false,
+    "tags": [
+      "articles",
+      "definite article"
+    ],
+    "source_pattern": "the with unique things"
+  },
+  {
+    "id": "A-eng_grammar-026",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "easy",
+    "question": "He plays ____ guitar very well.",
+    "options": [
+      "a",
+      "the",
+      "an",
+      "no article"
+    ],
+    "answer": 1,
+    "explanation": "Musical instruments take 'the' when we speak of playing them: 'play the guitar'.",
+    "high_yield": false,
+    "tags": [
+      "articles",
+      "musical instruments"
+    ]
+  },
+  {
+    "id": "A-eng_grammar-027",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "medium",
+    "question": "She holds ____ M.B.A. degree from a reputed institute.",
+    "options": [
+      "a",
+      "the",
+      "an",
+      "one"
+    ],
+    "answer": 2,
+    "explanation": "The pronunciation of 'MBA' begins with the vowel sound 'em', so the article is 'an' even though M is a consonant letter.",
+    "high_yield": false,
+    "tags": [
+      "articles",
+      "sound rule"
+    ],
+    "source_pattern": "a/an by sound"
+  },
+  {
+    "id": "A-eng_grammar-028",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "easy",
+    "question": "You ____ wear a seat belt; it is the law.",
+    "options": [
+      "might",
+      "can",
+      "would",
+      "must"
+    ],
+    "answer": 3,
+    "explanation": "'Must' expresses a legal or strong obligation; 'might' and 'can' do not.",
+    "high_yield": false,
+    "tags": [
+      "modals",
+      "obligation"
+    ]
+  },
+  {
+    "id": "A-eng_grammar-029",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "easy",
+    "question": "I ____ swim when I was five.",
+    "options": [
+      "could",
+      "can",
+      "must",
+      "should"
+    ],
+    "answer": 0,
+    "explanation": "Past ability uses 'could'; 'when I was five' sets the time in the past, which rules out 'can'.",
+    "high_yield": false,
+    "tags": [
+      "modals",
+      "ability"
+    ]
+  },
+  {
+    "id": "A-eng_grammar-030",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "medium",
+    "question": "Despite ____ hard, he failed the test.",
+    "options": [
+      "he worked",
+      "working",
+      "to work",
+      "of working"
+    ],
+    "answer": 1,
+    "explanation": "'Despite' is a preposition and takes a noun or gerund: 'despite working'. 'Despite of' is wrong, and a full clause needs 'although'.",
+    "high_yield": false,
+    "tags": [
+      "gerund",
+      "despite"
+    ],
+    "source_pattern": "despite vs although"
+  },
+  {
+    "id": "A-eng_grammar-031",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "easy",
+    "question": "The film was so boring ____ I left early.",
+    "options": [
+      "as",
+      "than",
+      "that",
+      "which"
+    ],
+    "answer": 2,
+    "explanation": "'So + adjective + that' shows result.",
+    "high_yield": false,
+    "tags": [
+      "conjunctions",
+      "so-that"
+    ]
+  },
+  {
+    "id": "A-eng_grammar-032",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "easy",
+    "question": "I prefer tea ____ coffee.",
+    "options": [
+      "than",
+      "over",
+      "from",
+      "to"
+    ],
+    "answer": 3,
+    "explanation": "The verb 'prefer' takes 'to', not 'than'.",
+    "high_yield": true,
+    "tags": [
+      "prepositions",
+      "prefer"
+    ],
+    "source_pattern": "prefer takes to"
+  },
+  {
+    "id": "A-eng_grammar-033",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "easy",
+    "question": "Rohan is senior ____ me by two years.",
+    "options": [
+      "to",
+      "than",
+      "from",
+      "over"
+    ],
+    "answer": 0,
+    "explanation": "Latin-derived comparatives such as senior, junior, superior and inferior take 'to', not 'than'.",
+    "high_yield": true,
+    "tags": [
+      "prepositions",
+      "comparatives"
+    ],
+    "source_pattern": "senior/junior/superior take to"
+  },
+  {
+    "id": "A-eng_grammar-034",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "hard",
+    "question": "Many a student ____ failed the test last year.",
+    "options": [
+      "have",
+      "has",
+      "are",
+      "were"
+    ],
+    "answer": 1,
+    "explanation": "'Many a' is followed by a singular noun and a singular verb. 'Has' also suits the singular subject, unlike the plural 'have'.",
+    "high_yield": true,
+    "tags": [
+      "subject-verb agreement",
+      "many a"
+    ],
+    "source_pattern": "many a takes singular verb"
+  },
+  {
+    "id": "A-eng_grammar-035",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "easy",
+    "question": "One of my friends ____ studying abroad.",
+    "options": [
+      "are",
+      "were",
+      "is",
+      "have been"
+    ],
+    "answer": 2,
+    "explanation": "The subject is 'one', not 'friends', so the verb is singular.",
+    "high_yield": true,
+    "tags": [
+      "subject-verb agreement",
+      "one of"
+    ],
+    "source_pattern": "one of + plural takes singular verb"
+  },
+  {
+    "id": "A-eng_grammar-036",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "medium",
+    "question": "If it rains tomorrow, we ____ the picnic.",
+    "options": [
+      "would cancel",
+      "cancelled",
+      "had cancelled",
+      "will cancel"
+    ],
+    "answer": 3,
+    "explanation": "Type-1 (real future) conditional: if + present, main clause with will.",
+    "high_yield": false,
+    "tags": [
+      "conditionals"
+    ],
+    "source_pattern": "type 1 conditional"
+  },
+  {
+    "id": "A-eng_grammar-037",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "hard",
+    "question": "Had I known about the delay, I ____ earlier.",
+    "options": [
+      "would have left",
+      "will leave",
+      "would leave",
+      "left"
+    ],
+    "answer": 0,
+    "explanation": "'Had I known' is an inverted type-3 conditional (if I had known), so the result clause is 'would have + past participle'.",
+    "high_yield": true,
+    "tags": [
+      "conditionals",
+      "inversion"
+    ],
+    "source_pattern": "type 3 conditional"
+  },
+  {
+    "id": "A-eng_grammar-038",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "hard",
+    "question": "The manager suggested that she ____ a doctor.",
+    "options": [
+      "sees",
+      "see",
+      "saw",
+      "will see"
+    ],
+    "answer": 1,
+    "explanation": "After suggest/recommend/insist in the sense of a proposal, English uses the bare verb (subjunctive) with no -s: 'she see'.",
+    "high_yield": false,
+    "tags": [
+      "subjunctive",
+      "suggest"
+    ]
+  },
+  {
+    "id": "A-eng_grammar-039",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "medium",
+    "question": "The furniture in the room ____ old.",
+    "options": [
+      "are",
+      "were",
+      "is",
+      "have been"
+    ],
+    "answer": 2,
+    "explanation": "'Furniture' is an uncountable noun, so it takes a singular verb; the present tense matches the description.",
+    "high_yield": false,
+    "tags": [
+      "subject-verb agreement",
+      "uncountable"
+    ],
+    "source_pattern": "uncountable nouns are singular"
+  },
+  {
+    "id": "A-eng_grammar-040",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "hard",
+    "question": "They ____ for two hours when the rain stopped.",
+    "options": [
+      "have been walking",
+      "were walk",
+      "walked",
+      "had been walking"
+    ],
+    "answer": 3,
+    "explanation": "A past action in progress up to another past event (the rain stopping) needs past perfect continuous. Present perfect continuous does not fit a past event.",
+    "high_yield": false,
+    "tags": [
+      "tenses",
+      "past perfect continuous"
+    ]
+  }
+]

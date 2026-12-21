@@ -1,0 +1,177 @@
+id: r_syllogism
+title: Syllogism
+section: A
+group: Reasoning
+summary: A syllogism gives two to four statements about groups of things and asks which conclusions are forced. This chapter builds the four statement types from circles, derives the combination rules once so you can rebuild them under pressure, and then teaches the either-or and possibility variants that decide most close options.
+est_minutes: 25
+concepts:
+- heading: "Why this topic matters and how C-CAT tests it"
+  body_md: |
+    Syllogism questions are a staple of the reasoning part of Section A and are commonly reported as a regular feature of the paper. The format never changes. You are given two, three or sometimes four statements about categories, such as "All pens are books" or "Some books are bags", followed by two conclusions, and you must pick the option that says which conclusions follow. A related variant asks which statement is a possibility, meaning it could be true without contradicting anything stated.
+
+    What makes the topic easy to lose marks on is that everyday knowledge gets in the way. Nobody believes that all cats are dogs, and a candidate's instinct is to reject a conclusion because the story sounds silly. The exam setters use deliberately absurd categories to prevent exactly that. The rule of the game is that you treat the statements as true, however strange, and accept a conclusion only if it is true in every picture that the statements allow. A conclusion that is merely possible does not follow.
+
+    After this chapter you should be able to translate each statement into a circle diagram, combine two statements with a short set of rules you can derive, recognise the either-or pair, and answer a possibility question by hunting for a single consistent picture.
+- heading: "The four kinds of statement"
+  body_md: |
+    Every syllogism statement is one of four types, and each has a standard picture. Fix the vocabulary first, because everything else depends on it.
+
+    "All A are B" is the universal affirmative. Draw circle A completely inside circle B. It says nothing about whether B has members outside A; B may be larger or the two circles may coincide. "No A are B" is the universal negative: two circles that do not touch. "Some A are B" is the particular affirmative: the two circles overlap, and the overlap contains at least one member. "Some A are not B" is the particular negative: at least one member of A lies outside B.
+
+    ```
+    All A are B:         ( B  ( A ) )        A wholly inside B
+    No A are B:          ( A )   ( B )       circles apart
+    Some A are B:        ( A  [x]  B )       circles overlap, x in the overlap
+    Some A are not B:    ( A [x] )  ( B )    x in A, outside B (circles may overlap)
+    ```
+
+    Two conventions of the exam need stating. First, "some" means "at least one, and possibly all", never "some but not all". Second, in these questions the categories are taken to be non-empty, so "All A are B" implies "Some A are B". With that second convention, a pair of true statements about circles allows a fair number of different pictures, and the whole art of syllogism is to decide what is common to all of those pictures.
+- heading: "Reading statements in both directions"
+  body_md: |
+    Before combining statements you need to know which of them can be turned around. A statement can be read backwards only when the backwards version holds in every picture.
+
+    "No A are B" reverses freely: if the circles do not touch, then no B are A either. "Some A are B" also reverses freely: an overlap is an overlap from either side. "All A are B" reverses only to "Some B are A": the whole of A sits inside B, so at least one B (any member of A) is an A, but B may have members outside A, so "All B are A" is not forced. And "Some A are not B" does not reverse at all: knowing that something in A lies outside B tells you nothing certain about B.
+
+    So the quick table is: No reverses to No, Some reverses to Some, All reverses to Some, and Some-not does not reverse. Candidates who confuse the second and third lines produce the most common wrong conclusion in the topic, which is "All B are A" from "All A are B".
+
+    A useful check is to ask whether a conclusion can be false in some picture. For "All A are B" and the conclusion "All B are A", draw B as a circle with A as a small circle in the middle: the statement is satisfied, the conclusion is false, so it does not follow.
+- heading: "Combining two statements: the rules, and where they come from"
+  body_md: |
+    When two statements share a middle term, as in "All A are B" and "Some B are C", the question is what, if anything, must be true between A and C. Drawing a picture for every pair is slow, so learn the table below; it was derived by trying all the pictures, and you can re-derive any row in a few seconds if memory fails.
+
+    | First statement | Second statement | What follows between the outer terms |
+    |---|---|---|
+    | All A are B | All B are C | All A are C (and Some C are A) |
+    | All A are B | Some B are C | Nothing certain |
+    | Some A are B | All B are C | Some A are C |
+    | Some A are B | Some B are C | Nothing certain |
+    | All A are B | No B are C | No A are C |
+    | No A are B | All B are C | Some C are not A |
+    | Some A are B | No B are C | Some A are not C |
+    | No A are B | No B are C | Nothing certain |
+
+    Look at why a few rows come out as they do. In "All A are B, Some B are C" the B members that are C might all lie outside A, so no link to A is forced. In "Some A are B, All B are C", the A members that are B are inside B, which is inside C, so those same members are C, and "Some A are C" follows. In "No A are B, All B are C", the circle B sits inside C and away from A, so there is part of C (the part occupied by B) that is not A, giving "Some C are not A". In "No A are B, No B are C", knowing that A and C each avoid B tells you nothing about A and C themselves, since they may overlap or not.
+
+    The pattern behind the table is simple. A "some" in the first or second statement lets "some" pass through only when the other statement is an "all" that points away from the shared middle term in the right direction; a "no" produces a negative conclusion; and two "some" statements, or two "no" statements, produce nothing. Memorise the three that carry the weight: All+All gives All, All+No gives No, and Some+All gives Some.
+- heading: "Three, four and more statements"
+  body_md: |
+    With three or four statements you combine pairs one after another, always keeping the new conclusion as a statement of its own. Take "All wheels are discs, No discs are rings, Some rings are chains". Combine the first two using the row All+No: "No wheels are rings". Now combine that with the third using No+Some in the reversed order; it is simpler to turn it round: "Some chains are rings, No rings are wheels", which is Some+No, giving "Some chains are not wheels". Also, since No discs are rings, Some chains are not discs follows in the same way. A conclusion such as "No wheels are chains" is not forced, because the chains that are rings are separate from wheels, but the chains that are not rings could be wheels.
+
+    The procedure scales: reduce the first two statements to one, add the next, and repeat. Where a pair gives nothing, say "nothing certain" and note which statements are left unused, because an extra statement may still give a conclusion in combination with a different neighbour.
+
+    One practical caution concerns the order of terms. The rules above assume the shared term is in the position shown, so reverse a statement (using the reversal rules) if you need it in position. And if the chain is broken, with no shared middle term between two statements, the question is about independent facts and any conclusion linking them is a "does not follow".
+- heading: "The either-or pair"
+  body_md: |
+    Many questions end with the option "Either I or II follows". It is correct only when three conditions hold. The two conclusions must involve the same two terms in the same order, say "Some spoons are knives" and "No spoons are knives". They must form a complementary pair, which means they cannot both be true and cannot both be false: Some and No, or All and Some-not. And neither conclusion may follow on its own.
+
+    The reason is plain once you remember the non-empty convention. If the statements leave open the relation between spoons and knives, then in any picture either the circles overlap, so "Some spoons are knives" is true, or they do not, so "No spoons are knives" is true. One of the two is always true, though you cannot say which, so the correct option is "Either I or II".
+
+    Walk through an example. Statements: "No spoons are forks. All forks are knives." Conclusions: I. Some spoons are knives. II. No spoons are knives. Combine No+All: only "Some knives are not spoons" is forced, which says nothing definite about spoons and knives overlapping. Spoons could be partly inside the knives circle, or wholly outside. So neither conclusion follows by itself, but they are a complementary Some/No pair on the same terms, and the answer is "Either I or II".
+
+    Check each time that neither conclusion follows alone. If one does, it is simply the answer, and the either-or option would be wrong. If the pair is Some and Some-not on the same terms, it is also always true in one form or another, but in practice it is rare, and you should work out whether either follows individually first.
+- heading: "Possibility questions"
+  body_md: |
+    A possibility question asks which of several statements could be true given the premises, in other words, which is consistent with them. Here the test changes. You are no longer asking whether a statement is true in every picture; you are asking whether it is true in at least one, and a single consistent drawing is enough to say yes.
+
+    Take "All doors are gates. Some gates are red." Is "All red things are doors" a possibility? Draw doors as a small circle inside gates, and draw red as a circle that overlaps gates only inside the doors circle. Every red thing is a door, "some gates are red" is satisfied, and "all doors are gates" is satisfied. The statement is consistent, so it is a possibility. Is "No gates are doors" a possibility? It directly contradicts "All doors are gates" (given that doors exist), so it is impossible.
+
+    The method is to try to construct one picture. Start with the premises' pictures, and then adjust the free circles to make the candidate statement true. If you manage it without breaking a premise, it is a possibility; if every attempt breaks a premise, it is not. The options that are definitely true will also count as possibilities, but exam questions generally choose a statement that is open rather than forced.
+
+    A frequent trap is the reverse, where the question asks for a statement that must be true, and a candidate picks one that merely could be true. Read the stem for the words follows, definitely, must, possibility, can be true, and respond accordingly.
+- heading: "Worked patterns and how to attack each one"
+  body_md: |
+    The common patterns reduce to a short list. Two statements, two conclusions with a middle term: use the table and also test the reversed form of each conclusion, since "Some bags are books" often follows when "Some books are bags" is given. One universal statement plus one particular: make the universal circle the container and place the particular overlap where it is forced, then check each conclusion against the freedom you still have. Two "some" statements: no conclusion follows, so the answer is "Neither follows", unless the pair is complementary and an either-or option is offered.
+
+    For longer chains, combine from the left, writing each new conclusion on the rough sheet. For possibilities, draw a picture, not a table. And for the either-or, verify the three conditions in order: same terms, complementary pair, neither follows alone.
+
+    On timing, a two-statement syllogism with two conclusions should take thirty to forty seconds once the table is in your head. The elimination trick is to test the more assertive conclusion first; if "All" fails you can often shortcut to the options that have "Only II" or "Neither".
+- heading: "If you remember only five things"
+  body_md: |
+    First, treat the statements as true however absurd the words are, and accept a conclusion only when it holds in every picture. Second, remember the reversals: No reverses to No, Some to Some, All only to Some, and Some-not not at all. Third, learn the three rows that carry the table: All+All gives All, All+No gives No, and Some+All gives Some; two "some" or two "no" statements give nothing. Fourth, the either-or option needs the same two terms, a complementary Some/No (or All/Some-not) pair, and neither conclusion following on its own. Fifth, for possibility, one consistent picture is enough.
+formulas:
+- name: All A are B reverses to
+  formula: Some B are A
+  note: It does not reverse to All B are A.
+- name: No A are B reverses to
+  formula: No B are A
+  note: Safe in both directions.
+- name: Some A are B reverses to
+  formula: Some B are A
+  note: Safe in both directions.
+- name: All + All
+  formula: All A are B, All B are C gives All A are C
+  note: Also gives Some C are A.
+- name: All + No
+  formula: All A are B, No B are C gives No A are C
+  note: And No C are A.
+- name: Some + All
+  formula: Some A are B, All B are C gives Some A are C
+  note: Reverse gives Some C are A.
+- name: No + All
+  formula: No A are B, All B are C gives Some C are not A
+  note: Not No C are A, because C may overlap A outside B.
+- name: Some + No
+  formula: Some A are B, No B are C gives Some A are not C
+  note: Not No A are C.
+shortcuts:
+- Test the strongest conclusion first; if an All or No conclusion is not forced, strike every option that contains it.
+- "Two 'some' statements, or two 'no' statements, give no conclusion: head for 'Neither follows' or an either-or option."
+- Always test the reversed form of a conclusion; it is frequently the one that follows.
+- For either-or, check same terms, complementary pair, and that neither follows alone.
+- For possibility questions, draw one picture that makes the statement true and check no premise is broken.
+worked_examples:
+- problem: "Statements: All pens are books. Some books are bags. Conclusions: I. Some pens are bags. II. Some bags are books. Which follows?"
+  solution_md: |
+    The second statement reverses freely: "Some books are bags" gives "Some bags are books", so II follows.
+
+    For I, apply the table row All+Some: nothing certain. The books that are bags might all lie outside the pens circle, so no pen need be a bag. I does not follow. The answer is **only II follows**.
+- problem: "Statements: Some lamps are fans. All fans are coolers. Conclusions: I. Some lamps are coolers. II. Some coolers are lamps. III. All lamps are coolers. Which follow?"
+  solution_md: |
+    This is Some+All, which gives "Some lamps are coolers", so I follows. Reversing a Some statement is safe, so II follows too.
+
+    For III, only the lamps that are fans are known to be coolers; other lamps could be outside the coolers circle, so III does not follow. The answer is **I and II follow, III does not**.
+- problem: "Statements: No spoons are forks. All forks are knives. Conclusions: I. Some spoons are knives. II. No spoons are knives. Which follows?"
+  solution_md: |
+    No+All gives only "Some knives are not spoons". Whether spoons overlap knives is left open, since spoons could partly sit inside the knives circle and partly outside, or wholly outside it.
+
+    Neither I nor II is forced by itself. But they are a Some/No pair on the same terms, so one of them is always true. The answer is **either I or II follows**.
+- problem: "Statements: All wheels are discs. No discs are rings. Some rings are chains. Conclusions: I. No wheels are chains. II. Some chains are not wheels. Which follows?"
+  solution_md: |
+    Combine the first two with All+No: "No wheels are rings". Chains that are rings are therefore outside wheels, and since some rings are chains, "Some chains are not wheels" follows. So II follows.
+
+    I says that no wheel is a chain at all. The chains that are not rings are unrestricted, and some of them could be wheels. I does not follow. The answer is **only II follows**.
+- problem: "Statements: All doors are gates. Some gates are red. Which of the following is a possibility: (a) All red things are doors, (b) No gates are doors, (c) Some doors are red?"
+  solution_md: |
+    Test each by trying to build one consistent picture. For (a), put doors inside gates and let the red gates be a subset of the doors: all red things are doors, some gates are red, all doors are gates. This works, so (a) is a possibility.
+
+    For (b), the first statement says every door is a gate, and doors exist, so some gates are doors; "No gates are doors" is impossible. For (c), the red gates could be doors, so it is also a possibility, but it is not forced. Both (a) and (c) are consistent; an exam would offer only one of them, and the answer is whichever is listed.
+- problem: "Statements: Some doctors are teachers. All teachers are writers. No writers are singers. Conclusions: I. Some doctors are not singers. II. Some writers are doctors."
+  solution_md: |
+    Combine Some+All: "Some doctors are writers", and its reverse "Some writers are doctors", so II follows. Now combine "Some doctors are writers" with "No writers are singers" using Some+No: "Some doctors are not singers", so I follows too.
+
+    The answer is **both I and II follow**.
+traps:
+- Concluding "All B are A" from "All A are B", when only "Some B are A" is forced, because B may have members outside A.
+- Accepting a conclusion because it is likely or sensible in real life, when the question only asks what the stated facts force.
+- Treating a possibility as a certainty, which confuses a conclusion that can be true with one that must be true.
+- Combining two "some" statements into a conclusion, even though two particular statements never force a link between the outer terms.
+- Choosing "Either I or II" without checking that the two conclusions use the same terms in the same order and that neither follows alone.
+- Reversing "Some A are not B" into "Some B are not A", which is not valid because it says something about different members.
+- Forgetting that "some" includes "all", and so wrongly claiming that "Some A are B" proves that "Some A are not B".
+- Rejecting a conclusion as printed without testing its reverse, since a conclusion such as "Some bags are books" can follow even when "Some books are bags" is the statement you were given.
+high_yield:
+- Two-statement syllogisms with All, Some and No in various orders and two conclusions.
+- Three- and four-statement chains ending in "Some are not" conclusions.
+- Either-or pairs formed by Some/No or All/Some-not on the same two terms.
+- Possibility questions asking which statement can be true without contradiction.
+quiz_ids:
+- A-r_syllogism-001
+- A-r_syllogism-002
+- A-r_syllogism-003
+- A-r_syllogism-004
+- A-r_syllogism-007
+- A-r_syllogism-010
+- A-r_syllogism-014
+- A-r_syllogism-018
+- A-r_syllogism-019
+- A-r_syllogism-020

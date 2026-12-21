@@ -1,0 +1,319 @@
+[
+  {
+    "id": "B-os_sched-001",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "easy",
+    "question": "The convoy effect, where many short processes wait behind one long process, is a typical weakness of",
+    "options": [
+      "Round Robin scheduling",
+      "First-Come First-Served scheduling",
+      "Shortest Remaining Time First",
+      "Multilevel feedback queue scheduling"
+    ],
+    "answer": 1,
+    "explanation": "In FCFS a long CPU-bound job at the head holds the CPU while short jobs queue behind it, lowering utilisation of I/O devices and raising average waiting time. Round Robin limits each turn to a quantum.",
+    "high_yield": true,
+    "tags": [
+      "fcfs",
+      "convoy"
+    ],
+    "source_pattern": "convoy effect"
+  },
+  {
+    "id": "B-os_sched-002",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "medium",
+    "question": "Among non-preemptive algorithms, when all processes arrive at the same time, which is provably optimal for minimum average waiting time?",
+    "options": [
+      "First-Come First-Served",
+      "Round Robin",
+      "Shortest Job First",
+      "Priority scheduling with random priorities"
+    ],
+    "answer": 2,
+    "explanation": "Running shorter jobs first reduces the waiting time of the largest number of later jobs, which can be shown by an exchange argument. The practical difficulty is that burst lengths must be predicted.",
+    "high_yield": true,
+    "tags": [
+      "sjf"
+    ],
+    "source_pattern": "SJF optimality"
+  },
+  {
+    "id": "B-os_sched-003",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "easy",
+    "question": "Aging is used in priority scheduling to",
+    "options": [
+      "increase the context-switch rate",
+      "reduce the quantum of Round Robin",
+      "stop processes from terminating",
+      "prevent starvation of low-priority processes"
+    ],
+    "answer": 3,
+    "explanation": "Aging gradually raises the priority of a process that has been waiting long, so it eventually runs. Without it, a steady stream of high-priority jobs can starve others indefinitely.",
+    "high_yield": true,
+    "tags": [
+      "priority",
+      "starvation"
+    ],
+    "source_pattern": "aging and starvation"
+  },
+  {
+    "id": "B-os_sched-004",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "medium",
+    "question": "Round Robin scheduling with a very large time quantum behaves like",
+    "options": [
+      "First-Come First-Served",
+      "Shortest Job First",
+      "Priority scheduling",
+      "Shortest Remaining Time First"
+    ],
+    "answer": 0,
+    "explanation": "If the quantum exceeds every burst, no process is preempted before it finishes, so jobs complete in arrival order, which is FCFS.",
+    "high_yield": true,
+    "tags": [
+      "round-robin"
+    ],
+    "source_pattern": "RR quantum limits"
+  },
+  {
+    "id": "B-os_sched-005",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "medium",
+    "question": "Making the Round Robin time quantum extremely small mainly leads to",
+    "options": [
+      "starvation of long jobs",
+      "excessive context-switch overhead",
+      "unfair priority inversion",
+      "lower response time with no cost"
+    ],
+    "answer": 1,
+    "explanation": "Each tiny slice incurs a context switch with no useful work, so CPU efficiency collapses. The quantum should be large relative to switch time (commonly 10-100 ms) but small enough for good response.",
+    "high_yield": false,
+    "tags": [
+      "round-robin"
+    ]
+  },
+  {
+    "id": "B-os_sched-006",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "medium",
+    "question": "Three processes arrive together at time 0 with burst times 7, 4 and 9 ms. Under Round Robin with quantum 3 ms, what is the average waiting time?",
+    "options": [
+      "9.00 ms",
+      "6.67 ms",
+      "10.00 ms",
+      "11.00 ms"
+    ],
+    "answer": 2,
+    "explanation": "Gantt: P1 0-3, P2 3-6, P3 6-9, P1 9-12, P2 12-13, P3 13-16, P1 16-17, P3 17-20. Finish times 17, 13, 20, so waiting = finish - burst: 10, 9, 11. Average = 30/3 = 10.00 ms.",
+    "high_yield": true,
+    "tags": [
+      "round-robin",
+      "waiting-time"
+    ],
+    "source_pattern": "round-robin average waiting time"
+  },
+  {
+    "id": "B-os_sched-007",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "medium",
+    "question": "Which of the following algorithms can lead to starvation?",
+    "options": [
+      "Round Robin",
+      "First-Come First-Served",
+      "Round Robin with aging in a feedback queue",
+      "Shortest Job First"
+    ],
+    "answer": 3,
+    "explanation": "If shorter jobs keep arriving, a long job may never be selected under SJF (and likewise for pure priority scheduling). RR and FCFS give every process a bounded wait.",
+    "high_yield": false,
+    "tags": [
+      "starvation"
+    ]
+  },
+  {
+    "id": "B-os_sched-008",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "easy",
+    "question": "The preemptive version of Shortest Job First is called",
+    "options": [
+      "Shortest Remaining Time First",
+      "Longest Job First",
+      "Highest Response Ratio Next",
+      "Round Robin"
+    ],
+    "answer": 0,
+    "explanation": "SRTF preempts the running process whenever a new arrival has a smaller remaining burst than what is left of the current one.",
+    "high_yield": false,
+    "tags": [
+      "srtf"
+    ]
+  },
+  {
+    "id": "B-os_sched-009",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "hard",
+    "question": "P1 (arrival 0, burst 8), P2 (arrival 1, burst 4) and P3 (arrival 2, burst 2) are scheduled by Shortest Remaining Time First. What is the average waiting time?",
+    "options": [
+      "3.33 ms",
+      "2.67 ms",
+      "4.00 ms",
+      "5.67 ms"
+    ],
+    "answer": 1,
+    "explanation": "Gantt: P1 0-1, P2 1-2, P3 2-4, P2 4-7, P1 7-14. Waiting = finish - arrival - burst: P1 14-0-8=6, P2 7-1-4=2, P3 4-2-2=0. Average = 8/3 = 2.67 ms.",
+    "high_yield": true,
+    "tags": [
+      "srtf",
+      "waiting-time"
+    ],
+    "source_pattern": "SRTF average waiting time"
+  },
+  {
+    "id": "B-os_sched-010",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "medium",
+    "question": "Four jobs arrive together with bursts 5, 9, 2 and 6 ms, listed in that order. How much smaller is the average waiting time under SJF than under FCFS?",
+    "options": [
+      "2.75 ms",
+      "5.50 ms",
+      "3.25 ms",
+      "8.75 ms"
+    ],
+    "answer": 2,
+    "explanation": "FCFS order 5, 9, 2, 6 gives waits 0, 5, 14, 16 = 35, average 8.75. SJF order 2, 5, 6, 9 gives waits 0, 2, 7, 13 = 22, average 5.50. Difference = 8.75 - 5.50 = 3.25 ms.",
+    "high_yield": true,
+    "tags": [
+      "fcfs",
+      "sjf"
+    ],
+    "source_pattern": "FCFS vs SJF waiting time"
+  },
+  {
+    "id": "B-os_sched-011",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "medium",
+    "question": "A process arrives at t = 2 ms and needs 5 ms of CPU with no I/O. Its total waiting time in the ready queue is 12 ms. At what time does it complete?",
+    "options": [
+      "17 ms",
+      "14 ms",
+      "21 ms",
+      "19 ms"
+    ],
+    "answer": 3,
+    "explanation": "Completion = arrival + waiting + burst = 2 + 12 + 5 = 19 ms. Turnaround is 17 ms, which is a duration, not the completion instant.",
+    "high_yield": false,
+    "tags": [
+      "turnaround",
+      "waiting-time"
+    ]
+  },
+  {
+    "id": "B-os_sched-012",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "easy",
+    "question": "Which scheduling policy is designed to give good response time to interactive processes by giving each a short turn?",
+    "options": [
+      "Round Robin",
+      "First-Come First-Served",
+      "Longest Job First",
+      "Non-preemptive priority"
+    ],
+    "answer": 0,
+    "explanation": "Round Robin cycles through the ready queue with a fixed quantum, so every interactive process gets the CPU quickly.",
+    "high_yield": false,
+    "tags": [
+      "round-robin"
+    ]
+  },
+  {
+    "id": "B-os_sched-013",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "medium",
+    "question": "Response time of a process is defined as the interval between",
+    "options": [
+      "its arrival and its completion",
+      "its arrival and the first time it gets the CPU",
+      "its first and last CPU burst",
+      "its completion and the next arrival"
+    ],
+    "answer": 1,
+    "explanation": "Response time = first run - arrival, unlike turnaround, which ends at completion. It matters for interactive work.",
+    "high_yield": false,
+    "tags": [
+      "metrics"
+    ]
+  },
+  {
+    "id": "B-os_sched-014",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "hard",
+    "question": "Non-preemptive priority scheduling (smaller number = higher priority): P1 (arrival 0, burst 4, priority 3), P2 (arrival 1, burst 3, priority 1), P3 (arrival 2, burst 2, priority 2). What is the average turnaround time?",
+    "options": [
+      "5.33 ms",
+      "4.67 ms",
+      "5.67 ms",
+      "6.33 ms"
+    ],
+    "answer": 2,
+    "explanation": "P1 is alone at t=0 and, being non-preemptive, runs 0-4. Then P2 (priority 1) runs 4-7 and P3 7-9. Turnaround = finish - arrival: 4, 6, 7. Average = 17/3 = 5.67 ms. 5.33 would be the preemptive answer.",
+    "high_yield": false,
+    "tags": [
+      "priority"
+    ]
+  },
+  {
+    "id": "B-os_sched-015",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "medium",
+    "question": "In a multilevel feedback queue, a process that uses its entire quantum is typically",
+    "options": [
+      "moved to a higher-priority queue",
+      "terminated",
+      "given an infinite quantum",
+      "moved to a lower-priority queue"
+    ],
+    "answer": 3,
+    "explanation": "CPU-bound processes sink to lower queues with longer quanta while I/O-bound and interactive ones stay near the top, so the scheduler adapts without knowing burst lengths.",
+    "high_yield": false,
+    "tags": [
+      "mlfq"
+    ]
+  },
+  {
+    "id": "B-os_sched-016",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "medium",
+    "question": "Dispatch latency is the time taken to",
+    "options": [
+      "stop one process and start running another",
+      "load a program from disk",
+      "compute the next burst length",
+      "swap a process out"
+    ],
+    "answer": 0,
+    "explanation": "The dispatcher gives the CPU to the process chosen by the short-term scheduler: switching context, switching to user mode and jumping to the right instruction. That time is dispatch latency.",
+    "high_yield": false,
+    "tags": [
+      "dispatcher"
+    ]
+  }
+]

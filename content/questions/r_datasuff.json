@@ -1,0 +1,311 @@
+[
+  {
+    "id": "A-r_datasuff-001",
+    "section": "A",
+    "topic": "r_datasuff",
+    "difficulty": "easy",
+    "question": "What is the value of the integer x?\nI. 2x + 3 = 11\nII. x squared = 16\nWhich option is correct?",
+    "options": [
+      "Statement II alone is sufficient, but I alone is not",
+      "Both statements together are sufficient, but neither alone is",
+      "Statement I alone is sufficient, but II alone is not",
+      "Even both statements together are not sufficient"
+    ],
+    "answer": 2,
+    "explanation": "I gives 2x = 8, so x = 4 and I alone is enough. II gives x = 4 or x = -4, so II alone is not enough.",
+    "high_yield": true,
+    "tags": [
+      "data-sufficiency",
+      "equations"
+    ],
+    "source_pattern": "data sufficiency with two statements"
+  },
+  {
+    "id": "A-r_datasuff-002",
+    "section": "A",
+    "topic": "r_datasuff",
+    "difficulty": "easy",
+    "question": "What is the value of the integer y?\nI. y squared - 5y + 6 = 0\nII. y is a prime number less than 3\nWhich option is correct?",
+    "options": [
+      "Statement II alone is sufficient, but I alone is not",
+      "Statement I alone is sufficient, but II alone is not",
+      "Both statements together are sufficient, but neither alone is",
+      "Even both statements together are not sufficient"
+    ],
+    "answer": 0,
+    "explanation": "I factorises to (y-2)(y-3) = 0, so y = 2 or 3. II: the only prime below 3 is 2, so II alone fixes y = 2.",
+    "high_yield": false,
+    "tags": [
+      "data-sufficiency",
+      "equations"
+    ]
+  },
+  {
+    "id": "A-r_datasuff-003",
+    "section": "A",
+    "topic": "r_datasuff",
+    "difficulty": "medium",
+    "question": "Is the positive integer n divisible by 6?\nI. n is divisible by 3\nII. n is even\nWhich option is correct?",
+    "options": [
+      "Statement I alone is sufficient, but II alone is not",
+      "Statement II alone is sufficient, but I alone is not",
+      "Even both statements together are not sufficient",
+      "Both statements together are sufficient, but neither alone is"
+    ],
+    "answer": 3,
+    "explanation": "I alone: 3 is divisible by 3 but not 6, while 6 is. II alone: 2 is even but not a multiple of 6. Together n is a multiple of both 2 and 3, so of 6.",
+    "high_yield": true,
+    "tags": [
+      "data-sufficiency",
+      "divisibility"
+    ],
+    "source_pattern": "data sufficiency with two statements"
+  },
+  {
+    "id": "A-r_datasuff-004",
+    "section": "A",
+    "topic": "r_datasuff",
+    "difficulty": "hard",
+    "question": "What is the value of a + b, where a and b are integers?\nI. a - b = 4\nII. a x b = 21\nWhich option is correct?",
+    "options": [
+      "Statement I alone is sufficient, but II alone is not",
+      "Even both statements together are not sufficient",
+      "Statement II alone is sufficient, but I alone is not",
+      "Both statements together are sufficient, but neither alone is"
+    ],
+    "answer": 1,
+    "explanation": "I alone leaves a + b free (for example 5 and 1 give 6, 6 and 2 give 8). II alone gives pairs like (3, 7) and (1, 21). Together, a - b = 4 with ab = 21 is satisfied by (7, 3) with sum 10 and also by (-3, -7) with sum -10, so a + b is not fixed.",
+    "high_yield": true,
+    "tags": [
+      "data-sufficiency",
+      "integers",
+      "trap"
+    ],
+    "source_pattern": "data sufficiency with two statements"
+  },
+  {
+    "id": "A-r_datasuff-005",
+    "section": "A",
+    "topic": "r_datasuff",
+    "difficulty": "medium",
+    "question": "An article is sold for a certain price. What is its cost price in rupees?\nI. It is sold at a profit of 20% for Rs 600\nII. The selling price is Rs 100 more than the cost price\nWhich option is correct?",
+    "options": [
+      "Statement II alone is sufficient, but I alone is not",
+      "Both statements together are sufficient, but neither alone is",
+      "Even both statements together are not sufficient",
+      "Statement I alone is sufficient, but II alone is not"
+    ],
+    "answer": 3,
+    "explanation": "I: selling price 600 is 120% of cost, so cost = 600 / 1.2 = 500. II only says SP - CP = 100, which many costs satisfy (for example 400 with SP 500), so it is not enough.",
+    "high_yield": true,
+    "tags": [
+      "data-sufficiency",
+      "profit-loss"
+    ],
+    "source_pattern": "data sufficiency with two statements"
+  },
+  {
+    "id": "A-r_datasuff-006",
+    "section": "A",
+    "topic": "r_datasuff",
+    "difficulty": "medium",
+    "question": "Triangle ABC has AB = 9 and BC = 12. Is it right-angled?\nI. The length of CA is an integer\nII. CA = 15\nWhich option is correct?",
+    "options": [
+      "Statement I alone is sufficient, but II alone is not",
+      "Statement II alone is sufficient, but I alone is not",
+      "Both statements together are sufficient, but neither alone is",
+      "Even both statements together are not sufficient"
+    ],
+    "answer": 1,
+    "explanation": "II: 9^2 + 12^2 = 81 + 144 = 225 = 15^2, so the triangle is right-angled. I only says CA is an integer between 4 and 20, which includes both 15 (right-angled) and 14 (not).",
+    "high_yield": false,
+    "tags": [
+      "data-sufficiency",
+      "geometry"
+    ]
+  },
+  {
+    "id": "A-r_datasuff-007",
+    "section": "A",
+    "topic": "r_datasuff",
+    "difficulty": "medium",
+    "question": "Among three friends P, Q and R of different heights, who is the tallest?\nI. P is taller than Q\nII. R is shorter than Q\nWhich option is correct?",
+    "options": [
+      "Both statements together are sufficient, but neither alone is",
+      "Statement I alone is sufficient, but II alone is not",
+      "Statement II alone is sufficient, but I alone is not",
+      "Even both statements together are not sufficient"
+    ],
+    "answer": 0,
+    "explanation": "I gives P > Q only, so R could be tallest. II gives Q > R only, so P could be tallest. Together P > Q > R, so P is the tallest.",
+    "high_yield": true,
+    "tags": [
+      "data-sufficiency",
+      "ordering"
+    ],
+    "source_pattern": "data sufficiency with two statements"
+  },
+  {
+    "id": "A-r_datasuff-008",
+    "section": "A",
+    "topic": "r_datasuff",
+    "difficulty": "hard",
+    "question": "Is the integer p a prime number?\nI. p is odd\nII. p is greater than 10\nWhich option is correct?",
+    "options": [
+      "Statement I alone is sufficient, but II alone is not",
+      "Statement II alone is sufficient, but I alone is not",
+      "Even both statements together are not sufficient",
+      "Both statements together are sufficient, but neither alone is"
+    ],
+    "answer": 2,
+    "explanation": "Odd and greater than 10 still allows 11 (prime) and 15 (not prime), so even both together do not settle it.",
+    "high_yield": false,
+    "tags": [
+      "data-sufficiency",
+      "primes",
+      "trap"
+    ]
+  },
+  {
+    "id": "A-r_datasuff-009",
+    "section": "A",
+    "topic": "r_datasuff",
+    "difficulty": "medium",
+    "question": "In how many days can A alone finish a job?\nI. A and B together can finish it in 12 days\nII. A works twice as fast as B, and B alone takes 36 days\nWhich option is correct?",
+    "options": [
+      "Statement II alone is sufficient, but I alone is not",
+      "Statement I alone is sufficient, but II alone is not",
+      "Both statements together are sufficient, but neither alone is",
+      "Even both statements together are not sufficient"
+    ],
+    "answer": 0,
+    "explanation": "II: B takes 36 days and A is twice as fast, so A takes 18 days. I alone fits many pairs, for example A = 20 and B = 30, or A = 18 and B = 36.",
+    "high_yield": false,
+    "tags": [
+      "data-sufficiency",
+      "time-and-work"
+    ]
+  },
+  {
+    "id": "A-r_datasuff-010",
+    "section": "A",
+    "topic": "r_datasuff",
+    "difficulty": "easy",
+    "question": "What is the price of a shirt after the discount, in rupees?\nI. The marked price is Rs 800\nII. The discount is 25% of the marked price\nWhich option is correct?",
+    "options": [
+      "Statement I alone is sufficient, but II alone is not",
+      "Statement II alone is sufficient, but I alone is not",
+      "Both statements together are sufficient, but neither alone is",
+      "Even both statements together are not sufficient"
+    ],
+    "answer": 2,
+    "explanation": "I gives the marked price but no discount; II gives the discount rate but no price. Together: 800 x 0.75 = Rs 600.",
+    "high_yield": false,
+    "tags": [
+      "data-sufficiency",
+      "percentage"
+    ]
+  },
+  {
+    "id": "A-r_datasuff-011",
+    "section": "A",
+    "topic": "r_datasuff",
+    "difficulty": "medium",
+    "question": "Is the real number x greater than 0?\nI. x cubed is greater than 0\nII. x squared is greater than 0\nWhich option is correct?",
+    "options": [
+      "Statement II alone is sufficient, but I alone is not",
+      "Statement I alone is sufficient, but II alone is not",
+      "Both statements together are sufficient, but neither alone is",
+      "Even both statements together are not sufficient"
+    ],
+    "answer": 1,
+    "explanation": "x cubed has the same sign as x, so I gives x > 0. x squared is positive for any x except 0, so II allows x = -3.",
+    "high_yield": true,
+    "tags": [
+      "data-sufficiency",
+      "inequalities"
+    ],
+    "source_pattern": "data sufficiency with two statements"
+  },
+  {
+    "id": "A-r_datasuff-012",
+    "section": "A",
+    "topic": "r_datasuff",
+    "difficulty": "medium",
+    "question": "In a certain month, on which weekday does the 20th fall?\nI. The first Monday of the month is on the 4th\nII. The month has 31 days\nWhich option is correct?",
+    "options": [
+      "Statement II alone is sufficient, but I alone is not",
+      "Both statements together are sufficient, but neither alone is",
+      "Even both statements together are not sufficient",
+      "Statement I alone is sufficient, but II alone is not"
+    ],
+    "answer": 3,
+    "explanation": "I: Mondays fall on 4, 11, 18, 25, so the 20th is two days after Monday: Wednesday. II only fixes the month length, which does not fix the weekday.",
+    "high_yield": false,
+    "tags": [
+      "data-sufficiency",
+      "calendar"
+    ]
+  },
+  {
+    "id": "A-r_datasuff-013",
+    "section": "A",
+    "topic": "r_datasuff",
+    "difficulty": "medium",
+    "question": "How many students are in a class?\nI. 30% of the students are girls\nII. 14 students are boys\nWhich option is correct?",
+    "options": [
+      "Statement I alone is sufficient, but II alone is not",
+      "Both statements together are sufficient, but neither alone is",
+      "Statement II alone is sufficient, but I alone is not",
+      "Even both statements together are not sufficient"
+    ],
+    "answer": 1,
+    "explanation": "I alone gives only the ratio girls : total = 3 : 10. II alone gives the boys but not the total. Together, boys are 70% of the class, so 14 = 0.7 x total and the class has 20 students.",
+    "high_yield": false,
+    "tags": [
+      "data-sufficiency",
+      "percentage"
+    ]
+  },
+  {
+    "id": "A-r_datasuff-014",
+    "section": "A",
+    "topic": "r_datasuff",
+    "difficulty": "hard",
+    "question": "What is the area of a rectangle with integer sides, in square cm?\nI. The perimeter is 40 cm\nII. The area is more than 50 square cm\nWhich option is correct?",
+    "options": [
+      "Statement I alone is sufficient, but II alone is not",
+      "Statement II alone is sufficient, but I alone is not",
+      "Both statements together are sufficient, but neither alone is",
+      "Even both statements together are not sufficient"
+    ],
+    "answer": 3,
+    "explanation": "I gives l + w = 20, so the area could be 19, 36 or 64. Adding area > 50 still leaves 51, 64, 75, 84, 91 and 96 as possible areas, so even both together are not enough.",
+    "high_yield": false,
+    "tags": [
+      "data-sufficiency",
+      "geometry",
+      "trap"
+    ]
+  },
+  {
+    "id": "A-r_datasuff-015",
+    "section": "A",
+    "topic": "r_datasuff",
+    "difficulty": "easy",
+    "question": "What is the HCF of two positive integers a and b?\nI. a = 12 and b = 18\nII. The LCM of a and b is 36\nWhich option is correct?",
+    "options": [
+      "Statement II alone is sufficient, but I alone is not",
+      "Both statements together are sufficient, but neither alone is",
+      "Statement I alone is sufficient, but II alone is not",
+      "Even both statements together are not sufficient"
+    ],
+    "answer": 2,
+    "explanation": "I names the numbers, so HCF(12, 18) = 6. II alone fits (12, 18) with HCF 6 but also (36, 36) with HCF 36 and (4, 9) with HCF 1.",
+    "high_yield": false,
+    "tags": [
+      "data-sufficiency",
+      "hcf-lcm"
+    ]
+  }
+]

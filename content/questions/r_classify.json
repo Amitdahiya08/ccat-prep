@@ -1,0 +1,308 @@
+[
+  {
+    "id": "A-r_classify-001",
+    "section": "A",
+    "topic": "r_classify",
+    "difficulty": "easy",
+    "question": "Pick the odd one out: Apple, Mango, Potato, Banana",
+    "options": [
+      "Apple",
+      "Mango",
+      "Potato",
+      "Banana"
+    ],
+    "answer": 2,
+    "explanation": "Apple, mango and banana are fruits; potato is a vegetable.",
+    "high_yield": true,
+    "tags": [
+      "category"
+    ],
+    "source_pattern": "category odd one out"
+  },
+  {
+    "id": "A-r_classify-002",
+    "section": "A",
+    "topic": "r_classify",
+    "difficulty": "easy",
+    "question": "Pick the odd one out: Python, Java, C++, Linux",
+    "options": [
+      "Linux",
+      "Python",
+      "Java",
+      "C++"
+    ],
+    "answer": 0,
+    "explanation": "Python, Java and C++ are programming languages; Linux is an operating system.",
+    "high_yield": true,
+    "tags": [
+      "category",
+      "computer"
+    ],
+    "source_pattern": "computer category odd one out"
+  },
+  {
+    "id": "A-r_classify-003",
+    "section": "A",
+    "topic": "r_classify",
+    "difficulty": "easy",
+    "question": "Pick the odd one out: Triangle, Square, Cube, Circle",
+    "options": [
+      "Triangle",
+      "Square",
+      "Circle",
+      "Cube"
+    ],
+    "answer": 3,
+    "explanation": "Triangle, square and circle are flat (2-D) shapes; a cube is a solid (3-D) figure.",
+    "high_yield": false,
+    "tags": [
+      "category",
+      "shapes"
+    ]
+  },
+  {
+    "id": "A-r_classify-004",
+    "section": "A",
+    "topic": "r_classify",
+    "difficulty": "easy",
+    "question": "Pick the odd one out: Ganga, Godavari, Kaveri, Himalaya",
+    "options": [
+      "Ganga",
+      "Himalaya",
+      "Godavari",
+      "Kaveri"
+    ],
+    "answer": 1,
+    "explanation": "Ganga, Godavari and Kaveri are rivers; the Himalaya is a mountain range.",
+    "high_yield": false,
+    "tags": [
+      "category",
+      "geography"
+    ]
+  },
+  {
+    "id": "A-r_classify-005",
+    "section": "A",
+    "topic": "r_classify",
+    "difficulty": "easy",
+    "question": "Pick the odd one out: 27, 64, 125, 100",
+    "options": [
+      "27",
+      "64",
+      "100",
+      "125"
+    ],
+    "answer": 2,
+    "explanation": "27 = 3^3, 64 = 4^3 and 125 = 5^3 are perfect cubes. 100 is a perfect square but not a cube.",
+    "high_yield": true,
+    "tags": [
+      "number-odd-one-out",
+      "cubes"
+    ],
+    "source_pattern": "numeric odd one out"
+  },
+  {
+    "id": "A-r_classify-006",
+    "section": "A",
+    "topic": "r_classify",
+    "difficulty": "medium",
+    "question": "Pick the odd one out: 17, 23, 29, 51",
+    "options": [
+      "51",
+      "17",
+      "23",
+      "29"
+    ],
+    "answer": 0,
+    "explanation": "17, 23 and 29 are prime. 51 = 3 x 17, so it is composite.",
+    "high_yield": true,
+    "tags": [
+      "number-odd-one-out",
+      "primes"
+    ],
+    "source_pattern": "numeric odd one out"
+  },
+  {
+    "id": "A-r_classify-007",
+    "section": "A",
+    "topic": "r_classify",
+    "difficulty": "easy",
+    "question": "Pick the odd one out: 144, 169, 196, 200",
+    "options": [
+      "144",
+      "169",
+      "196",
+      "200"
+    ],
+    "answer": 3,
+    "explanation": "144 = 12^2, 169 = 13^2 and 196 = 14^2 are perfect squares; 200 lies between 14^2 and 15^2.",
+    "high_yield": false,
+    "tags": [
+      "number-odd-one-out",
+      "squares"
+    ]
+  },
+  {
+    "id": "A-r_classify-008",
+    "section": "A",
+    "topic": "r_classify",
+    "difficulty": "medium",
+    "question": "Pick the odd one out: BDF, HJL, NPR, TVY",
+    "options": [
+      "BDF",
+      "TVY",
+      "HJL",
+      "NPR"
+    ],
+    "answer": 1,
+    "explanation": "In BDF, HJL and NPR every letter is 2 places after the previous one. In TVY the gaps are 2 and 3, so TVY breaks the pattern.",
+    "high_yield": true,
+    "tags": [
+      "letter-groups"
+    ],
+    "source_pattern": "letter group odd one out"
+  },
+  {
+    "id": "A-r_classify-009",
+    "section": "A",
+    "topic": "r_classify",
+    "difficulty": "medium",
+    "question": "Pick the odd one out: CF, GJ, KN, PT",
+    "options": [
+      "CF",
+      "GJ",
+      "PT",
+      "KN"
+    ],
+    "answer": 2,
+    "explanation": "In CF, GJ and KN the second letter is 3 places after the first. P to T is 4 places.",
+    "high_yield": false,
+    "tags": [
+      "letter-groups"
+    ]
+  },
+  {
+    "id": "A-r_classify-010",
+    "section": "A",
+    "topic": "r_classify",
+    "difficulty": "medium",
+    "question": "Pick the odd one out: Mouse, Keyboard, Scanner, Printer",
+    "options": [
+      "Printer",
+      "Mouse",
+      "Keyboard",
+      "Scanner"
+    ],
+    "answer": 0,
+    "explanation": "Mouse, keyboard and scanner send data into the computer (input devices); a printer produces output.",
+    "high_yield": true,
+    "tags": [
+      "category",
+      "computer"
+    ],
+    "source_pattern": "input/output device odd one out"
+  },
+  {
+    "id": "A-r_classify-011",
+    "section": "A",
+    "topic": "r_classify",
+    "difficulty": "medium",
+    "question": "Pick the odd one out: RAM, ROM, Cache, Compiler",
+    "options": [
+      "RAM",
+      "ROM",
+      "Cache",
+      "Compiler"
+    ],
+    "answer": 3,
+    "explanation": "RAM, ROM and cache are memory hardware; a compiler is software that translates programs.",
+    "high_yield": true,
+    "tags": [
+      "category",
+      "computer"
+    ],
+    "source_pattern": "hardware vs software odd one out"
+  },
+  {
+    "id": "A-r_classify-012",
+    "section": "A",
+    "topic": "r_classify",
+    "difficulty": "medium",
+    "question": "Pick the odd one out: Bubble sort, Merge sort, Quick sort, Binary search",
+    "options": [
+      "Bubble sort",
+      "Binary search",
+      "Merge sort",
+      "Quick sort"
+    ],
+    "answer": 1,
+    "explanation": "The first three arrange data in order (sorting algorithms); binary search finds an item in sorted data.",
+    "high_yield": true,
+    "tags": [
+      "category",
+      "algorithms"
+    ],
+    "source_pattern": "algorithm type odd one out"
+  },
+  {
+    "id": "A-r_classify-013",
+    "section": "A",
+    "topic": "r_classify",
+    "difficulty": "medium",
+    "question": "Pick the odd one out: Tiger, Lion, Leopard, Wolf",
+    "options": [
+      "Tiger",
+      "Lion",
+      "Wolf",
+      "Leopard"
+    ],
+    "answer": 2,
+    "explanation": "Tiger, lion and leopard are big cats (family Felidae); the wolf belongs to the dog family.",
+    "high_yield": false,
+    "tags": [
+      "category",
+      "animals"
+    ]
+  },
+  {
+    "id": "A-r_classify-014",
+    "section": "A",
+    "topic": "r_classify",
+    "difficulty": "easy",
+    "question": "Pick the odd one out: 121, 484, 676, 345",
+    "options": [
+      "345",
+      "121",
+      "484",
+      "676"
+    ],
+    "answer": 0,
+    "explanation": "121, 484 and 676 read the same backwards (palindromes); 345 reversed is 543.",
+    "high_yield": false,
+    "tags": [
+      "number-odd-one-out",
+      "palindromes"
+    ]
+  },
+  {
+    "id": "A-r_classify-015",
+    "section": "A",
+    "topic": "r_classify",
+    "difficulty": "hard",
+    "question": "Pick the odd one out: AZ, BY, CX, DV",
+    "options": [
+      "AZ",
+      "BY",
+      "CX",
+      "DV"
+    ],
+    "answer": 3,
+    "explanation": "Each group has letters whose positions add to 27 (A+Z=1+26, B+Y=2+25, C+X=3+24). D+V = 4+22 = 26, so DV breaks it (the pair should be DW).",
+    "high_yield": true,
+    "tags": [
+      "letter-groups",
+      "opposite-letter"
+    ],
+    "source_pattern": "opposite letter pair odd one out"
+  }
+]

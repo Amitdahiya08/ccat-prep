@@ -1,0 +1,675 @@
+[
+  {
+    "id": "B-cf_basics-001",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "Which technology marked the first generation of computers?",
+    "options": [
+      "Transistors",
+      "Vacuum tubes",
+      "Integrated circuits",
+      "Microprocessors"
+    ],
+    "answer": 1,
+    "explanation": "First-generation machines (1940s-50s) switched with vacuum tubes. Transistors began the second generation, ICs the third, microprocessors the fourth.",
+    "high_yield": false,
+    "tags": [
+      "generations"
+    ]
+  },
+  {
+    "id": "B-cf_basics-002",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "Transistors replaced vacuum tubes in which generation of computers?",
+    "options": [
+      "First",
+      "Third",
+      "Fourth",
+      "Second"
+    ],
+    "answer": 3,
+    "explanation": "Transistors made second-generation machines smaller, cooler and more reliable. Integrated circuits (many transistors on a chip) only arrive in the third generation.",
+    "high_yield": true,
+    "tags": [
+      "generations"
+    ]
+  },
+  {
+    "id": "B-cf_basics-003",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "Integrated circuits (SSI/MSI) are the defining technology of which computer generation?",
+    "options": [
+      "Third",
+      "Second",
+      "Fourth",
+      "Fifth"
+    ],
+    "answer": 0,
+    "explanation": "Generation map: 1 vacuum tube, 2 transistor, 3 IC, 4 microprocessor/VLSI, 5 AI-oriented. SSI/MSI chips belong to the third.",
+    "high_yield": true,
+    "tags": [
+      "generations"
+    ]
+  },
+  {
+    "id": "B-cf_basics-004",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "The microprocessor (a whole CPU on one chip) belongs to which generation?",
+    "options": [
+      "Second",
+      "Third",
+      "Fourth",
+      "Fifth"
+    ],
+    "answer": 2,
+    "explanation": "VLSI let a complete CPU sit on one chip (e.g. Intel 4004), which is the mark of the fourth generation, not the third (small-scale ICs).",
+    "high_yield": true,
+    "tags": [
+      "generations"
+    ]
+  },
+  {
+    "id": "B-cf_basics-005",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "Which of the following is the fastest storage in a computer?",
+    "options": [
+      "Cache memory",
+      "Main memory (RAM)",
+      "CPU registers",
+      "Hard disk"
+    ],
+    "answer": 2,
+    "explanation": "Registers sit inside the CPU and are accessed in one clock cycle, faster than cache, which is faster than RAM, which is far faster than disk.",
+    "high_yield": true,
+    "tags": [
+      "memory-hierarchy"
+    ]
+  },
+  {
+    "id": "B-cf_basics-006",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "Arrange in decreasing order of access speed: RAM, registers, hard disk, cache.",
+    "options": [
+      "Registers, cache, RAM, hard disk",
+      "Cache, registers, RAM, hard disk",
+      "Registers, RAM, cache, hard disk",
+      "Registers, cache, hard disk, RAM"
+    ],
+    "answer": 0,
+    "explanation": "The memory hierarchy runs registers > cache > main memory > secondary storage. Speed falls and capacity rises as you go down.",
+    "high_yield": true,
+    "tags": [
+      "memory-hierarchy"
+    ]
+  },
+  {
+    "id": "B-cf_basics-007",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "Cache memory is usually built from which type of memory cell?",
+    "options": [
+      "DRAM",
+      "EEPROM",
+      "Magnetic tape",
+      "SRAM"
+    ],
+    "answer": 3,
+    "explanation": "SRAM holds a bit in a flip-flop, needs no refresh and is fast but costly, which suits cache. DRAM (capacitor based) is used for main memory.",
+    "high_yield": true,
+    "tags": [
+      "cache",
+      "ram"
+    ]
+  },
+  {
+    "id": "B-cf_basics-008",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "Why does DRAM need to be refreshed periodically?",
+    "options": [
+      "Its flip-flops lose power",
+      "Its capacitors leak charge",
+      "Its data is destroyed by reads only",
+      "The CPU clock drifts"
+    ],
+    "answer": 1,
+    "explanation": "A DRAM bit is a charge on a tiny capacitor that leaks away, so every row is rewritten every few milliseconds. SRAM uses flip-flops and needs no refresh.",
+    "high_yield": false,
+    "tags": [
+      "ram"
+    ]
+  },
+  {
+    "id": "B-cf_basics-009",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "Which of the following memories is volatile?",
+    "options": [
+      "ROM",
+      "RAM",
+      "Flash memory",
+      "Hard disk"
+    ],
+    "answer": 1,
+    "explanation": "RAM loses contents when power is removed. ROM, flash and disks are non-volatile.",
+    "high_yield": true,
+    "tags": [
+      "ram",
+      "volatile"
+    ]
+  },
+  {
+    "id": "B-cf_basics-010",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "The start-up firmware (BIOS) of a PC is stored in:",
+    "options": [
+      "Volatile DRAM",
+      "The CPU cache",
+      "Registers",
+      "Non-volatile ROM/flash"
+    ],
+    "answer": 3,
+    "explanation": "The BIOS must survive power-off, so it lives in non-volatile ROM or flash memory. DRAM, cache and registers are all volatile.",
+    "high_yield": false,
+    "tags": [
+      "rom",
+      "bios"
+    ]
+  },
+  {
+    "id": "B-cf_basics-011",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "Which software translates a high-level program into machine code as a whole before execution?",
+    "options": [
+      "Compiler",
+      "Interpreter",
+      "Assembler",
+      "Loader"
+    ],
+    "answer": 0,
+    "explanation": "A compiler converts the whole source to object code first. An interpreter translates and runs line by line; an assembler handles assembly language only.",
+    "high_yield": true,
+    "tags": [
+      "translators"
+    ]
+  },
+  {
+    "id": "B-cf_basics-012",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "An assembler converts:",
+    "options": [
+      "High-level code into assembly",
+      "Machine code into high-level code",
+      "Assembly language into machine code",
+      "Source code into bytecode only"
+    ],
+    "answer": 2,
+    "explanation": "Assembly uses mnemonics such as ADD and MOV; the assembler maps them one-to-one to machine instructions.",
+    "high_yield": true,
+    "tags": [
+      "translators"
+    ]
+  },
+  {
+    "id": "B-cf_basics-013",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "Which system program combines several object modules and library routines into one executable?",
+    "options": [
+      "Loader",
+      "Compiler",
+      "Linker",
+      "Debugger"
+    ],
+    "answer": 2,
+    "explanation": "The linker resolves external references and joins object modules. The loader then places the executable in memory to run. Compiler only produces object code.",
+    "high_yield": false,
+    "tags": [
+      "translators"
+    ]
+  },
+  {
+    "id": "B-cf_basics-014",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "Which of these is NOT system software?",
+    "options": [
+      "Spreadsheet program",
+      "Operating system",
+      "Device driver",
+      "Language translator"
+    ],
+    "answer": 0,
+    "explanation": "Spreadsheets are application software used for user tasks. OS, drivers and translators manage or support the hardware and programs.",
+    "high_yield": false,
+    "tags": [
+      "software"
+    ]
+  },
+  {
+    "id": "B-cf_basics-015",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "An antivirus program and a disk defragmenter are examples of:",
+    "options": [
+      "Application software",
+      "Firmware",
+      "Assembly language",
+      "Utility software"
+    ],
+    "answer": 3,
+    "explanation": "Utilities perform maintenance tasks for the system. They are system-support programs rather than user applications such as word processors.",
+    "high_yield": false,
+    "tags": [
+      "software"
+    ]
+  },
+  {
+    "id": "B-cf_basics-016",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "Which programming language level can the CPU execute directly without translation?",
+    "options": [
+      "Assembly language",
+      "Machine language",
+      "C language",
+      "Python"
+    ],
+    "answer": 1,
+    "explanation": "Only binary machine code is directly executable. Assembly needs an assembler; C needs a compiler; Python needs an interpreter or bytecode compiler.",
+    "high_yield": true,
+    "tags": [
+      "languages"
+    ]
+  },
+  {
+    "id": "B-cf_basics-017",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "Which of the following is an output device?",
+    "options": [
+      "Scanner",
+      "Plotter",
+      "Light pen",
+      "Barcode reader"
+    ],
+    "answer": 1,
+    "explanation": "A plotter draws on paper (output). Scanners, light pens and barcode readers feed data into the computer.",
+    "high_yield": true,
+    "tags": [
+      "io-devices"
+    ]
+  },
+  {
+    "id": "B-cf_basics-018",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "MICR technology is mainly used for reading:",
+    "options": [
+      "Answer sheets with pencil marks",
+      "Product barcodes",
+      "Handwritten letters",
+      "Cheques in banks"
+    ],
+    "answer": 3,
+    "explanation": "Magnetic Ink Character Recognition reads magnetic-ink numbers on cheques. Pencil marks on answer sheets are read by OMR and barcodes by a barcode reader.",
+    "high_yield": false,
+    "tags": [
+      "io-devices"
+    ]
+  },
+  {
+    "id": "B-cf_basics-019",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "How many bits make one nibble?",
+    "options": [
+      "4",
+      "2",
+      "8",
+      "16"
+    ],
+    "answer": 0,
+    "explanation": "A nibble is half a byte, i.e. 4 bits. 8 bits form a byte.",
+    "high_yield": true,
+    "tags": [
+      "units"
+    ]
+  },
+  {
+    "id": "B-cf_basics-020",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "In computer storage, 1 KB is conventionally taken as:",
+    "options": [
+      "1000 bytes",
+      "1024 bits",
+      "1024 bytes",
+      "2048 bytes"
+    ],
+    "answer": 2,
+    "explanation": "Binary-based memory uses powers of two: 1 KB = 2^10 = 1024 bytes. Marketing sometimes uses 1000, but exam convention is 1024.",
+    "high_yield": true,
+    "tags": [
+      "units"
+    ]
+  },
+  {
+    "id": "B-cf_basics-021",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "1 TB equals how many GB (binary convention)?",
+    "options": [
+      "1000000",
+      "512",
+      "1024",
+      "1048576"
+    ],
+    "answer": 2,
+    "explanation": "Each step (KB, MB, GB, TB) is a factor of 1024, so 1 TB = 1024 GB. 1048576 would be 1 TB in MB.",
+    "high_yield": false,
+    "tags": [
+      "units"
+    ]
+  },
+  {
+    "id": "B-cf_basics-022",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "Which register holds the address of the next instruction to be fetched?",
+    "options": [
+      "Program Counter",
+      "Instruction Register",
+      "Memory Data Register",
+      "Accumulator"
+    ],
+    "answer": 0,
+    "explanation": "The PC points to the next instruction; the IR holds the instruction currently being decoded; MDR holds data just read or to be written.",
+    "high_yield": true,
+    "tags": [
+      "cpu",
+      "registers"
+    ]
+  },
+  {
+    "id": "B-cf_basics-023",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "Which register holds the address of the memory location being accessed?",
+    "options": [
+      "MDR",
+      "IR",
+      "SP",
+      "MAR"
+    ],
+    "answer": 3,
+    "explanation": "Memory Address Register supplies the address, Memory Data Register carries the content. IR holds the fetched instruction.",
+    "high_yield": true,
+    "tags": [
+      "cpu",
+      "registers"
+    ]
+  },
+  {
+    "id": "B-cf_basics-024",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "The stored-program concept is credited to:",
+    "options": [
+      "Charles Babbage",
+      "John von Neumann",
+      "Alan Kay",
+      "Dennis Ritchie"
+    ],
+    "answer": 1,
+    "explanation": "Von Neumann's architecture keeps instructions and data in the same memory. Babbage designed the Analytical Engine; Ritchie created C.",
+    "high_yield": false,
+    "tags": [
+      "history"
+    ]
+  },
+  {
+    "id": "B-cf_basics-025",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "The correct order of the basic instruction cycle is:",
+    "options": [
+      "Decode, fetch, execute",
+      "Fetch, decode, execute",
+      "Fetch, execute, decode",
+      "Execute, fetch, decode"
+    ],
+    "answer": 1,
+    "explanation": "The CPU must first fetch the instruction, then decode what it means, then execute it.",
+    "high_yield": true,
+    "tags": [
+      "cpu"
+    ]
+  },
+  {
+    "id": "B-cf_basics-026",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "Which bus is unidirectional in a typical computer?",
+    "options": [
+      "Data bus",
+      "Both address and data bus",
+      "Neither bus",
+      "Address bus"
+    ],
+    "answer": 3,
+    "explanation": "The CPU sends addresses out; memory never drives them, so the address bus is one-way. The data bus carries data in both directions.",
+    "high_yield": false,
+    "tags": [
+      "bus"
+    ]
+  },
+  {
+    "id": "B-cf_basics-027",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "A cache has access time 10 ns and main memory 100 ns. With a cache hit ratio of 90%, the average access time is (taking miss time as the memory time only):",
+    "options": [
+      "19 ns",
+      "10 ns",
+      "14 ns",
+      "91 ns"
+    ],
+    "answer": 0,
+    "explanation": "Average = 0.9 x 10 + 0.1 x 100 = 9 + 10 = 19 ns. 14 would wrongly add the cache time on misses; 10 ignores misses.",
+    "high_yield": true,
+    "tags": [
+      "cache",
+      "calculation"
+    ]
+  },
+  {
+    "id": "B-cf_basics-028",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "hard",
+    "question": "A cache has hit time 5 ns; on a miss the cache is checked first and then memory (100 ns) is read, so a miss costs 105 ns. With a 95% hit ratio, the average access time is:",
+    "options": [
+      "5 ns",
+      "9.75 ns",
+      "10 ns",
+      "14.75 ns"
+    ],
+    "answer": 2,
+    "explanation": "Average = 0.95 x 5 + 0.05 x 105 = 4.75 + 5.25 = 10 ns. Using 100 for the miss gives 9.75 (the other model), and 14.75 adds both times to every access.",
+    "high_yield": true,
+    "tags": [
+      "cache",
+      "calculation"
+    ]
+  },
+  {
+    "id": "B-cf_basics-029",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "MIPS is a measure of:",
+    "options": [
+      "Memory bandwidth",
+      "Mega interrupts per second",
+      "Millions of instructions executed per second",
+      "Machine input pins"
+    ],
+    "answer": 2,
+    "explanation": "MIPS = Million Instructions Per Second, a rough speed measure. Clock speed is measured in Hz separately.",
+    "high_yield": false,
+    "tags": [
+      "performance"
+    ]
+  },
+  {
+    "id": "B-cf_basics-030",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "Processor clock speed is measured in:",
+    "options": [
+      "Gigahertz",
+      "Gigabytes",
+      "Gigabits per second",
+      "Megapixels"
+    ],
+    "answer": 0,
+    "explanation": "Clock frequency is cycles per second (Hz, GHz). Gigabytes measure storage size.",
+    "high_yield": false,
+    "tags": [
+      "performance"
+    ]
+  },
+  {
+    "id": "B-cf_basics-031",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "Which of the following is NOT an operating system?",
+    "options": [
+      "Linux",
+      "Android",
+      "Windows",
+      "MySQL"
+    ],
+    "answer": 3,
+    "explanation": "MySQL is a database management system. The other three are operating systems.",
+    "high_yield": false,
+    "tags": [
+      "software"
+    ]
+  },
+  {
+    "id": "B-cf_basics-032",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "Virtual memory extends main memory by using:",
+    "options": [
+      "Extra cache lines",
+      "A part of secondary storage",
+      "ROM chips",
+      "CPU registers"
+    ],
+    "answer": 1,
+    "explanation": "Pages not currently needed are kept on disk, so a program can address more memory than the installed RAM.",
+    "high_yield": false,
+    "tags": [
+      "virtual-memory"
+    ]
+  },
+  {
+    "id": "B-cf_basics-033",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "Firmware is best described as:",
+    "options": [
+      "Software loaded from the internet",
+      "Software permanently stored in hardware such as ROM",
+      "A type of virus",
+      "Application software with a GUI"
+    ],
+    "answer": 1,
+    "explanation": "Firmware is low-level code stored in non-volatile hardware, e.g. BIOS or a router's embedded program.",
+    "high_yield": false,
+    "tags": [
+      "software",
+      "rom"
+    ]
+  },
+  {
+    "id": "B-cf_basics-034",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "Which part of the CPU performs arithmetic and logical operations?",
+    "options": [
+      "Control unit",
+      "Cache",
+      "MAR",
+      "ALU"
+    ],
+    "answer": 3,
+    "explanation": "The Arithmetic Logic Unit does the computation; the control unit sequences operations.",
+    "high_yield": false,
+    "tags": [
+      "cpu"
+    ]
+  },
+  {
+    "id": "B-cf_basics-035",
+    "section": "B",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "Which of the following is a primary (main) memory?",
+    "options": [
+      "RAM",
+      "Hard disk",
+      "Optical disc",
+      "Pen drive"
+    ],
+    "answer": 0,
+    "explanation": "Primary memory is directly accessible by the CPU, e.g. RAM and ROM. Disks, discs and pen drives are secondary storage.",
+    "high_yield": false,
+    "tags": [
+      "memory"
+    ]
+  }
+]

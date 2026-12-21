@@ -1,0 +1,737 @@
+[
+  {
+    "id": "A-eng_rc-001",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "medium",
+    "question": "Read the passage and answer the question.\n\nUrban beekeeping has grown quickly in many cities over the past decade. Hives on rooftops and balconies take advantage of parks, gardens and tree-lined streets, where flowers bloom across most of the year. City honey is often more varied in flavour than honey from a single crop farm, because the bees visit many different plants. Beekeepers also point out that cities use fewer pesticides than large farms. However, experts warn that too many hives in a small area can leave wild pollinators short of food, so careful planning is needed.\n\nQuestion (main idea, number 1 on this passage): What is the main idea of the passage? Choose the statement that sums up the whole passage.",
+    "options": [
+      "Urban beekeeping is growing, with benefits that need to be balanced against some risks.",
+      "Honey from cities is always better than farm honey.",
+      "Wild pollinators are disappearing because of rooftop hives.",
+      "Farms use more pesticides than any other industry."
+    ],
+    "answer": 0,
+    "explanation": "The passage reports growth, lists advantages and ends with a warning, so the idea is the balanced one. The others overstate: 'always better' and 'disappearing' are not claimed.",
+    "high_yield": true,
+    "tags": [
+      "reading comprehension",
+      "main idea"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-002",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "easy",
+    "question": "Read the passage and answer the question.\n\nUrban beekeeping has grown quickly in many cities over the past decade. Hives on rooftops and balconies take advantage of parks, gardens and tree-lined streets, where flowers bloom across most of the year. City honey is often more varied in flavour than honey from a single crop farm, because the bees visit many different plants. Beekeepers also point out that cities use fewer pesticides than large farms. However, experts warn that too many hives in a small area can leave wild pollinators short of food, so careful planning is needed.\n\nQuestion (detail, number 2 on this passage): According to the passage, why is city honey often more varied in flavour? Match the keywords of the question to a sentence in the text.",
+    "options": [
+      "Cities use special flavouring.",
+      "Bees visit many different kinds of plants.",
+      "Hives are kept on rooftops only.",
+      "Bees avoid parks and gardens."
+    ],
+    "answer": 1,
+    "explanation": "The text says the honey is varied 'because the bees visit many different plants'.",
+    "high_yield": false,
+    "tags": [
+      "reading comprehension",
+      "detail"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-003",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "medium",
+    "question": "Read the passage and answer the question.\n\nTeenagers need more sleep than most adults realise, usually between eight and ten hours a night. Yet many of them sleep far less, partly because their body clocks shift later during adolescence and partly because of screens and late homework. Schools that moved their start time by an hour have reported fewer cases of late arrival and better attention in the first lessons. Doctors add that a regular bedtime, even at weekends, helps the body settle into a stable rhythm. They caution, however, that sleeping in for a few hours on Sunday cannot fully repay a week of lost sleep.\n\nQuestion (inference, number 1 on this passage): Which of the following can be inferred from the passage? The answer follows logically from the text without being stated.",
+    "options": [
+      "Teenagers should avoid homework altogether.",
+      "Sleeping in on Sunday fully repairs lost sleep.",
+      "A late school start can help students stay more alert in the morning.",
+      "Adults need more sleep than teenagers."
+    ],
+    "answer": 2,
+    "explanation": "Fewer late arrivals and better attention in early lessons follow a later start. Option 2 contradicts the last sentence and option 3 contradicts the first.",
+    "high_yield": true,
+    "tags": [
+      "reading comprehension",
+      "inference"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-004",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "hard",
+    "question": "Read the passage and answer the question.\n\nTeenagers need more sleep than most adults realise, usually between eight and ten hours a night. Yet many of them sleep far less, partly because their body clocks shift later during adolescence and partly because of screens and late homework. Schools that moved their start time by an hour have reported fewer cases of late arrival and better attention in the first lessons. Doctors add that a regular bedtime, even at weekends, helps the body settle into a stable rhythm. They caution, however, that sleeping in for a few hours on Sunday cannot fully repay a week of lost sleep.\n\nQuestion (vocabulary in context, number 2 on this passage): The word 'repay' as used in the last sentence is closest in meaning to Test every meaning against the sentence in which the word appears.",
+    "options": [
+      "pay back in money",
+      "reward",
+      "punish",
+      "make up for"
+    ],
+    "answer": 3,
+    "explanation": "In context sleep is a 'debt' that cannot be 'made up for' by one lie-in; the other meanings do not fit.",
+    "high_yield": false,
+    "tags": [
+      "reading comprehension",
+      "vocabulary in context"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-005",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "medium",
+    "question": "Read the passage and answer the question.\n\nFor over a century, lighthouse keepers lived on rocky islands, trimming lamps and warning ships of hidden dangers. Today, nearly every lighthouse runs automatically, with sensors that switch on the light and report faults to a shore office. The change saved money and removed a dangerous and lonely job. Still, many sailors feel something has been lost. A keeper could notice a drifting boat or a change in the weather and radio for help, something a sensor cannot do. Some countries therefore keep a small number of lighthouses staffed during the stormy season.\n\nQuestion (tone, number 1 on this passage): The author's attitude toward automation of lighthouses is best described as Judge the writer's attitude from the choice of words.",
+    "options": [
+      "balanced, noting both gains and losses",
+      "strongly hostile",
+      "wholly enthusiastic",
+      "indifferent"
+    ],
+    "answer": 0,
+    "explanation": "The author lists savings and safety as gains, and the loss of human watchfulness as a drawback.",
+    "high_yield": true,
+    "tags": [
+      "reading comprehension",
+      "tone"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-006",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "easy",
+    "question": "Read the passage and answer the question.\n\nFor over a century, lighthouse keepers lived on rocky islands, trimming lamps and warning ships of hidden dangers. Today, nearly every lighthouse runs automatically, with sensors that switch on the light and report faults to a shore office. The change saved money and removed a dangerous and lonely job. Still, many sailors feel something has been lost. A keeper could notice a drifting boat or a change in the weather and radio for help, something a sensor cannot do. Some countries therefore keep a small number of lighthouses staffed during the stormy season.\n\nQuestion (detail, number 2 on this passage): Why do some countries keep a few lighthouses staffed? Match the keywords of the question to a sentence in the text.",
+    "options": [
+      "Automatic lights are too expensive.",
+      "Keepers can notice and respond to things sensors cannot.",
+      "Ships no longer need warning in storms.",
+      "Sailors dislike modern technology."
+    ],
+    "answer": 1,
+    "explanation": "The passage says a keeper could notice a drifting boat or weather change and call for help.",
+    "high_yield": false,
+    "tags": [
+      "reading comprehension",
+      "detail"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-007",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "medium",
+    "question": "Read the passage and answer the question.\n\nMangrove forests grow where rivers meet the sea, their roots standing in salty mud. These trees protect coastlines by slowing waves and holding soil in place, so villages behind them suffer less damage during storms. Their roots also shelter young fish and crabs, which later move into open waters. Despite these benefits, large areas have been cleared for shrimp ponds and building land. Studies in several countries show that restoring even a narrow belt of mangroves can reduce flood damage at a cost far below that of concrete sea walls.\n\nQuestion (inference, number 1 on this passage): What does the passage suggest about restoring mangroves? The answer follows logically from the text without being stated.",
+    "options": [
+      "It is more costly than building sea walls.",
+      "It harms the fish population.",
+      "It can be an economical way to protect coasts.",
+      "It is possible only in cold regions."
+    ],
+    "answer": 2,
+    "explanation": "The last sentence says restoration costs far less than concrete walls.",
+    "high_yield": true,
+    "tags": [
+      "reading comprehension",
+      "inference"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-008",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "medium",
+    "question": "Read the passage and answer the question.\n\nPublic libraries are changing. Alongside books, many now lend laptops, seeds and even musical instruments. Some host job-search clinics and quiet rooms for students who have no space at home. Critics ask why a library should spend money on such things when e-books are cheap. Librarians reply that a library's purpose has never been limited to paper; it is to give everyone equal access to knowledge and opportunity. In that sense, a borrowed laptop serves the same mission as a borrowed novel.\n\nQuestion (main idea, number 1 on this passage): The librarians' main argument is that",
+    "options": [
+      "e-books should replace all paper books",
+      "libraries should stop lending books",
+      "students do not need quiet rooms",
+      "a library's mission is access to knowledge in whatever form it takes"
+    ],
+    "answer": 3,
+    "explanation": "The reply defines the purpose as equal access to knowledge, not paper; hence new items fit the mission.",
+    "high_yield": true,
+    "tags": [
+      "reading comprehension",
+      "main idea"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-009",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "easy",
+    "question": "Read the passage and answer the question.\n\nPublic libraries are changing. Alongside books, many now lend laptops, seeds and even musical instruments. Some host job-search clinics and quiet rooms for students who have no space at home. Critics ask why a library should spend money on such things when e-books are cheap. Librarians reply that a library's purpose has never been limited to paper; it is to give everyone equal access to knowledge and opportunity. In that sense, a borrowed laptop serves the same mission as a borrowed novel.\n\nQuestion (detail, number 2 on this passage): Which of the following is NOT mentioned as something libraries now lend? Match the keywords of the question to a sentence in the text.",
+    "options": [
+      "Bicycles",
+      "Laptops",
+      "Seeds",
+      "Musical instruments"
+    ],
+    "answer": 0,
+    "explanation": "Laptops, seeds and instruments are listed; bicycles are not.",
+    "high_yield": false,
+    "tags": [
+      "reading comprehension",
+      "detail"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-010",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "hard",
+    "question": "Read the passage and answer the question.\n\nTiny pieces of plastic, smaller than a grain of rice, are now found in oceans, rivers and even in drinking water. Many come from larger items that break down slowly, while others are washed off synthetic clothes in the laundry. Scientists are still studying how these particles affect human health, and the evidence so far is limited. This uncertainty, they say, is no reason for complacency. Reducing single-use plastics and fitting filters to washing machines are steps that cost little and cut the amount of plastic that reaches the water.\n\nQuestion (inference, number 1 on this passage): The phrase 'no reason for complacency' implies that The answer follows logically from the text without being stated.",
+    "options": [
+      "the harm has been fully proven",
+      "people should take action even though the harm is not fully proven",
+      "no action is possible",
+      "scientists have stopped studying the problem"
+    ],
+    "answer": 1,
+    "explanation": "Complacency means being satisfied and doing nothing; the author argues that limited evidence is not an excuse for that.",
+    "high_yield": true,
+    "tags": [
+      "reading comprehension",
+      "inference"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-011",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "medium",
+    "question": "Read the passage and answer the question.\n\nIn the early days of railways, every town kept its own local time, set by the sun at noon. A traveller going from one city to another could find the station clocks several minutes apart, which made timetables confusing and sometimes dangerous. Railway companies solved the problem by adopting a single standard time along their lines. Over the following decades, countries divided the globe into time zones, so that clocks within a region agreed. Few people today realise that the tidy system on their phones began as an answer to a very practical railway problem.\n\nQuestion (detail, number 1 on this passage): According to the passage, standard time was first adopted by",
+    "options": [
+      "the national governments",
+      "astronomers",
+      "railway companies",
+      "local mayors"
+    ],
+    "answer": 2,
+    "explanation": "The railway companies adopted one time along their lines, and countries followed later.",
+    "high_yield": false,
+    "tags": [
+      "reading comprehension",
+      "detail"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-012",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "hard",
+    "question": "Read the passage and answer the question.\n\nIn the early days of railways, every town kept its own local time, set by the sun at noon. A traveller going from one city to another could find the station clocks several minutes apart, which made timetables confusing and sometimes dangerous. Railway companies solved the problem by adopting a single standard time along their lines. Over the following decades, countries divided the globe into time zones, so that clocks within a region agreed. Few people today realise that the tidy system on their phones began as an answer to a very practical railway problem.\n\nQuestion (inference, number 2 on this passage): The author's final sentence suggests that Pick the conclusion the writer would accept, avoiding anything extreme.",
+    "options": [
+      "phones were invented by railway engineers",
+      "time zones are no longer needed",
+      "local time was more accurate",
+      "a familiar system has a practical origin that is easily forgotten"
+    ],
+    "answer": 3,
+    "explanation": "The sentence contrasts our everyday phones with the railway problem that began it all.",
+    "high_yield": true,
+    "tags": [
+      "reading comprehension",
+      "inference"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-013",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "easy",
+    "question": "Read the passage and answer the question.\n\nIn a dry district of Rajasthan, a village once depended on tankers for water in summer. The villagers dug shallow ponds and lined the roofs of their houses with channels that carry rain into storage tanks. After two monsoons, wells that had been dry for years began to fill again. The work was cheap and done by the villagers themselves. Water officials who visited the village later suggested that the idea be copied in neighbouring districts, adding that its success depended mostly on community effort rather than money.\n\nQuestion (detail, number 1 on this passage): What was the effect of the villagers' work? Look for the line that states the answer directly.",
+    "options": [
+      "Dry wells began to fill again.",
+      "Tankers arrived more often.",
+      "Monsoons became heavier.",
+      "Officials built new roads."
+    ],
+    "answer": 0,
+    "explanation": "The passage says wells dry for years began to fill after two monsoons.",
+    "high_yield": true,
+    "tags": [
+      "reading comprehension",
+      "detail"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-014",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "medium",
+    "question": "Read the passage and answer the question.\n\nIn a dry district of Rajasthan, a village once depended on tankers for water in summer. The villagers dug shallow ponds and lined the roofs of their houses with channels that carry rain into storage tanks. After two monsoons, wells that had been dry for years began to fill again. The work was cheap and done by the villagers themselves. Water officials who visited the village later suggested that the idea be copied in neighbouring districts, adding that its success depended mostly on community effort rather than money.\n\nQuestion (detail, number 2 on this passage): According to the officials, the success of the project depended mainly on",
+    "options": [
+      "government money",
+      "community effort",
+      "larger ponds",
+      "tanker supply"
+    ],
+    "answer": 1,
+    "explanation": "They said it depended 'mostly on community effort rather than money'.",
+    "high_yield": true,
+    "tags": [
+      "reading comprehension",
+      "detail"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-015",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "medium",
+    "question": "Read the passage and answer the question.\n\nRemote work has changed how many people think about offices. Employees save time on commuting and often report greater focus at home. Yet some managers observe that new colleagues learn more slowly when they cannot watch experienced people at work. Casual chats that once happened at the coffee machine now need to be planned. Several companies have therefore chosen a middle path in which staff come to the office on two or three fixed days, using that time for meetings and training and the remaining days for quiet work.\n\nQuestion (detail, number 1 on this passage): Which of the following best describes the 'middle path' mentioned in the passage? Look for the line that states the answer directly.",
+    "options": [
+      "Working only from home",
+      "Working only in the office",
+      "A mix of office days and home days",
+      "Reducing working hours"
+    ],
+    "answer": 2,
+    "explanation": "Staff attend on two or three fixed days and work remotely on others.",
+    "high_yield": false,
+    "tags": [
+      "reading comprehension",
+      "detail"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-016",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "medium",
+    "question": "Read the passage and answer the question.\n\nCycling can cut city traffic dramatically, but it flourishes only where people feel safe. Cities that painted lanes on busy roads saw little change, because riders still shared space with fast cars. By contrast, those that built separate tracks, with their own signals, watched cycling numbers double within a few years. Planners learnt that the key factor was not the weather or the hills but the sense of safety. A road that a ten-year-old child can use confidently, they say, is a road that suits everyone.\n\nQuestion (main idea, number 1 on this passage): What did planners conclude about encouraging cycling? Choose the statement that sums up the whole passage.",
+    "options": [
+      "Painted lanes are the best solution.",
+      "Only young children should ride.",
+      "Cars should be banned from all roads.",
+      "Safe, separate tracks matter more than weather or hills."
+    ],
+    "answer": 3,
+    "explanation": "Separate tracks doubled cycling, while painted lanes changed little; safety was the key factor.",
+    "high_yield": false,
+    "tags": [
+      "reading comprehension",
+      "main idea"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-017",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "hard",
+    "question": "Read the passage and answer the question.\n\nCycling can cut city traffic dramatically, but it flourishes only where people feel safe. Cities that painted lanes on busy roads saw little change, because riders still shared space with fast cars. By contrast, those that built separate tracks, with their own signals, watched cycling numbers double within a few years. Planners learnt that the key factor was not the weather or the hills but the sense of safety. A road that a ten-year-old child can use confidently, they say, is a road that suits everyone.\n\nQuestion (inference, number 2 on this passage): The author uses the example of a ten-year-old child to show that Pick the conclusion the writer would accept, avoiding anything extreme.",
+    "options": [
+      "a good cycling road should feel safe to the least confident rider",
+      "children cycle faster than adults",
+      "schools need more cycle lanes",
+      "adults dislike cycling"
+    ],
+    "answer": 0,
+    "explanation": "If a child can use the road confidently, then it is safe for everyone, which is the point of the final sentence.",
+    "high_yield": false,
+    "tags": [
+      "reading comprehension",
+      "inference"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-018",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "medium",
+    "question": "Read the passage and answer the question.\n\nA recent classroom study compared students who took notes by hand with those who typed them. The typists wrote more words, often copying the lecturer almost word for word. The handwriting group wrote less, because they could not keep up, and so had to decide what was important. When tested a week later, the second group understood the ideas better. The researchers do not claim that keyboards are harmful; rather, they suggest that the effort of choosing and summarising is what helps memory, and typists can gain the same benefit if they resist copying.\n\nQuestion (detail, number 1 on this passage): According to the researchers, what helps students remember better? Look for the line that states the answer directly.",
+    "options": [
+      "Writing more words",
+      "Choosing and summarising the main points",
+      "Using a keyboard",
+      "Copying the lecture exactly"
+    ],
+    "answer": 1,
+    "explanation": "They say the effort of choosing and summarising helps memory; copying word for word does not.",
+    "high_yield": false,
+    "tags": [
+      "reading comprehension",
+      "detail"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-019",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "hard",
+    "question": "Read the passage and answer the question.\n\nA recent classroom study compared students who took notes by hand with those who typed them. The typists wrote more words, often copying the lecturer almost word for word. The handwriting group wrote less, because they could not keep up, and so had to decide what was important. When tested a week later, the second group understood the ideas better. The researchers do not claim that keyboards are harmful; rather, they suggest that the effort of choosing and summarising is what helps memory, and typists can gain the same benefit if they resist copying.\n\nQuestion (inference, number 2 on this passage): Which statement would the researchers most likely agree with? Pick the conclusion the writer would accept, avoiding anything extreme.",
+    "options": [
+      "Typing should be banned in class.",
+      "Handwritten notes are always worse.",
+      "Typing can be as useful as handwriting if the student summarises.",
+      "Students should never take notes."
+    ],
+    "answer": 2,
+    "explanation": "The last sentence says typists can gain the same benefit if they resist copying.",
+    "high_yield": true,
+    "tags": [
+      "reading comprehension",
+      "inference"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-020",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "medium",
+    "question": "Read the passage and answer the question.\n\nGlass can be recycled again and again without losing quality, which makes it one of the most useful materials to collect. Used bottles are crushed, melted and moulded into new ones, saving both sand and energy. Yet in many places a large share of glass still ends up in landfill, partly because it is mixed with other waste and partly because collection points are few. Where deposit schemes have been introduced, returning a bottle earns the customer a small refund, and return rates have risen sharply.\n\nQuestion (detail, number 1 on this passage): What does the passage say about deposit schemes? Look for the line that states the answer directly.",
+    "options": [
+      "They reduce the quality of glass.",
+      "They are cheaper than landfill.",
+      "They are used only for plastic.",
+      "They raise the number of bottles returned."
+    ],
+    "answer": 3,
+    "explanation": "The passage reports that return rates have risen sharply where deposits exist.",
+    "high_yield": false,
+    "tags": [
+      "reading comprehension",
+      "detail"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-021",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "medium",
+    "question": "Read the passage and answer the question.\n\nA seed bank stores seeds from thousands of plant varieties in cold, dry rooms. If a drought, flood or disease wipes out a crop, scientists can use these stored seeds to restore it. The seeds of many traditional varieties are valuable because they carry traits, such as resistance to heat or pests, that modern crops lack. Seeds stored for decades must be tested and replanted from time to time to make sure they are still alive. Without such care, a seed bank would simply become a museum of dead seeds.\n\nQuestion (detail, number 1 on this passage): Why are traditional varieties stored in seed banks? Look for the line that states the answer directly.",
+    "options": [
+      "They may carry useful traits such as resistance to heat or pests.",
+      "They produce more fruit than modern crops.",
+      "They are easier to store.",
+      "They have no need to be replanted."
+    ],
+    "answer": 0,
+    "explanation": "The passage says traditional varieties have traits modern crops lack, like resistance.",
+    "high_yield": false,
+    "tags": [
+      "reading comprehension",
+      "detail"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-022",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "hard",
+    "question": "Read the passage and answer the question.\n\nA seed bank stores seeds from thousands of plant varieties in cold, dry rooms. If a drought, flood or disease wipes out a crop, scientists can use these stored seeds to restore it. The seeds of many traditional varieties are valuable because they carry traits, such as resistance to heat or pests, that modern crops lack. Seeds stored for decades must be tested and replanted from time to time to make sure they are still alive. Without such care, a seed bank would simply become a museum of dead seeds.\n\nQuestion (purpose, number 2 on this passage): The final sentence is meant to",
+    "options": [
+      "show that seeds never die",
+      "stress the need for regular testing and replanting",
+      "praise museums",
+      "argue against seed banks"
+    ],
+    "answer": 1,
+    "explanation": "The 'museum of dead seeds' image warns that without testing, stored seeds may not survive.",
+    "high_yield": false,
+    "tags": [
+      "reading comprehension",
+      "purpose"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-023",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "medium",
+    "question": "Read the passage and answer the question.\n\nStreet food is more than a cheap meal. In many cities, a single lane of stalls carries decades of local history: recipes handed down through families, and ingredients that reflect the surrounding farmland. Vendors also provide work for people with little formal education. At the same time, concerns about hygiene and crowded footpaths lead some authorities to restrict stalls. Successful cities have tried a different approach, training vendors in food safety and giving them fixed, marked spaces. This keeps the food and the livelihoods while meeting the legitimate needs of the public.\n\nQuestion (main idea, number 1 on this passage): What approach does the author favour for street food vendors? Choose the statement that sums up the whole passage.",
+    "options": [
+      "Complete bans",
+      "Allowing stalls anywhere",
+      "Training and fixed spaces rather than bans",
+      "Replacing them with restaurants"
+    ],
+    "answer": 2,
+    "explanation": "The author calls the training-and-spaces approach successful, as it protects both food culture and public needs.",
+    "high_yield": false,
+    "tags": [
+      "reading comprehension",
+      "main idea"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-024",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "easy",
+    "question": "Read the passage and answer the question.\n\nThousands of discarded rocket parts and dead satellites now circle the Earth. Travelling at several kilometres per second, even a fleck of paint can damage a working spacecraft. As more satellites are launched, the risk of collisions grows, and each collision creates still more fragments. Space agencies track the larger pieces and move their satellites out of harm's way when needed. Engineers are also designing satellites that return to the atmosphere and burn up at the end of their lives, so that tomorrow's orbits will be cleaner than today's.\n\nQuestion (detail, number 1 on this passage): Why is even a small fleck of paint dangerous in space? Look for the line that states the answer directly.",
+    "options": [
+      "It is poisonous.",
+      "It is very heavy.",
+      "It blocks radio signals.",
+      "It travels at very high speed."
+    ],
+    "answer": 3,
+    "explanation": "The passage says debris travels at several kilometres per second, so even a fleck can cause damage.",
+    "high_yield": false,
+    "tags": [
+      "reading comprehension",
+      "detail"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-025",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "medium",
+    "question": "Read the passage and answer the question.\n\nThousands of discarded rocket parts and dead satellites now circle the Earth. Travelling at several kilometres per second, even a fleck of paint can damage a working spacecraft. As more satellites are launched, the risk of collisions grows, and each collision creates still more fragments. Space agencies track the larger pieces and move their satellites out of harm's way when needed. Engineers are also designing satellites that return to the atmosphere and burn up at the end of their lives, so that tomorrow's orbits will be cleaner than today's.\n\nQuestion (detail, number 2 on this passage): What is the purpose of designing satellites that burn up at the end of their lives? Match the keywords of the question to a sentence in the text.",
+    "options": [
+      "To keep future orbits cleaner",
+      "To track larger pieces",
+      "To launch more satellites",
+      "To reduce launch costs"
+    ],
+    "answer": 0,
+    "explanation": "The final sentence gives the aim: cleaner orbits tomorrow.",
+    "high_yield": true,
+    "tags": [
+      "reading comprehension",
+      "detail"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-026",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "easy",
+    "question": "Read the passage and answer the question.\n\nFolk songs were rarely written down. They passed from grandparents to grandchildren, changing slightly with each singer. Today, as villages empty and elders pass away, many of these songs are in danger of vanishing. Researchers now travel with simple recorders to capture them, noting the singer's name and the village, along with the story behind each song. They hope the recordings will be played in schools. Their belief is that a song once heard by young people is far less likely to be forgotten.\n\nQuestion (detail, number 1 on this passage): Why are folk songs in danger of vanishing? Look for the line that states the answer directly.",
+    "options": [
+      "They have been banned.",
+      "Villages are emptying and elders are passing away.",
+      "They were always written down.",
+      "Young people compose better songs."
+    ],
+    "answer": 1,
+    "explanation": "The passage says songs vanish as villages empty and elders pass away.",
+    "high_yield": true,
+    "tags": [
+      "reading comprehension",
+      "detail"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-027",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "medium",
+    "question": "Read the passage and answer the question.\n\nOnline shopping has made life easier for customers, but small neighbourhood shops are finding it hard to compete on price. Some have closed. Others have found a niche by offering what a website cannot: advice, quick repairs and goods that can be tried on the spot. A few have started their own websites and offer delivery within the neighbourhood the same day. These shopkeepers argue that survival depends not on matching the giants but on being more personal and more nearby.\n\nQuestion (main idea, number 1 on this passage): According to the passage, how have some small shops survived? Choose the statement that sums up the whole passage.",
+    "options": [
+      "By lowering prices below online sellers",
+      "By closing their stores",
+      "By offering personal service and local convenience",
+      "By moving to other countries"
+    ],
+    "answer": 2,
+    "explanation": "They offer advice, repairs and same-day local delivery, not lower prices.",
+    "high_yield": true,
+    "tags": [
+      "reading comprehension",
+      "main idea"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-028",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "medium",
+    "question": "Read the passage and answer the question.\n\nVolunteering benefits the helper as much as those who are helped. People who give time to a cause often report a stronger sense of purpose, and studies link regular volunteering with lower stress. It also builds skills, from organising events to speaking with strangers. However, volunteers sometimes give up because their work feels unimportant or poorly planned. Organisations that give clear tasks, thank their helpers and show the results of their work tend to keep volunteers for years, since people stay where they feel useful.\n\nQuestion (detail, number 1 on this passage): Which of the following best explains why volunteers sometimes leave? Look for the line that states the answer directly.",
+    "options": [
+      "They earn too little money.",
+      "They find the cause unworthy.",
+      "They dislike strangers.",
+      "They feel their work is unimportant or badly organised."
+    ],
+    "answer": 3,
+    "explanation": "The passage says volunteers give up when work feels unimportant or poorly planned.",
+    "high_yield": false,
+    "tags": [
+      "reading comprehension",
+      "detail"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-029",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "easy",
+    "question": "Read the passage and answer the question.\n\nVolunteering benefits the helper as much as those who are helped. People who give time to a cause often report a stronger sense of purpose, and studies link regular volunteering with lower stress. It also builds skills, from organising events to speaking with strangers. However, volunteers sometimes give up because their work feels unimportant or poorly planned. Organisations that give clear tasks, thank their helpers and show the results of their work tend to keep volunteers for years, since people stay where they feel useful.\n\nQuestion (detail, number 2 on this passage): The passage states that regular volunteering is linked with",
+    "options": [
+      "lower stress",
+      "higher income",
+      "longer holidays",
+      "faster promotions"
+    ],
+    "answer": 0,
+    "explanation": "Studies link it with lower stress.",
+    "high_yield": true,
+    "tags": [
+      "reading comprehension",
+      "detail"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-030",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "hard",
+    "question": "Read the passage and answer the question.\n\nBuildings in earthquake zones are designed not to resist shaking completely, but to move with it. Engineers place flexible joints and heavy bases that absorb energy, so a tall tower may sway gently rather than crack. Many old buildings, constructed with brittle materials and without such features, are the most at risk. Retrofitting them with steel braces is costly but far cheaper than rebuilding after a disaster. Citizens living in such regions are advised to check how their homes were built and to ask local engineers about simple strengthening measures.\n\nQuestion (inference, number 1 on this passage): Which statement is best supported by the passage? The answer follows logically from the text without being stated.",
+    "options": [
+      "A strong building must never move.",
+      "Allowing a building to sway can keep it from breaking.",
+      "Old buildings are safest in earthquakes.",
+      "Retrofitting costs more than rebuilding."
+    ],
+    "answer": 1,
+    "explanation": "Flexible joints let towers sway rather than crack; the other options contradict the text.",
+    "high_yield": false,
+    "tags": [
+      "reading comprehension",
+      "inference"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-031",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "medium",
+    "question": "Read the passage and answer the question.\n\nMany people say they can focus better with music, and for some tasks this is true. Simple, familiar tracks without lyrics may help repetitive work such as sorting or data entry by masking distracting noise. Reading or writing, however, uses the same part of the brain that processes words, so songs with lyrics can interfere. Researchers therefore recommend instrumental music for demanding tasks, or silence when the work requires careful thought. The best choice, they add, depends on both the task and the person.\n\nQuestion (detail, number 1 on this passage): Why can songs with lyrics interfere with reading or writing? Look for the line that states the answer directly.",
+    "options": [
+      "They are louder than other music.",
+      "They make people tired.",
+      "Both use the part of the brain that processes words.",
+      "They only suit repetitive work."
+    ],
+    "answer": 2,
+    "explanation": "The passage says reading, writing and lyrics use the same brain area for words.",
+    "high_yield": false,
+    "tags": [
+      "reading comprehension",
+      "detail"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-032",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "hard",
+    "question": "Read the passage and answer the question.\n\nMany people say they can focus better with music, and for some tasks this is true. Simple, familiar tracks without lyrics may help repetitive work such as sorting or data entry by masking distracting noise. Reading or writing, however, uses the same part of the brain that processes words, so songs with lyrics can interfere. Researchers therefore recommend instrumental music for demanding tasks, or silence when the work requires careful thought. The best choice, they add, depends on both the task and the person.\n\nQuestion (inference, number 2 on this passage): The researchers' final remark suggests that Pick the conclusion the writer would accept, avoiding anything extreme.",
+    "options": [
+      "silence is always best",
+      "lyrics are always helpful",
+      "instrumental music is harmful",
+      "no single type of music suits every person and task"
+    ],
+    "answer": 3,
+    "explanation": "They say the best choice depends on both the task and the person.",
+    "high_yield": false,
+    "tags": [
+      "reading comprehension",
+      "inference"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-033",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "medium",
+    "question": "Read the passage and answer the question.\n\nA lighthouse is only useful if it can be seen. For centuries, builders therefore placed the lamp as high as the rock would allow. A more recent invention, a glass lens with concentric rings, made it possible to throw a narrow, powerful beam over many kilometres without huge mirrors. The new lenses were so effective that one lamp could now do the work of dozens. Within a few decades, coastal nations had replaced older lamps with ringed lenses, and ships could be warned from much farther away.\n\nQuestion (detail, number 1 on this passage): What was the effect of the ringed lens? Look for the line that states the answer directly.",
+    "options": [
+      "One lamp could do the work of many older ones.",
+      "Lamps had to be placed lower.",
+      "Lighthouses became unnecessary.",
+      "Ships could see the light from a shorter distance."
+    ],
+    "answer": 0,
+    "explanation": "The text states one lamp could now do the work of dozens of the older lamps.",
+    "high_yield": false,
+    "tags": [
+      "reading comprehension",
+      "detail"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-034",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "medium",
+    "question": "Read the passage and answer the question.\n\nCooking shows have changed what many people expect from their kitchens. Viewers now try ingredients and methods from cuisines they had never tasted. Sales of spices, pans and special knives have risen, and amateur cooks share their results online. However, some chefs worry that the programmes make cooking look too fast and glamorous, hiding the hours of preparation and cleaning involved. A beginner who expects a restaurant dish in twenty minutes can quickly feel discouraged. Teachers therefore advise starting with simple recipes and treating early failures as part of learning.\n\nQuestion (detail, number 1 on this passage): What concern do some chefs have about cooking shows? Look for the line that states the answer directly.",
+    "options": [
+      "They make food too expensive.",
+      "They make cooking appear easier than it is.",
+      "They discourage the use of spices.",
+      "They teach only simple recipes."
+    ],
+    "answer": 1,
+    "explanation": "The chefs worry the shows hide the long preparation and cleaning.",
+    "high_yield": false,
+    "tags": [
+      "reading comprehension",
+      "detail"
+    ],
+    "source_pattern": "short passage questions"
+  },
+  {
+    "id": "A-eng_rc-035",
+    "section": "A",
+    "topic": "eng_rc",
+    "difficulty": "hard",
+    "question": "Read the passage and answer the question.\n\nCooking shows have changed what many people expect from their kitchens. Viewers now try ingredients and methods from cuisines they had never tasted. Sales of spices, pans and special knives have risen, and amateur cooks share their results online. However, some chefs worry that the programmes make cooking look too fast and glamorous, hiding the hours of preparation and cleaning involved. A beginner who expects a restaurant dish in twenty minutes can quickly feel discouraged. Teachers therefore advise starting with simple recipes and treating early failures as part of learning.\n\nQuestion (tone, number 2 on this passage): The tone of the passage can best be described as Judge the writer's attitude from the choice of words.",
+    "options": [
+      "angry and critical",
+      "humorous",
+      "informative and cautious",
+      "dismissive"
+    ],
+    "answer": 2,
+    "explanation": "The passage lists both effects without anger and ends with gentle advice.",
+    "high_yield": true,
+    "tags": [
+      "reading comprehension",
+      "tone"
+    ],
+    "source_pattern": "short passage questions"
+  }
+]

@@ -1,0 +1,196 @@
+id: q_percent
+title: Percentages
+section: A
+group: Quantitative Aptitude
+summary: "Percentages are the language of almost every other arithmetic chapter, so this chapter rebuilds them from the multiplier idea: successive change, reverse percent, price-consumption, area, population and election problems, each with the reasoning behind its shortcut. Read it once for understanding, then use the formula sheet as a blank-out check."
+est_minutes: 52
+concepts:
+  - heading: "Why percentages matter and how C-CAT tests them"
+    body_md: |
+      Percentage is the most reused tool in the quantitative section. Profit and loss, discount, simple and compound interest, mixtures, data tables and even ratio questions quietly ask you to convert a fraction into a percent or a percent into a multiplier. A candidate who is fast with percentages therefore gains time on several chapters at once, which matters in a paper of 50 questions in 60 minutes where a wrong answer costs one mark and a right answer earns three.
+
+      The questions in this topic are rarely hard in concept. They are hard because they are wordy and because there is a tempting wrong route: adding percents that should be multiplied, or taking a percent of the wrong base. Commonly reported patterns include a successive change, a pass-mark problem, an election with a winning margin, a price rise followed by a cut in consumption, a change in the sides of a rectangle or square, and a population that grows year after year.
+
+      After this chapter you should be able to do five things without hesitation: convert common fractions to percents and back, treat any change as a multiplier, chain changes by multiplying, undo a change by dividing, and spot which of the standard patterns a question belongs to within ten seconds. The aim is not to memorise answers but to rebuild every formula from the one idea of the multiplier, so that a blank mind during the exam can be repaired in half a minute.
+
+  - heading: "Percent means per hundred"
+    body_md: |
+      The word *percent* comes from *per centum*, "for each hundred". So 35% means 35 out of every 100, or the fraction 35/100, or the decimal 0.35. These three forms are interchangeable, and the first skill is to move between them without writing anything down. To find 35% of 640 you can compute 640 x 35 / 100, but it is quicker to split 35% into 10% + 25%, that is 64 + 160 = 224. The split-and-add habit is the single biggest time saver for direct percentage questions.
+
+      Every percentage statement has three ingredients: the **base** (the whole you are taking a percent of), the **rate** (the percent itself) and the **part** (the result). They are tied together by one relation, part = rate/100 x base. If any two are known the third follows. A student who scores 72 out of 90 has a rate of 72/90 x 100 = 80%. If 40% of a number is 360, the base is 360 x 100/40 = 900. If someone asks for 35% of 640, you are finding the part. Naming the three ingredients before you compute prevents the most common slip, which is dividing by the wrong number.
+
+      The word that decides the base is almost always *of*, *than* or *on*. "20% of the class" has the class as base. "A is 25% more than B" has B as base, because the thing after *than* is the reference. "A discount of 10% on the marked price" has the marked price as base. Train yourself to circle the noun after these words before you touch a calculator-style computation, because the whole chapter rests on asking "percent of what?".
+
+  - heading: "The fraction-percent table you must own"
+    body_md: |
+      Most percentages that appear in examination questions are not random; they are the percentage forms of simple fractions. If you know these pairs by heart, a question such as "12.5% of 480" becomes "one eighth of 480", which is 60 in one step, and "16.67% of 1200" becomes "one sixth of 1200", which is 200.
+
+      | Fraction | Percent | Fraction | Percent |
+      |---|---|---|---|
+      | 1/2 | 50 | 1/8 | 12.5 |
+      | 1/3 | 33.33 | 3/8 | 37.5 |
+      | 2/3 | 66.67 | 5/8 | 62.5 |
+      | 1/4 | 25 | 7/8 | 87.5 |
+      | 3/4 | 75 | 1/9 | 11.11 |
+      | 1/5 | 20 | 1/10 | 10 |
+      | 1/6 | 16.67 | 1/11 | 9.09 |
+      | 5/6 | 83.33 | 1/12 | 8.33 |
+      | 1/7 | 14.28 (approx.) | 1/16 | 6.25 |
+
+      Two patterns make the table easy to learn. First, a fraction and its complement add to 100%: 1/6 is 16.67% and 5/6 is 83.33%. Second, once you know the unit fraction you get all its multiples by multiplying, so 3/8 is three times 12.5, which is 37.5. The table also works in reverse, which is how you convert a percent into a neat fraction when the numbers are friendly: 62.5% is 5/8, and 62.5% of 480 is simply 5 x 60 = 300.
+
+      A useful by-product is the swap rule: a% of b equals b% of a, because both are a x b / 100. So 8% of 25 is the same as 25% of 8, which is 2. Choose whichever form has the friendlier number.
+
+  - heading: "The multiplier idea: the heart of the chapter"
+    body_md: |
+      Think of a percentage change as a machine that multiplies whatever you feed it. An increase of 20% means the new value is the old value plus a fifth of it, so new = old x 1.20. A decrease of 20% means new = old x 0.80. In general, a change of +r% has multiplier (1 + r/100) and a change of -r% has multiplier (1 - r/100). Once you see a change as a multiplier, almost every formula in this chapter is just multiplication in disguise.
+
+      Two consequences follow at once. The first is for chains. If a price rises by 25% and then falls by 20%, you apply the two machines one after the other, so the overall multiplier is 1.25 x 0.80 = 1.00 and nothing has changed. You do not add +25 and -20 to get +5, because the second change acts on the already-changed value, not on the original. The second consequence is for undoing. If a value became 1440 after a change whose multiplier is 0.72, the original must have been 1440 / 0.72 = 2000. Reversing a machine means dividing, never "adding the percent back".
+
+      A practical way to keep the base straight is to start every problem with the number 100 when the question gives no actual value. Say the price is 100, apply each multiplier in turn, and read the final number as a percent of the start. This is legitimate because percentages are scale-free: whatever the real price is, the ratio of end to start is the same. The method also protects you from algebra errors, because you are only doing arithmetic on concrete numbers.
+
+  - heading: "Successive changes and the single equivalent change"
+    body_md: |
+      Suppose two changes of a% and b% are applied in order. The combined multiplier is (1 + a/100)(1 + b/100). Expand it: 1 + a/100 + b/100 + ab/10000. The net percent change is therefore a + b + ab/100, with each percent carrying its sign. This is the formula in the sheet, and now you can rebuild it from the multiplier if it slips away: multiply (100 + a)(100 + b) / 100, subtract 100, and read the result.
+
+      Take +20% then +30%. Net = 20 + 30 + 600/100 = 56%, which agrees with 1.2 x 1.3 = 1.56. Take +20% then -20%. Net = 20 - 20 - 400/100 = -4%, so the price ends 4% lower, which agrees with 1.2 x 0.8 = 0.96. This second example is worth remembering as a pattern: equal rises and falls of x% never cancel; they leave a net fall of x squared over 100 percent. So +10% and -10% is -1%, +30% and -30% is -9%, and +50% and -50% is -25%.
+
+      The same idea gives the single discount equivalent to two successive discounts. Discounts of 20% and 10% act as multipliers 0.8 and 0.9, which combine to 0.72, so the single equivalent discount is 28%, and a customer who thinks "20 + 10 = 30" is overestimating by two points. For three discounts of 20%, 10% and 5%, the multiplier is 0.8 x 0.9 x 0.95 = 0.684, an equivalent discount of 31.6%. Notice that the order of the discounts does not matter, because multiplication commutes. This is a favourite trick statement in questions: "does the order matter?" The answer is no for pure percentage chains on the same quantity.
+
+  - heading: "Reverse percentage: working backwards"
+    body_md: |
+      A reverse question hands you the final value and asks for the original. The reasoning is the mirror image of the forward case. The final value equals original x multiplier, so original = final / multiplier. When there are several changes, divide by the product of all the multipliers.
+
+      Consider a fruit seller who sells 40% of his apples in the morning and then 50% of what remains in the afternoon, ending with 450 apples. Forward, the stock is multiplied by 0.60 and then by 0.50, so 450 is 0.30 of the original. The original is 450 / 0.30 = 1500. A more painful route is to guess a number and check; the multiplier route finishes in one line.
+
+      A pass-mark question has the same shape but hides the multiplier. "A candidate needs 40% to pass, scores 280 and fails by 20" says that the pass mark is 280 + 20 = 300, and that 300 is 40% of the total. So the total is 300 / 0.40 = 750. In the same family, a question may say that a student scored 30% and failed by 15 marks while another scored 40% and passed by 25. The two scores differ by 10% of the total, and the difference in marks is 15 + 25 = 40, so 10% of the total is 40 and the total is 400. The trick is that when two scenarios share the same unknown total, subtract them to isolate it.
+
+      Be careful about one asymmetry. If a quantity rises by 25% and you want the percent fall that restores it, you cannot simply say 25%. The base for the fall is the larger new value. The restoring fall is 25 x 100/125 = 20%. This leads straight to the next section.
+
+  - heading: "A more than B, B less than A: the changing base"
+    body_md: |
+      The statement "A is 25% more than B" fixes B as the base, so A = 1.25 B. When you reverse the statement and ask "by what percent is B less than A?", the base becomes A. B / A = 1 / 1.25 = 0.80, so B is 20% less than A. The two percentages differ because the base changed from B to A. In general, if A is p% more than B, then B is p x 100 / (100 + p) percent less than A. With p = 20 the answer is 16.67%, which is 1/6, and with p = 100 (A is double B) it is 50%.
+
+      The opposite direction works similarly. If A is q% less than B, then B is q x 100 / (100 - q) percent more than A. A is 20% less than B means A = 0.8 B, so B = 1.25 A, which is 25% more. Notice the direction of the asymmetry: going up from the smaller number is measured against a small base, so it gives the larger percent (25%), while coming back down is measured against the larger number and gives the smaller percent (20%). The safe habit is to write A = k B and invert it rather than trust a feeling.
+
+      This pattern is the root of the price-consumption question. If the price of an item rises by 25%, how much must a household cut consumption so that the expenditure stays the same? Expenditure is price x quantity. New price is 1.25 times the old, so the new quantity must be 1/1.25 = 0.8 of the old, a fall of 20%. The formula in the sheet, reduction = r x 100 / (100 + r), is just this inverse. If the price falls by r%, consumption may rise by r x 100 / (100 - r) percent to keep the spend constant: a 20% price cut allows a 25% rise in consumption.
+
+  - heading: "Percentage change in area, volume and products"
+    body_md: |
+      Whenever a quantity is a product of two others, such as expenditure = price x quantity, area = length x breadth, or revenue = units x rate, the percent change in the product comes from multiplying the two multipliers. For a rectangle whose length rises by 20% and breadth falls by 10%, the multiplier is 1.2 x 0.9 = 1.08, so the area rises by 8%. When length rises 10% and breadth falls 10%, the multiplier is 1.1 x 0.9 = 0.99 and the area falls by 1%. There is no new theory here; it is the successive-change formula applied to two different quantities at once.
+
+      A square is the special case where both factors change by the same percent x, so the area multiplier is (1 + x/100)^2. The change is 2x + x^2/100 percent. For a side that grows by 30%, the area grows by 60 + 9 = 69%, matching 1.3 squared = 1.69. For a circle the area depends on the radius squared, so the same formula applies with x as the percent change in radius. A diameter or perimeter change by the same percent produces an identical area effect, since those are proportional to the radius.
+
+      Volumes follow the same logic with three multipliers. If each edge of a cube grows by 10%, the volume multiplier is 1.1 cubed = 1.331, a 33.1% rise. The fastest check for a doubtful area or volume question is to set the original sides to 100 or to 10, apply the multipliers, and read off the result. Avoid mental shortcuts like "10% each way is 20% more"; the extra x^2/100 term is exactly what the question setter is testing.
+
+  - heading: "Population, depreciation and elections"
+    body_md: |
+      A population that grows by r% each year is multiplied by (1 + r/100) each year, so after n years it equals P x (1 + r/100)^n. A village of 20000 growing at 10% a year has 20000 x 1.1 x 1.1 = 24200 people after two years. If the growth rate changes from year to year, you simply multiply the different multipliers in order: 20000 rising 10% and then falling 5% gives 20000 x 1.1 x 0.95 = 20900. A fall such as depreciation of a machine is the same with a multiplier less than one. You will meet this again with compound interest, and the identity is the same: compound growth is repeated multiplication.
+
+      Election questions follow a tidy script. First decide the number of valid votes, because invalid or blank votes are removed before the shares are applied. If 10% of 15000 votes are invalid, the valid votes number 13500. In a two-candidate contest the winner's share plus the loser's share is 100% of the valid votes, so a winner with 55% leaves 45% to the loser, and the margin is 55 - 45 = 10% of the valid votes, which is 1350. Run it backwards: if the margin is 1200 and the winner has 55% of the votes cast, the margin is 10% of votes cast, so the votes cast are 12000.
+
+      Questions about "students passing in two subjects" use a different idea, inclusion and exclusion. If 70% pass Mathematics, 65% pass Physics and 10% fail both, then 90% pass at least one subject, and the percentage passing both is 70 + 65 - 90 = 45%. Draw two overlapping circles and the arithmetic becomes obvious. For a population split by gender with different rates of a feature in each group, take 100 people, split them first, then add: with 60 boys of whom 25% wear glasses and 40 girls of whom 40% do, the glasses wearers are 15 + 16 = 31, which is 31% of the class.
+
+  - heading: "Attacking exam questions in under a minute"
+    body_md: |
+      Most percentage questions fall into a small number of families, and the first ten seconds should be spent identifying the family. If the numbers are given and the percent is friendly, convert to a fraction. If the question describes a chain of changes with no actual value, start from 100. If the final value is given, divide by the multiplier. If two quantities multiply, multiply their multipliers. If an election is described, strip out invalid votes first, then work with the margin as the difference of shares.
+
+      Savings and expenditure questions deserve a worked pattern because they confuse people. A man spends 80% of his income, so he saves 20%. Take the income as 100: expenditure 80, savings 20. When the income rises by 20% it becomes 120, and expenditure rising by 10% becomes 88. The new savings are 120 - 88 = 32, up from 20, an increase of 12 on 20, which is 60%. Notice that the savings changed by far more than either the income or the expenditure, because savings is a small difference between two large numbers. Never compute a percent change of savings by combining the other two percents.
+
+      Another useful point concerns percent points. If a pass rate moves from 50% to 60%, it has risen by 10 percentage points, but by 20% in relative terms, since 10 is 20% of 50. Examiners like this distinction. When the question says "by how many percent", use the relative change; when it says "percentage points", subtract the two percents.
+
+      Finally, use the options. Percentage answers in a multiple-choice paper are often spaced widely, so an estimate is enough. If +20% and +30% is asked, the answer must exceed 50, and only one option does. Use estimation to reject two options quickly, and do the exact work only for the remaining pair.
+
+  - heading: "If you remember only five things"
+    body_md: |
+      First, a percent is a fraction of 100 and every change is a multiplier: +r% multiplies by 1 + r/100, and -r% by 1 - r/100. Second, chain changes by multiplying, which gives the net a + b + ab/100 for two of them, and equal rises and falls of x% always leave a net fall of x squared over 100 percent. Third, undo a change by dividing by its multiplier, never by adding or subtracting the percent. Fourth, whenever the base changes, as in "A is more than B, so B is less than A" or in price and consumption, the two percents differ, and the second is found by inverting the multiplier. Fifth, keep the fraction table in your head, and use 100 as the starting value when no number is given. If you practise the question families in this chapter until each takes under a minute, percentages will give you marks and time, not cost them.
+formulas:
+  - name: Percent of a quantity
+    formula: "Part = (r / 100) x Base"
+    note: "Rate r, base B. Rearranged, Rate = Part x 100 / Base and Base = Part x 100 / r."
+  - name: Multiplier
+    formula: "+r% -> x (1 + r/100); -r% -> x (1 - r/100)"
+    note: "Chain changes by multiplying multipliers; undo a change by dividing."
+  - name: Successive change
+    formula: "Net % = a + b + ab/100"
+    note: "Use signed values: a = +20, b = -10 gives 20 - 10 - 2 = +8."
+  - name: Equal rise and fall
+    formula: "Net % = -x^2 / 100"
+    note: "A rise of x% followed by a fall of x% always loses x^2/100 percent."
+  - name: Price up, consumption down
+    formula: "Reduction % = r x 100 / (100 + r)"
+    note: "Keeps expenditure constant when the price rises by r%."
+  - name: Price down, consumption up
+    formula: "Increase % = r x 100 / (100 - r)"
+    note: "Keeps expenditure constant when the price falls by r%."
+  - name: A more than B, B less than A
+    formula: "B less % = p x 100 / (100 + p)"
+    note: "The base changes from B to A, so the two percents are not equal."
+  - name: Area of a square or circle
+    formula: "Area change % = 2x + x^2/100"
+    note: "x is the percent change in side or radius; use signed x for a decrease."
+  - name: Product of two quantities
+    formula: "Change = (1 + a/100)(1 + b/100) - 1"
+    note: "For length x breadth, price x quantity, rate x time."
+  - name: Compound growth
+    formula: "Final = P x (1 + r/100)^n"
+    note: "Use (1 - r/100) for depreciation; multiply different multipliers when the rate varies."
+  - name: Two-candidate election
+    formula: "Margin = (winner % - loser %) of valid votes"
+    note: "Remove invalid votes first; winner % + loser % = 100 of valid votes."
+shortcuts:
+  - "Convert to a fraction when the percent is in the table: 12.5% of 480 = 480/8 = 60."
+  - "Split awkward percents into friendly ones: 35% = 10% + 25%, 15% = 10% + 5%, 17.5% = 10% + 5% + 2.5%."
+  - "For any chain of changes with no actual value, start from 100 and apply the multipliers."
+  - "Equal up and down by x% always loses x^2/100 percent: 20% gives 4%, 30% gives 9%, 50% gives 25%."
+  - "To find a% of b you can compute b% of a, so choose the easier one (8% of 25 = 25% of 8 = 2)."
+  - "Reverse percent: divide the final value by the product of multipliers, never add the percent back."
+  - "Use the options: estimate first and reject choices that violate the sign or size of the change."
+worked_examples:
+  - problem: "A price rises 25% and then falls 20%. What is the net change?"
+    solution_md: |
+      Start at 100. After a rise of 25% it is 125. A fall of 20% multiplies by 0.80, so it becomes 125 x 0.8 = 100.
+      The net change is 0%. Formula check: 25 - 20 - (25 x 20)/100 = 5 - 5 = 0. The common mistake is to say "+5%" by subtracting the percents; the second change acts on 125, not on 100.
+  - problem: "After two successive discounts of 20% and 10%, a shirt costs Rs 1440. What was the marked price, and what single discount is equivalent?"
+    solution_md: |
+      The multipliers are 0.80 and 0.90, so the combined multiplier is 0.72.
+      Marked price = 1440 / 0.72 = Rs 2000. The single equivalent discount is 1 - 0.72 = 0.28, that is 28%.
+      Check forward: 2000 x 0.8 = 1600, and 1600 x 0.9 = 1440, which matches the given price.
+  - problem: "A candidate needs 40% to pass, scores 280 and fails by 20 marks. What are the maximum marks?"
+    solution_md: |
+      Pass mark = 280 + 20 = 300, and this is 40% of the maximum.
+      Maximum = 300 x 100 / 40 = 750.
+      Check: 40% of 750 = 300, and 280 is 20 short of it.
+  - problem: "In an election 15000 votes were cast and 10% were invalid. The winner of the two candidates got 55% of the valid votes. By how many votes did the winner win?"
+    solution_md: |
+      Valid votes = 90% of 15000 = 13500.
+      Winner = 55% of 13500 = 7425; loser = 45% of 13500 = 6075.
+      Margin = 7425 - 6075 = 1350 votes, which is also 10% of 13500.
+      The trap is to apply 55% to all 15000 votes and forget that the invalid ones never count.
+  - problem: "The price of sugar rises by 25%. By what percent must a household cut its consumption to keep the monthly spend unchanged? If instead the price fell by 20%, by how much could consumption rise?"
+    solution_md: |
+      Spend = price x quantity. With the price at 1.25 times, the quantity must be 1/1.25 = 0.80 times, a cut of 20%.
+      Formula: 25 x 100 / 125 = 20.
+      For a 20% price fall, the quantity must be 1/0.80 = 1.25 times, a rise of 25%. Formula: 20 x 100 / 80 = 25.
+  - problem: "A man spends 80% of his income. His income rises by 20% and his expenditure rises by 10%. By what percent do his savings change?"
+    solution_md: |
+      Take the income as 100. Expenditure is 80, savings 20.
+      New income = 120, new expenditure = 88, new savings = 32.
+      Change = (32 - 20) / 20 x 100 = 60%, an increase.
+      Savings is the small difference of two large numbers, so its percent change is far bigger than either 20% or 10%.
+traps:
+  - "Adding +20% and -20% to get zero change, when the second change acts on the changed value and the net is a 4% fall."
+  - "Applying a percent to the new value when it belongs to the old value, and the reverse in reverse-percent items where you must divide by the multiplier."
+  - "Treating 'A is 25% more than B' as 'B is 25% less than A', which ignores that the base moved from B to A and gives 20%."
+  - "Confusing percent points with percent: 50% to 60% is 10 points but a 20% relative rise."
+  - "Applying the winner's share to total votes cast without first removing invalid votes."
+  - "Computing the percent change in savings from the percent changes in income and spend, when savings must be recomputed as a difference."
+  - "Expanding a rectangle's area change as a + b and forgetting the ab/100 term."
+  - "Using the original price as the base for the cut in consumption, instead of inverting the new price multiplier."
+high_yield:
+  - "Successive percentage change and single equivalent discount."
+  - "Price rise and the matching cut in consumption to keep expenditure constant."
+  - "Area change when sides change by given percents."
+  - "Pass marks, election and population growth problems."
+  - "Savings change when income and expenditure both change."
+quiz_ids: [A-q_percent-003, A-q_percent-005, A-q_percent-006, A-q_percent-007, A-q_percent-008, A-q_percent-009, A-q_percent-010, A-q_percent-011, A-q_percent-012]

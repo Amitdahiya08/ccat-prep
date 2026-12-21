@@ -1,0 +1,153 @@
+id: r_seating
+title: Seating Arrangement & Puzzles
+section: A
+group: Reasoning
+summary: Seating and puzzle questions give a handful of clues about who sits where, who lives on which floor, or who does which job, and ask for the one arrangement that fits. This chapter teaches the left-and-right conventions, a slot-diagram method for rows, the clockwise method for circular tables, and the elimination grid for matching puzzles.
+est_minutes: 27
+concepts:
+- heading: "Why this topic matters and how C-CAT tests it"
+  body_md: |
+    Arrangement puzzles reward patience and a good diagram. In the reasoning part of Section A they commonly appear in three forms: people sitting in a row, people sitting around a circular table, and matching puzzles in which each of four or five people has a job, a colour or a city. A single set of clues can yield two or three questions, so a puzzle that you have drawn correctly pays off more than once, which makes it one of the better uses of a few minutes.
+
+    The puzzles are not hard in the sense of needing clever ideas; they are hard in the sense that a single misread clue ruins the picture. "To the left of" can mean immediately to the left or anywhere to the left. A person "facing the centre" has a left hand pointing the opposite way from one facing outward. "Between" may include or exclude the endpoints depending on how it is phrased. The candidates who do well are the ones who settle these conventions before looking at the clues and who place the definite information first.
+
+    After this chapter you should be able to set up a row, a circle or a matching grid from a list of clues, place people in a sensible order (fixed positions first, relative positions after), and finish with a check in which every clue is read against the final arrangement.
+- heading: "Conventions you must fix before you start"
+  body_md: |
+    Begin every puzzle by pinning down who is facing which way, since left and right belong to the person sitting, not to you looking at the page. If a row of people faces north, then each person's left is the west side, so on your sheet, with north at the top, the leftmost person in the row is the first one on your left as you read. If a second row faces south, then its left and right are reversed relative to the first. Many puzzles use two rows facing each other, and the whole difficulty is remembering that the two rows have opposite handedness.
+
+    The same attention is needed for circular tables. If every person faces the centre, then a person's left neighbour is the next one clockwise, and the right neighbour is the next one anticlockwise, when viewed from above. If instead everyone faces outwards, the words swap. In the classic mixed case, some face in and some face out, and then each clue must be translated person by person.
+
+    Language matters as much as direction. "Immediately to the left of X" means the adjacent place. "To the left of X" means somewhere in that direction, not necessarily adjacent. "Second to the right of X" means two places along, so one person sits between. "Exactly two persons sit between P and Q" means P and Q are three places apart. "Between" without a number means somewhere in the middle, possibly with others there too. Write these meanings at the top of your rough work once and never revisit them.
+- heading: "Rows: slots, fixed points and the elimination of options"
+  body_md: |
+    For a single row, start by drawing numbered slots, one for each person, with the direction marked. Then place anything that is definite before anything that is relative. A clue like "Ravi sits in the middle" or "Tarun is at the left end" fixes someone at once. Clues like "Uma is immediately to the right of Tarun" glue two people together into a block, and a block moves as one object, which is much easier to place than two separate people. Clues of the form "Sita is somewhere to the left of Ravi" give an order but not positions, so write them as `Sita ... Ravi` and use them to prune options later.
+
+    Here is a complete example. Five friends Ravi, Sita, Tarun, Uma and Vikas sit in a row facing north. (1) Ravi sits in the middle. (2) Exactly one person sits between Ravi and Sita. (3) Sita sits somewhere to the left of Ravi. (4) Uma sits immediately to the right of Tarun. Who sits at the right end?
+
+    Number the slots 1 to 5 from the left. By clue 1 Ravi is in slot 3. By clue 2 Sita is two places away, so slot 1 or slot 5, and by clue 3 Sita is to Ravi's left, so slot 1. The remaining slots are 2, 4 and 5 for Tarun, Uma and Vikas. Clue 4 glues Tarun and Uma into the block `Tarun Uma`, which needs two adjacent slots, and only slots 4 and 5 are adjacent. So Tarun is in 4, Uma in 5, and Vikas in 2. The arrangement is Sita, Vikas, Ravi, Tarun, Uma, and the person at the right end is **Uma**.
+
+    Observe the order of work: the fixed point first, then the clue with the fewest possibilities, then the block, then whatever remains. When a clue gives two possibilities, do not guess; either test both quickly or leave the clue and come back to it after other clues have cut the options.
+- heading: "Circular tables: fix one person and count around"
+  body_md: |
+    In a circular arrangement there is no first seat, so the first job is to create one. Pick a person who appears in the most clues, or who has a definite relationship such as "opposite", and place that person at the top of the circle. All other positions are then described relative to this person. This does not lose any generality, because rotating the whole table does not change who sits next to whom.
+
+    For a table of n people, the person opposite someone sits n/2 places away, so opposite exists only for even n. Two people are neighbours if they are one place apart in either direction. "Second to the right" means two places along in the right direction, and when everyone faces the centre, right is anticlockwise.
+
+    Take an example. Six persons Anil, Beena, Chitra, Dhruv, Esha and Farhan sit around a circular table facing the centre. (1) Anil sits opposite Dhruv. (2) Esha sits immediately to the left of Beena. (3) Chitra sits second to the right of Dhruv. Who sits immediately to the right of Anil?
+
+    Number the places 0 to 5 going clockwise, with Anil at 0. By clue 1 Dhruv is at 3. Facing the centre, right is anticlockwise, so second to the right of Dhruv is two places anticlockwise: 2, then 1. So Chitra is at 1. The free places are 2, 4 and 5 for Beena, Esha and Farhan. Esha is immediately left of Beena, and left is clockwise, so Esha sits one place clockwise from Beena: the only consecutive pair among 2, 4, 5 in that order is Beena at 4 and Esha at 5. Farhan takes 2. The circle, clockwise, reads Anil, Chitra, Farhan, Dhruv, Beena, Esha. Anil's right is the next place anticlockwise, which is place 5, so the answer is **Esha**.
+
+    ```
+                 Anil (0)
+          Esha (5)       Chitra (1)
+
+          Beena (4)      Farhan (2)
+                 Dhruv (3)
+    ```
+- heading: "Two rows facing each other, and other variations"
+  body_md: |
+    A common variation puts two rows of people opposite each other, with row 1 facing south and row 2 facing north, so that each person in one row faces exactly one person in the other. Here the left-right conventions are different for each row, and the clue "P faces Q" connects slot k in one row to slot k in the other when the rows are lined up. The way to handle it is to draw the two rows one above the other with a direction arrow at the left, and to keep a separate left-right note for each row.
+
+    Another variation puts people at the corners or the sides of a square or rectangle. For a square with a person at each corner and each side's midpoint, the people at the corners face inward and those at the midpoints face outward, or the reverse. The strategy is identical: pin the directions, create fixed points, and place the definite clues first.
+
+    Questions that give each person a floor in a building, a day of the week for a visit, or a rank in a line can be treated as rows. A five-storey building is a vertical row with slots numbered from the ground floor, and "immediately above" means one slot up. A week from Monday to Friday is a horizontal row of five days, and "immediately after" means one slot to the right. This is not a new type of puzzle, only the same puzzle with different labels.
+- heading: "A row puzzle on floors"
+  body_md: |
+    Take five colleagues Dev, Esha, Fatima, Gopal and Hema, each living on a different floor of a five-storey building, with the ground floor counted as the first. (1) Gopal lives on the floor immediately above Hema. (2) Exactly two floors lie between the floors of Dev and Esha. (3) Dev lives higher than Esha. (4) Fatima does not live on the top floor. (5) Hema does not live on the ground floor. Who lives on the ground floor?
+
+    Begin with the pair that has the fewest placements. Exactly two floors between Dev and Esha means the floors differ by 3, and with Dev above Esha the options are Dev on 4 and Esha on 1, or Dev on 5 and Esha on 2. Test the first: then floors 2, 3 and 5 remain for Fatima, Gopal and Hema. Gopal is immediately above Hema, so they take 2 and 3 as Hema 2 and Gopal 3, leaving Fatima on 5, the top floor, which clue 4 forbids. So that option fails. The second option, Dev on 5 and Esha on 2, leaves floors 1, 3 and 4. Gopal above Hema needs consecutive floors, so Hema 3 and Gopal 4, leaving Fatima on floor 1. Clue 5 holds, since Hema is on 3. The arrangement from the ground floor up is Fatima, Esha, Hema, Gopal, Dev, and **Fatima** lives on the ground floor.
+
+    The lesson is the habit of testing a small number of cases explicitly and killing a case at the first clue it breaks. Two or three cases are quicker to test than to think around.
+- heading: "Matching puzzles: the elimination grid"
+  body_md: |
+    In a matching puzzle each person has several attributes, such as a job and a city, and each attribute value belongs to exactly one person. Do not try to hold this in your head. Draw a grid with the people as columns and the jobs and cities as rows, and for every clue put a tick where a link is certain and a cross where it is impossible. Every tick in a row crosses out the rest of that row and the rest of that column; every row or column with a single remaining possibility becomes a tick.
+
+    Consider three people Meera, Naveen and Omar, who are a doctor, a pilot and a chef in some order, and who live in Goa, Pune and Agra in some order. (1) The pilot lives in Goa. (2) Meera is not the chef. (3) Meera does not live in Goa. (4) Omar is not the doctor. (5) Omar does not live in Agra. (6) Naveen is not the chef. Who is the chef, and where does each person live?
+
+    The chef is not Meera and not Naveen, so the chef is Omar. Omar is also not the doctor, which agrees. Meera and Naveen are the doctor and pilot. The pilot lives in Goa and Meera does not live in Goa, so Meera is not the pilot: Meera is the doctor and Naveen is the pilot. Naveen lives in Goa. Omar does not live in Agra, so Omar lives in Pune and Meera lives in Agra. The final table: Meera, doctor, Agra; Naveen, pilot, Goa; Omar, chef, Pune.
+
+    Notice how the process worked: a statement of the form "X is not Y" is useful only when the other possibilities have already been cut down, and often the strongest first step is to look for a role that only one person can fill. Whenever you find such a person, fill the cell and cross out the row and column at once.
+- heading: "Checking, and how to attack each pattern in under two minutes"
+  body_md: |
+    Every arrangement puzzle ends with a check, and the check is cheap. Read each clue against your final arrangement, one at a time, and tick it. If a clue fails, you have made an error; find it by going back to the first clue that you used with two options and trying the other. If every clue passes, the arrangement is correct, even if the puzzle had other clues you did not need.
+
+    Timing is the real problem, because a set of eight clues with three questions can seem to need ten minutes. The working target is two to three minutes for the full set. Achieve this by reading all the clues once before drawing, because some clues, such as "Ravi sits in the middle", are far more useful than others and should be placed first. Then place definite clues, then glued blocks, then ordered pairs, then negative clues such as "X is not next to Y", which serve mainly to choose between cases.
+
+    If a puzzle seems to be giving too many cases, do not give up: choose the person with the fewest options, place them in one possible position, and carry the case through. If it contradicts a clue, cross that case out for good; if it survives, you have your answer. And because a question on an unfinished puzzle can sometimes be answered from the partial diagram, glance at what is asked before deciding that you must complete everything.
+- heading: "If you remember only five things"
+  body_md: |
+    First, fix directions and meanings before reading clues: left and right belong to the sitter, "immediately" means adjacent, "second to the right" means one person in between, and facing the centre makes left clockwise. Second, place definite clues first, then glue blocks, then ordered pairs, then negatives. Third, on a circle, fix one person at the top and number the places clockwise. Fourth, for matching puzzles, use a grid with ticks and crosses and look for roles that only one person can fill. Fifth, finish by reading every clue against the final arrangement.
+formulas:
+- name: Circular arrangements
+  formula: (n - 1)! ways to seat n people around a table
+  note: Rotations are the same arrangement, so one person's place is fixed.
+- name: Opposite on a circle
+  formula: n / 2 places apart (even n only)
+  note: In a table of 8, the opposite person is 4 places away.
+- name: Persons between two seats
+  formula: "positions differ by (persons between) + 1"
+  note: Exactly 2 persons between means 3 places apart.
+- name: Facing the centre
+  formula: "left = clockwise, right = anticlockwise"
+  note: Reverse both when everyone faces outwards.
+- name: Row facing north
+  formula: "left = west side of the page, the left end of the row"
+  note: A row facing south has left and right swapped relative to your page.
+shortcuts:
+- Read all the clues once and mark the strongest ones, such as a fixed seat or an opposite pair, before placing anyone.
+- Glue "immediately left of" pairs into a single block and place the block as one object.
+- On a circle, number places clockwise from the fixed person and convert every clue to a number.
+- In matching puzzles, a "not" clue is best used after the positive clues have narrowed the options.
+- If two cases are open, test both at once and kill each at the first clue it breaks.
+worked_examples:
+- problem: Five friends Ravi, Sita, Tarun, Uma and Vikas sit in a row facing north. Ravi sits in the middle. Exactly one person sits between Ravi and Sita. Sita sits somewhere to the left of Ravi. Uma sits immediately to the right of Tarun. Who sits at the right end?
+  solution_md: |
+    Ravi is in slot 3. With exactly one person between Ravi and Sita, Sita is in slot 1 or 5, and since Sita is to the left of Ravi she is in slot 1.
+
+    Slots 2, 4 and 5 remain. The block `Tarun Uma` needs two adjacent slots, which are only 4 and 5, so Tarun is in slot 4 and Uma in slot 5, leaving Vikas in slot 2. The row is Sita, Vikas, Ravi, Tarun, Uma, and the person at the right end is **Uma**.
+- problem: Six persons Anil, Beena, Chitra, Dhruv, Esha and Farhan sit around a circular table facing the centre. Anil sits opposite Dhruv. Esha sits immediately to the left of Beena. Chitra sits second to the right of Dhruv. Who sits immediately to the right of Anil?
+  solution_md: |
+    Put Anil at place 0 and number clockwise. Dhruv, opposite, is at place 3. Right is anticlockwise when facing the centre, so second to the right of Dhruv is place 1, and Chitra sits there.
+
+    Places 2, 4 and 5 remain. Esha is immediately to the left of Beena, so Esha is the next place clockwise from Beena, which can only be Beena at 4 and Esha at 5. Farhan is at 2. Anil's right neighbour is place 5, which is **Esha**.
+- problem: Five colleagues Dev, Esha, Fatima, Gopal and Hema live on different floors of a five-storey building (ground floor is the first). Gopal lives immediately above Hema. Exactly two floors lie between Dev and Esha, and Dev lives higher. Fatima does not live on the top floor. Hema does not live on the ground floor. Who lives on the ground floor?
+  solution_md: |
+    Dev and Esha differ by 3 floors with Dev higher, so (Dev 4, Esha 1) or (Dev 5, Esha 2). In the first case the remaining floors are 2, 3 and 5; Gopal over Hema forces Hema 2 and Gopal 3, so Fatima is on the top floor, which is forbidden.
+
+    So Dev is on 5 and Esha on 2. Floors 1, 3 and 4 remain, Gopal over Hema forces Hema 3 and Gopal 4, and Fatima is on floor 1. The answer is **Fatima**.
+- problem: Meera, Naveen and Omar are a doctor, a pilot and a chef in some order, and live in Goa, Pune and Agra in some order. The pilot lives in Goa. Meera is not the chef and does not live in Goa. Omar is not the doctor and does not live in Agra. Naveen is not the chef. In which city does the chef live?
+  solution_md: |
+    The chef is not Meera and not Naveen, so the chef is Omar. Meera and Naveen are therefore the doctor and the pilot.
+
+    The pilot lives in Goa, and Meera does not live in Goa, so Meera is the doctor and Naveen the pilot, living in Goa. Omar does not live in Agra, so Omar lives in **Pune** and Meera lives in Agra.
+- problem: Eight people sit around a circular table facing the centre. How many people sit between a person and the one directly opposite, along the shorter way round, and how many people are between them along the other way?
+  solution_md: |
+    In a table of 8, the person opposite is 8 / 2 = 4 places away in either direction. Moving 4 places, you pass 3 people in between on one side and 3 on the other.
+
+    The answer is **3 on each side**. In general, with n people at the table the opposite person has (n / 2) - 1 people on each side.
+traps:
+- Reading "to the left of" as "immediately to the left of", which discards the freedom the clue leaves and leads to false deductions.
+- Forgetting that a person facing the centre has left and right reversed compared with a person facing outwards, which swaps a whole set of answers.
+- Counting "exactly two persons between" as two places apart, when the two people are actually three places apart.
+- Placing the first person at a random spot on a circle and then treating that choice as a fact, rather than as a convention that fixes the rotation.
+- In a two-row puzzle, using the same left and right for both rows, when the rows face opposite ways.
+- Putting a tick in a matching grid from a clue that only said "not", or crossing out an option without noting the clue that justified it.
+- Answering without checking, so that a single misplaced person costs the mark on every question in the set.
+- Spending four minutes on a set with eight clues when the first fixed clue and one test of two cases would have settled it.
+high_yield:
+- Row of five to seven persons with "immediately", "between" and "somewhere to the left" clues.
+- Circular table of six to eight persons facing the centre, with "second to the right" and "opposite" clues.
+- Floors, days or ranks puzzles that are rows in disguise.
+- Matching puzzles with three or four people and two or three attributes.
+quiz_ids:
+- A-r_seating-001
+- A-r_seating-002
+- A-r_seating-003
+- A-r_seating-006
+- A-r_seating-007
+- A-r_seating-011
+- A-r_seating-012
+- A-r_seating-017
+- A-r_seating-018
+- A-r_seating-020

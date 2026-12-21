@@ -1,0 +1,14 @@
+[project]
+name = "ccat-prep"
+version = "0.1.0"
+description = "CCAT Prep: a local C-CAT preparation platform with topic notes, quizzes and timed mock exams."
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.32",
+    "pyyaml>=6.0",
+    "httpx>=0.28",
+]
+
+[tool.uv]
+package = false

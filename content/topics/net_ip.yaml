@@ -1,0 +1,167 @@
+id: net_ip
+title: IP Addressing & Subnetting
+section: B
+group: Networking
+summary: "IPv4 address classes, masks and CIDR, a reliable five-step method for finding network, broadcast and host range, variable-length subnetting, fragmentation arithmetic, IPv6 basics, and the helper protocols ARP, ICMP, NAT and DHCP. Every calculation is worked out and checked."
+est_minutes: 58
+concepts:
+  - heading: "Why this chapter matters and how C-CAT tests it"
+    body_md: |
+      If the layered models are the vocabulary of networking, IP addressing is its arithmetic. Subnetting questions are the most reliably repeated calculation in the networking part of C-CAT-style papers, and they are also among the most mechanical: once you have a method, every question is a matter of a minute's work. Alongside the calculations there are short fact questions about address classes, private and special ranges, IPv6 notation, and what ARP, ICMP, NAT and DHCP do.
+
+      After this chapter you should be able to identify the class of an address from its first octet, convert a prefix length such as /21 into a mask and back, find the network address, broadcast address and usable host range of any address in under a minute, split a network into a required number of subnets or hosts, work out the fragments of a datagram that is too big for a link, compress an IPv6 address correctly, and match each helper protocol to its job. The chapter builds the binary picture first, because the shortcut method is only a tidy way of doing binary arithmetic and you will not forget it if you know why it works.
+
+  - heading: "An IPv4 address is 32 bits split into network and host"
+    body_md: |
+      An **IPv4 address** is a 32-bit number, written as four **octets** (8-bit groups) in decimal, separated by dots, such as 192.168.5.130. Each octet runs from 0 to 255. Like a postal address, it has two parts: a **network part** that identifies the network (the street) and a **host part** that identifies one machine on that network (the house number). Routers look only at the network part to decide where to send a packet; once the packet arrives at the right network, the host part picks the machine. The question "where is the dividing line?" is answered by the **subnet mask**: a 32-bit number with ones over the network part and zeros over the host part. The mask 255.255.255.0 is 24 ones followed by 8 zeros, and the same mask is written in **prefix (CIDR) notation** as /24.
+
+      Two special addresses exist inside every network. The all-zeros host part is the **network address**, naming the network itself, and the all-ones host part is the **broadcast address**, meaning every host on that network. Neither may be given to an ordinary host, which is why the number of **usable hosts** in a network with h host bits is 2^h - 2. A /24 has 8 host bits, so 254 usable hosts; a /26 has 6 host bits, so 62; a /30 has 2, so 2, the standard size for a point-to-point link.
+
+  - heading: "Classful addressing and special ranges"
+    body_md: |
+      The original design fixed the dividing line by the first few bits of the address, giving five **classes**. Class A addresses start with bit 0, so the first octet runs 0 to 127, and the default mask is 255.0.0.0 (/8). Class B start with 10, so the first octet is 128 to 191, with 255.255.0.0 (/16). Class C start with 110, giving 192 to 223, with 255.255.255.0 (/24). Class D starts with 1110, giving 224 to 239, and is reserved for **multicast** (sending to a group). Class E, 240 to 255, is reserved for experiments.
+
+      | Class | First octet | Default mask | Networks x hosts |
+      |---|---|---|---|
+      | A | 1-126 (127 reserved) | 255.0.0.0 (/8) | 126 x 16,777,214 |
+      | B | 128-191 | 255.255.0.0 (/16) | 16,384 x 65,534 |
+      | C | 192-223 | 255.255.255.0 (/24) | 2,097,152 x 254 |
+      | D | 224-239 | none | multicast |
+      | E | 240-255 | none | reserved |
+
+      Classification needs nothing but the first octet: 172.20.5.9 is class B, 230.1.2.3 is class D, 10.0.0.1 is class A. Several ranges have special meaning. **127.0.0.0/8** is the **loopback** range: 127.0.0.1 sends packets to the machine itself and is used to test the local protocol stack. **169.254.0.0/16** is **link-local** (automatic private addressing), which a host gives itself when no DHCP server answers. **0.0.0.0** means "this host" or "unknown", and **255.255.255.255** is the limited broadcast. The **private** ranges, never routed on the public Internet, are 10.0.0.0/8, 172.16.0.0/12 (that is 172.16.0.0 to 172.31.255.255) and 192.168.0.0/16. A popular trap is believing 172.32.x.x is private: the block stops at 172.31.255.255.
+
+      Classes waste addresses, because a company needing 300 hosts would receive a class B with 65,534. Modern networks therefore use **CIDR (classless inter-domain routing)**, in which the prefix length can be anything from 0 to 32 and the class is ignored when forwarding. Exam questions still ask for the class and default mask, but the calculations are classless.
+
+  - heading: "Masks, prefixes and the block-size method"
+    body_md: |
+      A mask is a string of ones then zeros, so within one octet only a few values are possible. The values are 128, 192, 224, 240, 248, 252, 254 and 255, which correspond to 1, 2, 3, 4, 5, 6, 7 and 8 leading ones in that octet. That gives the useful table of prefix to mask: /25 = 255.255.255.128, /26 = ...192, /27 = ...224, /28 = ...240, /29 = ...248, /30 = ...252. For prefixes beyond 24, the interesting octet is the fourth; for /16 to /23 it is the third (/21 is 255.255.248.0, /20 is 255.255.240.0, /22 is 255.255.252.0); for /8 to /15 it is the second (/12 is 255.240.0.0).
+
+      The **block size** method is the shortcut. In the interesting octet (the only one where the mask is neither 0 nor 255), the block size is **256 minus the mask value**. The subnets in that octet start at multiples of the block size. A mask value of 192 gives blocks of 64: 0, 64, 128, 192. A value of 224 gives blocks of 32. A value of 248 gives blocks of 8, and a value of 240 gives blocks of 16. The reason it works is simple: the mask octet 192 has 6 host bits in that octet, so the network boundaries fall every 2^6 = 64 values.
+
+      The five steps are as follows. First, find the interesting octet from the prefix. Second, compute the block size, 256 - mask octet. Third, the **network address** has the same earlier octets as the given address, the interesting octet is the largest multiple of the block size not exceeding the address's octet, and all later octets are 0. Fourth, the **broadcast address** is the next network minus one, which means the interesting octet is network + block size - 1 and the later octets are 255. Fifth, the **usable range** runs from network + 1 to broadcast - 1, and the count of usable hosts is 2^(32 - prefix) - 2.
+
+  - heading: "Worked subnetting examples"
+    body_md: |
+      **Example 1: 192.168.5.130/26.** The prefix 26 means the mask is 255.255.255.192; the interesting octet is the fourth, with block size 256 - 192 = 64. The multiples of 64 are 0, 64, 128 and 192, and 130 lies in the block starting at 128. So the network is 192.168.5.128, the broadcast is 192.168.5.191 (next network 192 minus 1), and the usable hosts run from 192.168.5.129 to 192.168.5.190, which is 62 hosts.
+
+      **Example 2: 200.10.20.77/27.** Mask 224, block size 32, multiples 0, 32, 64, 96. 77 falls in the block starting at 64, so the network is 200.10.20.64, the broadcast is 200.10.20.95, and the hosts are .65 to .94, giving 30.
+
+      **Example 3: 172.16.37.200/21.** Now the interesting octet is the third, because a /21 mask is 255.255.248.0. The block size is 256 - 248 = 8, and 37 lies in the block starting at 32 (32 to 39). The network is 172.16.32.0. The broadcast is the next network minus one: third octet 39, and since the host bits run into the fourth octet, that octet is 255, so 172.16.39.255. Hosts run from 172.16.32.1 to 172.16.39.254, which is 2^11 - 2 = 2046. Note that the fourth octet of the given address (200) is irrelevant in this case.
+
+      **Example 4: 10.45.130.9/12.** The mask is 255.240.0.0, the interesting octet is the second, block size 16; 45 lies in 32 to 47. Network 10.32.0.0, broadcast 10.47.255.255, usable hosts 2^20 - 2 = 1,048,574. All four results were checked with a program, so you can use them to test yourself on the method.
+
+  - heading: "Subnetting a network: given subnets or given hosts"
+    body_md: |
+      To split a network into subnets, you **borrow bits** from the host part and turn them into network bits. Borrowing b bits creates 2^b subnets, and each subnet has 2^(host bits left) - 2 usable hosts. To get at least 6 subnets from 192.168.10.0/24, you need 2^b >= 6, so b = 3, the new prefix is /27, the mask is 255.255.255.224, there are 8 subnets (0, 32, 64, 96, ... 224) and each has 30 usable hosts. Going the other way, if each subnet must hold N hosts, choose the smallest h with 2^h >= N + 2 (the extra 2 are the network and broadcast addresses), and the prefix is 32 - h. For 50 hosts, 2^6 = 64 >= 52 so h = 6 and the prefix is /26; for 100 hosts, h = 7 and /25; for 20 hosts, h = 5 and /27 (32 >= 22).
+
+      Real networks need subnets of different sizes, which is **variable-length subnet masking (VLSM)**. The rule is to allocate the largest subnet first, so that each block starts on its natural boundary, and then the next largest from the address immediately following. Take 192.168.1.0/24 and the requirements 100, 50, 20 and 10 hosts. The 100-host subnet needs /25 and takes 192.168.1.0/25 (broadcast .127). The 50-host subnet needs /26 and takes 192.168.1.128/26 (broadcast .191). The 20-host subnet needs /27 and takes 192.168.1.192/27 (broadcast .223). The 10-host subnet needs /28 (14 hosts) and takes 192.168.1.224/28 (broadcast .239). The unused remainder is 192.168.1.240 to .255. If you had started with the small subnets, the larger ones would not fall on a valid boundary.
+
+      The reverse operation, **supernetting** or route aggregation, combines contiguous networks into one shorter prefix. The four class C networks 192.168.0.0/24 through 192.168.3.0/24 aggregate to 192.168.0.0/22, because four blocks need 2 bits, 24 - 2 = 22. Aggregation works only when the number of networks is a power of two and the first network begins on a proper boundary for the larger block.
+
+  - heading: "The IPv4 header and fragmentation"
+    body_md: |
+      An IPv4 datagram has a header of at least 20 bytes. Important fields are: the **total length**, the **TTL** (time to live, decremented by every router, so that a looping packet eventually dies), the **protocol** field (6 for TCP, 17 for UDP, 1 for ICMP), the header checksum, the source and destination addresses and, for fragmentation, the **identification**, the **flags** and the **fragment offset**. When TTL reaches 0, the router discards the packet and sends an **ICMP Time Exceeded** message; this is exactly how **traceroute** discovers the path, by sending packets with rising TTL.
+
+      Every link has a maximum frame payload called the **MTU** (1500 bytes for Ethernet). If a datagram larger than the MTU needs to cross it, a router **fragments** it, splitting the data part into pieces that each get a copy of the header. The rules are these. The data in each fragment except the last must be a **multiple of 8 bytes**, because the offset field counts in units of 8 bytes. The **fragment offset** is the position of the fragment's first data byte divided by 8. The **MF (more fragments)** flag is 1 on all fragments except the last. Fragments are reassembled only at the destination.
+
+      Take a 4000-byte datagram with a 20-byte header crossing MTU 1500. The data are 3980 bytes. Each fragment can carry at most 1500 - 20 = 1480 data bytes, and 1480 is a multiple of 8 (1480 / 8 = 185), so it works directly. Fragment 1 carries 1480 bytes at offset 0, with MF = 1; fragment 2 carries 1480 bytes at offset 1480 / 8 = 185, with MF = 1; fragment 3 carries the remaining 3980 - 2960 = 1020 bytes at offset 2960 / 8 = 370, with MF = 0. A different link shows the rounding: with MTU 800 and 2400 bytes of data, 800 - 20 = 780 is not a multiple of 8, so each fragment carries 776 bytes (97 x 8); the fragments have offsets 0, 97, 194 and 291, with lengths 776, 776, 776 and 72, and the last has MF = 0. Forgetting to round the 780 down to 776 is the most common error.
+
+  - heading: "IPv6"
+    body_md: |
+      IPv4 has only about 4.3 billion addresses and they have run out, which is the main motivation for **IPv6**. An IPv6 address has **128 bits**, written as eight groups of four hexadecimal digits separated by colons, for example 2001:0db8:0000:0000:0008:0000:0000:0001. Two rules shorten it. You may drop leading zeros in each group, and you may replace one run of consecutive all-zero groups with a double colon **::**. The double colon may appear only once, otherwise the address would be ambiguous, and when there are several runs you compress the longest (the first one if they tie). The example becomes 2001:db8::8:0:0:1. The address 2001:db8:0:0:1:0:0:1 has two equal runs, so the first is compressed to give 2001:db8::1:0:0:1. The loopback address is ::1 and link-local addresses begin with fe80::.
+
+      Other differences from IPv4 are frequently asked. IPv6 has a fixed 40-byte base header (simpler for routers), no header checksum, no fragmentation by routers (only the source fragments), and **no broadcast**; its place is taken by multicast and **anycast** (delivery to the nearest of a group). Addresses can be configured automatically (stateless autoconfiguration), and IPsec support is built into the design. Transition mechanisms such as dual stack and tunnelling let the two protocols coexist.
+
+  - heading: "Helper protocols: ARP, ICMP, NAT, DHCP"
+    body_md: |
+      A packet needs both a logical IP address and a physical MAC address on the final link. **ARP (Address Resolution Protocol)** maps a known IP address to a MAC address on the local network: the host broadcasts "who has IP x?" and the owner replies with its MAC address. The result is cached. Its reverse mapping was RARP.
+
+      **ICMP (Internet Control Message Protocol)** carries error and diagnostic messages that IP itself cannot: destination unreachable, time exceeded, redirect, and the echo request and echo reply pair on which **ping** is built. It is a network-layer protocol carried inside IP datagrams.
+
+      **NAT (Network Address Translation)** lets many hosts with private addresses share one or a few public addresses. A NAT router rewrites the source address (and usually the port, in the form called PAT or masquerading) on outgoing packets and keeps a table to rewrite the replies; it conserves public addresses, and as a side effect hides the internal hosts from direct inbound connections. **DHCP (Dynamic Host Configuration Protocol)** hands out an IP address, mask, default gateway and DNS server to a host automatically, on a lease. The exchange has four messages in a fixed order: **Discover** (client broadcasts), **Offer** (server proposes an address), **Request** (client accepts), **Acknowledge** (server confirms); the memory aid is DORA. If no DHCP server responds, the host may assign itself a link-local address in 169.254.0.0/16. DNS, which turns names into IP addresses, is an application-layer service.
+
+  - heading: "Exam patterns and how to attack each in under a minute"
+    body_md: |
+      **Class and default mask:** look at the first octet only. **Private or special range:** memorise 10/8, 172.16/12 (up to 172.31), 192.168/16, 127/8 loopback, 169.254/16 link-local. **Network, broadcast and hosts:** apply the five steps, and write the block size at the top of your rough work before you do anything else. **Number of subnets or hosts:** 2^b subnets for b borrowed bits and 2^h - 2 hosts; for a required number of hosts N choose h with 2^h >= N + 2.
+
+      **Fragmentation:** subtract the header from the MTU, round down to a multiple of 8, compute offsets as byte offsets divided by 8, and give MF = 0 only on the last fragment. A frequent question asks for the offset of the last fragment, so it is worth practising the 3980-byte case until it is automatic. **IPv6:** 128 bits, eight groups, one `::` only, no broadcast. **Protocols:** ARP IP to MAC, ICMP errors and ping, NAT private to public, DHCP DORA. When a question mentions TTL reaching zero, the router discards the packet and sends ICMP Time Exceeded.
+
+      A time-saving trick: for hosts per subnet remember the sequence /30 = 2, /29 = 6, /28 = 14, /27 = 30, /26 = 62, /25 = 126, /24 = 254; each step doubles and adds 2.
+
+  - heading: "If you remember only five things"
+    body_md: |
+      First, an IPv4 address is 32 bits split by the mask into network and host, and the usable hosts number 2^(32 - prefix) - 2 because the network and broadcast addresses are reserved. Second, classes come from the first octet (A 1 to 126, B 128 to 191, C 192 to 223, D multicast, E reserved), with private ranges 10/8, 172.16/12 and 192.168/16, loopback 127/8 and link-local 169.254/16. Third, the block size is 256 minus the mask octet, the network address is the largest multiple of it not above the host's octet, and the broadcast is the next network minus one. Fourth, borrowing b bits gives 2^b subnets, VLSM allocates the largest subnet first, and fragments carry multiples of 8 data bytes with offsets counted in units of 8 and MF = 0 only on the last. Fifth, IPv6 has 128 bits, no broadcast and one allowed `::`, and ARP maps IP to MAC, ICMP reports errors and drives ping, NAT shares public addresses, and DHCP works as Discover, Offer, Request, Acknowledge.
+formulas:
+  - name: Usable hosts
+    formula: 2^(32-n) - 2
+    note: n is the prefix length; the minus 2 removes network and broadcast.
+  - name: Subnets from borrowed bits
+    formula: 2^b
+    note: b bits borrowed from the host part.
+  - name: Block size
+    formula: 256 - mask octet
+    note: Works in the octet where the mask changes.
+  - name: Fragment offset
+    formula: byte offset / 8
+    note: The offset field counts 8-byte units.
+  - name: Data per fragment
+    formula: floor((MTU - header) / 8) x 8
+    note: Every fragment except the last carries this many bytes.
+  - name: Host bits for N hosts
+    formula: smallest h with 2^h >= N + 2
+    note: Prefix = 32 - h.
+shortcuts:
+  - "Mask octets 128, 192, 224, 240, 248, 252 mean block sizes 128, 64, 32, 16, 8, 4."
+  - "/27 = 30 hosts, /26 = 62, /25 = 126, /28 = 14, /29 = 6, /30 = 2."
+  - "For N hosts pick the smallest h with 2^h >= N + 2, then prefix = 32 - h."
+  - "In VLSM, allocate the largest subnet first so each block starts on its boundary."
+  - "Aggregating 2^k contiguous aligned networks shortens the prefix by k bits."
+worked_examples:
+  - problem: "Find the network address, broadcast address and host range of 192.168.5.130/26."
+    solution_md: |
+      The mask octet is 192 and the block size is 64. 130 lies in the block starting at 128, so the network is **192.168.5.128**, the broadcast is **192.168.5.191**, and the hosts run from 192.168.5.129 to 192.168.5.190, which is **62** hosts.
+  - problem: "Find the network, broadcast and number of usable hosts of 172.16.37.200/21."
+    solution_md: |
+      The mask is 255.255.248.0, so the interesting octet is the third with block size 8. 37 lies in 32 to 39. The network is **172.16.32.0** and the broadcast is **172.16.39.255**. Host bits = 11, so usable hosts = 2^11 - 2 = **2046**.
+  - problem: "Split 192.168.10.0/24 into at least 6 subnets. What mask results, and how many hosts does each subnet hold?"
+    solution_md: |
+      2^b >= 6 gives b = 3, so the prefix is /27 and the mask is **255.255.255.224**. That gives 8 subnets of 32 addresses each, so **30** usable hosts per subnet.
+  - problem: "Allocate subnets for 100, 50, 20 and 10 hosts from 192.168.1.0/24 using VLSM."
+    solution_md: |
+      Largest first: 100 hosts need /25, so 192.168.1.0/25 (.0 to .127). 50 hosts need /26, so 192.168.1.128/26 (.128 to .191). 20 hosts need /27, so 192.168.1.192/27 (.192 to .223). 10 hosts need /28, so 192.168.1.224/28 (.224 to .239).
+  - problem: "A 4000-byte datagram with a 20-byte header crosses a link with MTU 1500. List the fragments."
+    solution_md: |
+      Data = 3980 bytes. Each fragment carries up to 1480 bytes (a multiple of 8). Fragment 1: 1480 bytes, offset 0, MF = 1. Fragment 2: 1480 bytes, offset 185, MF = 1. Fragment 3: 1020 bytes, offset **370**, MF = 0.
+  - problem: "Compress 2001:0db8:0000:0000:0008:0000:0000:0001 as far as possible."
+    solution_md: |
+      Remove leading zeros: 2001:db8:0:0:8:0:0:1. Two zero runs of equal length exist (groups 3 to 4, and 6 to 7); the first is compressed, giving **2001:db8::8:0:0:1**. Using `::` twice would be invalid.
+traps:
+  - "Forgetting that the network and broadcast addresses are not usable hosts, which is the minus 2."
+  - "Treating 172.32.x.x as private; the private block ends at 172.31.255.255."
+  - "Writing the fragment offset in bytes instead of 8-byte units."
+  - "Not rounding the per-fragment data down to a multiple of 8, for example using 780 instead of 776."
+  - "Using more than one `::` in an IPv6 address."
+  - "Applying the block-size method in the wrong octet; for /21 the interesting octet is the third, not the fourth."
+  - "Thinking 127.0.0.1 is a class A address that can be assigned to a host; the whole 127/8 range is loopback."
+  - "Placing the smaller VLSM subnets first so the larger ones no longer start on a valid boundary."
+high_yield:
+  - "Network, broadcast and host count from IP and prefix."
+  - "Number of subnets and hosts when borrowing bits, and VLSM allocation."
+  - "Class of an address from the first octet and its default mask."
+  - "Private and special address ranges."
+  - "Fragment count, size and offset."
+  - "IPv6 compression, ARP, ICMP, NAT and DHCP roles."
+quiz_ids:
+  - B-net_ip-001
+  - B-net_ip-002
+  - B-net_ip-003
+  - B-net_ip-004
+  - B-net_ip-006
+  - B-net_ip-007
+  - B-net_ip-008
+  - B-net_ip-009
+  - B-net_ip-011
+  - B-net_ip-012
+  - B-net_ip-013
+  - B-net_ip-014

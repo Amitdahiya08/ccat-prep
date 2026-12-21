@@ -1,0 +1,952 @@
+[
+  {
+    "id": "A-eng_vocab-001",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word closest in meaning to the word in capitals: ABATE",
+    "options": [
+      "subside",
+      "intensify",
+      "conceal",
+      "postpone"
+    ],
+    "answer": 0,
+    "explanation": "To abate is to become less intense, e.g. a storm abates. 'Intensify' is the exact opposite, the usual wrong pick.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-002",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word closest in meaning to the word in capitals: CANDID",
+    "options": [
+      "cunning",
+      "frank",
+      "shy",
+      "bitter"
+    ],
+    "answer": 1,
+    "explanation": "Candid means open and honest in speech, so 'frank' matches. 'Cunning' suggests hidden motives, the reverse.",
+    "high_yield": true,
+    "tags": [
+      "synonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-003",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: METICULOUS",
+    "options": [
+      "careless",
+      "hurried",
+      "painstaking",
+      "indifferent"
+    ],
+    "answer": 2,
+    "explanation": "Meticulous means showing great attention to detail, which is what 'painstaking' means. The other three describe a lack of care.",
+    "high_yield": true,
+    "tags": [
+      "synonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-004",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: EPHEMERAL",
+    "options": [
+      "ancient",
+      "fragile",
+      "short-lived",
+      "spiritual"
+    ],
+    "answer": 2,
+    "explanation": "Ephemeral things last only a short time (like a mayfly). 'Fragile' means easily broken, not brief in duration.",
+    "high_yield": true,
+    "tags": [
+      "synonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-005",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: LUCID",
+    "options": [
+      "clear",
+      "obscure",
+      "lengthy",
+      "hidden"
+    ],
+    "answer": 0,
+    "explanation": "Lucid means easy to understand, i.e. clear. 'Obscure' is its antonym.",
+    "high_yield": true,
+    "tags": [
+      "synonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-006",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word closest in meaning to the word in capitals: PRUDENT",
+    "options": [
+      "reckless",
+      "generous",
+      "ignorant",
+      "cautious"
+    ],
+    "answer": 3,
+    "explanation": "A prudent person acts with care and good judgement; 'cautious' fits. 'Reckless' is the opposite.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-007",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word closest in meaning to the word in capitals: VERBOSE",
+    "options": [
+      "silent",
+      "wordy",
+      "hostile",
+      "vague"
+    ],
+    "answer": 1,
+    "explanation": "Verbose means using more words than needed. Vague means unclear, which is a different fault.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-008",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word closest in meaning to the word in capitals: BENEVOLENT",
+    "options": [
+      "kind",
+      "hostile",
+      "selfish",
+      "jealous"
+    ],
+    "answer": 0,
+    "explanation": "Bene- means good and -volent means wishing, so benevolent means well-meaning and kind.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-009",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word closest in meaning to the word in capitals: OBSOLETE",
+    "options": [
+      "valuable",
+      "outdated",
+      "fragile",
+      "abundant"
+    ],
+    "answer": 1,
+    "explanation": "Obsolete means no longer in use because something newer has replaced it, i.e. outdated.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-010",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: TACITURN",
+    "options": [
+      "talkative",
+      "furious",
+      "humorous",
+      "uncommunicative"
+    ],
+    "answer": 3,
+    "explanation": "A taciturn person says very little. 'Talkative' is the antonym and the tempting wrong pick.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-011",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: ALLEVIATE",
+    "options": [
+      "worsen",
+      "relieve",
+      "ignore",
+      "prolong"
+    ],
+    "answer": 1,
+    "explanation": "To alleviate pain or hardship is to make it less severe, i.e. relieve it.",
+    "high_yield": true,
+    "tags": [
+      "synonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-012",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: AMBIGUOUS",
+    "options": [
+      "unclear",
+      "obvious",
+      "certain",
+      "honest"
+    ],
+    "answer": 0,
+    "explanation": "An ambiguous statement can be read in more than one way, so it is unclear. 'Obvious' is the opposite.",
+    "high_yield": true,
+    "tags": [
+      "synonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-013",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: FRUGAL",
+    "options": [
+      "thrifty",
+      "lavish",
+      "hungry",
+      "careless"
+    ],
+    "answer": 0,
+    "explanation": "Frugal means careful about spending money; thrifty is its direct synonym. 'Lavish' is the antonym.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-014",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "hard",
+    "question": "Choose the word closest in meaning to the word in capitals: PERNICIOUS",
+    "options": [
+      "beneficial",
+      "trivial",
+      "harmful",
+      "hidden"
+    ],
+    "answer": 2,
+    "explanation": "Pernicious means causing serious, often gradual harm. 'Hidden' describes an effect some pernicious things have, but is not the meaning.",
+    "high_yield": true,
+    "tags": [
+      "synonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-015",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: OBSTINATE",
+    "options": [
+      "flexible",
+      "anxious",
+      "stubborn",
+      "obedient"
+    ],
+    "answer": 2,
+    "explanation": "Obstinate means refusing to change one's mind or course, which is being stubborn.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-016",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "hard",
+    "question": "Choose the word closest in meaning to the word in capitals: SAGACIOUS",
+    "options": [
+      "foolish",
+      "timid",
+      "wise",
+      "cruel"
+    ],
+    "answer": 2,
+    "explanation": "Sagacious describes a person with sound judgement and keen insight, i.e. wise.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-017",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "hard",
+    "question": "Choose the word closest in meaning to the word in capitals: INNOCUOUS",
+    "options": [
+      "harmless",
+      "noisy",
+      "guilty",
+      "precious"
+    ],
+    "answer": 0,
+    "explanation": "In- (not) + nocuus (harmful) gives innocuous: not harmful. It says nothing about guilt, so 'guilty' is a trap.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-018",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "hard",
+    "question": "Choose the word closest in meaning to the word in capitals: EXACERBATE",
+    "options": [
+      "aggravate",
+      "soothe",
+      "excuse",
+      "postpone"
+    ],
+    "answer": 0,
+    "explanation": "To exacerbate is to make a bad situation worse, which is to aggravate it. 'Soothe' is the antonym.",
+    "high_yield": true,
+    "tags": [
+      "synonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-019",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: MITIGATE",
+    "options": [
+      "justify",
+      "intensify",
+      "delay",
+      "lessen"
+    ],
+    "answer": 3,
+    "explanation": "Mitigate means to make less severe, as in mitigating risk. It is often confused with 'militate', which means to work against.",
+    "high_yield": true,
+    "tags": [
+      "synonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-020",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word opposite in meaning to the word in capitals: ANCIENT",
+    "options": [
+      "modern",
+      "old",
+      "historic",
+      "antique"
+    ],
+    "answer": 0,
+    "explanation": "Ancient means very old, so the opposite is modern. The other three are near-synonyms.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-021",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word opposite in meaning to the word in capitals: EXPAND",
+    "options": [
+      "enlarge",
+      "contract",
+      "extend",
+      "stretch"
+    ],
+    "answer": 1,
+    "explanation": "To expand is to grow bigger; to contract is to shrink. The other options are synonyms of expand.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-022",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word opposite in meaning to the word in capitals: GENEROUS",
+    "options": [
+      "liberal",
+      "charitable",
+      "noble",
+      "miserly"
+    ],
+    "answer": 3,
+    "explanation": "Generous means ready to give freely; miserly means unwilling to spend or give. The others are close synonyms.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-023",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: VICE",
+    "options": [
+      "virtue",
+      "crime",
+      "sin",
+      "habit"
+    ],
+    "answer": 0,
+    "explanation": "Vice is moral fault or wickedness; virtue is moral excellence. 'Sin' and 'crime' are related in meaning to vice.",
+    "high_yield": true,
+    "tags": [
+      "antonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-024",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: TRANSPARENT",
+    "options": [
+      "clear",
+      "visible",
+      "glassy",
+      "opaque"
+    ],
+    "answer": 3,
+    "explanation": "Transparent lets light pass through so objects are visible; opaque does not. Figuratively, transparent also means open, again opposed to opaque.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-025",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: ZENITH",
+    "options": [
+      "summit",
+      "peak",
+      "climax",
+      "nadir"
+    ],
+    "answer": 3,
+    "explanation": "Zenith is the highest point; nadir is the lowest point. Summit, peak and climax are all synonyms of zenith.",
+    "high_yield": true,
+    "tags": [
+      "antonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-026",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: HOSTILE",
+    "options": [
+      "aggressive",
+      "amicable",
+      "unfriendly",
+      "antagonistic"
+    ],
+    "answer": 1,
+    "explanation": "Hostile means unfriendly or opposed; amicable means friendly and peaceful.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-027",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word opposite in meaning to the word in capitals: CONCEAL",
+    "options": [
+      "hide",
+      "reveal",
+      "cover",
+      "bury"
+    ],
+    "answer": 1,
+    "explanation": "To conceal is to hide; to reveal is to show. The other options all mean the same as conceal.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-028",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: DILIGENT",
+    "options": [
+      "hardworking",
+      "careful",
+      "indolent",
+      "persistent"
+    ],
+    "answer": 2,
+    "explanation": "Diligent means showing steady effort; indolent means lazy and unwilling to work.",
+    "high_yield": true,
+    "tags": [
+      "antonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-029",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: ADEPT",
+    "options": [
+      "skilful",
+      "expert",
+      "clumsy",
+      "talented"
+    ],
+    "answer": 2,
+    "explanation": "Adept means highly skilled. 'Clumsy' (unskilled, awkward) is the opposite; the rest are synonyms.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-030",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word opposite in meaning to the word in capitals: SCARCE",
+    "options": [
+      "plentiful",
+      "rare",
+      "limited",
+      "insufficient"
+    ],
+    "answer": 0,
+    "explanation": "Scarce means in short supply; plentiful means available in large quantity.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-031",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "hard",
+    "question": "Choose the word opposite in meaning to the word in capitals: LOQUACIOUS",
+    "options": [
+      "talkative",
+      "chatty",
+      "reticent",
+      "outspoken"
+    ],
+    "answer": 2,
+    "explanation": "Loquacious means very talkative; reticent means reluctant to speak. The other three are synonyms of loquacious.",
+    "high_yield": true,
+    "tags": [
+      "antonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-032",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "hard",
+    "question": "Choose the word opposite in meaning to the word in capitals: ENMITY",
+    "options": [
+      "friendship",
+      "hatred",
+      "hostility",
+      "rivalry"
+    ],
+    "answer": 0,
+    "explanation": "Enmity is a state of deep-seated hatred between people; friendship is the opposite state.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-033",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: PROFOUND",
+    "options": [
+      "deep",
+      "intense",
+      "thorough",
+      "shallow"
+    ],
+    "answer": 3,
+    "explanation": "Profound means very deep, in thought or feeling. Shallow means lacking depth.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-034",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "hard",
+    "question": "Choose the word opposite in meaning to the word in capitals: FLAMBOYANT",
+    "options": [
+      "showy",
+      "colourful",
+      "subdued",
+      "extravagant"
+    ],
+    "answer": 2,
+    "explanation": "Flamboyant means attracting attention by bold, showy style; subdued means quiet and restrained.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-035",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "hard",
+    "question": "Choose the word opposite in meaning to the word in capitals: DEARTH",
+    "options": [
+      "scarcity",
+      "shortage",
+      "lack",
+      "abundance"
+    ],
+    "answer": 3,
+    "explanation": "Dearth is a scarcity or lack of something; abundance is a plentiful supply. The other options mean the same as dearth.",
+    "high_yield": true,
+    "tags": [
+      "antonym"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-036",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the option that best gives the meaning of the word in quotes as used in the sentence. The manager's 'terse' reply left no room for further discussion.",
+    "options": [
+      "long and detailed",
+      "brief and curt",
+      "warm and friendly",
+      "uncertain and nervous"
+    ],
+    "answer": 1,
+    "explanation": "A terse reply uses very few words and sounds abrupt, which is why it closes the discussion. A long detailed reply would invite more talk.",
+    "high_yield": false,
+    "tags": [
+      "context"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-037",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the option that best gives the meaning of the word in quotes as used in the sentence. The volunteers were 'lauded' for their courage during the flood.",
+    "options": [
+      "praised",
+      "blamed",
+      "ignored",
+      "questioned"
+    ],
+    "answer": 0,
+    "explanation": "Lauded means praised highly. The sentence is about courage being recognised, so a negative word cannot fit.",
+    "high_yield": false,
+    "tags": [
+      "context"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-038",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "hard",
+    "question": "Choose the option that best gives the meaning of the word in quotes as used in the sentence. The merger talks ended in 'acrimony', and the two firms stopped speaking.",
+    "options": [
+      "mutual respect",
+      "quiet relief",
+      "legal agreement",
+      "bitter ill feeling"
+    ],
+    "answer": 3,
+    "explanation": "Acrimony is sharp, bitter feeling. Firms that stop speaking after talks must have parted on bad terms, which rules out respect or relief.",
+    "high_yield": false,
+    "tags": [
+      "context"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-039",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the option that best gives the meaning of the word in quotes as used in the sentence. She replied with such 'alacrity' that the examiner was surprised.",
+    "options": [
+      "eager promptness",
+      "deep reluctance",
+      "careful doubt",
+      "sudden anger"
+    ],
+    "answer": 0,
+    "explanation": "Alacrity is cheerful readiness and speed. Surprise at a quick reply fits promptness, not reluctance.",
+    "high_yield": true,
+    "tags": [
+      "context"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-040",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "hard",
+    "question": "Choose the option that best gives the meaning of the word in quotes as used in the sentence. The speaker's 'prolix' discourse made the audience restless.",
+    "options": [
+      "emotional",
+      "long-winded",
+      "poetic",
+      "well organised"
+    ],
+    "answer": 1,
+    "explanation": "Prolix means using too many words, tediously. A restless audience tells you the talk dragged on.",
+    "high_yield": false,
+    "tags": [
+      "context"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-041",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the option that best gives the meaning of the word in quotes as used in the sentence. The farmer earned a 'meagre' income from the dry season's crop.",
+    "options": [
+      "steady and secure",
+      "large and growing",
+      "unexpected",
+      "small and inadequate"
+    ],
+    "answer": 3,
+    "explanation": "Meagre means lacking in quantity or quality. A dry season suggests a poor harvest and therefore a small income.",
+    "high_yield": false,
+    "tags": [
+      "context"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-042",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the option that best gives the meaning of the word in quotes as used in the sentence. The detective 'scrutinised' the footprints before drawing any conclusion.",
+    "options": [
+      "photographed quickly",
+      "walked across",
+      "ordered to be removed",
+      "examined closely"
+    ],
+    "answer": 3,
+    "explanation": "To scrutinise is to inspect something with great care. Drawing a conclusion afterwards implies careful study.",
+    "high_yield": false,
+    "tags": [
+      "context"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-043",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the correct word to complete the sentence: The new tax will ______ small traders badly.",
+    "options": [
+      "effect",
+      "affected",
+      "affect",
+      "effects"
+    ],
+    "answer": 2,
+    "explanation": "'Affect' is the verb meaning to influence; 'effect' is normally a noun (the result). After 'will' a base-form verb is needed.",
+    "high_yield": true,
+    "tags": [
+      "confusable"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-044",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the correct word to complete the sentence: Please ______ my sincere apology for the delay.",
+    "options": [
+      "except",
+      "expect",
+      "exempt",
+      "accept"
+    ],
+    "answer": 3,
+    "explanation": "'Accept' means to receive willingly; 'except' means excluding, so it cannot take an object like 'apology' here.",
+    "high_yield": false,
+    "tags": [
+      "confusable"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-045",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the correct word to complete the sentence: She refused to compromise her ______ even under pressure.",
+    "options": [
+      "principals",
+      "principle's",
+      "principles",
+      "principalities"
+    ],
+    "answer": 2,
+    "explanation": "'Principle' (a rule or belief) is a noun; 'principal' means head of a school or chief. A plural of beliefs requires 'principles'.",
+    "high_yield": true,
+    "tags": [
+      "confusable"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-046",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the correct word to complete the sentence: The shop sells notebooks, pens and other ______.",
+    "options": [
+      "stationary",
+      "stationery",
+      "stationer",
+      "stationing"
+    ],
+    "answer": 1,
+    "explanation": "'Stationery' (with e) means writing material; 'stationary' (with a) means not moving. Tip: e for envelope.",
+    "high_yield": false,
+    "tags": [
+      "confusable"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-047",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the correct word to complete the sentence: The sauce is a perfect ______ to the grilled fish.",
+    "options": [
+      "compliment",
+      "complement",
+      "complaint",
+      "complication"
+    ],
+    "answer": 1,
+    "explanation": "'Complement' means something that completes or goes well with another; 'compliment' is a polite remark of praise.",
+    "high_yield": false,
+    "tags": [
+      "confusable"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-048",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "hard",
+    "question": "Choose the correct word to complete the sentence: The lawyer's questions were designed to ______ a confession.",
+    "options": [
+      "illicit",
+      "illustrate",
+      "elicit",
+      "elude"
+    ],
+    "answer": 2,
+    "explanation": "'Elicit' means to draw out a response; 'illicit' means illegal. They sound alike but differ in meaning.",
+    "high_yield": false,
+    "tags": [
+      "confusable"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-049",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the correct word to complete the sentence: Before signing the contract he sought legal ______.",
+    "options": [
+      "council",
+      "counsel",
+      "consul",
+      "console"
+    ],
+    "answer": 1,
+    "explanation": "'Counsel' means advice (or a lawyer); 'council' is an assembly; 'consul' is an official abroad.",
+    "high_yield": false,
+    "tags": [
+      "confusable"
+    ]
+  },
+  {
+    "id": "A-eng_vocab-050",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the correct word to complete the sentence: The sudden rise in fuel prices had a serious ______ on transport costs.",
+    "options": [
+      "affect",
+      "effect",
+      "affects",
+      "effected"
+    ],
+    "answer": 1,
+    "explanation": "Here a noun is needed after 'a serious', and the noun meaning 'result' is 'effect'. 'Affect' as a noun is a rare psychology term.",
+    "high_yield": true,
+    "tags": [
+      "confusable"
+    ]
+  }
+]

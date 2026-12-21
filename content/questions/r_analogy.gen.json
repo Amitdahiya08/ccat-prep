@@ -1,0 +1,128 @@
+[
+  {
+    "id": "A-r_analogy-500",
+    "section": "A",
+    "topic": "r_analogy",
+    "difficulty": "medium",
+    "question": "7 : 49 :: 6 : ?",
+    "options": [
+      "216",
+      "36",
+      "42",
+      "13"
+    ],
+    "answer": 1,
+    "explanation": "The second number is the square of the number: for 7 it is 49. For 6 it is 36.",
+    "high_yield": true,
+    "tags": [
+      "number-analogy",
+      "square"
+    ],
+    "source_pattern": "number analogy"
+  },
+  {
+    "id": "A-r_analogy-501",
+    "section": "A",
+    "topic": "r_analogy",
+    "difficulty": "medium",
+    "question": "7 : 343 :: 4 : ?",
+    "options": [
+      "16",
+      "20",
+      "9",
+      "64"
+    ],
+    "answer": 3,
+    "explanation": "The second number is the cube of the number: for 7 it is 343. For 4 it is 64.",
+    "high_yield": true,
+    "tags": [
+      "number-analogy",
+      "cube"
+    ],
+    "source_pattern": "number analogy"
+  },
+  {
+    "id": "A-r_analogy-502",
+    "section": "A",
+    "topic": "r_analogy",
+    "difficulty": "hard",
+    "question": "8 : 72 :: 4 : ?",
+    "options": [
+      "20",
+      "16",
+      "64",
+      "9"
+    ],
+    "answer": 0,
+    "explanation": "The second number is the number multiplied by the next number: for 8 it is 72. For 4 it is 20.",
+    "high_yield": false,
+    "tags": [
+      "number-analogy",
+      "n(n+1)"
+    ],
+    "source_pattern": "number analogy"
+  },
+  {
+    "id": "A-r_analogy-503",
+    "section": "A",
+    "topic": "r_analogy",
+    "difficulty": "medium",
+    "question": "6 : 13 :: 9 : ?",
+    "options": [
+      "81",
+      "729",
+      "19",
+      "90"
+    ],
+    "answer": 2,
+    "explanation": "The second number is twice the number plus 1: for 6 it is 13. For 9 it is 19.",
+    "high_yield": false,
+    "tags": [
+      "number-analogy",
+      "double plus one"
+    ],
+    "source_pattern": "number analogy"
+  },
+  {
+    "id": "A-r_analogy-504",
+    "section": "A",
+    "topic": "r_analogy",
+    "difficulty": "hard",
+    "question": "7 : 48 :: 8 : ?",
+    "options": [
+      "64",
+      "63",
+      "512",
+      "72"
+    ],
+    "answer": 1,
+    "explanation": "The second number is the square of the number minus 1: for 7 it is 48. For 8 it is 63.",
+    "high_yield": false,
+    "tags": [
+      "number-analogy",
+      "square minus one"
+    ],
+    "source_pattern": "number analogy"
+  },
+  {
+    "id": "A-r_analogy-505",
+    "section": "A",
+    "topic": "r_analogy",
+    "difficulty": "hard",
+    "question": "7 : 19 :: 3 : ?",
+    "options": [
+      "9",
+      "27",
+      "12",
+      "7"
+    ],
+    "answer": 3,
+    "explanation": "The second number is three times the number minus 2: for 7 it is 19. For 3 it is 7.",
+    "high_yield": false,
+    "tags": [
+      "number-analogy",
+      "triple minus two"
+    ],
+    "source_pattern": "number analogy"
+  }
+]

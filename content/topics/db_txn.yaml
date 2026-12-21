@@ -1,0 +1,172 @@
+id: db_txn
+title: Transactions & Concurrency
+section: B
+group: DBMS
+summary: What a transaction guarantees (ACID), how concurrent schedules go wrong and how the precedence
+  graph tests conflict serializability, and how locking, deadlock handling, isolation levels and write-ahead
+  logging deliver those guarantees. Schedules are worked out edge by edge.
+est_minutes: 30
+concepts:
+- heading: Why this chapter matters and how C-CAT tests it
+  body_md: |
+    A database is rarely used by one person at a time, and machines fail at inconvenient moments. This chapter is about what a DBMS promises in the face of both facts: that a group of operations is applied entirely or not at all, that simultaneous users do not corrupt each other's work, and that finished work survives a crash. The vocabulary is compact (ACID, schedule, serializable, lock, deadlock, isolation level, log) and the questions follow a few set moulds.
+
+    There are matching questions, such as which ACID property corresponds to the recovery manager or to the concurrency control manager. There is a family of small calculations: the number of serial schedules of n transactions, the number of interleavings of two transactions, the number of edges in a precedence graph. And there is the question that appears in one form or another in almost every paper that tests the topic, namely: *is this schedule conflict serializable?* The method is mechanical: list the conflicting pairs, draw the arrows, look for a cycle. The rest are definitional questions: what does two-phase locking forbid, what does wait-die do, which anomaly is allowed at which isolation level, what does write-ahead logging require.
+
+    We start with the idea of a transaction and the four ACID guarantees, then move to concurrency problems and the notion of serializability, then the locking protocols that enforce it, deadlock, isolation levels as practical relaxations, and finally recovery with logs.
+- heading: Transactions and ACID
+  body_md: |
+    A **transaction** is a sequence of operations that the user regards as a single logical unit of work. The textbook example is a bank transfer: read the balance of account X, subtract 100, write it back, read the balance of Y, add 100, write it back. If the system stops after the third step, Rs 100 has vanished. A transaction ends either with **commit**, which makes its effects permanent, or **abort** (rollback), which undoes them.
+
+    Four properties, remembered by the acronym **ACID**, define what a DBMS promises about transactions. **Atomicity** is "all or nothing": either every operation of the transaction takes effect or none does. If a failure interrupts a transaction, the system *undoes* its partial effects, using the log. **Consistency** means a transaction takes the database from one valid state to another valid state, one that satisfies all integrity constraints; in the transfer, the total of X and Y must be the same before and after, and if it is not, consistency has been violated. This is chiefly the programmer's responsibility together with the constraints the DBMS enforces. **Isolation** means that concurrent transactions do not interfere: the outcome must be as though they had run one after another. This is the job of the **concurrency control manager**. **Durability** means that once a transaction has committed, its effects survive any later failure, including a crash; the **recovery manager** achieves this by writing a log to stable storage and *redoing* committed work if needed.
+
+    A convenient mapping to remember for matching questions: atomicity goes with *undo*, durability with *redo*, isolation with *concurrency control* (locks), and consistency with *constraints and correct programs*. The recovery manager is responsible for atomicity and durability together.
+- heading: Concurrency problems and schedules
+  body_md: |
+    Why not simply run transactions one at a time? Because that wastes the machine: while one transaction waits for the disk, others could use the CPU. Interleaving their operations improves throughput, but done carelessly it produces errors. The classic ones are the **lost update** (two transactions read the same value, both modify it and the second write overwrites the first), the **dirty read** (a transaction reads a value written by another transaction that has not committed and later aborts), the **non-repeatable read** (a transaction reads the same item twice and sees different values because another transaction committed a change in between) and the **phantom** (a transaction runs the same range query twice and the second time finds new rows inserted by another transaction).
+
+    A **schedule** is the actual order in which the operations of a set of transactions are executed, with each transaction's own operations remaining in their original order. In a **serial** schedule, the transactions run one after another with no interleaving. If there are n transactions, there are **n! serial schedules**: 4 transactions give 24. Serial schedules are always correct, as far as isolation goes, but slow. A schedule is acceptable if it is *equivalent* to some serial schedule, which is what **serializability** means.
+
+    The number of possible interleavings of two transactions with m and n operations, preserving the order within each, is the number of ways to choose which m of the m + n positions belong to the first: **(m + n)! / (m! n!)**. For 3 and 2 operations: 5! / (3! x 2!) = 10. For 3 and 3: 20. These counts include the two serial schedules.
+- heading: Conflict serializability and the precedence graph
+  body_md: |
+    To say when two schedules are equivalent we need the idea of a **conflict**. Two operations conflict if they (1) belong to *different* transactions, (2) access the *same* data item, and (3) *at least one is a write*. Two reads never conflict, since swapping them changes nothing. Operations that conflict cannot be swapped without potentially changing the result; operations that do not conflict can be swapped freely. A schedule is **conflict serializable** if it can be turned into a serial schedule by swapping adjacent non-conflicting operations.
+
+    The test is a graph. Build the **precedence graph** (serialization graph): one node per transaction, and a directed edge Ti -> Tj whenever an operation of Ti conflicts with a *later* operation of Tj. The theorem is: **the schedule is conflict serializable if and only if the precedence graph has no cycle.** If it is acyclic, any topological order of the nodes gives an equivalent serial schedule.
+
+    Try the schedule R1(X) W2(X) W1(X), meaning T1 reads X, then T2 writes X, then T1 writes X. The pair R1(X), W2(X) conflict, and the read comes first, so T1 -> T2. The pair W2(X), W1(X) conflict with the write of T2 first, so T2 -> T1. Two edges in opposite directions make a cycle: **not conflict serializable**. The intuition is clear: T1 must come both before and after T2.
+
+    Now try R1(A) R2(A) W1(A) W2(B). The only conflicting pair is R2(A) and W1(A): R2 is earlier, so T2 -> T1. (R1(A) and R2(A) are two reads, no conflict; W2(B) touches a different item.) The graph is a single edge, no cycle, so the schedule is serializable and equivalent to running T2 first and then T1. A three-transaction cycle is just as easy to spot: in W1(X) R2(X) W2(Y) R3(Y) W3(Z) R1(Z), the edges are T1 -> T2 (on X), T2 -> T3 (on Y), T3 -> T1 (on Z), a cycle of length three, so it is not serializable. As a quick method, scan item by item: for each data item, list its operations in order, and add an edge for each conflicting pair.
+
+    A weaker notion, **view serializability**, also exists. Every conflict-serializable schedule is view serializable, but not conversely; the difference arises with blind writes (writes without a preceding read).
+- heading: Recoverability and cascading rollback
+  body_md: |
+    Serializability is about the isolation of committed work, but we also care about what happens when a transaction aborts. Suppose T2 reads a value that T1 has written but not yet committed, and then T1 aborts. T2 has used a value that never officially existed, and now T2 too must be rolled back; if a third transaction read from T2, it must go as well. This chain reaction is a **cascading rollback**, and it wastes work. A schedule is **recoverable** if no transaction commits before every transaction whose data it read has committed. A **cascadeless** schedule is stronger: a transaction may read only data written by transactions that have already committed, so dirty reads never occur. The practical way to get cascadeless schedules is the locking discipline described next, in its strict form.
+- heading: Locking and two-phase locking
+  body_md: |
+    Rather than test schedules after the fact, a DBMS usually prevents bad ones with **locks**. Before a transaction reads an item it takes a **shared (S) lock**; before it writes, an **exclusive (X) lock**. The compatibility rule is simple: many transactions may hold S locks on the same item at once, but an X lock is incompatible with every other lock. In the matrix, **only S with S is compatible**. A transaction that asks for an incompatible lock must wait.
+
+    Locks alone do not guarantee serializability, because a transaction could release a lock early and let another transaction slip in between its operations. The cure is **two-phase locking (2PL)**: each transaction has a *growing phase*, in which it may acquire locks but not release any, followed by a *shrinking phase*, in which it may release locks but not acquire new ones. The moment of the first release is the **lock point**. The protocol forbids acquiring a lock after any lock has been released. The theorem is that **every schedule allowed by 2PL is conflict serializable**, and the equivalent serial order is the order of the lock points.
+
+    2PL has two weaknesses that examiners like. It does **not prevent deadlock**: T1 holds a lock on A and wants B, T2 holds B and wants A, and both obey 2PL perfectly. And basic 2PL permits cascading rollbacks, because locks may be released before commit, letting others read uncommitted data. **Strict 2PL** fixes the second by holding all **exclusive** locks until the transaction commits or aborts, so that nobody reads uncommitted data, and it gives cascadeless schedules. **Rigorous 2PL** holds *all* locks, shared and exclusive, until the end. Strict 2PL is what most real systems implement.
+
+    An alternative to locking is **timestamp ordering**: each transaction receives a timestamp when it starts, and conflicting operations are required to execute in timestamp order; an operation that arrives too late causes its transaction to be aborted and restarted. It uses no locks and so cannot deadlock.
+- heading: Deadlock
+  body_md: |
+    A **deadlock** is a state in which every member of a group of transactions is waiting for a lock held by another member, so none can proceed. It can be detected with a **wait-for graph**: a node per transaction and an edge Ti -> Tj if Ti is waiting for a lock held by Tj. **A cycle in the wait-for graph means a deadlock.** For instance, T1 waiting for T2, T2 waiting for T3 and T3 waiting for T1 is a three-way deadlock, and no transaction in it can ever move. The system resolves it by choosing a *victim*, usually the one that has done the least work, aborting it and releasing its locks. The two usual strategies are to detect and recover as just described, or to prevent deadlock by the choice of rules.
+
+    Prevention schemes use timestamps, where an older transaction has a smaller timestamp. In **wait-die** (non-pre-emptive), when a requester wants a lock held by someone else: if the requester is **older**, it **waits**; if it is **younger**, it **dies** (is aborted and restarted with its original timestamp). In **wound-wait** (pre-emptive), if the requester is **older**, it **wounds** the holder (forces it to abort and give up the lock); if the requester is **younger**, it **waits**. In both schemes the older transaction is favoured, and since a transaction only ever waits for a transaction on one side of it in age, no cycle can form. A memory aid: in wait-die the *older waits*; in wound-wait the *older wounds*.
+- heading: Isolation levels and recovery
+  body_md: |
+    Full serializability is expensive, so SQL defines weaker **isolation levels** that allow certain anomalies in exchange for more concurrency. Each level forbids the anomalies of the one above it in the list.
+
+    | Level | Dirty read | Non-repeatable read | Phantom |
+    |---|---|---|---|
+    | Read Uncommitted | possible | possible | possible |
+    | Read Committed | prevented | possible | possible |
+    | Repeatable Read | prevented | prevented | possible |
+    | Serializable | prevented | prevented | prevented |
+
+    The anomaly order to remember is dirty read < non-repeatable read < phantom, in the order they are eliminated. A *dirty read* returns uncommitted data. A *non-repeatable read* means the same row read twice returns different values, because someone committed an update between the reads. A *phantom* means a repeated range query finds extra rows because someone committed an insert. The weakest level that prevents phantoms is Serializable, and Read Uncommitted is the only one allowing dirty reads.
+
+    **Recovery** is how the DBMS keeps atomicity and durability through crashes. It keeps a **log** on stable storage, recording each update with the old value (for undo) and the new value (for redo), plus begin, commit and abort records. The governing rule is **write-ahead logging (WAL)**: the log record describing a change must reach stable storage *before* the changed data page is written to disk, and all log records of a transaction must be on disk before it is declared committed. After a crash, the recovery procedure scans the log: transactions that **committed** before the crash have their changes **redone** (they may not have reached the data pages), and transactions that were **active** and uncommitted have their changes **undone**. Scanning the whole log would take ages, so the system periodically writes a **checkpoint**, a record stating that all earlier changes are safely on disk; recovery then needs to look only at the log from the last checkpoint onwards.
+- heading: Exam patterns and how to attack them
+  body_md: |
+    **Serializability.** Write out the operations in order. For every pair of operations on the *same item* from *different* transactions with at least one write, draw an arrow from the earlier transaction to the later. Check for a cycle; the quickest to spot is a two-way arrow between a pair. If acyclic, the answer to "equivalent serial order" is a topological sort. The count of edges in the graph is also sometimes asked: it is the number of distinct directed pairs, not the number of conflicting operation pairs.
+
+    **Counting.** n! serial schedules; (m + n)! / (m! n!) interleavings of two transactions.
+
+    **Matching.** Atomicity: undo log; Consistency: valid states; Isolation: concurrency control; Durability: recovery manager and redo.
+
+    **Locking.** Only S-S is compatible. 2PL: no new locks after the first unlock; serializable, but deadlock and cascading rollbacks possible. Strict 2PL: X locks held until commit.
+
+    **Deadlock.** Cycle in the wait-for graph. Wait-die: older waits, younger dies. Wound-wait: older wounds, younger waits.
+
+    **Isolation.** Draw the little table above and fill the three columns.
+
+    **If you remember only five things:** (1) ACID: atomicity undo, consistency valid states, isolation concurrency control, durability redo; (2) conflict means different transactions, same item, at least one write, and a schedule is conflict serializable if and only if its precedence graph is acyclic; (3) 2PL guarantees serializability but not freedom from deadlock, and strict 2PL holds exclusive locks until commit; (4) deadlock is a cycle in the wait-for graph, with wait-die making the older wait and wound-wait making the older wound; (5) isolation levels remove dirty reads, then non-repeatable reads, then phantoms, and WAL requires the log to reach disk before the data.
+formulas:
+- name: Serial schedules
+  formula: n!
+  note: For n transactions.
+- name: Interleavings
+  formula: (m + n)! / (m! n!)
+  note: Two transactions with m and n operations, internal order preserved.
+- name: Conflict
+  formula: different transactions, same item, at least one write
+  note: Read-read is never a conflict.
+- name: Serializability test
+  formula: precedence graph acyclic <=> conflict serializable
+  note: Topological order gives the serial schedule.
+- name: Lock compatibility
+  formula: only S-S is compatible
+  note: S-X, X-S and X-X conflict.
+- name: Wait-die / wound-wait
+  formula: older waits (wait-die); older wounds (wound-wait)
+  note: Both avoid deadlock by timestamp order.
+shortcuts:
+- List every conflicting pair in order; draw edges; look for a 2-cycle first.
+- 'Isolation anomaly order: dirty read < non-repeatable read < phantom; Serializable prevents all.'
+- Two-phase locking = no lock after the first unlock; strict 2PL = hold X locks to commit.
+- 'ACID mapping: atomicity -> undo, durability -> redo, isolation -> locks, consistency -> constraints.'
+- 'Interleavings of 3 and 2 operations: C(5,2) = 10.'
+worked_examples:
+- problem: |
+    Is the schedule R1(X) W2(X) W1(X) conflict serializable?
+  solution_md: |
+    Conflicting pairs on X from different transactions with a write: R1(X) before W2(X) gives T1 -> T2; W2(X) before W1(X) gives T2 -> T1. The precedence graph has a cycle T1 -> T2 -> T1, so the schedule is **not conflict serializable**.
+- problem: |
+    Schedule: R1(A) R2(A) W1(A) W2(B). Is it conflict serializable? If so, what is the equivalent serial order?
+  solution_md: |
+    Operations on A: R1, R2, W1. The conflicting pairs are R2(A) with W1(A) (a read and a write from different transactions); R1(A) and R2(A) are both reads. So the only edge is T2 -> T1, from R2(A) before W1(A). W2(B) is on a different item. No cycle, so the schedule is **conflict serializable**, and the equivalent serial order is **T2 then T1**.
+- problem: |
+    How many different interleaved schedules exist for a transaction with 3 operations and another with 2 operations, if each transaction's own order is kept?
+  solution_md: |
+    Choose which 2 of the 5 positions belong to the second transaction: C(5, 2) = 5! / (3! x 2!) = 120 / 12 = **10**. This includes the two serial schedules (T1 then T2, and T2 then T1).
+- problem: |
+    A schedule has the operations W1(X) R2(X) W2(Y) R3(Y) W3(Z) R1(Z). Draw the precedence graph and decide serializability.
+  solution_md: |
+    On X: W1 then R2 gives T1 -> T2. On Y: W2 then R3 gives T2 -> T3. On Z: W3 then R1 gives T3 -> T1. The three edges form the cycle T1 -> T2 -> T3 -> T1, so the schedule is **not conflict serializable**. Notice that no pair of transactions has a two-way edge; the cycle only appears when all three edges are put together, which is why drawing the whole graph matters.
+- problem: |
+    T1 has timestamp 5, T2 has timestamp 10 (so T1 is older). T2 holds a lock that T1 requests, and then T1 holds a lock that T2 requests. What happens under wait-die and under wound-wait?
+  solution_md: |
+    First case, older T1 requests a lock held by younger T2. Wait-die: the older transaction **waits**. Wound-wait: the older transaction **wounds** T2, which is aborted and releases the lock. Second case, younger T2 requests a lock held by older T1. Wait-die: the younger transaction **dies** (aborts and restarts with timestamp 10). Wound-wait: the younger transaction **waits**. Either way, the older transaction is never aborted by a younger one, and a cycle of waits cannot form.
+- problem: |
+    T1 waits for a lock held by T2, T2 waits for a lock held by T3, and T3 waits for a lock held by T1. What is the state, and how is it resolved?
+  solution_md: |
+    The wait-for graph has the cycle T1 -> T2 -> T3 -> T1, so the transactions are **deadlocked**: each is waiting for another in the cycle and none can proceed. The DBMS picks a victim (often the cheapest to abort), rolls it back and releases its locks; the others can then continue, and the victim is restarted.
+traps:
+- Believing that two-phase locking prevents deadlock; it guarantees serializability only, and transactions
+  can still wait for each other in a cycle.
+- Counting read-read pairs as conflicts; a conflict needs at least one write.
+- Confusing a phantom (new rows appear in a repeated range query) with a non-repeatable read (an existing
+  row's value changes).
+- Treating operations of the same transaction as conflicting; conflicts occur only between different transactions.
+- Assigning durability to the concurrency control manager; the recovery manager and its log provide durability,
+  while concurrency control provides isolation.
+- Mixing up wait-die and wound-wait; in wait-die the older waits and the younger dies, and in wound-wait
+  the older wounds and the younger waits.
+- Forgetting that Read Committed still allows non-repeatable reads and phantoms; only Serializable prevents
+  all three.
+- Writing the log after the data page is written, which violates the write-ahead rule; the log record
+  must reach stable storage first.
+- Thinking acyclic precedence graph and cyclic wait-for graph mean the same thing; one means serializable,
+  the other means deadlock.
+high_yield:
+- Precedence graph and conflict serializability tests
+- ACID property mapping
+- Isolation levels and the anomalies each permits
+- Two-phase locking properties
+- Wait-for graph and deadlock
+- Counting serial schedules and interleavings
+quiz_ids:
+- B-db_txn-001
+- B-db_txn-002
+- B-db_txn-003
+- B-db_txn-004
+- B-db_txn-005
+- B-db_txn-006
+- B-db_txn-007
+- B-db_txn-008
+- B-db_txn-009
+- B-db_txn-011

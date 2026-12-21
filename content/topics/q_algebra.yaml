@@ -1,0 +1,197 @@
+id: q_algebra
+title: "Algebra & Quadratic Equations"
+section: A
+group: "Quantitative Aptitude"
+summary: "A reading chapter on linear and quadratic equations, the sum-and-product trick for roots, inequalities, AP and GP, and function composition. Every formula is derived so you can rebuild it from scratch, and each question pattern comes with an attack that takes under a minute."
+est_minutes: 55
+concepts:
+  - heading: "Why algebra matters and how C-CAT tests it"
+    body_md: |
+      Algebra in a C-CAT paper is rarely about long manipulation. The questions are short, usually one or two lines, and each one hides a trick that turns a messy-looking problem into a two-step calculation. Typical items ask for the value of a² + b² when only a + b and ab are given, the common ratio of a GP from two of its terms, the smallest integer that satisfies an inequality, or the sum of the roots of a quadratic without solving it. A candidate who knows the five or six standard identities and the habit of *not solving when the question does not ask for a solution* can finish these in under a minute each.
+
+      After reading this chapter you should be able to do the following. Solve two linear equations quickly by elimination or by looking for the combination the question wants. Say at a glance, from the discriminant, whether a quadratic has two real roots, one repeated root or none. Use the sum and product of roots to answer questions about α² + β² and 1/α + 1/β. Count the integers that satisfy a linear or quadratic inequality without slipping on the boundary. Handle the nth term and the sum of an AP and a GP. Compose and invert simple functions. Each of these maps to one section below, and the last section collects the five habits worth carrying into the exam hall.
+
+      A word on method. The exam gives you sixty minutes for fifty questions, so about seventy seconds each. Algebra items are among the cheapest marks in Section A, which means a slip here is expensive. The recurring advice in this chapter is therefore to prefer the shortest route, to verify by substitution when the numbers are small, and to treat every sign change as a place where an error can enter.
+
+  - heading: "Linear equations: elimination and the question behind the question"
+    body_md: |
+      A linear equation is one in which the unknown appears only to the first power. One equation in one unknown, such as 3x − 7 = 11, is solved by moving the unknown terms to one side and the constants to the other, which gives 3x = 18 and x = 6. The only rule is that whatever you do to one side you do to the other. Most mistakes at this level come from moving a term across the equals sign without changing its sign.
+
+      Word problems usually give two equations in two unknowns. Suppose a shop sells pencils and erasers, and you are told that 4 pencils with 3 erasers cost ₹32 while 2 pencils with 5 erasers cost ₹30. Call the prices p and e. The equations are 4p + 3e = 32 and 2p + 5e = 30. To eliminate p, double the second equation to get 4p + 10e = 60 and subtract the first: 7e = 28, so e = 4, and then 4p + 12 = 32 gives p = 5. The mechanism is: make the coefficient of one unknown equal in both equations, then subtract (or add, if the signs are opposite) so that unknown disappears.
+
+      Before you eliminate, always read what the question asks for. If it asks for the *total* cost of one pen and one notebook rather than each price, add the two equations instead. For 5p + 3n = 95 and 3p + 5n = 105, adding gives 8p + 8n = 200, so p + n = 25 immediately, and the individual prices (p = 10, n = 15) are never needed. This habit of looking for a combination is the single most useful linear-equation skill for the exam, because setters often choose numbers that make the sum or the difference collapse nicely.
+
+      A quick check on consistency: two lines a₁x + b₁y = c₁ and a₂x + b₂y = c₂ have exactly one solution when a₁/a₂ ≠ b₁/b₂, no solution when a₁/a₂ = b₁/b₂ ≠ c₁/c₂ (parallel lines), and infinitely many when all three ratios are equal (the same line). Questions of the form "for what value of k do these equations have no solution" are solved by setting the first two ratios equal and then checking that the third differs.
+
+  - heading: "Quadratic equations: roots, discriminant and what each tells you"
+    body_md: |
+      A quadratic equation has the form ax² + bx + c = 0 with a ≠ 0. A *root* is a value of x that makes the left side zero. Geometrically, the roots are where the parabola y = ax² + bx + c crosses the x-axis, which explains why there can be two, one or none.
+
+      The formula for the roots comes from completing the square. Divide by a to get x² + (b/a)x + c/a = 0. Add (b/2a)² to both sides so the left side becomes (x + b/2a)², and the right side becomes b²/4a² − c/a = (b² − 4ac)/4a². Taking square roots gives x + b/2a = ±√(b² − 4ac)/2a, and hence x = (−b ± √(b² − 4ac)) / 2a. The expression under the root, D = b² − 4ac, is the *discriminant*, and it decides the nature of the roots before you compute anything. If D > 0 there are two different real roots. If D = 0 the two roots coincide (a repeated root, x = −b/2a). If D < 0 the square root is imaginary and there are no real roots. When a, b, c are integers and D is a perfect square, the roots are rational, which is useful for checking that a factorisation exists.
+
+      Consider 2x² − 4x + 5 = 0. Here D = 16 − 40 = −24, which is negative, so no real roots exist, and the question is finished in five seconds. Compare x² − 6x + 9 = 0 with D = 36 − 36 = 0, so there is one repeated root x = 3, and the equation is (x − 3)² = 0. A typical exam variant asks for the value of k that makes the roots equal; you set D = 0 and solve for k. For 2x² + kx + 8 = 0 the condition is k² − 64 = 0, so k = ±8.
+
+      For solving a quadratic with whole-number roots, factorisation is faster than the formula. To factorise x² − 7x + 12, find two numbers whose product is 12 and whose sum is −7; these are −3 and −4, so the equation is (x − 3)(x − 4) = 0. For a leading coefficient other than 1, split the middle term: 6x² + 11x − 10 needs two numbers whose product is 6 × (−10) = −60 and whose sum is 11, namely 15 and −4, giving 6x² + 15x − 4x − 10 = 3x(2x + 5) − 2(2x + 5) = (3x − 2)(2x + 5). The roots are 2/3 and −5/2.
+
+  - heading: "Sum and product of roots: the shortcut that avoids solving"
+    body_md: |
+      If α and β are the roots of ax² + bx + c = 0, then the equation can also be written as a(x − α)(x − β) = 0. Expanding, a x² − a(α + β)x + aαβ = 0. Comparing coefficients with ax² + bx + c gives the two relations that carry most of the weight in this topic: **α + β = −b/a** and **αβ = c/a**.
+
+      The power of these relations is that many expressions in α and β can be rewritten using only the sum S = α + β and the product P = αβ. The standard rewrites are: α² + β² = S² − 2P; 1/α + 1/β = S/P; (α − β)² = S² − 4P; α³ + β³ = S³ − 3SP; and α/β + β/α = (S² − 2P)/P. You should be able to rebuild each in your head. For example, (α + β)² = α² + 2αβ + β², so α² + β² = S² − 2P, and that is the line behind the very common question "if α and β are the roots of x² − 7x + 12 = 0, find α² + β²": S = 7, P = 12, so the answer is 49 − 24 = 25. The roots happen to be 3 and 4, and 9 + 16 = 25 confirms it, but the point is that you did not need them.
+
+      The relations also run backwards. If you are told the roots are 3 and −4, the equation is x² − (sum)x + (product) = 0, that is x² − (−1)x + (−12) = 0, or x² + x − 12 = 0. A related exam move is the "differ by" condition: if the roots of x² − 6x + k = 0 differ by 2, use (α − β)² = S² − 4P, which gives 4 = 36 − 4k and hence k = 8. The roots are then 2 and 4, and 2 × 4 = 8 matches.
+
+      A final remark on word problems that lead to quadratics. "A positive number plus its reciprocal equals 5/2" becomes x + 1/x = 5/2, and multiplying through by x gives 2x² − 5x + 2 = 0, which factorises as (2x − 1)(x − 2) = 0. The two roots 1/2 and 2 are reciprocals of each other, which is no accident: replacing x by 1/x leaves x + 1/x unchanged. When the question asks for the larger number, answer 2, not 1/2.
+
+  - heading: "Identities with a + b, ab and x + 1/x"
+    body_md: |
+      A small family of identities does the work in a large share of the algebra questions, and all of them come from expanding (a + b)². Keep the following three as your base. First, (a + b)² = a² + 2ab + b², so a² + b² = (a + b)² − 2ab. Second, (a − b)² = a² − 2ab + b², so a² + b² = (a − b)² + 2ab and (a + b)² − (a − b)² = 4ab. Third, a² − b² = (a + b)(a − b).
+
+      For cubes, start from (a + b)³ = a³ + 3a²b + 3ab² + b³ = a³ + b³ + 3ab(a + b), which rearranges to a³ + b³ = (a + b)³ − 3ab(a + b). In the same way a³ − b³ = (a − b)³ + 3ab(a − b). So, if x − y = 2 and xy = 15, then x³ − y³ = 2³ + 3 × 15 × 2 = 8 + 90 = 98. The pattern to notice is that the cube identities need only the sum (or difference) and the product, exactly the data a question can supply cheaply.
+
+      Questions of the form "if x + 1/x = k find x² + 1/x²" are the same identity in disguise, with a = x and b = 1/x so that ab = 1. Squaring gives x² + 2 + 1/x² = k², so x² + 1/x² = k² − 2. Squaring once more gives x⁴ + 1/x⁴ = (k² − 2)² − 2, and cubing gives x³ + 1/x³ = k³ − 3k. If x + 1/x = 6, then x² + 1/x² = 34, and x³ + 1/x³ = 216 − 18 = 198. Do not attempt to find x itself, because it is irrational here and the work would cost you minutes.
+
+      There is also the symmetric identity a² + b² + c² − ab − bc − ca = ½[(a − b)² + (b − c)² + (c − a)²], from which a³ + b³ + c³ − 3abc = (a + b + c)(a² + b² + c² − ab − bc − ca). A common consequence is that when a + b + c = 0 we have a³ + b³ + c³ = 3abc. This appears occasionally and is worth remembering as a single line.
+
+  - heading: "Inequalities and counting integers"
+    body_md: |
+      An inequality is treated like an equation with one extra rule: when you multiply or divide both sides by a negative number, the direction of the sign reverses. The reason is easy to see with numbers. We know 2 < 5, but multiplying both sides by −1 gives −2 and −5, and −2 > −5. So −3x + 5 ≥ 14 becomes −3x ≥ 9, and dividing by −3 turns the sign around to give x ≤ −3.
+
+      The second point of care is strictness. The signs < and > exclude the boundary value, while ≤ and ≥ include it. For 2x − 7 > 5 we get 2x > 12 and x > 6, so x = 6 itself does not satisfy the condition, and the smallest integer that does is 7. If the question had said 2x − 7 ≥ 5, the answer would be 6. Because the options in an MCQ often include both 6 and 7, this single character decides the mark; test the boundary by substituting it back.
+
+      For quadratic inequalities, find the roots first and then think of the parabola. If a > 0 the parabola opens upwards, so ax² + bx + c < 0 holds between the roots and ax² + bx + c > 0 holds outside them. For x² − x − 6 < 0 the roots are −2 and 3, the parabola is below the axis between them, and the solution is −2 < x < 3. The integers satisfying this are −1, 0, 1 and 2, which is four of them; −2 and 3 are excluded because the inequality is strict. The common mistake is to count the endpoints or to forget the negative integers.
+
+      A short list of other forms. For |x| < a the solution is −a < x < a, and for |x| > a it is x < −a or x > a. For a pair of simultaneous conditions, such as x > 2 and x ≤ 9, take the overlap on the number line. Drawing a quick line with open and closed circles takes five seconds and prevents most boundary errors.
+
+  - heading: "Arithmetic progressions: building the formulas"
+    body_md: |
+      An arithmetic progression, or AP, is a sequence in which each term is obtained from the previous by adding a fixed number d, the common difference. If the first term is a, the terms are a, a + d, a + 2d, and so on. The reason the nth term is a + (n − 1)d is simply that to reach the nth term you must add d exactly n − 1 times, since the first term already sits at step zero. A frequent slip is to write a + nd, which is the (n + 1)th term.
+
+      The sum of the first n terms has a pleasant derivation. Write the sum forwards and backwards, a + (a + d) + … + l and l + (l − d) + … + a, where l is the last term. Adding the two lines term by term, each pair sums to a + l, and there are n pairs, so 2Sₙ = n(a + l) and Sₙ = n/2 × (a + l). Substituting l = a + (n − 1)d gives Sₙ = n/2 × [2a + (n − 1)d]. Use the first form when you know the first and last terms, and the second when you know a and d. The special case a = 1, d = 1 gives the sum of the first n natural numbers, n(n + 1)/2; when this equals 210, n(n + 1) = 420, and n = 20 since 20 × 21 = 420.
+
+      To find a term from two other terms, subtract. If the 5th term is 17 and the 9th is 29, the four steps between them add 12, so d = 3. Then the first term is 17 − 4 × 3 = 5 and the 20th term is 5 + 19 × 3 = 62. You can skip a and go straight from the 9th term: 29 + 11 × 3 = 62. To count the terms of an AP, use n = (last − first)/d + 1, so the AP 7, 11, 15, …, 99 has (99 − 7)/4 + 1 = 24 terms.
+
+      Two facts speed up the arithmetic. The sum of an odd number of AP terms equals the number of terms times the middle term, so the sum of the first 15 terms of an AP whose 8th term is 20 is 15 × 20 = 300. And when three numbers are in AP, write them as a − d, a, a + d, so their sum is 3a immediately. If three numbers in AP add to 27 and multiply to 693, then a = 9 and (9 − d)(9)(9 + d) = 693, so 81 − d² = 77 and d = ±2. The numbers are 7, 9, 11.
+
+  - heading: "Geometric progressions and the infinite sum"
+    body_md: |
+      A geometric progression, or GP, multiplies by a fixed ratio r instead of adding a fixed difference. With first term a the terms are a, ar, ar², …, and the nth term is arⁿ⁻¹, for the same counting reason as before: r is applied n − 1 times. Finding r from two terms is a division. If the 3rd term is 12 and the 6th is 96, then ar⁵ ÷ ar² = r³ = 96/12 = 8, so r = 2. Then a = 12 / r² = 3, and the terms are 3, 6, 12, 24, 48, 96.
+
+      The sum of the first n terms is Sₙ = a(rⁿ − 1)/(r − 1) for r ≠ 1. To see why, write S = a + ar + … + arⁿ⁻¹ and multiply by r to get rS = ar + … + arⁿ. Subtracting, S − rS = a − arⁿ, so S = a(1 − rⁿ)/(1 − r), which is the same expression. Choose the form that keeps the numerator and denominator positive: use (rⁿ − 1)/(r − 1) when r > 1 and (1 − rⁿ)/(1 − r) when r < 1.
+
+      When |r| < 1, the terms shrink towards zero and the sum settles to a limit. As n grows, rⁿ goes to 0, so S∞ = a/(1 − r). For 8, 4, 2, 1, … the ratio is 1/2, and the infinite sum is 8/(1 − ½) = 16. A recurring decimal is a GP in disguise: 0.333… = 0.3 + 0.03 + 0.003 + … = 0.3/(1 − 0.1) = 1/3.
+
+      Three numbers in GP are best written as a/r, a, ar, whose product is a³. Finally, remember the means. The arithmetic mean of two numbers x and y is (x + y)/2 and the geometric mean is √(xy); for positive unequal numbers the AM always exceeds the GM, a fact used in a small number of "least value of" questions: the minimum of x + 1/x for x > 0 is 2, attained at x = 1.
+
+  - heading: "Functions: composition, inverse and substitution"
+    body_md: |
+      A function is a rule that takes an input and returns exactly one output. The notation f(x) = 2x + 3 says: take x, double it, add 3. To evaluate f at a number, replace every x in the rule by that number, so f(4) = 11. If the input is another expression, such as f(a + 1), substitute the whole expression inside brackets: f(a + 1) = 2(a + 1) + 3 = 2a + 5.
+
+      Composition means feeding the output of one function into another. The notation f(g(x)) is read "f of g of x", and the order of work is inside out: apply g first and then f. With f(x) = 2x + 3 and g(x) = x², we have f(g(2)) = f(4) = 11, whereas g(f(2)) = g(7) = 49. The two results are different because composition is not commutative, and misreading the order is the usual error here.
+
+      The inverse function undoes the original. To find f⁻¹, write y = f(x), solve for x in terms of y, and then read the result as a function of its input. For f(x) = (2x + 1)/3, set y = (2x + 1)/3, so 3y = 2x + 1 and x = (3y − 1)/2. Hence f⁻¹(5) = (15 − 1)/2 = 7. A faster way, when you only need a single value, is to ask "which x gives f(x) = 5?" and solve (2x + 1)/3 = 5 directly, which again gives x = 7. Verify by applying f to 7: (14 + 1)/3 = 5.
+
+      A last family of questions gives a relation such as f(x) + 2f(1/x) = 3x and asks for f(2). Substitute x = 2 and x = 1/2 to obtain two linear equations in f(2) and f(1/2), and solve them as simultaneous equations. This is the same elimination technique from the start of the chapter, applied to function values rather than prices.
+
+  - heading: "Attacking exam questions in under a minute"
+    body_md: |
+      Most algebra items fall into a handful of patterns, and recognising the pattern is half the work. If the stem gives a + b and ab (or the roots of a quadratic) and asks for a power or reciprocal expression, use the identities, and never solve for the numbers. If it gives two terms of a progression, subtract to find d or divide to find r. If it describes a number and its reciprocal, form x + 1/x. If it asks for the "smallest integer" or "how many integers", solve the inequality and test the boundary. If it asks for the nature of roots or for k such that the roots are equal, go straight to D = b² − 4ac.
+
+      When the options are numerical, elimination by substitution is often faster than algebra. Take the x + 1/x = 5/2 question: test x = 2 and you get 2 + ½ = 5/2 at once. For a quadratic with a given sum and product of roots, pick the option that makes the roots plausible. Substitution is not a substitute for knowing the method, but when the algebra is awkward and the options are small integers, it is a good insurance.
+
+      Sign discipline matters. Write the sign of every term when you move it, write the inequality direction every time you divide, and keep fractions as fractions until the last line. Slips such as −b/a read as b/a are the reason a "trivial" topic costs marks. Finally, if a calculation is taking more than a minute and a half, mark the question and move on: the +3, −1 marking means that a guess is only worthwhile when you can eliminate at least one option, and the better use of the time is another question.
+
+  - heading: "If you remember only five things"
+    body_md: |
+      First, for ax² + bx + c = 0 the sum of the roots is −b/a, the product is c/a, and the discriminant b² − 4ac tells you the nature of the roots without solving. Second, a² + b² = (a + b)² − 2ab, and the cube identities follow the same pattern with a sum (or difference) and a product; x + 1/x = k gives x² + 1/x² = k² − 2. Third, in an inequality, reverse the sign on multiplying or dividing by a negative, and test the boundary when counting integers. Fourth, the nth term of an AP is a + (n − 1)d and its sum is n/2 × (first + last); the nth term of a GP is arⁿ⁻¹, and the infinite sum is a/(1 − r) when |r| < 1. Fifth, f(g(x)) means apply g first, and an inverse is found by solving y = f(x) for x. If you can write all five from memory and apply each in one line, the whole topic becomes routine.
+formulas:
+  - name: Quadratic roots
+    formula: "x = (−b ± √(b² − 4ac)) / 2a"
+    note: "Use when factorisation is not obvious; D = b² − 4ac decides the nature of the roots (D > 0 two real, D = 0 equal, D < 0 none)."
+  - name: Roots relations
+    formula: "α + β = −b/a,  αβ = c/a"
+    note: "Then α² + β² = S² − 2P, 1/α + 1/β = S/P, (α − β)² = S² − 4P, α³ + β³ = S³ − 3SP."
+  - name: Quadratic from roots
+    formula: "x² − (α + β)x + αβ = 0"
+    note: "Build the equation directly when the two roots are given."
+  - name: Square and cube identities
+    formula: "a² + b² = (a+b)² − 2ab;  a³ ± b³ = (a ± b)³ ∓ 3ab(a ± b)"
+    note: "With x + 1/x = k: x² + 1/x² = k² − 2 and x³ + 1/x³ = k³ − 3k."
+  - name: AP
+    formula: "aₙ = a + (n−1)d;  Sₙ = n/2 [2a + (n−1)d] = n/2 (a + l)"
+    note: "Number of terms n = (last − first)/d + 1; sum of the first n naturals is n(n+1)/2."
+  - name: GP
+    formula: "aₙ = a rⁿ⁻¹;  Sₙ = a(rⁿ − 1)/(r − 1)"
+    note: "For |r| < 1 the infinite sum is a/(1 − r)."
+  - name: Condition for no/one/infinite solutions
+    formula: "a₁/a₂ ≠ b₁/b₂ (one);  a₁/a₂ = b₁/b₂ ≠ c₁/c₂ (none);  all equal (infinite)"
+    note: "For two linear equations a₁x + b₁y = c₁ and a₂x + b₂y = c₂."
+  - name: Composite and inverse
+    formula: "(f∘g)(x) = f(g(x));  y = f(x) ⇒ x = f⁻¹(y)"
+    note: "Apply the inner function first; verify an inverse by applying f to the answer."
+shortcuts:
+  - "For sum/product of roots questions, skip solving the quadratic and use S = −b/a and P = c/a."
+  - "In a pair of simultaneous equations, first check whether adding or subtracting gives the combination (x + y or x − y) the question asks for."
+  - "Three numbers in AP: write a − d, a, a + d; three in GP: a/r, a, ar. The sum or product then collapses to 3a or a³."
+  - "Sum of an odd number of AP terms = number of terms × middle term."
+  - "Check an answer by substituting it back; it takes ten seconds and catches sign slips."
+  - "For integer counting, find the boundary exactly, decide whether it is included, then list the integers rather than subtracting."
+worked_examples:
+  - problem: "If α and β are the roots of 2x² − 5x + 1 = 0, find α² + β², 1/α + 1/β and (α − β)²."
+    solution_md: |
+      For 2x² − 5x + 1 = 0 we have a = 2, b = −5, c = 1, so the sum of the roots is S = −b/a = 5/2 and the product is P = c/a = 1/2.
+
+      Then α² + β² = S² − 2P = 25/4 − 1 = **21/4**. Next, 1/α + 1/β = (α + β)/(αβ) = S/P = (5/2)/(1/2) = **5**. Finally (α − β)² = S² − 4P = 25/4 − 2 = **17/4**.
+
+      As a check, D = 25 − 8 = 17, and (α − β)² = D/a² = 17/4, which agrees. The roots are irrational, so solving would have been laborious, and the relations give every answer in a line.
+  - problem: "Three numbers are in AP. Their sum is 27 and their product is 693. Find the numbers."
+    solution_md: |
+      Write the numbers as a − d, a, a + d. The sum is 3a = 27, so a = 9.
+
+      The product is (9 − d)(9)(9 + d) = 9(81 − d²) = 693, so 81 − d² = 77 and d² = 4, giving d = 2 (or −2, which only reverses the order).
+
+      The numbers are 9 − 2, 9, 9 + 2 = **7, 9, 11**. Check: 7 + 9 + 11 = 27 and 7 × 9 × 11 = 693.
+  - problem: "How many integers satisfy x² − x − 6 < 0? Also solve −3x + 5 ≥ 14."
+    solution_md: |
+      Factorise x² − x − 6 = (x − 3)(x + 2). The roots are 3 and −2, and because the parabola opens upwards, the expression is negative strictly between them: −2 < x < 3.
+
+      The integers in that open interval are −1, 0, 1, 2, so there are **4** of them. The endpoints −2 and 3 give exactly 0, so they fail the strict inequality.
+
+      For the second part, −3x + 5 ≥ 14 gives −3x ≥ 9. Dividing by −3 reverses the sign: **x ≤ −3**. Testing x = −3 gives 9 + 5 = 14, which satisfies ≥, so −3 is included.
+  - problem: "Two numbers satisfy 3x + 2y = 16 and 5x − 2y = 16. Find x, y and the value of x + y."
+    solution_md: |
+      The y-coefficients are +2 and −2, so adding the equations eliminates y: 8x = 32, hence x = 4.
+
+      Substituting in the first equation, 12 + 2y = 16, so y = 2. The value of x + y is **6**.
+
+      Check in the second equation: 5(4) − 2(2) = 20 − 4 = 16, which is correct.
+  - problem: "Find the sum to infinity of the GP 8, 4, 2, …, and also its 5th term."
+    solution_md: |
+      The first term is a = 8 and the ratio is r = 4/8 = 1/2. Since |r| < 1 the infinite sum exists: S∞ = a/(1 − r) = 8/(1/2) = **16**.
+
+      The 5th term is a r⁴ = 8 × (1/16) = **1/2**. Notice that the sum of the first five terms is 8 + 4 + 2 + 1 + 0.5 = 15.5, a little under the infinite sum, as it must be.
+  - problem: "If f(x) = 2x + 3 and g(x) = x², evaluate f(g(2)) and g(f(2)), and find f⁻¹(11)."
+    solution_md: |
+      For f(g(2)), apply g first: g(2) = 4, then f(4) = 2(4) + 3 = **11**.
+
+      For g(f(2)), apply f first: f(2) = 7, then g(7) = **49**. The two compositions differ, which is why the order of application must be read carefully.
+
+      For the inverse, set y = 2x + 3, so x = (y − 3)/2 and f⁻¹(11) = (11 − 3)/2 = **4**. This agrees with f(4) = 11 found above.
+traps:
+  - "Using n instead of n − 1 in the nth-term formulas of an AP or GP, which gives the (n + 1)th term and lands on a distractor option."
+  - "Forgetting to flip the inequality sign when dividing or multiplying by a negative number, because the direction of order reverses on the number line."
+  - "Treating a strict inequality (<, >) as inclusive when counting integers, so the boundary values are wrongly counted."
+  - "Dropping the 2ab term and writing a² + b² = (a + b)², when the correct relation is (a + b)² − 2ab."
+  - "Reading f(g(x)) as g(f(x)); composition works inside out, so g acts first."
+  - "Answering with the wrong root when the question asks for the 'larger' or 'positive' value, which leaves both roots in the options."
+  - "Taking the sum of the roots as b/a instead of −b/a, a sign slip that flips every derived answer."
+  - "Using the infinite-sum formula a/(1 − r) when |r| ≥ 1, where the series does not converge and the formula has no meaning."
+high_yield:
+  - "Sum and product of roots, and expressions such as α² + β² and 1/α + 1/β."
+  - "Nature of roots from the discriminant, and finding k for equal roots."
+  - "AP: nth term from two given terms, and the sum of n terms."
+  - "GP: common ratio from two terms and the infinite sum."
+  - "Simultaneous equations in word-problem form where only x + y is needed."
+  - "x + 1/x identities and a³ ± b³ from the sum or difference and the product."
+  - "Smallest integer or number of integers satisfying an inequality."
+quiz_ids: [A-q_algebra-001, A-q_algebra-002, A-q_algebra-003, A-q_algebra-004, A-q_algebra-005, A-q_algebra-006, A-q_algebra-007, A-q_algebra-008, A-q_algebra-009, A-q_algebra-010, A-q_algebra-011, A-q_algebra-012]

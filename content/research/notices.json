@@ -1,0 +1,21 @@
+{
+  "fetched_on": "2026-12-21",
+  "source_url": "https://cdac.in/index.aspx?id=acts",
+  "items": [
+    {
+      "title": "Admission Calendar (Feb-27)",
+      "url": "https://cdac.in/index.aspx?id=edu_acts_PGCPAdmission&impdate=true",
+      "date": null
+    },
+    {
+      "title": "C-CAT Candidate Login (Feb-27)",
+      "url": "https://cdac.in/index.aspx?id=studentslogin",
+      "date": null
+    },
+    {
+      "title": "PG Certificate Programmes Flyers",
+      "url": "https://cdac.in/index.aspx?id=acts_photo&dynamicid=PDF/PGCP_Flyers.pdf",
+      "date": null
+    }
+  ]
+}

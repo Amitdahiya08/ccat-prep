@@ -1,0 +1,153 @@
+id: eng_error
+title: Error Spotting & Sentence Correction
+section: A
+group: English
+summary: "Error-spotting looks like a test of instinct, but it is really a test of about a dozen rules applied in a fixed order. This chapter teaches those rules with contrast pairs and memory hooks, shows the exact traps that exam setters use, and gives you a scan routine you can run in under a minute per question."
+est_minutes: 40
+concepts:
+  - heading: "Why this matters and how C-CAT tests it"
+    body_md: |
+      Error spotting and sentence improvement are among the most rule-bound questions in the English part of the paper. Unlike reading comprehension, where you must interpret, here a single grammar rule decides the answer, and once you know the rule the question takes twenty seconds. That makes this topic a good place to collect marks quickly, provided you have the rules in a usable form rather than as a vague feeling for what "sounds right".
+
+      Two formats are commonly reported. In the first, a sentence is split into four parts, and you pick the part that contains the mistake, or pick "No error". In the second, one phrase is highlighted and you choose the best replacement from four options, the first of which usually repeats the original. The grammar behind both is the same. The difference is that in the second format you must also make sure that your replacement does not change the meaning and does not introduce a fresh error.
+
+      After this chapter you should be able to do three things. You should recognise the half-dozen error families that account for most questions. You should run a fixed scan order so that you do not stare at a sentence hoping the mistake will jump out. And you should know the particular phrases that are traps: *one of the*, *hardly ... than*, *avoid to do*, *the police has*. Because these items are repeated in different words, a little disciplined study here pays back more than the time it costs.
+
+  - heading: "A scan order that you can run in under a minute"
+    body_md: |
+      The reason many candidates struggle is that they read the sentence for meaning, and meaning is exactly what the sentence preserves even when it is wrong. So you must read for structure instead. A good routine has five checks, in this order, and you stop at the first fault you find, since a question normally has exactly one.
+
+      First, find the verb and its real subject and test agreement. Second, look at tense, and especially at any time word such as *yesterday*, *since*, *ago*, *by the time*, or an *if* clause. Third, check pronouns for case and for number. Fourth, check small words: prepositions, articles, and the fixed phrase patterns that go with particular verbs. Fifth, check adjectives, adverbs and the form of comparison. The order is by frequency, with the commonest errors first, which is why the routine is quick.
+
+      Before you start, split the sentence mentally into its four parts and notice which parts are underlined or numbered; the error is always inside one of them, except when "No error" is the answer. A helpful side rule: if you find two things that look wrong, one is probably acceptable in standard usage, and the one that breaks a firm rule such as agreement or tense is the one that the question setter intended.
+
+  - heading: "Subject-verb agreement: the first and biggest family"
+    body_md: |
+      The rule itself is simple: a singular subject takes a singular verb and a plural subject takes a plural verb. The difficulty is that setters hide the true subject. The most common disguise is an inserted phrase. In "The price of vegetables have risen sharply", the word nearest the verb is *vegetables*, which is plural, but the subject is *price*, so the verb must be *has risen*. The method is mechanical: cover everything between the subject and the verb, including phrases beginning with *of*, *in*, *along with*, *as well as*, *together with* and *besides*, and test the pair that remains. "The manager, along with his assistants, are planning" is wrong for the same reason; *along with* does not make the subject plural, so the verb is *is planning*.
+
+      A second family involves words that look plural but take a singular verb, or look singular but take a plural verb. *Mathematics*, *physics*, *news* and *economics* are singular. *Scenery*, *furniture*, *advice* and *information* are uncountable and singular. On the other side, *police*, *cattle*, *people* and *the poor* are plural, so "the police has arrested" and "the cattle is grazing" are errors. Collective nouns such as *committee*, *team* and *jury* take a singular verb when the group acts as one unit and a plural verb when the members act separately.
+
+      A third family is pronouns and quantifiers that look plural: *each*, *every*, *either*, *neither*, *one*, *everyone*, *anybody* are singular. "Each of the boys have completed" and "neither of the two answers were correct" are therefore both wrong; they need *has* and *was*. Remember that *of the boys* is only a phrase that follows the real subject *each*. For correlatives, the verb agrees with the noun *nearest* to it: "Neither the teacher nor the students were present" has a plural verb, while "Neither the students nor the teacher was present" has a singular one. For *not only ... but also*, the same nearest-noun rule applies.
+
+  - heading: "The one-of and any-other patterns"
+    body_md: |
+      Two patterns are repeated so often that they deserve their own memory hooks. The first is *one of the* followed by a plural noun and a singular verb. "He is one of the best players in the team" is correct, because the thing chosen from a set of players is one, and the set itself is plural. The most common wrong version is "one of the best player". Read *one of the* as a fixed trigger: the noun that follows must be plural, and the verb that follows is singular, since the true subject is *one*. A slightly more advanced form, "one of those who ...", takes a plural verb, as in "He is one of those who work late", because *who* refers to *those*, but this is rarely tested.
+
+      The second pattern is the comparison of one member of a group with the rest of its group. "She is more intelligent than any other girl in her class" needs a singular noun after *any other*, because you compare her with each of the others in turn. The error version says *girls*. It also needs the words *other*, because without them the sentence says that she is more intelligent than herself. Compare "She is the most intelligent girl in her class", which uses the superlative and a different structure, and "She is more intelligent than all the other girls", which uses *all the other* with a plural noun. The three forms mean the same, but the grammar of each is fixed.
+
+      A short list of companion rules belongs here. *Many a* takes a singular noun and verb ("Many a student has failed"). *A number of* takes a plural verb but *the number of* takes a singular verb. *Two-thirds of the land is* but *two-thirds of the students are*: the noun after *of* decides. These are small, but they are favoured because they cannot be solved by sound alone.
+
+  - heading: "Tense, time words and conditionals"
+    body_md: |
+      A tense error is nearly always revealed by a time word, so train yourself to hunt for one. A definite past time such as *yesterday*, *last week*, *in 2019* or *ago* demands the simple past: "I saw him yesterday", never "I have seen him yesterday". A period that started in the past and continues to now, marked by *since* or *for*, demands the present perfect: "I have not seen him since last Friday", and not "I did not see him since last Friday". The memory hook is that *since* names a point in time and *for* names a length of time, and both look backward from the present, so the verb must also reach to the present.
+
+      Some verbs describe states, not actions, and they usually refuse the continuous form. *Know*, *believe*, *want*, *like*, *love*, *understand*, *own* and *have* in the sense of possession are examples. So "He has been knowing the answer since morning" should be "He has known", and "I am having a car since 2015" should be "I have had a car since 2015". When *have* means eat, take or experience, as in "I am having lunch", the continuous is fine, so check the meaning.
+
+      Conditional sentences follow fixed pairs. The real or likely condition uses the present in the *if* part and the future in the main clause: "If it rains, we will stay". The unreal present condition uses the past in the *if* part and *would* in the main clause: "If I knew, I would tell". The unreal past condition uses the past perfect and *would have*: "If I had known the truth, I would have helped him". The common error is putting *would* inside the *if* clause, as in "If I would have known". The *if* part never takes *would*. In reported speech, the verb moves one step back, and time words shift: "Aman said that he will go tomorrow" becomes "he would go the next day". Keeping *will* and *tomorrow* inside a past-tense report is a classic fault.
+
+  - heading: "Pronouns and the choice of case"
+    body_md: |
+      The pronoun errors that matter for the examination are few. The first is case: subject forms (*I, he, she, we, they, who*) and object forms (*me, him, her, us, them, whom*). After a preposition or a verb that takes an object, use the object form. "Between you and me" is correct, and "between you and I" is a common error. "Let you and me settle this matter" is correct because *let* takes an object, so "Let you and I" is wrong. A good test is to remove the other person: "Let I settle" is obviously wrong, so the original must be *me*.
+
+      The second is number and agreement. A pronoun must agree with the noun it refers to, in number and person, and it must be unambiguous. "Every student must bring their own book" is increasingly accepted in speech, but exam keys follow the strict rule: *his or her*. After *each*, *every* and *one*, the pronoun is singular. "One must do one's duty" is formal and correct, while mixing "one ... his" is the error.
+
+      The third involves *who* and *whom*, *each other* and *one another*, and *myself*. *Who* is a subject and *whom* an object: "Whom did you meet?" and "Who called you?". *Each other* is for two persons and *one another* for more than two, though the distinction is relaxed in modern usage. The reflexive *myself* may be used only when the subject is *I* in the same clause: "I hurt myself" is fine, while "He gave it to myself" is wrong. Finally, *its* is the possessive of *it*, and *it's* means *it is*; setters use the second in place of the first.
+
+  - heading: "Prepositions, gerunds and fixed verb patterns"
+    body_md: |
+      Prepositions cannot be derived from logic; they are idioms, so they must be learnt as pairs. The ones that recur are *prefer X to Y* (not *than*), *superior, inferior, senior, junior to*, *different from*, *capable of*, *aware of*, *married to*, *good at*, *afraid of*, *accuse of*, *congratulate on*, *insist on*, *depend on*, *agree to a proposal but with a person* and *differ from*. Study them in a list, but test yourself by covering the preposition.
+
+      A related family concerns what follows a verb or preposition: a gerund (the *-ing* form) or an infinitive (*to* plus a base verb). After a preposition the verb must be a gerund. That is why "I am looking forward to hear from you" is wrong, since in this phrase *to* is a preposition, and the sentence should say *looking forward to hearing*. The same logic gives *succeed in solving*, *insist on going*, *worth doing*, *object to being*, and *used to waking* in the sense of being accustomed. A quick test: if you can replace *to* with *to the*, it is a preposition, as in *looking forward to the meeting*.
+
+      Certain verbs always take a gerund, with no infinitive: *avoid, enjoy, finish, mind, practise, suggest, consider, deny, postpone* and *admit*. "The teacher advised the students to avoid to waste their time" should be "avoid wasting". Others take the infinitive: *decide, hope, want, plan, manage, promise*. After *would rather*, *had better*, *let*, *make* and modal verbs, use the bare infinitive without *to*: "I would rather stay home". *Suggest* is also followed by a *that* clause, "She suggested that I take a break", not by an object and an infinitive, so "suggested me to take" is wrong.
+
+  - heading: "Articles, nouns and the words that are not countable"
+    body_md: |
+      Articles are tested in two ways. The first is the choice between *a* and *an*, which depends on sound, not spelling. Use *an* before a vowel sound and *a* before a consonant sound. So *an hour*, *an honest man*, *an MBA* and *an umbrella* take *an*, but *a university*, *a one-rupee coin*, *a European* and *a multinational* take *a*, because they begin with a *y* or *w* sound. "An multinational company" is therefore wrong. The second way concerns the zero article and the definite article: names of rivers, oceans and ranges take *the* (*the Ganga*), while names of most countries, cities and languages do not.
+
+      Uncountable nouns are the subtler family. *Advice, information, furniture, luggage, equipment, knowledge, news, scenery, traffic, progress, evidence* and *hair* have no plural form and cannot take *a* or *an*. "He gave me a good advice" is wrong and should be "good advice" or "a piece of advice". "The furniture are old" should be "is old". Use *much* and *little* with them, not *many* and *few*. Treat this list as a trap-list: when you see *a*, *an*, *many* or a plural verb with one of these words, an error is likely.
+
+      Two more points with nouns. A few words have different meanings in the singular and plural, such as *advice/advices* or *damage/damages*, and examiners avoid them. Compound nouns form the plural by adding *s* to the main word: *brothers-in-law*, *passers-by*. And a noun in a measure, such as "a five-year plan" or "a ten-rupee note", is singular when it works as an adjective before the noun.
+
+  - heading: "Adjectives, comparison and the connectors that pair up"
+    body_md: |
+      Comparison has simple rules that are broken in predictable ways. A short adjective forms the comparative with *-er* (*taller*), and a long adjective with *more* (*more intelligent*); you never use both. So "more taller", "most cleverest" and "more better" are errors. Adjectives that are absolute, such as *unique*, *perfect* and *complete*, do not take comparatives. For two persons use the comparative and for three or more the superlative: "the elder of the two", "the eldest of the three". *Elder* and *eldest* refer to family relations, while *older* and *oldest* refer to age in general. Prefer *to* with *superior, inferior, senior, junior, prefer*, because these Latin comparatives do not take *than*.
+
+      Several connectors work in pairs, and one half of the pair cannot be used with the wrong partner. *Hardly* and *scarcely* go with *when*, and *no sooner* goes with *than*: "Hardly had I closed the door when the phone rang" and "No sooner had I closed the door than the phone rang". Mixing them, as in *hardly ... than*, is a frequent error. After these negative adverbs at the start of a sentence, the verb comes before the subject (*had I*, not *I had*). *Though* and *although* cannot be followed by *but* or *yet* in the main clause: "Though he was poor, he never begged" is correct, and adding *but* is the error. In the same way, *because* and *so* cannot be used together in one sentence.
+
+      Finally, an indirect question keeps statement order and has no extra *that*: "She asked me where I was going", not "she asked me that where I was going". Double negatives, such as "He did not say nothing", also fail. Adverbs modify verbs and adjectives, so "He runs quick" should be *quickly*, while linking verbs such as *look, feel, taste* take adjectives: "The soup tastes good".
+
+  - heading: "Sentence improvement and the 'No error' option"
+    body_md: |
+      In sentence improvement, a phrase is highlighted and four replacements are offered, of which the first is normally the original. Treat the original as a candidate: if the sentence is already correct, choose the option that repeats it, which is usually labelled *No improvement*. If not, substitute each option into the sentence and read the full sentence, not only the phrase. The best option fixes the fault without changing the meaning and without introducing a new fault. For example, "She suggested me to take a break" could be replaced by "suggested that I take", which fixes the verb pattern and keeps the meaning.
+
+      A good error-spotting paper has some sentences with no error, and a candidate who has been trained only on faulty sentences tends to find a mistake in every one. Choose "No error" only after you have checked the five points in the scan: agreement, tense, pronoun, small words, comparison. A sentence such as "Not only the teacher but also the students were invited" is correct because the verb agrees with the nearest noun, *students*. "He asked whether I had finished my work" is correct reported speech. Because a correct sentence will often contain a feature that looks suspicious, such as a long inserted phrase, a pair like *not only ... but also*, or the preposition *despite* without *of*, the rule of thumb is: be sure the sentence breaks a rule you can name before you mark it wrong.
+
+      Time management matters. A question of this type deserves about 30 to 40 seconds. If you have checked the five points and found nothing, mark "No error" and move on, instead of rereading. A wrong answer costs one mark, so with +3 for a right answer, a guess between two surviving options is worth taking.
+
+  - heading: "If you remember only five things"
+    body_md: |
+      First, always find the true subject by covering the phrase between it and the verb, and remember that *each, every, either, neither* and *one* are singular while *police* and *cattle* are plural. Second, let the time word decide the tense: *since* with the present perfect, *yesterday* and *ago* with the simple past, and no *would* in an *if* clause. Third, after a preposition use a gerund (*looking forward to hearing*, *succeed in solving*), and after *avoid, enjoy, suggest* use a gerund too. Fourth, learn the traps of fixed pairs: *one of the* with a plural noun, *any other* with a singular noun, *hardly ... when*, *no sooner ... than*, and no *but* after *though*. Fifth, remember that uncountable nouns such as advice, information and furniture take no *a* and no plural. Run the five-point scan on every question and trust a rule you can name over a feeling that something sounds odd.
+formulas: []
+shortcuts:
+  - "Underlined verb? Cover everything between the subject and the verb, then test agreement on the pair that remains."
+  - "After *to*, ask whether you can insert *the*; if you can (looking forward to the day), a verb after it must be an -ing form."
+  - "Read the sentence in your head with each option substituted; a wrong collocation usually sounds off, but trust a named rule over a feeling."
+  - "If you find two suspicious parts, the one that breaks a firm rule (agreement, tense) is the intended error."
+  - "Scan for a time word first: yesterday and ago mean simple past, since means present perfect."
+  - "Any of 'a/an/many' next to advice, information, furniture, luggage, scenery is a red flag."
+  - "Keep a mental list of paired words: hardly-when, no sooner-than, not only-but also, neither-nor, either-or, scarcely-when."
+worked_examples:
+  - problem: "The price of vegetables / have risen / sharply / this month. Which part is wrong?"
+    solution_md: |
+      The subject is *price*, not *vegetables*, because *of vegetables* is only a phrase attached to it.
+      A singular subject needs *has risen*, so the error is in part 2.
+      The trap is the plural noun sitting right next to the verb.
+  - problem: "I did not / see him / since last / Friday. Which part is wrong?"
+    solution_md: |
+      *Since last Friday* names a starting point that runs up to now, so the sentence needs the present perfect: *I have not seen him since last Friday*.
+      The error is in part 1, *I did not*. The verb form *see* in part 2 is correct once the helping verb is fixed.
+  - problem: "He is one of the / best player / in the team / this year. Which part is wrong?"
+    solution_md: |
+      After *one of the* the noun must be plural, so *best player* should be *best players*.
+      The verb, if there were one, would be singular, because the subject is *one*. Error in part 2.
+  - problem: "Replace the highlighted words: She has been working here since January, and she **is liking** the job very much."
+    solution_md: |
+      *Like* is a state verb and is not normally used in the continuous form.
+      The correct replacement is *likes* (or *has liked* if the sentence stresses duration). The meaning is unchanged and no new fault is introduced.
+  - problem: "If I would have / known the truth, / I would have / helped him. Which part is wrong?"
+    solution_md: |
+      This is an unreal past condition, which needs the past perfect in the *if* clause and *would have* in the main clause.
+      The error is part 1: it should read *If I had known*. The *if* clause never takes *would*.
+  - problem: "Hardly had the match started / than it began / to rain heavily. Which part is wrong?"
+    solution_md: |
+      *Hardly* is paired with *when*, and *no sooner* is paired with *than*.
+      So the error is in part 2: *than it began* should be *when it began*. The inversion *Hardly had the match started* is correct.
+traps:
+  - "Fixing the noun nearest the verb instead of the true subject, which misses sentences like 'The price of vegetables have risen'."
+  - "Missing a time word such as yesterday, since or ago that forces a particular tense."
+  - "Choosing 'No error' without checking prepositions, articles and the fixed pairs such as hardly-when."
+  - "Accepting a replacement that fixes the fault but changes the meaning or introduces a new fault."
+  - "Treating the police, cattle, mathematics or scenery as if their number were obvious from the spelling, when the first two are plural and the last two singular."
+  - "Using a base verb after 'to' in 'looking forward to', forgetting that here 'to' is a preposition and needs an -ing form."
+  - "Using 'a' or 'an' by spelling instead of sound, so 'an multinational' or 'a hour' slip through."
+  - "Marking a correct sentence wrong because a long inserted phrase or a not-only-but-also pair looks unusual."
+  - "Putting would in the if clause of a past unreal condition, which is a very common planted error."
+high_yield:
+  - "Subject-verb agreement with phrases inserted between the subject and the verb."
+  - "Wrong tense with since, yesterday and ago."
+  - "Plural noun after one of the, singular noun after any other."
+  - "Gerund versus infinitive after fixed verbs and prepositions."
+  - "Hardly ... when and no sooner ... than."
+  - "Uncountable nouns with a or a plural verb: advice, furniture, information."
+quiz_ids:
+  - A-eng_error-001
+  - A-eng_error-004
+  - A-eng_error-007
+  - A-eng_error-010
+  - A-eng_error-013
+  - A-eng_error-016
+  - A-eng_error-019
+  - A-eng_error-022
+  - A-eng_error-025
+  - A-eng_error-028

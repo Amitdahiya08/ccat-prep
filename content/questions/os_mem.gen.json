@@ -1,0 +1,527 @@
+[
+  {
+    "id": "B-os_mem-500",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "medium",
+    "question": "Consider the reference string 5 2 2 5 0 4 6 5 0 5 2 3 2 3 2 with 3 initially empty frames. How many page faults occur under FIFO replacement?",
+    "options": [
+      "9",
+      "7",
+      "10",
+      "8"
+    ],
+    "answer": 0,
+    "explanation": "Simulate hit(H)/fault(F) per reference: FFHHFFFFFHFFHHH. Faults = 9. For comparison FIFO 9, LRU 9, OPT 7.",
+    "high_yield": true,
+    "tags": [
+      "page-replacement",
+      "fifo"
+    ],
+    "source_pattern": "FIFO page fault count"
+  },
+  {
+    "id": "B-os_mem-501",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "hard",
+    "question": "A process with 4 page frames (all empty at the start) references pages in this order: 1 3 4 0 4 0 5 0 3 0 5 1. Counting every miss, how many faults does FIFO paging produce?",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "answer": 1,
+    "explanation": "Simulate hit(H)/fault(F) per reference: FFFFHHFHHHHF. Faults = 6. For comparison FIFO 6, LRU 6, OPT 5.",
+    "high_yield": true,
+    "tags": [
+      "page-replacement",
+      "fifo"
+    ],
+    "source_pattern": "FIFO page fault count"
+  },
+  {
+    "id": "B-os_mem-502",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "medium",
+    "question": "Using LRU (least recently used) page replacement and a memory of 3 frames that begins empty, find the total number of page faults for the sequence 2 4 3 2 4 1 2 4 5 3 6 4 6 5 4.",
+    "options": [
+      "11",
+      "7",
+      "9",
+      "10"
+    ],
+    "answer": 2,
+    "explanation": "Simulate hit(H)/fault(F) per reference: FFFHHFHHFFFFHFH. Faults = 9. For comparison FIFO 11, LRU 9, OPT 7.",
+    "high_yield": true,
+    "tags": [
+      "page-replacement",
+      "lru"
+    ],
+    "source_pattern": "LRU page fault count"
+  },
+  {
+    "id": "B-os_mem-503",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "hard",
+    "question": "How often must a pager fetch from disk when the string 1 3 0 3 3 2 3 5 3 4 3 5 5 1 0 5 runs in 4 blank frames managed by LRU (least recently used) replacement?",
+    "options": [
+      "10",
+      "7",
+      "9",
+      "8"
+    ],
+    "answer": 3,
+    "explanation": "Simulate hit(H)/fault(F) per reference: FFFHHFHFHFHHHFFH. Faults = 8. For comparison FIFO 10, LRU 8, OPT 7.",
+    "high_yield": true,
+    "tags": [
+      "page-replacement",
+      "lru"
+    ],
+    "source_pattern": "LRU page fault count"
+  },
+  {
+    "id": "B-os_mem-504",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "medium",
+    "question": "The paging trace 6 2 2 3 6 1 3 0 2 2 2 1 is served by 3 frames, all free at time zero. Which fault count results if victims are chosen by the optimal (Belady/OPT) policy?",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "Simulate hit(H)/fault(F) per reference: FFHFHFHFHHHH. Faults = 5. For comparison FIFO 6, LRU 7, OPT 5.",
+    "high_yield": true,
+    "tags": [
+      "page-replacement",
+      "opt"
+    ],
+    "source_pattern": "OPT page fault count"
+  },
+  {
+    "id": "B-os_mem-505",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "medium",
+    "question": "Run the trace 2 1 5 4 4 1 5 0 4 2 1 1 1 0 1 3 through a 3-frame cache of pages under the optimal (Belady/OPT) eviction, assuming it starts empty, and report the miss count.",
+    "options": [
+      "8",
+      "7",
+      "10",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": "Simulate hit(H)/fault(F) per reference: FFFFHHHFHFHHHHHF. Faults = 7. For comparison FIFO 8, LRU 10, OPT 7.",
+    "high_yield": true,
+    "tags": [
+      "page-replacement",
+      "opt"
+    ],
+    "source_pattern": "OPT page fault count"
+  },
+  {
+    "id": "B-os_mem-506",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "medium",
+    "question": "Starting with 3 empty frames, the page reference string 5 6 0 3 1 0 5 4 0 0 1 0 5 5 5 is processed using FIFO replacement. How many page hits occur?",
+    "options": [
+      "10",
+      "8",
+      "5",
+      "6"
+    ],
+    "answer": 2,
+    "explanation": "Trace (FIFO, 3 frames) gives H/F pattern FFFFFHFFFHFHFHH; faults = 10, so hits = 15 - 10 = 5.",
+    "high_yield": true,
+    "tags": [
+      "page-replacement",
+      "fifo"
+    ],
+    "source_pattern": "FIFO page fault count"
+  },
+  {
+    "id": "B-os_mem-507",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "medium",
+    "question": "With 3 frames, initially empty, and LRU (least recently used) replacement, how many references in the string 4 6 2 1 0 3 6 2 6 1 1 2 6 5 1 find their page already in memory?",
+    "options": [
+      "11",
+      "5",
+      "7",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "Trace (LRU, 3 frames) gives H/F pattern FFFFFFFFHFHHHFF; faults = 11, so hits = 15 - 11 = 4.",
+    "high_yield": true,
+    "tags": [
+      "page-replacement",
+      "lru"
+    ],
+    "source_pattern": "LRU page fault count"
+  },
+  {
+    "id": "B-os_mem-508",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "hard",
+    "question": "A process with 4 page frames (all empty at the start) references pages in this order: 3 6 3 5 5 3 1 4 6 1 0 3 1 3 2 5. Counting every miss, how many faults does the optimal (Belady/OPT) paging produce?",
+    "options": [
+      "8",
+      "9",
+      "10",
+      "7"
+    ],
+    "answer": 0,
+    "explanation": "Simulate hit(H)/fault(F) per reference: FFHFHHFFHHFHHHFF. Faults = 8. For comparison FIFO 9, LRU 10, OPT 8.",
+    "high_yield": true,
+    "tags": [
+      "page-replacement",
+      "opt"
+    ],
+    "source_pattern": "OPT page fault count"
+  },
+  {
+    "id": "B-os_mem-509",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "medium",
+    "question": "Page size is 2048 bytes. The page table maps pages 0, 1, 2, 3 to frames 8, 7, 2, 10 respectively. What physical address does logical address 1278 map to?",
+    "options": [
+      "15614",
+      "17662",
+      "8",
+      "19710"
+    ],
+    "answer": 1,
+    "explanation": "Page = 1278 div 2048 = 0, offset = 1278 mod 2048 = 1278. Frame 8 gives 8 x 2048 + 1278 = 17662.",
+    "high_yield": false,
+    "tags": [
+      "paging",
+      "address-translation"
+    ],
+    "source_pattern": "logical to physical address"
+  },
+  {
+    "id": "B-os_mem-510",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "medium",
+    "question": "In a paging system with 2048-byte frames, a process's pages 0 to 3 sit in frames 12, 7, 5, 9 (in that order). Translate byte address 3710 of the process into the physical byte address.",
+    "options": [
+      "11902",
+      "2055",
+      "15998",
+      "18046"
+    ],
+    "answer": 2,
+    "explanation": "Page = 3710 div 2048 = 1, offset = 3710 mod 2048 = 1662. Frame 7 gives 7 x 2048 + 1662 = 15998.",
+    "high_yield": false,
+    "tags": [
+      "paging",
+      "address-translation"
+    ],
+    "source_pattern": "logical to physical address"
+  },
+  {
+    "id": "B-os_mem-511",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "medium",
+    "question": "Logical address 980 is issued by a process whose first four pages are held in frames 7, 10, 4, 8. If each page holds 2048 bytes, which physical address is accessed?",
+    "options": [
+      "21460",
+      "7",
+      "17364",
+      "15316"
+    ],
+    "answer": 3,
+    "explanation": "Page = 980 div 2048 = 0, offset = 980 mod 2048 = 980. Frame 7 gives 7 x 2048 + 980 = 15316.",
+    "high_yield": false,
+    "tags": [
+      "paging",
+      "address-translation"
+    ],
+    "source_pattern": "logical to physical address"
+  },
+  {
+    "id": "B-os_mem-512",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "easy",
+    "question": "A machine has 32-bit logical addresses and a page size of 4 KB. How many entries does a single-level page table need?",
+    "options": [
+      "2^20",
+      "2^21",
+      "2^19",
+      "2^12"
+    ],
+    "answer": 0,
+    "explanation": "Offset bits = log2(4096) = 12; page-number bits = 32 - 12 = 20; entries = 2^20 = 1048576.",
+    "high_yield": false,
+    "tags": [
+      "paging",
+      "page-table"
+    ],
+    "source_pattern": "page table entry count"
+  },
+  {
+    "id": "B-os_mem-513",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "easy",
+    "question": "With a 4 KB page and 36-bit virtual addresses, the number of virtual pages, and hence page-table entries, is",
+    "options": [
+      "2^25",
+      "2^24",
+      "2^23",
+      "2^12"
+    ],
+    "answer": 1,
+    "explanation": "Offset bits = log2(4096) = 12; page-number bits = 36 - 12 = 24; entries = 2^24 = 16777216.",
+    "high_yield": false,
+    "tags": [
+      "paging",
+      "page-table"
+    ],
+    "source_pattern": "page table entry count"
+  },
+  {
+    "id": "B-os_mem-514",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "easy",
+    "question": "Virtual addresses are 40 bits wide and pages are 8 KB each. Counting one entry per page, how large is a flat page table (in entries)?",
+    "options": [
+      "2^28",
+      "2^26",
+      "2^27",
+      "2^13"
+    ],
+    "answer": 2,
+    "explanation": "Offset bits = log2(8192) = 13; page-number bits = 40 - 13 = 27; entries = 2^27 = 134217728.",
+    "high_yield": false,
+    "tags": [
+      "paging",
+      "page-table"
+    ],
+    "source_pattern": "page table entry count"
+  },
+  {
+    "id": "B-os_mem-515",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "medium",
+    "question": "TLB lookup takes 20 ns and a memory access takes 100 ns. With a single-level page table and a TLB hit ratio of 95%, what is the effective memory access time?",
+    "options": [
+      "105 ns",
+      "124 ns",
+      "120 ns",
+      "125 ns"
+    ],
+    "answer": 3,
+    "explanation": "EAT = h(t + m) + (1-h)(t + 2m) = 0.95(20+100) + 0.05(20+200) = 125 ns. A miss costs the TLB probe plus two memory accesses (table, then data).",
+    "high_yield": true,
+    "tags": [
+      "tlb",
+      "eat"
+    ],
+    "source_pattern": "TLB effective access time"
+  },
+  {
+    "id": "B-os_mem-516",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "medium",
+    "question": "A paged system probes its TLB in 20 ns; main memory needs 120 ns per access. 80% of translations hit in the TLB and the page table has one level. Find the average time to fetch one data word.",
+    "options": [
+      "164 ns",
+      "144 ns",
+      "160 ns",
+      "140 ns"
+    ],
+    "answer": 0,
+    "explanation": "EAT = h(t + m) + (1-h)(t + 2m) = 0.8(20+120) + 0.2(20+240) = 164 ns. A miss costs the TLB probe plus two memory accesses (table, then data).",
+    "high_yield": true,
+    "tags": [
+      "tlb",
+      "eat"
+    ],
+    "source_pattern": "TLB effective access time"
+  },
+  {
+    "id": "B-os_mem-517",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "medium",
+    "question": "For a one-level page table, main-memory time 120 ns, associative-cache time 5 ns and hit rate 0.7, compute the mean time per memory reference.",
+    "options": [
+      "156 ns",
+      "161 ns",
+      "159.5 ns",
+      "125 ns"
+    ],
+    "answer": 1,
+    "explanation": "EAT = h(t + m) + (1-h)(t + 2m) = 0.7(5+120) + 0.3(5+240) = 161 ns. A miss costs the TLB probe plus two memory accesses (table, then data).",
+    "high_yield": true,
+    "tags": [
+      "tlb",
+      "eat"
+    ],
+    "source_pattern": "TLB effective access time"
+  },
+  {
+    "id": "B-os_mem-518",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "hard",
+    "question": "Memory access takes 100 ns and servicing a page fault takes 8 ms. If the page-fault rate is 0.0002, what is the effective access time in ns?",
+    "options": [
+      "1600 ns",
+      "7998400.02 ns",
+      "1699.98 ns",
+      "3399.96 ns"
+    ],
+    "answer": 2,
+    "explanation": "Convert 8 ms = 8000000 ns. EAT = (1-p)m + p x service = 0.9998 x 100 + 0.0002 x 8000000 = 1699.98 ns.",
+    "high_yield": false,
+    "tags": [
+      "demand-paging",
+      "eat"
+    ],
+    "source_pattern": "demand paging effective access time"
+  },
+  {
+    "id": "B-os_mem-519",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "hard",
+    "question": "Under demand paging, one in every 5000 references faults; a fault is handled in 8 ms while a normal reference costs 100 ns. The expected time per reference is",
+    "options": [
+      "1600 ns",
+      "7998400.02 ns",
+      "3399.96 ns",
+      "1699.98 ns"
+    ],
+    "answer": 3,
+    "explanation": "Convert 8 ms = 8000000 ns. EAT = (1-p)m + p x service = 0.9998 x 100 + 0.0002 x 8000000 = 1699.98 ns.",
+    "high_yield": false,
+    "tags": [
+      "demand-paging",
+      "eat"
+    ],
+    "source_pattern": "demand paging effective access time"
+  },
+  {
+    "id": "B-os_mem-520",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "easy",
+    "question": "A process of 12722 bytes is loaded into a paged system with 2048-byte pages. How many bytes of internal fragmentation result?",
+    "options": [
+      "1614",
+      "434",
+      "2048",
+      "1714"
+    ],
+    "answer": 0,
+    "explanation": "Pages needed = ceil(12722/2048) = 7; allocated 14336; wasted = 14336 - 12722 = 1614. The unused tail of the last page is the internal fragmentation (434 is only the used part).",
+    "high_yield": false,
+    "tags": [
+      "fragmentation",
+      "paging"
+    ],
+    "source_pattern": "internal fragmentation in paging"
+  },
+  {
+    "id": "B-os_mem-521",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "easy",
+    "question": "Memory is divided into 2048-byte frames. Loading a 13629-byte program leaves how many bytes unused inside its final frame?",
+    "options": [
+      "1341",
+      "707",
+      "2048",
+      "807"
+    ],
+    "answer": 1,
+    "explanation": "Pages needed = ceil(13629/2048) = 7; allocated 14336; wasted = 14336 - 13629 = 707. The unused tail of the last page is the internal fragmentation (1341 is only the used part).",
+    "high_yield": false,
+    "tags": [
+      "fragmentation",
+      "paging"
+    ],
+    "source_pattern": "internal fragmentation in paging"
+  },
+  {
+    "id": "B-os_mem-522",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "hard",
+    "question": "Free holes in memory, in address order, are 200 KB, 500 KB, 300 KB, 600 KB, 150 KB. Requests of 400 KB, 450 KB and 280 KB arrive in that order and are placed using first-fit (a hole keeps its remainder). What is the size of the hole, before allocation, that serves the 280 KB request?",
+    "options": [
+      "150 KB",
+      "200 KB",
+      "300 KB",
+      "500 KB"
+    ],
+    "answer": 2,
+    "explanation": "first-fit trace: 400 KB -> hole 2 (500 KB), left 100; 450 KB -> hole 4 (600 KB), left 150; 280 KB -> hole 3 (300 KB), left 20. The last request is served by a 300 KB hole.",
+    "high_yield": false,
+    "tags": [
+      "allocation",
+      "first-fit"
+    ],
+    "source_pattern": "first/best/worst fit placement"
+  },
+  {
+    "id": "B-os_mem-523",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "hard",
+    "question": "Free holes in memory, in address order, are 150 KB, 600 KB, 150 KB, 200 KB, 250 KB. Requests of 120 KB, 450 KB and 180 KB arrive in that order and are placed using best-fit (a hole keeps its remainder). What is the size of the hole, before allocation, that serves the 180 KB request?",
+    "options": [
+      "250 KB",
+      "150 KB",
+      "600 KB",
+      "200 KB"
+    ],
+    "answer": 3,
+    "explanation": "best-fit trace: 120 KB -> hole 1 (150 KB), left 30; 450 KB -> hole 2 (600 KB), left 150; 180 KB -> hole 4 (200 KB), left 20. The last request is served by a 200 KB hole.",
+    "high_yield": false,
+    "tags": [
+      "allocation",
+      "best-fit"
+    ],
+    "source_pattern": "first/best/worst fit placement"
+  },
+  {
+    "id": "B-os_mem-524",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "hard",
+    "question": "Free holes in memory, in address order, are 150 KB, 100 KB, 300 KB, 100 KB, 300 KB. Requests of 180 KB, 280 KB and 90 KB arrive in that order and are placed using worst-fit (a hole keeps its remainder). What is the size of the hole, before allocation, that serves the 90 KB request?",
+    "options": [
+      "150 KB",
+      "100 KB",
+      "300 KB",
+      "200 KB"
+    ],
+    "answer": 0,
+    "explanation": "worst-fit trace: 180 KB -> hole 3 (300 KB), left 120; 280 KB -> hole 5 (300 KB), left 20; 90 KB -> hole 1 (150 KB), left 60. The last request is served by a 150 KB hole.",
+    "high_yield": false,
+    "tags": [
+      "allocation",
+      "worst-fit"
+    ],
+    "source_pattern": "first/best/worst fit placement"
+  }
+]

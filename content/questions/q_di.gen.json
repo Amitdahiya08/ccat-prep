@@ -1,0 +1,372 @@
+[
+  {
+    "id": "A-q_di-500",
+    "section": "A",
+    "topic": "q_di",
+    "difficulty": "easy",
+    "question": "The table gives units sold (in hundreds) by a shop.\n\n| Item | 2017 | 2018 | 2019 | 2020 | 2021 |\n|---|---|---|---|---|---|\n| Cameras | 280 | 480 | 500 | 360 | 260 |\n| Laptops | 440 | 520 | 840 | 780 | 460 |\n| Monitors | 320 | 380 | 840 | 740 | 220 |\n| Phones | 700 | 840 | 540 | 420 | 280 |\n\nBy what percent did the sales of Laptops increase from 2018 to 2020?",
+    "options": [
+      "33%",
+      "50%",
+      "55%",
+      "45%"
+    ],
+    "answer": 1,
+    "explanation": "Increase = 780 - 520 = 260. Percent increase = 260/520 x 100 = 50%. Dividing by the later value 780 (giving about 33%) is the common slip.",
+    "high_yield": true,
+    "tags": [
+      "percent-change",
+      "table"
+    ],
+    "source_pattern": "table percentage increase between two years"
+  },
+  {
+    "id": "A-q_di-501",
+    "section": "A",
+    "topic": "q_di",
+    "difficulty": "easy",
+    "question": "A family spends its monthly income of ₹120000 as shown by this pie chart (data in table form).\n\n| Head | Share (%) |\n|---|---|\n| Education | 10 |\n| Utilities | 5 |\n| Food | 15 |\n| Rent | 20 |\n| Travel | 50 |\n\nHow much is spent on Utilities?",
+    "options": [
+      "₹12000",
+      "₹18000",
+      "₹6000",
+      "₹24000"
+    ],
+    "answer": 2,
+    "explanation": "Utilities takes 5% of ₹120000: 5/100 x 120000 = ₹6000.",
+    "high_yield": true,
+    "tags": [
+      "pie-chart",
+      "percent-of-total"
+    ],
+    "source_pattern": "pie chart amount from percentage share"
+  },
+  {
+    "id": "A-q_di-502",
+    "section": "A",
+    "topic": "q_di",
+    "difficulty": "easy",
+    "question": "The expenditure of a firm is given below.\n\n| Head | Share (%) |\n|---|---|\n| Health | 15 |\n| Travel | 5 |\n| Food | 55 |\n| Utilities | 5 |\n| Rent | 20 |\n\nWhat central angle represents Food in the pie chart?",
+    "options": [
+      "198°",
+      "165°",
+      "18°",
+      "216°"
+    ],
+    "answer": 0,
+    "explanation": "The full circle is 360° for 100%, so 1% = 3.6°. Food: 55 x 3.6 = 198°.",
+    "high_yield": false,
+    "tags": [
+      "pie-chart",
+      "central-angle"
+    ],
+    "source_pattern": "pie chart central angle"
+  },
+  {
+    "id": "A-q_di-503",
+    "section": "A",
+    "topic": "q_di",
+    "difficulty": "medium",
+    "question": "Imports and exports (₹ crore) of a country are given.\n\n| Year | 2017 | 2018 | 2019 | 2020 | 2021 |\n|---|---|---|---|---|---|\n| Imports | 370 | 600 | 380 | 310 | 650 |\n| Exports | 590 | 670 | 390 | 640 | 440 |\n\nIn which year was the absolute difference between imports and exports the largest?",
+    "options": [
+      "2017",
+      "2018",
+      "2019",
+      "2020"
+    ],
+    "answer": 3,
+    "explanation": "Differences: 2017: |370-590| = 220, 2018: |600-670| = 70, 2019: |380-390| = 10, 2020: |310-640| = 330, 2021: |650-440| = 210. The largest is 330 in 2020.",
+    "high_yield": false,
+    "tags": [
+      "bar-chart",
+      "difference"
+    ]
+  },
+  {
+    "id": "A-q_di-504",
+    "section": "A",
+    "topic": "q_di",
+    "difficulty": "easy",
+    "question": "Annual production of Monitors (in thousand units):\n\n| Year | 2018 | 2019 | 2020 | 2021 | 2022 |\n|---|---|---|---|---|---|\n| Units | 640 | 660 | 600 | 680 | 810 |\n\nWhat is the average annual production over these five years?",
+    "options": [
+      "684",
+      "678",
+      "670",
+      "692"
+    ],
+    "answer": 1,
+    "explanation": "Sum = 640 + 660 + 600 + 680 + 810 = 3390. Average = 3390/5 = 678 thousand units.",
+    "high_yield": false,
+    "tags": [
+      "average",
+      "table"
+    ],
+    "source_pattern": "average from a data table"
+  },
+  {
+    "id": "A-q_di-505",
+    "section": "A",
+    "topic": "q_di",
+    "difficulty": "medium",
+    "question": "Sales (in lakh ₹):\n\n| Item | 2019 | 2020 | 2021 | 2022 |\n|---|---|---|---|---|\n| Monitors | 450 | 450 | 160 | 130 |\n| Cameras | 140 | 360 | 270 | 140 |\n\nWhat is the ratio of the total sales of Monitors to the total sales of Cameras over the four years?",
+    "options": [
+      "13:17",
+      "13:14",
+      "17:13",
+      "18:13"
+    ],
+    "answer": 2,
+    "explanation": "Total Monitors = 1190; total Cameras = 910. Ratio = 1190:910 = 17:13 in lowest terms.",
+    "high_yield": false,
+    "tags": [
+      "ratio",
+      "table"
+    ]
+  },
+  {
+    "id": "A-q_di-506",
+    "section": "A",
+    "topic": "q_di",
+    "difficulty": "medium",
+    "question": "Results of four classes in a test:\n\n| Class | Appeared | Passed |\n|---|---|---|\n| Class A | 120 | 81 |\n| Class B | 50 | 41 |\n| Class C | 120 | 75 |\n| Class D | 110 | 70 |\n\nWhat is the overall pass percentage, correct to one decimal place?",
+    "options": [
+      "66.8%",
+      "68.9%",
+      "68.8%",
+      "64.8%"
+    ],
+    "answer": 0,
+    "explanation": "Total passed = 267, total appeared = 400. Overall = 267/400 x 100 = 66.8%. Averaging the four class percentages (68.9%) is wrong because the classes differ in size.",
+    "high_yield": false,
+    "tags": [
+      "weighted-percent",
+      "table"
+    ]
+  },
+  {
+    "id": "A-q_di-507",
+    "section": "A",
+    "topic": "q_di",
+    "difficulty": "hard",
+    "question": "Profit of a company (₹ lakh) over five years:\n\n| Year | 2018 | 2019 | 2020 | 2021 | 2022 |\n|---|---|---|---|---|---|\n| Profit | 330 | 100 | 250 | 430 | 230 |\n\nIn which year was the percentage growth over the previous year the highest?",
+    "options": [
+      "2019",
+      "2021",
+      "2022",
+      "2020"
+    ],
+    "answer": 3,
+    "explanation": "Growth %: 2019: -230/330 = -69.7%; 2020: 150/100 = 150.0%; 2021: 180/250 = 72.0%; 2022: -200/430 = -46.5%. Highest is 2020. Note the largest absolute rise (2021) is not the largest percentage rise.",
+    "high_yield": false,
+    "tags": [
+      "growth-rate",
+      "line-graph"
+    ],
+    "source_pattern": "line graph highest percentage growth"
+  },
+  {
+    "id": "A-q_di-508",
+    "section": "A",
+    "topic": "q_di",
+    "difficulty": "medium",
+    "question": "Revenue (₹ lakh) by product line:\n\n| Item | 2020 | 2021 | 2022 | 2023 |\n|---|---|---|---|---|\n| Monitors | 270 | 370 | 120 | 280 |\n| Printers | 240 | 180 | 150 | 120 |\n| Cameras | 130 | 170 | 140 | 120 |\n| Tablets | 390 | 340 | 350 | 270 |\n\nIn 2023, Tablets contributed what percent of that year's total revenue (to one decimal place)?",
+    "options": [
+      "34.2%",
+      "37.9%",
+      "36.2%",
+      "31.7%"
+    ],
+    "answer": 0,
+    "explanation": "2023 total = 280 + 120 + 120 + 270 = 790. Share = 270/790 x 100 = 34.2%.",
+    "high_yield": false,
+    "tags": [
+      "percent-of-total",
+      "table"
+    ]
+  },
+  {
+    "id": "A-q_di-509",
+    "section": "A",
+    "topic": "q_di",
+    "difficulty": "medium",
+    "question": "A firm's revenue and expenditure (₹ lakh):\n\n| Year | 2019 | 2020 | 2021 | 2022 |\n|---|---|---|---|---|\n| Revenue | 609 | 476 | 264 | 546 |\n| Expenditure | 580 | 340 | 240 | 520 |\n\nWhat was the percentage profit in 2020, taking profit as a percent of expenditure?",
+    "options": [
+      "29%",
+      "40%",
+      "45%",
+      "35%"
+    ],
+    "answer": 1,
+    "explanation": "Profit = 476 - 340 = 136. Profit % = 136/340 x 100 = 40%. Using revenue as the base gives about 29%, which is not asked.",
+    "high_yield": true,
+    "tags": [
+      "profit-percent",
+      "table"
+    ],
+    "source_pattern": "profit percent from revenue and expenditure table"
+  },
+  {
+    "id": "A-q_di-510",
+    "section": "A",
+    "topic": "q_di",
+    "difficulty": "hard",
+    "question": "Two companies spend their budgets as follows.\n\n| Company | Total budget (₹) | Share spent on Education |\n|---|---|---|\n| P | 60000 | 35% |\n| Q | 40000 | 20% |\n\nBy how much does P's spending on Education exceed Q's?",
+    "options": [
+      "₹29000",
+      "₹14000",
+      "₹13000",
+      "₹7500"
+    ],
+    "answer": 2,
+    "explanation": "P: 35% of 60000 = 21000. Q: 20% of 40000 = 8000. Difference = 13000. Comparing only the percentages is wrong because the budgets differ.",
+    "high_yield": false,
+    "tags": [
+      "two-charts",
+      "percent-of-total"
+    ]
+  },
+  {
+    "id": "A-q_di-511",
+    "section": "A",
+    "topic": "q_di",
+    "difficulty": "easy",
+    "question": "Complaints received at the Surat office:\n\n| Month | Jan | Feb | Mar | Apr | Total |\n|---|---|---|---|---|---|\n| Count | ? | 250 | 340 | 220 | 1140 |\n\nHow many complaints were received in Jan?",
+    "options": [
+      "340",
+      "310",
+      "360",
+      "330"
+    ],
+    "answer": 3,
+    "explanation": "Known months add to 810. Missing = 1140 - 810 = 330.",
+    "high_yield": false,
+    "tags": [
+      "missing-value",
+      "table"
+    ]
+  },
+  {
+    "id": "A-q_di-512",
+    "section": "A",
+    "topic": "q_di",
+    "difficulty": "medium",
+    "question": "Output (thousand units):\n\n| Item | 2019 | 2020 | 2021 | 2022 |\n|---|---|---|---|---|\n| Printers | 490 | 190 | 390 | 270 |\n| Monitors | 310 | 440 | 430 | 130 |\n\nPrinters output in 2020 is what percent of Monitors output in 2022 (to one decimal place)?",
+    "options": [
+      "146.2%",
+      "68.4%",
+      "149.2%",
+      "142.2%"
+    ],
+    "answer": 0,
+    "explanation": "190/130 x 100 = 146.2%. The question compares Printers of 2020 with Monitors of 2022; swapping the two gives a different value.",
+    "high_yield": false,
+    "tags": [
+      "percent-of",
+      "table"
+    ]
+  },
+  {
+    "id": "A-q_di-513",
+    "section": "A",
+    "topic": "q_di",
+    "difficulty": "hard",
+    "question": "A pie chart shows shares of a household budget: Rent 20%, Food 10%, Travel 15%, Savings 25%, and the remaining share is 'Others'. The amount spent on Savings is ₹23000. How much is spent on Others?",
+    "options": [
+      "₹92000",
+      "₹64400",
+      "₹32200",
+      "₹27600"
+    ],
+    "answer": 3,
+    "explanation": "25% = ₹23000, so the total is ₹92000. Others = 100 - 70 = 30% of 92000 = ₹27600.",
+    "high_yield": false,
+    "tags": [
+      "pie-chart",
+      "reverse-percent"
+    ]
+  },
+  {
+    "id": "A-q_di-514",
+    "section": "A",
+    "topic": "q_di",
+    "difficulty": "easy",
+    "question": "The table gives units sold (in hundreds) by a shop.\n\n| Item | 2019 | 2020 | 2021 | 2022 | 2023 |\n|---|---|---|---|---|---|\n| Cameras | 360 | 640 | 660 | 520 | 860 |\n| Printers | 520 | 580 | 600 | 400 | 320 |\n| Monitors | 820 | 420 | 340 | 600 | 780 |\n| Phones | 240 | 320 | 480 | 512 | 440 |\n\nBy what percent did the sales of Phones increase from 2020 to 2022?",
+    "options": [
+      "38%",
+      "60%",
+      "65%",
+      "55%"
+    ],
+    "answer": 1,
+    "explanation": "Increase = 512 - 320 = 192. Percent increase = 192/320 x 100 = 60%. Dividing by the later value 512 (giving about 38%) is the common slip.",
+    "high_yield": true,
+    "tags": [
+      "percent-change",
+      "table"
+    ],
+    "source_pattern": "table percentage increase between two years"
+  },
+  {
+    "id": "A-q_di-515",
+    "section": "A",
+    "topic": "q_di",
+    "difficulty": "easy",
+    "question": "A family spends its monthly income of ₹60000 as shown by this pie chart (data in table form).\n\n| Head | Share (%) |\n|---|---|\n| Savings | 10 |\n| Travel | 40 |\n| Utilities | 15 |\n| Health | 15 |\n| Education | 20 |\n\nHow much is spent on Savings?",
+    "options": [
+      "₹24000",
+      "₹9000",
+      "₹6000",
+      "₹12000"
+    ],
+    "answer": 2,
+    "explanation": "Savings takes 10% of ₹60000: 10/100 x 60000 = ₹6000.",
+    "high_yield": true,
+    "tags": [
+      "pie-chart",
+      "percent-of-total"
+    ],
+    "source_pattern": "pie chart amount from percentage share"
+  },
+  {
+    "id": "A-q_di-516",
+    "section": "A",
+    "topic": "q_di",
+    "difficulty": "hard",
+    "question": "Profit of a company (₹ lakh) over five years:\n\n| Year | 2018 | 2019 | 2020 | 2021 | 2022 |\n|---|---|---|---|---|---|\n| Profit | 200 | 260 | 460 | 150 | 300 |\n\nIn which year was the percentage growth over the previous year the highest?",
+    "options": [
+      "2019",
+      "2020",
+      "2021",
+      "2022"
+    ],
+    "answer": 3,
+    "explanation": "Growth %: 2019: 60/200 = 30.0%; 2020: 200/260 = 76.9%; 2021: -310/460 = -67.4%; 2022: 150/150 = 100.0%. Highest is 2022. Note the largest absolute rise (2020) is not the largest percentage rise.",
+    "high_yield": false,
+    "tags": [
+      "growth-rate",
+      "line-graph"
+    ],
+    "source_pattern": "line graph highest percentage growth"
+  },
+  {
+    "id": "A-q_di-517",
+    "section": "A",
+    "topic": "q_di",
+    "difficulty": "medium",
+    "question": "A firm's revenue and expenditure (₹ lakh):\n\n| Year | 2019 | 2020 | 2021 | 2022 |\n|---|---|---|---|---|\n| Revenue | 312 | 598 | 374 | 456 |\n| Expenditure | 240 | 460 | 340 | 380 |\n\nWhat was the percentage profit in 2021, taking profit as a percent of expenditure?",
+    "options": [
+      "9%",
+      "10%",
+      "15%",
+      "5%"
+    ],
+    "answer": 1,
+    "explanation": "Profit = 374 - 340 = 34. Profit % = 34/340 x 100 = 10%. Using revenue as the base gives about 9%, which is not asked.",
+    "high_yield": true,
+    "tags": [
+      "profit-percent",
+      "table"
+    ],
+    "source_pattern": "profit percent from revenue and expenditure table"
+  }
+]

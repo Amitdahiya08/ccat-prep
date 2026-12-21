@@ -1,0 +1,128 @@
+id: eng_rc
+title: Reading Comprehension
+section: A
+group: English
+summary: "Reading comprehension rewards a method, not speed alone. This chapter shows how to read a short passage for its skeleton, how each question type is built, how to tell a fact from an inference, and how to eliminate the four kinds of wrong option that exam setters write again and again."
+est_minutes: 38
+concepts:
+  - heading: "Why this matters and how C-CAT tests it"
+    body_md: |
+      A reading comprehension set gives you a short passage, commonly around 100 to 150 words in this kind of paper, followed by one to three questions. Because the passages are short, the real contest is not about vocabulary or stamina but about discipline: answering from the passage, and only from the passage. A candidate who reads quickly and answers from general knowledge or personal opinion will fall for the options that are true in life but are not supported by the text.
+
+      The questions commonly reported fall into a few types: finding the main idea or a suitable title, picking out a stated detail, drawing an inference, working out the meaning of a word in context, judging the author's tone or purpose, and "which of the following is NOT true" questions. Each type has its own way of being attacked, and each has its own kind of trap. Once you know the types you can often tell what the question is asking from its first three words.
+
+      After this chapter you should be able to read a passage in under a minute and still know what it says, recognise the question type at once, locate evidence quickly, and eliminate wrong options by their typical faults. The method is also self-checking: if you cannot point to a line in the passage that supports your answer, you do not have an answer yet.
+
+  - heading: "Reading for the skeleton, not for every word"
+    body_md: |
+      Every passage has a skeleton: a topic (what it is about), a main point (what the author says about the topic), and a direction (does the author support, criticise, explain, or compare?). The skeleton is found in a few predictable places. The first sentence normally introduces the topic, and the last sentence frequently states the conclusion or a recommendation. In between, the body supplies reasons, examples and numbers.
+
+      Signal words reveal the direction of the argument. *However, but, yet, although, despite* announce a turn, and the idea after the turn is usually the author's real point. *Therefore, thus, so* announce a conclusion. *For example, such as, for instance* announce supporting detail that you can skim. *First, second, finally* announce a list. A sentence that begins "Many people believe ... " is usually setting up an idea that the author will then correct, so do not mistake the myth for the author's view.
+
+      A good first pass lasts thirty to forty seconds. You read the passage once at ordinary speed, noting the topic and the turn, and you form a one-line summary in your head: "Urban beekeeping is growing, with benefits and some limits", or "Cycling thrives only where people feel safe". Do not try to memorise details; you will return to the text for those. A one-line summary protects you from the most common mistake, which is to answer a main-idea question with a detail.
+
+  - heading: "Two passes: skim, then question-led search"
+    body_md: |
+      The most efficient order is to read the passage once for its skeleton, then read the question, and then return to the passage to find the exact lines that answer it. Reading the question first is also workable, but only if you read the passage in the light of that question and do not stop at the first matching word. Either way, never answer from memory of the first read.
+
+      The second pass is a search. Pick out the key words of the question (a name, a number, a distinctive noun) and scan the passage for them or for their synonyms. Examiners rarely repeat the same words in the answer option, so the option may use a paraphrase: the passage says "pesticides are less common in cities" and the option says "city honey may contain fewer chemical traces". Read the whole sentence, and often the one before and after it, because a detail question is frequently decided by a qualifier such as *often*, *some* or *mostly*.
+
+      Time is tight, so budget it. If a passage has two questions, about 40 seconds to read, 20 seconds per question, and no more than about 80 seconds in total is a safe plan. A candidate who rereads the entire passage for each question will lose the time that a quick locate-and-verify routine would save.
+
+  - heading: "The question types and how to attack each"
+    body_md: |
+      **Main idea or title.** The answer covers the whole passage, not one example. Test each option by asking whether it covers every paragraph or only a part. An option that matches a detail but misses the turn (for instance, listing three benefits when the passage ends by noting a drawback) is too narrow. An option that goes beyond the passage, giving a lesson the author never states, is too broad. A good title is neither.
+
+      **Detail or fact.** The answer is stated in the passage, perhaps in other words. Find the lines, read the full sentence, and match every part of the option to them. If any part of the option is missing or contradicted, reject it. **Inference.** The answer follows logically from what is stated, but is not stated itself. It requires one step, no more. If the passage says that dry wells began to fill after villagers built small dams, an inference is that the dams helped to restore the water, but not that the whole district became rich.
+
+      **Vocabulary in context.** The question asks what a word means in this sentence, which may differ from its dictionary meaning. Replace the word with each option and read the sentence; the right option keeps the meaning and the grammar. **Tone, attitude and purpose.** Look at the adjectives and at the last sentence. Most passages in an aptitude paper are informative and balanced, so words like *informative, cautious, balanced, analytical* are more often right than *angry, hostile* or *thrilled*. **NOT/EXCEPT.** Three options are true according to the passage and one is false or absent; mark each option true or false and pick the odd one out.
+
+  - heading: "Fact versus inference, and the danger of going too far"
+    body_md: |
+      A **fact** in this context is something the passage states: you can put your finger on it. An **inference** is a conclusion that the passage makes necessary or highly probable, with one logical step. Suppose a passage says: "Cities use fewer pesticides than large farms, so city honey tends to carry fewer chemical traces." A fact is that cities use fewer pesticides than large farms. An inference is that honey made by city bees may be less contaminated than honey made near big farms. A claim that "all city honey is safe" goes beyond the text, because the passage said "tends to", not "always".
+
+      Three kinds of overreach cause most wrong answers on inference questions. The first is **extreme wording**: *always, never, only, all, none, completely, entirely* make a claim much stronger than the usual cautious text. The second is **outside knowledge**: an option that is true in the world but that the passage never mentions. The exam asks what the passage supports, and your knowledge is not evidence. The third is **reversal**, where the option swaps cause and effect or turns "A helps B" into "B helps A".
+
+      A useful discipline is to say to yourself, "Which line supports this option?" If you can quote the line, the option is safe. If you find yourself thinking "that is probably true because ... ", the option is based on outside reasoning and is suspect. When the passage uses hedging words such as *may, can, often, tends to, suggests*, the correct option will usually hedge in the same way.
+
+  - heading: "Elimination: the four faces of a wrong option"
+    body_md: |
+      Setters write wrong options on a small number of patterns, and knowing the patterns lets you cross out options fast. The first pattern is **contradiction**: the option says the opposite of the passage, often with just one word changed. The second is **true but not in the passage**: a sensible statement that you would agree with, which the passage does not say. The third is **extreme**: it uses absolute words or a degree that the passage does not support. The fourth is **partial**: it is true of one part of the passage but fails as a main idea or a summary.
+
+      Use these as a checklist when two options look similar. Ask whether each option contradicts a line, whether it is in the passage at all, whether it is stronger than the text, and whether it covers the whole point. The option that survives all four tests is correct. In practice, the surviving option is often moderate in tone, qualified rather than absolute, and phrased in terms close to the passage.
+
+      A final guard against being fooled: be wary of an option that repeats many words from the passage. Setters know that candidates match words, so the contradictory option is often the one with the most copied phrases, with a small twist in meaning such as a swapped subject or a negation. Match meaning, not words.
+
+  - heading: "Vocabulary in context, tone and purpose"
+    body_md: |
+      A single word often has several meanings, and the question picks the one that the passage uses. For "The research gave a lasting boost to the field", the word *boost* means an increase or a lift, and not a push or a kick, though those are also possible meanings of the word in other sentences. The method is to read the sentence, decide in your own words what the word is doing, and choose the option closest to your own gloss. If two options fit, test them in the sentence; one will break the grammar or the sense. Where the word is unfamiliar, use the surrounding clues: a contrast word, an example, or a definition in the next clause.
+
+      Tone questions ask how the author feels, and the answer is in the choice of adjectives and in the verbs. Phrases such as *has been praised, remarkable, encouraging* suggest an approving tone; *fails to, overlooks, merely* suggest criticism; neutral reporting of facts suggests an informative tone. A balanced passage that notes both gains and losses is described as *balanced* or *measured*. Do not choose a tone from a single word; weigh the whole passage and especially the last sentence.
+
+      Purpose questions ask why the author wrote the passage or a particular sentence: to inform, to persuade, to compare, to warn, to explain a process. A purpose is usually stated by a verb in the option (*to illustrate, to contrast, to argue*). For an example sentence, the purpose is typically to illustrate the point made just before it. For the final sentence, the purpose is often to conclude or to recommend.
+
+  - heading: "Worked approach on a short passage"
+    body_md: |
+      Take a short passage: *Cycling can cut city traffic dramatically, but it flourishes only where people feel safe. Cities that paint thin lanes on busy roads see little change, while those that build separate tracks see ridership climb steadily.* Skeleton: the topic is cycling in cities, the turn is *but*, and the main point is that safety, not just provision of lanes, drives cycling.
+
+      Suppose the options for the main idea are: (a) Cycling is the best way to cut traffic. (b) Safe, separate tracks matter more than painted lanes for growing cycling. (c) Painted lanes are useless. (d) Cities should ban cars. Option (a) is extreme and ignores the turn; (c) is extreme ("useless" is stronger than "little change"); (d) is outside the passage. Option (b) is moderate, supported by both sentences, and covers the whole text. It is the answer.
+
+      Now an inference question on the same passage: "Which is most likely true?" with an option "Cyclists prefer routes where traffic is physically separated." The passage links ridership to separate tracks and to feeling safe, so this follows in one step. An option such as "Cycling is cheaper than driving" is true in life but absent. When you practise, always write down the supporting line next to your answer and the fault in each rejected option; the habit is what builds speed.
+
+  - heading: "If you remember only five things"
+    body_md: |
+      First, read once for the skeleton: topic, turn and conclusion, and keep a one-line summary in mind. Second, identify the question type before you look at the options, since each type has its own test: whole-passage coverage for main idea, a quoted line for detail, one logical step for inference, substitution for vocabulary, and the full passage plus the last sentence for tone. Third, always go back to the lines; if you cannot point to a supporting sentence, the option is not yet proven. Fourth, reject options that contradict the text, are true but absent, are extreme, or cover only a part, and beware of options that copy many words from the passage. Fifth, prefer the moderate, qualified option whose strength matches the hedging in the text. Work through a set of passages with these steps and mark where you lose time: it is usually in rereading, not in reading.
+formulas: []
+shortcuts:
+  - "Underline the key words in the question and scan the passage for them or their synonyms before reading the options."
+  - "For tone questions, extreme words (angry, hostile, thrilled) are rarely correct; informative, balanced and cautious are more often right."
+  - "For NOT or EXCEPT questions, mark each option true or false against the passage and pick the odd one out."
+  - "Main-idea answers are usually moderate and cover the beginning, the turn and the conclusion."
+  - "If an option repeats many words from the passage, check for a changed subject or a negation."
+  - "For vocabulary in context, make your own gloss of the word first, then match the option."
+worked_examples:
+  - problem: "Passage: Cities use fewer pesticides than large farms, so city honey tends to carry fewer chemical traces. Question: Which statement is best supported?"
+    solution_md: |
+      The statement that follows directly is that honey from city hives tends to contain fewer chemical traces than honey from areas of heavy farming.
+      A claim about *all* honey or about city honey being *completely free* of chemicals is too strong, since the text says *tends to*.
+  - problem: "Main idea. A passage describes three benefits of volunteering (new skills, wider friendships, lower stress) and ends by noting that some people quit when their work feels unorganised. What is the main idea?"
+    solution_md: |
+      The main idea must cover both parts: volunteering brings real benefits, but they depend on the work being well organised.
+      An option that lists only the benefits is partial, and an option that says volunteering is not worthwhile is extreme and contradicts the passage.
+  - problem: "Vocabulary. 'The new bridge gave a lasting boost to the village economy.' Which word is closest in meaning to *boost*?"
+    solution_md: |
+      Substitute each option: a *lasting increase to the economy* fits; a *lasting push to the economy* sounds odd; a *lasting kick to the economy* is wrong in sense.
+      The meaning here is *increase* or *lift*.
+  - problem: "Inference. Passage: In a dry district, villagers built small earth dams across seasonal streams. Within three years, wells that had been dry began to fill again. Which can be inferred?"
+    solution_md: |
+      A fair inference is that the dams helped water to soak into the ground and so refill the wells. This takes one step from the text.
+      An option saying that the villagers became wealthy, or that all wells in the state recovered, goes beyond what is stated.
+  - problem: "NOT question. A passage states that mangroves protect coasts, cost less than concrete sea walls, and also shelter fish. Which is NOT stated?"
+    solution_md: |
+      Mark each option against the passage: protecting coasts (stated), costing less than walls (stated), sheltering fish (stated).
+      An option such as *mangroves grow faster than any other tree* is not mentioned and is also extreme, so it is the one that is not stated.
+traps:
+  - "Selecting an option that is true in real life but is not stated or supported in the passage."
+  - "Picking extreme words such as always, never, only or all when the passage uses cautious words like tends to or may."
+  - "Choosing the first detail that matches without reading the whole sentence, where a qualifier changes the meaning."
+  - "Answering a tone question from one strong word instead of the whole passage and its last sentence."
+  - "Taking a myth ('many people believe') as the author's own view, when the author is about to correct it."
+  - "Answering a main-idea question with a true detail that covers only one paragraph."
+  - "Choosing the option that copies the most words from the passage, which is often the contradiction with a twisted meaning."
+  - "Rereading the entire passage for every question, and so running out of time for later sets."
+high_yield:
+  - "Main idea and inference questions on 100-word passages."
+  - "Vocabulary-in-context questions."
+  - "Fact-based detail questions on short passages."
+  - "Tone and purpose questions on balanced informative passages."
+quiz_ids:
+  - A-eng_rc-001
+  - A-eng_rc-004
+  - A-eng_rc-007
+  - A-eng_rc-010
+  - A-eng_rc-013
+  - A-eng_rc-016
+  - A-eng_rc-019
+  - A-eng_rc-022
+  - A-eng_rc-025
+  - A-eng_rc-028

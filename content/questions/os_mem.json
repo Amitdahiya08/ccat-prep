@@ -1,0 +1,237 @@
+[
+  {
+    "id": "B-os_mem-001",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "easy",
+    "question": "External fragmentation is NOT a problem in which memory-management scheme?",
+    "options": [
+      "Variable-size partitions",
+      "Pure segmentation",
+      "Contiguous allocation of whole processes",
+      "Paging"
+    ],
+    "answer": 3,
+    "explanation": "Paging uses equal-size frames, so any free frame fits any page; only the last page of a process wastes space (internal fragmentation). Variable-size schemes leave scattered holes.",
+    "high_yield": true,
+    "tags": [
+      "fragmentation"
+    ],
+    "source_pattern": "paging and fragmentation"
+  },
+  {
+    "id": "B-os_mem-002",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "easy",
+    "question": "Internal fragmentation arises when",
+    "options": [
+      "the memory given to a process is larger than it needs",
+      "free blocks are scattered across memory",
+      "the TLB is full",
+      "page tables are shared"
+    ],
+    "answer": 0,
+    "explanation": "The unused space sits inside the allocated unit (for example the tail of a page), so it cannot be given to another process.",
+    "high_yield": false,
+    "tags": [
+      "fragmentation"
+    ]
+  },
+  {
+    "id": "B-os_mem-003",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "medium",
+    "question": "Belady's anomaly, where more page frames cause more page faults, can occur in",
+    "options": [
+      "LRU page replacement",
+      "FIFO page replacement",
+      "Optimal page replacement",
+      "Both LRU and Optimal"
+    ],
+    "answer": 1,
+    "explanation": "FIFO is not a stack algorithm, so the set of resident pages with n frames need not be a subset of the set with n+1 frames. LRU and optimal are stack algorithms and never show the anomaly.",
+    "high_yield": true,
+    "tags": [
+      "belady",
+      "fifo"
+    ],
+    "source_pattern": "Belady's anomaly"
+  },
+  {
+    "id": "B-os_mem-004",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "medium",
+    "question": "Thrashing is a condition in which",
+    "options": [
+      "the CPU runs at 100% in user mode",
+      "memory is never fully used",
+      "the system spends most of its time paging rather than executing",
+      "page tables grow without limit"
+    ],
+    "answer": 2,
+    "explanation": "When processes lack enough frames for their working sets, they fault constantly, CPU utilisation drops and the OS may wrongly admit more processes, making it worse.",
+    "high_yield": true,
+    "tags": [
+      "thrashing"
+    ],
+    "source_pattern": "thrashing symptoms"
+  },
+  {
+    "id": "B-os_mem-005",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "medium",
+    "question": "The working-set model is used mainly to",
+    "options": [
+      "schedule disk requests",
+      "allocate inode numbers",
+      "synchronise threads",
+      "decide how many frames each process needs and prevent thrashing"
+    ],
+    "answer": 3,
+    "explanation": "The working set is the pages referenced in the last delta references. If the sum of working sets exceeds available frames, the OS suspends a process rather than letting all thrash.",
+    "high_yield": false,
+    "tags": [
+      "working-set"
+    ]
+  },
+  {
+    "id": "B-os_mem-006",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "medium",
+    "question": "A segment table gives segment 2 a base of 4300 and a limit of 400. What happens for logical address (segment 2, offset 450)?",
+    "options": [
+      "A trap occurs because the offset exceeds the limit",
+      "Physical address 4750 is accessed",
+      "Physical address 4300 is accessed",
+      "The offset wraps around to 50"
+    ],
+    "answer": 0,
+    "explanation": "The hardware compares the offset with the limit first; 450 >= 400 causes an addressing-error trap. Adding the base (4750) happens only for offsets below the limit.",
+    "high_yield": true,
+    "tags": [
+      "segmentation"
+    ],
+    "source_pattern": "segment table limit check"
+  },
+  {
+    "id": "B-os_mem-007",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "medium",
+    "question": "On a context switch to another process, a TLB without address-space identifiers must be",
+    "options": [
+      "doubled in size",
+      "flushed (invalidated)",
+      "copied to disk",
+      "left unchanged"
+    ],
+    "answer": 1,
+    "explanation": "Entries map the old process's virtual pages; the new process would otherwise use wrong translations. ASIDs avoid the flush by tagging entries.",
+    "high_yield": false,
+    "tags": [
+      "tlb"
+    ]
+  },
+  {
+    "id": "B-os_mem-008",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "easy",
+    "question": "A major benefit of virtual memory is that",
+    "options": [
+      "the TLB is not needed",
+      "disk becomes faster than RAM",
+      "programs larger than physical memory can run",
+      "page faults never occur"
+    ],
+    "answer": 2,
+    "explanation": "Only the needed pages are kept in RAM and the rest stay on disk, so a program's address space can exceed physical memory.",
+    "high_yield": false,
+    "tags": [
+      "virtual-memory"
+    ]
+  },
+  {
+    "id": "B-os_mem-009",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "hard",
+    "question": "Which statement about LRU page replacement is correct?",
+    "options": [
+      "It always produces fewer faults than Optimal",
+      "It is easy to implement exactly without hardware support",
+      "It replaces the page that will be used farthest in the future",
+      "It does not suffer from Belady's anomaly"
+    ],
+    "answer": 3,
+    "explanation": "LRU is a stack algorithm, so adding frames never increases faults. Optimal is the lower bound, and exact LRU needs timestamps or a stack on every reference, so real systems approximate it.",
+    "high_yield": true,
+    "tags": [
+      "lru",
+      "belady"
+    ],
+    "source_pattern": "LRU properties"
+  },
+  {
+    "id": "B-os_mem-010",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "medium",
+    "question": "Compaction as a remedy for external fragmentation requires",
+    "options": [
+      "dynamic relocation of processes at run time",
+      "a larger page size",
+      "removing the TLB",
+      "static linking only"
+    ],
+    "answer": 0,
+    "explanation": "Moving processes changes their physical addresses, so addresses must be bound at execution time through base/relocation registers.",
+    "high_yield": false,
+    "tags": [
+      "compaction"
+    ]
+  },
+  {
+    "id": "B-os_mem-011",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "medium",
+    "question": "An inverted page table has one entry for each",
+    "options": [
+      "virtual page of every process",
+      "physical frame",
+      "TLB entry",
+      "disk block"
+    ],
+    "answer": 1,
+    "explanation": "The table is indexed by frame and stores which (process, page) occupies it, so its size depends on physical memory, not on the virtual address space, but lookups need hashing.",
+    "high_yield": false,
+    "tags": [
+      "page-table"
+    ]
+  },
+  {
+    "id": "B-os_mem-012",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "medium",
+    "question": "With copy-on-write after fork(), the parent and child pages are",
+    "options": [
+      "copied entirely at fork time",
+      "never shared",
+      "shared until one of them writes, when the page is copied",
+      "moved to disk"
+    ],
+    "answer": 2,
+    "explanation": "COW makes fork cheap: both page tables point to the same read-only frames, and a write fault duplicates only the touched page.",
+    "high_yield": false,
+    "tags": [
+      "copy-on-write"
+    ]
+  }
+]

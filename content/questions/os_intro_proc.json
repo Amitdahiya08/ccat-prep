@@ -1,0 +1,531 @@
+[
+  {
+    "id": "B-os_intro_proc-001",
+    "section": "B",
+    "topic": "os_intro_proc",
+    "difficulty": "easy",
+    "question": "Which of the following is NOT a primary function of an operating system?",
+    "options": [
+      "Translating high-level source code into machine code",
+      "Allocating memory to running programs",
+      "Scheduling processes on the CPU",
+      "Managing files and directories"
+    ],
+    "answer": 0,
+    "explanation": "Translation of source code is the job of a compiler (or interpreter), which is an ordinary program running on top of the OS. Memory allocation, process scheduling and file management are core OS services.",
+    "high_yield": false,
+    "tags": [
+      "os-functions"
+    ]
+  },
+  {
+    "id": "B-os_intro_proc-002",
+    "section": "B",
+    "topic": "os_intro_proc",
+    "difficulty": "easy",
+    "question": "A user program asks the kernel to open a file. The mechanism it uses to enter the kernel in a controlled way is a",
+    "options": [
+      "subroutine call within user space",
+      "system call",
+      "page fault",
+      "context switch initiated by the user"
+    ],
+    "answer": 1,
+    "explanation": "A system call is the controlled gateway from user mode to kernel mode: it executes a trap instruction, the CPU switches to kernel mode and jumps to the handler. A page fault is an exception raised by hardware; a plain subroutine call stays in user mode.",
+    "high_yield": true,
+    "tags": [
+      "system-call"
+    ],
+    "source_pattern": "system call purpose"
+  },
+  {
+    "id": "B-os_intro_proc-003",
+    "section": "B",
+    "topic": "os_intro_proc",
+    "difficulty": "easy",
+    "question": "A process that has issued a read request and is waiting for the disk to finish is in which state?",
+    "options": [
+      "Ready",
+      "Running",
+      "Waiting (blocked)",
+      "New"
+    ],
+    "answer": 2,
+    "explanation": "A process that cannot proceed until an event (here I/O completion) occurs is blocked. It moves to Ready, not Running, when the I/O finishes, and then waits for the CPU scheduler.",
+    "high_yield": true,
+    "tags": [
+      "process-states"
+    ],
+    "source_pattern": "process state transitions"
+  },
+  {
+    "id": "B-os_intro_proc-004",
+    "section": "B",
+    "topic": "os_intro_proc",
+    "difficulty": "easy",
+    "question": "The kernel data structure holding a process's state, program counter, register contents and scheduling information is the",
+    "options": [
+      "Translation Lookaside Buffer",
+      "File Allocation Table",
+      "Interrupt vector table",
+      "Process Control Block (PCB)"
+    ],
+    "answer": 3,
+    "explanation": "The PCB (task control block) stores everything needed to stop a process and resume it later. The TLB caches page-table entries, the FAT maps file clusters and the interrupt vector table maps interrupt numbers to handlers.",
+    "high_yield": true,
+    "tags": [
+      "pcb"
+    ],
+    "source_pattern": "PCB contents"
+  },
+  {
+    "id": "B-os_intro_proc-005",
+    "section": "B",
+    "topic": "os_intro_proc",
+    "difficulty": "medium",
+    "question": "A running process is interrupted because its time slice expired. Its next state is",
+    "options": [
+      "Ready",
+      "Waiting",
+      "Terminated",
+      "New"
+    ],
+    "answer": 0,
+    "explanation": "Timer expiry is a preemption, not a request for I/O, so the process is still runnable and goes back to the ready queue. It would go to Waiting only if it had requested an event it must wait for.",
+    "high_yield": true,
+    "tags": [
+      "process-states"
+    ],
+    "source_pattern": "process state transitions"
+  },
+  {
+    "id": "B-os_intro_proc-006",
+    "section": "B",
+    "topic": "os_intro_proc",
+    "difficulty": "medium",
+    "question": "In the five-state process model, which transition is NOT possible?",
+    "options": [
+      "Ready to Running",
+      "Waiting to Running",
+      "Running to Waiting",
+      "Running to Ready"
+    ],
+    "answer": 1,
+    "explanation": "A process whose I/O completes goes Waiting to Ready and must be dispatched again by the scheduler; there is no direct Waiting-to-Running edge. The other three transitions are dispatch, blocking and preemption.",
+    "high_yield": true,
+    "tags": [
+      "process-states"
+    ],
+    "source_pattern": "impossible state transition"
+  },
+  {
+    "id": "B-os_intro_proc-007",
+    "section": "B",
+    "topic": "os_intro_proc",
+    "difficulty": "medium",
+    "question": "```c\nint main() {\n    fork();\n    fork();\n    fork();\n    printf(\"X\\n\");\n    return 0;\n}\n```\nIgnoring failures, how many times is X printed in total?",
+    "options": [
+      "3",
+      "6",
+      "8",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "Each fork() doubles the number of processes: 1 -> 2 -> 4 -> 8. All eight processes reach the printf, so X appears 8 times (2^3). Answering 3 counts the fork calls, not the processes.",
+    "high_yield": true,
+    "tags": [
+      "fork"
+    ],
+    "source_pattern": "number of processes after n forks"
+  },
+  {
+    "id": "B-os_intro_proc-008",
+    "section": "B",
+    "topic": "os_intro_proc",
+    "difficulty": "medium",
+    "question": "On success, fork() returns",
+    "options": [
+      "the parent's PID to the child and 0 to the parent",
+      "1 to both processes",
+      "0 to the parent and the child's PID to the child",
+      "0 to the child and the child's PID to the parent"
+    ],
+    "answer": 3,
+    "explanation": "The return value distinguishes the two copies: the child sees 0, the parent receives the new child's process id, and -1 means failure. Programs test this value to run different code in each process.",
+    "high_yield": true,
+    "tags": [
+      "fork"
+    ],
+    "source_pattern": "fork return values"
+  },
+  {
+    "id": "B-os_intro_proc-009",
+    "section": "B",
+    "topic": "os_intro_proc",
+    "difficulty": "medium",
+    "question": "```c\nif (fork() && fork())\n    printf(\"A\");\nprintf(\"B\");\n```\nHow many characters are printed in total by all the processes?",
+    "options": [
+      "4",
+      "3",
+      "5",
+      "6"
+    ],
+    "answer": 0,
+    "explanation": "Let P be the original. P's first fork returns non-zero so the second fork runs; P gets non-zero and prints A then B, while the second child C2 gets 0 and prints only B. The first child C1 sees 0, short-circuits and prints only B. Output: A once, B three times, so 4 characters.",
+    "high_yield": true,
+    "tags": [
+      "fork",
+      "short-circuit"
+    ],
+    "source_pattern": "fork with && short-circuit"
+  },
+  {
+    "id": "B-os_intro_proc-010",
+    "section": "B",
+    "topic": "os_intro_proc",
+    "difficulty": "easy",
+    "question": "Which resource is NOT shared between threads of the same process?",
+    "options": [
+      "Global variables",
+      "Stack",
+      "Open files",
+      "Program code"
+    ],
+    "answer": 1,
+    "explanation": "Every thread needs its own stack (and registers and program counter) to hold its call frames. Code, global data, heap and open file descriptors belong to the process and are shared.",
+    "high_yield": true,
+    "tags": [
+      "threads"
+    ],
+    "source_pattern": "what threads share"
+  },
+  {
+    "id": "B-os_intro_proc-011",
+    "section": "B",
+    "topic": "os_intro_proc",
+    "difficulty": "medium",
+    "question": "With a many-to-one user-level thread model, what happens when one thread makes a blocking system call?",
+    "options": [
+      "Only that thread blocks",
+      "Another kernel thread continues the process",
+      "The entire process blocks",
+      "The call is converted to a non-blocking one automatically"
+    ],
+    "answer": 2,
+    "explanation": "The kernel sees a single schedulable entity, so a blocking call stops all user threads of the process. One-to-one or many-to-many models avoid this by mapping threads to kernel threads.",
+    "high_yield": false,
+    "tags": [
+      "threads"
+    ]
+  },
+  {
+    "id": "B-os_intro_proc-012",
+    "section": "B",
+    "topic": "os_intro_proc",
+    "difficulty": "easy",
+    "question": "The time spent switching the CPU from one process to another is",
+    "options": [
+      "useful work counted in CPU utilisation",
+      "zero on every architecture",
+      "spent only in user mode",
+      "pure overhead, because no useful user work is done"
+    ],
+    "answer": 3,
+    "explanation": "A context switch saves one PCB and loads another; no process makes progress meanwhile. Hardware support can shorten it but never makes it zero.",
+    "high_yield": false,
+    "tags": [
+      "context-switch"
+    ]
+  },
+  {
+    "id": "B-os_intro_proc-013",
+    "section": "B",
+    "topic": "os_intro_proc",
+    "difficulty": "easy",
+    "question": "Which interprocess communication mechanism is generally the fastest once it has been set up?",
+    "options": [
+      "Shared memory",
+      "Message passing through the kernel",
+      "Ordinary pipes",
+      "Sockets between two machines"
+    ],
+    "answer": 0,
+    "explanation": "With shared memory processes read and write memory directly, so no kernel call is needed per exchange. Pipes, sockets and kernel message queues copy data through the kernel on every transfer.",
+    "high_yield": false,
+    "tags": [
+      "ipc"
+    ]
+  },
+  {
+    "id": "B-os_intro_proc-014",
+    "section": "B",
+    "topic": "os_intro_proc",
+    "difficulty": "medium",
+    "question": "An ordinary (anonymous) pipe between two processes is",
+    "options": [
+      "bidirectional and usable between unrelated machines",
+      "unidirectional and normally used between related processes",
+      "a shared-memory region with locks",
+      "unbuffered with no capacity"
+    ],
+    "answer": 1,
+    "explanation": "An ordinary pipe has a read end and a write end, so data flows one way, and it is inherited through fork, hence it links related processes. Two-way communication needs two pipes.",
+    "high_yield": false,
+    "tags": [
+      "ipc",
+      "pipes"
+    ]
+  },
+  {
+    "id": "B-os_intro_proc-015",
+    "section": "B",
+    "topic": "os_intro_proc",
+    "difficulty": "easy",
+    "question": "Which design goal is most important for a time-sharing system?",
+    "options": [
+      "Maximum throughput of long batch jobs",
+      "Missing no deadline in hardware control",
+      "Short response time for interactive users",
+      "Minimum memory footprint"
+    ],
+    "answer": 2,
+    "explanation": "Time-sharing multiplexes the CPU in small slices so that each interactive user sees quick responses. Throughput matters for batch systems and deadlines for real-time systems.",
+    "high_yield": false,
+    "tags": [
+      "os-types"
+    ]
+  },
+  {
+    "id": "B-os_intro_proc-016",
+    "section": "B",
+    "topic": "os_intro_proc",
+    "difficulty": "easy",
+    "question": "Which type of operating system must guarantee that tasks finish within strict deadlines?",
+    "options": [
+      "Batch OS",
+      "Time-sharing OS",
+      "Distributed OS",
+      "Hard real-time OS"
+    ],
+    "answer": 3,
+    "explanation": "In a hard real-time system a missed deadline counts as a failure (for example an airbag controller). Batch and time-sharing systems optimise throughput or response, not guaranteed deadlines.",
+    "high_yield": false,
+    "tags": [
+      "os-types"
+    ]
+  },
+  {
+    "id": "B-os_intro_proc-017",
+    "section": "B",
+    "topic": "os_intro_proc",
+    "difficulty": "medium",
+    "question": "Which of the following instructions should be allowed only in kernel (privileged) mode?",
+    "options": [
+      "Setting the value of the hardware timer",
+      "Reading the system clock",
+      "Executing a trap instruction",
+      "Performing an arithmetic add"
+    ],
+    "answer": 0,
+    "explanation": "If user code could reprogram the timer or disable interrupts, it could keep the CPU forever. Reading the clock, trapping into the kernel and ordinary arithmetic are safe for user mode.",
+    "high_yield": true,
+    "tags": [
+      "dual-mode"
+    ],
+    "source_pattern": "privileged instructions"
+  },
+  {
+    "id": "B-os_intro_proc-018",
+    "section": "B",
+    "topic": "os_intro_proc",
+    "difficulty": "medium",
+    "question": "In a microkernel design, services such as file systems and device drivers mostly run",
+    "options": [
+      "inside the kernel address space",
+      "as user-space server processes",
+      "only in ROM",
+      "as part of the bootloader"
+    ],
+    "answer": 1,
+    "explanation": "A microkernel keeps only the minimum (IPC, basic scheduling, memory mapping) in kernel mode and moves other services to user space, improving isolation at the cost of extra message passing.",
+    "high_yield": false,
+    "tags": [
+      "kernel-design"
+    ]
+  },
+  {
+    "id": "B-os_intro_proc-019",
+    "section": "B",
+    "topic": "os_intro_proc",
+    "difficulty": "medium",
+    "question": "Which scheduler controls the degree of multiprogramming?",
+    "options": [
+      "Short-term (CPU) scheduler",
+      "Dispatcher",
+      "Long-term (job) scheduler",
+      "Medium-term swapper only for I/O"
+    ],
+    "answer": 2,
+    "explanation": "The long-term scheduler decides which jobs are admitted into memory, so it sets how many processes are in the system. The short-term scheduler picks among the ready ones, and the dispatcher only performs the switch.",
+    "high_yield": true,
+    "tags": [
+      "schedulers"
+    ],
+    "source_pattern": "types of schedulers"
+  },
+  {
+    "id": "B-os_intro_proc-020",
+    "section": "B",
+    "topic": "os_intro_proc",
+    "difficulty": "medium",
+    "question": "Which scheduler runs most frequently, often once every few milliseconds?",
+    "options": [
+      "Long-term scheduler",
+      "Medium-term scheduler",
+      "Disk scheduler",
+      "Short-term (CPU) scheduler"
+    ],
+    "answer": 3,
+    "explanation": "It selects the next ready process each time the CPU becomes free, which can happen every time slice, so it must be extremely fast. The long-term scheduler runs only when a new job is admitted.",
+    "high_yield": false,
+    "tags": [
+      "schedulers"
+    ]
+  },
+  {
+    "id": "B-os_intro_proc-021",
+    "section": "B",
+    "topic": "os_intro_proc",
+    "difficulty": "medium",
+    "question": "A medium-term scheduler is mainly responsible for",
+    "options": [
+      "swapping processes out of and back into memory",
+      "choosing the next process to run",
+      "admitting new jobs from the job pool",
+      "handling disk requests"
+    ],
+    "answer": 0,
+    "explanation": "It reduces the degree of multiprogramming temporarily by swapping a process to disk and later swapping it in. Choosing the next process belongs to the short-term scheduler.",
+    "high_yield": false,
+    "tags": [
+      "schedulers"
+    ]
+  },
+  {
+    "id": "B-os_intro_proc-022",
+    "section": "B",
+    "topic": "os_intro_proc",
+    "difficulty": "hard",
+    "question": "```c\nfor (int i = 0; i < 4; i++)\n    fork();\nprintf(\"Z\");\n```\nHow many child processes are created by the loop (not counting the original)?",
+    "options": [
+      "16",
+      "15",
+      "8",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "Each iteration doubles the process count, giving 2^4 = 16 processes in total, so 15 are children of some ancestor. Z is printed 16 times. The common slip is answering 16 (counting the original) or 4 (counting iterations).",
+    "high_yield": true,
+    "tags": [
+      "fork"
+    ],
+    "source_pattern": "fork inside a loop"
+  },
+  {
+    "id": "B-os_intro_proc-023",
+    "section": "B",
+    "topic": "os_intro_proc",
+    "difficulty": "medium",
+    "question": "A process has terminated, but its entry remains in the process table until the parent reads its exit status. Such a process is called a",
+    "options": [
+      "orphan",
+      "daemon",
+      "zombie",
+      "idle process"
+    ],
+    "answer": 2,
+    "explanation": "A zombie has finished executing but its PCB is kept so the parent can collect the status with wait(). An orphan is a running child whose parent has exited.",
+    "high_yield": true,
+    "tags": [
+      "zombie"
+    ],
+    "source_pattern": "zombie vs orphan"
+  },
+  {
+    "id": "B-os_intro_proc-024",
+    "section": "B",
+    "topic": "os_intro_proc",
+    "difficulty": "medium",
+    "question": "When a parent process terminates before its child, the child becomes an orphan and is adopted by",
+    "options": [
+      "the kernel scheduler",
+      "the shell that started the parent",
+      "no process; it is killed immediately",
+      "the init (or systemd) process"
+    ],
+    "answer": 3,
+    "explanation": "On UNIX-like systems orphans are re-parented to init (PID 1), which regularly calls wait() so they do not remain as zombies after they finish.",
+    "high_yield": false,
+    "tags": [
+      "orphan"
+    ]
+  },
+  {
+    "id": "B-os_intro_proc-025",
+    "section": "B",
+    "topic": "os_intro_proc",
+    "difficulty": "medium",
+    "question": "The mode bit in a CPU's status register is used to",
+    "options": [
+      "distinguish whether code runs in user mode or kernel mode",
+      "select the page size",
+      "enable the TLB",
+      "choose the time quantum"
+    ],
+    "answer": 0,
+    "explanation": "Dual-mode operation relies on this hardware bit: privileged instructions fault when the bit indicates user mode, and a trap or interrupt switches it to kernel mode.",
+    "high_yield": false,
+    "tags": [
+      "dual-mode"
+    ]
+  },
+  {
+    "id": "B-os_intro_proc-026",
+    "section": "B",
+    "topic": "os_intro_proc",
+    "difficulty": "hard",
+    "question": "A user program divides an integer by zero. The CPU event that transfers control to the OS is best described as a",
+    "options": [
+      "asynchronous hardware interrupt from an I/O device",
+      "synchronous exception (trap) raised by the running instruction",
+      "system call made on purpose",
+      "timer interrupt"
+    ],
+    "answer": 1,
+    "explanation": "The fault is caused by the instruction currently executing, so it is synchronous, unlike device or timer interrupts that arrive at arbitrary times. It is not a deliberate system call; the OS usually terminates the process or delivers a signal.",
+    "high_yield": false,
+    "tags": [
+      "interrupts",
+      "exceptions"
+    ]
+  },
+  {
+    "id": "B-os_intro_proc-027",
+    "section": "B",
+    "topic": "os_intro_proc",
+    "difficulty": "easy",
+    "question": "Spooling is best described as",
+    "options": [
+      "compressing files before transfer",
+      "swapping idle processes to disk",
+      "overlapping the I/O of one job with the computation of others by staging data on disk",
+      "running two CPUs in lockstep"
+    ],
+    "answer": 2,
+    "explanation": "A classic example is a print spooler: jobs are written to disk and the printer reads from there at its own pace, so programs need not wait for the slow device.",
+    "high_yield": false,
+    "tags": [
+      "spooling"
+    ]
+  }
+]

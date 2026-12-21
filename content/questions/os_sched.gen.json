@@ -1,0 +1,422 @@
+[
+  {
+    "id": "B-os_sched-500",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "easy",
+    "question": "Processes (all times in ms): J1 (arrival 0, burst 8); J2 (arrival 2, burst 8); J3 (arrival 3, burst 3); J4 (arrival 6, burst 4). Using First-Come First-Served, what is the average waiting time?",
+    "options": [
+      "8.00 ms",
+      "5.75 ms",
+      "9.75 ms",
+      "13.75 ms"
+    ],
+    "answer": 0,
+    "explanation": "Simulate the schedule. Gantt chart: J1[0-8], J2[8-16], J3[16-19], J4[19-23]. Using waiting = turnaround - burst: J1=0, J2=6, J3=13, J4=13. Sum = 32, average = 32/4 = 8.00 ms.",
+    "high_yield": true,
+    "tags": [
+      "fcfs",
+      "wt"
+    ],
+    "source_pattern": "First-Come First-Served wt computation"
+  },
+  {
+    "id": "B-os_sched-501",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "medium",
+    "question": "Processes (all times in ms): A (arrival 0, burst 3); B (arrival 0, burst 4); C (arrival 1, burst 9); D (arrival 6, burst 8). Using non-preemptive Shortest Job First, what is the average turnaround time?",
+    "options": [
+      "10.75 ms",
+      "10.50 ms",
+      "13.75 ms",
+      "4.50 ms"
+    ],
+    "answer": 1,
+    "explanation": "Simulate the schedule. Gantt chart: A[0-3], B[3-7], D[7-15], C[15-24]. Using turnaround = finish - arrival: A=3, B=7, C=23, D=9. Sum = 42, average = 42/4 = 10.50 ms.",
+    "high_yield": true,
+    "tags": [
+      "sjf",
+      "tat"
+    ],
+    "source_pattern": "non-preemptive Shortest Job First tat computation"
+  },
+  {
+    "id": "B-os_sched-502",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "hard",
+    "question": "Processes (all times in ms): A (arrival 0, burst 7); B (arrival 2, burst 6); C (arrival 4, burst 2). Using Shortest Remaining Time First (preemptive SJF), what is the average waiting time?",
+    "options": [
+      "4.67 ms",
+      "3.33 ms",
+      "3.00 ms",
+      "6.33 ms"
+    ],
+    "answer": 2,
+    "explanation": "Simulate the schedule. Gantt chart: A[0-4], C[4-6], A[6-9], B[9-15]. Using waiting = turnaround - burst: A=2, B=7, C=0. Sum = 9, average = 9/3 = 3.00 ms.",
+    "high_yield": true,
+    "tags": [
+      "srtf",
+      "wt"
+    ],
+    "source_pattern": "Shortest Remaining Time First wt computation"
+  },
+  {
+    "id": "B-os_sched-503",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "hard",
+    "question": "Processes (all times in ms): W (arrival 0, burst 8); X (arrival 0, burst 5); Y (arrival 1, burst 9); Z (arrival 6, burst 4). Using Round Robin with time quantum 3, what is the average waiting time? If a process arrives at the instant a quantum expires, it joins the queue ahead of the preempted process.",
+    "options": [
+      "9.00 ms",
+      "7.00 ms",
+      "10.00 ms",
+      "13.75 ms"
+    ],
+    "answer": 3,
+    "explanation": "Simulate the schedule. Gantt chart: W[0-3], X[3-6], Y[6-9], W[9-12], Z[12-15], X[15-17], Y[17-20], W[20-22], Z[22-23], Y[23-26]. Using waiting = turnaround - burst: W=14, X=12, Y=16, Z=13. Sum = 55, average = 55/4 = 13.75 ms.",
+    "high_yield": true,
+    "tags": [
+      "rr",
+      "wt"
+    ],
+    "source_pattern": "Round Robin wt computation"
+  },
+  {
+    "id": "B-os_sched-504",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "medium",
+    "question": "Processes (all times in ms): W (arrival 0, burst 6, priority 4); X (arrival 1, burst 5, priority 6); Y (arrival 2, burst 7, priority 5); Z (arrival 5, burst 3, priority 3). Using non-preemptive priority scheduling (smaller number = higher priority), what is the average turnaround time?",
+    "options": [
+      "11.00 ms",
+      "12.00 ms",
+      "10.50 ms",
+      "14.25 ms"
+    ],
+    "answer": 0,
+    "explanation": "Simulate the schedule. Gantt chart: W[0-6], Z[6-9], Y[9-16], X[16-21]. Using turnaround = finish - arrival: W=6, X=20, Y=14, Z=4. Sum = 44, average = 44/4 = 11.00 ms.",
+    "high_yield": false,
+    "tags": [
+      "prio",
+      "tat"
+    ],
+    "source_pattern": "non-preemptive priority scheduling tat computation"
+  },
+  {
+    "id": "B-os_sched-505",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "hard",
+    "question": "Processes (all times in ms): J1 (arrival 0, burst 2); J2 (arrival 6, burst 7); J3 (arrival 6, burst 9). Under Round Robin with time quantum 3, at what time does J2 complete? If a process arrives at the instant a quantum expires, it joins the queue ahead of the preempted process.",
+    "options": [
+      "13 ms",
+      "19 ms",
+      "18 ms",
+      "21 ms"
+    ],
+    "answer": 1,
+    "explanation": "Build the Gantt chart. Gantt chart: J1[0-2], J2[6-9], J3[9-12], J2[12-15], J3[15-18], J2[18-19], J3[19-22]. J2 finishes at 19 ms.",
+    "high_yield": false,
+    "tags": [
+      "rr",
+      "finish"
+    ],
+    "source_pattern": "Round Robin finish computation"
+  },
+  {
+    "id": "B-os_sched-506",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "medium",
+    "question": "Processes (all times in ms): A (arrival 0, burst 3); B (arrival 0, burst 7); C (arrival 0, burst 9); D (arrival 0, burst 8). Using Round Robin with time quantum 2, what is the average response time? If a process arrives at the instant a quantum expires, it joins the queue ahead of the preempted process.",
+    "options": [
+      "8.00 ms",
+      "7.75 ms",
+      "3.00 ms",
+      "11.75 ms"
+    ],
+    "answer": 2,
+    "explanation": "Simulate the schedule. Gantt chart: A[0-2], B[2-4], C[4-6], D[6-8], A[8-9], B[9-11], C[11-13], D[13-15], B[15-17], C[17-19], D[19-21], B[21-22], C[22-24], D[24-26], C[26-27]. Using response = first run - arrival: A=0, B=2, C=4, D=6. Sum = 12, average = 12/4 = 3.00 ms.",
+    "high_yield": false,
+    "tags": [
+      "rr",
+      "resp"
+    ],
+    "source_pattern": "Round Robin resp computation"
+  },
+  {
+    "id": "B-os_sched-507",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "hard",
+    "question": "Processes (all times in ms): A (arrival 0, burst 5); B (arrival 0, burst 9); C (arrival 1, burst 7); D (arrival 2, burst 9); E (arrival 4, burst 8). Under Round Robin with time quantum 4, how many separate CPU slices appear in the Gantt chart (consecutive runs of the same process with no break count as one slice)? If a process arrives at the instant a quantum expires, it joins the queue ahead of the preempted process.",
+    "options": [
+      "5",
+      "13",
+      "11",
+      "12"
+    ],
+    "answer": 3,
+    "explanation": "Trace the queue. Gantt chart: A[0-4], B[4-8], C[8-12], D[12-16], E[16-20], A[20-21], B[21-25], C[25-28], D[28-32], E[32-36], B[36-37], D[37-38]. Count the slices: 12.",
+    "high_yield": false,
+    "tags": [
+      "rr",
+      "slices"
+    ],
+    "source_pattern": "Round Robin slices computation"
+  },
+  {
+    "id": "B-os_sched-508",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "hard",
+    "question": "Processes (all times in ms): P1 (arrival 0, burst 5); P2 (arrival 1, burst 8); P3 (arrival 3, burst 4); P4 (arrival 5, burst 9); P5 (arrival 6, burst 2). Under Shortest Remaining Time First (preemptive SJF), which process finishes last, and when?",
+    "options": [
+      "P4 at 28 ms",
+      "P1 at 5 ms",
+      "P5 at 8 ms",
+      "P3 at 11 ms"
+    ],
+    "answer": 0,
+    "explanation": "Trace with preemption at every unit of time. Gantt chart: P1[0-5], P3[5-6], P5[6-8], P3[8-11], P2[11-19], P4[19-28]. The last completion is P4 at 28 ms.",
+    "high_yield": false,
+    "tags": [
+      "srtf",
+      "last"
+    ],
+    "source_pattern": "Shortest Remaining Time First last computation"
+  },
+  {
+    "id": "B-os_sched-509",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "medium",
+    "question": "A uniprocessor runs First-Come First-Served. Processes (all times in ms): A (arrival 0, burst 2); C (arrival 7, burst 2); D (arrival 8, burst 5); E (arrival 9, burst 2); B (arrival 10, burst 6). The CPU may sit idle when no process has arrived. At what time does the last process finish?",
+    "options": [
+      "17 ms",
+      "22 ms",
+      "20 ms",
+      "25 ms"
+    ],
+    "answer": 1,
+    "explanation": "The CPU idles until the next arrival whenever the ready queue is empty. Gantt chart: A[0-2], C[7-9], D[9-14], E[14-16], B[16-22]. The last finish time is 22 ms, not just the sum of bursts (17).",
+    "high_yield": false,
+    "tags": [
+      "fcfs",
+      "idle"
+    ],
+    "source_pattern": "First-Come First-Served idle computation"
+  },
+  {
+    "id": "B-os_sched-510",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "medium",
+    "question": "Processes (all times in ms): J1 (arrival 0, burst 2); J2 (arrival 6, burst 9); J3 (arrival 6, burst 8). Using non-preemptive Shortest Job First, what is the average waiting time?",
+    "options": [
+      "3.00 ms",
+      "5.00 ms",
+      "2.67 ms",
+      "9.00 ms"
+    ],
+    "answer": 2,
+    "explanation": "Simulate the schedule. Gantt chart: J1[0-2], J3[6-14], J2[14-23]. Using waiting = turnaround - burst: J1=0, J2=8, J3=0. Sum = 8, average = 8/3 = 2.67 ms.",
+    "high_yield": true,
+    "tags": [
+      "sjf",
+      "wt"
+    ],
+    "source_pattern": "non-preemptive Shortest Job First wt computation"
+  },
+  {
+    "id": "B-os_sched-511",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "hard",
+    "question": "Processes (all times in ms): J1 (arrival 0, burst 4); J2 (arrival 4, burst 4); J3 (arrival 6, burst 9). Using Round Robin with time quantum 2, what is the average turnaround time? If a process arrives at the instant a quantum expires, it joins the queue ahead of the preempted process.",
+    "options": [
+      "6.33 ms",
+      "1.33 ms",
+      "7.50 ms",
+      "7.00 ms"
+    ],
+    "answer": 3,
+    "explanation": "Simulate the schedule. Gantt chart: J1[0-4], J2[4-6], J3[6-8], J2[8-10], J3[10-17]. Using turnaround = finish - arrival: J1=4, J2=6, J3=11. Sum = 21, average = 21/3 = 7.00 ms.",
+    "high_yield": true,
+    "tags": [
+      "rr",
+      "tat"
+    ],
+    "source_pattern": "Round Robin tat computation"
+  },
+  {
+    "id": "B-os_sched-512",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "hard",
+    "question": "Processes (all times in ms): J1 (arrival 0, burst 7); J2 (arrival 4, burst 6); J3 (arrival 6, burst 8). Using Shortest Remaining Time First (preemptive SJF), what is the average turnaround time?",
+    "options": [
+      "10.33 ms",
+      "13.33 ms",
+      "3.33 ms",
+      "10.83 ms"
+    ],
+    "answer": 0,
+    "explanation": "Simulate the schedule. Gantt chart: J1[0-7], J2[7-13], J3[13-21]. Using turnaround = finish - arrival: J1=7, J2=9, J3=15. Sum = 31, average = 31/3 = 10.33 ms.",
+    "high_yield": false,
+    "tags": [
+      "srtf",
+      "tat"
+    ],
+    "source_pattern": "Shortest Remaining Time First tat computation"
+  },
+  {
+    "id": "B-os_sched-513",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "medium",
+    "question": "Processes (all times in ms): P1 (arrival 0, burst 2, priority 2); P2 (arrival 2, burst 7, priority 5); P3 (arrival 2, burst 9, priority 1); P4 (arrival 5, burst 6, priority 3). Using non-preemptive priority scheduling (smaller number = higher priority), what is the average waiting time?",
+    "options": [
+      "5.00 ms",
+      "5.25 ms",
+      "4.25 ms",
+      "8.50 ms"
+    ],
+    "answer": 1,
+    "explanation": "Simulate the schedule. Gantt chart: P1[0-2], P3[2-11], P4[11-17], P2[17-24]. Using waiting = turnaround - burst: P1=0, P2=15, P3=0, P4=6. Sum = 21, average = 21/4 = 5.25 ms.",
+    "high_yield": false,
+    "tags": [
+      "prio",
+      "wt"
+    ],
+    "source_pattern": "non-preemptive priority scheduling wt computation"
+  },
+  {
+    "id": "B-os_sched-514",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "easy",
+    "question": "Processes (all times in ms): W (arrival 0, burst 2); X (arrival 0, burst 6); Y (arrival 4, burst 7); Z (arrival 4, burst 5). Using First-Come First-Served, what is the average turnaround time?",
+    "options": [
+      "8.75 ms",
+      "11.75 ms",
+      "9.25 ms",
+      "4.25 ms"
+    ],
+    "answer": 2,
+    "explanation": "Simulate the schedule. Gantt chart: W[0-2], X[2-8], Y[8-15], Z[15-20]. Using turnaround = finish - arrival: W=2, X=8, Y=11, Z=16. Sum = 37, average = 37/4 = 9.25 ms.",
+    "high_yield": false,
+    "tags": [
+      "fcfs",
+      "tat"
+    ],
+    "source_pattern": "First-Come First-Served tat computation"
+  },
+  {
+    "id": "B-os_sched-515",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "hard",
+    "question": "Processes (all times in ms): T1 (arrival 0, burst 6); T2 (arrival 5, burst 9); T3 (arrival 6, burst 8). Using Round Robin with time quantum 3, what is the average waiting time? If a process arrives at the instant a quantum expires, it joins the queue ahead of the preempted process.",
+    "options": [
+      "3.33 ms",
+      "3.00 ms",
+      "13.00 ms",
+      "5.33 ms"
+    ],
+    "answer": 3,
+    "explanation": "Simulate the schedule. Gantt chart: T1[0-6], T2[6-9], T3[9-12], T2[12-15], T3[15-18], T2[18-21], T3[21-23]. Using waiting = turnaround - burst: T1=0, T2=7, T3=9. Sum = 16, average = 16/3 = 5.33 ms.",
+    "high_yield": true,
+    "tags": [
+      "rr",
+      "wt"
+    ],
+    "source_pattern": "Round Robin wt computation"
+  },
+  {
+    "id": "B-os_sched-516",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "hard",
+    "question": "Processes (all times in ms): A (arrival 0, burst 5); B (arrival 2, burst 9); C (arrival 2, burst 6); D (arrival 2, burst 8); E (arrival 6, burst 2). Using Shortest Remaining Time First (preemptive SJF), what is the average waiting time?",
+    "options": [
+      "7.00 ms",
+      "11.00 ms",
+      "7.60 ms",
+      "13.60 ms"
+    ],
+    "answer": 0,
+    "explanation": "Simulate the schedule. Gantt chart: A[0-5], C[5-6], E[6-8], C[8-13], D[13-21], B[21-30]. Using waiting = turnaround - burst: A=0, B=19, C=5, D=11, E=0. Sum = 35, average = 35/5 = 7.00 ms.",
+    "high_yield": true,
+    "tags": [
+      "srtf",
+      "wt"
+    ],
+    "source_pattern": "Shortest Remaining Time First wt computation"
+  },
+  {
+    "id": "B-os_sched-517",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "hard",
+    "question": "Processes (all times in ms): P1 (arrival 0, burst 4); P2 (arrival 1, burst 7); P3 (arrival 4, burst 3). Using Round Robin with time quantum 2, what is the average waiting time? If a process arrives at the instant a quantum expires, it joins the queue ahead of the preempted process.",
+    "options": [
+      "3.33 ms",
+      "4.00 ms",
+      "2.00 ms",
+      "8.67 ms"
+    ],
+    "answer": 1,
+    "explanation": "Simulate the schedule. Gantt chart: P1[0-2], P2[2-4], P1[4-6], P3[6-8], P2[8-10], P3[10-11], P2[11-14]. Using waiting = turnaround - burst: P1=2, P2=6, P3=4. Sum = 12, average = 12/3 = 4.00 ms.",
+    "high_yield": true,
+    "tags": [
+      "rr",
+      "wt"
+    ],
+    "source_pattern": "Round Robin wt computation"
+  },
+  {
+    "id": "B-os_sched-518",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "medium",
+    "question": "Processes (all times in ms): W (arrival 0, burst 2); X (arrival 2, burst 6); Y (arrival 5, burst 5); Z (arrival 6, burst 7); V (arrival 6, burst 9). Using non-preemptive Shortest Job First, what is the average turnaround time?",
+    "options": [
+      "11.00 ms",
+      "14.00 ms",
+      "10.60 ms",
+      "4.80 ms"
+    ],
+    "answer": 2,
+    "explanation": "Simulate the schedule. Gantt chart: W[0-2], X[2-8], Y[8-13], Z[13-20], V[20-29]. Using turnaround = finish - arrival: W=2, X=6, Y=8, Z=14, V=23. Sum = 53, average = 53/5 = 10.60 ms.",
+    "high_yield": true,
+    "tags": [
+      "sjf",
+      "tat"
+    ],
+    "source_pattern": "non-preemptive Shortest Job First tat computation"
+  },
+  {
+    "id": "B-os_sched-519",
+    "section": "B",
+    "topic": "os_sched",
+    "difficulty": "hard",
+    "question": "Processes (all times in ms): W (arrival 0, burst 9); X (arrival 1, burst 2); Y (arrival 6, burst 5). Under Round Robin with time quantum 4, at what time does X complete? If a process arrives at the instant a quantum expires, it joins the queue ahead of the preempted process.",
+    "options": [
+      "16 ms",
+      "5 ms",
+      "8 ms",
+      "6 ms"
+    ],
+    "answer": 3,
+    "explanation": "Build the Gantt chart. Gantt chart: W[0-4], X[4-6], W[6-10], Y[10-14], W[14-15], Y[15-16]. X finishes at 6 ms.",
+    "high_yield": false,
+    "tags": [
+      "rr",
+      "finish"
+    ],
+    "source_pattern": "Round Robin finish computation"
+  }
+]

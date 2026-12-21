@@ -1,0 +1,496 @@
+[
+  {
+    "id": "B-db_intro_er-001",
+    "section": "B",
+    "topic": "db_intro_er",
+    "difficulty": "easy",
+    "question": "Which problem of file-based storage is directly reduced by a DBMS?",
+    "options": [
+      "Lack of any file storage",
+      "Data redundancy and inconsistency",
+      "Slower hardware",
+      "Need for a keyboard"
+    ],
+    "answer": 1,
+    "explanation": "Keeping data in one managed repository avoids duplicate copies drifting out of sync. A DBMS also gives concurrency control, security and recovery.",
+    "high_yield": true,
+    "tags": [
+      "dbms-vs-fs"
+    ],
+    "source_pattern": "DBMS advantages"
+  },
+  {
+    "id": "B-db_intro_er-002",
+    "section": "B",
+    "topic": "db_intro_er",
+    "difficulty": "easy",
+    "question": "In the three-schema architecture, which level describes how data is physically stored on disk?",
+    "options": [
+      "Internal level",
+      "External level",
+      "Conceptual level",
+      "Application level"
+    ],
+    "answer": 0,
+    "explanation": "Internal = physical storage; conceptual = whole-database logical structure; external = per-user views.",
+    "high_yield": true,
+    "tags": [
+      "architecture",
+      "three-schema"
+    ],
+    "source_pattern": "three-schema levels"
+  },
+  {
+    "id": "B-db_intro_er-003",
+    "section": "B",
+    "topic": "db_intro_er",
+    "difficulty": "medium",
+    "question": "Physical data independence is the ability to change the",
+    "options": [
+      "internal schema without changing the conceptual schema",
+      "conceptual schema without changing the external schema",
+      "external schema without changing applications",
+      "SQL syntax without changing the DBMS"
+    ],
+    "answer": 0,
+    "explanation": "Physical independence shields the logical design from storage changes (indexes, file organisation). Logical independence is the harder one: conceptual changes without affecting external views.",
+    "high_yield": true,
+    "tags": [
+      "data-independence"
+    ],
+    "source_pattern": "physical vs logical independence"
+  },
+  {
+    "id": "B-db_intro_er-004",
+    "section": "B",
+    "topic": "db_intro_er",
+    "difficulty": "medium",
+    "question": "Which kind of data independence is generally harder to achieve?",
+    "options": [
+      "Physical data independence",
+      "Both are equally hard",
+      "Neither is achievable",
+      "Logical data independence"
+    ],
+    "answer": 3,
+    "explanation": "Changing the conceptual schema often forces view and application changes, so logical independence is harder than physical.",
+    "high_yield": false,
+    "tags": [
+      "data-independence"
+    ]
+  },
+  {
+    "id": "B-db_intro_er-005",
+    "section": "B",
+    "topic": "db_intro_er",
+    "difficulty": "easy",
+    "question": "Which DBMS component translates a query into low-level operations and picks an efficient execution plan?",
+    "options": [
+      "Buffer printer",
+      "Query processor (optimizer)",
+      "Report writer",
+      "Storage allocator"
+    ],
+    "answer": 1,
+    "explanation": "The query processor parses, optimises and executes queries. The storage manager handles disk and buffers.",
+    "high_yield": false,
+    "tags": [
+      "architecture"
+    ]
+  },
+  {
+    "id": "B-db_intro_er-006",
+    "section": "B",
+    "topic": "db_intro_er",
+    "difficulty": "easy",
+    "question": "The person responsible for schema definition, access rights and backup policy of a database is the",
+    "options": [
+      "End user",
+      "Database administrator",
+      "Application tester",
+      "Compiler"
+    ],
+    "answer": 1,
+    "explanation": "The DBA controls the schema, authorization, performance tuning and recovery procedures.",
+    "high_yield": false,
+    "tags": [
+      "dba"
+    ]
+  },
+  {
+    "id": "B-db_intro_er-007",
+    "section": "B",
+    "topic": "db_intro_er",
+    "difficulty": "easy",
+    "question": "The description of the database design (tables, columns, types) is called the database",
+    "options": [
+      "instance",
+      "snapshot",
+      "schema",
+      "transaction"
+    ],
+    "answer": 2,
+    "explanation": "Schema = the design; instance = the data present at a given moment.",
+    "high_yield": false,
+    "tags": [
+      "schema-instance"
+    ]
+  },
+  {
+    "id": "B-db_intro_er-008",
+    "section": "B",
+    "topic": "db_intro_er",
+    "difficulty": "medium",
+    "question": "Which of the following is the data dictionary (system catalog) used for?",
+    "options": [
+      "Storing user transaction logs only",
+      "Holding backup tapes",
+      "Compiling SQL to machine code",
+      "Storing metadata about tables, columns and constraints"
+    ],
+    "answer": 3,
+    "explanation": "The catalog stores metadata: schemas, constraints, index definitions and privileges.",
+    "high_yield": false,
+    "tags": [
+      "metadata"
+    ]
+  },
+  {
+    "id": "B-db_intro_er-009",
+    "section": "B",
+    "topic": "db_intro_er",
+    "difficulty": "easy",
+    "question": "In an ER diagram, a diamond shape represents",
+    "options": [
+      "a relationship",
+      "an entity",
+      "an attribute",
+      "a key"
+    ],
+    "answer": 0,
+    "explanation": "Rectangles are entities, ellipses are attributes and diamonds are relationships; double rectangles are weak entities.",
+    "high_yield": true,
+    "tags": [
+      "er-notation"
+    ],
+    "source_pattern": "ER symbols"
+  },
+  {
+    "id": "B-db_intro_er-010",
+    "section": "B",
+    "topic": "db_intro_er",
+    "difficulty": "easy",
+    "question": "A derived attribute (such as Age computed from DateOfBirth) is shown in an ER diagram by a",
+    "options": [
+      "double ellipse",
+      "underlined ellipse",
+      "plain rectangle",
+      "dashed ellipse"
+    ],
+    "answer": 3,
+    "explanation": "Dashed ellipse = derived, double ellipse = multivalued, underlined = key attribute.",
+    "high_yield": false,
+    "tags": [
+      "er-notation",
+      "attributes"
+    ]
+  },
+  {
+    "id": "B-db_intro_er-011",
+    "section": "B",
+    "topic": "db_intro_er",
+    "difficulty": "medium",
+    "question": "Entity sets A and B participate in a many-to-many relationship. If |A| = 4 and |B| = 5, what is the maximum number of relationship instances?",
+    "options": [
+      "9",
+      "5",
+      "20",
+      "10"
+    ],
+    "answer": 2,
+    "explanation": "Every pair (a, b) can be related at most once, so the maximum is 4 x 5 = 20.",
+    "high_yield": true,
+    "tags": [
+      "cardinality"
+    ],
+    "source_pattern": "max relationship instances"
+  },
+  {
+    "id": "B-db_intro_er-012",
+    "section": "B",
+    "topic": "db_intro_er",
+    "difficulty": "medium",
+    "question": "A one-to-many relationship from Department to Employee (each employee works in at most one department) is converted to tables by",
+    "options": [
+      "creating a separate relationship table with both keys as primary key",
+      "adding the Department key as a foreign key in Employee",
+      "merging Department and Employee into one table",
+      "adding the Employee key to Department as a foreign key"
+    ],
+    "answer": 1,
+    "explanation": "The 'many' side carries the foreign key, so no extra table is needed. A separate table is only essential for many-to-many.",
+    "high_yield": true,
+    "tags": [
+      "er-to-table",
+      "mapping"
+    ],
+    "source_pattern": "1:N mapping"
+  },
+  {
+    "id": "B-db_intro_er-013",
+    "section": "B",
+    "topic": "db_intro_er",
+    "difficulty": "medium",
+    "question": "An ER diagram has entities Student and Course joined by an M:N relationship Enrolls, with no other attributes beyond keys and one attribute Grade on Enrolls. Minimum number of tables needed?",
+    "options": [
+      "3",
+      "2",
+      "4",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "Student, Course, and one table for Enrolls (StudentID, CourseID, Grade). M:N always needs its own relation.",
+    "high_yield": true,
+    "tags": [
+      "er-to-table",
+      "mapping"
+    ],
+    "source_pattern": "count tables from ER diagram"
+  },
+  {
+    "id": "B-db_intro_er-014",
+    "section": "B",
+    "topic": "db_intro_er",
+    "difficulty": "hard",
+    "question": "An ER diagram has 3 strong entity sets, one M:N relationship among two of them, one 1:N relationship between another pair, and one multivalued attribute on one entity. Minimum number of relations after conversion (no merging of 1:1 cases)?",
+    "options": [
+      "4",
+      "6",
+      "5",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "3 entity tables + 1 for the M:N relationship + 1 for the multivalued attribute = 5. The 1:N relationship adds only a foreign key.",
+    "high_yield": true,
+    "tags": [
+      "er-to-table",
+      "mapping"
+    ],
+    "source_pattern": "count tables from ER diagram"
+  },
+  {
+    "id": "B-db_intro_er-015",
+    "section": "B",
+    "topic": "db_intro_er",
+    "difficulty": "medium",
+    "question": "How is a multivalued attribute of an entity mapped to the relational model?",
+    "options": [
+      "Into a separate table with the entity key and the attribute value",
+      "Stored as comma-separated text in the entity table",
+      "Dropped from the schema",
+      "Stored as a primary key of the entity"
+    ],
+    "answer": 0,
+    "explanation": "Atomic columns are required (1NF), so a multivalued attribute gets its own table keyed by (entity key, value).",
+    "high_yield": true,
+    "tags": [
+      "er-to-table",
+      "multivalued"
+    ]
+  },
+  {
+    "id": "B-db_intro_er-016",
+    "section": "B",
+    "topic": "db_intro_er",
+    "difficulty": "medium",
+    "question": "A weak entity set is identified by",
+    "options": [
+      "its own primary key alone",
+      "any one of its attributes",
+      "a surrogate key chosen at random",
+      "the primary key of its owner plus its own partial key"
+    ],
+    "answer": 3,
+    "explanation": "A weak entity lacks a full key; it relies on an identifying relationship with a strong entity and a discriminator (partial key).",
+    "high_yield": true,
+    "tags": [
+      "weak-entity"
+    ],
+    "source_pattern": "weak entity key"
+  },
+  {
+    "id": "B-db_intro_er-017",
+    "section": "B",
+    "topic": "db_intro_er",
+    "difficulty": "medium",
+    "question": "Total participation of an entity set in a relationship is drawn as",
+    "options": [
+      "a double line",
+      "a dashed line",
+      "an arrow",
+      "a thick ellipse"
+    ],
+    "answer": 0,
+    "explanation": "Double line = every entity must participate; single line = partial participation.",
+    "high_yield": false,
+    "tags": [
+      "participation",
+      "er-notation"
+    ]
+  },
+  {
+    "id": "B-db_intro_er-018",
+    "section": "B",
+    "topic": "db_intro_er",
+    "difficulty": "medium",
+    "question": "In a 1:1 relationship where one entity set has total participation, the usual mapping is to",
+    "options": [
+      "always create a third table",
+      "drop the relationship",
+      "merge the relationship into the table of the total-participation side",
+      "make both keys NULL"
+    ],
+    "answer": 2,
+    "explanation": "Putting the foreign key on the totally participating side avoids NULLs and a separate table.",
+    "high_yield": false,
+    "tags": [
+      "er-to-table",
+      "mapping"
+    ]
+  },
+  {
+    "id": "B-db_intro_er-019",
+    "section": "B",
+    "topic": "db_intro_er",
+    "difficulty": "hard",
+    "question": "A ternary relationship among three entity sets is mapped to the relational model as",
+    "options": [
+      "three foreign keys in the first entity",
+      "two binary relations only",
+      "one relation whose key combines the keys of the participating entities as the cardinality dictates",
+      "no relation at all"
+    ],
+    "answer": 2,
+    "explanation": "An n-ary relationship becomes its own table containing the keys of all participants (plus its attributes).",
+    "high_yield": false,
+    "tags": [
+      "er-to-table",
+      "ternary"
+    ]
+  },
+  {
+    "id": "B-db_intro_er-020",
+    "section": "B",
+    "topic": "db_intro_er",
+    "difficulty": "medium",
+    "question": "Specialization and generalization in the extended ER model relate to which concept?",
+    "options": [
+      "Weak entities",
+      "Derived attributes",
+      "Aggregation of keys",
+      "IS-A (subclass-superclass) hierarchies"
+    ],
+    "answer": 3,
+    "explanation": "Specialization splits a set into subclasses; generalization merges common features into a superclass; both model IS-A.",
+    "high_yield": false,
+    "tags": [
+      "eer"
+    ]
+  },
+  {
+    "id": "B-db_intro_er-021",
+    "section": "B",
+    "topic": "db_intro_er",
+    "difficulty": "easy",
+    "question": "An attribute that can be divided into smaller parts, such as Address into Street, City and PIN, is",
+    "options": [
+      "multivalued",
+      "derived",
+      "composite",
+      "key"
+    ],
+    "answer": 2,
+    "explanation": "Composite attributes have sub-attributes; in tables each part becomes a separate column.",
+    "high_yield": false,
+    "tags": [
+      "attributes"
+    ]
+  },
+  {
+    "id": "B-db_intro_er-022",
+    "section": "B",
+    "topic": "db_intro_er",
+    "difficulty": "medium",
+    "question": "Which model uses entities, attributes and relationships to describe data at a high level before choosing a DBMS?",
+    "options": [
+      "Relational algebra",
+      "Entity-Relationship model",
+      "Network access model",
+      "Physical file model"
+    ],
+    "answer": 1,
+    "explanation": "The ER model is a conceptual design tool; it is later translated to a logical (relational) schema.",
+    "high_yield": false,
+    "tags": [
+      "er-model"
+    ]
+  },
+  {
+    "id": "B-db_intro_er-023",
+    "section": "B",
+    "topic": "db_intro_er",
+    "difficulty": "hard",
+    "question": "Entity set Person has a total, disjoint specialization into Student and Teacher. Which statement is correct?",
+    "options": [
+      "A person may belong to both subclasses",
+      "Every person is exactly one of Student or Teacher",
+      "A person may belong to neither",
+      "Student and Teacher share no superclass"
+    ],
+    "answer": 1,
+    "explanation": "Total = every superclass member is in some subclass; disjoint = at most one subclass. Together: exactly one.",
+    "high_yield": false,
+    "tags": [
+      "eer",
+      "specialization"
+    ]
+  },
+  {
+    "id": "B-db_intro_er-024",
+    "section": "B",
+    "topic": "db_intro_er",
+    "difficulty": "medium",
+    "question": "Which of these is NOT an advantage of a DBMS over a file system?",
+    "options": [
+      "Controlled redundancy",
+      "Concurrency control",
+      "Crash recovery",
+      "Lower cost of software installation and administration"
+    ],
+    "answer": 3,
+    "explanation": "DBMS software is more complex and costs more to install and administer; the other three are standard advantages.",
+    "high_yield": false,
+    "tags": [
+      "dbms-vs-fs"
+    ]
+  },
+  {
+    "id": "B-db_intro_er-025",
+    "section": "B",
+    "topic": "db_intro_er",
+    "difficulty": "easy",
+    "question": "Which language is used to define database structure such as tables and constraints?",
+    "options": [
+      "Data Definition Language",
+      "Data Manipulation Language",
+      "Transaction Control Language",
+      "Data Query Compiler"
+    ],
+    "answer": 0,
+    "explanation": "DDL defines structure (CREATE, ALTER, DROP). DML manipulates the data in it.",
+    "high_yield": false,
+    "tags": [
+      "languages"
+    ]
+  }
+]

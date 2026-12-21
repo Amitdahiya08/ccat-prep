@@ -1,0 +1,94 @@
+# Normative topic list; CONTRACT.md explains the fields.
+sections:
+  - {id: A, title: "Section A: English, Quantitative Aptitude & Reasoning", required: true}
+  - {id: B, title: "Section B: Computer Science", required: true}
+  - {id: C, title: "Section C: Computer Architecture & Electronics (optional extra, notes only)", required: false}
+
+topics:
+  - {id: eng_vocab, title: "Vocabulary: Synonyms & Antonyms", section: A, group: "English", owner_task: T04, target_questions: 50, min_questions: 40, est_minutes: 50, mock_bucket: ENG}
+  - {id: eng_idioms, title: "Idioms, Phrases & One-word Substitution", section: A, group: "English", owner_task: T04, target_questions: 40, min_questions: 32, est_minutes: 44, mock_bucket: ENG}
+  - {id: eng_cloze, title: "Cloze Test & Fill in the Blanks", section: A, group: "English", owner_task: T04, target_questions: 45, min_questions: 36, est_minutes: 47, mock_bucket: ENG}
+  - {id: eng_grammar, title: "Grammar & Sentence Usage", section: A, group: "English", owner_task: T05, target_questions: 40, min_questions: 32, est_minutes: 44, mock_bucket: ENG}
+  - {id: eng_error, title: "Error Spotting & Sentence Correction", section: A, group: "English", owner_task: T05, target_questions: 35, min_questions: 28, est_minutes: 41, mock_bucket: ENG}
+  - {id: eng_jumble, title: "Para Jumbles & Sentence Ordering", section: A, group: "English", owner_task: T05, target_questions: 30, min_questions: 24, est_minutes: 38, mock_bucket: ENG}
+  - {id: eng_rc, title: "Reading Comprehension", section: A, group: "English", owner_task: T05, target_questions: 30, min_questions: 24, est_minutes: 38, mock_bucket: ENG}
+  - {id: q_percent, title: "Percentages", section: A, group: "Quantitative Aptitude", owner_task: T06, target_questions: 25, min_questions: 20, est_minutes: 35, mock_bucket: QUANT}
+  - {id: q_ratio, title: "Ratio, Proportion & Partnership", section: A, group: "Quantitative Aptitude", owner_task: T06, target_questions: 25, min_questions: 20, est_minutes: 35, mock_bucket: QUANT}
+  - {id: q_profit, title: "Profit, Loss, Discount & Interest", section: A, group: "Quantitative Aptitude", owner_task: T06, target_questions: 25, min_questions: 20, est_minutes: 35, mock_bucket: QUANT}
+  - {id: q_tsd, title: "Time, Speed & Distance", section: A, group: "Quantitative Aptitude", owner_task: T06, target_questions: 25, min_questions: 20, est_minutes: 35, mock_bucket: QUANT}
+  - {id: q_work, title: "Time & Work, Pipes & Cisterns", section: A, group: "Quantitative Aptitude", owner_task: T06, target_questions: 25, min_questions: 20, est_minutes: 35, mock_bucket: QUANT}
+  - {id: q_avg_age, title: "Averages, Ages & Mixtures", section: A, group: "Quantitative Aptitude", owner_task: T06, target_questions: 25, min_questions: 20, est_minutes: 35, mock_bucket: QUANT}
+  - {id: q_numsys, title: "Number System, HCF/LCM & Remainders", section: A, group: "Quantitative Aptitude", owner_task: T07, target_questions: 30, min_questions: 24, est_minutes: 38, mock_bucket: QUANT}
+  - {id: q_simplify, title: "Simplification & Approximation", section: A, group: "Quantitative Aptitude", owner_task: T07, target_questions: 25, min_questions: 20, est_minutes: 35, mock_bucket: QUANT}
+  - {id: q_algebra, title: "Algebra & Quadratic Equations", section: A, group: "Quantitative Aptitude", owner_task: T07, target_questions: 25, min_questions: 20, est_minutes: 35, mock_bucket: QUANT}
+  - {id: q_geom, title: "Geometry & Mensuration", section: A, group: "Quantitative Aptitude", owner_task: T07, target_questions: 25, min_questions: 20, est_minutes: 35, mock_bucket: QUANT}
+  - {id: q_trig, title: "Trigonometry", section: A, group: "Quantitative Aptitude", owner_task: T07, target_questions: 15, min_questions: 12, est_minutes: 29, mock_bucket: QUANT}
+  - {id: q_di, title: "Data Interpretation", section: A, group: "Quantitative Aptitude", owner_task: T08, target_questions: 30, min_questions: 24, est_minutes: 38, mock_bucket: QUANT}
+  - {id: q_stats, title: "Statistics", section: A, group: "Quantitative Aptitude", owner_task: T08, target_questions: 30, min_questions: 24, est_minutes: 38, mock_bucket: QUANT}
+  - {id: q_prob, title: "Probability, Permutation & Combination", section: A, group: "Quantitative Aptitude", owner_task: T08, target_questions: 30, min_questions: 24, est_minutes: 38, mock_bucket: QUANT}
+  - {id: q_series, title: "Number Series", section: A, group: "Quantitative Aptitude", owner_task: T08, target_questions: 30, min_questions: 24, est_minutes: 38, mock_bucket: QUANT}
+  - {id: r_series, title: "Series: Letter, Number & Alphanumeric", section: A, group: "Reasoning", owner_task: T09, target_questions: 25, min_questions: 20, est_minutes: 35, mock_bucket: REASON}
+  - {id: r_analogy, title: "Analogy", section: A, group: "Reasoning", owner_task: T09, target_questions: 20, min_questions: 16, est_minutes: 32, mock_bucket: REASON}
+  - {id: r_classify, title: "Classification & Odd One Out", section: A, group: "Reasoning", owner_task: T09, target_questions: 20, min_questions: 16, est_minutes: 32, mock_bucket: REASON}
+  - {id: r_coding, title: "Coding-Decoding", section: A, group: "Reasoning", owner_task: T09, target_questions: 25, min_questions: 20, est_minutes: 35, mock_bucket: REASON}
+  - {id: r_direction, title: "Direction Sense & Distance", section: A, group: "Reasoning", owner_task: T09, target_questions: 20, min_questions: 16, est_minutes: 32, mock_bucket: REASON}
+  - {id: r_ranking, title: "Ranking & Order", section: A, group: "Reasoning", owner_task: T09, target_questions: 20, min_questions: 16, est_minutes: 32, mock_bucket: REASON}
+  - {id: r_blood, title: "Blood Relations", section: A, group: "Reasoning", owner_task: T10, target_questions: 20, min_questions: 16, est_minutes: 32, mock_bucket: REASON}
+  - {id: r_syllogism, title: "Syllogism", section: A, group: "Reasoning", owner_task: T10, target_questions: 20, min_questions: 16, est_minutes: 32, mock_bucket: REASON}
+  - {id: r_venn, title: "Venn Diagrams", section: A, group: "Reasoning", owner_task: T10, target_questions: 15, min_questions: 12, est_minutes: 29, mock_bucket: REASON}
+  - {id: r_seating, title: "Seating Arrangement & Puzzles", section: A, group: "Reasoning", owner_task: T10, target_questions: 20, min_questions: 16, est_minutes: 32, mock_bucket: REASON}
+  - {id: r_datasuff, title: "Data Sufficiency", section: A, group: "Reasoning", owner_task: T10, target_questions: 15, min_questions: 12, est_minutes: 29, mock_bucket: REASON}
+  - {id: r_statement, title: "Statement & Conclusion / Assumption", section: A, group: "Reasoning", owner_task: T10, target_questions: 20, min_questions: 16, est_minutes: 32, mock_bucket: REASON}
+  - {id: r_clock_cal, title: "Clocks & Calendars", section: A, group: "Reasoning", owner_task: T10, target_questions: 20, min_questions: 16, est_minutes: 32, mock_bucket: REASON}
+  - {id: cf_basics, title: "Computer Basics, Generations & Hardware", section: B, group: "Computer Fundamentals", owner_task: T11, target_questions: 40, min_questions: 32, est_minutes: 44, mock_bucket: CF}
+  - {id: cf_numsys, title: "Number Systems & Codes", section: B, group: "Computer Fundamentals", owner_task: T11, target_questions: 40, min_questions: 32, est_minutes: 44, mock_bucket: CF}
+  - {id: cf_office, title: "MS Office, Shortcuts, Internet & Cloud", section: B, group: "Computer Fundamentals", owner_task: T11, target_questions: 30, min_questions: 24, est_minutes: 38, mock_bucket: CF}
+  - {id: c_basics, title: "C Basics, Operators & Control Flow", section: B, group: "C Programming", owner_task: T12, target_questions: 35, min_questions: 28, est_minutes: 41, mock_bucket: C}
+  - {id: c_funcs, title: "Functions, Recursion & Storage Classes", section: B, group: "C Programming", owner_task: T12, target_questions: 30, min_questions: 24, est_minutes: 38, mock_bucket: C}
+  - {id: c_arrays_str, title: "Arrays & Strings", section: B, group: "C Programming", owner_task: T12, target_questions: 35, min_questions: 28, est_minutes: 41, mock_bucket: C}
+  - {id: c_ptr, title: "Pointers & Dynamic Memory", section: B, group: "C Programming", owner_task: T12, target_questions: 35, min_questions: 28, est_minutes: 41, mock_bucket: C}
+  - {id: c_struct, title: "Structures, Unions, Enums & File I/O", section: B, group: "C Programming", owner_task: T12, target_questions: 25, min_questions: 20, est_minutes: 35, mock_bucket: C}
+  - {id: ds_complexity, title: "Complexity Analysis & Basics", section: B, group: "Data Structures", owner_task: T13, target_questions: 20, min_questions: 16, est_minutes: 32, mock_bucket: DS}
+  - {id: ds_linear, title: "Arrays, Linked Lists, Stacks & Queues", section: B, group: "Data Structures", owner_task: T13, target_questions: 30, min_questions: 24, est_minutes: 38, mock_bucket: DS}
+  - {id: ds_tree, title: "Trees, BST & Heaps", section: B, group: "Data Structures", owner_task: T13, target_questions: 35, min_questions: 28, est_minutes: 41, mock_bucket: DS}
+  - {id: ds_graph, title: "Graphs & Traversals", section: B, group: "Data Structures", owner_task: T13, target_questions: 25, min_questions: 20, est_minutes: 35, mock_bucket: DS}
+  - {id: ds_sort_search, title: "Sorting & Searching", section: B, group: "Data Structures", owner_task: T13, target_questions: 30, min_questions: 24, est_minutes: 38, mock_bucket: DS}
+  - {id: ds_hash, title: "Hashing", section: B, group: "Data Structures", owner_task: T13, target_questions: 20, min_questions: 16, est_minutes: 32, mock_bucket: DS}
+  - {id: oop_concepts, title: "OOP Concepts", section: B, group: "Object-Oriented Programming", owner_task: T14, target_questions: 40, min_questions: 32, est_minutes: 44, mock_bucket: OOP}
+  - {id: oop_cpp, title: "C++ Specifics", section: B, group: "Object-Oriented Programming", owner_task: T14, target_questions: 35, min_questions: 28, est_minutes: 41, mock_bucket: OOP}
+  - {id: oop_java, title: "Java Specifics", section: B, group: "Object-Oriented Programming", owner_task: T14, target_questions: 35, min_questions: 28, est_minutes: 41, mock_bucket: OOP}
+  - {id: os_intro_proc, title: "OS Introduction & Processes", section: B, group: "Operating Systems", owner_task: T15, target_questions: 25, min_questions: 20, est_minutes: 35, mock_bucket: OS}
+  - {id: os_sched, title: "CPU Scheduling", section: B, group: "Operating Systems", owner_task: T15, target_questions: 30, min_questions: 24, est_minutes: 38, mock_bucket: OS}
+  - {id: os_sync_dead, title: "Synchronization & Deadlocks", section: B, group: "Operating Systems", owner_task: T15, target_questions: 25, min_questions: 20, est_minutes: 35, mock_bucket: OS}
+  - {id: os_mem, title: "Memory Management & Virtual Memory", section: B, group: "Operating Systems", owner_task: T15, target_questions: 30, min_questions: 24, est_minutes: 38, mock_bucket: OS}
+  - {id: os_file_io, title: "File Systems & Disk Scheduling", section: B, group: "Operating Systems", owner_task: T15, target_questions: 20, min_questions: 16, est_minutes: 32, mock_bucket: OS}
+  - {id: net_models, title: "OSI & TCP/IP Models, Topologies", section: B, group: "Networking", owner_task: T16, target_questions: 25, min_questions: 20, est_minutes: 35, mock_bucket: NET}
+  - {id: net_ip, title: "IP Addressing & Subnetting", section: B, group: "Networking", owner_task: T16, target_questions: 30, min_questions: 24, est_minutes: 38, mock_bucket: NET}
+  - {id: net_proto, title: "Protocols & Application Layer", section: B, group: "Networking", owner_task: T16, target_questions: 25, min_questions: 20, est_minutes: 35, mock_bucket: NET}
+  - {id: net_phys, title: "Data Link, Physical Layer & Error Control", section: B, group: "Networking", owner_task: T16, target_questions: 20, min_questions: 16, est_minutes: 32, mock_bucket: NET}
+  - {id: net_security, title: "Network Security", section: B, group: "Networking", owner_task: T16, target_questions: 20, min_questions: 16, est_minutes: 32, mock_bucket: NET}
+  - {id: db_intro_er, title: "DBMS Introduction & ER Model", section: B, group: "DBMS", owner_task: T17, target_questions: 20, min_questions: 16, est_minutes: 32, mock_bucket: DBMS}
+  - {id: db_relational, title: "Relational Model & Algebra", section: B, group: "DBMS", owner_task: T17, target_questions: 25, min_questions: 20, est_minutes: 35, mock_bucket: DBMS}
+  - {id: db_norm, title: "Normalization & Dependencies", section: B, group: "DBMS", owner_task: T17, target_questions: 25, min_questions: 20, est_minutes: 35, mock_bucket: DBMS}
+  - {id: db_sql, title: "SQL", section: B, group: "DBMS", owner_task: T17, target_questions: 40, min_questions: 32, est_minutes: 44, mock_bucket: DBMS}
+  - {id: db_txn, title: "Transactions & Concurrency", section: B, group: "DBMS", owner_task: T17, target_questions: 20, min_questions: 16, est_minutes: 32, mock_bucket: DBMS}
+  - {id: py_basics, title: "Python Basics", section: B, group: "Python", owner_task: T18, target_questions: 60, min_questions: 48, est_minutes: 56, mock_bucket: PY}
+  - {id: sc_arch, title: "Computer Architecture", section: C, group: "Computer Architecture & Electronics", owner_task: T18, target_questions: 0, min_questions: 0, est_minutes: 40, mock_bucket: null}
+  - {id: sc_digital, title: "Digital Electronics", section: C, group: "Computer Architecture & Electronics", owner_task: T18, target_questions: 0, min_questions: 0, est_minutes: 40, mock_bucket: null}
+  - {id: sc_microproc, title: "Microprocessors", section: C, group: "Computer Architecture & Electronics", owner_task: T18, target_questions: 0, min_questions: 0, est_minutes: 40, mock_bucket: null}
+
+mock_blueprint:
+  section_A: {ENG: 15, QUANT: 20, REASON: 15}
+  section_B: {CF: 5, C: 9, DS: 9, OOP: 5, PY: 2, OS: 7, NET: 6, DBMS: 7}
+  difficulty_mix: {easy: 0.30, medium: 0.50, hard: 0.20}
+  repeat_pct: {min: 10, max: 15, per_section_min: 4, per_section_max: 8}
+  max_appearances: 3
+
+exam:
+  questions_per_section: 50
+  minutes_per_section: 60
+  marks_correct: 3
+  marks_wrong: -1
+  marks_unattempted: 0
+  marks_per_section: 150
+  tie_break: higher Section A marks, then correct/attempted ratio

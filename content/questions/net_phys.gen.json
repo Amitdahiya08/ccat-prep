@@ -1,0 +1,221 @@
+[
+  {
+    "id": "B-net_phys-500",
+    "section": "B",
+    "topic": "net_phys",
+    "difficulty": "medium",
+    "question": "A noiseless channel of bandwidth 4000 Hz carries a signal with 4 levels. What is the maximum bit rate by Nyquist's theorem?",
+    "options": [
+      "16000 bps",
+      "32000 bps",
+      "8000 bps",
+      "20000 bps"
+    ],
+    "answer": 0,
+    "explanation": "C = 2 B log2(L) = 2 x 4000 x log2(4) = 2 x 4000 x 2 = 16000 bps.",
+    "high_yield": true,
+    "tags": [
+      "nyquist"
+    ],
+    "source_pattern": "Nyquist maximum bit rate"
+  },
+  {
+    "id": "B-net_phys-501",
+    "section": "B",
+    "topic": "net_phys",
+    "difficulty": "medium",
+    "question": "A noiseless channel of bandwidth 3000 Hz carries a signal with 8 levels. What is the maximum bit rate by Nyquist's theorem?",
+    "options": [
+      "48000 bps",
+      "18000 bps",
+      "9000 bps",
+      "21000 bps"
+    ],
+    "answer": 1,
+    "explanation": "C = 2 B log2(L) = 2 x 3000 x log2(8) = 2 x 3000 x 3 = 18000 bps.",
+    "high_yield": true,
+    "tags": [
+      "nyquist"
+    ],
+    "source_pattern": "Nyquist maximum bit rate"
+  },
+  {
+    "id": "B-net_phys-502",
+    "section": "B",
+    "topic": "net_phys",
+    "difficulty": "medium",
+    "question": "A noisy channel has bandwidth 3000 Hz and signal-to-noise ratio 255 (linear, not dB). What is its Shannon capacity?",
+    "options": [
+      "48000 bps",
+      "12000 bps",
+      "24000 bps",
+      "765000 bps"
+    ],
+    "answer": 2,
+    "explanation": "C = B log2(1 + SNR) = 3000 x log2(256) = 3000 x 8 = 24000 bps.",
+    "high_yield": true,
+    "tags": [
+      "shannon"
+    ],
+    "source_pattern": "Shannon channel capacity"
+  },
+  {
+    "id": "B-net_phys-503",
+    "section": "B",
+    "topic": "net_phys",
+    "difficulty": "medium",
+    "question": "A noisy channel has bandwidth 4000 Hz and signal-to-noise ratio 15 (linear, not dB). What is its Shannon capacity?",
+    "options": [
+      "32000 bps",
+      "8000 bps",
+      "60000 bps",
+      "16000 bps"
+    ],
+    "answer": 3,
+    "explanation": "C = B log2(1 + SNR) = 4000 x log2(16) = 4000 x 4 = 16000 bps.",
+    "high_yield": true,
+    "tags": [
+      "shannon"
+    ],
+    "source_pattern": "Shannon channel capacity"
+  },
+  {
+    "id": "B-net_phys-504",
+    "section": "B",
+    "topic": "net_phys",
+    "difficulty": "easy",
+    "question": "Even parity is used on the 7-bit data 0101000. What parity bit is appended?",
+    "options": [
+      "0",
+      "1",
+      "Both 0 and 1 give even parity",
+      "Parity cannot be computed for 7 bits"
+    ],
+    "answer": 0,
+    "explanation": "The data has 2 ones. For even parity the total number of ones must be even, so the parity bit is 0.",
+    "high_yield": true,
+    "tags": [
+      "parity"
+    ],
+    "source_pattern": "even parity bit"
+  },
+  {
+    "id": "B-net_phys-505",
+    "section": "B",
+    "topic": "net_phys",
+    "difficulty": "hard",
+    "question": "Using CRC with generator polynomial bits 1011, what remainder is appended to the data 1101011?",
+    "options": [
+      "111",
+      "110",
+      "000",
+      "001"
+    ],
+    "answer": 1,
+    "explanation": "Append 3 zeros giving 1101011000 and divide by 1011 using XOR; the remainder is 110.",
+    "high_yield": true,
+    "tags": [
+      "crc"
+    ],
+    "source_pattern": "CRC remainder computation"
+  },
+  {
+    "id": "B-net_phys-506",
+    "section": "B",
+    "topic": "net_phys",
+    "difficulty": "hard",
+    "question": "Using CRC with generator polynomial bits 1001, what remainder is appended to the data 110101?",
+    "options": [
+      "100",
+      "101",
+      "011",
+      "110"
+    ],
+    "answer": 2,
+    "explanation": "Append 3 zeros giving 110101000 and divide by 1001 using XOR; the remainder is 011.",
+    "high_yield": true,
+    "tags": [
+      "crc"
+    ],
+    "source_pattern": "CRC remainder computation"
+  },
+  {
+    "id": "B-net_phys-507",
+    "section": "B",
+    "topic": "net_phys",
+    "difficulty": "medium",
+    "question": "What is the minimum number of check bits needed for a single-error-correcting Hamming code on 26 data bits?",
+    "options": [
+      "6",
+      "4",
+      "7",
+      "5"
+    ],
+    "answer": 3,
+    "explanation": "Need 2^r >= m + r + 1. For m = 26: r = 5 gives 32 >= 32, while r = 4 gives 16 < 31.",
+    "high_yield": true,
+    "tags": [
+      "hamming"
+    ],
+    "source_pattern": "Hamming code check bits"
+  },
+  {
+    "id": "B-net_phys-508",
+    "section": "B",
+    "topic": "net_phys",
+    "difficulty": "easy",
+    "question": "What is the Hamming distance between the codewords 00100101 and 00000000?",
+    "options": [
+      "3",
+      "4",
+      "2",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "Compare bit by bit; the words differ in 3 positions.",
+    "high_yield": false,
+    "tags": [
+      "hamming"
+    ]
+  },
+  {
+    "id": "B-net_phys-509",
+    "section": "B",
+    "topic": "net_phys",
+    "difficulty": "medium",
+    "question": "An 8-bit one's-complement checksum is computed over the three byte values 40, 4 and 65. What is the checksum value (decimal)?",
+    "options": [
+      "109",
+      "146",
+      "147",
+      "148"
+    ],
+    "answer": 1,
+    "explanation": "Sum = 109; no carry beyond 8 bits so folded sum = 109; one's complement = 255 - 109 = 146.",
+    "high_yield": false,
+    "tags": [
+      "checksum"
+    ]
+  },
+  {
+    "id": "B-net_phys-510",
+    "section": "B",
+    "topic": "net_phys",
+    "difficulty": "hard",
+    "question": "A stop-and-wait link sends 1500-byte frames at 100 Mbps with one-way propagation delay 20 microseconds. What is the link utilisation (ack time ignored)?",
+    "options": [
+      "85.7%",
+      "25.0%",
+      "75.0%",
+      "300.0%"
+    ],
+    "answer": 2,
+    "explanation": "Transmission time = 12000 / 100 Mbps = 120 us. Utilisation = Tt / (Tt + 2Tp) = 120 / (120 + 40) = 75.0%.",
+    "high_yield": true,
+    "tags": [
+      "stop-and-wait",
+      "utilisation"
+    ],
+    "source_pattern": "stop-and-wait efficiency"
+  }
+]

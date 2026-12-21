@@ -1,0 +1,877 @@
+[
+  {
+    "id": "B-db_sql-001",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "easy",
+    "question": "Given the table:\n\n**emp**\n\n| id | name | dept | sal |\n|---|---|---|---|\n| 1 | Asha | HR | 30000 |\n| 2 | Bimal | IT | 50000 |\n| 3 | Chitra | IT | 60000 |\n| 4 | Dev | HR | NULL |\n| 5 | Esha | OPS | 40000 |\n\nWhat does `SELECT COUNT(*), COUNT(sal) FROM emp;` return?",
+    "options": [
+      "5, 5",
+      "5, 4",
+      "4, 4",
+      "4, 5"
+    ],
+    "answer": 1,
+    "explanation": "COUNT(*) counts rows (5); COUNT(sal) skips NULLs (4). Verified in sqlite3.",
+    "high_yield": true,
+    "tags": [
+      "null",
+      "aggregate"
+    ],
+    "source_pattern": "COUNT(*) vs COUNT(column) with NULL"
+  },
+  {
+    "id": "B-db_sql-002",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "easy",
+    "question": "Table emp:\n\n**emp**\n\n| id | name | dept | sal |\n|---|---|---|---|\n| 1 | Asha | HR | 30000 |\n| 2 | Bimal | IT | 50000 |\n| 3 | Chitra | IT | 60000 |\n| 4 | Dev | HR | NULL |\n| 5 | Esha | OPS | 40000 |\n\nWhat is the result of `SELECT AVG(sal) FROM emp;`?",
+    "options": [
+      "36000",
+      "45000",
+      "180000",
+      "NULL"
+    ],
+    "answer": 1,
+    "explanation": "AVG ignores NULL: (30000+50000+60000+40000)/4 = 45000. Dividing by 5 (36000) wrongly counts the NULL row.",
+    "high_yield": true,
+    "tags": [
+      "null",
+      "aggregate"
+    ],
+    "source_pattern": "AVG ignores NULL"
+  },
+  {
+    "id": "B-db_sql-003",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "easy",
+    "question": "Table emp:\n\n**emp**\n\n| id | name | dept | sal |\n|---|---|---|---|\n| 1 | Asha | HR | 30000 |\n| 2 | Bimal | IT | 50000 |\n| 3 | Chitra | IT | 60000 |\n| 4 | Dev | HR | NULL |\n| 5 | Esha | OPS | 40000 |\n\nHow many rows does `SELECT * FROM emp WHERE sal > 35000;` return?",
+    "options": [
+      "2",
+      "4",
+      "5",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "Rows with sal 50000, 60000, 40000 qualify. The NULL salary makes the comparison UNKNOWN, so that row is dropped. Answer 3.",
+    "high_yield": true,
+    "tags": [
+      "null",
+      "where"
+    ],
+    "source_pattern": "NULL in WHERE comparison"
+  },
+  {
+    "id": "B-db_sql-004",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "medium",
+    "question": "Payroll audit extract, quarterly snapshot. Table emp:\n\n**emp**\n\n| id | name | dept | sal |\n|---|---|---|---|\n| 1 | Asha | HR | 30000 |\n| 2 | Bimal | IT | 50000 |\n| 3 | Chitra | IT | 60000 |\n| 4 | Dev | HR | NULL |\n| 5 | Esha | OPS | 40000 |\n\nHow many rows does `SELECT * FROM emp WHERE sal <> 50000;` return?",
+    "options": [
+      "4",
+      "3",
+      "5",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "Salaries 30000, 60000, 40000 differ from 50000 (3 rows). Dev's NULL salary gives UNKNOWN, not TRUE, so it is excluded; 4 is the common wrong pick.",
+    "high_yield": true,
+    "tags": [
+      "null",
+      "where"
+    ],
+    "source_pattern": "NULL excluded by <>"
+  },
+  {
+    "id": "B-db_sql-005",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "medium",
+    "question": "Table emp:\n\n**emp**\n\n| id | name | dept | sal |\n|---|---|---|---|\n| 1 | Asha | HR | 30000 |\n| 2 | Bimal | IT | 50000 |\n| 3 | Chitra | IT | 60000 |\n| 4 | Dev | HR | NULL |\n| 5 | Esha | OPS | 40000 |\n\nHow many rows does `SELECT dept, SUM(sal) FROM emp GROUP BY dept HAVING SUM(sal) >= 40000;` return?",
+    "options": [
+      "1",
+      "3",
+      "2",
+      "0"
+    ],
+    "answer": 2,
+    "explanation": "Group sums: HR = 30000 (NULL ignored), IT = 110000, OPS = 40000. HAVING >= 40000 keeps IT and OPS, so 2 rows.",
+    "high_yield": true,
+    "tags": [
+      "group-by",
+      "having"
+    ],
+    "source_pattern": "GROUP BY with HAVING"
+  },
+  {
+    "id": "B-db_sql-006",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "easy",
+    "question": "Warehouse stock register, midnight dump. Table emp:\n\n**emp**\n\n| id | name | dept | sal |\n|---|---|---|---|\n| 1 | Asha | HR | 30000 |\n| 2 | Bimal | IT | 50000 |\n| 3 | Chitra | IT | 60000 |\n| 4 | Dev | HR | NULL |\n| 5 | Esha | OPS | 40000 |\n\nWhat does `SELECT COUNT(DISTINCT dept) FROM emp;` return?",
+    "options": [
+      "3",
+      "5",
+      "2",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "Distinct departments are HR, IT, OPS, so 3. Duplicates (HR twice, IT twice) are counted once.",
+    "high_yield": false,
+    "tags": [
+      "distinct",
+      "aggregate"
+    ]
+  },
+  {
+    "id": "B-db_sql-007",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "medium",
+    "question": "Table emp:\n\n**emp**\n\n| id | name | dept | sal |\n|---|---|---|---|\n| 1 | Asha | HR | 30000 |\n| 2 | Bimal | IT | 50000 |\n| 3 | Chitra | IT | 60000 |\n| 4 | Dev | HR | NULL |\n| 5 | Esha | OPS | 40000 |\n\nWhat does `SELECT AVG(COALESCE(sal, 0)) FROM emp;` return?",
+    "options": [
+      "45000",
+      "180000",
+      "36000",
+      "30000"
+    ],
+    "answer": 2,
+    "explanation": "COALESCE replaces NULL with 0, so the sum is still 180000 but there are 5 values: 180000/5 = 36000. Plain AVG(sal) would give 45000.",
+    "high_yield": true,
+    "tags": [
+      "null",
+      "coalesce"
+    ],
+    "source_pattern": "COALESCE changes AVG"
+  },
+  {
+    "id": "B-db_sql-008",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "hard",
+    "question": "Tables:\n\n**a**\n\n| x |\n|---|\n| 1 |\n| 2 |\n| 3 |\n\n**b**\n\n| y |\n|---|\n| 1 |\n| NULL |\n\nWhat does `SELECT COUNT(*) FROM a WHERE x NOT IN (SELECT y FROM b);` return?",
+    "options": [
+      "2",
+      "0",
+      "3",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "x NOT IN (1, NULL) expands to x<>1 AND x<>NULL. For x=2 and 3 the second term is UNKNOWN, so the whole condition is never TRUE; x=1 fails the first term. Result 0. NOT EXISTS would not have this problem.",
+    "high_yield": true,
+    "tags": [
+      "null",
+      "not-in",
+      "subquery"
+    ],
+    "source_pattern": "NOT IN with NULL in subquery"
+  },
+  {
+    "id": "B-db_sql-009",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "medium",
+    "question": "Library lending ledger, archived copy. Tables:\n\n**a**\n\n| x |\n|---|\n| 1 |\n| 2 |\n| 3 |\n\n**b**\n\n| y |\n|---|\n| 1 |\n| NULL |\n\nWhat does `SELECT COUNT(*) FROM a WHERE x IN (SELECT y FROM b);` return?",
+    "options": [
+      "1",
+      "0",
+      "2",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "Only x=1 matches a non-NULL value in b. The NULL in b never matches anything, but it does not remove the match for 1. Answer 1.",
+    "high_yield": false,
+    "tags": [
+      "null",
+      "in",
+      "subquery"
+    ]
+  },
+  {
+    "id": "B-db_sql-010",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "easy",
+    "question": "In SQL, which expression is evaluated to TRUE when the column `bonus` holds NULL?",
+    "options": [
+      "bonus = NULL",
+      "bonus <> NULL",
+      "bonus IS NULL",
+      "bonus = 0"
+    ],
+    "answer": 2,
+    "explanation": "Any comparison with NULL using =, <> , < or > yields UNKNOWN. Only IS NULL / IS NOT NULL test for NULL.",
+    "high_yield": false,
+    "tags": [
+      "null"
+    ],
+    "source_pattern": "IS NULL vs = NULL"
+  },
+  {
+    "id": "B-db_sql-011",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "easy",
+    "question": "Tables:\n\n**dept**\n\n| did | dname |\n|---|---|\n| 10 | IT |\n| 20 | HR |\n| 30 | OPS |\n\n**staff**\n\n| sid | sname | did |\n|---|---|---|\n| 1 | Ravi | 10 |\n| 2 | Sita | 10 |\n| 3 | Tara | 20 |\n| 4 | Uma | NULL |\n\nHow many rows does `SELECT * FROM staff s INNER JOIN dept d ON s.did = d.did;` return?",
+    "options": [
+      "4",
+      "2",
+      "3",
+      "12"
+    ],
+    "answer": 2,
+    "explanation": "Ravi and Sita match IT, Tara matches HR: 3 rows. Uma (NULL did) matches nothing and OPS has no staff; neither survives an inner join.",
+    "high_yield": true,
+    "tags": [
+      "join"
+    ],
+    "source_pattern": "inner join row count"
+  },
+  {
+    "id": "B-db_sql-012",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "medium",
+    "question": "Hospital ward roster, weekend shift. Tables:\n\n**dept**\n\n| did | dname |\n|---|---|\n| 10 | IT |\n| 20 | HR |\n| 30 | OPS |\n\n**staff**\n\n| sid | sname | did |\n|---|---|---|\n| 1 | Ravi | 10 |\n| 2 | Sita | 10 |\n| 3 | Tara | 20 |\n| 4 | Uma | NULL |\n\nHow many rows does `SELECT * FROM staff s LEFT JOIN dept d ON s.did = d.did;` return?",
+    "options": [
+      "3",
+      "5",
+      "4",
+      "6"
+    ],
+    "answer": 2,
+    "explanation": "A left join keeps every staff row: the 3 matches plus Uma with NULL dept columns = 4. OPS has no staff and is dropped because dept is the right-hand table.",
+    "high_yield": true,
+    "tags": [
+      "join",
+      "outer-join"
+    ],
+    "source_pattern": "left join row count"
+  },
+  {
+    "id": "B-db_sql-013",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "medium",
+    "question": "Railway booking sample, tatkal window. Tables:\n\n**dept**\n\n| did | dname |\n|---|---|\n| 10 | IT |\n| 20 | HR |\n| 30 | OPS |\n\n**staff**\n\n| sid | sname | did |\n|---|---|---|\n| 1 | Ravi | 10 |\n| 2 | Sita | 10 |\n| 3 | Tara | 20 |\n| 4 | Uma | NULL |\n\nHow many rows does `SELECT * FROM staff s FULL OUTER JOIN dept d ON s.did = d.did;` return?",
+    "options": [
+      "5",
+      "4",
+      "3",
+      "7"
+    ],
+    "answer": 0,
+    "explanation": "Matches: 3. Unmatched staff: Uma (1). Unmatched dept: OPS (1). Total 3 + 1 + 1 = 5.",
+    "high_yield": true,
+    "tags": [
+      "join",
+      "outer-join"
+    ],
+    "source_pattern": "full outer join row count"
+  },
+  {
+    "id": "B-db_sql-014",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "easy",
+    "question": "Tables:\n\n**dept**\n\n| did | dname |\n|---|---|\n| 10 | IT |\n| 20 | HR |\n| 30 | OPS |\n\n**staff**\n\n| sid | sname | did |\n|---|---|---|\n| 1 | Ravi | 10 |\n| 2 | Sita | 10 |\n| 3 | Tara | 20 |\n| 4 | Uma | NULL |\n\nHow many rows does `SELECT * FROM staff CROSS JOIN dept;` return?",
+    "options": [
+      "7",
+      "3",
+      "12",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "A cross join is the Cartesian product: 4 x 3 = 12 rows.",
+    "high_yield": true,
+    "tags": [
+      "join",
+      "cross-join"
+    ],
+    "source_pattern": "cross join count"
+  },
+  {
+    "id": "B-db_sql-015",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "hard",
+    "question": "School marks register, annual exam. Tables:\n\n**dept**\n\n| did | dname |\n|---|---|\n| 10 | IT |\n| 20 | HR |\n| 30 | OPS |\n\n**staff**\n\n| sid | sname | did |\n|---|---|---|\n| 1 | Ravi | 10 |\n| 2 | Sita | 10 |\n| 3 | Tara | 20 |\n| 4 | Uma | NULL |\n\nHow many rows does `SELECT * FROM staff s LEFT JOIN dept d ON s.did = d.did WHERE d.dname = 'IT';` return?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "The left join gives 4 rows, but WHERE d.dname = 'IT' then discards the NULL-extended row (UNKNOWN) and the HR row, leaving Ravi and Sita: 2. Moving the filter into ON would keep all 4 staff rows.",
+    "high_yield": false,
+    "tags": [
+      "join",
+      "where-vs-on"
+    ]
+  },
+  {
+    "id": "B-db_sql-016",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "hard",
+    "question": "Cinema ticket log, premiere night. Tables:\n\n**dept**\n\n| did | dname |\n|---|---|\n| 10 | IT |\n| 20 | HR |\n| 30 | OPS |\n\n**staff**\n\n| sid | sname | did |\n|---|---|---|\n| 1 | Ravi | 10 |\n| 2 | Sita | 10 |\n| 3 | Tara | 20 |\n| 4 | Uma | NULL |\n\nHow many rows does `SELECT * FROM staff s LEFT JOIN dept d ON s.did = d.did AND d.dname = 'IT';` return?",
+    "options": [
+      "4",
+      "2",
+      "3",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "With the filter inside ON, every staff row is preserved by the left join; only Ravi and Sita get dept values. 4 rows.",
+    "high_yield": false,
+    "tags": [
+      "join",
+      "where-vs-on"
+    ]
+  },
+  {
+    "id": "B-db_sql-017",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "medium",
+    "question": "Table emp:\n\n**emp**\n\n| eid | ename | mgr |\n|---|---|---|\n| 1 | Kiran | NULL |\n| 2 | Lata | 1 |\n| 3 | Mohan | 1 |\n| 4 | Nisha | 2 |\n\nHow many rows does `SELECT e.ename, m.ename FROM emp e JOIN emp m ON e.mgr = m.eid;` return?",
+    "options": [
+      "4",
+      "2",
+      "3",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "Every employee with a non-NULL manager joins to the manager row: Lata, Mohan, Nisha. Kiran has no manager and drops out. 3 rows.",
+    "high_yield": false,
+    "tags": [
+      "self-join"
+    ]
+  },
+  {
+    "id": "B-db_sql-018",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "easy",
+    "question": "Tables:\n\n**p**\n\n| v |\n|---|\n| 1 |\n| 2 |\n| 2 |\n| 3 |\n\n**q**\n\n| v |\n|---|\n| 2 |\n| 3 |\n| 3 |\n| 4 |\n\nHow many rows does `SELECT v FROM p UNION SELECT v FROM q;` return?",
+    "options": [
+      "8",
+      "4",
+      "6",
+      "5"
+    ],
+    "answer": 1,
+    "explanation": "UNION removes duplicates: the distinct values are 1, 2, 3, 4, so 4 rows. UNION ALL would return 8.",
+    "high_yield": true,
+    "tags": [
+      "set-ops",
+      "union"
+    ],
+    "source_pattern": "UNION vs UNION ALL"
+  },
+  {
+    "id": "B-db_sql-019",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "easy",
+    "question": "Farm cooperative record, harvest season. Tables:\n\n**p**\n\n| v |\n|---|\n| 1 |\n| 2 |\n| 2 |\n| 3 |\n\n**q**\n\n| v |\n|---|\n| 2 |\n| 3 |\n| 3 |\n| 4 |\n\nHow many rows does `SELECT v FROM p UNION ALL SELECT v FROM q;` return?",
+    "options": [
+      "4",
+      "8",
+      "5",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": "UNION ALL keeps duplicates, so it simply concatenates: 4 + 4 = 8 rows.",
+    "high_yield": true,
+    "tags": [
+      "set-ops",
+      "union"
+    ]
+  },
+  {
+    "id": "B-db_sql-020",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "medium",
+    "question": "Tables:\n\n**p**\n\n| v |\n|---|\n| 1 |\n| 2 |\n| 2 |\n| 3 |\n\n**q**\n\n| v |\n|---|\n| 2 |\n| 3 |\n| 3 |\n| 4 |\n\nWhat does `SELECT v FROM p INTERSECT SELECT v FROM q ORDER BY v;` return?",
+    "options": [
+      "2, 2, 3, 3",
+      "1, 4",
+      "2",
+      "2, 3"
+    ],
+    "answer": 3,
+    "explanation": "INTERSECT returns the distinct values present in both tables: 2 and 3.",
+    "high_yield": false,
+    "tags": [
+      "set-ops",
+      "intersect"
+    ]
+  },
+  {
+    "id": "B-db_sql-021",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "medium",
+    "question": "Tables:\n\n**p**\n\n| v |\n|---|\n| 1 |\n| 2 |\n| 2 |\n| 3 |\n\n**q**\n\n| v |\n|---|\n| 2 |\n| 3 |\n| 3 |\n| 4 |\n\nWhat does `SELECT v FROM p EXCEPT SELECT v FROM q;` return?",
+    "options": [
+      "1, 2",
+      "1, 4",
+      "4",
+      "1"
+    ],
+    "answer": 3,
+    "explanation": "EXCEPT keeps distinct p values not found in q. 2 and 3 exist in q, leaving only 1.",
+    "high_yield": false,
+    "tags": [
+      "set-ops",
+      "except"
+    ]
+  },
+  {
+    "id": "B-db_sql-022",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "medium",
+    "question": "Table emp:\n\n**emp**\n\n| id | name | dept | sal |\n|---|---|---|---|\n| 1 | Asha | HR | 30000 |\n| 2 | Bimal | IT | 50000 |\n| 3 | Chitra | IT | 60000 |\n| 4 | Dev | HR | NULL |\n| 5 | Esha | OPS | 40000 |\n\nWhat does `SELECT name FROM emp WHERE sal = (SELECT MAX(sal) FROM emp WHERE sal < (SELECT MAX(sal) FROM emp));` return?",
+    "options": [
+      "Chitra",
+      "Esha",
+      "Asha",
+      "Bimal"
+    ],
+    "answer": 3,
+    "explanation": "The innermost query gives 60000; the next gives the largest salary below it, 50000, which belongs to Bimal. This is the classic second-highest-salary pattern.",
+    "high_yield": false,
+    "tags": [
+      "subquery",
+      "nth-highest"
+    ],
+    "source_pattern": "second highest salary"
+  },
+  {
+    "id": "B-db_sql-023",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "hard",
+    "question": "Airline crew sheet, northern sector. Table emp:\n\n**emp**\n\n| id | name | dept | sal |\n|---|---|---|---|\n| 1 | Asha | HR | 30000 |\n| 2 | Bimal | IT | 50000 |\n| 3 | Chitra | IT | 60000 |\n| 4 | Dev | HR | NULL |\n| 5 | Esha | OPS | 40000 |\n\nWhat does `SELECT name FROM emp e WHERE sal > (SELECT AVG(sal) FROM emp WHERE dept = e.dept);` return?",
+    "options": [
+      "Bimal",
+      "Bimal, Chitra",
+      "Chitra, Esha",
+      "Chitra"
+    ],
+    "answer": 3,
+    "explanation": "Correlated subquery, evaluated per row. IT average = 55000 so only Chitra (60000) beats it. HR average 30000 (NULL ignored) - Asha is not strictly greater; OPS has a single row. sqlite3 result: [('Chitra',)].",
+    "high_yield": true,
+    "tags": [
+      "subquery",
+      "correlated"
+    ],
+    "source_pattern": "correlated subquery above group average"
+  },
+  {
+    "id": "B-db_sql-024",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "medium",
+    "question": "Table emp:\n\n**emp**\n\n| id | name | dept | sal |\n|---|---|---|---|\n| 1 | Asha | HR | 30000 |\n| 2 | Bimal | IT | 50000 |\n| 3 | Chitra | IT | 60000 |\n| 4 | Dev | HR | NULL |\n| 5 | Esha | OPS | 40000 |\n\nWhat does `SELECT name FROM emp WHERE EXISTS (SELECT 1 FROM emp x WHERE x.dept = 'OPS' AND x.sal > 100000);` return?",
+    "options": [
+      "No rows",
+      "Esha",
+      "All 5 names",
+      "An error"
+    ],
+    "answer": 0,
+    "explanation": "The inner query finds no row with sal over 100000 so EXISTS is FALSE for every outer row; the result is empty.",
+    "high_yield": false,
+    "tags": [
+      "subquery",
+      "exists"
+    ]
+  },
+  {
+    "id": "B-db_sql-025",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "medium",
+    "question": "Table emp:\n\n**emp**\n\n| id | name | dept | sal |\n|---|---|---|---|\n| 1 | Asha | HR | 30000 |\n| 2 | Bimal | IT | 50000 |\n| 3 | Chitra | IT | 60000 |\n| 4 | Dev | HR | NULL |\n| 5 | Esha | OPS | 40000 |\n\nHow many rows does `SELECT * FROM emp WHERE sal > ALL (SELECT sal FROM emp WHERE dept = 'OPS');` return in standard SQL? (SQLite itself lacks ALL; the key is checked using `sal > (SELECT MAX(sal) ...)`.)",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "The OPS subquery returns {40000}. Salaries strictly greater: 50000 and 60000. Dialect note: > ALL is standard SQL / PostgreSQL / MySQL.",
+    "high_yield": false,
+    "tags": [
+      "subquery",
+      "all-any"
+    ]
+  },
+  {
+    "id": "B-db_sql-026",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "medium",
+    "question": "The table emp(name) holds Anil, Aarti, Bala, Mala, Alka. How many rows does `SELECT name FROM emp WHERE name LIKE '_a%';` return?",
+    "options": [
+      "1",
+      "2",
+      "4",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "_ matches exactly one character, so the second letter must be a: Aarti, Bala and Mala match; Anil (n) and Alka (l) do not. 3 rows.",
+    "high_yield": true,
+    "tags": [
+      "like",
+      "pattern"
+    ],
+    "source_pattern": "LIKE underscore pattern"
+  },
+  {
+    "id": "B-db_sql-027",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "easy",
+    "question": "Which of the following is a DDL command?",
+    "options": [
+      "TRUNCATE TABLE",
+      "DELETE FROM",
+      "GRANT",
+      "COMMIT"
+    ],
+    "answer": 0,
+    "explanation": "TRUNCATE (like CREATE, ALTER, DROP) defines or removes structure/data wholesale and is DDL. DELETE is DML, GRANT is DCL, COMMIT is TCL.",
+    "high_yield": true,
+    "tags": [
+      "ddl-dml-dcl"
+    ],
+    "source_pattern": "classify SQL commands"
+  },
+  {
+    "id": "B-db_sql-028",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "easy",
+    "question": "Which group of SQL statements belongs to DCL (Data Control Language)?",
+    "options": [
+      "COMMIT and ROLLBACK",
+      "INSERT and UPDATE",
+      "GRANT and REVOKE",
+      "CREATE and ALTER"
+    ],
+    "answer": 2,
+    "explanation": "DCL controls privileges: GRANT and REVOKE. COMMIT/ROLLBACK are TCL, INSERT/UPDATE are DML, CREATE/ALTER are DDL.",
+    "high_yield": true,
+    "tags": [
+      "ddl-dml-dcl"
+    ],
+    "source_pattern": "classify SQL commands"
+  },
+  {
+    "id": "B-db_sql-029",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "medium",
+    "question": "Which statement about DELETE, TRUNCATE and DROP is correct?",
+    "options": [
+      "DELETE can use a WHERE clause; TRUNCATE removes all rows but keeps the table; DROP removes the table itself",
+      "TRUNCATE can use a WHERE clause to remove selected rows",
+      "DROP removes only the rows and keeps the table structure",
+      "DELETE removes the table definition along with its rows"
+    ],
+    "answer": 0,
+    "explanation": "DELETE is row-level DML with optional WHERE. TRUNCATE empties the whole table but keeps its definition. DROP deletes the definition and data.",
+    "high_yield": true,
+    "tags": [
+      "ddl-dml-dcl",
+      "delete-truncate-drop"
+    ],
+    "source_pattern": "DELETE vs TRUNCATE vs DROP"
+  },
+  {
+    "id": "B-db_sql-030",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "easy",
+    "question": "Which constraint allows NULL values in a column but still forbids duplicate non-NULL values?",
+    "options": [
+      "PRIMARY KEY",
+      "NOT NULL",
+      "CHECK",
+      "UNIQUE"
+    ],
+    "answer": 3,
+    "explanation": "A UNIQUE constraint rejects duplicate non-NULL values but permits NULL. PRIMARY KEY additionally requires NOT NULL.",
+    "high_yield": false,
+    "tags": [
+      "constraints"
+    ]
+  },
+  {
+    "id": "B-db_sql-031",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "medium",
+    "question": "A table orders(cust_id) has a foreign key to customers(id) declared with ON DELETE CASCADE. What happens when a customer row is deleted?",
+    "options": [
+      "The delete is always rejected",
+      "All matching order rows are deleted automatically",
+      "cust_id in matching orders is set to 0",
+      "Nothing happens to orders"
+    ],
+    "answer": 1,
+    "explanation": "CASCADE propagates the delete to referencing rows. RESTRICT/NO ACTION would reject it; SET NULL would null the column.",
+    "high_yield": false,
+    "tags": [
+      "constraints",
+      "foreign-key"
+    ]
+  },
+  {
+    "id": "B-db_sql-032",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "easy",
+    "question": "What is the difference between WHERE and HAVING?",
+    "options": [
+      "WHERE filters rows before grouping; HAVING filters groups after aggregation",
+      "WHERE filters groups; HAVING filters rows",
+      "Both filter after GROUP BY, they are interchangeable",
+      "HAVING cannot use aggregate functions"
+    ],
+    "answer": 0,
+    "explanation": "WHERE runs before GROUP BY and cannot use aggregates; HAVING runs after grouping and can. Hence SUM(...) conditions belong in HAVING.",
+    "high_yield": true,
+    "tags": [
+      "where-having",
+      "group-by"
+    ],
+    "source_pattern": "WHERE vs HAVING"
+  },
+  {
+    "id": "B-db_sql-033",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "medium",
+    "question": "Why does `SELECT dept, name, COUNT(*) FROM emp GROUP BY dept;` fail in standard SQL?",
+    "options": [
+      "COUNT(*) cannot appear with GROUP BY",
+      "dept cannot be grouped",
+      "GROUP BY requires an ORDER BY",
+      "name is neither grouped nor aggregated"
+    ],
+    "answer": 3,
+    "explanation": "Every non-aggregated column in the select list must appear in GROUP BY. name varies inside a group, so the result is ill-defined.",
+    "high_yield": false,
+    "tags": [
+      "group-by"
+    ]
+  },
+  {
+    "id": "B-db_sql-034",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "easy",
+    "question": "Which clause is used to sort the result of a query in descending order of salary?",
+    "options": [
+      "SORT BY sal DESC",
+      "GROUP BY sal DESC",
+      "ORDER BY sal DESC",
+      "ARRANGE sal DESC"
+    ],
+    "answer": 2,
+    "explanation": "ORDER BY with DESC sorts descending; ASC is the default. SORT BY and ARRANGE are not standard SQL clauses.",
+    "high_yield": false,
+    "tags": [
+      "order-by"
+    ]
+  },
+  {
+    "id": "B-db_sql-035",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "medium",
+    "question": "`SELECT * FROM t WHERE age BETWEEN 20 AND 30;` is equivalent to which condition?",
+    "options": [
+      "age > 20 AND age < 30",
+      "age >= 20 OR age <= 30",
+      "age > 20 AND age <= 30",
+      "age >= 20 AND age <= 30"
+    ],
+    "answer": 3,
+    "explanation": "BETWEEN is inclusive at both ends. The strict-inequality version excludes 20 and 30.",
+    "high_yield": false,
+    "tags": [
+      "where",
+      "between"
+    ]
+  },
+  {
+    "id": "B-db_sql-036",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "medium",
+    "question": "Which statement about a view is correct?",
+    "options": [
+      "A view always stores a physical copy of its rows",
+      "A view cannot be queried with SELECT",
+      "A view is a stored query whose result is computed from base tables when it is used",
+      "Dropping a view deletes the base table rows"
+    ],
+    "answer": 2,
+    "explanation": "An ordinary view stores only its defining query. Materialized views are the variant that stores results. Dropping a view leaves base tables unaffected.",
+    "high_yield": true,
+    "tags": [
+      "views"
+    ],
+    "source_pattern": "what a view is"
+  },
+  {
+    "id": "B-db_sql-037",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "medium",
+    "question": "Which statement about indexes is correct?",
+    "options": [
+      "An index speeds up inserts and slows lookups",
+      "An index speeds up lookups but adds cost to INSERT, UPDATE and DELETE",
+      "An index changes the logical result of a query",
+      "A table can have only one index of any kind"
+    ],
+    "answer": 1,
+    "explanation": "An index (typically a B+ tree) lets the engine avoid full scans, but each write must also maintain the index.",
+    "high_yield": false,
+    "tags": [
+      "index"
+    ],
+    "source_pattern": "index trade-off"
+  },
+  {
+    "id": "B-db_sql-038",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "medium",
+    "question": "Which of these queries is invalid in standard SQL?",
+    "options": [
+      "SELECT dept FROM emp WHERE COUNT(*) > 2 GROUP BY dept;",
+      "SELECT dept FROM emp GROUP BY dept HAVING COUNT(*) > 2;",
+      "SELECT COUNT(*) FROM emp WHERE sal > 100;",
+      "SELECT dept, AVG(sal) FROM emp GROUP BY dept;"
+    ],
+    "answer": 0,
+    "explanation": "Aggregate functions cannot appear in WHERE because rows are filtered before groups exist. The condition belongs in HAVING.",
+    "high_yield": false,
+    "tags": [
+      "where-having",
+      "aggregate"
+    ]
+  },
+  {
+    "id": "B-db_sql-039",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "hard",
+    "question": "Table acct starts with 2 rows. A session runs: INSERT one row; SAVEPOINT s1; INSERT one row; ROLLBACK TO s1; INSERT one row; COMMIT. How many rows does acct hold afterwards?",
+    "options": [
+      "3",
+      "5",
+      "2",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "Two original rows + first insert = 3; the second insert is undone by ROLLBACK TO s1; the third insert makes 4 and COMMIT makes it permanent.",
+    "high_yield": false,
+    "tags": [
+      "tcl",
+      "savepoint"
+    ],
+    "source_pattern": "SAVEPOINT / ROLLBACK TO"
+  },
+  {
+    "id": "B-db_sql-040",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "medium",
+    "question": "Table emp:\n\n**emp**\n\n| id | dept | sal |\n|---|---|---|\n| 1 | A | 10 |\n| 2 | A | 20 |\n| 3 | B | 30 |\n| 4 | B | 30 |\n| 5 | C | 50 |\n\nWhat does `SELECT MAX(s) FROM (SELECT SUM(sal) AS s FROM emp GROUP BY dept) t;` return?",
+    "options": [
+      "60",
+      "30",
+      "50",
+      "140"
+    ],
+    "answer": 0,
+    "explanation": "Dept sums: A = 30, B = 60, C = 50. The outer MAX over those sums is 60. The raw maximum salary (50) is the common slip.",
+    "high_yield": true,
+    "tags": [
+      "subquery",
+      "group-by"
+    ],
+    "source_pattern": "aggregate of aggregates"
+  },
+  {
+    "id": "B-db_sql-041",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "medium",
+    "question": "Table emp:\n\n**emp**\n\n| id | dept | sal |\n|---|---|---|\n| 1 | A | 10 |\n| 2 | A | 20 |\n| 3 | B | 30 |\n| 4 | B | 30 |\n| 5 | C | 50 |\n\nWhat does `SELECT dept, COUNT(*) FROM emp GROUP BY dept ORDER BY COUNT(*) DESC, dept LIMIT 1;` return?",
+    "options": [
+      "B, 2",
+      "C, 1",
+      "A, 2",
+      "A, 3"
+    ],
+    "answer": 2,
+    "explanation": "Counts: A=2, B=2, C=1. Ties on count are broken by dept ascending, so A comes first.",
+    "high_yield": false,
+    "tags": [
+      "group-by",
+      "order-by"
+    ]
+  },
+  {
+    "id": "B-db_sql-042",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "medium",
+    "question": "Table emp:\n\n**emp**\n\n| id | dept | sal |\n|---|---|---|\n| 1 | A | 10 |\n| 2 | A | 20 |\n| 3 | B | 30 |\n| 4 | B | 30 |\n| 5 | C | 50 |\n\nHow many rows does `SELECT DISTINCT sal FROM emp;` return?",
+    "options": [
+      "5",
+      "4",
+      "3",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "Salaries are 10, 20, 30, 30, 50. Removing the duplicate 30 leaves 4 distinct values.",
+    "high_yield": false,
+    "tags": [
+      "distinct"
+    ]
+  },
+  {
+    "id": "B-db_sql-043",
+    "section": "B",
+    "topic": "db_sql",
+    "difficulty": "hard",
+    "question": "Table emp:\n\n**emp**\n\n| id | dept | sal |\n|---|---|---|\n| 1 | A | 10 |\n| 2 | A | 20 |\n| 3 | B | 30 |\n| 4 | B | 30 |\n| 5 | C | 50 |\n\nAfter `UPDATE emp SET sal = CASE WHEN sal >= 30 THEN sal + 10 ELSE sal - 5 END;` what is `SELECT SUM(sal) FROM emp;`?",
+    "options": [
+      "160",
+      "150",
+      "170",
+      "135"
+    ],
+    "answer": 0,
+    "explanation": "Rows become 5, 15, 40, 40, 60 (sal below 30 loses 5, others gain 10). Sum = 160.",
+    "high_yield": false,
+    "tags": [
+      "dml",
+      "case"
+    ]
+  }
+]

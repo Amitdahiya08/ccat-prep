@@ -1,0 +1,352 @@
+[
+  {
+    "id": "A-r_analogy-001",
+    "section": "A",
+    "topic": "r_analogy",
+    "difficulty": "easy",
+    "question": "Pen : Write :: Knife : ?",
+    "options": [
+      "Eat",
+      "Sharp",
+      "Cut",
+      "Kitchen"
+    ],
+    "answer": 2,
+    "explanation": "A pen is used to write; a knife is used to cut. The relation is tool and its main function.",
+    "high_yield": true,
+    "tags": [
+      "word-analogy",
+      "tool-function"
+    ],
+    "source_pattern": "tool and function"
+  },
+  {
+    "id": "A-r_analogy-002",
+    "section": "A",
+    "topic": "r_analogy",
+    "difficulty": "easy",
+    "question": "Doctor : Hospital :: Teacher : ?",
+    "options": [
+      "School",
+      "Book",
+      "Student",
+      "Class"
+    ],
+    "answer": 0,
+    "explanation": "A doctor works in a hospital; a teacher works in a school. The relation is person and workplace.",
+    "high_yield": true,
+    "tags": [
+      "word-analogy",
+      "worker-place"
+    ],
+    "source_pattern": "person and workplace"
+  },
+  {
+    "id": "A-r_analogy-003",
+    "section": "A",
+    "topic": "r_analogy",
+    "difficulty": "easy",
+    "question": "Bird : Nest :: Bee : ?",
+    "options": [
+      "Honey",
+      "Wax",
+      "Garden",
+      "Hive"
+    ],
+    "answer": 3,
+    "explanation": "A bird lives in a nest; a bee lives in a hive. The relation is creature and home.",
+    "high_yield": true,
+    "tags": [
+      "word-analogy",
+      "creature-home"
+    ],
+    "source_pattern": "creature and home"
+  },
+  {
+    "id": "A-r_analogy-004",
+    "section": "A",
+    "topic": "r_analogy",
+    "difficulty": "easy",
+    "question": "Tall : Short :: Thick : ?",
+    "options": [
+      "Wide",
+      "Thin",
+      "Heavy",
+      "Broad"
+    ],
+    "answer": 1,
+    "explanation": "Tall and short are opposites. The opposite of thick is thin.",
+    "high_yield": false,
+    "tags": [
+      "word-analogy",
+      "antonym"
+    ]
+  },
+  {
+    "id": "A-r_analogy-005",
+    "section": "A",
+    "topic": "r_analogy",
+    "difficulty": "medium",
+    "question": "CAT : ECV :: DOG : ?",
+    "options": [
+      "FPI",
+      "EQI",
+      "FQI",
+      "FQH"
+    ],
+    "answer": 2,
+    "explanation": "Each letter of CAT moves 2 forward: C->E, A->C, T->V. Apply to DOG: D->F, O->Q, G->I gives FQI.",
+    "high_yield": true,
+    "tags": [
+      "letter-analogy",
+      "shift"
+    ],
+    "source_pattern": "letter shift analogy"
+  },
+  {
+    "id": "A-r_analogy-006",
+    "section": "A",
+    "topic": "r_analogy",
+    "difficulty": "easy",
+    "question": "ACE : BDF :: GIK : ?",
+    "options": [
+      "HJL",
+      "HIL",
+      "HJK",
+      "IJL"
+    ],
+    "answer": 0,
+    "explanation": "Each letter moves 1 forward: A->B, C->D, E->F. So G->H, I->J, K->L gives HJL.",
+    "high_yield": false,
+    "tags": [
+      "letter-analogy",
+      "shift"
+    ]
+  },
+  {
+    "id": "A-r_analogy-007",
+    "section": "A",
+    "topic": "r_analogy",
+    "difficulty": "easy",
+    "question": "8 : 64 :: 9 : ?",
+    "options": [
+      "72",
+      "27",
+      "99",
+      "81"
+    ],
+    "answer": 3,
+    "explanation": "64 is 8 squared, so the second number is the square of the first. 9 squared is 81.",
+    "high_yield": true,
+    "tags": [
+      "number-analogy",
+      "square"
+    ],
+    "source_pattern": "number analogy"
+  },
+  {
+    "id": "A-r_analogy-008",
+    "section": "A",
+    "topic": "r_analogy",
+    "difficulty": "medium",
+    "question": "5 : 30 :: 7 : ?",
+    "options": [
+      "49",
+      "56",
+      "42",
+      "63"
+    ],
+    "answer": 1,
+    "explanation": "30 = 5 x 6, the number times the next number. For 7: 7 x 8 = 56.",
+    "high_yield": true,
+    "tags": [
+      "number-analogy",
+      "n(n+1)"
+    ],
+    "source_pattern": "number analogy"
+  },
+  {
+    "id": "A-r_analogy-009",
+    "section": "A",
+    "topic": "r_analogy",
+    "difficulty": "hard",
+    "question": "6 : 215 :: 7 : ?",
+    "options": [
+      "343",
+      "336",
+      "342",
+      "348"
+    ],
+    "answer": 2,
+    "explanation": "215 = 6^3 - 1 (216 - 1). For 7: 7^3 - 1 = 343 - 1 = 342.",
+    "high_yield": false,
+    "tags": [
+      "number-analogy",
+      "cube-minus-one"
+    ]
+  },
+  {
+    "id": "A-r_analogy-010",
+    "section": "A",
+    "topic": "r_analogy",
+    "difficulty": "easy",
+    "question": "Author : Book :: Sculptor : ?",
+    "options": [
+      "Statue",
+      "Chisel",
+      "Museum",
+      "Marble"
+    ],
+    "answer": 0,
+    "explanation": "An author creates a book; a sculptor creates a statue. The relation is creator and creation.",
+    "high_yield": true,
+    "tags": [
+      "word-analogy",
+      "creator-creation"
+    ],
+    "source_pattern": "creator and creation"
+  },
+  {
+    "id": "A-r_analogy-011",
+    "section": "A",
+    "topic": "r_analogy",
+    "difficulty": "medium",
+    "question": "Seed : Plant :: Egg : ?",
+    "options": [
+      "Nest",
+      "Yolk",
+      "Farm",
+      "Bird"
+    ],
+    "answer": 3,
+    "explanation": "A plant grows from a seed; a bird grows from an egg. The relation is origin and what it becomes.",
+    "high_yield": false,
+    "tags": [
+      "word-analogy",
+      "origin"
+    ]
+  },
+  {
+    "id": "A-r_analogy-012",
+    "section": "A",
+    "topic": "r_analogy",
+    "difficulty": "medium",
+    "question": "Barometer : Pressure :: Thermometer : ?",
+    "options": [
+      "Heat",
+      "Temperature",
+      "Humidity",
+      "Weather"
+    ],
+    "answer": 1,
+    "explanation": "A barometer measures air pressure; a thermometer measures temperature. The relation is instrument and quantity measured.",
+    "high_yield": false,
+    "tags": [
+      "word-analogy",
+      "instrument"
+    ]
+  },
+  {
+    "id": "A-r_analogy-013",
+    "section": "A",
+    "topic": "r_analogy",
+    "difficulty": "easy",
+    "question": "RAM : Volatile :: ROM : ?",
+    "options": [
+      "Temporary",
+      "Writable",
+      "Non-volatile",
+      "Faster"
+    ],
+    "answer": 2,
+    "explanation": "RAM loses its contents without power (volatile); ROM keeps them (non-volatile). The relation is memory and its nature.",
+    "high_yield": true,
+    "tags": [
+      "word-analogy",
+      "computer"
+    ],
+    "source_pattern": "computer memory analogy"
+  },
+  {
+    "id": "A-r_analogy-014",
+    "section": "A",
+    "topic": "r_analogy",
+    "difficulty": "hard",
+    "question": "AD : ZW :: BE : ?",
+    "options": [
+      "YV",
+      "YU",
+      "XV",
+      "ZV"
+    ],
+    "answer": 0,
+    "explanation": "A and Z are opposite letters, as are D and W (positions add to 27). Opposite of B is Y and of E is V, giving YV.",
+    "high_yield": true,
+    "tags": [
+      "letter-analogy",
+      "opposite-letter"
+    ],
+    "source_pattern": "opposite letter analogy"
+  },
+  {
+    "id": "A-r_analogy-015",
+    "section": "A",
+    "topic": "r_analogy",
+    "difficulty": "easy",
+    "question": "Day : Week :: Month : ?",
+    "options": [
+      "Season",
+      "Date",
+      "Calendar",
+      "Year"
+    ],
+    "answer": 3,
+    "explanation": "Seven days make a week; twelve months make a year. The relation is part and the unit it builds.",
+    "high_yield": false,
+    "tags": [
+      "word-analogy",
+      "part-whole"
+    ]
+  },
+  {
+    "id": "A-r_analogy-016",
+    "section": "A",
+    "topic": "r_analogy",
+    "difficulty": "medium",
+    "question": "Cow : Calf :: Horse : ?",
+    "options": [
+      "Stallion",
+      "Foal",
+      "Mare",
+      "Pony"
+    ],
+    "answer": 1,
+    "explanation": "A calf is the young of a cow; a foal is the young of a horse. Stallion and mare are adult horses, and a pony is a small breed, not a young one.",
+    "high_yield": false,
+    "tags": [
+      "word-analogy",
+      "young-one"
+    ]
+  },
+  {
+    "id": "A-r_analogy-017",
+    "section": "A",
+    "topic": "r_analogy",
+    "difficulty": "easy",
+    "question": "Keyboard : Input :: Monitor : ?",
+    "options": [
+      "Process",
+      "Storage",
+      "Output",
+      "Memory"
+    ],
+    "answer": 2,
+    "explanation": "A keyboard is an input device; a monitor is an output device.",
+    "high_yield": true,
+    "tags": [
+      "word-analogy",
+      "computer"
+    ],
+    "source_pattern": "input and output devices"
+  }
+]

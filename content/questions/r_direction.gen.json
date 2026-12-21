@@ -1,0 +1,288 @@
+[
+  {
+    "id": "A-r_direction-500",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "easy",
+    "question": "Chetan walks 12 km towards the east, turns right and walks 5 km. How far is Chetan from the starting point?",
+    "options": [
+      "17 km",
+      "13 km",
+      "7 km",
+      "15 km"
+    ],
+    "answer": 1,
+    "explanation": "The two legs are at right angles, so distance = sqrt(12^2 + 5^2) = sqrt(169) = 13 km.",
+    "high_yield": true,
+    "tags": [
+      "distance",
+      "pythagoras"
+    ],
+    "source_pattern": "walk and turn, find distance"
+  },
+  {
+    "id": "A-r_direction-501",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "easy",
+    "question": "Sneha walks 24 km towards the south, turns left and walks 7 km. How far is Sneha from the starting point?",
+    "options": [
+      "31 km",
+      "17 km",
+      "27 km",
+      "25 km"
+    ],
+    "answer": 3,
+    "explanation": "The two legs are at right angles, so distance = sqrt(24^2 + 7^2) = sqrt(625) = 25 km.",
+    "high_yield": true,
+    "tags": [
+      "distance",
+      "pythagoras"
+    ],
+    "source_pattern": "walk and turn, find distance"
+  },
+  {
+    "id": "A-r_direction-502",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "easy",
+    "question": "Gauri walks 20 km towards the west, turns right and walks 21 km. How far is Gauri from the starting point?",
+    "options": [
+      "29 km",
+      "41 km",
+      "1 km",
+      "31 km"
+    ],
+    "answer": 0,
+    "explanation": "The two legs are at right angles, so distance = sqrt(20^2 + 21^2) = sqrt(841) = 29 km.",
+    "high_yield": true,
+    "tags": [
+      "distance",
+      "pythagoras"
+    ],
+    "source_pattern": "walk and turn, find distance"
+  },
+  {
+    "id": "A-r_direction-503",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "easy",
+    "question": "Harish walks 9 km towards the north, turns right and walks 12 km. How far is Harish from the starting point?",
+    "options": [
+      "21 km",
+      "3 km",
+      "15 km",
+      "17 km"
+    ],
+    "answer": 2,
+    "explanation": "The two legs are at right angles, so distance = sqrt(9^2 + 12^2) = sqrt(225) = 15 km.",
+    "high_yield": true,
+    "tags": [
+      "distance",
+      "pythagoras"
+    ],
+    "source_pattern": "walk and turn, find distance"
+  },
+  {
+    "id": "A-r_direction-504",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "easy",
+    "question": "Gauri walks 6 km towards the east, turns left and walks 8 km. How far is Gauri from the starting point?",
+    "options": [
+      "14 km",
+      "10 km",
+      "2 km",
+      "12 km"
+    ],
+    "answer": 1,
+    "explanation": "The two legs are at right angles, so distance = sqrt(6^2 + 8^2) = sqrt(100) = 10 km.",
+    "high_yield": true,
+    "tags": [
+      "distance",
+      "pythagoras"
+    ],
+    "source_pattern": "walk and turn, find distance"
+  },
+  {
+    "id": "A-r_direction-505",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "medium",
+    "question": "Rohan is facing north. Rohan turns right, then turns right, then turns left. Which direction is Rohan facing now?",
+    "options": [
+      "North",
+      "South",
+      "West",
+      "East"
+    ],
+    "answer": 3,
+    "explanation": "Start North; right -> right -> left -> East. Track it one turn at a time (right = clockwise, left = anticlockwise).",
+    "high_yield": true,
+    "tags": [
+      "facing",
+      "turns"
+    ],
+    "source_pattern": "final facing direction"
+  },
+  {
+    "id": "A-r_direction-506",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "medium",
+    "question": "Nitin is facing west. Nitin makes an about-turn, then turns left, then turns right. Which direction is Nitin facing now?",
+    "options": [
+      "East",
+      "North",
+      "South",
+      "West"
+    ],
+    "answer": 0,
+    "explanation": "Start West; back -> left -> right -> East. Track it one turn at a time (right = clockwise, left = anticlockwise).",
+    "high_yield": true,
+    "tags": [
+      "facing",
+      "turns"
+    ],
+    "source_pattern": "final facing direction"
+  },
+  {
+    "id": "A-r_direction-507",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "medium",
+    "question": "Meera is facing south. Meera turns right, then makes an about-turn, then turns left. Which direction is Meera facing now?",
+    "options": [
+      "East",
+      "South",
+      "North",
+      "West"
+    ],
+    "answer": 2,
+    "explanation": "Start South; right -> back -> left -> North. Track it one turn at a time (right = clockwise, left = anticlockwise).",
+    "high_yield": true,
+    "tags": [
+      "facing",
+      "turns"
+    ],
+    "source_pattern": "final facing direction"
+  },
+  {
+    "id": "A-r_direction-508",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "medium",
+    "question": "Gauri is facing east. Gauri turns right, then turns right, then turns right. Which direction is Gauri facing now?",
+    "options": [
+      "East",
+      "North",
+      "South",
+      "West"
+    ],
+    "answer": 1,
+    "explanation": "Start East; right -> right -> right -> North. Track it one turn at a time (right = clockwise, left = anticlockwise).",
+    "high_yield": true,
+    "tags": [
+      "facing",
+      "turns"
+    ],
+    "source_pattern": "final facing direction"
+  },
+  {
+    "id": "A-r_direction-509",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "medium",
+    "question": "Esha is facing north. Esha turns left, then makes an about-turn, then turns right. Which direction is Esha facing now?",
+    "options": [
+      "North",
+      "East",
+      "West",
+      "South"
+    ],
+    "answer": 3,
+    "explanation": "Start North; left -> back -> right -> South. Track it one turn at a time (right = clockwise, left = anticlockwise).",
+    "high_yield": true,
+    "tags": [
+      "facing",
+      "turns"
+    ],
+    "source_pattern": "final facing direction"
+  },
+  {
+    "id": "A-r_direction-510",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "medium",
+    "question": "Omkar goes 14 m east, then 12 m south, then 12 m north, then 13 m west. How far, and in which direction, is Omkar from the start?",
+    "options": [
+      "1 m east",
+      "1 m north",
+      "1 m south",
+      "1 m west"
+    ],
+    "answer": 0,
+    "explanation": "The south and north legs cancel. Along the east-west line: 14 east and 13 west leave 1 m east.",
+    "high_yield": false,
+    "tags": [
+      "displacement"
+    ]
+  },
+  {
+    "id": "A-r_direction-511",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "medium",
+    "question": "Bhavna goes 9 m west, then 11 m south, then 11 m north, then 17 m east. How far, and in which direction, is Bhavna from the start?",
+    "options": [
+      "8 m north",
+      "8 m south",
+      "8 m east",
+      "8 m west"
+    ],
+    "answer": 2,
+    "explanation": "The south and north legs cancel. Along the west-east line: 9 west and 17 east leave 8 m east.",
+    "high_yield": false,
+    "tags": [
+      "displacement"
+    ]
+  },
+  {
+    "id": "A-r_direction-512",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "medium",
+    "question": "Omkar goes 14 m west, then 11 m north, then 11 m south, then 11 m east. How far, and in which direction, is Omkar from the start?",
+    "options": [
+      "3 m north",
+      "3 m west",
+      "3 m east",
+      "3 m south"
+    ],
+    "answer": 1,
+    "explanation": "The north and south legs cancel. Along the west-east line: 14 west and 11 east leave 3 m west.",
+    "high_yield": false,
+    "tags": [
+      "displacement"
+    ]
+  },
+  {
+    "id": "A-r_direction-513",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "medium",
+    "question": "Arun goes 11 m west, then 6 m south, then 6 m north, then 13 m east. How far, and in which direction, is Arun from the start?",
+    "options": [
+      "2 m north",
+      "2 m south",
+      "2 m west",
+      "2 m east"
+    ],
+    "answer": 3,
+    "explanation": "The south and north legs cancel. Along the west-east line: 11 west and 13 east leave 2 m east.",
+    "high_yield": false,
+    "tags": [
+      "displacement"
+    ]
+  }
+]

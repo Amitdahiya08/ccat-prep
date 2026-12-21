@@ -1,0 +1,274 @@
+[
+  {
+    "id": "B-net_phys-001",
+    "section": "B",
+    "topic": "net_phys",
+    "difficulty": "easy",
+    "question": "How many collision domains does an 8-port switch create, and how many does an 8-port hub create?",
+    "options": [
+      "1 and 8",
+      "8 and 8",
+      "8 and 1",
+      "1 and 1"
+    ],
+    "answer": 2,
+    "explanation": "Each switch port is its own collision domain, while all hub ports share one collision domain because a hub repeats everything.",
+    "high_yield": true,
+    "tags": [
+      "devices"
+    ]
+  },
+  {
+    "id": "B-net_phys-002",
+    "section": "B",
+    "topic": "net_phys",
+    "difficulty": "medium",
+    "question": "Which transmission medium is immune to electromagnetic interference?",
+    "options": [
+      "Unshielded twisted pair",
+      "Coaxial cable",
+      "Shielded twisted pair",
+      "Optical fibre"
+    ],
+    "answer": 3,
+    "explanation": "Fibre carries light rather than electric current, so EMI and crosstalk do not affect it.",
+    "high_yield": false,
+    "tags": [
+      "media"
+    ]
+  },
+  {
+    "id": "B-net_phys-003",
+    "section": "B",
+    "topic": "net_phys",
+    "difficulty": "medium",
+    "question": "Which multiplexing technique divides the available bandwidth into separate frequency bands, one per channel?",
+    "options": [
+      "FDM",
+      "TDM",
+      "Statistical TDM",
+      "CDMA"
+    ],
+    "answer": 0,
+    "explanation": "Frequency-division multiplexing gives each channel its own band; TDM gives each its own time slot.",
+    "high_yield": true,
+    "tags": [
+      "multiplexing"
+    ]
+  },
+  {
+    "id": "B-net_phys-004",
+    "section": "B",
+    "topic": "net_phys",
+    "difficulty": "medium",
+    "question": "What is the maximum efficiency of slotted ALOHA?",
+    "options": [
+      "About 18.4% (1/2e)",
+      "About 36.8% (1/e)",
+      "50%",
+      "100%"
+    ],
+    "answer": 1,
+    "explanation": "Slotted ALOHA peaks at G = 1 with S = G e^-G = 1/e = 36.8%. Pure ALOHA peaks at 1/(2e) = 18.4%.",
+    "high_yield": false,
+    "tags": [
+      "aloha",
+      "mac"
+    ]
+  },
+  {
+    "id": "B-net_phys-005",
+    "section": "B",
+    "topic": "net_phys",
+    "difficulty": "easy",
+    "question": "Which access method does classic wired Ethernet use, and which does Wi-Fi use?",
+    "options": [
+      "CSMA/CA for Ethernet, CSMA/CD for Wi-Fi",
+      "Token passing for both",
+      "CSMA/CD for Ethernet, CSMA/CA for Wi-Fi",
+      "Slotted ALOHA for both"
+    ],
+    "answer": 2,
+    "explanation": "Wired Ethernet listens and detects collisions (CD); radios cannot detect while sending, so Wi-Fi avoids collisions (CA).",
+    "high_yield": true,
+    "tags": [
+      "mac",
+      "ethernet"
+    ]
+  },
+  {
+    "id": "B-net_phys-006",
+    "section": "B",
+    "topic": "net_phys",
+    "difficulty": "medium",
+    "question": "What are the minimum frame size and maximum payload of an Ethernet frame?",
+    "options": [
+      "46 bytes and 1500 bytes",
+      "64 bytes and 1518 bytes",
+      "128 bytes and 1500 bytes",
+      "64 bytes and 1500 bytes"
+    ],
+    "answer": 3,
+    "explanation": "The minimum frame including header and CRC is 64 bytes (46-byte minimum payload) and the maximum payload is 1500 bytes; 1518 is the maximum total frame.",
+    "high_yield": true,
+    "tags": [
+      "ethernet"
+    ]
+  },
+  {
+    "id": "B-net_phys-007",
+    "section": "B",
+    "topic": "net_phys",
+    "difficulty": "hard",
+    "question": "In a 10 Mbps CSMA/CD network the round-trip propagation time is 51.2 microseconds. What minimum frame length in bits guarantees collision detection?",
+    "options": [
+      "512 bits",
+      "256 bits",
+      "1024 bits",
+      "64 bits"
+    ],
+    "answer": 0,
+    "explanation": "The frame must last at least as long as the round trip: 10 Mbps x 51.2 us = 512 bits = 64 bytes.",
+    "high_yield": false,
+    "tags": [
+      "ethernet",
+      "csma-cd"
+    ]
+  },
+  {
+    "id": "B-net_phys-008",
+    "section": "B",
+    "topic": "net_phys",
+    "difficulty": "hard",
+    "question": "With a k = 3 bit sequence number field, what are the maximum sender window sizes for Go-Back-N and Selective Repeat?",
+    "options": [
+      "8 and 8",
+      "7 and 4",
+      "4 and 7",
+      "7 and 7"
+    ],
+    "answer": 1,
+    "explanation": "Go-Back-N allows 2^k - 1 = 7. Selective Repeat allows 2^(k-1) = 4 so that new and retransmitted frames cannot be confused.",
+    "high_yield": true,
+    "tags": [
+      "sliding-window"
+    ]
+  },
+  {
+    "id": "B-net_phys-009",
+    "section": "B",
+    "topic": "net_phys",
+    "difficulty": "medium",
+    "question": "A single parity bit can detect which kind of error?",
+    "options": [
+      "Any number of bit errors",
+      "Only two-bit errors",
+      "Any odd number of bit errors",
+      "Only burst errors longer than the parity length"
+    ],
+    "answer": 2,
+    "explanation": "An even number of flips restores the parity, so only an odd number of flipped bits is caught.",
+    "high_yield": true,
+    "tags": [
+      "parity",
+      "error-detection"
+    ]
+  },
+  {
+    "id": "B-net_phys-010",
+    "section": "B",
+    "topic": "net_phys",
+    "difficulty": "hard",
+    "question": "A code has minimum Hamming distance 5. How many errors can it detect and how many can it correct?",
+    "options": [
+      "Detect 5, correct 2",
+      "Detect 4, correct 4",
+      "Detect 2, correct 4",
+      "Detect 4, correct 2"
+    ],
+    "answer": 3,
+    "explanation": "Detection needs d >= e + 1, so e = 4. Correction needs d >= 2t + 1, so t = 2.",
+    "high_yield": false,
+    "tags": [
+      "hamming",
+      "error-detection"
+    ]
+  },
+  {
+    "id": "B-net_phys-011",
+    "section": "B",
+    "topic": "net_phys",
+    "difficulty": "medium",
+    "question": "In HDLC-style bit stuffing a 0 is inserted after how many consecutive 1s in the data?",
+    "options": [
+      "Five",
+      "Four",
+      "Six",
+      "Seven"
+    ],
+    "answer": 0,
+    "explanation": "The flag pattern is 01111110, so the sender inserts a 0 after any five consecutive 1s to prevent false flags.",
+    "high_yield": true,
+    "tags": [
+      "framing",
+      "bit-stuffing"
+    ]
+  },
+  {
+    "id": "B-net_phys-012",
+    "section": "B",
+    "topic": "net_phys",
+    "difficulty": "medium",
+    "question": "A line uses 4 signal levels and runs at 1000 baud. What is the bit rate?",
+    "options": [
+      "1000 bps",
+      "2000 bps",
+      "4000 bps",
+      "500 bps"
+    ],
+    "answer": 1,
+    "explanation": "Each signal element carries log2(4) = 2 bits, so bit rate = 1000 x 2 = 2000 bps.",
+    "high_yield": false,
+    "tags": [
+      "signalling"
+    ]
+  },
+  {
+    "id": "B-net_phys-013",
+    "section": "B",
+    "topic": "net_phys",
+    "difficulty": "easy",
+    "question": "Which device connects networks that use different protocol stacks, translating between them?",
+    "options": [
+      "Hub",
+      "Repeater",
+      "Gateway",
+      "Switch"
+    ],
+    "answer": 2,
+    "explanation": "A gateway converts between different protocol suites, often at the application level. Hubs, repeaters and switches do not translate protocols.",
+    "high_yield": false,
+    "tags": [
+      "devices"
+    ]
+  },
+  {
+    "id": "B-net_phys-014",
+    "section": "B",
+    "topic": "net_phys",
+    "difficulty": "medium",
+    "question": "A router differs from a switch in that a router",
+    "options": [
+      "forwards using MAC addresses only",
+      "regenerates signals on every port",
+      "creates one collision domain for all ports",
+      "separates broadcast domains and forwards using IP addresses"
+    ],
+    "answer": 3,
+    "explanation": "Routers stop broadcasts at each interface and route on layer 3 addresses. Switches forward on MAC addresses within one broadcast domain.",
+    "high_yield": false,
+    "tags": [
+      "devices"
+    ]
+  }
+]

@@ -1,0 +1,163 @@
+[
+  {
+    "id": "A-r_direction-001",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "easy",
+    "question": "At sunrise, Ravi stands facing the Sun. In which direction does his shadow fall?",
+    "options": [
+      "East",
+      "North",
+      "West",
+      "South"
+    ],
+    "answer": 2,
+    "explanation": "The Sun rises in the east, so Ravi faces east. A shadow falls away from the Sun, which is to the west.",
+    "high_yield": true,
+    "tags": [
+      "shadow"
+    ],
+    "source_pattern": "shadow at sunrise"
+  },
+  {
+    "id": "A-r_direction-002",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "medium",
+    "question": "At sunset, Meena's shadow falls on her left side. Which direction is she facing?",
+    "options": [
+      "South",
+      "North",
+      "East",
+      "West"
+    ],
+    "answer": 0,
+    "explanation": "At sunset the Sun is in the west, so the shadow points east. If east is on her left, she faces south (facing south, east is on your left).",
+    "high_yield": true,
+    "tags": [
+      "shadow"
+    ],
+    "source_pattern": "shadow at sunset"
+  },
+  {
+    "id": "A-r_direction-003",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "medium",
+    "question": "Raju walks 10 m east, turns right and walks 10 m, turns right and walks 10 m, then turns left and walks 5 m. How far and in which direction is he from the start?",
+    "options": [
+      "15 m north",
+      "5 m south",
+      "20 m south",
+      "15 m south"
+    ],
+    "answer": 3,
+    "explanation": "East 10 puts him at (10, 0); right turn faces south: (10, -10); right turn faces west: (0, -10); left turn from west faces south: (0, -15). So 15 m south of the start.",
+    "high_yield": true,
+    "tags": [
+      "turns",
+      "displacement"
+    ],
+    "source_pattern": "multi-turn walk"
+  },
+  {
+    "id": "A-r_direction-004",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "easy",
+    "question": "Priya goes 12 km north from her house and then 5 km east. What is the shortest distance back to her house?",
+    "options": [
+      "17 km",
+      "13 km",
+      "7 km",
+      "12 km"
+    ],
+    "answer": 1,
+    "explanation": "The legs are at right angles, so distance = sqrt(12^2 + 5^2) = sqrt(169) = 13 km.",
+    "high_yield": true,
+    "tags": [
+      "distance",
+      "pythagoras"
+    ],
+    "source_pattern": "walk and turn, find distance"
+  },
+  {
+    "id": "A-r_direction-005",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "easy",
+    "question": "P is to the north-west of Q. In which direction is Q with respect to P?",
+    "options": [
+      "North-East",
+      "South-West",
+      "South-East",
+      "North-West"
+    ],
+    "answer": 2,
+    "explanation": "Reversing a relation gives the opposite direction: opposite of north-west is south-east.",
+    "high_yield": false,
+    "tags": [
+      "relative-direction"
+    ]
+  },
+  {
+    "id": "A-r_direction-006",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "medium",
+    "question": "Facing east, a person turns left, then right, then right, then makes an about-turn. Which direction is the person facing now?",
+    "options": [
+      "North",
+      "East",
+      "South",
+      "West"
+    ],
+    "answer": 0,
+    "explanation": "East -> left = north -> right = east -> right = south -> about-turn = north.",
+    "high_yield": false,
+    "tags": [
+      "facing",
+      "turns"
+    ]
+  },
+  {
+    "id": "A-r_direction-007",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "medium",
+    "question": "Two friends start from the same spot. One walks 8 km west and the other walks 15 km north. How far apart are they?",
+    "options": [
+      "23 km",
+      "7 km",
+      "19 km",
+      "17 km"
+    ],
+    "answer": 3,
+    "explanation": "Their paths are at right angles: sqrt(8^2 + 15^2) = sqrt(289) = 17 km.",
+    "high_yield": true,
+    "tags": [
+      "distance",
+      "pythagoras"
+    ],
+    "source_pattern": "two walkers from one point"
+  },
+  {
+    "id": "A-r_direction-008",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "hard",
+    "question": "Kabir walks 6 m south, 8 m west, 6 m north and then 3 m east. How far and in which direction is he from the start?",
+    "options": [
+      "5 m east",
+      "5 m west",
+      "3 m west",
+      "11 m west"
+    ],
+    "answer": 1,
+    "explanation": "Coordinates: (0,-6) -> (-8,-6) -> (-8,0) -> (-5,0). He is 5 m west of the start.",
+    "high_yield": false,
+    "tags": [
+      "displacement"
+    ]
+  }
+]

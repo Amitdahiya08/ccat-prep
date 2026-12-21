@@ -1,0 +1,728 @@
+[
+ {
+  "id": "B-oop_cpp-001",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "medium",
+  "question": "What is the output?\n```cpp\nstruct M{ M(){cout<<\"M \";} ~M(){cout<<\"~M \";} };\nstruct A{ A(){cout<<\"A \";} ~A(){cout<<\"~A \";} };\nstruct B:A{ M m; B(){cout<<\"B \";} ~B(){cout<<\"~B \";} };\nint main(){ B b; cout<<\"| \"; }\n```",
+  "options": [
+   "A M B | ~B ~M ~A",
+   "M A B | ~B ~A ~M",
+   "A B M | ~M ~B ~A",
+   "A M B | ~A ~M ~B"
+  ],
+  "answer": 0,
+  "explanation": "Construction: base A first, then the member m, then the body of B. Destruction is the exact reverse: ~B body, member m, then base A.",
+  "high_yield": true,
+  "tags": [
+   "constructor-order",
+   "destructor-order"
+  ],
+  "source_pattern": "constructor order"
+ },
+ {
+  "id": "B-oop_cpp-002",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "medium",
+  "question": "What is the output?\n```cpp\nstruct A{ void f(){cout<<\"A::f \";} virtual void g(){cout<<\"A::g \";} };\nstruct B:A{ void f(){cout<<\"B::f \";} void g(){cout<<\"B::g \";} };\nint main(){ B b; A* p=&b; p->f(); p->g(); }\n```",
+  "options": [
+   "B::f B::g",
+   "A::f B::g",
+   "A::f A::g",
+   "B::f A::g"
+  ],
+  "answer": 1,
+  "explanation": "f is not virtual, so p->f() is bound to the pointer type A. g is virtual, so the call uses the dynamic type B. Result: A::f B::g.",
+  "high_yield": true,
+  "tags": [
+   "virtual",
+   "binding"
+  ],
+  "source_pattern": "virtual"
+ },
+ {
+  "id": "B-oop_cpp-003",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "medium",
+  "question": "What is the output?\n```cpp\nstruct A{ virtual ~A(){cout<<\"~A \";} };\nstruct B:A{ ~B(){cout<<\"~B \";} };\nint main(){ A* p=new B; delete p; }\n```",
+  "options": [
+   "~B ~A",
+   "~A",
+   "~A ~B",
+   "~B"
+  ],
+  "answer": 0,
+  "explanation": "The virtual destructor makes delete through a base pointer run the derived destructor first, then the base one. If ~A were not virtual, only ~A would run and the behaviour is undefined.",
+  "high_yield": true,
+  "tags": [
+   "virtual-destructor"
+  ],
+  "source_pattern": "virtual destructor"
+ },
+ {
+  "id": "B-oop_cpp-004",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "hard",
+  "question": "What does this program print?\n```cpp\nstruct T{ static int c; T(){c++;} T(const T&){c+=10;} };\nint T::c=0;\nvoid f(T t){}\nint main(){ T a; f(a); T b=a; cout<<T::c; }\n```",
+  "options": [
+   "21",
+   "1",
+   "11",
+   "12"
+  ],
+  "answer": 0,
+  "explanation": "`T a` calls the default constructor: c=1. `f(a)` copies a into the parameter: c=11. `T b=a` is initialisation, so it also uses the copy constructor: c=21. Neither copy touches the default constructor.",
+  "high_yield": true,
+  "tags": [
+   "copy-constructor"
+  ],
+  "source_pattern": "copy constructor"
+ },
+ {
+  "id": "B-oop_cpp-005",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "medium",
+  "question": "What is the output?\n```cpp\nstruct C{ int x; C(int v):x(v){}\n  C operator++(int){ C t=*this; x++; return t; }\n  C& operator++(){ ++x; return *this; } };\nint main(){ C c(5); C d=c++; C e=++c; cout<<c.x<<\" \"<<d.x<<\" \"<<e.x; }\n```",
+  "options": [
+   "7 6 7",
+   "7 5 7",
+   "6 5 7",
+   "7 5 6"
+  ],
+  "answer": 1,
+  "explanation": "The int-parameter version is postfix: d gets the old value 5 and c becomes 6. Prefix increments c to 7 and returns it, so e is 7. Final: c=7, d=5, e=7.",
+  "high_yield": true,
+  "tags": [
+   "operator-overloading",
+   "increment"
+  ],
+  "source_pattern": "operator overloading"
+ },
+ {
+  "id": "B-oop_cpp-006",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "medium",
+  "question": "What is the output?\n```cpp\nstruct P{ P(const char*n){cout<<n<<\" \";} };\nstruct A{ P y; P x; A():x(\"x\"),y(\"y\"){} };\nint main(){ A a; }\n```",
+  "options": [
+   "x y",
+   "x",
+   "The order is unspecified",
+   "y x"
+  ],
+  "answer": 3,
+  "explanation": "Members are initialised in the order they are declared in the class (y then x), not in the order written in the initializer list.",
+  "high_yield": false,
+  "tags": [
+   "initializer-list"
+  ]
+ },
+ {
+  "id": "B-oop_cpp-007",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "hard",
+  "question": "What is the output?\n```cpp\nstruct A{ A(){ init(); } virtual void init(){cout<<\"A \";} };\nstruct B:A{ B(){} void init(){cout<<\"B \";} };\nint main(){ B b; b.init(); }\n```",
+  "options": [
+   "B B",
+   "A A",
+   "A B",
+   "B A"
+  ],
+  "answer": 2,
+  "explanation": "While A's constructor runs, the object is only an A, so the virtual call inside it resolves to A::init. After construction, b.init() calls B::init.",
+  "high_yield": true,
+  "tags": [
+   "virtual",
+   "constructor"
+  ],
+  "source_pattern": "virtual"
+ },
+ {
+  "id": "B-oop_cpp-008",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "hard",
+  "question": "What is the output?\n```cpp\nstruct A{ virtual void f(int x=1){cout<<\"A\"<<x<<\" \";} };\nstruct B:A{ void f(int x=2){cout<<\"B\"<<x<<\" \";} };\nint main(){ B b; A* p=&b; p->f(); b.f(); }\n```",
+  "options": [
+   "B2 B2",
+   "A1 B2",
+   "B1 B2",
+   "A1 A2"
+  ],
+  "answer": 2,
+  "explanation": "The function body is chosen dynamically (B::f), but default arguments are bound statically from the pointer's type. p->f() uses A's default 1 with B's body: B1. b.f() uses B's default: B2.",
+  "high_yield": false,
+  "tags": [
+   "virtual",
+   "default-arguments"
+  ]
+ },
+ {
+  "id": "B-oop_cpp-009",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "hard",
+  "question": "What is the output?\n```cpp\nstruct A{ int v; A(int x):v(x){} virtual int get(){return v;} };\nstruct B:A{ B(int x):A(x*2){} int get(){return v+1;} };\nint main(){ B b(4); A a=b; A& r=b; cout<<a.get()<<\" \"<<r.get(); }\n```",
+  "options": [
+   "9 9",
+   "8 9",
+   "8 8",
+   "9 8"
+  ],
+  "answer": 1,
+  "explanation": "B(4) stores v=8. `A a=b` slices: a is a pure A with v=8, so a.get()=8. The reference r still refers to the B object, so the virtual call gives 8+1=9.",
+  "high_yield": false,
+  "tags": [
+   "slicing"
+  ]
+ },
+ {
+  "id": "B-oop_cpp-010",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "easy",
+  "question": "What is the output?\n```cpp\nint a=5; int& r=a; int b=10; r=b; r++;\ncout<<a<<\" \"<<b;\n```",
+  "options": [
+   "11 10",
+   "5 11",
+   "11 11",
+   "10 11"
+  ],
+  "answer": 0,
+  "explanation": "A reference is bound once to a. `r=b` assigns 10 into a (it does not rebind), and r++ makes a=11. b is unchanged at 10.",
+  "high_yield": true,
+  "tags": [
+   "references"
+  ],
+  "source_pattern": "references"
+ },
+ {
+  "id": "B-oop_cpp-011",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "medium",
+  "question": "What is the output?\n```cpp\ntemplate<class T> T mx(T a,T b){ return a>b?a:b; }\ncout<<mx(3,7)<<\" \"<<mx(2.5,1.5)<<\" \"<<mx<double>(3,4.5)<<\" \"<<mx('a','b');\n```",
+  "options": [
+   "7 2.5 4 b",
+   "7 1.5 4.5 98",
+   "3 2.5 4.5 a",
+   "7 2.5 4.5 b"
+  ],
+  "answer": 3,
+  "explanation": "T is deduced as int, double and char; the explicit mx<double> converts 3 to 3.0, so the larger is 4.5. The char version returns 'b' and prints the character.",
+  "high_yield": false,
+  "tags": [
+   "templates"
+  ]
+ },
+ {
+  "id": "B-oop_cpp-012",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "hard",
+  "question": "Which versions are selected, in order?\n```cpp\nvoid f(int){cout<<\"int \";} void f(double){cout<<\"double \";} void f(char){cout<<\"char \";}\nf(1); f(1.5); f('a'); f(1.5f); f(true);\n```",
+  "options": [
+   "int double char float int",
+   "int double int double bool",
+   "int double char double char",
+   "int double char double int"
+  ],
+  "answer": 3,
+  "explanation": "Exact matches pick int, double and char for the first three. A float is promoted to double, and bool is promoted to int, which beats any conversion.",
+  "high_yield": true,
+  "tags": [
+   "overloading",
+   "promotion"
+  ],
+  "source_pattern": "overloading"
+ },
+ {
+  "id": "B-oop_cpp-013",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "medium",
+  "question": "What is printed?\n```cpp\nclass B{ int s=7; friend int peek(B&); };\nint peek(B& b){ return b.s*2; }\nint main(){ B b; cout<<peek(b); }\n```",
+  "options": [
+   "7",
+   "Compile error: s is private",
+   "14",
+   "0"
+  ],
+  "answer": 2,
+  "explanation": "peek is declared a friend, so it may read the private member s=7 and returns 14.",
+  "high_yield": false,
+  "tags": [
+   "friend"
+  ]
+ },
+ {
+  "id": "B-oop_cpp-014",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "easy",
+  "question": "What is the output?\n```cpp\nvector<int> v; for(int i=1;i<=5;i++) v.push_back(i*i);\nv.pop_back(); int s=0; for(int x:v) s+=x;\ncout<<v.size()<<\" \"<<s<<\" \"<<v.back();\n```",
+  "options": [
+   "5 55 25",
+   "4 30 16",
+   "4 30 9",
+   "4 29 16"
+  ],
+  "answer": 1,
+  "explanation": "The vector becomes 1 4 9 16 25, pop_back removes 25 leaving 1 4 9 16. Size 4, sum 30, back 16.",
+  "high_yield": false,
+  "tags": [
+   "stl",
+   "vector"
+  ]
+ },
+ {
+  "id": "B-oop_cpp-015",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "hard",
+  "question": "What is the output?\n```cpp\nstruct S{ S(){cout<<\"c \";} S(const S&){cout<<\"cc \";} S& operator=(const S&){cout<<\"as \";return *this;} };\nint main(){ S a; S b=a; S c; c=a; S d(a); }\n```",
+  "options": [
+   "c cc c as cc",
+   "c cc c cc cc",
+   "c as c as cc",
+   "c cc c as as"
+  ],
+  "answer": 0,
+  "explanation": "`S a` is the default constructor. `S b=a` is initialisation, so the copy constructor. `S c` default again. `c=a` assigns to an existing object: copy assignment. `S d(a)` is the copy constructor.",
+  "high_yield": true,
+  "tags": [
+   "copy-constructor",
+   "assignment"
+  ],
+  "source_pattern": "copy constructor"
+ },
+ {
+  "id": "B-oop_cpp-016",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "medium",
+  "question": "What is printed?\n```cpp\nstruct P{ int x=1; };\nP* p=new P[3]; p[1].x=5; int s=0;\nfor(int i=0;i<3;i++) s+=p[i].x;\ncout<<s; delete[] p;\n```",
+  "options": [
+   "5",
+   "7",
+   "3",
+   "8"
+  ],
+  "answer": 1,
+  "explanation": "Each of the three elements starts with x=1, then p[1].x becomes 5, so the sum is 1+5+1=7. An array allocated with new[] is released with delete[].",
+  "high_yield": true,
+  "tags": [
+   "new-delete",
+   "pointers"
+  ],
+  "source_pattern": "new delete"
+ },
+ {
+  "id": "B-oop_cpp-017",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "medium",
+  "question": "What is the output?\n```cpp\nstruct A{ static int n; int id; A(){ id=++n; } };\nint A::n=0;\nint main(){ A a,b,c; cout<<A::n<<\" \"<<b.id<<\" \"<<c.n; }\n```",
+  "options": [
+   "1 2 3",
+   "3 2 3",
+   "3 3 3",
+   "0 2 0"
+  ],
+  "answer": 1,
+  "explanation": "There is one shared n. Each constructor increments it and stores the new value as id: a=1, b=2, c=3. A::n and c.n are the same variable, so both read 3.",
+  "high_yield": true,
+  "tags": [
+   "static"
+  ],
+  "source_pattern": "static"
+ },
+ {
+  "id": "B-oop_cpp-018",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "medium",
+  "question": "What is the output?\n```cpp\nstruct A{ A(){cout<<\"A \";} };\nstruct B{ B(){cout<<\"B \";} };\nstruct C:B,A{ C(){cout<<\"C \";} };\nint main(){ C c; }\n```",
+  "options": [
+   "A B C",
+   "C B A",
+   "C A B",
+   "B A C"
+  ],
+  "answer": 3,
+  "explanation": "Bases are constructed in the order they appear in the base list (B, then A), not alphabetically, and the derived constructor body comes last.",
+  "high_yield": true,
+  "tags": [
+   "multiple-inheritance",
+   "constructor-order"
+  ],
+  "source_pattern": "multiple inheritance"
+ },
+ {
+  "id": "B-oop_cpp-019",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "hard",
+  "question": "What is printed?\n```cpp\nstruct A{ ~A(){cout<<\"a \";} };\nvoid f(){ A x; cout<<\"f \"; throw 1; }\nint main(){ try{ f(); }catch(int){ cout<<\"caught \"; } }\n```",
+  "options": [
+   "f caught a",
+   "f a caught",
+   "f caught",
+   "a f caught"
+  ],
+  "answer": 1,
+  "explanation": "Stack unwinding destroys local objects of f before control reaches the handler. So x is destroyed (prints a) and only then the catch block prints caught.",
+  "high_yield": false,
+  "tags": [
+   "exceptions",
+   "destructor"
+  ]
+ },
+ {
+  "id": "B-oop_cpp-020",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "easy",
+  "question": "What is the output?\n```cpp\nstruct Sh{ virtual double area()=0; };\nstruct Sq:Sh{ double s; Sq(double x):s(x){} double area(){return s*s;} };\nint main(){ Sh* p=new Sq(3); cout<<p->area(); }\n```",
+  "options": [
+   "6",
+   "3",
+   "Compile error, Sh is abstract",
+   "9"
+  ],
+  "answer": 3,
+  "explanation": "Sh is abstract but only used as a pointer type, which is allowed. The call dispatches to Sq::area giving 3*3=9. Instantiating Sh directly would be the error.",
+  "high_yield": true,
+  "tags": [
+   "abstract-class",
+   "pure-virtual"
+  ],
+  "source_pattern": "abstract class"
+ },
+ {
+  "id": "B-oop_cpp-021",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "medium",
+  "question": "What is the output?\n```cpp\nstring s=\"hello\"; s+=\" world\";\ncout<<s.size()<<\" \"<<s.substr(6,3)<<\" \"<<s.find('o');\n```",
+  "options": [
+   "11 wor 4",
+   "10 wor 4",
+   "11 orl 5",
+   "11 wor 5"
+  ],
+  "answer": 0,
+  "explanation": "\"hello world\" has 11 characters. substr(6,3) starts at index 6 ('w') and takes 3: wor. The first 'o' is at index 4.",
+  "high_yield": false,
+  "tags": [
+   "string"
+  ]
+ },
+ {
+  "id": "B-oop_cpp-022",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "medium",
+  "question": "What is the output?\n```cpp\nmap<string,int> m; m[\"b\"]=2; m[\"a\"]=1; m[\"b\"]+=5;\nfor(auto&p:m) cout<<p.first<<p.second<<\" \"; cout<<m.size();\n```",
+  "options": [
+   "a1 b7 2",
+   "b7 a1 2",
+   "a1 b2 3",
+   "b2 a1 3"
+  ],
+  "answer": 0,
+  "explanation": "std::map keeps keys sorted, so a comes before b. m[\"b\"] is updated to 7 rather than inserted again, so the size is 2.",
+  "high_yield": false,
+  "tags": [
+   "stl",
+   "map"
+  ]
+ },
+ {
+  "id": "B-oop_cpp-023",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "easy",
+  "question": "What is the output?\n```cpp\nstruct A{ int x; A(int v=3):x(v){} };\nint main(){ A a; A b(8); A* p=new A; cout<<a.x<<b.x<<p->x; }\n```",
+  "options": [
+   "338",
+   "388",
+   "383",
+   "3 8 3"
+  ],
+  "answer": 2,
+  "explanation": "A default argument turns the constructor into a default constructor: a and *p get 3, b gets 8. Digits are printed with no separator.",
+  "high_yield": false,
+  "tags": [
+   "constructor",
+   "default-arguments"
+  ]
+ },
+ {
+  "id": "B-oop_cpp-024",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "medium",
+  "question": "What is the output?\n```cpp\nclass A{ public: int a=1; protected: int b=2; private: int c=3; };\nclass B:private A{ public: int sum(){ return a+b; } };\nint main(){ B x; cout<<x.sum(); }\n```",
+  "options": [
+   "6",
+   "Compile error, private inheritance blocks access",
+   "1",
+   "3"
+  ],
+  "answer": 3,
+  "explanation": "Inside B, the public and protected members of A are accessible even with private inheritance, so sum returns 1+2=3. Private inheritance only affects outside code, which could no longer call x.a. Member c is never accessible.",
+  "high_yield": true,
+  "tags": [
+   "inheritance",
+   "access-specifier"
+  ],
+  "source_pattern": "inheritance"
+ },
+ {
+  "id": "B-oop_cpp-025",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "hard",
+  "question": "With `struct V{int v=1;}; struct L:virtual V{}; struct R:virtual V{}; struct D:L,R{};`, what does `D d; d.v=9; cout<<d.L::v<<d.R::v;` print?",
+  "options": [
+   "91",
+   "19",
+   "99",
+   "Compile error, d.v is ambiguous"
+  ],
+  "answer": 2,
+  "explanation": "Virtual inheritance gives D a single V subobject shared by L and R. So d.v is unambiguous, and both qualified accesses read the same variable, 9.",
+  "high_yield": false,
+  "tags": [
+   "virtual-inheritance"
+  ]
+ },
+ {
+  "id": "B-oop_cpp-026",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "easy",
+  "question": "What is the output?\n```cpp\nvoid inc(int& x){ x++; } void incp(int* x){ (*x)++; } void incv(int x){ x++; }\nint main(){ int a=3; inc(a); incp(&a); incv(a); cout<<a; }\n```",
+  "options": [
+   "3",
+   "4",
+   "6",
+   "5"
+  ],
+  "answer": 3,
+  "explanation": "The reference and pointer versions modify a (3 to 4 to 5). The by-value version changes only its own copy.",
+  "high_yield": true,
+  "tags": [
+   "call-by-reference",
+   "pointers"
+  ],
+  "source_pattern": "call by reference"
+ },
+ {
+  "id": "B-oop_cpp-027",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "easy",
+  "question": "What is the output?\n```cpp\nstruct A{ A(){cout<<\"A \";} A(int){cout<<\"Ai \";} };\nstruct B:A{ B(){cout<<\"B \";} B(int):A(1){cout<<\"Bi \";} };\nint main(){ B x(5); B y; }\n```",
+  "options": [
+   "Ai Bi A B",
+   "A Bi A B",
+   "Ai Bi Ai B",
+   "Bi Ai A B"
+  ],
+  "answer": 0,
+  "explanation": "`B(int)` explicitly calls A(int) in its initializer list, so Ai then Bi. `B y` has no explicit call, so the default A() runs: A B.",
+  "high_yield": true,
+  "tags": [
+   "inheritance",
+   "constructor-order"
+  ],
+  "source_pattern": "inheritance"
+ },
+ {
+  "id": "B-oop_cpp-028",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "medium",
+  "question": "Given `A operator+(const A& o) const { return A(x*10+o.x); }` and `A a(1),b(2),c(3);`, what does `(a+b+c).x` equal?",
+  "options": [
+   "6",
+   "33",
+   "123",
+   "15"
+  ],
+  "answer": 2,
+  "explanation": "+ associates left to right: a+b gives x=1*10+2=12, then that plus c gives 12*10+3=123.",
+  "high_yield": false,
+  "tags": [
+   "operator-overloading"
+  ]
+ },
+ {
+  "id": "B-oop_cpp-029",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "medium",
+  "question": "What is the output?\n```cpp\nset<int> s{5,1,3,1,5};\nfor(int x:s) cout<<x<<\" \"; cout<<s.size();\n```",
+  "options": [
+   "5 1 3 1 5 5",
+   "1 3 5 3",
+   "5 3 1 3",
+   "1 1 3 5 5 5"
+  ],
+  "answer": 1,
+  "explanation": "A set stores unique elements in sorted order. The five values reduce to 1, 3, 5, so size is 3.",
+  "high_yield": false,
+  "tags": [
+   "stl",
+   "set"
+  ]
+ },
+ {
+  "id": "B-oop_cpp-030",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "easy",
+  "question": "In C++, how does a virtual function call reach the right function at run time?",
+  "options": [
+   "By the compiler copying the function into each object",
+   "By searching the class names at run time",
+   "Through a hidden vptr in the object that points to the class's vtable",
+   "By storing the function name as a string in the object"
+  ],
+  "answer": 2,
+  "explanation": "Each polymorphic class has a vtable of function pointers; every object carries a hidden vptr to its class's table. The call indexes the table, so the dynamic type decides.",
+  "high_yield": false,
+  "tags": [
+   "vtable",
+   "virtual"
+  ]
+ },
+ {
+  "id": "B-oop_cpp-031",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "easy",
+  "question": "Which statement about new and delete in C++ is correct?",
+  "options": [
+   "new only allocates and never calls a constructor",
+   "new allocates memory and calls the constructor; delete calls the destructor and frees memory",
+   "delete[] must be used for every object created with new",
+   "malloc and new always behave identically"
+  ],
+  "answer": 1,
+  "explanation": "Unlike malloc and free, new and delete also run constructors and destructors. Objects allocated with new T are released with delete, arrays from new T[n] with delete[].",
+  "high_yield": true,
+  "tags": [
+   "new-delete"
+  ],
+  "source_pattern": "new delete"
+ },
+ {
+  "id": "B-oop_cpp-032",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "medium",
+  "question": "Which statement correctly compares a C++ reference with a pointer?",
+  "options": [
+   "A reference can be null and can be reassigned",
+   "A reference occupies no storage and has no address",
+   "A pointer must be initialised at its declaration",
+   "A reference must be initialised and cannot be reseated to another object"
+  ],
+  "answer": 3,
+  "explanation": "A reference is an alias fixed at initialisation, and there is no null reference. A pointer may be left uninitialised, set to null and reassigned.",
+  "high_yield": false,
+  "tags": [
+   "references",
+   "pointers"
+  ]
+ },
+ {
+  "id": "B-oop_cpp-033",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "easy",
+  "question": "What does the `explicit` keyword on a single-argument constructor do?",
+  "options": [
+   "Makes the constructor run faster",
+   "Makes the constructor private",
+   "Allows the constructor to be virtual",
+   "Prevents implicit conversions that would use that constructor"
+  ],
+  "answer": 3,
+  "explanation": "With `explicit A(int)`, a call `g(5)` where g takes an A does not compile, because the int will not be converted silently. A must be created explicitly as A(5).",
+  "high_yield": false,
+  "tags": [
+   "explicit",
+   "constructor"
+  ]
+ },
+ {
+  "id": "B-oop_cpp-034",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "hard",
+  "question": "On a typical 64-bit compiler, which of these is correct for `struct E{};` and `struct V{ virtual void f(){} };`?",
+  "options": [
+   "sizeof(E) is 0 and sizeof(V) is 1",
+   "Both have size 1",
+   "sizeof(E) is 1 and V holds a hidden vptr, so sizeof(V) is at least 8",
+   "sizeof(E) is 1 and sizeof(V) is 1"
+  ],
+  "answer": 2,
+  "explanation": "An empty class takes 1 byte so objects have distinct addresses. A class with a virtual function adds a vptr, which is pointer-sized (8 bytes on 64-bit).",
+  "high_yield": false,
+  "tags": [
+   "empty-class",
+   "sizeof",
+   "virtual"
+  ]
+ },
+ {
+  "id": "B-oop_cpp-035",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "medium",
+  "question": "Templates in C++ are resolved:",
+  "options": [
+   "At run time through the vtable",
+   "At link time only if the type is a class",
+   "At compile time, by generating code for each type used",
+   "Never, they are interpreted"
+  ],
+  "answer": 2,
+  "explanation": "The compiler instantiates a separate version of the template for each type argument, so templates give compile-time (static) polymorphism with no run-time dispatch cost.",
+  "high_yield": false,
+  "tags": [
+   "templates"
+  ]
+ },
+ {
+  "id": "B-oop_cpp-036",
+  "section": "B",
+  "topic": "oop_cpp",
+  "difficulty": "medium",
+  "question": "In C++, which declaration makes `p` a constant pointer, so p cannot point elsewhere but the int it points to can be changed?",
+  "options": [
+   "int* const p = &a;",
+   "const int* p = &a;",
+   "int const* p = &a;",
+   "const int* const p = &a;"
+  ],
+  "answer": 0,
+  "explanation": "Read right to left: `int* const p` is a constant pointer to int. `const int*` and `int const*` are pointers to constant int (data fixed, pointer movable). The last form fixes both.",
+  "high_yield": true,
+  "tags": [
+   "pointers",
+   "const"
+  ],
+  "source_pattern": "pointers"
+ }
+]

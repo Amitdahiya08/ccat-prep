@@ -1,0 +1,205 @@
+id: q_numsys
+title: "Number System, HCF/LCM & Remainders"
+section: A
+group: "Quantitative Aptitude"
+summary: "A chapter on the machinery of whole numbers: divisibility tests, prime factorisation, HCF and LCM, remainders and repeating unit digits, and conversion between bases. These are the building blocks behind many quantitative shortcuts, and each has a fixed method you can apply in under a minute."
+est_minutes: 42
+concepts:
+  - heading: Why this chapter matters and how C-CAT tests it
+    body_md: |
+      Many quantitative questions that look unrelated - bells ringing together, tiles on a floor, the last digit of a huge power, the remainder of a product - are all questions about whole numbers and their divisors. If you know the handful of tools in this chapter, you can solve them without any long arithmetic. If you do not, you are tempted into multiplying huge numbers, which is both slow and error-prone.
+
+      C-CAT-style papers commonly include questions such as: which number is divisible by a given divisor, what is the HCF or LCM of some numbers (including fractions), how many factors a number has, what is the unit digit or remainder of a large power, how many numbers in a range satisfy some divisibility condition, and a conversion between binary, octal, decimal and hexadecimal. The binary and octal part also overlaps with the computer fundamentals topic in Section B.
+
+      After this chapter you should be able to test divisibility by any small number from the digits alone, factorise a number into primes and read off its factor count and sum, set up HCF and LCM word problems in one line, reduce a huge power modulo a small number using cycles, and convert between bases by hand. The common thread is to reduce big numbers to small ones before calculating.
+  - heading: Kinds of numbers and the vocabulary you need
+    body_md: |
+      The **natural numbers** are 1, 2, 3 and so on; the **whole numbers** include 0; the **integers** include negatives as well. A **prime number** has exactly two factors, 1 and itself: 2, 3, 5, 7, 11, 13 and so on. Two is the only even prime, and 1 is not prime because it has only one factor. A **composite number** has more than two factors. Two numbers are **co-prime** (relatively prime) if their only common factor is 1; they need not be prime themselves, for example 8 and 15.
+
+      A **factor** (divisor) of N divides N exactly; a **multiple** of N is obtained by multiplying N by an integer. When you divide a number N by a divisor d you get a quotient q and a remainder r, linked by **N = d x q + r** with 0 <= r < d. This one equation is the foundation of every remainder problem, so make it your first instinct: "least number leaving remainder 5" means N = (something divisible) + 5, and "N leaves remainder 3 when divided by 7" means N = 7q + 3.
+
+      Primes below 60 are worth memorising, since many questions test them: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59. Between 40 and 60 the primes are 41, 43, 47, 53 and 59, five in all. To test whether a number up to about 200 is prime, try dividing by 2, 3, 5, 7, 11 and 13; if none divides it, it is prime. You only need to test primes up to the square root.
+  - heading: Divisibility tests - decide without dividing
+    body_md: |
+      A divisibility test lets you answer "is N divisible by d?" from the digits alone. The tests are built from the way place values behave: since 10 leaves remainder 1 when divided by 3 or 9, every power of 10 does too, so a number leaves the same remainder as its digit sum. That is why the digit-sum rule works for 3 and 9. Powers of 10 are divisible by 2, 4, 8 and 5 beyond certain places, which explains the "last digits" rules.
+
+      | Divisor | Test |
+      |---|---|
+      | 2, 5, 10 | last digit even; last digit 0 or 5; last digit 0 |
+      | 4, 8 | last two digits divisible by 4; last three digits divisible by 8 |
+      | 3, 9 | digit sum divisible by 3; digit sum divisible by 9 |
+      | 11 | (sum of digits in odd places) minus (sum in even places) is 0 or a multiple of 11 |
+      | 7, 13 | no short rule worth the time; divide, or use remainders |
+
+      For the rule on 11, take 91729. Digits from the left in places 1 to 5: odd places are 9, 7, 9 (sum 25), even places are 1, 2 (sum 3). The difference is 22, a multiple of 11, so 91729 is divisible by 11 (it equals 11 x 8339).
+
+      A **composite divisor** is tested by splitting it into **co-prime** parts: 6 = 2 x 3, 12 = 3 x 4, 15 = 3 x 5, 24 = 3 x 8. A number divisible by both parts is divisible by the product. Splitting 24 as 4 x 6 is wrong, because 4 and 6 share the factor 2: the number 12 is divisible by both 4 and 6 but not by 24.
+
+      Missing-digit questions combine these. "Find x so that 64x2 is divisible by 9": digit sum is 6 + 4 + x + 2 = 12 + x, which must be a multiple of 9, so x = 6, giving 6462 (and 6462/9 = 718). If both 3 and 4 divisibility must hold, use the last two digits for the 4-test and the digit sum for the 3-test and look for a digit satisfying both.
+  - heading: Prime factorisation, number of factors and perfect squares
+    body_md: |
+      Every integer greater than 1 can be written in exactly one way as a product of primes. For example 360 = 2^3 x 3^2 x 5. This **prime factorisation** is the key that unlocks most divisor questions. To factorise, divide repeatedly by the smallest prime that works: 360 / 2 = 180, /2 = 90, /2 = 45, /3 = 15, /3 = 5, and 5 is prime.
+
+      Suppose N = p^a x q^b x r^c. A divisor of N chooses an exponent for p from 0 to a (a + 1 choices), for q from 0 to b (b + 1 choices) and for r from 0 to c (c + 1 choices), independently. So the **number of factors** is **(a + 1)(b + 1)(c + 1)**. For 360 that is 4 x 3 x 2 = 24. The **sum of factors** follows from expanding the same product of choices: **(1 + p + ... + p^a)(1 + q + ... + q^b)(1 + r + ... + r^c)**. For 360 it is (1 + 2 + 4 + 8)(1 + 3 + 9)(1 + 5) = 15 x 13 x 6 = 1170. For 36 = 2^2 x 3^2 the sum is 7 x 13 = 91 and the count is 9.
+
+      A **perfect square** has every exponent even, so (a + 1)(b + 1)... is a product of odd numbers and hence odd. That is why perfect squares, and only they, have an odd number of factors: factors pair up as (d, N/d), except when d equals N/d, which happens only for the square root. The number 2520 = 2^3 x 3^2 x 5 x 7 has 4 x 3 x 2 x 2 = 48 factors, which is why it is the favourite number for LCM questions - it is the LCM of 1 through 10.
+
+      To make a number a perfect square (or cube), multiply by the primes with odd (or non-multiple-of-3) exponents. To make 72 = 2^3 x 3^2 a perfect square multiply by 2, because only the exponent of 2 is odd; the result 144 is 12^2.
+  - heading: HCF and LCM - two sides of one idea
+    body_md: |
+      The **HCF** (highest common factor, also GCD) of some numbers is the largest number that divides all of them. The **LCM** is the smallest number that is a multiple of all of them. Using prime factorisations, the HCF takes each common prime with the **smallest** exponent, while the LCM takes every prime that appears with the **largest** exponent. For 12 = 2^2 x 3 and 18 = 2 x 3^2, the HCF is 2 x 3 = 6 and the LCM is 2^2 x 3^2 = 36.
+
+      For **two numbers**, **HCF x LCM = product of the numbers**: 6 x 36 = 216 = 12 x 18. The relation fails for three or more numbers, a common trap. It is useful for backward questions: if two numbers have HCF 5 and LCM 60, their product is 300. Since both are multiples of 5, write them as 5m and 5n with m, n co-prime and mn = 12, so the pair is (5, 60) or (15, 20). The sum 35 selects the pair 15 and 20, and the sum of reciprocals is (15 + 20)/300 = 7/60.
+
+      For **fractions** in lowest terms, **HCF = HCF of numerators / LCM of denominators** and **LCM = LCM of numerators / HCF of denominators**. For 2/3, 8/9 and 16/21 the HCF is HCF(2, 8, 16)/LCM(3, 9, 21) = 2/63. The LCM is LCM(2, 8, 16)/HCF(3, 9, 21) = 16/3.
+
+      The Euclid method finds the HCF quickly for big numbers: replace the larger number by its remainder on division by the smaller, repeat until the remainder is 0, and the last non-zero remainder is the HCF. For 640 and 480: 640 = 1 x 480 + 160, and 480 = 3 x 160, so the HCF is 160.
+  - heading: HCF and LCM word problems - which one is it?
+    body_md: |
+      Word problems hide HCF or LCM behind everyday scenes, and the whole skill is recognising the cue. If something must **happen together again**, repeat in a cycle, or you need the **smallest** quantity that fits several rhythms, it is an LCM. If you must **cut, split, group or tile into the largest equal pieces**, with nothing left over, it is an HCF.
+
+      Bells ring together at 9:00 a.m. and then every 12 and 18 minutes respectively. The next time they ring together is after LCM(12, 18) = 36 minutes, at 9:36 a.m. For three bells at 12, 15 and 20 minutes, LCM = 60 minutes. Runners on a circular track with lap times of 40, 60 and 90 seconds meet at the start again after LCM = 360 seconds.
+
+      A room measures 6 m 40 cm by 4 m 80 cm and is to be paved with the largest square tiles that fit exactly. Convert to one unit: 640 cm by 480 cm. The side of the largest tile is HCF(640, 480) = 160 cm, and the number of tiles is (640/160) x (480/160) = 4 x 3 = 12. In the same way "the greatest length that can measure 3 m, 5 m 25 cm and 7 m exactly" is an HCF of 300, 525 and 700 cm, which is 25 cm.
+
+      A third family combines remainders with these ideas. The **greatest number that divides a, b and c leaving remainders r1, r2, r3** is the HCF of (a - r1), (b - r2), (c - r3). For 62, 132 and 237 leaving remainder 6 each time, take 56, 126, 231, whose HCF is 7. The **least number that leaves remainder r when divided by a, b and c** is LCM(a, b, c) + r. For divisors 12, 15 and 20 and remainder 5 it is 60 + 5 = 65. When the remainders differ but the gap between divisor and remainder is constant, subtract that constant from the LCM instead of adding.
+  - heading: Remainders and the power of reducing early
+    body_md: |
+      The central rule of remainder arithmetic is that you can reduce every number before you add or multiply. In notation, **(a x b) mod m = ((a mod m) x (b mod m)) mod m**, and the same for addition. To find the remainder of 29 x 53 x 71 when divided by 7, note that 29 leaves 1, 53 leaves 4 and 71 leaves 1, so the product leaves 1 x 4 x 1 = 4. You never needed to compute the product, which is 109,127.
+
+      For a **large power**, list the remainders of a, a^2, a^3, ... until the pattern repeats. Take 2^100 divided by 7. Powers of 2 leave 2, 4, 1, 2, 4, 1, ... so the cycle has length 3. Since 100 = 3 x 33 + 1, the remainder is the first entry, 2. A shortcut when the base is close to a multiple of the divisor: 8 leaves 1 when divided by 7, so 2^100 = 2 x (2^3)^33 = 2 x 8^33 leaves 2 x 1 = 2. Equivalent, quicker.
+
+      A remainder can also be handled as a negative number, which is convenient when the number is just below a multiple. 99 leaves -1 when divided by 10, so 99^50 leaves (-1)^50 = 1. Similarly, n^3 - n = (n - 1) n (n + 1) is the product of three consecutive integers, so it always contains a factor of 2 and a factor of 3, and is always divisible by 6.
+
+      The "number to be added" pattern is easy: to make N divisible by d, add d - (N mod d), unless the remainder is zero. For N = 5000 and d = 12, the remainder is 8, so add 4 to get 5004. Likewise the largest four-digit number divisible by 15 is 9999 less its remainder 9, that is 9990.
+  - heading: Unit digits, cycles and trailing zeros
+    body_md: |
+      The last digit of a power depends only on the last digit of the base, and it repeats in a cycle. The digits 0, 1, 5, 6 never change when raised to any power. The digits 4 and 9 alternate with cycle length 2 (4, 6 and 9, 1). The digits 2, 3, 7, 8 have cycle length 4: powers of 2 end in 2, 4, 8, 6; of 3 in 3, 9, 7, 1; of 7 in 7, 9, 3, 1; of 8 in 8, 4, 2, 6.
+
+      To use the cycle, divide the exponent by the cycle length and use the remainder as the position; when the remainder is 0, take the last entry of the cycle. For 7^123, 123 = 4 x 30 + 3, so take the third entry of 7, 9, 3, 1, which is 3. For 2^50, 50 = 4 x 12 + 2, so the second entry of 2, 4, 8, 6, which is 4. The common mistake is to treat a remainder of 0 as the first entry.
+
+      For the last two digits, numbers ending in 25 or 75 stay that way when multiplied by an odd number or by themselves, so 35^20 ends in 25 (any power of 5 starting from 5^2 ends in 25, and an odd base ending in 5 does as well). The number of **trailing zeros of n!** equals the number of factors of 5 in it, since there are plenty of 2s: it is floor(n/5) + floor(n/25) + floor(n/125) + ... For 100! this is 20 + 4 = 24.
+
+      Counting multiples in a range uses the same style. The number of multiples of d between L and H inclusive is floor(H/d) - floor((L - 1)/d). For multiples of 7 between 100 and 500 that is 71 - 14 = 57. For "neither of two divisors", use inclusion and exclusion: from 1 to 100, numbers divisible by neither 2 nor 3 are 100 - 50 - 33 + 16 = 33.
+  - heading: Number bases and conversions
+    body_md: |
+      We write numbers in base 10, in which each place is worth ten times the one to its right. Computers use **binary** (base 2, digits 0 and 1), and **octal** (base 8) and **hexadecimal** (base 16, digits 0-9 and A-F, where A is 10 and F is 15) are compact ways to write binary. The value of a digit string in base b is the sum of each digit times b raised to its position, counting from 0 at the right.
+
+      To convert **to decimal**, apply that rule. Octal 157 is 1 x 64 + 5 x 8 + 7 = 111. Hex 2F is 2 x 16 + 15 = 47. To convert **from decimal**, divide repeatedly by the new base and read the remainders from the last to the first. For 83 to octal: 83 = 8 x 10 + 3, 10 = 8 x 1 + 2, 1 = 8 x 0 + 1, remainders read upwards are 1, 2, 3, so 83 is 123 in octal. For 45 to binary: 45, 22, 11, 5, 2, 1 with remainders 1, 0, 1, 1, 0, 1 gives 101101 when read from the bottom.
+
+      Binary, octal and hex convert to each other by grouping: **three bits make one octal digit, four bits make one hex digit**. Group from the right and pad the left with zeros. 101101 grouped as 101 101 is octal 55; grouped as 0010 1101 it is hex 2D. Going the other way, expand each digit: hex 2F is 0010 1111, which is binary 101111 and decimal 47.
+
+      Binary addition follows the carry rule 1 + 1 = 10. Adding 1011 and 1101 gives 11000, which matches 11 + 13 = 24 in decimal. Always check a binary result by converting to decimal. Fractions convert by repeated multiplication by the base: 0.625 x 2 = 1.25 (digit 1), 0.25 x 2 = 0.5 (digit 0), 0.5 x 2 = 1.0 (digit 1), so 0.625 is 0.101 in binary.
+  - heading: Exam patterns and how to attack each in under a minute
+    body_md: |
+      **"Which number is divisible by d?"** Apply the digit test to each option; for 8 look at the last three digits, for 11 use the alternating sum, for 9 the digit sum. Stop at the first match.
+
+      **"How many factors / sum of factors?"** Factorise, add one to each exponent and multiply for the count; multiply the geometric sums for the total.
+
+      **"HCF or LCM of fractions."** Use numerators over denominators with HCF and LCM swapped as in the rule above, after putting each fraction in lowest terms.
+
+      **"Bells, traffic lights, runners."** LCM of the periods; add it to the start time. **"Largest tile, greatest length, equal groups."** HCF, in common units.
+
+      **"Greatest number leaving remainders."** HCF of the divided numbers minus the remainders. **"Least number leaving remainder."** LCM plus the remainder.
+
+      **"Unit digit or remainder of a large power."** Find the cycle, reduce the exponent modulo the cycle length, and watch the zero position.
+
+      **"How many numbers in a range."** floor(H/d) - floor((L - 1)/d), with inclusion and exclusion for two conditions.
+
+      **"Base conversion and binary arithmetic."** Divide by the base for decimal to other, multiply by place values for other to decimal, group bits for binary to octal or hex.
+
+      If options include a result that would arise from using the wrong rule (HCF x LCM = product for three numbers, adding instead of subtracting the remainder), that option is the trap and you can cross it out.
+  - heading: If you remember only five things
+    body_md: |
+      First, write every number as a quotient and a remainder, N = dq + r, and reduce numbers modulo the divisor before multiplying. Second, divisibility tests work from the digits: last digits for 2, 4, 5 and 8, digit sum for 3 and 9, alternating sum for 11, and a composite divisor is tested by co-prime parts only. Third, with N = p^a q^b r^c the number of factors is (a + 1)(b + 1)(c + 1), the sum of factors is a product of geometric sums, and only perfect squares have an odd number of factors. Fourth, HCF takes the smallest exponents and LCM the largest; HCF x LCM equals the product for two numbers only; "together again" means LCM and "largest equal pieces" means HCF; remainder problems use the HCF of the differences or the LCM plus the remainder. Fifth, unit digits and remainders of big powers repeat in short cycles, trailing zeros of n! count fives, and bases convert by repeated division, place values, or grouping bits in threes and fours.
+formulas:
+  - name: Division algorithm
+    formula: "N = d x q + r, 0 <= r < d"
+    note: The starting point of every remainder problem.
+  - name: HCF and LCM
+    formula: "HCF x LCM = a x b"
+    note: Holds for two numbers only, not for three.
+  - name: HCF and LCM of fractions
+    formula: "HCF = HCF(num)/LCM(den);  LCM = LCM(num)/HCF(den)"
+    note: Fractions must be in lowest terms.
+  - name: Number of factors
+    formula: "(a+1)(b+1)(c+1) for N = p^a q^b r^c"
+    note: Includes 1 and N.
+  - name: Sum of factors
+    formula: "(1+p+...+p^a)(1+q+...+q^b)(1+r+...+r^c)"
+    note: Product of geometric sums over the prime powers.
+  - name: Trailing zeros of n!
+    formula: "floor(n/5) + floor(n/25) + floor(n/125) + ..."
+    note: Count the factors of 5, since 2s are plentiful.
+  - name: Multiples of d in [L, H]
+    formula: "floor(H/d) - floor((L-1)/d)"
+    note: Inclusive of both ends.
+  - name: Least number leaving remainder r
+    formula: "LCM(a, b, c) + r"
+    note: Requires r smaller than each divisor.
+  - name: Greatest divisor leaving remainders
+    formula: "HCF(a - r1, b - r2, c - r3)"
+    note: The divisor must exceed every remainder.
+shortcuts:
+  - "To find the number to add to N to make it divisible by d, compute d - (N mod d) and treat a zero remainder as already done."
+  - "For the greatest divisor leaving remainders r1, r2, r3, take the HCF of (a - r1), (b - r2), (c - r3)."
+  - "Reduce each factor mod m before multiplying; never multiply the huge numbers first."
+  - "A number ending in 25 stays ending in 25 under any power; powers of 5 beyond the first end in 25."
+  - "Three bits make an octal digit and four bits make a hex digit, so group from the right and pad the left."
+  - "When a remainder is just below the divisor, use a negative remainder: 99 leaves -1 mod 10."
+worked_examples:
+  - problem: Find the number of factors of 360 and the sum of those factors.
+    solution_md: |
+      360 = 2^3 x 3^2 x 5.
+
+      Number of factors = (3 + 1)(2 + 1)(1 + 1) = 4 x 3 x 2 = **24**.
+
+      Sum of factors = (1 + 2 + 4 + 8)(1 + 3 + 9)(1 + 5) = 15 x 13 x 6 = **1170**.
+  - problem: Find the greatest number that divides 62, 132 and 237 leaving the same remainder 6 in each case.
+    solution_md: |
+      Subtract the remainder: 56, 126 and 231 must be exactly divisible.
+
+      56 = 7 x 8, 126 = 7 x 18, 231 = 7 x 33, and 8, 18, 33 have no common factor.
+
+      So the HCF is **7**, which also exceeds the remainder 6, as it must.
+  - problem: Three bells ring together at 8:00 a.m. and then every 12, 15 and 20 minutes respectively. When do they next ring together?
+    solution_md: |
+      LCM(12, 15, 20): 12 = 2^2 x 3, 15 = 3 x 5, 20 = 2^2 x 5, so LCM = 2^2 x 3 x 5 = 60.
+
+      They ring together again after 60 minutes, at **9:00 a.m.**
+  - problem: What is the unit digit of 7^123, and the unit digit of 2^50?
+    solution_md: |
+      Powers of 7 end in 7, 9, 3, 1 (cycle of 4). 123 = 4 x 30 + 3, so the third entry, **3**.
+
+      Powers of 2 end in 2, 4, 8, 6 (cycle of 4). 50 = 4 x 12 + 2, so the second entry, **4**.
+
+      If the remainder were 0 you would take the fourth (last) entry.
+  - problem: Find the remainder when 2^100 is divided by 7, and when 29 x 53 x 71 is divided by 7.
+    solution_md: |
+      Powers of 2 leave remainders 2, 4, 1 on division by 7, a cycle of 3. 100 = 3 x 33 + 1, so the remainder is the first entry, **2**.
+
+      For the product: 29 leaves 1, 53 leaves 4, 71 leaves 1, so the product leaves 1 x 4 x 1 = **4**.
+  - problem: Convert decimal 83 to octal and binary 1011 + 1101 to binary and decimal.
+    solution_md: |
+      83 / 8 = 10 remainder 3; 10 / 8 = 1 remainder 2; 1 / 8 = 0 remainder 1. Reading the remainders upwards gives **123** in octal (check 64 + 16 + 3 = 83).
+
+      1011 + 1101 in binary: from the right, 1 + 1 = 0 carry 1; 1 + 0 + 1 = 0 carry 1; 0 + 1 + 1 = 0 carry 1; 1 + 1 + 1 = 1 carry 1; the last carry becomes the leading digit, giving **11000**.
+
+      In decimal this is 11 + 13 = 24, which is 16 + 8 = 11000 in binary, so the sum checks.
+traps:
+  - "Splitting a divisor into non-co-prime parts, such as testing 24 by divisibility by 4 and 6 only."
+  - "Using HCF x LCM = product of the numbers for three numbers, where it does not hold."
+  - "Stopping the trailing-zero count at n/5 and forgetting n/25 and higher powers of 5."
+  - "Treating a remainder of 0 in a cycle as the first element rather than the last."
+  - "Forgetting that the divisor must be larger than the remainder, so the least number leaving remainder r must exceed it."
+  - "Reading binary, octal or hex remainders from top to bottom instead of bottom to top."
+  - "Counting 1 as a prime, or missing that 2 is the only even prime."
+  - "Taking the HCF of the numbers themselves instead of the numbers after subtracting the remainders."
+high_yield:
+  - "HCF and LCM word problems (bells, tiles, equal groups)."
+  - "Unit digit and remainder of a large power."
+  - "Number of factors and divisibility tests with a missing digit."
+  - "Binary, octal, hexadecimal and decimal conversion."
+  - "Trailing zeros of a factorial."
+  - "HCF and LCM of fractions."
+quiz_ids: [A-q_numsys-001, A-q_numsys-002, A-q_numsys-003, A-q_numsys-004, A-q_numsys-005, A-q_numsys-006, A-q_numsys-007, A-q_numsys-008, A-q_numsys-009, A-q_numsys-010, A-q_numsys-011, A-q_numsys-012]

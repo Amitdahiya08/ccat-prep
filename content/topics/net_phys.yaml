@@ -1,0 +1,201 @@
+id: net_phys
+title: Data Link, Physical Layer & Error Control
+section: B
+group: Networking
+summary: A chapter on devices and media, multiplexing, channel capacity, error detection and correction,
+  framing, ALOHA and CSMA, Ethernet and sliding-window protocols. Every formula is built from its idea
+  and then checked on a worked number, including a full CRC division.
+est_minutes: 30
+concepts:
+- heading: Why this chapter matters and how C-CAT tests it
+  body_md: |
+    This chapter covers the bottom of the network stack: the wires and boxes that carry bits, and the techniques that make a noisy, shared medium usable. It is the most numerical part of the networking syllabus, and the questions come in two flavours. Some are definitions you should answer in seconds: which device creates one collision domain per port, which medium ignores electromagnetic interference, what a single parity bit can detect. Others are short calculations with a firm recipe: channel capacity by Nyquist or Shannon, the remainder of a CRC division, the number of check bits in a Hamming code, the maximum window of Go-Back-N, the minimum frame size in Ethernet.
+
+    The calculations are not hard, but each has one or two places where a hurried candidate slips: forgetting to convert decibels into a plain ratio, subtracting instead of XOR-ing, using 2^k when the formula is 2^k - 1. The aim of this chapter is to build each recipe from the idea behind it, so that the formula can be rebuilt if memory fails, and to point out the slip in advance.
+
+    We go in the order that data experiences. First the devices and media that carry signals, then multiplexing and the arithmetic of how many bits a channel can carry. Then comes the problem of errors: how to detect them (parity, checksum, CRC) and how to correct them (Hamming codes). After that we look at framing, at how stations share a medium (ALOHA and CSMA), at Ethernet, and finally at sliding-window protocols that give reliable delivery over an unreliable link.
+- heading: Devices, media and the idea of a domain
+  body_md: |
+    A **hub** is a repeater with many ports: whatever bits arrive on one port are blasted out of all the others. Every device attached to a hub therefore hears every transmission, and if two transmit at once their signals overlap and are destroyed. The set of devices whose transmissions can collide is a **collision domain**; a hub has just one, and it also forms a single **broadcast domain** (the set of devices that receive a frame addressed to everybody).
+
+    A **switch** is smarter. It learns which MAC address lives on which port and forwards a frame only to the port that leads to its destination. Each port is therefore its own collision domain, so an 8-port switch has 8 collision domains, whereas an 8-port hub has 1. But a switch still floods broadcasts to all ports, so all of its ports belong to one broadcast domain. A **router** works at the network layer and does not forward broadcasts; each of its interfaces is a separate broadcast domain (and a separate collision domain). A **gateway** is the general word for a device that connects networks with different protocol stacks and translates between them. A compact summary:
+
+    | Device | Layer | Collision domains | Broadcast domains |
+    |---|---|---|---|
+    | Hub | physical | 1 for all ports | 1 |
+    | Switch / bridge | data link | one per port | 1 (unless VLANs are used) |
+    | Router | network | one per interface | one per interface |
+
+    Among **transmission media**, twisted pair is cheap and common (Ethernet cables), coaxial cable has better shielding and was used in older LANs and cable television, and **optical fibre** carries light rather than electricity, which is why it is immune to electromagnetic interference, loses little signal over distance and has enormous bandwidth. Wireless media (radio, microwave, infrared) need no cable but are shared and susceptible to interference. If an option asks which medium is immune to EMI, the answer is optical fibre.
+- heading: Multiplexing, baud and bit rate
+  body_md: |
+    A link is expensive, so we try to share it among many conversations. **Multiplexing** is the family of techniques for doing so. In **frequency-division multiplexing (FDM)** the available bandwidth is cut into separate frequency bands and each channel is given one, like radio stations on different frequencies; all channels transmit simultaneously. In **time-division multiplexing (TDM)** the channels take turns, each owning the whole link for a short time slot in a repeating cycle. **Wavelength-division multiplexing (WDM)** is FDM applied to light on fibre, with different colours carrying different channels.
+
+    Two words are confused constantly: **baud** and **bit rate**. The baud rate is the number of *signal elements* per second, that is how many times per second the line can change its state. The bit rate is the number of bits per second. If each signal element can take one of L distinct levels, it carries log2(L) bits, so **bit rate = baud x log2(L)**. A line with 4 levels running at 1000 baud carries 1000 x log2(4) = 2000 bps. A modem using 16 distinct signal states at 2400 baud carries 2400 x 4 = 9600 bps. If only two levels are used, baud and bit rate are the same number. In examinations the trap is to answer "1000" because the baud rate was given.
+- heading: How many bits can a channel carry? Nyquist and Shannon
+  body_md: |
+    Two famous limits answer this question, and the whole skill is knowing which applies. **Nyquist's theorem** concerns a noiseless channel. A channel of bandwidth B hertz can carry at most 2B signal elements per second, and if each element has L levels it carries log2(L) bits, so the maximum bit rate is **C = 2 B log2(L)**. For a 3 kHz channel with 8 levels, C = 2 x 3000 x log2(8) = 2 x 3000 x 3 = 18,000 bps. To raise the rate in a noiseless world, you simply use more levels.
+
+    Real channels are noisy, and more levels means the levels are closer together and easier for noise to confuse. **Shannon's theorem** gives the true ceiling regardless of how clever the encoding is: **C = B log2(1 + SNR)**, where SNR is the signal-to-noise **ratio**, a plain number. A 3 kHz channel with SNR = 1023 has C = 3000 x log2(1024) = 3000 x 10 = 30,000 bps. Notice the convenient numbers: whenever SNR = 2^k - 1, the logarithm is exactly k. Examiners choose such numbers deliberately (1, 3, 7, 15, 31, 63, 127, 255, 511, 1023) so look for them.
+
+    Often the SNR is given in decibels. The conversion is **SNR = 10^(dB/10)**. So 10 dB is a ratio of 10, 20 dB is 100, 30 dB is 1000, and 40 dB is 10,000. A voice line with a bandwidth of 3100 Hz and 30 dB signal-to-noise can carry at most 3100 x log2(1001), which is about 30,898 bps, or roughly 31 kbps. Plugging 30 straight into the formula instead of 1000 is the classic error. In an examination, if both Nyquist and Shannon limits could apply and the question gives both levels and SNR, the achievable rate is the **smaller** of the two, since a channel must respect every limit.
+- heading: 'Detecting errors: parity, checksum and CRC'
+  body_md: |
+    Bits flip in transit. The receiver cannot repair what it cannot detect, so every link layer adds redundancy. The simplest form is a **parity bit**: the sender appends one bit so that the total number of 1s is even (even parity) or odd. A single parity bit detects any *odd* number of bit errors, since each flip changes the parity, and fails against an even number, since two flips cancel. The block 1011001 has four 1s, so its even-parity bit is 0.
+
+    The **Internet checksum** treats the data as a sequence of words (16 bits in practice; we use 8 for hand calculation), adds them using *one's-complement* arithmetic, in which a carry out of the top bit is wrapped round and added back in, and sends the complement of the sum. Take the words 10110011, 01101100 and 11100001. The first two add to 100011111, the carry wraps to give 00100000, and adding the third gives 100000001, which wraps to 00000010. The checksum is the complement, 11111101. The receiver adds all words including the checksum and expects eight 1s: 00000010 + 11111101 = 11111111. Any other result signals an error.
+
+    The **cyclic redundancy check (CRC)** is the workhorse of Ethernet and many other links. Both sides agree on a *generator* bit-pattern. Picture the data as a polynomial; the idea is to treat the data followed by n zeros as one very large binary number and divide it by the generator, where n is the generator's length minus one, using arithmetic in which there are no carries or borrows: subtraction is simply **XOR**. The remainder, always n bits long, replaces the appended zeros, and the transmitted frame is data followed by remainder. The receiver divides the whole received frame by the same generator, and a remainder of zero means no detectable error.
+
+    Here is the division for data 1101011 and generator 1011 (so n = 3 and we divide 1101011000):
+
+    ```
+    1101011000   start
+    1011         leading bit 1 -> XOR 1011
+    0110011000
+     1011        shift to next 1 -> XOR 1011
+    0011111000
+      1011
+    0001001000
+       1011
+    0000010000
+         1011
+    0000000110   remainder = 110
+    ```
+
+    The transmitted word is 1101011110. The receiver's check divides that and finds remainder 000. If one bit is flipped, say the third from the left, the remainder is no longer zero (we get 001). Remember the three rules: the remainder is one bit shorter than the generator; the operation is XOR, so you only ever line up the generator under a leading 1 and XOR, never borrow; and when the leading bit is 0 you just shift along. CRC detects all single-bit errors, all burst errors no longer than the remainder, and the great majority of longer ones.
+- heading: 'Correcting errors: Hamming distance and Hamming codes'
+  body_md: |
+    Detection alone forces a retransmission. On links where retransmission is costly, such as deep-space or broadcast channels, codes can add enough redundancy to correct errors too. The measure is the **Hamming distance** between two codewords: the number of positions in which they differ, so 1011001 and 1001101 differ in two places and are at distance 2. A code's **minimum distance** d is the smallest distance between any two valid codewords. Because a valid word must be turned into another valid word before an error goes unnoticed, a code with minimum distance d can **detect up to d - 1 errors**. And because a received word can be assigned unambiguously to the nearest codeword only if fewer than half of the gap has been crossed, it can **correct up to floor((d - 1) / 2) errors**. For d = 5 that is detection of 4 and correction of 2. For d = 3 it is detection of 2 and correction of 1, which is the case of the Hamming code.
+
+    A **Hamming code** protects m data bits with r check bits placed at the power-of-two positions 1, 2, 4, 8, and so on. Each check bit covers a particular subset of positions and the pattern of failing checks, read as a binary number, points to the position of the single flipped bit. To correct any single-bit error the r check bits must be able to name any one of m + r bit positions or say "no error", which gives the inequality **2^r >= m + r + 1**. For m = 4 the smallest r is 3, because 2^3 = 8 >= 4 + 3 + 1 = 8; this is the familiar (7,4) code. For m = 8, r = 4; for m = 11, r = 4; for m = 16, r = 5; for m = 32, r = 6. The easiest approach in an examination is to try r = 1, 2, 3 and so on, until the inequality is true.
+- heading: 'Framing and sharing the medium: bit stuffing, ALOHA, CSMA'
+  body_md: |
+    A stream of bits has no natural boundaries, so the link layer divides it into **frames**. One method marks the start and end of a frame with a flag pattern, 01111110 in HDLC. To make sure that this pattern never appears inside the data, the sender uses **bit stuffing**: after any five consecutive 1s in the data it inserts a 0, which the receiver removes. For example, the data 0111110111111011 becomes 011111001111101011: after the first run of five 1s a 0 is inserted, and after the second run of five 1s another is inserted (the sixth 1 of that run follows it). The rule is mechanical: count five 1s, stuff a 0, and restart the count.
+
+    When many stations share one channel, they need rules for taking turns. In **pure ALOHA** a station simply transmits whenever it has data; if no acknowledgement arrives it waits a random time and tries again. Collisions are frequent, and the best possible channel use is 1/(2e), about **18.4%**. **Slotted ALOHA** forces stations to begin only at the start of fixed time slots, which halves the window of vulnerability and doubles the best efficiency to 1/e, about **36.8%**. Keep the two apart by remembering that slotting helps, so slotted is the larger number.
+
+    **CSMA** (carrier sense multiple access) adds a courtesy: listen before you talk. **CSMA/CD** (collision detection), used by classic wired Ethernet, also keeps listening *while* transmitting and, if it hears a collision, stops, sends a short jam signal and backs off for a random time. **CSMA/CA** (collision avoidance) is used by Wi-Fi, where a sender cannot easily listen while transmitting, so it waits random intervals and uses acknowledgements and optional request-to-send exchanges to avoid collisions rather than detect them.
+
+    For collision detection to work, a station must still be transmitting when news of a collision comes back. News can take as long as a full round trip, 2 x Tp where Tp is the one-way propagation time, so the transmission time of the frame must be at least that: **L / R >= 2 Tp**, giving **minimum frame length L = 2 Tp x R**. With R = 10 Mbps and a round trip of 51.2 microseconds, L = 10 x 10^6 x 51.2 x 10^-6 = 512 bits = 64 bytes, which is exactly why Ethernet's minimum frame is 64 bytes. If the network were made faster at fixed length, the minimum frame would have to grow, or the maximum cable length shrink.
+- heading: Ethernet and sliding-window protocols
+  body_md: |
+    An **Ethernet frame** carries a 48-bit MAC address for destination and for source, a type field, a payload, and a 4-byte CRC. The payload must be between 46 and 1500 bytes (padding is added if shorter), so the whole frame runs from 64 to 1518 bytes. The numbers 64 and 1500 are the ones examiners ask for.
+
+    Now consider reliable delivery over a single link. The simplest protocol is **stop-and-wait**: send one frame, wait for its acknowledgement, send the next. Let Tt be the time to push the frame onto the wire (L / R) and Tp the one-way propagation delay. Each cycle takes Tt + 2 Tp, but only Tt of it is useful, so **utilisation = Tt / (Tt + 2 Tp) = 1 / (1 + 2a)** with a = Tp / Tt. For a 1000-bit frame on a 1 Mbps link, Tt = 1 ms, and with Tp = 20 ms the utilisation is 1 / 41, about 2.4%. The link sits idle almost all the time.
+
+    **Sliding window** protocols cure this by allowing several frames to be outstanding. With a sender window of N frames, utilisation rises to **N / (1 + 2a)**, capped at 1. In the example above N = 7 would give 7/41, about 17%, and it would take N = 41 to fill the pipe. The window is limited by the sequence-number field. With k-bit sequence numbers there are 2^k distinct numbers.
+
+    In **Go-Back-N (GBN)** the receiver accepts frames only in order, so its window is 1, and when a frame is lost or damaged the sender goes back and retransmits that frame and every later one. The sender window can be at most **2^k - 1**, because if it were 2^k a complete round of acknowledgements lost could make a new frame look like an old one. In **Selective Repeat (SR)** the receiver buffers out-of-order frames and only the missing one is resent; the price is a receiver window of the same size as the sender's, and to avoid ambiguity both windows are limited to **2^(k-1)**. With k = 3, GBN allows 7 and SR allows 4. The contrast is the thing to remember: GBN sender 2^k - 1 with receiver window 1; SR both windows 2^(k-1).
+- heading: Exam patterns and how to attack them
+  body_md: |
+    **Domain counts.** For "n-port switch" and "n-port hub" questions: collision domains n for the switch and 1 for the hub; broadcast domain 1 for both. Add the router's interface count when a router is present.
+
+    **Capacity questions.** Decide first whether the channel is noiseless (Nyquist, levels given) or noisy (Shannon, SNR given). If SNR is in dB convert it. When the SNR is one less than a power of two, read off the logarithm. Remember that bits per second come out of both formulas, and do not forget the 2 in Nyquist.
+
+    **CRC questions.** Append zeros equal to the generator length minus one, XOR down the number, and write the remainder at the end. The answer is almost always the original data followed by the remainder. If the question asks which bit string the receiver would accept, look for the one divisible by the generator.
+
+    **Hamming questions.** For check bits solve 2^r >= m + r + 1 by trial. For distance questions use d - 1 and floor((d - 1)/2) and keep the two apart.
+
+    **Window and efficiency questions.** Write Tt, Tp and a = Tp/Tt, then efficiency = N / (1 + 2a). For maximum windows, 2^k - 1 for GBN and 2^(k-1) for SR.
+
+    **If you remember only five things:** (1) a hub is one collision domain, a switch has one per port, a router splits broadcast domains; (2) Nyquist is 2B log2 L for noise-free channels, Shannon is B log2(1 + SNR) with SNR as a ratio, converted from dB by 10^(dB/10); (3) CRC is XOR division after appending n zeros, and the remainder is appended to the data; (4) detect d - 1 and correct floor((d - 1)/2) errors, and Hamming code needs 2^r >= m + r + 1; (5) GBN window is 2^k - 1, SR window is 2^(k-1), and minimum CSMA/CD frame is 2 x propagation delay x bit rate.
+formulas:
+- name: Nyquist
+  formula: C = 2 B log2 L
+  note: Noiseless channel; L is the number of signal levels.
+- name: Shannon
+  formula: C = B log2(1 + SNR)
+  note: SNR is a ratio; SNR = 10^(dB/10).
+- name: Bit rate
+  formula: baud x log2(levels)
+  note: Bits per signal element times signal elements per second.
+- name: Hamming bound
+  formula: 2^r >= m + r + 1
+  note: Check bits needed for single-error correction.
+- name: Distance rule
+  formula: detect d-1; correct floor((d-1)/2)
+  note: d is the minimum Hamming distance of the code.
+- name: Utilisation of stop-and-wait
+  formula: Tt / (Tt + 2Tp)
+  note: Tt = L/R; equals 1/(1+2a), a = Tp/Tt.
+- name: Sliding-window utilisation
+  formula: min(1, N / (1 + 2a))
+  note: N is the sender window in frames.
+- name: Minimum frame (CSMA/CD)
+  formula: L >= 2 Tp R
+  note: The frame must still be on the wire when a collision is heard.
+- name: Window limits
+  formula: 'GBN: 2^k - 1; SR: 2^(k-1)'
+  note: k-bit sequence numbers; GBN receiver window is 1.
+- name: ALOHA efficiency
+  formula: pure 1/(2e) = 18.4%; slotted 1/e = 36.8%
+  note: Maximum throughput.
+shortcuts:
+- 'CRC: remainder length = generator length - 1, XOR bit by bit, never subtract with borrow.'
+- Shannon with SNR = 2^k - 1 gives log2(1 + SNR) = k directly; with dB, 10 dB = 10, 20 dB = 100, 30 dB
+  = 1000.
+- GBN window 2^k - 1, SR window 2^(k-1); with k = 3 these are 7 and 4.
+- 'Switch: collision domains = ports; broadcast domains = 1.'
+- Even parity bit = parity of the count of 1s in the data.
+- Hamming check bits for m = 4, 8, 11, 16, 32 are 3, 4, 4, 5, 6.
+worked_examples:
+- problem: |
+    A 3 kHz channel has 8 signal levels and no noise. Separately, a 3 kHz channel has SNR = 1023. Find both capacities.
+  solution_md: |
+    Nyquist: C = 2 x 3000 x log2(8) = 2 x 3000 x 3 = **18,000 bps**. Shannon: C = 3000 x log2(1 + 1023) = 3000 x log2(1024) = 3000 x 10 = **30,000 bps**. Note that 1023 = 2^10 - 1 made the logarithm an integer, and that the two capacities answer different questions: the first is for a noiseless channel with a given number of levels, the second is the ceiling for a noisy channel.
+- problem: |
+    A telephone channel has bandwidth 3100 Hz and SNR of 30 dB. What is its Shannon capacity?
+  solution_md: |
+    Convert dB to a ratio: SNR = 10^(30/10) = 10^3 = 1000. Then C = 3100 x log2(1 + 1000) = 3100 x log2(1001). log2(1001) is just above 9.966, so C = 3100 x 9.967, about **30,900 bps** (30,898 bps to the nearest bit). If you had used 30 as the ratio you would have got 3100 x log2(31), about 15,400 bps, which is the commonly offered wrong option.
+- problem: |
+    Compute the CRC for data 1101011 with generator 1011, and verify the receiver's check.
+  solution_md: |
+    The generator has 4 bits so n = 3 and we divide 1101011000 by 1011. Step by step: XOR at position 0 gives 0110011000; at position 1 gives 0011111000; position 2 gives 0001001000; position 3 gives 0000010000; the next 1 is at position 5 and XOR gives 0000000110. The remainder is the last three bits, **110**. The frame sent is 1101011110. The receiver divides this entire frame by 1011 and gets remainder 000, so it accepts the frame. If the third bit were flipped in transit, the remainder would be 001, non-zero, and the frame would be rejected.
+- problem: |
+    How many check bits does a single-error-correcting Hamming code need for 11 data bits? For 16?
+  solution_md: |
+    We need the smallest r with 2^r >= m + r + 1. For m = 11: r = 3 gives 8 >= 15, false; r = 4 gives 16 >= 16, true, so **r = 4**. For m = 16: r = 4 gives 16 >= 21, false; r = 5 gives 32 >= 22, true, so **r = 5**.
+- problem: |
+    In a 10 Mbps CSMA/CD LAN, the round-trip propagation time is 51.2 microseconds. What is the minimum frame size? What if the rate were raised to 100 Mbps with the same round-trip time?
+  solution_md: |
+    The frame must last at least the round trip: L = R x 2Tp = 10 x 10^6 x 51.2 x 10^-6 = 512 bits = **64 bytes**. At 100 Mbps the same round-trip time requires L = 100 x 10^6 x 51.2 x 10^-6 = 5120 bits = 640 bytes, which is why fast Ethernet shortens the permitted cable lengths instead of changing the 64-byte minimum.
+- problem: |
+    A sender transmits 1000-bit frames at 1 Mbps over a link with one-way propagation delay 20 ms. Find the utilisation of stop-and-wait, and the utilisation of Go-Back-N with 3-bit sequence numbers.
+  solution_md: |
+    Tt = 1000 / 10^6 = 1 ms, so a = Tp / Tt = 20. Stop-and-wait utilisation = 1 / (1 + 2 x 20) = 1/41 = **2.44%**. With 3-bit sequence numbers the GBN sender window is 2^3 - 1 = 7, so utilisation = 7 / 41 = **17.1%**. To fill the pipe a window of 41 frames would be needed, which would need 6-bit sequence numbers (2^6 - 1 = 63 >= 41).
+traps:
+- Plugging an SNR given in decibels directly into Shannon's formula, when it must first be converted by
+  10^(dB/10).
+- Saying a switch has a single collision domain; each port is its own collision domain, and only the broadcast
+  domain is shared.
+- Doing CRC division with ordinary subtraction, when the arithmetic is XOR with no borrows.
+- 'Mixing up the window limits: Go-Back-N is 2^k - 1 with receiver window 1, Selective Repeat is 2^(k-1)
+  on both sides.'
+- Answering with the baud rate when the question asks for bit rate, which also depends on the number of
+  levels.
+- Forgetting that distance d detects d - 1 errors but corrects only floor((d - 1)/2).
+- Using the larger efficiency for pure ALOHA; slotted ALOHA (36.8%) is twice as efficient as pure (18.4%).
+- Appending the wrong number of zeros in CRC; it is the generator length minus one, not its full length.
+- Concluding that a parity bit detects any error; two flipped bits keep the parity unchanged and go unnoticed.
+high_yield:
+- Nyquist and Shannon capacity numbers
+- CRC remainder and Hamming check bits
+- Go-Back-N and Selective Repeat window sizes
+- Collision domain counts for hub and switch
+- Minimum frame size in CSMA/CD
+- Baud vs bit rate
+- Pure vs slotted ALOHA efficiency
+quiz_ids:
+- B-net_phys-001
+- B-net_phys-002
+- B-net_phys-003
+- B-net_phys-004
+- B-net_phys-005
+- B-net_phys-006
+- B-net_phys-008
+- B-net_phys-009
+- B-net_phys-010
+- B-net_phys-011
+- B-net_phys-012
+- B-net_phys-013

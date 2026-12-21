@@ -1,0 +1,359 @@
+[
+  {
+    "id": "A-q_ratio-500",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "easy",
+    "question": "Rs 11570 is shared among Asha, Bilal and Chitra in the ratio 6:2:5. How much does Bilal receive?",
+    "options": [
+      "Rs 1780",
+      "Rs 5340",
+      "Rs 3856.67",
+      "Rs 4450"
+    ],
+    "answer": 0,
+    "explanation": "Sum of parts = 13; one part = 11570/13 = 890. Bilal gets 2 x 890 = 1780.",
+    "high_yield": true,
+    "tags": [
+      "sharing"
+    ],
+    "source_pattern": "dividing an amount in a ratio"
+  },
+  {
+    "id": "A-q_ratio-501",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "easy",
+    "question": "Rs 16800 is shared among Dev, Esha and Farid in the ratio 9:8:4. How much does Farid receive?",
+    "options": [
+      "Rs 6400",
+      "Rs 3200",
+      "Rs 5600",
+      "Rs 11200"
+    ],
+    "answer": 1,
+    "explanation": "Sum of parts = 21; one part = 16800/21 = 800. Farid gets 4 x 800 = 3200.",
+    "high_yield": true,
+    "tags": [
+      "sharing"
+    ],
+    "source_pattern": "dividing an amount in a ratio"
+  },
+  {
+    "id": "A-q_ratio-502",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "easy",
+    "question": "Rs 8800 is shared among Gita, Hari and Indu in the ratio 9:7:4. How much does Hari receive?",
+    "options": [
+      "Rs 3960",
+      "Rs 2933.33",
+      "Rs 3080",
+      "Rs 1760"
+    ],
+    "answer": 2,
+    "explanation": "Sum of parts = 20; one part = 8800/20 = 440. Hari gets 7 x 440 = 3080.",
+    "high_yield": true,
+    "tags": [
+      "sharing"
+    ],
+    "source_pattern": "dividing an amount in a ratio"
+  },
+  {
+    "id": "A-q_ratio-503",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "hard",
+    "question": "Two numbers are in the ratio 3:8. When 5 is added to each, the ratio becomes 26:61. Find the sum of the original numbers.",
+    "options": [
+      "435",
+      "87",
+      "72",
+      "77"
+    ],
+    "answer": 3,
+    "explanation": "Let the numbers be 3k and 8k. (3k + 5) x 61 = (8k + 5) x 26 gives k = 7. Sum = 11 x 7 = 77.",
+    "high_yield": true,
+    "tags": [
+      "ratio-change"
+    ],
+    "source_pattern": "ratio after adding a constant"
+  },
+  {
+    "id": "A-q_ratio-504",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "hard",
+    "question": "Two numbers are in the ratio 3:9. When 5 is added to each, the ratio becomes 16:43. Find the sum of the original numbers.",
+    "options": [
+      "108",
+      "295",
+      "118",
+      "103"
+    ],
+    "answer": 0,
+    "explanation": "Let the numbers be 3k and 9k. (3k + 5) x 43 = (9k + 5) x 16 gives k = 9. Sum = 12 x 9 = 108.",
+    "high_yield": true,
+    "tags": [
+      "ratio-change"
+    ],
+    "source_pattern": "ratio after adding a constant"
+  },
+  {
+    "id": "A-q_ratio-505",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "hard",
+    "question": "Two numbers are in the ratio 7:8. When 5 is added to each, the ratio becomes 8:9. Find the sum of the original numbers.",
+    "options": [
+      "85",
+      "75",
+      "70",
+      "82.5"
+    ],
+    "answer": 1,
+    "explanation": "Let the numbers be 7k and 8k. (7k + 5) x 9 = (8k + 5) x 8 gives k = 5. Sum = 15 x 5 = 75.",
+    "high_yield": true,
+    "tags": [
+      "ratio-change"
+    ],
+    "source_pattern": "ratio after adding a constant"
+  },
+  {
+    "id": "A-q_ratio-506",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "medium",
+    "question": "Nikhil starts a venture with Rs 6000. Omar joins 6 months later with Rs 5000. At the end of the year the profit is Rs 15300. What is Nikhil's share?",
+    "options": [
+      "Rs 4500",
+      "Rs 7650",
+      "Rs 10800",
+      "Rs 8345.45"
+    ],
+    "answer": 2,
+    "explanation": "Capital-time: Nikhil 6000 x 12 = 72000, Omar 5000 x 6 = 30000; ratio 12:5. One part = 15300/17 = 900; Nikhil = 10800. Splitting by capital alone ignores the 6 months.",
+    "high_yield": true,
+    "tags": [
+      "partnership"
+    ],
+    "source_pattern": "partnership with unequal time"
+  },
+  {
+    "id": "A-q_ratio-507",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "medium",
+    "question": "Nikhil starts a venture with Rs 8000. Omar joins 3 months later with Rs 6000. At the end of the year the profit is Rs 22500. What is Nikhil's share?",
+    "options": [
+      "Rs 8100",
+      "Rs 11250",
+      "Rs 12857.14",
+      "Rs 14400"
+    ],
+    "answer": 3,
+    "explanation": "Capital-time: Nikhil 8000 x 12 = 96000, Omar 6000 x 9 = 54000; ratio 16:9. One part = 22500/25 = 900; Nikhil = 14400. Splitting by capital alone ignores the 3 months.",
+    "high_yield": true,
+    "tags": [
+      "partnership"
+    ],
+    "source_pattern": "partnership with unequal time"
+  },
+  {
+    "id": "A-q_ratio-508",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "medium",
+    "question": "Nikhil starts a venture with Rs 6000. Omar joins 3 months later with Rs 2000. At the end of the year the profit is Rs 4000. What is Nikhil's share?",
+    "options": [
+      "Rs 3200",
+      "Rs 800",
+      "Rs 2000",
+      "Rs 3000"
+    ],
+    "answer": 0,
+    "explanation": "Capital-time: Nikhil 6000 x 12 = 72000, Omar 2000 x 9 = 18000; ratio 4:1. One part = 4000/5 = 800; Nikhil = 3200. Splitting by capital alone ignores the 3 months.",
+    "high_yield": true,
+    "tags": [
+      "partnership"
+    ],
+    "source_pattern": "partnership with unequal time"
+  },
+  {
+    "id": "A-q_ratio-509",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "medium",
+    "question": "Rice at Rs 40 per kg is mixed with rice at Rs 46 per kg so that the mixture is worth Rs 41 per kg. In what ratio (cheaper : dearer) are they mixed?",
+    "options": [
+      "1:5",
+      "5:1",
+      "1:6",
+      "6:1"
+    ],
+    "answer": 1,
+    "explanation": "Alligation: cheaper : dearer = (46 - 41) : (41 - 40) = 5:1 = 5:1. The crossed difference is the usual slip.",
+    "high_yield": true,
+    "tags": [
+      "alligation"
+    ],
+    "source_pattern": "alligation of two prices"
+  },
+  {
+    "id": "A-q_ratio-510",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "medium",
+    "question": "Rice at Rs 36 per kg is mixed with rice at Rs 48 per kg so that the mixture is worth Rs 40 per kg. In what ratio (cheaper : dearer) are they mixed?",
+    "options": [
+      "1:2",
+      "4:9",
+      "2:1",
+      "9:4"
+    ],
+    "answer": 2,
+    "explanation": "Alligation: cheaper : dearer = (48 - 40) : (40 - 36) = 8:4 = 2:1. The crossed difference is the usual slip.",
+    "high_yield": true,
+    "tags": [
+      "alligation"
+    ],
+    "source_pattern": "alligation of two prices"
+  },
+  {
+    "id": "A-q_ratio-511",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "medium",
+    "question": "Rice at Rs 35 per kg is mixed with rice at Rs 59 per kg so that the mixture is worth Rs 43 per kg. In what ratio (cheaper : dearer) are they mixed?",
+    "options": [
+      "1:2",
+      "8:17",
+      "17:8",
+      "2:1"
+    ],
+    "answer": 3,
+    "explanation": "Alligation: cheaper : dearer = (59 - 43) : (43 - 35) = 16:8 = 2:1. The crossed difference is the usual slip.",
+    "high_yield": true,
+    "tags": [
+      "alligation"
+    ],
+    "source_pattern": "alligation of two prices"
+  },
+  {
+    "id": "A-q_ratio-512",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "hard",
+    "question": "A tank holds 100 litres of pure milk. 20 litres are drawn off and replaced by water, and the same is done once more. How many litres of milk are in the tank now?",
+    "options": [
+      "64",
+      "60",
+      "49",
+      "84"
+    ],
+    "answer": 0,
+    "explanation": "Milk left = 100 x (1 - 20/100)^2 = 80^2 / 100 = 64. Taking away 20 twice (60) forgets that the second draw also removes water.",
+    "high_yield": false,
+    "tags": [
+      "replacement",
+      "mixture"
+    ]
+  },
+  {
+    "id": "A-q_ratio-513",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "hard",
+    "question": "From a drum of 50 litres of pure juice, 20 litres are removed and topped up with water; the step is repeated one more time. How much juice is still in the drum?",
+    "options": [
+      "10",
+      "18",
+      "7",
+      "38"
+    ],
+    "answer": 1,
+    "explanation": "Milk left = 50 x (1 - 20/50)^2 = 30^2 / 50 = 18. Taking away 20 twice (10) forgets that the second draw also removes water.",
+    "high_yield": false,
+    "tags": [
+      "replacement",
+      "mixture"
+    ]
+  },
+  {
+    "id": "A-q_ratio-514",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "hard",
+    "question": "A vessel contains 25 litres of pure ghee. Twice in a row, 10 litres are taken out and replaced with oil. What quantity of ghee remains?",
+    "options": [
+      "5",
+      "4",
+      "9",
+      "19"
+    ],
+    "answer": 2,
+    "explanation": "Milk left = 25 x (1 - 10/25)^2 = 15^2 / 25 = 9. Taking away 10 twice (5) forgets that the second draw also removes water.",
+    "high_yield": false,
+    "tags": [
+      "replacement",
+      "mixture"
+    ]
+  },
+  {
+    "id": "A-q_ratio-515",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "easy",
+    "question": "If P:Q = 2:6 and Q:R = 5:7, what is P:R?",
+    "options": [
+      "14:30",
+      "7:13",
+      "5:22",
+      "5:21"
+    ],
+    "answer": 3,
+    "explanation": "P:R = (2 x 5) : (6 x 7) = 10:42 = 5:21. Q is the link, so multiply the first terms and the second terms.",
+    "high_yield": false,
+    "tags": [
+      "compound-ratio"
+    ]
+  },
+  {
+    "id": "A-q_ratio-516",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "easy",
+    "question": "If P:Q = 5:2 and Q:R = 8:9, what is P:R?",
+    "options": [
+      "20:9",
+      "45:16",
+      "13:11",
+      "20:10"
+    ],
+    "answer": 0,
+    "explanation": "P:R = (5 x 8) : (2 x 9) = 40:18 = 20:9. Q is the link, so multiply the first terms and the second terms.",
+    "high_yield": false,
+    "tags": [
+      "compound-ratio"
+    ]
+  },
+  {
+    "id": "A-q_ratio-517",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "easy",
+    "question": "If P:Q = 4:5 and Q:R = 7:9, what is P:R?",
+    "options": [
+      "36:35",
+      "28:45",
+      "11:14",
+      "28:46"
+    ],
+    "answer": 1,
+    "explanation": "P:R = (4 x 7) : (5 x 9) = 28:45 = 28:45. Q is the link, so multiply the first terms and the second terms.",
+    "high_yield": false,
+    "tags": [
+      "compound-ratio"
+    ]
+  }
+]

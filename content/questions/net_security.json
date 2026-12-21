@@ -1,0 +1,290 @@
+[
+  {
+    "id": "B-net_security-001",
+    "section": "B",
+    "topic": "net_security",
+    "difficulty": "easy",
+    "question": "Which of the following is a symmetric-key cipher?",
+    "options": [
+      "RSA",
+      "AES",
+      "Diffie-Hellman",
+      "ECC"
+    ],
+    "answer": 1,
+    "explanation": "AES uses the same key for encryption and decryption. RSA and ECC are asymmetric, and Diffie-Hellman is a key-agreement scheme.",
+    "high_yield": true,
+    "tags": [
+      "crypto"
+    ]
+  },
+  {
+    "id": "B-net_security-002",
+    "section": "B",
+    "topic": "net_security",
+    "difficulty": "medium",
+    "question": "To create a digital signature on a message, the sender uses",
+    "options": [
+      "the receiver's public key",
+      "the receiver's private key",
+      "the sender's private key",
+      "the sender's public key"
+    ],
+    "answer": 2,
+    "explanation": "Only the sender holds the private key, so a signature made with it proves origin; anyone can verify using the sender's public key.",
+    "high_yield": true,
+    "tags": [
+      "digital-signature"
+    ]
+  },
+  {
+    "id": "B-net_security-003",
+    "section": "B",
+    "topic": "net_security",
+    "difficulty": "medium",
+    "question": "Alice wants only Bob to read a message using public-key cryptography. She should encrypt with",
+    "options": [
+      "Bob's private key",
+      "Alice's private key",
+      "Alice's public key",
+      "Bob's public key"
+    ],
+    "answer": 3,
+    "explanation": "Only Bob's private key can decrypt data encrypted with his public key. Encrypting with Alice's private key would be a signature, readable by anyone.",
+    "high_yield": false,
+    "tags": [
+      "confidentiality",
+      "asymmetric"
+    ]
+  },
+  {
+    "id": "B-net_security-004",
+    "section": "B",
+    "topic": "net_security",
+    "difficulty": "easy",
+    "question": "What is the output length of SHA-256?",
+    "options": [
+      "256 bits",
+      "128 bits",
+      "160 bits",
+      "512 bits"
+    ],
+    "answer": 0,
+    "explanation": "SHA-256 always produces a 256-bit digest. MD5 gives 128 bits and SHA-1 gives 160 bits.",
+    "high_yield": true,
+    "tags": [
+      "hashing"
+    ]
+  },
+  {
+    "id": "B-net_security-005",
+    "section": "B",
+    "topic": "net_security",
+    "difficulty": "medium",
+    "question": "Which property is required of a cryptographic hash function?",
+    "options": [
+      "It can be reversed with a secret key",
+      "It is a one-way function and finding two inputs with the same digest is infeasible",
+      "Its output size grows with input size",
+      "Equal digests must come from different inputs"
+    ],
+    "answer": 1,
+    "explanation": "Preimage resistance and collision resistance are core requirements. Hash outputs have fixed length and no key reversal.",
+    "high_yield": true,
+    "tags": [
+      "hashing"
+    ]
+  },
+  {
+    "id": "B-net_security-006",
+    "section": "B",
+    "topic": "net_security",
+    "difficulty": "medium",
+    "question": "A packet-filtering firewall decides to allow or drop traffic mainly based on",
+    "options": [
+      "The meaning of the application message",
+      "The sender's password",
+      "IP addresses, protocol and port numbers in the headers",
+      "The digital signature of the payload"
+    ],
+    "answer": 2,
+    "explanation": "Packet filters check header fields at the network and transport layers; inspecting application content is the job of application-layer proxies and deep inspection.",
+    "high_yield": false,
+    "tags": [
+      "firewall"
+    ]
+  },
+  {
+    "id": "B-net_security-007",
+    "section": "B",
+    "topic": "net_security",
+    "difficulty": "medium",
+    "question": "What is a DMZ in firewall design?",
+    "options": [
+      "A backup of the firewall rules",
+      "An encrypted tunnel between two offices",
+      "A list of banned IP addresses",
+      "A separate network segment exposing public servers while shielding the internal LAN"
+    ],
+    "answer": 3,
+    "explanation": "Public-facing servers sit in the demilitarised zone so a compromise does not give direct access to the internal network.",
+    "high_yield": true,
+    "tags": [
+      "firewall"
+    ]
+  },
+  {
+    "id": "B-net_security-008",
+    "section": "B",
+    "topic": "net_security",
+    "difficulty": "medium",
+    "question": "What does a VPN primarily provide?",
+    "options": [
+      "An encrypted tunnel carrying private traffic across a public network",
+      "A faster internet connection",
+      "A replacement for DNS",
+      "Anonymous email delivery"
+    ],
+    "answer": 0,
+    "explanation": "VPNs encapsulate and encrypt packets (for example with IPsec or TLS) so remote users or sites communicate as if on a private network.",
+    "high_yield": true,
+    "tags": [
+      "vpn",
+      "ipsec"
+    ]
+  },
+  {
+    "id": "B-net_security-009",
+    "section": "B",
+    "topic": "net_security",
+    "difficulty": "hard",
+    "question": "In a TLS session, how are asymmetric and symmetric cryptography typically combined?",
+    "options": [
+      "Symmetric cryptography authenticates the server; asymmetric encrypts all data",
+      "Asymmetric cryptography authenticates and sets up a session key; symmetric encryption protects the bulk data",
+      "Only asymmetric encryption protects the data",
+      "Only hashing is used after the handshake"
+    ],
+    "answer": 1,
+    "explanation": "Asymmetric operations are slow, so they are used in the handshake for authentication and key agreement, and a symmetric cipher such as AES encrypts application data.",
+    "high_yield": false,
+    "tags": [
+      "tls"
+    ]
+  },
+  {
+    "id": "B-net_security-010",
+    "section": "B",
+    "topic": "net_security",
+    "difficulty": "medium",
+    "question": "A SYN flood attack is best described as",
+    "options": [
+      "Intercepting and altering traffic between two hosts",
+      "Guessing passwords from a dictionary",
+      "Sending many SYNs without finishing the handshake to exhaust the server's half-open connection table",
+      "Injecting SQL into a web form"
+    ],
+    "answer": 2,
+    "explanation": "A SYN flood is a denial-of-service attack that fills the backlog of half-open connections. Interception is man-in-the-middle.",
+    "high_yield": true,
+    "tags": [
+      "attacks",
+      "dos"
+    ]
+  },
+  {
+    "id": "B-net_security-011",
+    "section": "B",
+    "topic": "net_security",
+    "difficulty": "easy",
+    "question": "Which attack tricks users into revealing credentials through fake emails or websites?",
+    "options": [
+      "Sniffing",
+      "Buffer overflow",
+      "Port scanning",
+      "Phishing"
+    ],
+    "answer": 3,
+    "explanation": "Phishing is social engineering using lookalike messages or sites. Sniffing passively captures traffic and port scanning probes open ports.",
+    "high_yield": true,
+    "tags": [
+      "attacks"
+    ]
+  },
+  {
+    "id": "B-net_security-012",
+    "section": "B",
+    "topic": "net_security",
+    "difficulty": "medium",
+    "question": "What is the key size of DES, and what is the block size of AES?",
+    "options": [
+      "56 bits and 128 bits",
+      "64 bits and 56 bits",
+      "128 bits and 56 bits",
+      "56 bits and 256 bits"
+    ],
+    "answer": 0,
+    "explanation": "DES has a 56-bit effective key (64 with parity). AES always uses 128-bit blocks, with key sizes 128, 192 or 256 bits.",
+    "high_yield": false,
+    "tags": [
+      "crypto"
+    ]
+  },
+  {
+    "id": "B-net_security-013",
+    "section": "B",
+    "topic": "net_security",
+    "difficulty": "hard",
+    "question": "Which IPsec protocol provides confidentiality, and which provides only authentication and integrity?",
+    "options": [
+      "AH provides confidentiality; ESP gives authentication only",
+      "ESP provides confidentiality; AH gives authentication and integrity only",
+      "Both provide only integrity",
+      "IKE encrypts the data; ESP exchanges keys"
+    ],
+    "answer": 1,
+    "explanation": "Encapsulating Security Payload can encrypt the payload, while Authentication Header does not encrypt. IKE is the key-exchange protocol.",
+    "high_yield": false,
+    "tags": [
+      "ipsec"
+    ]
+  },
+  {
+    "id": "B-net_security-014",
+    "section": "B",
+    "topic": "net_security",
+    "difficulty": "medium",
+    "question": "What is the purpose of the Diffie-Hellman algorithm?",
+    "options": [
+      "Encrypting large files",
+      "Producing digital signatures only",
+      "Letting two parties agree on a shared secret over an insecure channel",
+      "Hashing passwords"
+    ],
+    "answer": 2,
+    "explanation": "Diffie-Hellman is key agreement: both sides derive the same secret without sending it. It does not encrypt data itself.",
+    "high_yield": false,
+    "tags": [
+      "crypto"
+    ]
+  },
+  {
+    "id": "B-net_security-015",
+    "section": "B",
+    "topic": "net_security",
+    "difficulty": "easy",
+    "question": "In the CIA triad, which property is mainly verified by hashes and message authentication codes?",
+    "options": [
+      "Confidentiality",
+      "Availability",
+      "Authentication of the sender only",
+      "Integrity"
+    ],
+    "answer": 3,
+    "explanation": "Hashes and MACs reveal whether data was altered, which is integrity. Confidentiality is provided by encryption.",
+    "high_yield": false,
+    "tags": [
+      "cia"
+    ]
+  }
+]

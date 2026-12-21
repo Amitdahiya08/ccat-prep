@@ -1,0 +1,126 @@
+id: eng_cloze
+title: "Cloze Test & Fill in the Blanks"
+section: A
+group: English
+summary: A reading chapter on completing sentences and short passages - how to decide what kind of word a blank needs, how fixed prepositions and paired conjunctions work, and how connectors and contrast signals reveal the missing word. It shows a repeatable routine you can apply to any blank in under 40 seconds.
+est_minutes: 56
+concepts:
+  - heading: What a fill-in-the-blank question really tests
+    body_md: |
+      A blank in a sentence looks like a vocabulary question, but it is mostly a test of whether you can read a sentence the way its writer built it. The blank sits inside a structure: it must be a particular kind of word (a noun, a verb in a certain form, a preposition, a connector), and it must carry a particular meaning that fits the logic of the whole sentence. Candidates who treat the item as a guessing game of "which word sounds nice" lose marks; candidates who treat it as a small puzzle with two constraints, grammar and meaning, win them.
+
+      Two formats are common. In the **sentence blank**, a single sentence is given, often testing a fixed preposition, a tense, a paired conjunction or an agreement rule (*She is very fond ____ classical music*). In the **passage blank**, a short passage or a sentence with a rich context tests meaning, tone and the logical connector between two ideas (*The river was so ____ that even strong swimmers dared not cross it*). The first leans on grammar knowledge, the second on reading ability, but the same routine serves both.
+
+      After reading this chapter you should be able to say what kind of word a blank needs before you look at the options, recognise the paired structures that always travel together, use contrast and result signals to find the right direction of a sentence, and work out when two options are both grammatical so that meaning must decide.
+  - heading: The four-step routine
+    body_md: |
+      The routine has four steps and takes less than a minute once practised. **Step one: read the whole sentence**, including what comes after the blank. Many candidates stop at the blank and miss the clause that gives the answer away; in *the view was so breathtaking ____ we stopped to take photographs*, only the words after the blank show that a result is being introduced.
+
+      **Step two: name the part of speech** the blank needs. Is it a noun, an adjective, a verb, an adverb, a preposition, or a connector? The surrounding words usually decide. After *an* or *a*, a noun or adjective is expected; after *to*, a base verb or a noun; after *so*, an adjective followed by *that*. If the options contain several parts of speech, this step alone may leave only one standing.
+
+      **Step three: find the direction.** Does the second part of the sentence continue the first, or contradict it? Signals for continuation are *and, moreover, besides, therefore, so, because, as a result*. Signals for contrast are *but, yet, however, although, though, despite, nevertheless, whereas*. In a sentence with a contrast signal, the blank usually takes the *opposite* tone of the clause on the other side. *Ravi was not rich, but he was ____*: the word *but* announces a contrast with *not rich*, which points to a positive quality such as *generous*.
+
+      **Step four: test.** Put each surviving option into the sentence and read it as a whole. The right option sounds natural, is grammatical and preserves the logic. If two options pass, decide which one a careful writer would use, which brings us to collocations in the next section.
+  - heading: Fixed prepositions
+    body_md: |
+      A **collocation** is a pair of words that habitually appear together. Many adjectives and verbs take one specific preposition, and the examiner tests whether you know it. There is almost no rule here, so the best approach is to learn them in pairs and to trust your ear after you have read enough English. A preposition that sounds odd to you is usually wrong.
+
+      The pairs that matter most for the exam are these. You are **fond of** music, you **prefer** tea **to** coffee (never *than*), and a person can be **senior to** or **junior to** another (also not *than*). You **insist on** doing something, you **refrain from** doing something, and you **look forward to** a meeting, where *to* is a preposition and so is followed by an -ing form: *I look forward to meeting you*, not *to meet*. A person is **caught in the act**, **angry with** a person but **angry at** a thing, **accused of** a crime, **good at** a subject, **afraid of** a danger.
+
+      A special point is the pair *since* and *for*. **Since** takes a point in time (*since 2019, since Monday*), whereas **for** takes a length of time (*for twenty years, for two hours*). Both are used with perfect tenses, which is why a typical item reads *He has been working in this company ____ 2005* with the answer *since*. A related contrast is between *because* and *because of*. **Because** introduces a clause that has its own subject and verb (*because it rained heavily*), whereas **because of** introduces a noun phrase (*because of the heavy rain*), so *____ the heavy rain, the match was cancelled* needs *because of*.
+  - heading: Paired structures
+    body_md: |
+      Some words come as a team, and when you see the first half of the team, the second half is fixed. The most reported are these.
+
+      **Hardly ... when** and **scarcely ... when** show that one event followed another immediately. **No sooner ... than** does the same. Notice that *hardly* and *scarcely* go with *when* while *no sooner* goes with *than*, and the first clause is in the past perfect with the auxiliary before the subject: *Hardly had he reached the station when the train left*; *No sooner had she opened the door than the alarm rang.* The inversion (had he, had she) is because a negative-sounding word opens the sentence. A variant uses the simple past: *No sooner did she open the door than the alarm rang.*
+
+      **Neither ... nor** and **either ... or** join two items, and the verb agrees with the **nearer** subject: *Neither the teacher nor the students were present*, since *students* is closest and plural. **Not only ... but also** follows the same rule. **So ... that** shows a result (*so breathtaking that we stopped*), and **too ... to** shows excess (*too tired to walk*). **The more ..., the better** pairs two comparatives (*the more you practise, the better you become*). **Unless** already contains a negative idea, so you must not add a second one: *Unless you work hard, you will not pass* means *If you do not work hard, you will not pass*, and the verb after *unless* is *work*, not *do not work*.
+
+      If you memorise these combinations as units, you will answer them almost without thinking, and the rest of your time can be spent on the harder passage items.
+  - heading: Conditionals, time clauses and the subjunctive
+    body_md: |
+      Some blanks test the **form of the verb** that a structure demands. In a clause beginning with *if, unless, when, as soon as, before, after*, we use the **present simple** even though the meaning is about the future: *I will call you as soon as I reach home*, not *as soon as I will reach*. For an unreal present situation the **if-clause takes the past form** and the main clause takes *would*, and for the verb *be*, *were* is used with every subject: *If I were you, I would accept the offer immediately.* Using *was* here is common in speech but is not the form the exam expects.
+
+      The **subjunctive** is the bare form of a verb, used after verbs of suggestion, demand and advice, for example *suggest, insist, recommend, demand, propose*, when followed by *that*: *The manager suggested that he see a doctor.* The verb *see* has no *-s* even though *he* is singular, and there is no *should* needed (though *should see* is also correct, it is rarely the offered option). These items always put the form that sounds slightly odd to everyday ears, *sees*, among the wrong options.
+
+      When a blank appears inside a conditional, ask which type it is. If the main clause contains *would* the if-clause must be past; if it contains *would have* the if-clause must be past perfect; if it contains *will* the if-clause must be present. The tense of the two clauses must match as a pair.
+  - heading: Articles and small agreement points
+    body_md: |
+      A fill-in item sometimes tests a small word that is easy to overlook. The **articles** *a, an, the* are chosen by sound, not spelling. *An honest man* takes *an* because the *h* is silent and the word starts with a vowel sound, whereas *a university* takes *a* because the first sound is *yu*. **The** is used for something specific or unique and with musical instruments: *She plays the violin beautifully.* Languages, meals and most countries take no article.
+
+      Agreement points that appear as blanks include these. **Each**, **every**, **either**, **neither** and **many a** take a singular verb: *Each of the players was given a medal*; *Many a student has failed this test.* The word **news** is singular despite its *-s*: *The news about the merger is surprising.* **Much** is used before comparatives (*much better*), never *very*, so *The weather is ____ better today than it was yesterday* takes *much*.
+
+      None of these needs elaborate theory. What helps is a habit: before you look at the options, glance at the subject of the verb and the structure of the clause and say to yourself, "singular or plural?" and "which tense does this structure need?"
+  - heading: Passage blanks - reading for logic
+    body_md: |
+      In a passage-style blank the choice is made by meaning and tone. A good approach is to treat the sentence as an argument with a claim and a support. In *Scientists were sceptical of the claim because the evidence was ____*, the word *sceptical* tells you the scientists doubted the claim, and the word *because* tells you the evidence was the reason. So the missing word must describe evidence in a way that justifies doubt: *flimsy* (weak). A word like *convincing* would contradict the sentence. In *Her speech was ____; every point followed logically from the last, and no listener was left confused*, the second half explains the first, and defines it: *coherent*.
+
+      Look for three kinds of clue. The first is a **definition** in the same sentence (the speech example above). The second is a **contrast** (*Although the plot of the film was feeble, the acting made it worth watching*: *although* tells you the plot was weak because the rest is positive). The third is a **result or consequence** (*He spoke so softly that the back rows could not hear*, where *so ... that* tells you the quality that caused the result). Once you see the clue, the blank nearly fills itself, and you only have to choose the option whose meaning fits, checking the grammar last.
+
+      A word-level hint also helps: when options are all adjectives, test them for **tone**. In *The mayor's promise turned out to be ____*, the phrase *turned out to be* hints at disappointment, so *hollow* is right and *firm* is wrong.
+  - heading: Connectors between sentences
+    body_md: |
+      Connector blanks occur at the start of a sentence or after a semicolon. The question is simply: what is the logical relation between the first idea and the second? If the second is a **result** of the first, use *therefore, consequently, hence, as a result*. In *Pollution levels have risen sharply; ____, the city has introduced new rules*, a result is required, so *therefore*. If the second **contrasts** with the first, use *however, nevertheless, yet, still*. In *He worked very hard; ____, he failed to qualify*, hard work would lead you to expect success, and the sentence says the opposite, so *nevertheless*. If the second **adds** to the first, use *moreover, besides, furthermore, in addition*. If it shows a **final stage** use *eventually, finally*: *She worked tirelessly for years; eventually she won the award*.
+
+      A neat memory picture is a road sign. A result connector is an arrow that points forward along the same road; a contrast connector is a sign that says "turn back"; an addition connector is a sign that says "keep going, there is more". Always decide which sign you need before you look at the options.
+
+      A particularly useful word is **undeterred**, as in *The experiment failed. ____, the team repeated it with improved equipment*; it means not discouraged by the setback and works as a one-word contrast signal.
+  - heading: Typical traps in this question type
+    body_md: |
+      The most reported trap is the **paired-word mistake**: using *than* with *hardly* or *when* with *no sooner*. The second is **nearest-subject agreement** done wrongly: in *neither ... nor* the verb agrees with the nearer subject, but in *as well as* or *along with* it agrees with the first subject, and candidates mix the two rules up. The third trap is the **grammatically correct but meaningless** option: a word that is the right part of speech and the right tense but that contradicts the tone of the sentence. This is why step four (reading the full sentence with each option inserted) matters. The fourth is the **preposition of time**: *for* with a point in time and *since* with a length of time.
+
+      One last, honest piece of advice. The exam gives you about a minute per question. If a passage blank leaves you torn between two options after the four steps, make the best choice from the reading of tone and move on. A third and fourth look rarely improve the result.
+  - heading: If you remember only five things
+    body_md: |
+      First, read the whole sentence, then name the part of speech of the blank before you look at the options. Second, look for the direction of the sentence: a contrast word means the blank is opposite in tone to the other half, a result word means it continues it. Third, learn the pairs as units: hardly ... when, no sooner ... than, neither ... nor (nearer subject), so ... that, too ... to, the more ... the better, prefer ... to, senior to, fond of, insist on, refrain from, look forward to + -ing. Fourth, remember *since* for a point in time, *for* for a length, and the present simple after *if, unless, when, as soon as*. Fifth, insert every surviving option and read the finished sentence, because a grammatically correct word can still be wrong in meaning.
+formulas: []
+shortcuts:
+  - Look for a contrast signal (but, although, yet, despite) and make the blank opposite in tone to the other half of the sentence.
+  - For a connector, decide first whether the second idea is a result, a contrast or an addition, and only then look at the options.
+  - For prepositions, use collocations rather than rules; a wrong preposition sounds odd to the ear.
+  - Hardly and scarcely take when; no sooner takes than. This one fact settles several items every year.
+  - Unless already means "if not", so the verb after it must be positive.
+  - If you cannot decide, remove options that are grammatically wrong first, then judge the survivors by meaning and tone.
+worked_examples:
+  - problem: "Hardly had he reached the station ____ the train left. (than / when / then / that)"
+    solution_md: |
+      **Step 1, structure:** the sentence opens with *Hardly had he*, which is the inverted past perfect that follows a negative-sounding adverb.
+
+      **Step 2, pair:** *hardly* is paired with **when**. *No sooner* would pair with *than*, which is the planted wrong option. The sentence reads *Hardly had he reached the station when the train left.*
+  - problem: "Neither the teacher nor the students ____ present. (was / were / is / has been)"
+    solution_md: |
+      **Step 1, rule:** with *neither ... nor* the verb agrees with the nearer subject.
+
+      **Step 2, nearer subject:** the noun closest to the verb is *students*, which is plural. The past tense of the sentence's context gives **were**. If the order were reversed (*Neither the students nor the teacher*), the answer would change to *was*.
+  - problem: "The river was so ____ that even strong swimmers dared not cross it. (tranquil / turbulent / shallow / narrow)"
+    solution_md: |
+      **Step 1, structure:** *so ... that* introduces a result, and the result is that strong swimmers would not cross.
+
+      **Step 2, meaning:** only rough, violent water would frighten strong swimmers, so the word is **turbulent**. *Tranquil* means calm and contradicts the result. *Shallow* and *narrow* would make crossing easier, not harder.
+  - problem: "He worked very hard; ____, he failed to qualify. (therefore / nevertheless / moreover / similarly)"
+    solution_md: |
+      **Step 1, relationship:** hard work suggests success, but the second clause reports failure, which is the opposite of what we expect. This is a contrast.
+
+      **Step 2, connector:** *therefore* shows result, *moreover* shows addition and *similarly* shows likeness. Only **nevertheless** shows an unexpected contrast.
+  - problem: "If I ____ you, I would accept the offer immediately. (am / was / were / will be)"
+    solution_md: |
+      **Step 1, type:** the main clause has *would accept*, which marks an unreal present (type 2).
+
+      **Step 2, form:** the if-clause then takes the past form, and *be* takes **were** for every person. So *If I were you, I would accept...* is correct.
+traps:
+  - Using than with hardly or when with no sooner, instead of remembering that hardly and scarcely take when while no sooner takes than.
+  - Agreeing the verb with the nearer subject in as well as sentences, when in fact it agrees with the first subject, and agreeing with the first subject in neither ... nor when it must agree with the nearer.
+  - Choosing a grammatically correct word that does not fit the meaning or tone, because the option was only checked for grammar and not read in the full sentence.
+  - Using for with a point in time or since with a length of time, which mixes up the two time words that both go with perfect tenses.
+  - Writing a gerund or a base verb wrongly after look forward to, when to there is a preposition and the next verb must take the -ing form.
+  - Adding a second negative after unless, so that unless you do not work hard is chosen where unless you work hard is needed.
+  - Choosing sees instead of see after suggest that, insist that and similar verbs, because everyday English hides the bare subjunctive form.
+  - Choosing an option from the first half of the sentence alone, without noticing that the clause after the blank changes the direction.
+high_yield:
+  - "Hardly / scarcely ... when and no sooner ... than."
+  - "Neither ... nor and each / many a subject-verb agreement."
+  - "Prefer to, senior to, insist on, refrain from, fond of, look forward to + -ing."
+  - "If I were / suggest that he see (the subjunctive and type 2 conditionals)."
+  - "Since versus for; because versus because of; so ... that and too ... to; the more ... the better."
+  - "Cause-or-contrast connector blanks in short passages (therefore, nevertheless, consequently, undeterred)."
+quiz_ids: [A-eng_cloze-002, A-eng_cloze-004, A-eng_cloze-005, A-eng_cloze-006, A-eng_cloze-008, A-eng_cloze-009, A-eng_cloze-017, A-eng_cloze-021, A-eng_cloze-026, A-eng_cloze-030, A-eng_cloze-033]

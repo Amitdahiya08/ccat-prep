@@ -1,0 +1,158 @@
+id: net_security
+title: Network Security
+section: B
+group: Networking
+summary: A readable chapter that explains who holds which key in symmetric and public-key cryptography,
+  works toy RSA and Diffie-Hellman by hand, and then shows how hashes, TLS, IPsec, VPNs and firewalls
+  assemble these tools and how the standard attacks are named.
+est_minutes: 30
+concepts:
+- heading: Why this chapter matters and how C-CAT tests it
+  body_md: |
+    Network security questions in C-CAT-style papers are short and conceptual, and they reward a candidate who has a clean mental model of who holds which key. A typical paper might ask which of four ciphers is symmetric, with which key a sender creates a digital signature, how many bits SHA-256 produces, what a DMZ is, or which IPsec protocol provides confidentiality. Occasionally there is a small calculation: a toy RSA encryption with tiny primes, or the number of keys needed by a group of users.
+
+    The topic looks like a list of unrelated acronyms, but it is really built from three ideas and a toolbox. The ideas are *confidentiality* (only the intended reader can read), *integrity* (the message has not been altered) and *authentication* (we know who sent it). Together with availability, these form the CIA triad. The toolbox contains symmetric encryption, asymmetric encryption, hashing, and the protocols (TLS, IPsec, VPNs) and devices (firewalls) that assemble them. Once you know which tool provides which of the three properties, most questions answer themselves.
+
+    After this chapter you should be able to say, for any scenario, which key is used to encrypt and which to decrypt; carry out toy RSA and Diffie-Hellman arithmetic by hand; know the sizes of the common keys and hashes; and describe what TLS, IPsec, a firewall and a VPN each do.
+- heading: 'Symmetric encryption: one shared key'
+  body_md: |
+    The oldest idea in cryptography is that sender and receiver share a secret. The sender uses the secret to scramble the message, the **plaintext**, into unreadable **ciphertext**, and the receiver uses the same secret to unscramble it. This is **symmetric-key** (or secret-key) cryptography. A toy example makes the principle plain: the Caesar cipher replaces each letter by the letter three places further along the alphabet. The word NETWORK becomes QHWZRUN, and the key is the number 3. Anyone who knows the key reverses the process by shifting back; anyone who does not must try all 25 possible shifts. Real ciphers are vastly more complicated, but the structure is identical.
+
+    The ciphers to know are **DES** (key of 56 bits working on 64-bit blocks, now too small to be safe, since all 2^56 keys can be tried by dedicated hardware), **3DES** (DES applied three times, a stopgap) and **AES** (the current standard, a block size of 128 bits with keys of 128, 192 or 256 bits). A **block cipher** encrypts fixed-size blocks; a **stream cipher** such as RC4 encrypts a bit or byte at a time. Symmetric ciphers are fast, which is why they carry the bulk of real traffic.
+
+    Their weakness is the **key distribution problem**: how do two people who have never met agree on the secret without an eavesdropper hearing it? There is also a scaling problem. If every pair among n users needs its own secret, the number of keys is n(n - 1)/2, one for each pair. For 10 users that is 45, for 50 users 1,225, and for 100 users 4,950. The number grows with the square of the number of users, which is unmanageable for a large organisation.
+- heading: Asymmetric encryption and the two usage rules
+  body_md: |
+    The great invention of the 1970s was to split the key in two. In **public-key** (asymmetric) cryptography each person has a *key pair*: a **public key**, which is published openly, and a **private key**, which is never shared. What one key locks, only the other can unlock. This solves distribution at a stroke: to send me a secret, you need only my public key, which I can print on a billboard. And it solves scaling: n users need only n key pairs, 2n keys in all, rather than n(n - 1)/2 shared secrets. The price is speed; asymmetric algorithms such as **RSA** and **ECC** (elliptic-curve cryptography) are far slower than symmetric ones, so they are used to protect small things, such as session keys and signatures, not bulk data.
+
+    Everything in this topic turns on two rules, and it is worth saying each as a sentence you can recite. **For confidentiality, the sender encrypts with the receiver's public key**, so that only the receiver, holding the matching private key, can read it. **For a digital signature, the sender signs with the sender's private key**, and anyone can verify with the sender's public key, which proves the message came from the owner of that key. The picture to keep: encryption goes *to* someone using their public key; a signature comes *from* someone using their private key. The common wrong answers swap these, for example "Alice encrypts with her own private key to keep the message secret", which in fact lets anybody with her public key read it.
+
+    **Diffie-Hellman** needs a separate mention because it is not an encryption algorithm. It lets two parties who have never met create a shared secret by exchanging only public values over an open channel. It is used to set up a symmetric session key, and its security rests on the difficulty of the discrete logarithm.
+- heading: RSA and Diffie-Hellman by hand
+  body_md: |
+    Toy RSA is a favourite small calculation, and it has a fixed recipe. Choose two primes p and q. Compute **n = p x q**, and the totient **phi = (p - 1)(q - 1)**. Choose a public exponent **e** that shares no factor with phi. Find the private exponent **d** such that **e x d = 1 (mod phi)**. The public key is (e, n) and the private key is (d, n). Encrypt a number m < n as **c = m^e mod n**, and decrypt as **m = c^d mod n**.
+
+    Take p = 3 and q = 11. Then n = 33 and phi = 2 x 10 = 20. Choose e = 7, which has no common factor with 20. We need 7d to leave remainder 1 on division by 20: d = 3 works since 21 = 20 + 1. To encrypt m = 4: 4^7 = 16384, and 16384 mod 33 = 16, so c = 16. To decrypt: 16^3 = 4096 and 4096 mod 33 = 4, which recovers the message. Whenever you do this by hand, check e x d mod phi = 1 first; if that fails, nothing else will work. A second example: p = 5, q = 11, e = 3 gives n = 55, phi = 40 and d = 27 (since 3 x 27 = 81 = 2 x 40 + 1). Encrypting m = 9 gives 9^3 = 729 = 14 mod 55, and 14^27 mod 55 returns 9.
+
+    The same arithmetic produces a signature if the roles are exchanged. With the first key pair, signing m = 4 uses the private exponent: s = 4^3 mod 33 = 31. Anyone checks it with the public exponent: 31^7 mod 33 = 4, which matches the message.
+
+    **Diffie-Hellman** has an even shorter recipe. The two parties publicly agree on a prime p and a base g. Alice picks a secret a and publishes A = g^a mod p. Bob picks a secret b and publishes B = g^b mod p. Alice computes B^a mod p, Bob computes A^b mod p, and both equal g^(ab) mod p. With p = 23, g = 5, a = 6, b = 15 we get A = 5^6 mod 23 = 8 and B = 5^15 mod 23 = 19, and the shared secret is 19^6 mod 23 = 8^15 mod 23 = 2. An eavesdropper sees p, g, 8 and 19 but cannot easily recover a or b.
+- heading: Hashing, message authentication and certificates
+  body_md: |
+    A **cryptographic hash function** takes a message of any length and produces a fixed-size **digest**. Think of it as a fingerprint of the data. The properties that matter are: it is one-way (given the digest, you cannot recover the message), it is deterministic, a tiny change to the message changes the digest completely, and it is **collision-resistant**: finding two different messages with the same digest is computationally infeasible. The digest sizes to know are **MD5: 128 bits, SHA-1: 160 bits, SHA-256: 256 bits**. MD5 and SHA-1 have been broken for collision resistance and should not be used for security today, though they appear in old questions.
+
+    Hashes are used in three ways. They provide *integrity*: send the digest along with the file, and the receiver recomputes it. They provide *password storage*: a site stores the digest of your password rather than the password itself. And they make signatures practical. Public-key operations are slow, so to sign a long document the sender hashes it to a short digest and signs the digest with the private key; the receiver recomputes the hash of what arrived and compares it with the digest recovered with the sender's public key. A match proves both integrity (the document is unaltered) and authenticity (only the key-holder could have signed it), and the signature also provides non-repudiation, because the signer cannot later deny it.
+
+    A message authentication code (MAC), for example HMAC, mixes a shared secret key into the hash, so that only someone with the key could have produced it. But how do you know that a public key really belongs to the person you think? A **digital certificate** binds an identity to a public key and is itself signed by a **certificate authority (CA)** that you trust. The browser's padlock means that the server presented a certificate chaining back to a CA that the browser trusts.
+- heading: 'Secure protocols: TLS, IPsec and VPNs'
+  body_md: |
+    These protocols are where the tools are combined. **TLS** (the successor to SSL) protects connections such as HTTPS, and its design shows the standard pattern of *hybrid encryption*. During the handshake, the client receives the server's certificate, which authenticates the server using public-key cryptography, and the two sides use asymmetric operations (RSA or Diffie-Hellman) to agree a fresh **session key**. After that, all data is protected with fast symmetric encryption using the session key, with a MAC to guarantee integrity. The sentence an examiner wants is: *asymmetric cryptography authenticates and sets up a session key; symmetric cryptography then encrypts the data.* Asymmetric for the introduction, symmetric for the conversation.
+
+    **IPsec** operates at the network layer and protects IP packets themselves. It has two protocols, and the distinction is a standard question. **ESP (Encapsulating Security Payload)** provides confidentiality (it encrypts the payload) and can provide authentication too. **AH (Authentication Header)** provides authentication and integrity only; it does *not* encrypt. IPsec also has two modes. In **transport mode** only the payload is protected and the original IP header is kept, which suits host-to-host communication. In **tunnel mode** the entire original packet is encrypted and wrapped in a new IP header, which is the mode used between gateways.
+
+    A **VPN (virtual private network)** uses exactly such tunnels to carry private traffic across a public network such as the Internet, so that two offices or a traveller and the head office behave as if they were on one private network. Typically it is built with IPsec or TLS: the data is encrypted, the endpoints are authenticated, and an observer on the way sees only encrypted packets going between two gateways.
+- heading: Firewalls and the common attacks
+  body_md: |
+    A **firewall** sits between a trusted network and an untrusted one and decides which traffic may pass. There are three classic kinds. A **packet-filtering** firewall examines each packet in isolation and decides using header fields only: source and destination IP addresses, protocol and port numbers. It is fast but cannot see context. A **stateful** firewall remembers the connections it has seen, so it can allow a reply only if it matches an outgoing request. An **application-level gateway (proxy)** firewall understands the application protocol, such as HTTP or FTP, and can inspect the content; it is the most thorough and the slowest. Many organisations also build a **DMZ (demilitarised zone)**: a separate segment between the Internet and the internal network that holds the public-facing servers (web, mail). If a server in the DMZ is compromised, the attacker still faces a second firewall before reaching internal machines.
+
+    The attacks have standard names and each is best remembered by the property of the CIA triad that it attacks. **Sniffing** is eavesdropping on traffic (confidentiality). **Spoofing** is forging a source address or identity. **Phishing** tricks users, with fake emails or sites, into giving away credentials. A **man-in-the-middle** attack puts the attacker between two parties, relaying and possibly altering their messages (confidentiality and integrity). A **replay** attack records a valid message and sends it again later. **SQL injection** passes crafted input that changes a database query. A **denial-of-service (DoS)** attack, and its distributed form **DDoS**, floods a target to exhaust its resources and makes it unavailable (availability). A **SYN flood** is a DoS attack that sends many connection requests (SYNs) and never completes the handshake, so the server's table of half-open connections fills. A DoS attack is about availability; do not confuse it with a man-in-the-middle attack.
+- heading: Exam patterns and how to attack them
+  body_md: |
+    **Which key?** Draw two stick figures and ask what the goal is. If the goal is that only Bob can read it, use Bob's public key to encrypt (and Bob's private key to decrypt). If the goal is that everyone can check it came from Alice, Alice signs with her private key. Any option that has a sender encrypting with their own *public* key to prove identity, or with their own *private* key for secrecy, can be rejected.
+
+    **Sizes.** DES 56-bit key, 64-bit block; AES 128-bit block with 128/192/256-bit keys; MD5 128, SHA-1 160, SHA-256 256 bits. These are pure recall.
+
+    **Counting keys.** Symmetric: n(n - 1)/2. Asymmetric: n pairs, or 2n keys. For 50 users these are 1,225 and 100.
+
+    **Toy RSA.** Write n, phi, check e x d mod phi = 1, then compute powers modulo n by repeated squaring or by reducing at each step. Do not compute 16384 mod 33 by long division when you can reduce 4^2 = 16, 4^4 = 256 mod 33 = 25, and so on.
+
+    **Protocol questions.** TLS: asymmetric first, symmetric after. IPsec: ESP encrypts, AH does not. Firewall questions hinge on what is inspected: headers only means packet filter; connection state means stateful; the content means proxy.
+
+    **If you remember only five things:** (1) symmetric ciphers use one shared key, are fast, and suffer from key distribution; (2) with public-key cryptography, confidentiality uses the receiver's public key and signatures use the sender's private key; (3) hash digests are 128, 160 and 256 bits for MD5, SHA-1 and SHA-256, and hashes give integrity; (4) TLS uses asymmetric cryptography to authenticate and agree a key, then symmetric encryption for data, and IPsec's ESP encrypts while AH only authenticates; (5) DoS attacks availability, man-in-the-middle attacks confidentiality and integrity, and a DMZ hosts public servers behind a firewall.
+formulas:
+- name: RSA
+  formula: c = m^e mod n; m = c^d mod n
+  note: n = pq, phi = (p-1)(q-1), e x d = 1 mod phi.
+- name: Symmetric keys for n users
+  formula: n(n-1)/2
+  note: One secret per pair.
+- name: Asymmetric keys for n users
+  formula: 2n (n key pairs)
+  note: One public and one private key each.
+- name: Diffie-Hellman
+  formula: K = g^(ab) mod p
+  note: Each side raises the other's public value to its own secret.
+- name: Digest sizes
+  formula: MD5 128, SHA-1 160, SHA-256 256 bits
+  note: Fixed regardless of the message length.
+- name: Caesar cipher
+  formula: C = (P + k) mod 26
+  note: Decrypt with P = (C - k) mod 26.
+shortcuts:
+- Encrypt for secrecy with the receiver's public key; sign for authenticity with your own private key.
+- 'Digest sizes: MD5 128, SHA-1 160, SHA-256 256; DES key 56, AES block 128.'
+- For RSA, check e x d mod phi = 1 before using the numbers, and reduce mod n at every multiplication.
+- 'Hybrid pattern: asymmetric to authenticate and agree the key, symmetric to carry the data.'
+- 'Attack to property: sniffing is confidentiality, tampering is integrity, DoS is availability.'
+worked_examples:
+- problem: |
+    In RSA, p = 3, q = 11 and e = 7. Find n, phi and d, and encrypt then decrypt m = 4.
+  solution_md: |
+    n = 3 x 11 = 33 and phi = (3 - 1)(11 - 1) = 2 x 10 = 20. We need d with 7d = 1 mod 20. Trying d = 3 gives 21 = 1 + 20, so **d = 3**. Encrypt: c = 4^7 mod 33. Compute 4^2 = 16, 4^4 = 256 mod 33 = 25, 4^7 = 4^4 x 4^2 x 4 = 25 x 16 x 4 = 1600 mod 33 = 16, so **c = 16** (and 4^7 = 16384 = 33 x 496 + 16 confirms it). Decrypt: 16^3 = 4096, and 4096 = 33 x 124 + 4, so m = **4**.
+- problem: |
+    Use RSA with p = 5, q = 11, e = 3 to encrypt m = 9, and give the private exponent.
+  solution_md: |
+    n = 55, phi = 4 x 10 = 40. We need 3d = 1 mod 40: d = 27 since 81 = 2 x 40 + 1. Encrypt: 9^3 = 729 = 13 x 55 + 14, so **c = 14**. To check, 14^27 mod 55 is 9 (computed with a program), so decryption returns the message.
+- problem: |
+    Alice and Bob use Diffie-Hellman with p = 23 and g = 5. Alice chooses a = 6 and Bob chooses b = 15. Find the public values and the shared secret.
+  solution_md: |
+    Alice publishes A = 5^6 mod 23. 5^2 = 25 = 2, 5^4 = 4, 5^6 = 5^4 x 5^2 = 8, so **A = 8**. Bob publishes B = 5^15 mod 23 = **19**. Alice computes B^a = 19^6 mod 23 = 2 and Bob computes A^b = 8^15 mod 23 = 2. The shared secret is **2**. Neither a nor b was ever transmitted.
+- problem: |
+    A company has 50 employees who all need to talk privately to each other. How many keys are required with symmetric encryption, and with public-key encryption?
+  solution_md: |
+    Symmetric: one shared key per pair, 50 x 49 / 2 = **1,225** keys. Public key: each person has one pair, so 50 pairs, i.e. **100** keys individually, of which only 50 are secret. The growth is quadratic versus linear, which is the main reason public-key systems are used for large groups.
+- problem: |
+    Apply a Caesar cipher with shift 3 to NETWORK, and explain how a brute-force attacker would break such a cipher.
+  solution_md: |
+    Shifting each letter three places forward: N->Q, E->H, T->W, W->Z, O->R, R->U, K->N, giving **QHWZRUN**. To decrypt a ciphertext, shift each letter three places back. A brute-force attacker simply tries all 25 non-trivial shifts and reads the one that produces meaningful text, which is why a keyspace of 25 offers no security. The same logic, scaled up, is why DES's 2^56 keyspace is now considered too small.
+- problem: |
+    Bob receives a message signed by Alice. Which key does Bob use to verify and why can he not forge such a signature himself?
+  solution_md: |
+    Bob uses **Alice's public key**. Signing requires Alice's private key, which only she possesses; Bob can check but cannot create, because computing the signature s = m^d mod n without d is as hard as breaking RSA. In practice she signs a hash of the message, so Bob also recomputes the hash and compares it with the value recovered from the signature.
+traps:
+- Encrypting with your own private key and calling the result confidential; anyone with your public key
+  can read it, so that is a signature, not secrecy.
+- Thinking Diffie-Hellman encrypts messages; it only lets two parties agree on a shared secret, which
+  is then used as a symmetric key.
+- Believing AH encrypts the payload; only ESP provides confidentiality, while AH gives authentication
+  and integrity.
+- Mixing a DoS attack (availability) with a man-in-the-middle attack (confidentiality and integrity).
+- Using the sender's public key to encrypt when the aim is that only the receiver can read; it must be
+  the receiver's public key.
+- Quoting the wrong digest size; SHA-256 produces 256 bits, MD5 128 and SHA-1 160.
+- Saying n users need n(n-1)/2 keys in public-key cryptography; that formula is for symmetric keys, and
+  public-key systems need 2n.
+- Forgetting that a firewall's packet filter looks only at headers, and so cannot detect malicious content
+  inside allowed traffic.
+- Assuming a hash can be reversed or used to encrypt; it is one-way and has no key.
+high_yield:
+- Public vs private key use for encryption and signatures
+- RSA small-number computation
+- Hash output sizes
+- Firewall types and the DMZ
+- TLS handshake role of asymmetric keys
+- IPsec ESP vs AH
+- Symmetric key count n(n-1)/2
+quiz_ids:
+- B-net_security-001
+- B-net_security-002
+- B-net_security-003
+- B-net_security-004
+- B-net_security-006
+- B-net_security-007
+- B-net_security-008
+- B-net_security-009
+- B-net_security-011
+- B-net_security-012
+- B-net_security-013
+- B-net_security-014

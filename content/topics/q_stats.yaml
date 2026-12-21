@@ -1,0 +1,181 @@
+id: q_stats
+title: "Statistics"
+section: A
+group: "Quantitative Aptitude"
+summary: "A reading chapter on mean, median, mode, spread, and what each does when data is added, removed, shifted or scaled. The emphasis is on the three or four moves, such as the sum trick for wrong entries and weighted means, that solve most exam questions in half a minute."
+est_minutes: 50
+concepts:
+  - heading: "Why statistics matters and how C-CAT tests it"
+    body_md: |
+      Statistics in an aptitude paper is the study of a handful of summary numbers and how they behave. You are not asked to run tests or read distributions. You are asked for the mean of a list, the median of an even number of values, the mode from the empirical relation, the variance after every value is doubled, or the age of a teacher whose arrival changed the class average. The same few ideas recur in different disguises, and a candidate who has them straight can answer these questions in well under a minute.
+
+      After reading this chapter you should be able to compute mean, median and mode of a small data set and of grouped data, explain what variance and standard deviation measure, predict how each summary changes when a value is added, removed, wrongly recorded, shifted or scaled, and combine group means into an overall mean. The central tool, which appears in nearly every question, is the sum: a mean is a sum divided by a count, so a question about means is usually a question about sums that you rearrange.
+
+      The marking scheme adds a reason to learn the shortcuts. At 3 marks for a correct answer and −1 for a wrong one, the statistics items are among the easiest to get right, and a slip such as dividing by the wrong count is expensive. The recurring advice below is to write the count next to every sum and to say in words what you are computing before you compute it.
+
+  - heading: "The mean and why sums are the real currency"
+    body_md: |
+      The arithmetic mean, or average, of n numbers is their sum divided by n. This is the balance point of the data, in the sense that the amounts by which values lie above the mean exactly cancel the amounts by which others lie below it. For 20, 13, 41, 21, 38 and 41, the sum is 174 and the count is 6, so the mean is 29.
+
+      The most useful rewriting is **sum = mean × count**. Almost every mean-based problem becomes easy when you convert averages into sums and then work with the sums. If the mean of 10 numbers is 40, the sum is 400. If one value was recorded as 52 when it should have been 25, the true sum is 400 − 52 + 25 = 373 and the true mean is 37.3. The method is always the same: compute the recorded sum, correct it by the difference between the true and recorded entries, divide by the same count.
+
+      The same idea handles an added or removed value. The average age of 30 students is 14, so the sum of their ages is 420. When the teacher is included the average becomes 15 for 31 people, so the sum becomes 465, and the teacher's age is 465 − 420 = 45. A faster route is to say that the teacher raised the average of all 31 people by 1 year, so the teacher is 1 × 31 = 31 years above the old average of 14, which is 45. Either way, you are using the idea that the average of the group moves by (new value − old mean)/(new count).
+
+      Similarly, for five numbers with mean 40, adding a sixth number 22 gives a sum of 200 + 22 = 222 and a mean of 222/6 = 37. If one number is removed, subtract it from the sum and divide by the smaller count. If the mean of six numbers is 30 and it drops to 28 on removing one, the removed number is 6 × 30 − 5 × 28 = 180 − 140 = 40.
+
+  - heading: "Median and mode"
+    body_md: |
+      The median is the middle value of the data once it is arranged in order. It is the point that has as many values below it as above it, which makes it resistant to extreme values in a way the mean is not. To find it, first sort the data; this step is where errors enter, so do it carefully. If the count n is odd, the median is the value in position (n + 1)/2. If n is even, it is the average of the values in positions n/2 and n/2 + 1. For 7, 3, 9, 5, 11, 1 the sorted list is 1, 3, 5, 7, 9, 11, with six values, so the median is the mean of the third and fourth: (5 + 7)/2 = 6. Candidates who forget to sort will take the third and fourth of the original order, 9 and 5, and get 7, a classic wrong option.
+
+      The mode is the value that occurs most often. A data set can have one mode, several modes, or none if every value is distinct. For 3, 5, 5, 7, 10 the mode is 5, which is also the median, while the mean is 6. In a skewed data set the three measures separate: the long tail pulls the mean towards it, the median follows less, and the mode sits at the peak.
+
+      For a moderately skewed distribution, the empirical relation **mode = 3 × median − 2 × mean** gives an estimate of the third from the other two. With mean 57 and median 56 the mode is 3 × 56 − 2 × 57 = 168 − 114 = 54. If the mean is 30 and the median is 28, the mode is 84 − 60 = 24. The relation is also written mean − mode = 3(mean − median), which makes it clear that the mode is as far below the mean as three times the gap between mean and median.
+
+      A small reminder on which measure suits which situation: the mean uses every value and is best for symmetric data, the median is best when a few extreme values distort the average (incomes, house prices), and the mode is the only choice for categorical data such as the most popular shoe size.
+
+  - heading: "Grouped data and the mean of classes"
+    body_md: |
+      When data is presented as classes with frequencies, such as 0 to 10 with 4 observations, 10 to 20 with 6, 20 to 30 with 7 and 30 to 40 with 3, the individual values are not known. The standard approximation is to treat every observation in a class as sitting at the class midpoint, giving midpoints 5, 15, 25 and 35. The mean is then the sum of (frequency × midpoint) divided by the total frequency: (4 × 5 + 6 × 15 + 7 × 25 + 3 × 35)/20 = (20 + 90 + 175 + 105)/20 = 390/20 = 19.5.
+
+      A quicker approach uses an assumed mean to keep the numbers small. Pick a convenient midpoint such as 25, compute the deviations from it (−20, −10, 0, +10), multiply by frequency (−80, −60, 0, +30, total −110), and the mean is 25 + (−110)/20 = 19.5. Because the deviations are multiples of the class width, you can divide them by 10 first and then multiply back, as in the "step deviation" method used in textbooks.
+
+      Weighted means follow the same pattern with weights in place of frequencies. A student who scores 80 in a paper of weight 2, 70 in a paper of weight 3 and 90 in a paper of weight 5 has a weighted mean of (160 + 210 + 450)/10 = 82. The weights need not add to 100 or to any particular number; you always divide by their sum.
+
+      One more related idea is the cumulative frequency, the running total of frequencies up to each class, which locates the median class: it is the first class in which the cumulative frequency reaches half of the total. The question forms using this in a short paper are limited, but the reading of a frequency table is part of the topic.
+
+  - heading: "Measures of spread: range, variance and standard deviation"
+    body_md: |
+      Two data sets can share the same mean and still look very different. The values 49, 50, 51 and the values 0, 50, 100 both average 50, but the second set is far more spread out. Spread measures capture this difference. The simplest is the **range**, the largest value minus the smallest, which depends only on the two extremes and ignores everything in between.
+
+      A better measure uses the deviation of each value from the mean. Deviations add up to zero by the balance-point property, so we square them first. The **variance** is the average of the squared deviations: σ² = Σ(x − mean)²/n. The **standard deviation** is its square root, σ, which has the same unit as the data. For 3, 5, 5, 7, 10 the mean is 6, the deviations are −3, −1, −1, 1, 4, the squares are 9, 1, 1, 1, 16, summing to 28, so the variance is 28/5 = 5.6 and the standard deviation is about 2.37. A standard deviation of zero means all values are identical.
+
+      Two computational forms are worth knowing. The shortcut formula σ² = (Σx²)/n − mean² is often faster for exam arithmetic, because it needs only the sum of squares and the mean. And for the first n natural numbers, the mean is (n + 1)/2 and the variance is (n² − 1)/12. For n = 20 these give a mean of 10.5 and a variance of 399/12 = 33.25.
+
+      If a question refers to a sample, textbooks divide by n − 1 instead of n, but in aptitude papers the population form with n is the default unless the question says otherwise. The mean deviation, the average of the absolute deviations, is occasionally asked; for the same data it is (3 + 1 + 1 + 1 + 4)/5 = 2. The coefficient of variation, σ/mean × 100, expresses spread relative to the mean and is used to compare the consistency of two data sets: the one with the lower value is more consistent.
+
+  - heading: "What happens when data changes: shift, scale, add, remove"
+    body_md: |
+      This section is the most frequently tested idea in statistics questions and the easiest to remember once you see the logic. Think of the data as points on a number line.
+
+      If you **add a constant** k to every value, the whole set slides along the line without changing its shape. The mean, median and mode all increase by k, but the spread is unchanged: the range, the variance and the standard deviation stay the same, because the distances between points are the same. So if every observation is increased by 10, the mean rises by 10 and the variance does not change.
+
+      If you **multiply every value by a constant** k, the set is stretched about zero. The mean, median and mode are multiplied by k, the range and the standard deviation are multiplied by |k|, and the variance is multiplied by k². If every value is doubled and the original variance was 9, the new variance is 4 × 9 = 36, and the standard deviation goes from 3 to 6. This is where candidates lose marks by doubling the variance.
+
+      A **linear transformation** y = ax + b combines both: the mean becomes a × mean + b, and the standard deviation becomes |a| × σ, while b plays no part in the spread. If the mean is 13 and the standard deviation is 5, and every value is multiplied by 4 then increased by 1, the new mean is 4 × 13 + 1 = 53 and the new standard deviation is 4 × 5 = 20. Likewise, with mean 50 and standard deviation 6, the transformation y = 2x − 10 gives a mean of 90, a standard deviation of 12 and a variance of 144.
+
+      The effect of **adding or removing a value** on the mean was covered earlier. On the spread, adding a value equal to the current mean lowers the variance (it adds nothing to the squared deviations but raises the count), while adding a value far from the mean raises it. And on the median, adding a very large number moves the median only slightly, to the next value up, which is why the median is called robust.
+
+  - heading: "Combined means and overlapping groups"
+    body_md: |
+      When two groups with known means and sizes are merged, the overall mean is the weighted mean of the group means, with the group sizes as weights. If the average mark of 30 boys is 70 and of 10 girls is 66, the total marks are 2100 + 660 = 2760 for 40 students, and the mean is 69. Notice that the result lies between 66 and 70 and is much nearer to 70, since the boys are three times as numerous. Using this "lies nearer the larger group" observation lets you eliminate wrong options before computing anything.
+
+      A related technique is the **alligator** (or ratio) method: the group sizes are in the inverse ratio of the distances of their means from the overall mean. Here the overall mean 69 is 1 from the boys' mean and 3 from the girls', so the ratio of boys to girls is 3 : 1, which matches 30 : 10. This is useful when the question gives the overall mean and asks for the ratio of group sizes.
+
+      Overlapping groups appear in questions such as: the mean of five numbers is 20, the mean of the first three is 18 and the mean of the last three is 24; find the third number. The three numbers of the first group add to 54, the last three add to 72, and together these count the middle number twice. So the sum of all five is 100, and 54 + 72 = 100 + (third number), which gives the third number as 26. The principle is to add the two overlapping sums, subtract the total sum, and what remains is the overlap counted twice.
+
+      Be careful with a different kind of average: for a journey out at 60 km/h and back at 40 km/h over the same distance, the average speed is the harmonic mean 2 × 60 × 40/(60 + 40) = 48 km/h, not the arithmetic mean 50. The reason is that the traveller spends more time at the slower speed. Whenever the quantity being averaged is a rate and the *distance* (not the time) is fixed, use the harmonic mean.
+
+  - heading: "Typical exam patterns and how to attack each"
+    body_md: |
+      A **wrong-entry** question is solved by adjusting the sum and keeping the count. An **add-a-person** or **remove-a-person** question is solved by converting both averages into sums, or by the shift shortcut of (new − old mean) × new count. A **median** question starts with sorting, and an even count means averaging the middle pair. A **mode** question from mean and median uses 3 × median − 2 × mean. A **transformation** question separates the shift (affects the mean only) from the scale (affects the mean and the spread, with variance scaling by k²). A **weighted-average** question multiplies each value by its weight, adds, and divides by the total weight.
+
+      Time-saving is mostly a matter of not doing the unnecessary. For the wrong-entry questions, you never need to list the data. For combined means, you do not need the individual values. For variance after a shift, the answer is the old variance. When a question gives a sequence of consecutive numbers or an AP, use symmetry: the mean of an AP is the average of its first and last terms, and the median equals the mean.
+
+      Finally, check the plausibility of the result. A mean must lie between the minimum and the maximum of the data. A combined mean must lie between the group means. A median of an even list must lie between the two middle values. A standard deviation cannot exceed the range. A quick comparison like this eliminates one or two options before any arithmetic and catches the most careless errors.
+
+  - heading: "If you remember only five things"
+    body_md: |
+      First, sum = mean × count: convert every average problem into sums, adjust the sums, then divide by the right count. Second, sort before finding the median, and for an even count average the middle two; the empirical mode is 3 × median − 2 × mean. Third, variance is the average of squared deviations from the mean, the standard deviation is its square root, and for the first n naturals the mean is (n + 1)/2 and the variance (n² − 1)/12. Fourth, adding a constant shifts the mean and leaves the spread alone, while multiplying by k multiplies the mean by k, the standard deviation by |k| and the variance by k². Fifth, merge group means by weighting with group sizes, and remember that the result lies between the group means, nearer the larger group; for equal-distance journeys the average speed is the harmonic mean.
+formulas:
+  - name: Mean
+    formula: "mean = Σx / n;  Σx = mean × n"
+    note: "Sums, not averages, are what you adjust when entries change."
+  - name: Weighted mean
+    formula: "Σ(w·x) / Σw"
+    note: "Weights can be frequencies, group sizes or paper weights; divide by their sum."
+  - name: Grouped mean
+    formula: "mean = Σ(f·midpoint) / Σf"
+    note: "The midpoint stands in for every observation in the class."
+  - name: Median
+    formula: "odd n: value at (n+1)/2;  even n: mean of values at n/2 and n/2 + 1"
+    note: "Always sort the data first."
+  - name: Empirical relation
+    formula: "mode = 3 × median − 2 × mean"
+    note: "Valid for moderately skewed distributions; equivalently mean − mode = 3(mean − median)."
+  - name: Variance and standard deviation
+    formula: "σ² = Σ(x − mean)² / n = Σx²/n − mean²;  σ = √σ²"
+    note: "Population form (divide by n), the default unless the question says sample."
+  - name: Mean and variance of first n natural numbers
+    formula: "mean = (n + 1)/2;  variance = (n² − 1)/12"
+    note: "Also the mean of any AP is the average of its first and last terms."
+  - name: Linear transformation
+    formula: "y = ax + b:  mean_y = a·mean_x + b;  σ_y = |a|·σ_x;  var_y = a²·var_x"
+    note: "The shift b never affects the spread."
+  - name: Harmonic mean of two speeds
+    formula: "average speed = 2uv / (u + v)"
+    note: "For equal distances at speeds u and v."
+shortcuts:
+  - "Write sum = mean × count for every group named in the question, then do all adjustments on sums."
+  - "Wrong-entry questions: new sum = old sum − wrong value + right value, same count."
+  - "Adding one value changes the mean by (value − old mean)/(new count); this lets you find the added value in one step."
+  - "Shift changes the mean only; scale changes the mean by k and the variance by k²."
+  - "For a combined mean, the result lies between the two means and nearer the larger group; use this to remove options first."
+  - "Overlapping groups: add the two overlapping sums, subtract the total, and the remainder is the overlap counted twice."
+worked_examples:
+  - problem: "Find the mean, median, mode, variance and standard deviation of 3, 5, 5, 7, 10."
+    solution_md: |
+      Sum = 30 and n = 5, so the mean is **6**. The data is already sorted and the middle (third) value is the median, **5**. The value 5 occurs twice, so the mode is **5**.
+
+      Deviations from 6 are −3, −1, −1, 1, 4, with squares 9, 1, 1, 1, 16, which sum to 28. The variance is 28/5 = **5.6** and the standard deviation is √5.6 ≈ **2.37**.
+
+      Check with the shortcut: Σx² = 9 + 25 + 25 + 49 + 100 = 208, and 208/5 − 36 = 41.6 − 36 = 5.6.
+  - problem: "The mean of 10 numbers is 40. Later it is found that one value was copied as 52 instead of 25. Find the correct mean. Then, if the mean of 6 numbers is 30 and drops to 28 when one number is removed, find the removed number."
+    solution_md: |
+      Recorded sum = 10 × 40 = 400. Correct sum = 400 − 52 + 25 = 373. The correct mean is 373/10 = **37.3**.
+
+      For the second part, the sum of six numbers is 180. After removal the sum is 5 × 28 = 140. The removed number is 180 − 140 = **40**.
+  - problem: "The average age of 30 students is 14. When the teacher's age is included, the average becomes 15. Find the teacher's age."
+    solution_md: |
+      The students' ages sum to 30 × 14 = 420. With the teacher, there are 31 people with a total of 31 × 15 = 465.
+
+      The teacher's age is 465 − 420 = **45 years**.
+
+      Check with the shift shortcut: the average rose by 1 for 31 people, so the teacher exceeds the old mean by 31, giving 14 + 31 = 45.
+  - problem: "Every observation in a data set with mean 50 and standard deviation 6 is replaced by 2x − 10. Find the new mean, standard deviation and variance."
+    solution_md: |
+      The mean becomes 2 × 50 − 10 = **90**.
+
+      The standard deviation is multiplied by |2| = 2 and is unaffected by the −10, giving **12**.
+
+      The variance is 12² = **144**, which is 4 times the original variance of 36.
+  - problem: "The mean of five numbers is 20. The mean of the first three is 18 and the mean of the last three is 24. Find the third number."
+    solution_md: |
+      Total of all five = 5 × 20 = 100. First three = 3 × 18 = 54. Last three = 3 × 24 = 72.
+
+      The third number is in both groups. Adding the groups gives 54 + 72 = 126, which counts the third number twice, while the total counts it once. So the third number = 126 − 100 = **26**.
+
+      Check: the first two numbers sum to 54 − 26 = 28 and the last two to 72 − 26 = 46, and 28 + 26 + 46 = 100.
+  - problem: "The mean mark of 30 boys is 70 and of 10 girls is 66. Find the mean of all 40. Separately, for a distribution with mean 30 and median 28, estimate the mode. A car goes at 60 km/h and returns at 40 km/h; find its average speed."
+    solution_md: |
+      Total marks = 30 × 70 + 10 × 66 = 2100 + 660 = 2760, so the mean is 2760/40 = **69**.
+
+      Mode ≈ 3 × 28 − 2 × 30 = 84 − 60 = **24**.
+
+      For equal distances, the average speed is 2 × 60 × 40/(60 + 40) = 4800/100 = **48 km/h**, not 50.
+traps:
+  - "Finding the median without sorting the data first, which usually produces a value that appears among the options."
+  - "Doubling the variance when every value is doubled, when it is multiplied by four; only the standard deviation doubles."
+  - "Believing that adding a constant to every value changes the variance, when it only shifts the mean, median and mode."
+  - "Dividing by the wrong count after adding or removing a value; write the new count next to the new sum."
+  - "Averaging group means without weighting by group size, which gives 68 instead of 69 in the boys-and-girls style of question."
+  - "Using the arithmetic mean for an average speed over equal distances, where the harmonic mean applies."
+  - "Applying mode = 3 median − 2 mean in the wrong order, or reversing which of mean and median is multiplied by 2."
+  - "For even n, picking one middle value as the median instead of averaging the two middle values."
+high_yield:
+  - "Corrected mean when one entry was recorded wrongly."
+  - "Effect on the mean of adding or removing a person or number (teacher's age, a new student)."
+  - "Median of an even-sized list, and the empirical mode from mean and median."
+  - "Effect of a shift or a scaling on mean and variance."
+  - "Weighted average of marks or of two groups."
+  - "Overlapping-group mean questions solved by adding sums and subtracting the total."
+quiz_ids: [A-q_stats-003, A-q_stats-004, A-q_stats-005, A-q_stats-008, A-q_stats-009, A-q_stats-010, A-q_stats-013, A-q_stats-015, A-q_stats-500, A-q_stats-503, A-q_stats-507, A-q_stats-508]
