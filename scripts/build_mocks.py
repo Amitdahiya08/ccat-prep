@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
-"""Build the 20 mock tests (50 A + 50 B each) with a controlled, asserted repeat rate.
+"""Build the 20 mock tests (50 Section A + 50 Section B each) from the question bank.
+
+Each mock follows `mock_blueprint` in content/taxonomy.yaml: a fixed number of questions per subject bucket, laid out
+subject by subject as in the real paper. Inside a bucket, topics are drawn in proportion to their share of the bank, each mock has one reading passage,
+question sets (one passage or one arrangement, shared `set_id`) stay whole and adjacent, and a controlled number of
+questions from earlier mocks come back as flagged repeats.
 
 Mock file shape (read by ccatprep/seed.py and scripts/validate_content.py --check-mocks):
   sections: {A: [qid, ...], B: [qid, ...]}  plain id lists, in exam order
-  repeats:  {qid: first_mock_id | null}      null = mock_01 core seed
+  repeats:  {qid: first_mock_id}            questions that already appeared in an earlier mock
   repeat_count, repeat_pct, stats{...}
 """
 from __future__ import annotations
 
 import argparse
 import json
-import math
 import random
+import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -23,14 +28,19 @@ CONTENT = ROOT / "content"
 MOCKS = CONTENT / "mocks"
 MOCK_COUNT = 20
 SECTION_SIZE = 50
-SECTION_REPEATS = (4, 8)
-TOTAL_REPEATS = (10, 15)
-MIN_UNIQUE_HARD, MIN_UNIQUE_WARN = 1200, 1500
+MIN_UNIQUE = 1400
 DIFFICULTIES = ("easy", "medium", "hard")
+ONE_SET_PER_MOCK = "eng_rc"  # every real paper has exactly one reading passage
+FIXED_SHARE = {"eng_vocab": 6.5}  # real papers carry 3-4 synonyms and 3-4 antonyms
 
 
 def mock_id(n: int) -> str:
     return f"mock_{n:02d}"
+
+
+def vocab_words(q: dict) -> frozenset[str]:
+    """Stem and key of a vocabulary item, so that one mock never asks (or gives away) the same word twice."""
+    return frozenset(w.lower() for w in re.findall(r"\b[A-Z]{3,}\b", q["question"]) if w != "NOT") | {q["options"][q["answer"]].lower()}
 
 
 def load_pool() -> tuple[dict[str, dict], dict]:
@@ -43,8 +53,20 @@ def load_pool() -> tuple[dict[str, dict], dict]:
                 questions[q["id"]] = {
                     "id": q["id"], "section": q["section"], "topic": q["topic"], "bucket": bucket_of[q["topic"]],
                     "difficulty": q["difficulty"], "high_yield": q.get("high_yield") is True,
+                    "set": f"{q['topic']}/{q['set_id']}" if q.get("set_id") else None,
+                    "words": vocab_words(q) if q["topic"] == "eng_vocab" else frozenset(),
                 }
     return questions, taxonomy["mock_blueprint"]
+
+
+def spread(total: int, weights: dict[str, int]) -> dict[str, int]:
+    """Split `total` over the keys in proportion to their weights (largest remainder)."""
+    whole = sum(weights.values())
+    raw = {k: total * w / whole for k, w in weights.items()}
+    out = {k: int(v) for k, v in raw.items()}
+    for k in sorted(raw, key=lambda k: (raw[k] - out[k], k), reverse=True)[: total - sum(out.values())]:
+        out[k] += 1
+    return out
 
 
 class Builder:
@@ -52,139 +74,142 @@ class Builder:
         self.q = questions
         self.rng = random.Random(seed)
         self.quota = {"A": blueprint["section_A"], "B": blueprint["section_B"]}
-        mix = blueprint["difficulty_mix"]
-        self.diff_target = {d: round(mix[d] * 2 * SECTION_SIZE) for d in DIFFICULTIES}
-        self.unused: dict[str, dict[str, list[str]]] = {"A": defaultdict(list), "B": defaultdict(list)}
+        self.repeat_range = (blueprint["repeat_pct"]["per_section_min"], blueprint["repeat_pct"]["per_section_max"])
+        self.max_appearances = blueprint["max_appearances"]
+        # A unit is one standalone question or one whole set; unused[bucket][topic] = list of units.
+        self.unused: dict[str, dict[str, list[list[str]]]] = defaultdict(lambda: defaultdict(list))
+        sets: dict[str, list[str]] = defaultdict(list)
         for qid in sorted(questions):
-            self.unused[questions[qid]["section"]][questions[qid]["bucket"]].append(qid)
+            q = questions[qid]
+            if q["set"]:
+                sets[q["set"]].append(qid)
+            else:
+                self.unused[q["bucket"]][q["topic"]].append([qid])
+        for members in sets.values():
+            q = questions[members[0]]
+            self.unused[q["bucket"]][q["topic"]].append(members)
         self.appearances: Counter = Counter()
         self.first_mock: dict[str, str] = {}
-        self.seeds: dict[str, list[str]] = {"A": [], "B": []}
-        self.borrowings: list[dict] = []
+        self.last_mock: dict[str, int] = {}
+        self.shortfalls: list[dict] = []
+        self.credit: dict[str, float] = defaultdict(float)
+        self.level_credit: dict[tuple[str, str], float] = defaultdict(float)
 
-    def take(self, qid: str, mid: str) -> None:
-        bucket_list = self.unused[self.q[qid]["section"]][self.q[qid]["bucket"]]
-        if qid in bucket_list:
-            bucket_list.remove(qid)
-        self.appearances[qid] += 1
-        self.first_mock.setdefault(qid, mid)
+    def left(self, bucket: str) -> int:
+        return sum(len(u) for units in self.unused[bucket].values() for u in units)
 
-    def pick_repeats(self, section: str, count: int, candidates: list[str], bucket_left: Counter, chosen: list[str]) -> None:
-        pool = sorted(candidates, key=lambda x: (self.appearances[x], x))
-        by_level: dict[int, list[str]] = defaultdict(list)
-        for qid in pool:
-            by_level[self.appearances[qid]].append(qid)
-        for level in sorted(by_level):
-            self.rng.shuffle(by_level[level])
-            for qid in by_level[level]:
-                if len(chosen) >= count:
-                    return
-                bucket = self.q[qid]["bucket"]
-                if bucket_left[bucket] > 0 and qid not in chosen:
-                    chosen.append(qid)
-                    bucket_left[bucket] -= 1
+    def pick_repeats(self, bucket: str, count: int, n: int) -> list[str]:
+        pool = [x for x, q in self.q.items() if q["bucket"] == bucket and not q["set"] and x in self.first_mock
+                and self.appearances[x] < self.max_appearances and self.last_mock[x] < n - 1]
+        self.rng.shuffle(pool)
+        pool.sort(key=lambda x: (self.appearances[x], not self.q[x]["high_yield"]))
+        chosen: list[str] = []
+        topics: Counter = Counter()
+        for cap in (1, 2, 99):  # spread repeats over topics before doubling up
+            for x in pool:
+                if len(chosen) < count and x not in chosen and topics[self.q[x]["topic"]] < cap:
+                    chosen.append(x)
+                    topics[self.q[x]["topic"]] += 1
+        return chosen
 
-    def fresh_pick(self, section: str, bucket: str, mid: str, in_mock: set[str], diff_left: Counter, topic_picks: Counter) -> str:
-        source_bucket = bucket
-        candidates = [x for x in self.unused[section][bucket] if x not in in_mock]
-        if not candidates:
-            others = {b: [x for x in ids if x not in in_mock] for b, ids in self.unused[section].items() if b != bucket}
-            source_bucket = max(sorted(others), key=lambda b: len(others[b]), default=None)
-            if source_bucket is None or not others[source_bucket]:
-                raise SystemExit(f"FAIL {mid}: section {section} has no unused questions left (bucket {bucket})")
-            candidates = others[source_bucket]
-            self.borrowings.append({"mock": mid, "section": section, "needed_bucket": bucket, "borrowed_from": source_bucket})
-        available = {d for d in DIFFICULTIES if any(self.q[x]["difficulty"] == d for x in candidates)}
-        difficulty = max(sorted(available), key=lambda d: (diff_left[d], self.rng.random()))
-        diff_pool = [x for x in candidates if self.q[x]["difficulty"] == difficulty]
-        remaining = Counter(self.q[x]["topic"] for x in self.unused[section][source_bucket])
-        topics = sorted({self.q[x]["topic"] for x in diff_pool})
-        topic = min(topics, key=lambda t: (topic_picks[t], -remaining[t], self.rng.random()))
-        qid = self.rng.choice([x for x in diff_pool if self.q[x]["topic"] == topic])
-        topic_picks[topic] += 1
-        return qid
+    def pick_fresh(self, bucket: str, count: int, taken: list[str]) -> list[list[str]]:
+        """Fresh units. Each topic earns credit equal to its share of the unused pool, so thin topics also get their turn."""
+        units_out: list[list[str]] = []
+        need = count
+        words = set().union(*(self.q[x]["words"] for x in taken)) if taken else set()
 
-    def build_section(self, section: str, mid: str, repeat_ids: list[str], diff_left: Counter) -> list[str]:
-        chosen = list(repeat_ids)
-        bucket_left = Counter(self.quota[section])
-        for qid in chosen:
-            bucket_left[self.q[qid]["bucket"]] -= 1
-            diff_left[self.q[qid]["difficulty"]] -= 1
-        slots = [b for b, n in sorted(bucket_left.items()) for _ in range(n)]
-        self.rng.shuffle(slots)
-        topic_picks: Counter = Counter(self.q[x]["topic"] for x in chosen)
-        in_mock = set(chosen)
-        for bucket in slots:
-            qid = self.fresh_pick(section, bucket, mid, in_mock, diff_left, topic_picks)
-            diff_left[self.q[qid]["difficulty"]] -= 1
-            in_mock.add(qid)
-            chosen.append(qid)
-        return self.interleave(chosen)
+        def use(topic: str, unit: list[str]) -> None:
+            nonlocal need
+            self.unused[bucket][topic].remove(unit)
+            units_out.append(unit)
+            self.credit[topic] -= len(unit)
+            need -= len(unit)
+            for x in unit:
+                self.level_credit[bucket, self.q[x]["difficulty"]] -= 1
+                words.update(self.q[x]["words"])
 
-    def interleave(self, ids: list[str]) -> list[str]:
-        self.rng.shuffle(ids)
-        for i in range(1, len(ids)):
-            if self.q[ids[i]]["topic"] == self.q[ids[i - 1]]["topic"]:
-                for j in range(i + 1, len(ids)):
-                    if self.q[ids[j]]["topic"] != self.q[ids[i - 1]]["topic"]:
-                        ids[i], ids[j] = ids[j], ids[i]
-                        break
-        return ids
+        pool = self.unused[bucket]
+        levels = Counter(self.q[x]["difficulty"] for units in pool.values() for u in units for x in u)
+        for d in DIFFICULTIES:  # each mock takes its share of the hard questions left, so they last until mock 20
+            self.level_credit[bucket, d] += count * levels[d] / max(1, sum(levels.values()))
+        if pool.get(ONE_SET_PER_MOCK):
+            use(ONE_SET_PER_MOCK, self.rng.choice(pool[ONE_SET_PER_MOCK]))
+        others = {t: u for t, u in pool.items() if t != ONE_SET_PER_MOCK}
+        fixed = {t: FIXED_SHARE[t] for t in others if t in FIXED_SHARE}
+        supply = {t: sum(len(u) for u in units) for t, units in others.items() if t not in fixed}
+        for t in others:
+            self.credit[t] += fixed[t] if t in fixed else (need - sum(fixed.values())) * supply[t] / max(1, sum(supply.values()))
+        while need > 0:
+            fitting = {t: [u for u in units if len(u) <= need and not any(self.q[x]["words"] & words for x in u)] for t, units in others.items()}
+            topics = [t for t, u in fitting.items() if u]
+            if not topics:
+                break
+            topic = max(topics, key=lambda t: (self.credit[t], t))
+            wanted = sorted(DIFFICULTIES, key=lambda d: (-self.level_credit[bucket, d], d))
+            unit = None
+            for d in wanted:
+                options = [u for u in fitting[topic] if self.q[u[0]]["difficulty"] == d]
+                if options:
+                    unit = self.rng.choice(options)
+                    break
+            use(topic, unit)
+        return units_out
 
-    def paced_targets(self, mocks_left: int) -> Counter:
-        # Hard questions are scarcer than 20 per mock, so spread them evenly instead of exhausting them early.
-        supply = Counter(self.q[x]["difficulty"] for sec in self.unused.values() for ids in sec.values() for x in ids)
-        hard = min(self.diff_target["hard"], math.ceil(0.75 * supply["hard"] / mocks_left))
-        spare = self.diff_target["hard"] - hard
-        easy = self.diff_target["easy"] + round(spare * self.diff_target["easy"] / (self.diff_target["easy"] + self.diff_target["medium"]))
-        return Counter({"easy": easy, "medium": 2 * SECTION_SIZE - hard - easy, "hard": hard})
+    def build_section(self, section: str, n: int) -> tuple[list[str], list[str]]:
+        mocks_left = MOCK_COUNT - n + 1
+        quota = self.quota[section]
+        base = 0 if n == 1 else self.rng.randint(*self.repeat_range)
+        repeat_plan = spread(base, quota) if base else {b: 0 for b in quota}
+        order: list[str] = []
+        repeats: list[str] = []
+        for bucket, size in quota.items():
+            want_repeats = repeat_plan[bucket]
+            if n > 1:  # a thin bucket leans more on repeats so that fresh questions last until mock 20
+                fresh_budget = self.left(bucket) // mocks_left
+                want_repeats = max(want_repeats, size - fresh_budget)
+            rep = self.pick_repeats(bucket, min(want_repeats, size), n) if want_repeats > 0 else []
+            units = self.pick_fresh(bucket, size - len(rep), rep)
+            got = len(rep) + sum(len(u) for u in units)
+            if got < size:  # fresh supply ran out: top up with more repeats
+                extra = [x for x in self.pick_repeats(bucket, size - got + len(rep), n) if x not in rep][: size - got]
+                rep += extra
+                got += len(extra)
+            if got < size:
+                raise SystemExit(f"FAIL {mock_id(n)}: bucket {bucket} needs {size} questions, only {got} available")
+            if n > 1 and len(rep) > repeat_plan[bucket]:
+                self.shortfalls.append({"mock": mock_id(n), "bucket": bucket, "planned_repeats": repeat_plan[bucket], "used_repeats": len(rep)})
+            blocks = units + [[x] for x in rep]
+            self.rng.shuffle(blocks)
+            order += [x for block in blocks for x in block]
+            repeats += rep
+        return order, repeats
 
     def build_all(self) -> list[dict]:
         mocks = []
         for n in range(1, MOCK_COUNT + 1):
-            mid = mock_id(n)
-            counts = {"A": self.rng.choice((5, 6, 6, 7)), "B": self.rng.choice((5, 6, 6, 7))}
-            diff_left = self.paced_targets(MOCK_COUNT - n + 1)
-            repeat_ids: dict[str, list[str]] = {}
-            for section in ("A", "B"):
-                chosen: list[str] = []
-                bucket_left = Counter(self.quota[section])
-                if n == 1:
-                    cands = [x for x in sorted(self.q) if self.q[x]["section"] == section and self.q[x]["high_yield"]]
-                else:
-                    pending = [x for x in self.seeds[section] if self.appearances[x] == 1]
-                    due = math.ceil(len(pending) / (MOCK_COUNT - n + 1)) if pending else 0
-                    for qid in pending[:due]:
-                        chosen.append(qid)
-                        bucket_left[self.q[qid]["bucket"]] -= 1
-                    cands = [x for x in sorted(self.first_mock) if self.q[x]["section"] == section and self.q[x]["high_yield"]
-                             and self.appearances[x] < 3 and x not in chosen]
-                self.pick_repeats(section, counts[section], cands, bucket_left, chosen)
-                repeat_ids[section] = chosen
-                if n == 1:
-                    self.seeds[section] = list(chosen)
-            sections = {s: self.build_section(s, mid, repeat_ids[s], diff_left) for s in ("A", "B")}
+            sections, repeats = {}, {}
             for s in ("A", "B"):
-                for qid in sections[s]:
-                    self.take(qid, mid)
-            mocks.append(self.describe(n, sections, repeat_ids))
+                sections[s], rep = self.build_section(s, n)
+                repeats.update({x: self.first_mock[x] for x in rep})
+            for s in ("A", "B"):
+                for x in sections[s]:
+                    self.appearances[x] += 1
+                    self.first_mock.setdefault(x, mock_id(n))
+                    self.last_mock[x] = n
+            mocks.append(self.describe(n, sections, repeats))
         return mocks
 
-    def describe(self, n: int, sections: dict[str, list[str]], repeat_ids: dict[str, list[str]]) -> dict:
-        mid = mock_id(n)
-        repeats = {}
-        for s in ("A", "B"):
-            for qid in repeat_ids[s]:
-                repeats[qid] = None if n == 1 else self.first_mock[qid]
-        repeat_count = len(repeats)
+    def describe(self, n: int, sections: dict[str, list[str]], repeats: dict[str, str]) -> dict:
         everything = sections["A"] + sections["B"]
+        count = len(repeats)
         return {
-            "id": mid, "day": n, "title": f"Mock Test {n:02d}", "sections": sections, "repeats": repeats,
-            "repeat_count": repeat_count, "repeat_pct": repeat_count / 100,
+            "id": mock_id(n), "day": n, "title": f"Mock Test {n:02d}", "sections": sections, "repeats": repeats,
+            "repeat_count": count, "repeat_pct": count / 100,
             "stats": {
-                "repeat_count": repeat_count, "repeat_pct": repeat_count / 100,
-                "A_repeats": len(repeat_ids["A"]), "B_repeats": len(repeat_ids["B"]),
+                "repeat_count": count, "repeat_pct": count / 100,
+                "A_repeats": sum(1 for x in sections["A"] if x in repeats), "B_repeats": sum(1 for x in sections["B"] if x in repeats),
                 "difficulty": dict(Counter(self.q[x]["difficulty"] for x in everything)),
+                "bucket_counts": dict(Counter(self.q[x]["bucket"] for x in everything)),
                 "topic_counts": dict(sorted(Counter(self.q[x]["topic"] for x in everything).items())),
             },
         }
@@ -193,8 +218,11 @@ class Builder:
 def assert_mocks(mocks: list[dict], questions: dict[str, dict], blueprint: dict) -> dict:
     errors: list[str] = []
     seen_in: dict[str, list[int]] = defaultdict(list)
-    first_seen: dict[str, int] = {}
     quota = {"A": blueprint["section_A"], "B": blueprint["section_B"]}
+    set_members: dict[str, list[str]] = defaultdict(list)
+    for qid, q in questions.items():
+        if q["set"]:
+            set_members[q["set"]].append(qid)
     if len(mocks) != MOCK_COUNT:
         errors.append(f"expected {MOCK_COUNT} mocks, found {len(mocks)}")
     for index, m in enumerate(mocks, 1):
@@ -208,57 +236,62 @@ def assert_mocks(mocks: list[dict], questions: dict[str, dict], blueprint: dict)
             ids = m["sections"][s]
             if len(ids) != SECTION_SIZE:
                 errors.append(f"{mid}: section {s} has {len(ids)} questions")
-            for qid in ids:
-                if qid not in questions:
-                    errors.append(f"{mid}: unknown id {qid}")
-                elif questions[qid]["section"] != s:
-                    errors.append(f"{mid}: {qid} placed in wrong section {s}")
-            rep = [x for x in ids if x in m["repeats"]]
-            if not SECTION_REPEATS[0] <= len(rep) <= SECTION_REPEATS[1]:
-                errors.append(f"{mid}: section {s} repeats {len(rep)} outside {SECTION_REPEATS}")
+            unknown = [x for x in ids if x not in questions]
+            for x in unknown:
+                errors.append(f"{mid}: unknown id {x}")
+            if unknown:
+                continue
+            if any(questions[x]["section"] != s for x in ids):
+                errors.append(f"{mid}: section {s} holds a question of the other section")
+            counts = Counter(questions[x]["bucket"] for x in ids)
+            if dict(counts) != dict(quota[s]):
+                errors.append(f"{mid}: section {s} bucket counts {dict(counts)} != blueprint {quota[s]}")
+            buckets_in_order = [questions[x]["bucket"] for x in ids]
+            if [b for i, b in enumerate(buckets_in_order) if i == 0 or b != buckets_in_order[i - 1]] != list(quota[s]):
+                errors.append(f"{mid}: section {s} is not laid out subject by subject")
+            for i, x in enumerate(ids):
+                key = questions[x]["set"]
+                if key:
+                    members = set_members[key]
+                    first = min(ids.index(y) for y in members if y in ids)
+                    if set(ids[first:first + len(members)]) != set(members):
+                        errors.append(f"{mid}: set {key} is split or incomplete")
+        passages = {questions[x]["set"] for x in flat if x in questions and questions[x]["topic"] == ONE_SET_PER_MOCK}
+        if len(passages) != 1:
+            errors.append(f"{mid}: has {len(passages)} reading passages, expected 1")
         if not set(m["repeats"]) <= set(flat):
             errors.append(f"{mid}: repeats map lists ids not in the mock")
-        if not TOTAL_REPEATS[0] <= len(m["repeats"]) <= TOTAL_REPEATS[1]:
-            errors.append(f"{mid}: repeat_count {len(m['repeats'])} outside {TOTAL_REPEATS}")
         if m["repeat_count"] != len(m["repeats"]) or abs(m["repeat_pct"] - len(m["repeats"]) / 100) > 1e-9:
             errors.append(f"{mid}: repeat_count/pct inconsistent")
-        for qid in m["repeats"]:
-            if qid in questions and not questions[qid]["high_yield"]:
-                errors.append(f"{mid}: repeat {qid} is not high_yield")
-        for qid in flat:
-            seen_in[qid].append(index)
-            first_seen.setdefault(qid, index)
-        for qid, origin in m["repeats"].items():
-            if index == 1:
-                if origin is not None:
-                    errors.append(f"{mid}: core seed {qid} must have null origin")
-            elif origin != mock_id(first_seen[qid]) or first_seen[qid] >= index:
-                errors.append(f"{mid}: repeat {qid} claims origin {origin} but first appeared in mock {first_seen[qid]}")
-        for qid in flat:
-            if qid not in m["repeats"] and first_seen[qid] != index:
-                errors.append(f"{mid}: {qid} reappears without being flagged as a repeat")
-    for qid, where in seen_in.items():
+        for x in flat:
+            earlier = seen_in.get(x)
+            if earlier and x not in m["repeats"]:
+                errors.append(f"{mid}: {x} reappears without being flagged as a repeat")
+            if x in m["repeats"] and (not earlier or m["repeats"][x] != mock_id(earlier[0])):
+                errors.append(f"{mid}: repeat {x} has the wrong origin {m['repeats'][x]}")
+            if earlier and earlier[-1] == index - 1:
+                errors.append(f"{mid}: {x} repeats from the mock just before")
+        for x in flat:
+            seen_in[x].append(index)
+    for x, where in seen_in.items():
         if len(where) > blueprint["max_appearances"]:
-            errors.append(f"{qid}: {len(where)} appearances > {blueprint['max_appearances']}")
-    for qid in mocks[0]["repeats"] if mocks else []:
-        if len(seen_in[qid]) < 2:
-            errors.append(f"core seed {qid} never reappears")
+            errors.append(f"{x}: {len(where)} appearances > {blueprint['max_appearances']}")
     unique = len(seen_in)
-    if unique < MIN_UNIQUE_HARD:
-        errors.append(f"unique questions used {unique} < {MIN_UNIQUE_HARD}")
+    if unique < MIN_UNIQUE:
+        errors.append(f"unique questions used {unique} < {MIN_UNIQUE}")
     if errors:
-        for e in errors[:40]:
+        for e in sorted(set(errors))[:40]:
             print(f"ASSERT {e}", file=sys.stderr)
-        raise SystemExit(f"{len(errors)} assertion(s) failed")
-    if unique < MIN_UNIQUE_WARN:
-        print(f"WARN unique questions used {unique} < {MIN_UNIQUE_WARN}", file=sys.stderr)
+        raise SystemExit(f"{len(set(errors))} assertion(s) failed")
     return {"unique": unique, "seen_in": seen_in}
 
 
-def make_report(mocks: list[dict], questions: dict[str, dict], seen: dict, borrowings: list[dict]) -> dict:
+def make_report(mocks: list[dict], questions: dict[str, dict], seen: dict, shortfalls: list[dict]) -> dict:
     pool_by_section = Counter(q["section"] for q in questions.values())
     used = set(seen["seen_in"])
     repeat_total = sum(m["repeat_count"] for m in mocks)
+    topic_pool = Counter(q["topic"] for q in questions.values())
+    topic_used = Counter(questions[x]["topic"] for x in used)
     return {
         "mocks": [{"id": m["id"], "day": m["day"], **m["stats"]} for m in mocks],
         "totals": {
@@ -266,10 +299,11 @@ def make_report(mocks: list[dict], questions: dict[str, dict], seen: dict, borro
             "repeat_total": repeat_total, "repeat_pct_overall": repeat_total / (100 * len(mocks)),
             "pool_size": len(questions), "unused_pool": len(questions) - seen["unique"],
             "unused_by_section": {s: pool_by_section[s] - sum(1 for x in used if questions[x]["section"] == s) for s in ("A", "B")},
+            "unused_by_topic": {t: topic_pool[t] - topic_used[t] for t in sorted(topic_pool) if topic_pool[t] - topic_used[t]},
             "max_appearances": max(len(v) for v in seen["seen_in"].values()),
-            "borrowings": len(borrowings),
+            "extra_repeat_events": len(shortfalls),
         },
-        "borrowings": borrowings,
+        "extra_repeats": shortfalls,
     }
 
 
@@ -286,7 +320,7 @@ def load_existing() -> tuple[list[dict], dict]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--check", action="store_true", help="re-assert existing files without rewriting")
-    ap.add_argument("--seed", type=int, default=20261221)
+    ap.add_argument("--seed", type=int, default=20270109)
     args = ap.parse_args()
     questions, blueprint = load_pool()
     if args.check:
@@ -300,13 +334,14 @@ def main() -> int:
     builder = Builder(questions, blueprint, args.seed)
     mocks = builder.build_all()
     seen = assert_mocks(mocks, questions, blueprint)
-    report = make_report(mocks, questions, seen, builder.borrowings)
+    report = make_report(mocks, questions, seen, builder.shortfalls)
     MOCKS.mkdir(parents=True, exist_ok=True)
     for m in mocks:
         (MOCKS / f"{m['id']}.json").write_text(dump(m), encoding="utf-8")
     (MOCKS / "report.json").write_text(dump(report), encoding="utf-8")
     t = report["totals"]
-    print(f"wrote {len(mocks)} mocks: unique used {t['unique_questions_used']}/{t['pool_size']}, repeats {t['repeat_total']}, borrowings {t['borrowings']}")
+    print(f"wrote {len(mocks)} mocks: unique used {t['unique_questions_used']}/{t['pool_size']}, repeats {t['repeat_total']}, "
+          f"unused {t['unused_pool']}, extra-repeat events {t['extra_repeat_events']}")
     return 0
 
 

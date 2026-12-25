@@ -1,0 +1,104 @@
+id: bd_hadoop
+title: "Hadoop Ecosystem, NoSQL & Big Data Tools"
+section: B
+group: "Big Data & AI"
+summary: "Name and purpose of each big data tool: Hadoop, HDFS, NameNode and DataNode, MapReduce, YARN, Hive, Pig, HBase, Spark and Kafka, the four types of NoSQL database with examples, and cloud storage such as Amazon S3."
+est_minutes: 43
+concepts:
+  - heading: "How C-CAT tests this"
+    body_md: |
+      Expect 1-2 of the roughly 5 Big Data questions to come from here (third-party estimate). They ask you to **name the tool for a job** or **the job of a tool**: "Big Data mostly uses which technology for storing data?", "Which database is commonly used for Big Data applications?", "Which of the following is an example of a NoSQL database?". Wrong options are names from the same family (MySQL, PostgreSQL, Oracle, SQLite). No commands, configuration values or code are asked.
+
+  - heading: "Hadoop and its three core parts"
+    body_md: |
+      **Apache Hadoop** is an open-source framework for **distributed storage and processing** of very large data sets on clusters of low-cost **commodity** computers.
+
+      | Core part | Job |
+      |---|---|
+      | **HDFS** | Storage |
+      | **MapReduce** | Processing |
+      | **YARN** | Resource management and job scheduling |
+
+      MySQL, Oracle and Tableau are not parts of Hadoop.
+
+  - heading: "HDFS, NameNode and DataNode"
+    body_md: |
+      - **HDFS = Hadoop Distributed File System**, the storage layer. It is the standard answer to "which technology stores big data".
+      - It **splits large files into blocks** and spreads them over many machines; it stores any type of data.
+      - Each block is **copied (replicated) on several nodes**, so data survives the failure of a machine.
+      - **NameNode** = master. Holds **metadata**: file names, directory tree, where each block is.
+      - **DataNodes** = slaves/workers. Hold the **actual data blocks**.
+      - The arrangement is **master-slave**.
+
+  - heading: "MapReduce and YARN"
+    body_md: |
+      - **MapReduce** is Hadoop's model for **processing large data sets in parallel** across the cluster.
+      - **Map phase:** turns the input into intermediate **key-value pairs**.
+      - **Reduce phase:** aggregates the values of each key and produces the **final output**.
+      - **YARN = Yet Another Resource Negotiator:** allocates cluster resources and schedules jobs.
+
+  - heading: "Tools around Hadoop"
+    body_md: |
+      | Tool | What it is | Key word |
+      |---|---|---|
+      | **Hive** | Data warehousing tool on Hadoop with SQL-like queries | **HiveQL** |
+      | **Pig** | Platform for data-processing scripts that run on Hadoop | **Pig Latin** |
+      | **HBase** | Column-oriented NoSQL database on top of HDFS | big data database |
+      | **Spark** | Fast distributed processing engine | **in-memory** |
+      | **Kafka** | Distributed messaging and event-streaming platform | **real-time streams** |
+      | **Tableau** (also Power BI) | Data visualisation tool | charts, dashboards |
+
+      Spark is faster than MapReduce because it keeps intermediate results in memory instead of writing each step to disk.
+
+      Programming languages widely used for big data: **Python, Java, Scala, R** (R mainly for statistics).
+
+  - heading: "NoSQL databases"
+    body_md: |
+      **NoSQL** databases have a flexible schema and scale horizontally (by adding servers), so they are the type typically used for big data that does not fit fixed tables. Relational databases (MySQL, PostgreSQL, Oracle, SQL Server, SQLite, MS Access) are **not** NoSQL.
+
+      | NoSQL type | Stores | Examples |
+      |---|---|---|
+      | **Document** | JSON-like documents | MongoDB |
+      | **Key-value** | Value looked up by a unique key | Redis, Amazon DynamoDB |
+      | **Column-family (wide-column)** | Data grouped by columns | HBase, Cassandra |
+      | **Graph** | Entities and their relationships (e.g. a social network) | Neo4j |
+
+  - heading: "Cloud storage"
+    body_md: |
+      - **Amazon S3 = Simple Storage Service**, the cloud object-storage service of Amazon Web Services; the usual answer to "cloud storage for big data".
+      - Main advantage of cloud storage: **scalability and flexibility**; capacity grows or shrinks on demand. It is reached over a network and takes any type of data.
+formulas: []
+shortcuts:
+  - "Store = HDFS, process = MapReduce, manage resources = YARN."
+  - "NameNode knows the names (metadata); DataNode holds the data."
+  - "Hive sounds like SQL (HiveQL); Pig speaks Pig Latin."
+  - "Spark = in-memory = fast. Kafka = streams."
+  - "Any option that is MySQL, PostgreSQL, Oracle or SQLite is relational, never NoSQL."
+worked_examples:
+  - problem: "Big Data mostly uses which technology for storing data? MySQL / Oracle / Hadoop HDFS / Microsoft SQL Server"
+    solution_md: "Three options are relational databases. **Hadoop HDFS** is the distributed file system built for big data."
+  - problem: "Which database is commonly used for Big Data applications? MySQL / SQLite / MS Access / HBase"
+    solution_md: "**HBase**, the NoSQL database of the Hadoop ecosystem. The others are traditional relational databases."
+  - problem: "In the Hadoop ecosystem, what is the function of the NameNode?"
+    solution_md: "It maintains **metadata** about the file system and block locations. The data blocks themselves are on DataNodes."
+  - problem: "Which of the following is NOT a NoSQL database? MongoDB / Cassandra / MySQL / HBase"
+    solution_md: "**MySQL** is relational. MongoDB (document), Cassandra and HBase (column-family) are NoSQL."
+  - problem: "Which tool lets users query Hadoop data with an SQL-like language?"
+    solution_md: "**Hive**, through HiveQL. Pig uses Pig Latin, a scripting language, not SQL."
+traps:
+  - "NameNode stores metadata, not the data blocks."
+  - "HDFS stores; MapReduce processes. Options often swap the two."
+  - "Hive (HiveQL) and Pig (Pig Latin) are swapped in options."
+  - "MySQL and PostgreSQL are offered beside MongoDB and HBase; only the last two are NoSQL."
+  - "Tableau is for visualisation, Kafka for streaming; neither stores big data."
+  - "Map makes key-value pairs; Reduce produces the final aggregated output."
+  - "YARN manages resources; it does not store data."
+high_yield:
+  - "HDFS is the technology used to store big data; its full form."
+  - "HBase as the big data database; examples of NoSQL databases (Cassandra, MongoDB, HBase)."
+  - "Which is NOT a NoSQL database / NOT a NoSQL type."
+  - "Amazon S3 as cloud storage."
+  - "Function of the NameNode; DataNodes store blocks."
+  - "Hive = SQL-like warehousing on Hadoop; Pig Latin belongs to Pig."
+  - "Role of YARN; purpose of MapReduce; Spark = in-memory processing; Kafka = real-time streaming."
+quiz_ids: [B-bd_hadoop-001, B-bd_hadoop-004, B-bd_hadoop-005, B-bd_hadoop-006, B-bd_hadoop-008, B-bd_hadoop-011, B-bd_hadoop-014, B-bd_hadoop-016, B-bd_hadoop-019, B-bd_hadoop-021, B-bd_hadoop-024, B-bd_hadoop-026, B-bd_hadoop-029, B-bd_hadoop-030, B-bd_hadoop-035]

@@ -303,7 +303,7 @@ export function confirmDialog({ title = 'Are you sure?', message = '', confirmTe
   });
 }
 
-export const DISCLAIMER_TEXT = 'Questions are original practice items modelled on reported C-CAT patterns, not copies of past papers. "Repeat rate" refers to high-yield question patterns that reappear across these mocks.';
+export const DISCLAIMER_TEXT = 'Questions are original practice items modelled on reported C-CAT patterns, not copies of past papers. "Repeat rate" means how many questions in a mock come back from earlier mocks.';
 export function disclaimer() {
   return h('div', { class: 'disclaimer', role: 'note' }, h('strong', 'Honest note: '), DISCLAIMER_TEXT);
 }

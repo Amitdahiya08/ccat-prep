@@ -54,7 +54,7 @@ function repeatInsight(result) {
       stat('Repeated questions right', `${right(repeats)} / ${repeats.length}`, `${repeatPct}% accuracy`),
       stat('New questions right', `${right(fresh)} / ${fresh.length}`, `${freshPct}% accuracy`)),
     h('p', { class: 'mt-0' }, verdict),
-    h('p', { class: 'hint' }, `Repeats come from high-yield patterns seen in ${result.repeat_info.earlier_mocks.length ? result.repeat_info.earlier_mocks.join(', ') : 'earlier mocks'}. ${repeats.filter((q) => q.high_yield).length} of the ${repeats.length} are tagged high-yield.`));
+    h('p', { class: 'hint' }, `Repeats come back from ${result.repeat_info.earlier_mocks.length ? result.repeat_info.earlier_mocks.join(', ') : 'earlier mocks'}. ${repeats.filter((q) => q.high_yield).length} of the ${repeats.length} are tagged high-yield.`));
 }
 
 export async function render(root, ctx) {

@@ -1,0 +1,90 @@
+id: oop_adv
+title: Operator Overloading, Templates, Exceptions & Other C++ Features
+section: B
+group: OOP using C++
+summary: Revision notes for the memorised-list part of C-CAT C++ - which operators cannot be overloaded or must be members, exception handling keywords and flow, templates, RTTI, namespaces, streams, new/delete, const and inline.
+est_minutes: 41
+concepts:
+  - heading: How this is asked
+    body_md: |
+      These are fact-recall one-liners that need exact lists. Operator-overloading restrictions and exception handling appeared in every 2017 paper (one or two questions each). Templates, RTTI, namespace, streams, new/delete, const and inline appear as an occasional single easy question. Code is almost never shown.
+  - heading: Operator overloading - the lists to memorise
+    body_md: |
+      An operator function is written with the keyword `operator`: `Complex operator+(const Complex &c);`. It is **compile-time polymorphism**.
+
+      | Rule | Operators |
+      |---|---|
+      | **Cannot be overloaded at all** | `.`  `.*`  `::`  `?:`  `sizeof` (also `typeid`) |
+      | **Only as a member function** (never friend) | `=`  `()`  `[]`  `->` |
+      | **Cannot be a member of your class** when used with cout/cin | `<<`  `>>` (left operand is the stream, so use a non-member, usually friend, function) |
+      | Can be member or friend | `+ - * / == < > += ++` and most others; `new` and `delete` can also be overloaded |
+
+      Number of explicit arguments:
+
+      | | Member function | Friend function |
+      |---|---|---|
+      | Unary operator | 0 | 1 |
+      | Binary operator | 1 | 2 |
+
+      Overloading **cannot** change the number of operands, the precedence or the associativity of an operator, **cannot** create new operator symbols, and needs at least one operand of a user-defined type.
+  - heading: Exception handling
+    body_md: |
+      - An **exception** is a **run-time error** (an abnormal condition while the program runs).
+      - Three keywords: **try** (block holding code that may fail), **throw** (raises the exception), **catch** (handles it). C++ has **no `finally`**.
+      - If nothing is thrown, the try block finishes, **all catch blocks are skipped** and execution continues after the last catch.
+      - If something is thrown, the rest of the try block is skipped, the matching catch runs, then execution continues after the catch blocks.
+      - One try can have several catch blocks. `catch(...)` catches **any type** and must be the **last** handler. A catch cannot exist without a try.
+      - Any type can be thrown, including built-in types (`throw 5;`).
+      - No matching handler anywhere: `terminate()` is called and the program ends abnormally.
+  - heading: Templates
+    body_md: |
+      - Templates give **genericity** (generic programming): one function or class written for many data types.
+      - Syntax: `template <class T> T big(T a, T b) { ... }` (`typename` may replace `class`).
+      - The compiler generates a separate version for each type used, at **compile time**.
+  - heading: RTTI
+    body_md: |
+      RTTI = Run-Time Type Information: finding the real type of an object while the program runs. It works only for **polymorphic classes** (classes with at least one virtual function). The operators are `typeid` and `dynamic_cast`.
+  - heading: Namespace, streams, new/delete, const, inline
+    body_md: |
+      - **namespace**: a named scope that groups names to **avoid name collisions**; `std::cout` uses the scope resolution operator.
+      - **cin** and **cout** are predefined **objects** (of istream and ostream), not functions or keywords. `<<` is the insertion (put-to) operator, `>>` the extraction (get-from) operator.
+      - File streams: **ifstream** reads, **ofstream** writes, **fstream** does both.
+      - **new** is the operator that allocates memory dynamically (and calls the constructor); **delete** releases it; `new int[10]` is released with `delete [] p;`. `malloc` is a function, not an operator.
+      - Memory allocated but no longer reachable and never released is a **memory leak**.
+      - **const** on a parameter tells the compiler the function must not modify the argument.
+      - **inline** functions are expanded at the place of call; suitable for **small, frequently called** functions (saves call overhead).
+formulas: []
+shortcuts:
+  - Cannot overload - remember "dot, dot-star, scope, ternary, sizeof".
+  - Member only - remember "= () [] ->" (assignment, call, subscript, arrow).
+  - Friend takes one more argument than member (unary 1 vs 0, binary 2 vs 1).
+  - "throw raises, try guards, catch handles; no finally in C++."
+  - RTTI goes with "polymorphic"; genericity goes with "templates".
+worked_examples:
+  - problem: "Which operator cannot be overloaded: `[]`, `->`, `sizeof`, `<<`?"
+    solution_md: Check against the forbidden list (`.`, `.*`, `::`, `?:`, `sizeof`). Only **sizeof** is on it; `[]` and `->` are overloadable but only as members.
+  - problem: "Which operator cannot be overloaded as a member function of the user's class: `+=`, `++`, `<<` (with cout), `()`?"
+    solution_md: For `cout << obj` the left operand is cout, not an object of the class, so `operator<<` must be a non-member function. Answer **<<**.
+  - problem: "Which operator cannot be overloaded using a friend function: `+=`, `<`, `->`, `-`?"
+    solution_md: The member-only list is `=`, `()`, `[]`, `->`. Answer **->**.
+  - problem: "`try { throw 5; cout << \"A\"; } catch (int x) { cout << \"B\" << x; } cout << \"C\";` What is printed?"
+    solution_md: The throw leaves the try block immediately (A is skipped), the int handler prints B5, then execution continues after the catch and prints C. Output **B5C**.
+traps:
+  - Mixing the two lists - `->`, `[]`, `()` and `=` CAN be overloaded (members only); `.`, `.*`, `::`, `?:`, `sizeof` cannot be overloaded at all.
+  - Picking `->` as not overloadable because `.` is not.
+  - Choosing try or catch for "exception is raised using"; the answer is throw.
+  - Treating finally as a C++ keyword.
+  - Thinking a default catch block runs when nothing is thrown; the catch blocks are simply skipped.
+  - Calling cin or cout a function or a keyword; they are objects.
+  - Choosing malloc as the C++ operator for dynamic allocation; malloc is a library function, new is the operator.
+  - Releasing an array with plain delete instead of delete [].
+high_yield:
+  - Which operator cannot be overloaded (`.`, `.*`, `::`, `?:`, `sizeof`).
+  - Which operator can be overloaded only as a member / cannot use a friend function (`=`, `()`, `[]`, `->`).
+  - Stream insertion `<<` cannot be a member of the user's class.
+  - Exception is raised using throw; try and catch are the other two keywords.
+  - Exception = run-time error.
+  - No exception thrown - catch blocks are skipped and execution continues after them.
+  - Genericity is supported by templates.
+  - RTTI applies to polymorphic classes.
+quiz_ids: [B-oop_adv-001, B-oop_adv-002, B-oop_adv-004, B-oop_adv-006, B-oop_adv-007, B-oop_adv-009, B-oop_adv-013, B-oop_adv-016, B-oop_adv-017, B-oop_adv-018, B-oop_adv-019, B-oop_adv-025, B-oop_adv-028, B-oop_adv-032]

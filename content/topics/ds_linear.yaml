@@ -2,207 +2,167 @@ id: ds_linear
 title: Arrays, Linked Lists, Stacks & Queues
 section: B
 group: Data Structures
-summary: The four linear structures and the questions built on them. You will learn why a stack is last-in first-out
-  and what that buys you, how to convert and evaluate infix, postfix and prefix expressions step by step, how
-  circular-queue indexes wrap, and how to reason about linked-list pointer changes without drawing a mess.
-est_minutes: 58
+summary: The most frequently asked part of the Data Structures block. Stack and queue terms and applications,
+  the circular-queue full condition, linked-list properties compared with arrays, and infix to postfix conversion,
+  which is the one worked question the real papers set.
+est_minutes: 41
 concepts:
-- heading: Why this matters and how C-CAT tests it
+- heading: How C-CAT tests this
   body_md: |
-    Arrays, linked lists, stacks and queues are the first data structures you meet, and in the C-CAT Data Structures block they supply some of the most predictable marks. The questions are short and procedural: evaluate a postfix expression, convert an infix expression to postfix, say which output sequence a stack can never produce, count the elements in a circular queue from its front and rear indices, or say what a small pointer-juggling loop does to a list. Each one is a mechanical procedure that you can do reliably if you have practised the trace once or twice.
+    Of the 42 Data Structures questions in the public real papers (2017 to 2019), about a third come from this chapter, and the 2025 and 2026 recalls say the same ("LIFO", "which data structure implements recursion", "decent questions on linked lists"). The style is fixed:
 
-    This chapter builds the structures in the order of how they relate to each other. We begin with the array, because everything else is a way of fixing one of its weaknesses. Then the linked list, which trades fast indexing for cheap insertion. Then the stack and the queue, which are not storage layouts at all but disciplines about the order in which items leave. We finish with expressions, because the stack is the tool that makes them computable, and with the exam patterns.
+    - **One-line recall**: "Which function is used to delete an element from the queue?", "Which is not an application of stack?", "For deleting an element from the beginning of the list, which representation is better?"
+    - **"Pick the wrong statement"** and two-statement true/false items.
+    - **One worked item: infix to postfix conversion.** It appeared in both of the most recent real papers (a short three-operand one, and a long one with seven operands, nested brackets and `^`).
+    - The **circular queue overflow condition** is the other item that separates candidates.
 
-    When you finish you should be able to trace a stack or queue through a sequence of operations without error, convert and evaluate the three expression notations, test a proposed stack output for validity, compute the number of elements in a circular queue under either index convention, and state the cost of the usual operations on arrays and lists.
-- heading: Arrays and the cost of shifting
+    There is no code and no tracing in these questions. The real papers do not ask postfix evaluation, push/pop sequences, pointer-count questions or deque traces. Expect 2 to 3 questions per paper from this chapter; all of them should be scored.
+- heading: Stack
   body_md: |
-    An array keeps its elements side by side in one block of memory. That layout gives it its one great strength: because every cell has the same size and the cells are consecutive, the address of element i is a single multiplication and addition away, so reading or writing A[i] takes the same time whether the array holds ten items or ten million. We call that O(1) random access.
+    A stack is a linear structure where insertion and deletion happen at **one end, the top**. Order: **LIFO** (Last In First Out), which is the same as "first in, last out".
 
-    The price of that layout is that the elements are packed tightly, and you cannot squeeze a new one in between. To insert a value at index k in an array that holds n elements, every element from index k to the end must first move one place to the right to open a gap, and only then can the new value be written. Deleting at index k has the opposite effect: everything after k moves one place left to close the hole. The number of moves is n - k for an insertion and n - k - 1 for a deletion. If an array of capacity 20 holds 10 elements and you insert at index 2, eight elements have to shift. Inserting at the very end needs no shifting, which is why appends are cheap and inserts at the front are expensive: at the front the shift count is n, so the operation is O(n).
+    | Term | Meaning |
+    |---|---|
+    | **push** | insert at the top |
+    | **pop** | remove from the top |
+    | **peek / peep / top** | read the top element without removing it |
+    | **overflow** | push on a full stack |
+    | **underflow** | pop on an empty stack |
 
-    Searching an unsorted array is O(n), because in the worst case you inspect every element. Searching a sorted array can be done in O(log n) by binary search, which you will meet in the sorting and searching chapter, but it exploits the O(1) indexing that arrays provide, and a linked list cannot offer that.
+    Push and pop are both O(1), in the array form and in the linked form.
 
-    Finally, a plain array has a fixed size decided when it is created. That is a nuisance when you do not know in advance how many items will arrive, and it is the main motivation for the next structure.
-- heading: Linked lists
+    **Applications of a stack** (memorise the list; the exam asks "which is NOT"):
+    - function calls and **recursion** (return addresses and local variables are kept on the run-time stack)
+    - **balancing symbols** (parentheses checking), used by the syntax analyser of a compiler
+    - **infix to postfix conversion** and evaluation of postfix expressions
+    - undo, backtracking, reversing a sequence
+
+    **Not** stack applications: job scheduling, printer spooling, serving requests in arrival order (these are queue jobs) and searching.
+
+    **Balancing symbols.** Read the expression left to right. An **opening bracket is pushed**. On a **closing bracket, pop the top** and check that it is the matching opening bracket. Operators and operands are ignored. The expression is balanced if every match succeeds and the stack is empty at the end.
+
+    **Linked representation of a stack.** Push and pop are done at the head of the list, so the head node is the top. The **last node, whose link is NULL, is the bottom of the stack**.
+- heading: Queue
   body_md: |
-    A linked list stores each element in its own small block called a node. A node holds the data and a pointer to the next node. The list itself is just a pointer to the first node, called the head, and the last node's pointer is NULL. Because nodes can live anywhere in memory, the list can grow one node at a time with no resizing and no shifting.
+    A queue is a linear structure where insertion happens at the **rear** and deletion at the **front**. Order: **FIFO** (First In First Out).
 
-    ```
-    head
-      |
-      v
-    +----+---+    +----+---+    +----+------+
-    | 10 | *-+--->| 20 | *-+--->| 30 | NULL |
-    +----+---+    +----+---+    +----+------+
-    ```
+    | Term | Meaning |
+    |---|---|
+    | **enqueue** | insert at the rear |
+    | **dequeue** | delete from the front |
+    | overflow / underflow | insert in a full queue / delete from an empty queue |
 
-    What you gain is cheap insertion and deletion once you hold a pointer to the right spot. To insert a new node after node p, you set new->next = p->next and then p->next = new. Two assignments, no matter how long the list is. The order matters: if you wrote p->next = new first, you would lose the rest of the list. Deleting the node after p is similar: p->next = p->next->next, followed by freeing the removed node.
+    **Applications**: printer spooling, CPU job scheduling (first come first served), buffers and pipes between processes, breadth-first traversal of a graph.
 
-    What you lose is direct access. To reach the k-th element you must follow k pointers from the head, so indexing and searching are O(n). The costs of the common operations on a singly linked list that has only a head pointer are therefore: insert at the head O(1), delete the head O(1), insert at the tail O(n) because you must walk to the end, delete the tail O(n) because you must find the second-last node whose pointer has to be reset to NULL, and search O(n). A frequent exam question asks for the cost of deleting the last node; the answer is O(n), even though it looks like a single operation.
+    **Circular queue.** In a simple array queue the slots freed at the front cannot be reused. A circular queue treats the array as a ring: after index n-1 comes index 0, so rear advances as **(rear + 1) % n**.
+    - **Full (overflow) condition: (rear + 1) % size == front.**
+    - `rear == size - 1` is the full test of a simple linear queue, not of a circular one.
 
-    A **doubly linked list** adds a pointer to the previous node. Now a node that you already hold a pointer to can be deleted in O(1), because you can reach both of its neighbours. Inserting a new node between two known neighbours takes four pointer assignments: the new node's prev and next, plus the next pointer of the left neighbour and the prev pointer of the right neighbour. In a **circular list** the last node points back to the first. If you keep a pointer to the tail rather than the head, both ends are reachable in O(1) (the head is tail->next), so inserting at the front or the rear is constant time, although deleting the tail still needs its predecessor and is O(n).
-- heading: Pointer tricks that the exam likes
+    **Priority queue.** The element removed is the one with the **highest priority**, not the one that arrived first. In a max priority queue the largest value has the highest priority.
+
+    A **deque** (double-ended queue) allows insertion and deletion at both ends. It appears only as a distractor.
+- heading: Linked list
   body_md: |
-    Three small techniques cover almost every list-manipulation question. The first is reversing a list with three pointers: prev, cur and nxt. In each step you remember the node after cur, point cur backwards to prev, and then step both prev and cur one node forward. Running it on the list 4, 3, 2, 1 step by step, the reversed portion grows as 4, then 3 4, then 2 3 4, then 1 2 3 4, and when cur falls off the end prev points to the new head. Questions often stop the loop early, for example after three iterations, and then reconnect the old head to the remaining part; in that case only the first three nodes end up reversed and the rest stays in order. Always trace the pointers on paper with the actual node values.
+    A linked list is a chain of **nodes**. Each node has a **data** part and a **link** (pointer) to the next node. Nodes are allocated at run time and are **not** in contiguous memory.
 
-    The second technique is the slow and fast pointer. Both start at the head; in each step slow moves one node and fast moves two, and the loop continues while fast and fast->next exist. When fast reaches the end, slow is at the middle. For a list of five nodes 10, 20, 30, 40, 50 the slow pointer stops at 30. For a list of six nodes 10, 20, 30, 40, 50, 60 it stops at 40, the second of the two middle nodes. The same idea detects a cycle: if there is a loop in the list, the fast pointer eventually laps the slow one and they meet, whereas on a loop-free list the fast pointer simply runs off the end. It uses O(1) extra space, which is the usual reason it is asked.
+    | Kind | Property |
+    |---|---|
+    | Singly linked | one pointer per node; last node's link is NULL; forward traversal only |
+    | Doubly linked | two pointers per node (previous and next); traversal both ways |
+    | Circular | last node points back to the first node; no NULL link |
 
-    The third is the habit of guarding the boundary cases. Before you trust any pointer code, ask what happens on an empty list, a one-node list and when the target is the head or the tail. An exam option that works for a general middle node but crashes on the head is usually the trap.
-- heading: "Stacks: last in, first out"
+    **Array versus linked list** (the single most asked comparison):
+
+    | Operation | Array | Singly linked list |
+    |---|---|---|
+    | Access the element at position i | **O(1)** | **O(n)**, must walk from the head |
+    | Insert / delete at the beginning | O(n), shifting needed | **O(1)**, only the head pointer changes |
+    | Delete the last node (head pointer only) | O(1) | O(n), must reach the second-last node |
+    | Size | fixed | grows and shrinks at run time |
+    | Extra memory | none | one pointer per node |
+
+    So "for deleting or inserting at the beginning, which representation is better?" is answered **linked list**, and "time to access the nth element of a linked list" is **O(n)**.
+
+    **Stack and queue from a linked list:**
+    - insert and delete at the **same end** (Insert_first + Delete_first) gives a **stack**
+    - insert at **one end** and delete at the **other** (Insert_end + Delete_first) gives a **queue**
+- heading: Infix to postfix conversion
   body_md: |
-    A stack is a collection with one open end. Think of a pile of plates: you add a plate to the top, and you can only take the top plate off. The operation that adds is **push**, the one that removes the top is **pop**, and **top** or **peek** reads it without removing. The defining behaviour is that the item removed is always the one pushed most recently, which we call last in, first out or LIFO. Popping an empty stack is called underflow; pushing onto a full fixed-size stack is overflow.
+    - **Infix**: operator between the operands, `A + B`. **Postfix** (reverse Polish): operator after the operands, `A B +`. **Prefix** (Polish): operator before, `+ A B`.
+    - Postfix needs no brackets, and the **operands keep their original left-to-right order**.
+    - The conversion uses a **stack** (of operators).
 
-    Because pops mirror pushes in reverse, a stack naturally remembers "where I came from". That is why it appears everywhere the computer must go back: the call stack that holds return addresses during function calls and recursion, the undo history of an editor, the back button of a browser, and the matching of nested brackets. In bracket matching you push each opening bracket, and on each closing bracket you pop and check that it is the matching kind; the string is balanced exactly when no mismatch occurs and the stack is empty at the end. The string `{[()]}` passes, while `([)]` fails at the first closing round bracket because the top is a square bracket.
+    **Precedence**: `^` highest, then `*` and `/`, then `+` and `-`. Operators of the same level are applied **left to right**.
 
-    Tracing a stack is just careful bookkeeping. Start with an empty stack and apply push 5, push 3, pop, push 8, pop, pop, push 2. After the first two pushes the stack holds 5, 3 with 3 on top. The pop returns 3. Push 8, then a pop returns 8, and another pop returns 5. Finally push 2, so the stack holds just 2. The values returned by pop, in order, are 3, 8, 5. Writing the stack contents after each operation is the safest technique, and the whole question takes half a minute.
+    **Exam method (bracket and move):**
+    1. Put brackets around every operation in precedence order.
+    2. Convert the innermost bracket first: write its two operands, then its operator.
+    3. Treat the converted piece as one operand and repeat outward.
 
-    A stack is implemented either with an array and a variable for the index of the top, in which case every operation is O(1), or with a linked list where push and pop both work at the head, which is also O(1).
-- heading: Which output sequences can a stack produce
-  body_md: |
-    A classic question gives the input 1, 2, 3, 4, 5 pushed in that order, with pops allowed at any moment, and asks which output order is impossible. The rule is simple once you see it: a value can only be popped when it is on top, and any value pushed earlier and still in the stack sits below it, so it cannot leave until everything above it has left. So a value waiting in the stack can only leave after every value pushed on top of it has left. In other words, once 3 has been popped while 1 and 2 are still waiting below it, 2 must come out before 1.
+    Examples:
+    - `P/Q-R` is `(P/Q)-R`, giving `PQ/` then **`PQ/R-`**
+    - `A+B*C` is `A+(B*C)`, giving **`ABC*+`**
+    - `A+(B-C)*D`: bracket gives `BC-`; times D gives `BC-D*`; plus A gives **`ABC-D*+`**
+    - `(A+B)*(C-D)/E`: `AB+` and `CD-`; `*` first (left to right) gives `AB+CD-*`; then `/E` gives **`AB+CD-*E/`**
 
-    The practical test is simulation. Walk through the proposed output sequence. For each value, push input numbers until that value is on top (if it is not already on the stack's top and has not yet been pushed), then pop it. If the value is buried in the stack under another item, the sequence is impossible. Take the three inputs 1, 2, 3. The output 2, 3, 1 works: push 1, push 2, pop 2, push 3, pop 3, pop 1. The output 3, 1, 2 does not work: to pop 3 first we must have pushed 1, 2 and 3, and then the top after popping 3 is 2, so the next pop gives 2, not 1. With inputs 1 to 4 the output 2, 4, 3, 1 is valid and 4, 3, 1, 2 is not, for the same reason as before: 1 is buried under 2.
-
-    The number of distinct output sequences from n inputs is the Catalan number C(n) = C(2n, n) / (n + 1). It is 5 for n = 3, 14 for n = 4 and 42 for n = 5; I confirmed these by checking every permutation with a small program. These are the same Catalan numbers you will meet again when counting binary search trees, which is no coincidence, because both count the ways to nest matched pairs.
-- heading: Queues, deques and priority queues
-  body_md: |
-    A queue is the opposite discipline: items leave in the order they arrived, first in, first out or FIFO. New items join at the **rear** (enqueue) and leave from the **front** (dequeue), as at a ticket counter. Queues model anything in which fairness matters: the ready queue of processes waiting for the CPU, print jobs, and the frontier of a breadth-first search.
-
-    Trace one the same way as a stack. Start empty; enqueue 4, enqueue 7, dequeue, enqueue 9, enqueue 2, dequeue, dequeue. After the first two enqueues the queue is 4, 7. The dequeue returns 4 (it was first in), leaving 7. Then 9 and 2 join: 7, 9, 2. The next two dequeues return 7 and 9, and the front is now 2. The dequeued values in order are 4, 7, 9.
-
-    A **deque** (double-ended queue) allows insertion and removal at both ends, so it can behave as either a stack or a queue. When tracing, keep the contents as a row written left to right, with front on the left. A **priority queue** is different in kind: the item that leaves is the one with the best priority, not the earliest one, and ties are broken by arrival order. If A(3), B(1), C(2), D(1) arrive and the smallest number is served first, the service order is B, D, C, A: the two priority-1 items come out in arrival order, then priority 2, then priority 3. A priority queue is usually implemented with a heap, which you will study with trees.
-
-    A queue can also be built from two stacks. Pushes go onto an in-stack; when a dequeue is requested and the out-stack is empty, everything is moved from the in-stack to the out-stack, which reverses the order, so the oldest item ends up on top. Each element is moved at most once, so the amortized cost of every operation is O(1), even though a single dequeue may cost O(n).
-- heading: Circular queues and index arithmetic
-  body_md: |
-    If you implement a queue in an array in the naive way, front and rear only ever move to the right, and soon the front part of the array is wasted empty space even though the queue is nearly empty. A circular queue fixes this by treating the array as a ring: when an index would pass the last cell, it wraps to cell 0. In code, moving an index forward is `i = (i + 1) % N`.
-
-    ```
-    N = 7   index:  0   1   2   3   4   5   6
-                   [c] [d] [ ] [ ] [ ] [a] [b]
-                        ^               ^
-                      rear=1         front=5
-    ```
-
-    There are two conventions for what `rear` means, and exam questions use both, so read the statement carefully. In the first, `rear` is the index of the next free slot. An empty queue has front == rear. If we do not keep a separate counter, we must leave one slot permanently empty so that a full queue can be told apart from an empty one; then the queue is full when (rear + 1) % N == front, the capacity is N - 1, and the number of elements is (rear - front + N) % N. In the second convention `rear` is the index of the last element, and then the number of elements is (rear - front + N) % N + 1. In the picture above, front = 5 and rear = 1 gives (1 - 5 + 7) % 7 + 1 = 4, the cells 5, 6, 0 and 1. Test the formula by listing the cells: that is the quickest check.
-
-    The multiple-choice version of "when is the queue full" almost always expects (rear + 1) % N == front, the standard test, and the version "how many elements can a circular queue of size n hold without a counter" expects n - 1. Wrong options to dismiss: rear == N - 1 only says rear is at the last cell, which a circular queue can legitimately wrap past; and front == rear means empty in the first convention.
-- heading: Infix, postfix and prefix notation
-  body_md: |
-    We write arithmetic with the operator between its operands, as in a + b. This is **infix**, and it needs precedence rules and brackets to be unambiguous. **Postfix** (reverse Polish) writes the operator after its operands, a b +. **Prefix** (Polish) writes it before, + a b. Both postfix and prefix need no brackets and no precedence rules at all, because the order of the symbols alone fixes the order of evaluation. That is what makes them convenient for a machine.
-
-    The precedence you need is: ^ (power) highest, then * and /, then + and -. Operators of equal precedence group left to right, so a - b - c means (a - b) - c, except ^ which groups right to left, so a ^ b ^ c means a ^ (b ^ c).
-
-    Converting by hand is easiest if you bracket first. For `a + b * (c - d) / e`: the bracket gives (c - d); * and / have equal precedence and group left to right, so (b * (c - d)) / e; the addition goes last. Writing each operator after its operands from the inside out gives `a b c d - * e / +`. The machine procedure does the same job with a stack of operators. Scan the input left to right. An operand goes straight to the output. An opening bracket is pushed. A closing bracket pops operators to the output until the opening bracket is found and discarded. For any other operator, first pop to the output every operator on the stack whose precedence is higher, or equal when the new operator is left-associative, and then push the new one. At the end pop everything. The trace for the expression above is:
-
-    ```
-    read   stack     output
-    a      -         a
-    +      +         a
-    b      +         ab
-    *      + *       ab
-    (      + * (     ab
-    c      + * (     abc
-    -      + * ( -   abc
-    d      + * ( -   abcd
-    )      + *       abcd-
-    /      + /       abcd-*
-    e      + /       abcd-*e
-    end    -         abcd-*e/+
-    ```
-
-    Notice the step at `/`: the stack top * has equal precedence and is left-associative, so it is popped before / is pushed. The stack is never deeper than four symbols here. For `a ^ b ^ c`, the second ^ does not pop the first because ^ is right-associative, so the result is `a b c ^ ^`.
-- heading: Evaluating postfix and prefix
-  body_md: |
-    Evaluating postfix uses an operand stack. Scan the tokens left to right; when you see a number, push it; when you see an operator, pop two numbers, apply the operator, and push the result. The detail that decides many questions is the order of the two pops: the first pop yields the **right** operand b and the second yields the left operand a, and the result is a OP b. That is why `9 3 -` gives 6 and not -6; for subtraction and division getting this backwards flips the answer.
-
-    Take `7 2 3 * - 4 2 / +`. Push 7, 2, 3, giving 7 2 3. The `*` pops 3 and 2 and pushes 6, so the stack is 7 6. The `-` pops 6 then 7 and pushes 7 - 6 = 1. Push 4 and 2; the `/` pops 2 and 4 and pushes 4 / 2 = 2, so the stack is 1 2. The `+` gives 3. The answer is 3, and the stack ends with exactly one item, which is a good sign that the expression was well formed. Another one that appears often is `2 3 2 ^ ^`: the first ^ computes 3 ^ 2 = 9 and the second computes 2 ^ 9 = 512.
-
-    Prefix expressions are evaluated by scanning from the right end to the left. Numbers are pushed; at an operator you pop two numbers, but now the first pop is the **left** operand and the second is the right operand. For `- * 6 2 + 3 4` scanning from the right: push 4, push 3, the `+` makes 7; push 2, push 6, the `*` makes 12; then `-` computes 12 - 7 = 5. A quick structural test: a valid prefix expression starts with an operator and ends with an operand, and a valid postfix expression starts with operands and ends with an operator.
-- heading: Exam patterns and how to attack each one
-  body_md: |
-    **Postfix evaluation or conversion.** Write the stack after every token. Do not do two steps in your head. If the question wants a conversion, use the table above with three columns, and apply the pop rule at every operator. When ^ appears, remember it is right-associative.
-
-    **Stack output validity.** Simulate: for each wanted output, push inputs until it is on top, then pop. If it is buried, the sequence is impossible. For "how many sequences" the answer is a Catalan number: 5, 14, 42 for 3, 4, 5 items.
-
-    **Circular queue.** Decide which convention the question uses: rear is the last element (count is (rear - front + N) % N + 1) or rear is the next free slot (count is (rear - front + N) % N). When in doubt, list the occupied indices on paper; with N = 7, front = 5, rear = 1 as the last element the cells are 5, 6, 0, 1. "Full" is (rear + 1) % N == front and capacity is N - 1.
-
-    **Linked-list code.** Draw the nodes as boxes with arrows and update the arrows one assignment at a time. The three-pointer reversal reverses a prefix of the list when the loop is cut short; the old head must be reconnected to what remains. Deleting the tail of a singly linked list with only a head pointer is O(n).
-
-    **Array versus list.** Array: O(1) access, O(n) insertion and deletion in the middle because of shifting. Linked list: O(n) access, O(1) insertion and deletion once you hold the position. Any question that says "which operation is O(1) for an array but O(n) for a linked list" is asking for indexed access.
-
-    **Which structure for the task.** Undo, recursion, bracket matching and expression evaluation point to a stack. Scheduling, buffering and breadth-first search point to a queue.
-- heading: If you remember only five things
-  body_md: |
-    First, a stack is last in, first out and a queue is first in, first out; trace either by writing its contents after every operation. Second, a value can only leave a stack when it is on top, so an output order is impossible if it asks for a value that is buried, and the number of possible orders for n pushes is the Catalan number C(2n, n) / (n + 1). Third, postfix evaluation pops the right operand first and then the left, prefix evaluation scans from the right with the left operand popped first, and infix to postfix pops operators of higher or equal precedence before pushing a new one, except that ^ is right-associative. Fourth, circular queue indexes wrap with % N; it is full when (rear + 1) % N == front, holds at most N - 1 items without a counter, and the element count is (rear - front + N) % N, plus 1 if rear points to the last element. Fifth, arrays give O(1) access but O(n) insertion by shifting, linked lists give O(1) insertion at a known place but O(n) access, and deleting the tail of a singly linked list with only a head is O(n).
+    **Checking the options quickly**: the operands must be in the same order as in the infix form; the last operator of the postfix string is the operator applied last in the infix expression; with `P - Q + R` the minus is applied before the plus, so the string reads `P Q - R +`, never `P Q R + -`.
 formulas:
-- name: Stack output sequences
-  formula: C(n) = C(2n, n) / (n + 1)
-  note: Number of valid pop orders for pushes 1..n in order; 5, 14, 42 for n = 3, 4, 5.
-- name: Circular queue count (rear = next free slot)
-  formula: (rear - front + N) % N
-  note: Empty when front == rear; full when (rear + 1) % N == front; capacity N - 1.
-- name: Circular queue count (rear = last element)
-  formula: (rear - front + N) % N + 1
-  note: List the occupied cells to check it.
-- name: Shifts on array insert
-  formula: n - index
-  note: Elements from the index to the end move one place right. Deleting at an index shifts n - index - 1.
-- name: Postfix operator rule
-  formula: pop b, pop a, push (a OP b)
-  note: The first pop is the right operand. Prefix, scanned right to left, pops the left operand first.
+- name: Circular queue full (overflow)
+  formula: (rear + 1) % size == front
+  note: The answer in the real paper. rear == size - 1 is only for a linear queue.
+- name: Circular queue advance
+  formula: rear = (rear + 1) % size
+  note: After index size-1 the next position is 0.
+- name: Operator precedence for conversion
+  formula: ^  >  * /  >  + -
+  note: Equal precedence is taken left to right. Brackets override everything.
+- name: Cost table
+  formula: array access O(1); linked-list access O(n); insert/delete at list head O(1); push, pop, enqueue, dequeue O(1)
+  note: These four facts answer most complexity questions from this chapter.
 shortcuts:
-- 'Prefix check: the first symbol is an operator and the last an operand; postfix is the reverse.'
-- 'To test a stack output sequence, simulate: push until the wanted value is on top, then pop it; if it is buried, the sequence is impossible.'
-- 'Convert infix by fully bracketing it first, then move each operator to the end of its bracket for postfix.'
-- 'Circular queue: write the occupied indexes out; with the last-element convention the count is the number of cells from front to rear going around.'
-- 'Linked-list code: after each assignment redraw the arrows; never do two pointer changes in your head.'
+- 'Same end in and out: stack. Opposite ends: queue.'
+- In any postfix option the operand letters must appear in the original order. Strike out options that reorder them.
+- For a long conversion, find the operator applied last in the infix form; the correct option ends with it.
+- 'Stack applications: recursion, balancing symbols, infix to postfix. If the option talks about scheduling or arrival order, it is a queue.'
+- Anything "at the beginning" favours a linked list; anything "by position or index" favours an array.
 worked_examples:
-- problem: Convert a + b * c - d / e to postfix and then evaluate it for a = 6, b = 3, c = 4, d = 8, e = 2.
+- problem: 'For the infix expression X/Y-Z, the equivalent postfix expression is (a) XY-Z/ (b) XY/Z- (c) XYZ/- (d) XYZ-/'
+  solution_md: '`/` has higher precedence, so the expression is `(X/Y)-Z`. Convert the bracket: `XY/`. Then subtract
+    Z: `XY/Z-`. Answer **(b)**. Option (c) would mean `X-(Y/Z)`.'
+- problem: 'Convert ((K + (L * M) - N) / ((R ^ S) - T)) to postfix.'
   solution_md: |
-    Precedence first: b * c and d / e bind tighter than + and -, and the + and - group left to right, so the bracketed form is ((a + (b * c)) - (d / e)). Moving each operator after its operands gives **a b c * + d e / -**. To evaluate, substitute the values: 6 3 4 * + 8 2 / -. Push 6, 3, 4; the * gives 3 * 4 = 12 so the stack is 6 12; the + gives 18; push 8 and 2; the / gives 8 / 2 = 4, so the stack is 18 4; the - pops 4 then 18 and gives 18 - 4 = **14**. As a check, 6 + 12 - 4 = 14 directly.
-- problem: Evaluate the postfix expression 7 2 3 * - 4 2 / + and the prefix expression - * 6 2 + 3 4.
-  solution_md: |
-    Postfix: after 7 2 3 the stack is 7, 2, 3. The * pops 3 and 2, pushes 6, leaving 7, 6. The - pops 6 (right) then 7 (left), pushes 7 - 6 = 1. Then 4 and 2 are pushed; the / pops 2 and 4 and pushes 2, leaving 1, 2. The + pushes 3. Answer **3**. Prefix: scan right to left. Push 4, 3; the + pops 3 then 4 and pushes 7. Push 2, 6; the * pops 6 then 2 and pushes 12. The - pops 12 (left) then 7 (right) and pushes 12 - 7 = **5**. Both were checked by running a short evaluator.
-- problem: Pushes 1, 2, 3, 4 are performed in order with pops interleaved. Which of the outputs 2 4 3 1, 4 3 1 2 and 3 4 2 1 are possible, and how many outputs are possible in total?
-  solution_md: |
-    Test each by simulation. For 2 4 3 1, push 1, push 2, pop 2; push 3, push 4, pop 4, pop 3, pop 1; this works. For 4 3 1 2, push 1 to 4 and pop 4, pop 3; the stack is now 1, 2 with 2 on top, so the next pop gives 2, not 1; **impossible**. For 3 4 2 1, push 1, 2, 3 and pop 3; push 4 and pop 4; pop 2, pop 1; this works. The total number of possible outputs is the Catalan number C(8, 4) / 5 = 70 / 5 = **14**, which agrees with a brute-force check of all 24 permutations.
-- problem: A circular queue of size N = 7 has front = 5 and rear = 1, where rear is the index of the last element. How many elements does it hold, and how many more can be added if one slot is kept empty to distinguish full from empty?
-  solution_md: |
-    Count: (1 - 5 + 7) % 7 + 1 = 3 + 1 = **4**. The occupied cells are 5, 6, 0 and 1, which confirms it. If one cell must stay empty the capacity is N - 1 = 6, so **2 more** items can be added. With six items in the ring, exactly one cell is left empty, and that spare cell is what lets the full test (rear + 1) % N == front work in the next-free-slot convention.
-- problem: A singly linked list holds 4 -> 3 -> 2 -> 1. Show how the three-pointer loop prev, cur, nxt transforms it, and state the result.
-  solution_md: |
-    Initially prev = NULL and cur is node 4. Pass 1: nxt = node 3; node 4's next is set to NULL; prev = node 4; cur = node 3. The reversed part is 4. Pass 2: nxt = node 2; node 3's next is set to node 4; prev = node 3; cur = node 2. Reversed part: 3 -> 4. Pass 3: reversed part 2 -> 3 -> 4. Pass 4: reversed part 1 -> 2 -> 3 -> 4 and cur becomes NULL. The loop ends and the new head is prev, giving **1 -> 2 -> 3 -> 4**. Each node was visited once, so the whole reversal is O(n) time and O(1) extra space.
-- problem: Priority 3 item A, priority 1 item B, priority 2 item C and priority 1 item D arrive in that order. Smallest number is served first, ties by arrival. In what order are they served?
-  solution_md: |
-    Group by priority. The priority-1 items are B and D, and B arrived earlier, so B is served before D. Then the priority-2 item C, and finally the priority-3 item A. The service order is **B, D, C, A**. A plain FIFO queue would have given A, B, C, D, which shows why the priority queue is a different structure.
+    Left part: `L*M` gives `LM*`. Then `K + LM*` gives `KLM*+`. Then `- N` gives `KLM*+N-` (plus before minus, left to right).
+    Right part: `R^S` gives `RS^`. Then `- T` gives `RS^T-`.
+    Join with the outer division: **`K L M * + N - R S ^ T - /`**.
+    Distractors differ only in where `+` and `-` of the left part sit; `K L M * N - +` is wrong because it subtracts N before adding K.
+- problem: 'Overflow condition for a circular queue of size n with front and rear pointers is (a) rear == n-1 (b) rear == front (c) (rear+1) % n == front (d) front == 0'
+  solution_md: The queue is full when the position after rear, taken circularly, is the front. Answer **(c)**.
+    Option (a) is the linear-queue test.
+- problem: 'Which is not an application of a stack? (a) Balancing parentheses (b) Keeping track of function calls (c) Infix to postfix conversion (d) Job scheduling'
+  solution_md: Job scheduling serves jobs in arrival order and uses a queue. Answer **(d)**.
+- problem: '___ is obtained by using Insert_end() and Delete_first() on a singly linked list. (a) Stack (b) Queue (c) Tree (d) Graph'
+  solution_md: Insertion at one end and deletion at the other end is FIFO. Answer **(b) Queue**. With Insert_first()
+    and Delete_first() the answer would be Stack.
 traps:
-- Reversing the operand order for - and / in postfix evaluation; the first pop is the right operand, so 9 3 - is 6.
-- Treating ^ as left-associative, so that a ^ b ^ c becomes a b ^ c ^ instead of a b c ^ ^.
-- Using rear == N - 1 as the "full" test of a circular queue, when the queue can wrap and the correct test is (rear + 1) % N == front.
-- Assuming deleting the tail of a singly linked list with only a head pointer is O(1); you must walk to the second-last node.
-- Mixing the two circular-queue conventions, so you add or omit the final + 1 in the count formula.
-- Forgetting to pop down to the opening bracket when a closing bracket is read in infix-to-postfix conversion, or leaving the bracket in the output.
-- Judging a stack output sequence by eye instead of simulating; buried values are easy to miss.
-- Writing p->next = new before new->next = p->next when inserting, which loses the rest of the list.
-- Saying a stack is a storage layout; it is a discipline of access that can be built on an array or a list.
+- Swapping the names. push/pop are stack words; enqueue/dequeue are queue words. "Pop" offered for a queue is the standard distractor.
+- peek (or peep) reads the top; it does not remove it.
+- Overflow is push on a full structure; underflow is pop or dequeue on an empty one.
+- In a linked stack the NULL link marks the bottom, not the top.
+- In balancing symbols only opening brackets are pushed. Closing brackets, operators and operands are never pushed.
+- Choosing rear == n-1 as the circular-queue full condition.
+- 'In postfix conversion, doing + before - (or * before /) when they stand left to right at the same level. P-Q+R is PQ-R+.'
+- Saying an array is better for deletion at the beginning. It needs shifting; the linked list is better.
+- Saying access to the nth element of a linked list is O(1). It is O(n).
 high_yield:
-- Postfix evaluation and infix to postfix conversion, including the ^ right-associativity case.
-- Circular queue full/empty condition and element count from front and rear.
-- Impossible stack output sequences and the Catalan count.
-- Balanced parentheses using a stack.
-- Linked-list pointer manipulation and reversal, and the complexity of its operations.
-- Array insertion shift counts and array versus list complexity.
-quiz_ids:
-- B-ds_linear-001
-- B-ds_linear-002
-- B-ds_linear-003
-- B-ds_linear-004
-- B-ds_linear-005
-- B-ds_linear-006
-- B-ds_linear-010
-- B-ds_linear-013
-- B-ds_linear-014
-- B-ds_linear-015
-- B-ds_linear-018
-- B-ds_linear-019
+- 'Stack is LIFO; push inserts, pop removes, peek reads the top.'
+- 'Queue is FIFO; enqueue at the rear, dequeue from the front.'
+- 'Which is NOT an application of stack: job scheduling / anything served in arrival order.'
+- 'Balancing symbols: opening brackets are pushed.'
+- Recursion and function calls use a stack.
+- 'Circular queue overflow: (rear + 1) % size == front.'
+- 'Infix to postfix conversion, short (P/Q-R gives PQ/R-) and long with brackets and ^.'
+- Insert or delete at the beginning is better in a linked list; nth element access in a linked list is O(n).
+- 'Insert_end + Delete_first on a linked list gives a queue; linked stack: NULL link is the bottom.'
+quiz_ids: [B-ds_linear-034, B-ds_linear-037, B-ds_linear-038, B-ds_linear-040, B-ds_linear-042, B-ds_linear-045,
+  B-ds_linear-046, B-ds_linear-014, B-ds_linear-049, B-ds_linear-055, B-ds_linear-056, B-ds_linear-057,
+  B-ds_linear-058, B-ds_linear-059, B-ds_linear-061]

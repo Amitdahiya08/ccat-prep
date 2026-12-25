@@ -1,0 +1,104 @@
+id: oop_inherit
+title: Inheritance, Polymorphism & Virtual Functions
+section: B
+group: OOP using C++
+summary: Revision notes for the inheritance and polymorphism one-liners of C-CAT Section B - naming the inheritance type, access modes, constructor and destructor order, overloading versus overriding, virtual functions, the vtable and abstract classes.
+est_minutes: 41
+concepts:
+  - heading: How this is asked
+    body_md: |
+      Almost every question is a one-line recall item: fill the blank, "which is NOT true", or "pick the valid statement". Code is rare and short (10-15 lines): one multilevel call-resolution output question and one protected-inheritance reasoning question are the only reported code items. Learn the tables below by heart; do not spend time on long output puzzles.
+  - heading: Types of inheritance
+    body_md: |
+      Inheritance lets a new class (**derived / child / sub class**) reuse the members of an existing class (**base / parent / super class**). Syntax: `class Derived : mode Base { };`
+
+      | Type | Picture | Declaration clue |
+      |---|---|---|
+      | Single | one base, one derived | `class B : public A` |
+      | Multiple | one derived, **two or more direct bases** | `class C : public A, public B` |
+      | Multilevel | a chain A -> B -> C | `class B : public A` then `class C : public B` |
+      | Hierarchical | **one base, several derived** | `class B : public A`, `class C : public A` |
+      | Hybrid | a mix of two or more of the above | - |
+
+      There is no "distributed", "nested" or "polymorphic" inheritance.
+  - heading: Access modes (visibility modes)
+    body_md: |
+      What a base member becomes inside the derived class:
+
+      | Base member | public mode | protected mode | private mode |
+      |---|---|---|---|
+      | public | public | protected | private |
+      | protected | protected | protected | private |
+      | private | not accessible | not accessible | not accessible |
+
+      - Default mode for `class D : B` is **private**.
+      - Private members of the base can never be accessed directly by the derived class, whatever the mode.
+      - **protected** = visible in the class and its derived classes, hidden from outside code.
+      - With `class D : protected B`, a public function of B is protected in D, so `d.fun()` in `main()` does not compile, while `b.fun()` does.
+  - heading: Constructors and destructors in inheritance
+    body_md: |
+      - Creating a derived object runs **base constructor first, then derived**. Destructors run in the **reverse** order (derived first, base last).
+      - Number of constructors called = number of classes in the chain: X derived from Y gives 2; A -> B -> C gives 3.
+      - Arguments reach the base through the initialiser list: `Circle(int r, int c) : Shape(c) { }`.
+      - Constructors and destructors are **not inherited**; the derived class only calls them.
+  - heading: Overloading versus overriding
+    body_md: |
+      | | Overloading | Overriding |
+      |---|---|---|
+      | Where | same scope / same class | base class and derived class |
+      | Signature | same name, **different parameter list** | same name, **same parameter list** |
+      | Return type | plays no part (cannot differ in return type alone) | same |
+      | Binding | compile time (early, static) | run time (late, dynamic) when the function is virtual |
+      | Polymorphism | compile-time | run-time |
+
+      Compile-time polymorphism: function overloading, operator overloading, templates. Run-time polymorphism: virtual functions.
+  - heading: Virtual functions, binding and the vtable
+    body_md: |
+      - A **virtual function** is a base class member function declared with the keyword `virtual` so that derived classes can override it. Called through a base pointer or reference, the version of the **actual object** runs: run-time (late, dynamic) binding.
+      - Without `virtual`, a call through a base pointer is bound from the **pointer type**: the base version runs (early, static binding).
+      - Called on an object directly, the nearest definition up the chain is used: with `Shape::name()`, `Polygon::name()` and an empty `Square : Polygon`, `s.name()` runs Polygon's.
+      - **vtable**: one table **per class**, holding the addresses of its virtual functions. **vptr**: a hidden pointer **per object** to its class's vtable. "Every object contains a vtable" is false.
+      - A **constructor cannot be virtual**; a destructor can. A virtual function must be a non-static member.
+  - heading: Pure virtual functions and abstract classes
+    body_md: |
+      - Pure virtual function: `virtual void draw() = 0;` (no body in the class).
+      - A class with **at least one** pure virtual function is an **abstract class**. Objects of it cannot be created: the number of instances is always **0**.
+      - Pointers and references to an abstract class are allowed: `Shape *p;` is valid, `Shape s;`, `Shape arr[3];` and `new Shape` are not.
+      - Use: to give a **common interface** that derived classes must implement.
+      - A derived class that does not override every pure virtual function is itself abstract.
+formulas: []
+shortcuts:
+  - Two bases after the colon means multiple; a chain means multilevel; one base with many children means hierarchical.
+  - Inherited access = the more restrictive of (member's access, inheritance mode); private base members are never reachable.
+  - Constructors go top-down (base to derived), destructors bottom-up. Count of constructors = number of classes in the chain.
+  - Same parameters = overriding; different parameters = overloading.
+  - vtable per class, vptr per object.
+worked_examples:
+  - problem: "`class Tablet : public Computer, public Phone { };` is an example of which inheritance?"
+    solution_md: Tablet has two direct base classes, so it is **multiple** inheritance. (Multilevel would need a chain.)
+  - problem: "`class Base { public: void f(); }; class Der : protected Base { };` In main: `Base b; Der d; b.f(); d.f();` Which calls compile?"
+    solution_md: f() is public in Base, so `b.f()` compiles. Protected inheritance makes f() protected in Der, so `d.f()` from main is an error. **Only the Base object can call it.**
+  - problem: "Classes P and Q : public P both define `void show()`, and `class R : public Q { };` is empty. What does `R r; r.show();` call?"
+    solution_md: R has no show(), so the compiler looks in the nearest base, Q. **Q's show() runs**; it hides P's.
+  - problem: "A and B : public A each print their name in the constructor and a lower-case letter in the destructor. Output of `B obj;` in main?"
+    solution_md: Constructors base then derived (`AB`), destructors in reverse (`ba`), so the output is **ABba**.
+traps:
+  - Confusing multiple (many bases) with multilevel (a chain) and with hierarchical (many children).
+  - Saying protected-mode inheritance keeps public members public; they become protected.
+  - Thinking each object has its own vtable; the object has only a vptr.
+  - Choosing "function overriding" or "compile-time polymorphism" for what virtual functions achieve; the expected answer is run-time polymorphism / run-time binding.
+  - Believing overloaded functions must have different return types; only the parameter list matters.
+  - Answering 1 for the number of constructors called for a derived object; the base constructor runs too.
+  - Marking "a constructor can be virtual" as true; only the destructor can be virtual.
+  - Thinking an abstract class can have one object; it can have none, only pointers and references.
+high_yield:
+  - Name the inheritance type from a declaration (multiple vs multilevel vs hierarchical).
+  - Protected and private inheritance modes; private base members are never accessible in the derived class.
+  - How many constructors run for a derived object, and the order of constructors and destructors.
+  - "Base-class initialiser syntax `Derived(args) : Base(arg) { }`."
+  - Function overloading = same name, different parameters = compile-time polymorphism.
+  - Virtual functions give run-time binding; a constructor cannot be virtual.
+  - vtable is per class, each object holds a vptr ("which is not true about vtable").
+  - An abstract class can have 0 instances; its use is a common interface for derived classes.
+  - Short multilevel-inheritance output question (nearest base definition is called).
+quiz_ids: [B-oop_inherit-001, B-oop_inherit-002, B-oop_inherit-007, B-oop_inherit-012, B-oop_inherit-013, B-oop_inherit-016, B-oop_inherit-010, B-oop_inherit-021, B-oop_inherit-026, B-oop_inherit-028, B-oop_inherit-031, B-oop_inherit-032, B-oop_inherit-033, B-oop_inherit-036]

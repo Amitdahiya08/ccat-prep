@@ -1,0 +1,88 @@
+id: eng_completion
+title: "Sentence Completion (One and Two Blanks)"
+section: A
+group: English
+summary: Vocabulary-based sentence completion in the Barron's GRE style, with one blank or two. It is the hardest English in the real papers (0 to 3 questions) and is solved by reading the logic of the sentence, not by grammar.
+est_minutes: 40
+concepts:
+  - heading: What the paper asks
+    body_md: |
+      The instruction is "Choose the option that best completes the sentence." Both 2017 papers carried three such questions (Q14 to Q16), most of them with **two blanks** and options written as word pairs (`regrettable; difficult`). Barron's GRE is one of the official reference books, and the items follow its style. Recent papers have 0 to 3.
+
+      These are **vocabulary and logic** questions. Every option is grammatical; only one makes sense. (Blanks that test prepositions, articles, tenses or agreement are a different, easier type and are covered under Grammar.)
+
+      Cloze passages (a paragraph with many blanks) are not reported and are not covered here.
+  - heading: "Step 1: find the signal word"
+    body_md: |
+      The sentence always tells you how the blank relates to the rest. Look for the signal first.
+
+      | Signal | Relation | The blank must be |
+      |---|---|---|
+      | although, though, but, yet, however, unlike, far from, once ... now, despite | contrast | the **opposite** of the other part |
+      | because, since, so ... that, therefore, thereby, for | cause and effect | the **cause or result** of the other part |
+      | and, moreover, ; (semicolon), : (colon), that is | support or explanation | the **same idea**, often restated after the colon |
+      | not X; merely Y / no X; only Y | correction | a weaker or different thing than X |
+
+      Examples: "**Although** the plot was ____, the acting made it worth watching" needs a negative word (feeble). "A circus performer's life is ____**:** the troupe rarely stays in one town" needs a word the second half defines (itinerant).
+  - heading: "Step 2: predict, then match"
+    body_md: |
+      Cover the options and say your own plain word for the blank. Then pick the option nearest to it. For "The drug gave only ____ relief; within hours the pain returned", you predict *short-lived*, and the match is *transient*.
+
+      Decide first whether the blank is **positive or negative**. That alone usually removes two options, even when you do not know every word.
+  - heading: Two blanks
+    body_md: |
+      1. Start with the **easier blank** (often the second). Strike out every option whose word fails there.
+      2. Test the survivors in the other blank.
+      3. Read the full sentence with both words. Both must fit; an option that is perfect in one blank and wrong in the other is the standard trap.
+      4. Check the **relation between the two blanks**. With *although / far from / once ... now* the two words pull in opposite directions; with *because / so ... that* they pull the same way. An option whose two words are near-synonyms cannot fit a contrast sentence.
+  - heading: Words worth knowing (GRE-style, seen in this pattern)
+    body_md: |
+      | Word | Meaning | Word | Meaning |
+      |---|---|---|---|
+      | itinerant | travelling from place to place | sedentary | settled, sitting |
+      | intrinsic | belonging naturally, built in | transient | lasting a short time |
+      | ambiguous | having more than one meaning | explicit | stated clearly |
+      | plausible | seeming reasonable | flawed | having a fault |
+      | sceptical | doubting | dispel | to drive away (doubts, fears) |
+      | gregarious | fond of company | reserved | quiet, slow to show feelings |
+      | impartial | not taking sides | suppress | to keep from being known |
+      | cordial | warm and friendly | hostility | unfriendliness, enmity |
+      | frugal | careful with money | extravagance | wasteful spending |
+      | deride | to mock | hail | to praise loudly |
+      | acclaim | to praise publicly | dismiss | to reject as unimportant |
+      | autocratic | ruling alone, taking no advice | curt | rudely brief |
+      | turbulent | rough, violent | desolate | empty and ruined |
+      | flimsy | weak, thin | meagre | very small in amount |
+      | feeble | weak | hollow | empty, insincere |
+      | evade | to escape, avoid | postpone | to put off |
+      | plummet | to fall steeply | encyclopaedic | covering everything |
+      | regrettable | to be sorry about | laudable | deserving praise |
+formulas: []
+shortcuts:
+  - Circle the signal word (although, because, far from, unlike, but) before you read the options.
+  - Decide positive or negative for each blank; eliminate on that alone.
+  - "In a two-blank item, kill options on one blank first; never test all eight words at once."
+  - A colon or semicolon usually means the second half explains the blank; look there for the definition.
+  - "If an option's two words mean nearly the same and the sentence has 'although' or 'far from', that option is out."
+worked_examples:
+  - problem: "It is ____ that some drivers ignore the speed limit and thereby make the road more ____ for everyone. (a) fortunate; risky (b) regrettable; dangerous (c) unforgivable; pleasant (d) laudable; unsafe"
+    solution_md: "Second blank: ignoring the limit makes the road *dangerous / risky / unsafe*, so (c) is out. First blank: ignoring the limit is a bad thing, so *fortunate* and *laudable* (praiseworthy) are out. Answer **(b)**."
+  - problem: "Although his early work was ____ by the critics, his later novels were ____ as masterpieces. (a) praised; hailed (b) ignored; rejected (c) dismissed; acclaimed (d) admired; condemned"
+    solution_md: "'Although' needs a contrast between the two blanks, and 'as masterpieces' needs a word of praise in the second blank: hailed or acclaimed. (a) has no contrast (praised, hailed). Answer **(c)**."
+  - problem: "A salesman's job is necessarily ____: he spends most of the month travelling from one town to the next. (a) a lucrative (b) an itinerant (c) a sedentary (d) a tedious"
+    solution_md: "The colon introduces the explanation: travelling from town to town. The word that means exactly that is *itinerant*. *Sedentary* is the opposite. Answer **(b)**."
+  - problem: "Far from being ____ by her defeat, the player returned the next season more ____ than ever. (a) discouraged; determined (b) pleased; confident (c) crushed; nervous (d) encouraged; eager"
+    solution_md: "'Far from being X ... more Y' makes X and Y opposites, and a returning player is positive in the second blank. *Discouraged* (negative) against *determined* (positive) fits. Answer **(a)**."
+traps:
+  - An option that fits one blank perfectly and fails the other; always test both words.
+  - Picking a word that fits the topic of the sentence but ignores the signal word (choosing a positive word after 'although ... worth watching').
+  - "'Far from being X' means not X at all; the rest of the sentence describes the opposite of X."
+  - "'Only', 'merely' and 'no more than' call for a small or weak word, never a strong one."
+  - Two options with the same first word; the second blank decides between them.
+  - Choosing the most difficult-looking word; the key is the word that fits the logic, hard or easy.
+high_yield:
+  - "Two-blank contrast sentences with although / though / far from / unlike."
+  - "Two-blank cause-and-effect sentences with 'It is ____ that ... thereby ...' or 'so ____ that'."
+  - "One-blank sentence where the clause after a colon, semicolon or 'because' defines the missing word (itinerant, intrinsic)."
+  - "Praise against criticism pairs: dismissed / acclaimed, derided / hailed."
+quiz_ids: [A-eng_completion-006, A-eng_completion-014, A-eng_completion-015, A-eng_completion-017, A-eng_completion-018, A-eng_completion-020, A-eng_completion-021, A-eng_completion-022, A-eng_completion-023, A-eng_completion-024, A-eng_completion-025, A-eng_completion-030]

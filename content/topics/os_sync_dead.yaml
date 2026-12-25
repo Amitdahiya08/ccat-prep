@@ -2,182 +2,80 @@ id: os_sync_dead
 title: Synchronization & Deadlocks
 section: B
 group: Operating Systems
-summary: "Why two processes sharing data can corrupt it, how semaphores and locks prevent that, and how deadlock arises, is avoided and is detected. You will trace the producer-consumer and philosophers problems and run the Banker's algorithm by hand."
-est_minutes: 55
+summary: 'What a semaphore, mutex, critical section and race condition are, and deadlock at definition level: the four necessary conditions, starvation versus deadlock, and what Banker''s algorithm is for. No algorithm tracing is asked.'
+est_minutes: 36
 concepts:
-  - heading: "Why this chapter matters and how C-CAT tests it"
-    body_md: |
-      Synchronization and deadlock are two halves of one story. The first half asks how several processes (or threads) can safely touch the same data. The second half asks what goes wrong when the tools we use to make that safe are themselves misused, so that processes end up waiting for each other forever. In C-CAT-style papers this chapter yields a steady handful of questions, and they come in a small number of recognisable shapes: a definition question (which of these is not one of the four conditions for deadlock, what does a mutex guarantee that a binary semaphore does not), a semaphore-trace question (what is the final value, how many processes are blocked, what is printed), a "minimum resources" question, and a Banker's algorithm question asking for a safe sequence or whether a request can be granted.
-
-      After reading this chapter you should be able to do five things without hesitation. First, state the three requirements of a critical-section solution and say which common wrong answer ("strict alternation") violates which one. Second, trace `wait` and `signal` on a counting semaphore and read the blocked count from a negative value. Third, write down the initial values and the correct order of operations for the bounded-buffer problem. Fourth, name the four necessary conditions for deadlock and match each prevention technique to the condition it breaks. Fifth, run the safety algorithm on a table of Allocation, Max and Available in about two minutes.
-
-      None of this needs deep theory. It needs a clear mental picture of what a race looks like, a habit of writing small tables while you work, and a few reflexes. The chapter builds those in order: first the problem, then the tools, then the classic puzzles, then deadlock, then the Banker's algorithm with a full worked table.
-
-  - heading: "The problem: a race condition, and what a correct solution must provide"
-    body_md: |
-      Imagine a shared bank balance stored in memory, and two clerks who each add a deposit. A deposit looks like one step to a human, but the machine performs it as three: load the balance into a register, add the amount, store the register back. Suppose the balance is 100, clerk A deposits 10 and clerk B deposits 20. If A loads 100, then B loads 100, then A stores 110, then B stores 120, the final balance is 120. The correct answer is 130. A's deposit has vanished, not because anyone made an arithmetic error, but because the two sequences of three steps were interleaved in an unlucky way.
-
-      That situation has a name: a **race condition** is a situation in which the outcome of a computation depends on the relative order in which the steps of several processes happen to be scheduled. The word "race" is apt, because whichever process gets its store in last wins. The dangerous feature is that the bug is intermittent. Run the program a thousand times and most runs will be fine, because most of the time one clerk finishes all three steps before the other begins. This is exactly why the operating system must give programmers a deliberate way to prevent interleaving instead of hoping for the best.
-
-      The piece of code that touches the shared data is called the **critical section**. The surrounding structure is conventionally drawn as four parts: an *entry section* where the process asks permission, the critical section itself, an *exit section* where it announces it is done, and the *remainder section* for everything else. A solution to the critical-section problem is a protocol for the entry and exit sections that makes the three-step deposit behave as if it were one indivisible step.
-
-      Three requirements define a correct solution, and C-CAT questions test them by offering a plausible-looking scheme and asking which requirement it breaks. **Mutual exclusion** says that at most one process may be inside its critical section at any moment. This is the whole point; without it the race above can happen. **Progress** says that if no process is in its critical section and some processes want to enter, then only the processes that are not in their remainder sections may take part in deciding who goes next, and the decision cannot be postponed forever. In plain words: a process that is not interested in the critical section must never be able to block one that is. **Bounded waiting** says that once a process has asked to enter, there is a limit on how many times other processes may enter ahead of it. This prevents starvation of an unlucky process.
-
-      The classic wrong answer is *strict alternation*: a shared variable `turn` holds 0 or 1, and process 0 enters only when `turn == 0`, then sets `turn = 1` on exit; process 1 does the mirror image. Mutual exclusion holds, but progress fails. If process 1 is busy in its remainder section for an hour, process 0 enters once, hands the turn over, and then cannot enter again, even though nobody is in the critical section. A process outside its critical section is blocking one that wants in. This is why the question "which is NOT a requirement of a correct solution" has the answer "strict alternation".
-
-      Notice that none of the three requirements says anything about speed or about the number of CPUs. They are logical properties. A solution is correct if it satisfies all three under every possible interleaving, which is why such solutions are subtle and why we prefer to build them once, in the operating system, and give programmers a simple tool.
-
-  - heading: "Hardware and software tools: Peterson, test-and-set, mutex"
-    body_md: |
-      The earliest software solution for two processes is **Peterson's algorithm**. Each process has a flag saying "I want in", and a shared `turn` variable says whose turn it is to wait. To enter, process i sets its flag, politely sets `turn` to the other process, and then waits while the other's flag is set and it is the other's turn. Because the last writer of `turn` always loses the tie, exactly one process proceeds. It satisfies all three requirements, but it only works for two processes and assumes memory operations happen in program order, which modern hardware does not guarantee without special instructions. Treat it as a famous example, not a practical tool.
-
-      Real systems use atomic hardware instructions. **Test-and-set** reads a memory word and sets it to 1 in a single indivisible step, returning the old value. A lock built from it is a loop: keep executing test-and-set until it returns 0, meaning you were the one who changed the lock from free to taken. Such a lock is a **spinlock** because the waiting process spins, burning CPU cycles in a busy-waiting loop. Spinlocks are efficient only when the critical section is very short or the machine has several CPUs; on a single CPU a spinning process just wastes its time slice while the lock holder sits descheduled.
-
-      A **mutex** is a lock with ownership. The thread that locked it must be the thread that unlocks it. This is the one exam fact to remember about mutexes, because it is the cleanest difference from a binary semaphore, which any process may signal. A mutex is also usually implemented so that a waiting thread sleeps instead of spinning. A **monitor** is a language-level construct that bundles shared data with the procedures that access it and allows only one thread inside the monitor at a time, so the compiler inserts the locking for you.
-
-  - heading: "Semaphores: the central tool"
-    body_md: |
-      A **semaphore** is an integer variable that, apart from initialisation, is changed only through two atomic operations. `wait(S)` (also called P or down) decrements S, and if the result would be negative the caller blocks. `signal(S)` (also called V or up) increments S, and if there are blocked processes, one of them is woken. A useful picture is a stack of tokens: `wait` takes a token and sleeps if none are left; `signal` puts one back.
-
-      With the textbook "blocking" implementation, the value of S can go negative, and then the magnitude has a meaning: S = -k means exactly k processes are blocked on that semaphore. That is the reason behind a question that appears in many variants: *semaphore starts at 3, ten waits and two signals complete, what is the value?* The final value is the initial value minus the number of waits plus the number of signals, 3 - 10 + 2 = -5, so five processes are blocked. Keep that one equation in your head; it answers every such question, and you do not need to know the order in which the calls happened, only the totals.
-
-      A **binary semaphore** has values 0 or 1 and is used for mutual exclusion: initialise to 1, put `wait` before the critical section and `signal` after. A **counting semaphore** has an unbounded non-negative initial value and models a pool of identical resources, such as five printers. Semaphores can also be used for ordering rather than exclusion. If S starts at 0, P1 executes "print A; signal(S)" and P2 executes "wait(S); print B", then whatever the scheduler does, the output is always A then B, because P2 cannot pass its `wait` until P1 has signalled, and P1 only signals after printing A. Initial value 0 means "an event that has not yet happened".
-
-  - heading: "The bounded-buffer (producer-consumer) problem"
-    body_md: |
-      A producer puts items into a buffer of N slots and a consumer takes them out. Three things must be ensured: the producer must wait when the buffer is full, the consumer must wait when it is empty, and the two must not corrupt the buffer by touching it simultaneously. The standard solution uses three semaphores: `mutex = 1` protects the buffer itself, `empty = N` counts free slots, and `full = 0` counts occupied slots.
-
-      ```
-      Producer                    Consumer
-      --------                    --------
-      produce item                wait(full)     // any item to take?
-      wait(empty)    // room?     wait(mutex)
-      wait(mutex)                 remove item
-      insert item                 signal(mutex)
-      signal(mutex)               signal(empty)  // one more free slot
-      signal(full)   // new item  consume item
-      ```
-
-      Read it line by line. The producer first claims a free slot with `wait(empty)`. Only then does it take the buffer lock, insert, release the lock, and announce a new item with `signal(full)`. The consumer mirrors this: claim an item, lock, remove, unlock, announce a free slot. The initial values come straight from the meaning of the counters: initially all N slots are free, so `empty = N`, and no item exists, so `full = 0`.
-
-      The order of the two `wait` calls is the single most tested detail. If the producer does `wait(mutex)` first and then `wait(empty)`, consider a full buffer: the producer takes the mutex, finds empty = 0, and blocks while still holding the mutex. The consumer now wants to remove an item, but it cannot get the mutex, so it can never execute `signal(empty)`. Each is waiting for something only the other can provide, and the system is deadlocked. The rule of thumb: wait on the counting semaphores (empty, full) first, take the mutex last, and release in the reverse order.
-
-  - heading: "Readers-writers and dining philosophers"
-    body_md: |
-      In the **readers-writers problem**, a shared database may be read by many readers at once, but a writer needs exclusive access. In the first solution, readers have priority: a new reader may enter whenever at least one reader is already inside. The consequence is that a steady stream of overlapping readers can keep the count above zero forever, and a waiting writer never gets in. So in the reader-priority solution, **writers can starve**. Giving writers priority reverses the risk and lets readers starve. Many exam questions simply ask "which group may starve", and the answer follows the priority.
-
-      In the **dining philosophers problem**, five philosophers sit around a table with five forks, one between each neighbouring pair. To eat, a philosopher needs both adjacent forks. The naive protocol is: pick up the left fork, then the right fork, eat, put both down. If all five philosophers become hungry at once and each picks up the left fork, every one of them holds one fork and waits for a neighbour's fork that will never be released. That is deadlock, and it shows the four conditions at work: forks are exclusive, each philosopher holds one while waiting for another, nobody takes a fork away, and the wait forms a circle.
-
-      There are standard cures, each of which breaks one condition. Allow at most four philosophers to sit at the table at once, so at least one can always get two forks. Require a philosopher to pick up both forks only if both are available, as a single atomic step, which removes hold-and-wait. Or make odd-numbered philosophers pick up the left fork first and even-numbered the right first, which breaks the circular pattern. The exam answer is usually "allow at most N-1 philosophers" or "pick both forks together".
-
-  - heading: "Deadlock: definition and the four conditions"
-    body_md: |
-      A set of processes is in **deadlock** when each process in the set is waiting for an event, typically the release of a resource, that can be caused only by another process in the same set. Nobody can proceed, so nobody ever releases anything. The classic picture is a one-lane bridge with a car arriving from each end: each waits for the other to back up.
-
-      Deadlock can occur only if four conditions hold simultaneously. **Mutual exclusion**: at least one resource is held in a non-sharable mode, so a second requester must wait. **Hold and wait**: a process holds at least one resource while waiting to acquire more. **No preemption**: a resource can be released only voluntarily by the process holding it, not taken away. **Circular wait**: there is a chain of processes P0, P1, ..., Pn where each waits for a resource held by the next and Pn waits for one held by P0. These are necessary conditions, not sufficient ones: having all four present does not prove a deadlock exists, but removing any one makes deadlock impossible. Note carefully that "bounded waiting" is a critical-section requirement, not a deadlock condition; it is a favourite wrong option in the "which is not one of the four conditions" question.
-
-      This gives a clean way to organise the three strategies. **Prevention** designs the system so at least one condition can never hold. **Avoidance** lets all four conditions be possible but examines each request and refuses those that could lead to trouble. **Detection and recovery** lets deadlock happen, finds it, and repairs it. A fourth, unofficial strategy is to ignore the problem, which is what most general-purpose operating systems effectively do for application-level deadlocks.
-
-  - heading: "Prevention, avoidance, detection and recovery"
-    body_md: |
-      Each prevention technique attacks one condition. Mutual exclusion usually cannot be removed, because some resources (a printer, a writable file) are inherently exclusive. Hold and wait is broken by making a process request all its resources at once before starting, or by making it release everything before asking for more; the price is poor utilisation and possible starvation. No preemption is broken by allowing the system to take resources from a waiting process, which works for state that is easily saved, such as CPU registers or memory pages, but not for a printer mid-page. Circular wait is broken by assigning every resource type a number and requiring processes to request resources only in increasing order of number; a cycle would need some process to request a lower number while holding a higher one, which the rule forbids. That is the answer to the common question "global numbering of resources prevents deadlock by breaking ___": circular wait.
-
-      **Avoidance** needs advance information: each process declares the maximum it may ever need. The system tracks whether it is in a **safe state**, meaning there exists some order (a safe sequence) in which every process can be run to completion with the resources currently free plus those released by earlier finishers. A request is granted only if the resulting state is still safe. The relationship between the three words is worth fixing precisely: deadlock is a subset of unsafe states. Safe means deadlock is impossible if we stay careful. Unsafe means deadlock is possible, not that it has happened. A very common trap is calling an unsafe state "a deadlock".
-
-      With **resource-allocation graphs**, draw an edge from a process to a resource it requests and from a resource instance to the process holding it. If every resource type has a single instance, a cycle in the graph means deadlock has certainly occurred. If some types have multiple instances, a cycle only signals that deadlock is possible; you must run a detection algorithm similar to the safety test. **Recovery** from a detected deadlock has two main options: terminate processes (all of them, or one at a time until the cycle breaks) or preempt resources from some processes and roll them back. Choosing victims by the cost of termination and avoiding starvation of the same victim are the usual considerations.
-
-  - heading: "The Banker's algorithm, step by step"
-    body_md: |
-      The Banker's algorithm is avoidance for resources with multiple instances. It uses three tables per process: **Allocation** (what it holds now), **Max** (the most it may ever want), and the derived **Need = Max - Allocation** (what it may still ask for). There is also a vector **Available** of free units of each resource type.
-
-      The **safety algorithm** works like this. Set Work equal to Available and mark every process unfinished. Look for an unfinished process whose Need is less than or equal to Work in every column. If you find one, pretend it runs to completion: add its Allocation to Work, mark it finished, and append it to the sequence. Repeat. If all processes finish, the state is safe and the order you found is a safe sequence; if you get stuck with some unfinished process whose Need exceeds Work, the state is unsafe. Remember that several safe sequences may exist, and a multiple-choice question usually lists several orders of which only some are valid, so you test each option the same way.
-
-      The **resource-request algorithm** handles a request from process Pi. First check Request <= Need (otherwise the process is exceeding its declared maximum: an error). Then check Request <= Available (otherwise Pi must wait). Then pretend to grant: subtract Request from Available, add it to Pi's Allocation, subtract it from Pi's Need, and run the safety algorithm on the pretend state. If it is safe, make the allocation real; if not, Pi waits and the old state is restored. The detail to remember is that "enough resources are free right now" is not enough: the request must also leave the system safe.
-
-  - heading: "A full worked table"
-    body_md: |
-      Take five processes and three resource types (A, B, C), with Available = (2, 2, 1).
-
-      | Process | Allocation | Max | Need |
-      |---|---|---|---|
-      | P0 | 1 0 1 | 4 2 2 | 3 2 1 |
-      | P1 | 2 1 0 | 3 2 1 | 1 1 1 |
-      | P2 | 1 3 1 | 2 4 3 | 1 1 2 |
-      | P3 | 0 1 2 | 2 2 3 | 2 1 1 |
-      | P4 | 1 1 1 | 3 3 2 | 2 2 1 |
-
-      Need is Max minus Allocation, column by column (P0: 4-1, 2-0, 2-1 = 3 2 1). Now run the safety test with Work = (2, 2, 1). P0 needs 3 2 1, and 3 > 2, so no. P1 needs 1 1 1, which fits, so P1 runs and Work becomes (2,2,1) + (2,1,0) = (4, 3, 1). Scan again: P0 needs 3 2 1 <= 4 3 1, yes. Work becomes (4,3,1) + (1,0,1) = (5, 3, 2). P2 needs 1 1 2 <= 5 3 2, yes: Work = (6, 6, 3). P3 needs 2 1 1, yes: Work = (6, 7, 5). P4 needs 2 2 1, yes: Work = (7, 8, 6). All five finished, so the state is **safe** with sequence P1, P0, P2, P3, P4. Other valid orders also exist, so an option list may contain several correct-looking sequences; test each one.
-
-      Now test requests against the original state. If P0 asks for (0, 2, 0): it is within Need (3 2 1) and within Available (2 2 1), so we pretend to grant it. Available becomes (2, 0, 1) and P0's Need becomes (3, 0, 1). Does any process now fit? P1 needs 1 1 1, and the middle column is 0 against 1, so no. P2 needs 1 1 2, no. P3 needs 2 1 1, no. P4 needs 2 2 1, no. P0 itself needs 3 in the first column against 2, no. Nobody can finish, so the pretend state is unsafe and the request is denied, even though the resources are physically free. Compare P3 asking for (2, 0, 0): it is within Need and Available. After pretending, Available is (0, 2, 1) and P3's Need becomes (0, 1, 1), which fits, so P3 can finish and return all its units; the rest then proceed one by one, and the state is safe. That request is granted.
-
-  - heading: "Exam patterns and how to attack each in under a minute"
-    body_md: |
-      **Minimum resources for deadlock freedom.** If n processes each need at most m units of a single resource type, the system is deadlock-free when the number of units R satisfies R >= n(m - 1) + 1. The reasoning is the worst case: every process holds m - 1 units and each is stuck one short; one extra unit lets somebody finish and release everything. For 4 processes needing up to 3 units each, the worst case holds 4 x 2 = 8 units, so 9 units guarantee freedom. Be careful when the question asks for the largest number of processes for given resources: invert the same inequality.
-
-      **Semaphore arithmetic.** Use final = initial - waits + signals. If the answer is negative, the blocked count is its absolute value. For a mutual exclusion semaphore starting at 1, a value of -2 means one process is inside and two are waiting. When a question gives code with several processes and asks for possible outputs, ask which `wait` can run before which `signal`; start by finding the semaphores with initial value 0.
-
-      **Banker's questions.** Always compute Need first, from Max - Allocation, because options often show Max and Allocation to tempt you into using the wrong matrix. Then run Work forward, writing the new Work vector after each step. If an option sequence is given, test it in order; a sequence is valid only if each process fits at its turn. Do not be misled by a process with large Allocation: only Need matters when testing whether it can finish.
-
-      **Definitions.** Four conditions (mutual exclusion, hold and wait, no preemption, circular wait), the match between prevention and the broken condition (resource ordering breaks circular wait; all-at-once requests break hold and wait), and "a cycle means deadlock only for single-instance resources" together cover most of the theory questions. For producer-consumer, remember mutex = 1, empty = N, full = 0.
-
-  - heading: "If you remember only five things"
-    body_md: |
-      First, a race condition is an outcome that depends on scheduling order, and a correct critical-section solution needs mutual exclusion, progress and bounded waiting; strict alternation fails progress. Second, a semaphore's final value is initial minus waits plus signals, and a negative value counts the blocked processes. Third, in the bounded buffer the semaphores are mutex = 1, empty = N, full = 0, and you always wait on the counting semaphore before the mutex, otherwise a full buffer deadlocks the system. Fourth, deadlock needs all four of mutual exclusion, hold and wait, no preemption and circular wait; resource ordering breaks circular wait, and an unsafe state is only a danger, not yet a deadlock. Fifth, in the Banker's algorithm compute Need = Max - Allocation, then repeatedly pick a process whose Need fits in Work and add its Allocation back; if every process can be placed, the order you built is a safe sequence.
-formulas:
-  - name: Need matrix
-    formula: Need = Max - Allocation
-    note: Computed per process and per resource type, column by column.
-  - name: Deadlock-free minimum
-    formula: R >= n(m-1) + 1
-    note: n processes, each needing at most m units of one resource type.
-  - name: Semaphore value
-    formula: S_final = S_initial - (#wait) + (#signal)
-    note: If negative, its magnitude is the number of blocked processes.
-  - name: Safety test step
-    formula: if Need_i <= Work then Work = Work + Allocation_i
-    note: Repeat until every process is placed or none fits.
-  - name: Request test
-    formula: Request <= Need and Request <= Available, then test the state after granting
-    note: Both checks passing is not enough; the new state must be safe.
+- heading: How C-CAT asks this topic
+  body_md: |
+    One question, sometimes two, per paper and always a one-liner: "Semaphore is used for solving ___", "Banker's algorithm is used in handling situations related to ___", "A process waiting indefinitely for a resource while other processes use it is called ___". Real papers have **not** asked Banker's safe-sequence calculations, resource-allocation-graph analysis or semaphore code traces. Learn what each term is and what it is for.
+- heading: Synchronization terms
+  body_md: |
+    - **Race condition**: several processes access shared data concurrently and the result depends on the order of execution.
+    - **Critical section**: the segment of code in which a process accesses shared data or resources. Only one process may be in its critical section at a time.
+    - **Mutual exclusion**: if one process is executing in its critical section, no other process can be in its critical section. Achieved with a **mutex lock** or a **semaphore**.
+    - **Semaphore**: an integer variable used for **process synchronization**, accessed only through two atomic operations: **wait()** (also P; decrements) and **signal()** (also V; increments).
+      - **Binary semaphore**: value only **0 or 1** (behaves like a mutex lock).
+      - **Counting semaphore**: any non-negative integer value; controls a resource with several instances.
+    - A semaphore synchronises access to shared resources and so prevents race conditions. It is not a memory-management or I/O tool.
+- heading: Deadlock
+  body_md: |
+    - **Deadlock**: a set of processes in which each process is waiting for a resource held by another process in the set; none can ever proceed.
+    - **Four necessary conditions** (all must hold at the same time):
+      1. **Mutual exclusion**: at least one resource is non-sharable (one process at a time).
+      2. **Hold and wait**: a process holds at least one resource and waits for others.
+      3. **No preemption**: a resource cannot be taken away from the process holding it.
+      4. **Circular wait**: P0 waits for P1, P1 for P2, ..., Pn for P0.
+    - **Handling deadlocks**:
+      - **Prevention**: make sure at least one of the four conditions can never hold. Example: number the resources and request them only in increasing order → no **circular wait**.
+      - **Avoidance**: grant a request only if the system stays in a **safe state**. **Banker's algorithm** is the deadlock-avoidance algorithm.
+      - **Detection and recovery**: let it happen, detect it, then abort processes or preempt resources.
+      - Ignore the problem (what most general-purpose operating systems do).
+    - **Safe state**: there is some order in which all processes can finish. Safe state → no deadlock. Unsafe state → deadlock is possible, not certain.
+- heading: Starvation versus deadlock
+  body_md: |
+    | | Deadlock | Starvation |
+    |---|---|---|
+    | What happens | Processes wait for each other in a cycle; none proceeds | One process waits indefinitely while **others keep getting** the resource |
+    | System progress | The deadlocked set makes no progress | The rest of the system works normally |
+    | Typical cause | The four conditions hold together | Priority scheduling, SJF, unfair resource allocation |
+    | Remedy | Prevention, avoidance, detection and recovery | **Aging** |
+formulas: []
 shortcuts:
-  - "To find the minimum resources for deadlock freedom, give every process one unit less than it needs, then add one."
-  - "In a safe-sequence question, test each option sequence step by step with a running Work vector."
-  - "With a single instance of every resource, just look for a cycle in the graph."
-  - "For a semaphore trace, add up the waits and signals first; order does not matter for the final value."
-  - "A semaphore initialised to 0 is an ordering tool: the process that waits on it cannot run until another signals."
+- Semaphore → synchronization. Banker's → deadlock (avoidance). Aging → starvation.
+- The condition list uses NO preemption. An option that says just 'preemption' is the odd one out.
 worked_examples:
-  - problem: "4 processes each need up to 3 units of one resource. What is the minimum number of units that guarantees deadlock freedom?"
-    solution_md: |
-      Worst case, every process holds 2 units (one short of its maximum): 4 x 2 = 8 units are in use and everyone waits. One more unit lets one process reach 3, finish and release 3 units, which then lets the others finish. So R = n(m - 1) + 1 = 4 x 2 + 1 = **9**.
-  - problem: "Semaphore S starts at 3. Ten wait operations and two signal operations are completed. What is S and how many processes are blocked?"
-    solution_md: |
-      S = 3 - 10 + 2 = -5. The magnitude of a negative value is the blocked count, so the value is **-5** and **5** processes are blocked. As a cross-check, three waits succeed immediately using the three tokens, the remaining seven would block, and two signals wake two of them, leaving five.
-  - problem: "Using the table in this chapter (Available = 2 2 1), is the state safe? Give a safe sequence."
-    solution_md: |
-      Need rows: P0 3 2 1, P1 1 1 1, P2 1 1 2, P3 2 1 1, P4 2 2 1. Work = 2 2 1. P1 fits, Work becomes 4 3 1. P0 fits (3 2 1), Work 5 3 2. P2 fits, Work 6 6 3. P3 fits, Work 6 7 5. P4 fits, Work 7 8 6. All five finish, so the state is **safe**, with sequence **P1, P0, P2, P3, P4**.
-  - problem: "In the same state, P0 requests (0, 2, 0). Should it be granted?"
-    solution_md: |
-      Request (0,2,0) <= Need (3,2,1) and <= Available (2,2,1), so pretend to grant. Available becomes (2,0,1). Every other process needs at least 1 in the middle column and Available has 0 there; P0 needs 3 in the first column against 2. No process can finish, so the state is **unsafe** and the request is **denied** (P0 must wait), even though the units are physically free.
-  - problem: "A bounded buffer has 8 slots. Give the initial semaphore values, and explain what happens if the producer swaps its two waits."
-    solution_md: |
-      mutex = 1, empty = 8, full = 0. If the producer executes wait(mutex) before wait(empty), then when the buffer is full (empty = 0) it holds the mutex while blocked on empty. The consumer needs the mutex to remove an item and so can never signal(empty). Each waits for the other: **deadlock**.
-  - problem: "Process P1 executes: print A; signal(S). Process P2 executes: wait(S); print B. S starts at 0. What can be printed?"
-    solution_md: |
-      P2 cannot pass wait(S) until P1 has executed signal(S), and P1 signals only after printing A. So A is always printed before B, and the output is always **AB**.
+- problem: 'Banker''s algorithm is used in handling situations related to: fragmentation, page fault, deadlock, context switching?'
+  solution_md: '**Deadlock.** It is the deadlock-avoidance algorithm: a request is granted only if the resulting state is safe.'
+- problem: A process waits indefinitely for a resource while other processes are using it. Deadlock or starvation?
+  solution_md: '**Starvation.** Other processes are making progress, so the system is not deadlocked; one process is being postponed indefinitely.'
+- problem: 'Which is not a necessary condition for deadlock: mutual exclusion, hold and wait, preemption, circular wait?'
+  solution_md: '**Preemption.** The condition is *no* preemption.'
 traps:
-  - "Mixing up Need with Allocation or Max; the safety test uses Need, and Need = Max - Allocation."
-  - "Granting a request because it fits in Available; the request must also leave the system in a safe state."
-  - "Calling an unsafe state a deadlock; unsafe means deadlock is possible, and deadlock is only a subset of unsafe states."
-  - "Treating a cycle in a resource-allocation graph as proof of deadlock when resources have several instances; it is then only a warning."
-  - "Putting wait(mutex) before wait(empty) in the producer; a full buffer then leaves the producer holding the lock that the consumer needs."
-  - "Listing bounded waiting as one of the four deadlock conditions; it belongs to the critical-section requirements."
-  - "Saying strict alternation is a valid solution; it satisfies mutual exclusion but violates progress."
-  - "Forgetting that a mutex must be released by its owner, while a binary semaphore may be signalled by a different process."
+- 'Starvation is not deadlock: in starvation the other processes continue to run.'
+- Banker's algorithm is avoidance, not prevention and not detection.
+- Binary semaphore values are 0 and 1, not -1 and 1.
+- wait() decrements, signal() increments.
+- Resource ordering removes circular wait, not hold and wait.
+- Older question banks key 'semaphores prevent deadlock'; the accurate purpose is synchronization (preventing race conditions).
 high_yield:
-  - "Safe sequence or safe-state test with the Banker's algorithm."
-  - "Four conditions for deadlock and how each prevention technique breaks one of them."
-  - "Minimum resources for deadlock freedom, R = n(m-1) + 1."
-  - "Producer-consumer initial semaphore values and the wait order."
-  - "Dining philosophers deadlock and its fixes."
-  - "Semaphore value arithmetic and reading blocked processes from a negative value."
-quiz_ids: [B-os_sync_dead-001, B-os_sync_dead-002, B-os_sync_dead-005, B-os_sync_dead-006, B-os_sync_dead-007, B-os_sync_dead-008, B-os_sync_dead-009, B-os_sync_dead-010, B-os_sync_dead-011, B-os_sync_dead-013]
+- Semaphore is used for process synchronization; operations wait and signal.
+- Binary semaphore = 0 or 1; counting semaphore = any non-negative value.
+- Mutual exclusion in a critical section via mutex or semaphore.
+- Four necessary conditions for deadlock and the odd one out.
+- Banker's algorithm = deadlock avoidance.
+- Starvation = waiting indefinitely while others proceed.
+- Resource ordering breaks circular wait.
+quiz_ids:
+- B-os_sync_dead-015
+- B-os_sync_dead-016
+- B-os_sync_dead-017
+- B-os_sync_dead-018
+- B-os_sync_dead-019
+- B-os_sync_dead-021
+- B-os_sync_dead-020
+- B-os_sync_dead-002
+- B-os_sync_dead-025
+- B-os_sync_dead-030
+- B-os_sync_dead-022
+- B-os_sync_dead-009
+- B-os_sync_dead-024

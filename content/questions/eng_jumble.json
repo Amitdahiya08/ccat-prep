@@ -1,642 +1,317 @@
 [
-  {
-    "id": "A-eng_jumble-001",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "easy",
-    "question": "Arrange the sentences in the correct order to form a meaningful paragraph.\n\nP: By the seventeenth century, European merchants had made it a fashionable drink.\nQ: Today it is among the most widely consumed beverages in the world.\nR: Traders later carried it along the Silk Road to Central Asia and beyond.\nS: Tea is believed to have originated in China thousands of years ago.",
-    "options": [
-      "SRPQ",
-      "RSPQ",
-      "SRQP",
-      "SPRQ"
-    ],
-    "answer": 0,
-    "explanation": "Chronology: S gives the origin, R says 'later', P names a century, Q is the present ('Today'). Correct order: S-R-P-Q.",
-    "high_yield": true,
-    "tags": [
-      "para jumble"
-    ],
-    "source_pattern": "para jumble"
-  },
-  {
-    "id": "A-eng_jumble-002",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "medium",
-    "question": "Arrange the sentences in the correct order to form a meaningful paragraph.\n\nP: A library card gives you access to far more than books.\nQ: It is, in short, one of the best bargains in public life.\nR: They also run free classes on skills such as coding and languages.\nS: Many branches lend films, music and even tools to members.",
-    "options": [
-      "SPRQ",
-      "PSRQ",
-      "PSQR",
-      "PRSQ"
-    ],
-    "answer": 1,
-    "explanation": "P states the claim; S gives the first examples and R adds more with 'also'; 'in short' in Q sums up. Correct order: P-S-R-Q.",
-    "high_yield": false,
-    "tags": [
-      "para jumble"
-    ],
-    "source_pattern": "para jumble"
-  },
-  {
-    "id": "A-eng_jumble-003",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "easy",
-    "question": "Arrange the sentences in the correct order to form a meaningful paragraph.\n\nP: He reached the gate just as the bell rang.\nQ: On the way, a kind neighbour offered him a lift.\nR: Rahul missed the morning bus.\nS: He therefore had to walk to school.",
-    "options": [
-      "SRQP",
-      "RSPQ",
-      "RSQP",
-      "RQSP"
-    ],
-    "answer": 2,
-    "explanation": "A story in time order: cause R, result S ('therefore'), event Q, outcome P. Correct order: R-S-Q-P.",
-    "high_yield": true,
-    "tags": [
-      "para jumble"
-    ],
-    "source_pattern": "para jumble"
-  },
-  {
-    "id": "A-eng_jumble-004",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "medium",
-    "question": "Arrange the sentences in the correct order to form a meaningful paragraph.\n\nP: Much of that share is locked in glaciers and ice caps.\nQ: Careful use of what remains is therefore essential.\nR: However, only a tiny share of it is fresh and fit to drink.\nS: Water covers most of the Earth's surface.",
-    "options": [
-      "RSPQ",
-      "SRQP",
-      "SPRQ",
-      "SRPQ"
-    ],
-    "answer": 3,
-    "explanation": "S opens the topic; 'However' in R contrasts it; 'that share' in P refers back to R; 'therefore' in Q concludes. Correct order: S-R-P-Q.",
-    "high_yield": true,
-    "tags": [
-      "para jumble"
-    ],
-    "source_pattern": "para jumble"
-  },
-  {
-    "id": "A-eng_jumble-005",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "easy",
-    "question": "Arrange the sentences in the correct order to form a meaningful paragraph.\n\nP: Without enough of it, memory and attention begin to suffer.\nQ: During sleep, the brain clears waste built up during the day.\nR: Sleep is not a luxury but a biological need.\nS: Adults should therefore aim for seven to nine hours each night.",
-    "options": [
-      "RQPS",
-      "QRPS",
-      "RQSP",
-      "RPQS"
-    ],
-    "answer": 0,
-    "explanation": "General claim R, benefit Q, consequence of lacking it P, advice with 'therefore' S. Correct order: R-Q-P-S.",
-    "high_yield": false,
-    "tags": [
-      "para jumble"
-    ],
-    "source_pattern": "para jumble"
-  },
-  {
-    "id": "A-eng_jumble-006",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "medium",
-    "question": "Arrange the sentences in the correct order to form a meaningful paragraph.\n\nP: Literacy, once a privilege, slowly spread to ordinary people.\nQ: Before it, books were copied by hand and were rare and costly.\nR: The printing press changed how ideas travelled.\nS: Afterwards, books could be produced in large numbers at low prices.",
-    "options": [
-      "QRSP",
-      "RQSP",
-      "RQPS",
-      "RSQP"
-    ],
-    "answer": 1,
-    "explanation": "R introduces the press; 'Before it' Q precedes 'Afterwards' S; P is the long-term result. Correct order: R-Q-S-P.",
-    "high_yield": true,
-    "tags": [
-      "para jumble"
-    ],
-    "source_pattern": "para jumble"
-  },
-  {
-    "id": "A-eng_jumble-007",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "hard",
-    "question": "Arrange the sentences in the correct order to form a meaningful paragraph.\n\nP: Every plant needs sunlight to make its food.\nQ: Chlorophyll absorbs light and uses its energy to turn carbon dioxide and water into sugar.\nR: This process, called photosynthesis, takes place in the leaves.\nS: The leaves contain a green pigment known as chlorophyll.",
-    "options": [
-      "RPSQ",
-      "PRQS",
-      "PRSQ",
-      "PSRQ"
-    ],
-    "answer": 2,
-    "explanation": "R names 'this process' defined by P; S introduces chlorophyll, which Q repeats and explains. Correct order: P-R-S-Q.",
-    "high_yield": true,
-    "tags": [
-      "para jumble"
-    ],
-    "source_pattern": "para jumble"
-  },
-  {
-    "id": "A-eng_jumble-008",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "easy",
-    "question": "Arrange the sentences in the correct order to form a meaningful paragraph.\n\nP: She began by practising basic chords for ten minutes a day.\nQ: Maya decided to learn the guitar.\nR: Within a month, she could play a simple tune.\nS: Encouraged, she now plays for her friends every weekend.",
-    "options": [
-      "PQRS",
-      "QPSR",
-      "QRPS",
-      "QPRS"
-    ],
-    "answer": 3,
-    "explanation": "Time order: decision Q, start P, progress after a month R, present habit S. Correct order: Q-P-R-S.",
-    "high_yield": false,
-    "tags": [
-      "para jumble"
-    ],
-    "source_pattern": "para jumble"
-  },
-  {
-    "id": "A-eng_jumble-009",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "medium",
-    "question": "Arrange the sentences in the correct order to form a meaningful paragraph.\n\nP: Such neighbourhoods keep shops, schools and offices within walking distance.\nQ: This growth puts pressure on housing and transport.\nR: Cities are growing faster than ever before.\nS: Planners are therefore designing more compact neighbourhoods.",
-    "options": [
-      "RQSP",
-      "QRSP",
-      "RQPS",
-      "RSQP"
-    ],
-    "answer": 0,
-    "explanation": "Q says 'this growth' (from R); 'therefore' links S to the problem; 'Such neighbourhoods' in P refers to S. Correct order: R-Q-S-P.",
-    "high_yield": true,
-    "tags": [
-      "para jumble"
-    ],
-    "source_pattern": "para jumble"
-  },
-  {
-    "id": "A-eng_jumble-010",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "easy",
-    "question": "Arrange the sentences in the correct order to form a meaningful paragraph.\n\nP: Farmers plan their sowing around this predictable advance.\nQ: The monsoon arrives in Kerala in early June.\nR: It then moves steadily north across the country.\nS: By mid-July it usually covers the entire subcontinent.",
-    "options": [
-      "RQSP",
-      "QRSP",
-      "QRPS",
-      "QSRP"
-    ],
-    "answer": 1,
-    "explanation": "Follow the dates: early June Q, then north R, mid-July S; P draws the consequence. Correct order: Q-R-S-P.",
-    "high_yield": false,
-    "tags": [
-      "para jumble"
-    ],
-    "source_pattern": "para jumble"
-  },
-  {
-    "id": "A-eng_jumble-011",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "medium",
-    "question": "Arrange the sentences P, Q, R and S between S1 and S6 to form a coherent paragraph.\n\nS1: Cricket reached India through British traders and soldiers.\nP: Eventually the sport spread to streets and villages.\nQ: Soon, Indian princes began forming their own teams.\nR: At first it was played mainly by the colonial elite.\nS: Over time, clubs sprang up in cities such as Bombay and Calcutta.\nS6: Today it is followed across the country with unmatched passion.",
-    "options": [
-      "QRSP",
-      "RQPS",
-      "RQSP",
-      "RSQP"
-    ],
-    "answer": 2,
-    "explanation": "S1 and S6 are fixed. 'At first' R comes before 'Soon' Q, then 'Over time' S, then 'Eventually' P. Correct order: R-Q-S-P.",
-    "high_yield": true,
-    "tags": [
-      "sentence ordering"
-    ],
-    "source_pattern": "para jumble"
-  },
-  {
-    "id": "A-eng_jumble-012",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "hard",
-    "question": "Arrange the sentences P, Q, R and S between S1 and S6 to form a coherent paragraph.\n\nS1: Our ancestors discovered fire long before they invented writing.\nP: At first, they used it only for warmth and protection.\nQ: This extra energy is thought to have helped human brains grow larger.\nR: Later, they learned to cook food over it.\nS: Cooked food was easier to digest and gave the body more energy.\nS6: Fire, therefore, shaped our evolution as much as any tool.",
-    "options": [
-      "RPSQ",
-      "PRQS",
-      "PSRQ",
-      "PRSQ"
-    ],
-    "answer": 3,
-    "explanation": "'At first' P, 'Later' R; S describes cooked food and Q picks up 'This extra energy' from it. Correct order: P-R-S-Q.",
-    "high_yield": false,
-    "tags": [
-      "sentence ordering"
-    ],
-    "source_pattern": "para jumble"
-  },
-  {
-    "id": "A-eng_jumble-013",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "medium",
-    "question": "Arrange the sentences P, Q, R and S between S1 and S6 to form a coherent paragraph.\n\nS1: The postal service once linked every village in the country.\nP: Email and messaging apps later removed distance from the picture altogether.\nQ: The telephone made it possible to speak to someone instantly.\nR: The telegram then cut that delay to a few hours.\nS: A letter written in one town took days to reach another.\nS6: Communication has thus moved from days to seconds within a century.",
-    "options": [
-      "SRQP",
-      "RSQP",
-      "SRPQ",
-      "SQRP"
-    ],
-    "answer": 0,
-    "explanation": "Technologies in order of speed: letter S, telegram R, telephone Q, email P. Correct order: S-R-Q-P.",
-    "high_yield": true,
-    "tags": [
-      "sentence ordering"
-    ],
-    "source_pattern": "para jumble"
-  },
-  {
-    "id": "A-eng_jumble-014",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "hard",
-    "question": "Arrange the sentences P, Q, R and S between S1 and S6 to form a coherent paragraph.\n\nS1: Good habits are built slowly.\nP: At that stage, the person can add a second habit.\nQ: In time, the habit needs very little effort or thought.\nR: Repetition then makes the action feel natural.\nS: A person must first choose one small action to repeat daily.\nS6: In this way, big changes are made from tiny steps.",
-    "options": [
-      "RSQP",
-      "SRQP",
-      "SRPQ",
-      "SQRP"
-    ],
-    "answer": 1,
-    "explanation": "'first' S, 'then' R, 'In time' Q, 'At that stage' P refers to the habit being automatic. Correct order: S-R-Q-P.",
-    "high_yield": false,
-    "tags": [
-      "sentence ordering"
-    ],
-    "source_pattern": "para jumble"
-  },
-  {
-    "id": "A-eng_jumble-015",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "easy",
-    "question": "Arrange the sentences P, Q, R and S between S1 and S6 to form a coherent paragraph.\n\nS1: A sudden power cut plunged the hall into darkness.\nP: Then someone switched on a mobile torch.\nQ: Soon the hall glowed softly again.\nR: One by one, others followed with their own lights.\nS: For a moment, no one spoke.\nS6: The programme resumed to loud applause.",
-    "options": [
-      "PSRQ",
-      "SPQR",
-      "SPRQ",
-      "SRPQ"
-    ],
-    "answer": 2,
-    "explanation": "Time order: silence S, 'Then' the first torch P, 'One by one' others R, 'Soon' the glow Q. Correct order: S-P-R-Q.",
-    "high_yield": false,
-    "tags": [
-      "sentence ordering"
-    ],
-    "source_pattern": "para jumble"
-  },
-  {
-    "id": "A-eng_jumble-016",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "medium",
-    "question": "Arrange the sentences P, Q, R and S between S1 and S6 to form a coherent paragraph.\n\nS1: Recycling begins at home.\nP: The sorted material is melted or pulped into raw stock.\nQ: At the plant, paper, plastic and metal are sorted by machines.\nR: Households first separate dry waste from wet waste.\nS: Collectors then take each kind to a different facility.\nS6: Factories finally turn this stock into new products.",
-    "options": [
-      "SRQP",
-      "RSPQ",
-      "RQSP",
-      "RSQP"
-    ],
-    "answer": 3,
-    "explanation": "A process: 'first' R, 'then' S, 'At the plant' Q, sorting before melting P. Correct order: R-S-Q-P.",
-    "high_yield": true,
-    "tags": [
-      "sentence ordering"
-    ],
-    "source_pattern": "para jumble"
-  },
-  {
-    "id": "A-eng_jumble-017",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "medium",
-    "question": "Arrange the sentences in the correct order to form a meaningful paragraph.\n\nP: It is also naturally acidic, which discourages microbes further.\nQ: Honey never spoils.\nR: Its low moisture content leaves little room for bacteria to grow.\nS: Along with this acidity, an enzyme added by bees works as a mild preservative as well.\nT: Jars sealed for years can therefore still be safe to eat.",
-    "options": [
-      "QRPST",
-      "RQPST",
-      "QRPTS",
-      "QPRST"
-    ],
-    "answer": 0,
-    "explanation": "Q is the claim; R, P and S give reasons joined by 'also' and 'as well'; 'therefore' in T concludes. Correct order: Q-R-P-S-T.",
-    "high_yield": true,
-    "tags": [
-      "para jumble"
-    ],
-    "source_pattern": "para jumble"
-  },
-  {
-    "id": "A-eng_jumble-018",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "hard",
-    "question": "Arrange the sentences in the correct order to form a meaningful paragraph.\n\nP: Sunlit ground therefore becomes scorching hot.\nQ: Explorers must plan carefully for these extreme swings.\nR: The moon has almost no atmosphere.\nS: Without air to trap warmth, its surface cannot hold heat.\nT: Ground in shadow, by contrast, turns bitterly cold.",
-    "options": [
-      "SRPTQ",
-      "RSPTQ",
-      "RSPQT",
-      "RPSTQ"
-    ],
-    "answer": 1,
-    "explanation": "S explains the cause from R; P is the first result and T ('by contrast') the opposite; Q sums up 'these extreme swings'. Correct order: R-S-P-T-Q.",
-    "high_yield": false,
-    "tags": [
-      "para jumble"
-    ],
-    "source_pattern": "para jumble"
-  },
-  {
-    "id": "A-eng_jumble-019",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "easy",
-    "question": "Arrange the sentences in the correct order to form a meaningful paragraph.\n\nP: Priya wanted to start a small bakery.\nQ: She first saved money for nearly two years.\nR: Within a year, she had hired two helpers.\nS: Next, she rented a tiny shop near the market.\nT: Customers soon began lining up for her fresh bread.",
-    "options": [
-      "QPSTR",
-      "PQSRT",
-      "PQSTR",
-      "PSQTR"
-    ],
-    "answer": 2,
-    "explanation": "Steps in order: wish P, 'first' Q, 'Next' S, customers T, 'Within a year' R. Correct order: P-Q-S-T-R.",
-    "high_yield": false,
-    "tags": [
-      "para jumble"
-    ],
-    "source_pattern": "para jumble"
-  },
-  {
-    "id": "A-eng_jumble-020",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "medium",
-    "question": "Arrange the sentences in the correct order to form a meaningful paragraph.\n\nP: The first step in solving any problem is to define it clearly.\nQ: Finally, act on it and check whether it worked.\nR: Next, gather facts instead of relying on guesses.\nS: Then compare these options and pick the most practical one.\nT: With the facts in hand, list the possible solutions.",
-    "options": [
-      "RPTSQ",
-      "PRTQS",
-      "PTRSQ",
-      "PRTSQ"
-    ],
-    "answer": 3,
-    "explanation": "Signal words give the order: first P, Next R, 'With the facts in hand' T, Then S, Finally Q. Correct order: P-R-T-S-Q.",
-    "high_yield": true,
-    "tags": [
-      "para jumble"
-    ],
-    "source_pattern": "para jumble"
-  },
-  {
-    "id": "A-eng_jumble-021",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "hard",
-    "question": "Arrange the sentences in the correct order to form a meaningful paragraph.\n\nP: Many people believe that goldfish have a three-second memory.\nQ: Trained goldfish have learned to find food at a set time and place.\nR: Their memories can in fact last for months.\nS: Experiments, however, tell a different story.",
-    "options": [
-      "PSQR",
-      "SPQR",
-      "PSRQ",
-      "PQSR"
-    ],
-    "answer": 0,
-    "explanation": "P states the myth, 'however' S contradicts it, Q is the evidence and R ('Their memories') follows it. Correct order: P-S-Q-R.",
-    "high_yield": false,
-    "tags": [
-      "para jumble"
-    ],
-    "source_pattern": "para jumble"
-  },
-  {
-    "id": "A-eng_jumble-022",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "medium",
-    "question": "Arrange the sentences in the correct order to form a meaningful paragraph.\n\nP: Air conditioners run for long hours to fight the heat.\nQ: These machines draw far more power than lights or fans.\nR: Setting them to a moderate temperature can cut the bill noticeably.\nS: Electricity bills rise sharply in summer.",
-    "options": [
-      "PSQR",
-      "SPQR",
-      "SPRQ",
-      "SQPR"
-    ],
-    "answer": 1,
-    "explanation": "Problem S, cause P; 'These machines' Q refers to the air conditioners; the remedy R comes last. Correct order: S-P-Q-R.",
-    "high_yield": false,
-    "tags": [
-      "para jumble"
-    ],
-    "source_pattern": "para jumble"
-  },
-  {
-    "id": "A-eng_jumble-023",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "easy",
-    "question": "Arrange the sentences in the correct order to form a meaningful paragraph.\n\nP: The grateful owner thanked him and offered a reward, which Ravi politely refused.\nQ: Inside were some cash and an identity card.\nR: Ravi found a wallet lying on the road.\nS: He took the card's address and went straight to the owner's house.",
-    "options": [
-      "QRSP",
-      "RQPS",
-      "RQSP",
-      "RSQP"
-    ],
-    "answer": 2,
-    "explanation": "Story order: finding R, contents Q, action S, reaction P. Correct order: R-Q-S-P.",
-    "high_yield": false,
-    "tags": [
-      "para jumble"
-    ],
-    "source_pattern": "para jumble"
-  },
-  {
-    "id": "A-eng_jumble-024",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "hard",
-    "question": "Arrange the sentences in the correct order to form a meaningful paragraph.\n\nP: Vaccines train the body to fight disease.\nQ: The immune system learns to recognise it and builds defences.\nR: They contain a harmless piece or weakened form of a germ.\nS: If the real germ arrives later, the body responds quickly.",
-    "options": [
-      "RPQS",
-      "PRSQ",
-      "PQRS",
-      "PRQS"
-    ],
-    "answer": 3,
-    "explanation": "Definition P, contents R, 'it' in Q refers to the germ of R; 'later' S is the final payoff. Correct order: P-R-Q-S.",
-    "high_yield": true,
-    "tags": [
-      "para jumble"
-    ],
-    "source_pattern": "para jumble"
-  },
-  {
-    "id": "A-eng_jumble-025",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "medium",
-    "question": "Arrange the sentences in the correct order to form a meaningful paragraph.\n\nP: Its height was first measured in the nineteenth century.\nQ: Mount Everest is the highest peak above sea level.\nR: Climbers attempt it mostly in May, when the weather is calmer.\nS: Even then, thin air and cold make the climb dangerous.",
-    "options": [
-      "QPRS",
-      "PQRS",
-      "QPSR",
-      "QRPS"
-    ],
-    "answer": 0,
-    "explanation": "Q introduces the mountain, P its measurement, R the climbing season; 'Even then' S depends on R. Correct order: Q-P-R-S.",
-    "high_yield": false,
-    "tags": [
-      "para jumble"
-    ],
-    "source_pattern": "para jumble"
-  },
-  {
-    "id": "A-eng_jumble-026",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "medium",
-    "question": "Arrange the sentences in the correct order to form a meaningful paragraph.\n\nP: A good listener does not merely wait for a turn to speak.\nQ: Such behaviour builds trust in both personal and working life.\nR: He looks at the speaker and avoids interrupting.\nS: He asks questions to confirm that he has understood.",
-    "options": [
-      "RPSQ",
-      "PRSQ",
-      "PRQS",
-      "PSRQ"
-    ],
-    "answer": 1,
-    "explanation": "P opens with a negative definition; R and S describe his actions; 'Such behaviour' Q sums them up. Correct order: P-R-S-Q.",
-    "high_yield": false,
-    "tags": [
-      "para jumble"
-    ],
-    "source_pattern": "para jumble"
-  },
-  {
-    "id": "A-eng_jumble-027",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "hard",
-    "question": "Arrange the sentences in the correct order to form a meaningful paragraph.\n\nP: Rising sea temperatures now threaten this delicate home.\nQ: Yet they shelter about a quarter of all marine species.\nR: They cover a small fraction of the ocean floor.\nS: Coral reefs are often called the rainforests of the sea.",
-    "options": [
-      "RSQP",
-      "SRPQ",
-      "SRQP",
-      "SQRP"
-    ],
-    "answer": 2,
-    "explanation": "'They' in R refers to the reefs of S; 'Yet' in Q contrasts size with importance; P gives the threat. Correct order: S-R-Q-P.",
-    "high_yield": true,
-    "tags": [
-      "para jumble"
-    ],
-    "source_pattern": "para jumble"
-  },
-  {
-    "id": "A-eng_jumble-028",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "easy",
-    "question": "Arrange the sentences in the correct order to form a meaningful paragraph.\n\nP: At last, an announcement declared that it would arrive shortly.\nQ: Passengers waited impatiently on the crowded platform.\nR: The train to Jaipur was running two hours late.\nS: A cheer went up as the engine finally appeared.",
-    "options": [
-      "QRPS",
-      "RQSP",
-      "RPQS",
-      "RQPS"
-    ],
-    "answer": 3,
-    "explanation": "Time order: delay R, waiting Q, 'At last' announcement P, arrival S. Correct order: R-Q-P-S.",
-    "high_yield": false,
-    "tags": [
-      "para jumble"
-    ],
-    "source_pattern": "para jumble"
-  },
-  {
-    "id": "A-eng_jumble-029",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "medium",
-    "question": "Arrange the sentences in the correct order to form a meaningful paragraph.\n\nP: Pictures in the book link those words to meanings.\nQ: They hear words they may not use in daily talk.\nR: Reading aloud helps young children build vocabulary.\nS: A child who is read to often starts school with an advantage.",
-    "options": [
-      "RQPS",
-      "QRPS",
-      "RQSP",
-      "RPQS"
-    ],
-    "answer": 0,
-    "explanation": "Claim R; 'They' Q refers to children; 'those words' P refers to Q; conclusion S. Correct order: R-Q-P-S.",
-    "high_yield": true,
-    "tags": [
-      "para jumble"
-    ],
-    "source_pattern": "para jumble"
-  },
-  {
-    "id": "A-eng_jumble-030",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "medium",
-    "question": "Arrange the sentences in the correct order to form a meaningful paragraph.\n\nP: Installation costs have fallen steeply over the last decade.\nQ: Solar panels turn sunlight directly into electricity.\nR: The power can run a home or be fed into the grid.\nS: More households are consequently switching to solar.",
-    "options": [
-      "RQPS",
-      "QRPS",
-      "QRSP",
-      "QPRS"
-    ],
-    "answer": 1,
-    "explanation": "Q introduces panels, R their use, P the cost trend; 'consequently' S follows from P. Correct order: Q-R-P-S.",
-    "high_yield": false,
-    "tags": [
-      "para jumble"
-    ],
-    "source_pattern": "para jumble"
-  },
-  {
-    "id": "A-eng_jumble-031",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "hard",
-    "question": "Arrange the sentences in the correct order to form a meaningful paragraph.\n\nP: Rivers rarely flow in straight lines.\nQ: Slower water on the inner edge drops sand and mud instead.\nR: The faster water wears away the bank on that side.\nS: A slight bend makes water move faster on its outer edge.",
-    "options": [
-      "SPRQ",
-      "PSQR",
-      "PSRQ",
-      "PRSQ"
-    ],
-    "answer": 2,
-    "explanation": "P states the fact; S starts the mechanism; 'that side' in R refers to the outer edge of S; 'instead' in Q contrasts with erosion in R. Correct order: P-S-R-Q.",
-    "high_yield": true,
-    "tags": [
-      "para jumble"
-    ],
-    "source_pattern": "para jumble"
-  },
-  {
-    "id": "A-eng_jumble-032",
-    "section": "A",
-    "topic": "eng_jumble",
-    "difficulty": "medium",
-    "question": "Arrange the sentences in the correct order to form a meaningful paragraph.\n\nP: Many, however, missed the company of classmates.\nQ: Online classes became common during the lockdown.\nR: Schools now blend both styles to keep the benefits of each.\nS: Students gained the freedom to learn from home.",
-    "options": [
-      "SQPR",
-      "QSRP",
-      "QPSR",
-      "QSPR"
-    ],
-    "answer": 3,
-    "explanation": "Q gives the context, S the gain, 'however' in P the drawback, and 'both styles' in R combines them. Correct order: Q-S-P-R.",
-    "high_yield": false,
-    "tags": [
-      "para jumble"
-    ],
-    "source_pattern": "para jumble"
-  }
+ {
+  "id": "A-eng_jumble-001",
+  "section": "A",
+  "topic": "eng_jumble",
+  "difficulty": "easy",
+  "question": "Arrange the sentences in the correct order to form a meaningful paragraph.\n\nP: By the seventeenth century it had reached Europe, where merchants made it a fashionable drink.\nQ: Today it is among the most widely consumed beverages in the world.\nR: Traders later carried it along the Silk Road to Central Asia and beyond.\nS: Tea is believed to have originated in China thousands of years ago.",
+  "options": [
+   "SRPQ",
+   "RSPQ",
+   "SRQP",
+   "SPRQ"
+  ],
+  "answer": 0,
+  "explanation": "Chronology and route: S gives the origin in China, R ('later') takes it to Central Asia and beyond, P ('it had reached Europe') is the next stage, and Q ('Today') is the present. Correct order: S-R-P-Q.",
+  "high_yield": true,
+  "tags": [
+   "sentence arrangement",
+   "paragraph order"
+  ],
+  "source_pattern": "PQRS arrangement: paragraph order"
+ },
+ {
+  "id": "A-eng_jumble-004",
+  "section": "A",
+  "topic": "eng_jumble",
+  "difficulty": "medium",
+  "question": "Arrange the sentences in the correct order to form a meaningful paragraph.\n\nP: Much of that share is locked in glaciers and ice caps.\nQ: Careful use of what remains is therefore essential.\nR: However, only a tiny share of it is fresh and fit to drink.\nS: Water covers most of the Earth's surface.",
+  "options": [
+   "RSPQ",
+   "SRPQ",
+   "SRQP",
+   "SPRQ"
+  ],
+  "answer": 1,
+  "explanation": "S opens the topic; 'However' in R contrasts it; 'that share' in P refers back to R; 'therefore' in Q concludes. Correct order: S-R-P-Q.",
+  "high_yield": true,
+  "tags": [
+   "sentence arrangement",
+   "paragraph order"
+  ],
+  "source_pattern": "PQRS arrangement: paragraph order"
+ },
+ {
+  "id": "A-eng_jumble-009",
+  "section": "A",
+  "topic": "eng_jumble",
+  "difficulty": "medium",
+  "question": "Arrange the sentences in the correct order to form a meaningful paragraph.\n\nP: Such neighbourhoods keep shops, schools and offices within walking distance.\nQ: This growth puts pressure on housing and transport.\nR: Cities are growing faster than ever before.\nS: Planners are therefore designing more compact neighbourhoods.",
+  "options": [
+   "QRSP",
+   "RQPS",
+   "RQSP",
+   "RSQP"
+  ],
+  "answer": 2,
+  "explanation": "Q says 'this growth' (from R); 'therefore' links S to the problem; 'Such neighbourhoods' in P refers to S. Correct order: R-Q-S-P.",
+  "high_yield": false,
+  "tags": [
+   "sentence arrangement",
+   "paragraph order"
+  ],
+  "source_pattern": "PQRS arrangement: paragraph order"
+ },
+ {
+  "id": "A-eng_jumble-010",
+  "section": "A",
+  "topic": "eng_jumble",
+  "difficulty": "easy",
+  "question": "Arrange the sentences in the correct order to form a meaningful paragraph.\n\nP: Farmers across the country plan their sowing around these two dates.\nQ: The monsoon arrives in Kerala in early June.\nR: It then moves steadily north across the country.\nS: By mid-July it usually covers the entire subcontinent.",
+  "options": [
+   "RQSP",
+   "QRPS",
+   "QSRP",
+   "QRSP"
+  ],
+  "answer": 3,
+  "explanation": "Follow the dates: early June Q, then north R, mid-July S. 'These two dates' in P needs both early June and mid-July, so P comes last. Correct order: Q-R-S-P.",
+  "high_yield": true,
+  "tags": [
+   "sentence arrangement",
+   "paragraph order"
+  ],
+  "source_pattern": "PQRS arrangement: paragraph order"
+ },
+ {
+  "id": "A-eng_jumble-012",
+  "section": "A",
+  "topic": "eng_jumble",
+  "difficulty": "hard",
+  "question": "Arrange the sentences P, Q, R and S between S1 and S6 to form a coherent paragraph.\n\nS1: Our ancestors discovered fire long before they invented writing.\nP: At first, they used it only for warmth and protection.\nQ: This extra energy is thought to have helped human brains grow larger.\nR: Later, they learned to cook food over it.\nS: Cooked food was easier to digest and gave the body more energy.\nS6: Fire, therefore, shaped our evolution as much as any tool.",
+  "options": [
+   "RPSQ",
+   "PRQS",
+   "PRSQ",
+   "PSRQ"
+  ],
+  "answer": 2,
+  "explanation": "'At first' P, 'Later' R; S describes cooked food and Q picks up 'This extra energy' from it. Correct order: P-R-S-Q.",
+  "high_yield": false,
+  "tags": [
+   "sentence arrangement",
+   "fixed first and last sentence"
+  ],
+  "source_pattern": "PQRS arrangement: fixed first and last sentence"
+ },
+ {
+  "id": "A-eng_jumble-013",
+  "section": "A",
+  "topic": "eng_jumble",
+  "difficulty": "medium",
+  "question": "Arrange the sentences P, Q, R and S between S1 and S6 to form a coherent paragraph.\n\nS1: The postal service once linked every village in the country.\nP: Email and messaging apps have finally removed delay from the picture altogether.\nQ: The telephone made it possible to speak to someone instantly.\nR: The telegram then cut that delay to a few hours.\nS: A letter written in one town took days to reach another.\nS6: Communication has thus moved from days to seconds within a century.",
+  "options": [
+   "SRQP",
+   "RSQP",
+   "SRPQ",
+   "SQRP"
+  ],
+  "answer": 0,
+  "explanation": "'A letter took days' (S) opens; 'that delay' in R points back to S; the telephone (Q) made contact instant; 'finally' in P closes the sequence before S6. Correct order: S-R-Q-P.",
+  "high_yield": true,
+  "tags": [
+   "sentence arrangement",
+   "fixed first and last sentence"
+  ],
+  "source_pattern": "PQRS arrangement: fixed first and last sentence"
+ },
+ {
+  "id": "A-eng_jumble-016",
+  "section": "A",
+  "topic": "eng_jumble",
+  "difficulty": "medium",
+  "question": "Arrange the sentences P, Q, R and S between S1 and S6 to form a coherent paragraph.\n\nS1: Recycling begins at home.\nP: The sorted material is melted or pulped into raw stock.\nQ: At the plant, paper, plastic and metal are sorted by machines.\nR: Households first separate dry waste from wet waste.\nS: Collectors then take each kind to a different facility.\nS6: Factories finally turn this stock into new products.",
+  "options": [
+   "SRQP",
+   "RSPQ",
+   "RQSP",
+   "RSQP"
+  ],
+  "answer": 3,
+  "explanation": "A process: 'first' R, 'then' S, 'At the plant' Q, sorting before melting P. Correct order: R-S-Q-P.",
+  "high_yield": false,
+  "tags": [
+   "sentence arrangement",
+   "fixed first and last sentence"
+  ],
+  "source_pattern": "PQRS arrangement: fixed first and last sentence"
+ },
+ {
+  "id": "A-eng_jumble-023",
+  "section": "A",
+  "topic": "eng_jumble",
+  "difficulty": "easy",
+  "question": "Arrange the sentences in the correct order to form a meaningful paragraph.\n\nP: The grateful owner thanked him and offered a reward, which Ravi politely refused.\nQ: Inside were some cash and an identity card.\nR: Ravi found a wallet lying on the road.\nS: He took the card's address and went straight to the owner's house.",
+  "options": [
+   "QRSP",
+   "RQSP",
+   "RQPS",
+   "RSQP"
+  ],
+  "answer": 1,
+  "explanation": "Story order: finding R, contents Q, action S, reaction P. Correct order: R-Q-S-P.",
+  "high_yield": false,
+  "tags": [
+   "sentence arrangement",
+   "paragraph order"
+  ],
+  "source_pattern": "PQRS arrangement: paragraph order"
+ },
+ {
+  "id": "A-eng_jumble-033",
+  "section": "A",
+  "topic": "eng_jumble",
+  "difficulty": "medium",
+  "question": "The parts of the sentence labelled P, Q, R and S are jumbled. Choose the sequence that makes a correct and meaningful sentence.\n\nIt was only after\nP: that the villagers realised\nQ: the river had flooded their fields\nR: how weak the old embankment\nS: had become over the years",
+  "options": [
+   "PQRS",
+   "QPRS",
+   "QRSP",
+   "RSPQ"
+  ],
+  "answer": 1,
+  "explanation": "'It was only after' needs an event, so Q comes first; 'that the villagers realised' (P) completes the 'It was ... that' frame, and R-S is the thing realised. Sentence: It was only after the river had flooded their fields that the villagers realised how weak the old embankment had become over the years.",
+  "high_yield": true,
+  "tags": [
+   "sentence arrangement",
+   "parts of a sentence"
+  ],
+  "source_pattern": "PQRS arrangement: parts of a sentence"
+ },
+ {
+  "id": "A-eng_jumble-034",
+  "section": "A",
+  "topic": "eng_jumble",
+  "difficulty": "medium",
+  "question": "The parts of the sentence labelled P, Q, R and S are jumbled. Choose the sequence that makes a correct and meaningful sentence.\n\nHardly had\nP: when the lights went out\nQ: the chief guest\nR: and the hall was plunged into darkness\nS: begun his speech",
+  "options": [
+   "SQPR",
+   "QSRP",
+   "PRQS",
+   "QSPR"
+  ],
+  "answer": 3,
+  "explanation": "'Hardly had' is followed by subject + past participle (Q, S) and then 'when' (P); R begins with 'and', so it must follow P. Sentence: Hardly had the chief guest begun his speech when the lights went out and the hall was plunged into darkness.",
+  "high_yield": false,
+  "tags": [
+   "sentence arrangement",
+   "parts of a sentence"
+  ],
+  "source_pattern": "PQRS arrangement: parts of a sentence"
+ },
+ {
+  "id": "A-eng_jumble-035",
+  "section": "A",
+  "topic": "eng_jumble",
+  "difficulty": "easy",
+  "question": "The parts of the sentence labelled P, Q, R and S are jumbled. Choose the sequence that makes a correct and meaningful sentence.\n\nAlthough the match\nP: had been delayed by rain\nQ: stayed in their seats\nR: to cheer the home team\nS: most of the spectators",
+  "options": [
+   "PSQR",
+   "SQPR",
+   "PRSQ",
+   "SPQR"
+  ],
+  "answer": 0,
+  "explanation": "'the match' needs its verb, P. The main clause then needs a subject (S) and its verb (Q), and R gives the purpose of staying. Sentence: Although the match had been delayed by rain, most of the spectators stayed in their seats to cheer the home team.",
+  "high_yield": true,
+  "tags": [
+   "sentence arrangement",
+   "parts of a sentence"
+  ],
+  "source_pattern": "PQRS arrangement: parts of a sentence"
+ },
+ {
+  "id": "A-eng_jumble-036",
+  "section": "A",
+  "topic": "eng_jumble",
+  "difficulty": "hard",
+  "question": "The parts of the sentence labelled P, Q, R and S are jumbled. Choose the sequence that makes a correct and meaningful sentence.\n\nSo heavy\nP: the final match\nQ: that the organisers\nR: was the rain\nS: had to postpone",
+  "options": [
+   "RPQS",
+   "QSRP",
+   "RQSP",
+   "RQPS"
+  ],
+  "answer": 2,
+  "explanation": "A sentence opening with 'So + adjective' takes the verb before the subject: 'So heavy was the rain' (R). Then 'that' + subject (Q), verb (S), object (P). Sentence: So heavy was the rain that the organisers had to postpone the final match.",
+  "high_yield": false,
+  "tags": [
+   "sentence arrangement",
+   "parts of a sentence"
+  ],
+  "source_pattern": "PQRS arrangement: parts of a sentence"
+ },
+ {
+  "id": "A-eng_jumble-037",
+  "section": "A",
+  "topic": "eng_jumble",
+  "difficulty": "medium",
+  "question": "The parts of the sentence labelled P, Q, R and S are jumbled. Choose the sequence that makes a correct and meaningful sentence.\n\nNot only\nP: did the stranger return\nQ: to drop the old man home\nR: the lost bag\nS: but he also offered",
+  "options": [
+   "RPSQ",
+   "PRQS",
+   "SQPR",
+   "PRSQ"
+  ],
+  "answer": 3,
+  "explanation": "'Not only' at the start is followed by 'did + subject + verb' (P) and its object (R); 'but ... also' (S) starts the second half and 'offered' needs 'to drop' (Q). Sentence: Not only did the stranger return the lost bag but he also offered to drop the old man home.",
+  "high_yield": false,
+  "tags": [
+   "sentence arrangement",
+   "parts of a sentence"
+  ],
+  "source_pattern": "PQRS arrangement: parts of a sentence"
+ },
+ {
+  "id": "A-eng_jumble-038",
+  "section": "A",
+  "topic": "eng_jumble",
+  "difficulty": "easy",
+  "question": "The parts of the sentence labelled P, Q, R and S are jumbled. Choose the sequence that makes a correct and meaningful sentence.\n\nThe more carefully\nP: you read\nQ: the fewer mistakes\nR: each question\nS: you will make",
+  "options": [
+   "PRSQ",
+   "QSPR",
+   "PRQS",
+   "RPQS"
+  ],
+  "answer": 2,
+  "explanation": "The pattern is 'The more ... , the fewer ...'. The first half is P + its object R; the second half starts with Q and ends with S. Sentence: The more carefully you read each question, the fewer mistakes you will make.",
+  "high_yield": false,
+  "tags": [
+   "sentence arrangement",
+   "parts of a sentence"
+  ],
+  "source_pattern": "PQRS arrangement: parts of a sentence"
+ },
+ {
+  "id": "A-eng_jumble-039",
+  "section": "A",
+  "topic": "eng_jumble",
+  "difficulty": "easy",
+  "question": "The first sentence of a paragraph is given. Arrange the sentences P, Q, R and S that follow it in the correct order.\n\nS1: Regular reading improves a student's command of language.\nP: These new words then begin to appear in the student's own writing.\nQ: As a result, essays and answers become clearer and more precise.\nR: Each book introduces words that the student has not met before.\nS: Clearer answers, in turn, earn better marks in examinations.",
+  "options": [
+   "PRQS",
+   "RPQS",
+   "RQPS",
+   "RPSQ"
+  ],
+  "answer": 1,
+  "explanation": "'These new words' in P needs the words introduced in R, so R-P. 'As a result' in Q follows the words entering the student's writing, and 'Clearer answers' in S picks up 'clearer' from Q. Order: R-P-Q-S.",
+  "high_yield": true,
+  "tags": [
+   "sentence arrangement",
+   "fixed first sentence"
+  ],
+  "source_pattern": "PQRS arrangement: fixed first sentence"
+ }
 ]

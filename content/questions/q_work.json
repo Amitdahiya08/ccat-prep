@@ -1,24 +1,5 @@
 [
   {
-    "id": "A-q_work-001",
-    "section": "A",
-    "topic": "q_work",
-    "difficulty": "easy",
-    "question": "A can finish a job in 20 days. What fraction of the job does A finish in 5 days?",
-    "options": [
-      "1/5",
-      "1/4",
-      "1/2",
-      "1/3"
-    ],
-    "answer": 1,
-    "explanation": "A does 1/20 a day, so in 5 days 5/20 = 1/4.",
-    "high_yield": false,
-    "tags": [
-      "basic"
-    ]
-  },
-  {
     "id": "A-q_work-002",
     "section": "A",
     "topic": "q_work",
@@ -31,11 +12,13 @@
       "16 days"
     ],
     "answer": 2,
-    "explanation": "Rate = 1/8 + 1/24 = 4/24 = 1/6, so 6 days.",
+    "explanation": "One day's work together = 1/8 + 1/24 = 4/24 = 1/6, so they take 6 days. Adding the days (32) or halving the sum (16) is wrong: rates add, days do not.",
     "high_yield": true,
     "tags": [
+      "time-work",
       "together"
-    ]
+    ],
+    "source_pattern": "two workers together"
   },
   {
     "id": "A-q_work-003",
@@ -53,15 +36,17 @@
     "explanation": "Rates 2:1, combined 3 units a day for 12 days gives 36 units. B at 1 unit a day needs 36 days.",
     "high_yield": true,
     "tags": [
+      "time-work",
       "efficiency"
-    ]
+    ],
+    "source_pattern": "efficiency ratio"
   },
   {
     "id": "A-q_work-004",
     "section": "A",
     "topic": "q_work",
-    "difficulty": "hard",
-    "question": "A and B can do a job in 12 days, B and C in 15 days, A and C in 20 days. In how many days can all three do it together?",
+    "difficulty": "medium",
+    "question": "A and B can do a piece of work in 12 days, B and C in 15 days, and A and C in 20 days. In how many days can A, B and C together do it?",
     "options": [
       "10 days",
       "9 days",
@@ -72,53 +57,37 @@
     "explanation": "Adding the three pairs: 2(A + B + C) = 1/12 + 1/15 + 1/20 = 12/60 = 1/5, so A + B + C = 1/10 and all three take 10 days.",
     "high_yield": true,
     "tags": [
-      "three-workers"
-    ]
-  },
-  {
-    "id": "A-q_work-005",
-    "section": "A",
-    "topic": "q_work",
-    "difficulty": "hard",
-    "question": "One tap fills a tank in 6 hours and a second fills it in 12 hours. A drain empties the full tank in 4 hours. If all three are opened together on an empty tank, what happens?",
-    "options": [
-      "It fills in 12 hours",
-      "The tank never fills",
-      "It fills in 6 hours",
-      "It fills in 8 hours"
+      "time-work",
+      "pairs"
     ],
-    "answer": 1,
-    "explanation": "Net rate = 1/6 + 1/12 - 1/4 = 2/12 + 1/12 - 3/12 = 0. The outflow cancels the inflow exactly.",
-    "high_yield": true,
-    "tags": [
-      "pipes",
-      "cistern"
-    ]
+    "source_pattern": "three pairs given (A+B, B+C, A+C)"
   },
   {
     "id": "A-q_work-006",
     "section": "A",
     "topic": "q_work",
     "difficulty": "easy",
-    "question": "Two pipes can fill a tank in 20 minutes and 30 minutes respectively. How long will they take if both are opened together?",
+    "question": "Two pipes X and Y can fill a tank in 24 minutes and 40 minutes respectively. If both pipes are opened together, how long will it take to fill the tank?",
     "options": [
-      "10 minutes",
-      "15 minutes",
       "12 minutes",
-      "25 minutes"
+      "16 minutes",
+      "15 minutes",
+      "32 minutes"
     ],
     "answer": 2,
-    "explanation": "Rate = 1/20 + 1/30 = 5/60 = 1/12, so 12 minutes.",
+    "explanation": "Part filled in 1 minute = 1/24 + 1/40 = (5 + 3)/120 = 1/15, so the tank is full in 15 minutes. 32 is the average of the two times, which is not how rates combine.",
     "high_yield": true,
     "tags": [
-      "pipes"
-    ]
+      "pipes",
+      "together"
+    ],
+    "source_pattern": "two inlet pipes together"
   },
   {
     "id": "A-q_work-007",
     "section": "A",
     "topic": "q_work",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "question": "A tap can fill a tank in 4 hours, but a leak at the bottom can empty the full tank in 12 hours. How long does the tank take to fill with the leak present?",
     "options": [
       "8 hours",
@@ -127,31 +96,13 @@
       "6 hours"
     ],
     "answer": 3,
-    "explanation": "Net rate = 1/4 - 1/12 = 2/12 = 1/6, so 6 hours.",
+    "explanation": "Net part filled in 1 hour = 1/4 - 1/12 = 2/12 = 1/6, so it takes 6 hours. The leak works against the tap, so its rate is subtracted.",
     "high_yield": true,
     "tags": [
       "pipes",
       "leak"
-    ]
-  },
-  {
-    "id": "A-q_work-008",
-    "section": "A",
-    "topic": "q_work",
-    "difficulty": "medium",
-    "question": "A can do a job in 20 days and B in 30 days. They work together for 6 days. What fraction of the job is left?",
-    "options": [
-      "1/2",
-      "3/5",
-      "1/3",
-      "2/5"
     ],
-    "answer": 0,
-    "explanation": "Together: 1/20 + 1/30 = 1/12 a day. In 6 days: 6/12 = 1/2 done, so 1/2 is left.",
-    "high_yield": false,
-    "tags": [
-      "partial-work"
-    ]
+    "source_pattern": "inlet with a leak"
   },
   {
     "id": "A-q_work-009",
@@ -166,17 +117,19 @@
       "24 men"
     ],
     "answer": 1,
-    "explanation": "Man-days = 8 x 12 = 96. For 6 days: 96/6 = 16 men.",
+    "explanation": "Work = 8 x 12 = 96 man-days. To finish in 6 days: 96/6 = 16 men. Fewer days need more men (inverse proportion).",
     "high_yield": true,
     "tags": [
-      "man-days"
-    ]
+      "chain-rule",
+      "men-days"
+    ],
+    "source_pattern": "men-days inverse proportion"
   },
   {
     "id": "A-q_work-010",
     "section": "A",
     "topic": "q_work",
-    "difficulty": "hard",
+    "difficulty": "medium",
     "question": "6 men or 9 women can build a wall in 20 days. How long will 4 men and 6 women take?",
     "options": [
       "12 days",
@@ -186,10 +139,12 @@
     ],
     "answer": 2,
     "explanation": "6 men = 9 women, so 4 men = 6 women. The group is 12 women. 9 women take 20 days, so 12 women take 20 x 9/12 = 15 days.",
-    "high_yield": true,
+    "high_yield": false,
     "tags": [
+      "time-work",
       "men-women"
-    ]
+    ],
+    "source_pattern": "men or women equivalence"
   },
   {
     "id": "A-q_work-011",
@@ -205,10 +160,12 @@
     ],
     "answer": 3,
     "explanation": "A's rate is 1.5 times B's, so A's time = 30/1.5 = 20 days. Not 15: 50% more speed is not 50% fewer days.",
-    "high_yield": true,
+    "high_yield": false,
     "tags": [
+      "time-work",
       "efficiency"
-    ]
+    ],
+    "source_pattern": "percent more efficient"
   },
   {
     "id": "A-q_work-012",
@@ -226,7 +183,492 @@
     "explanation": "Wages share by work done, rates 1/10 : 1/15 = 3:2. Asha = 3/5 x 6000 = 3600.",
     "high_yield": false,
     "tags": [
+      "time-work",
       "wages"
-    ]
+    ],
+    "source_pattern": "wages shared by work done"
+  },
+  {
+    "id": "A-q_work-013",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "easy",
+    "question": "A and B together can finish a piece of work in 15 days. A alone can finish it in 24 days. In how many days can B alone finish it?",
+    "options": [
+      "30 days",
+      "40 days",
+      "36 days",
+      "39 days"
+    ],
+    "answer": 1,
+    "explanation": "B's one day's work = 1/15 - 1/24 = (8 - 5)/120 = 1/40, so B alone takes 40 days. Subtracting the days (24 - 15 = 9) or adding them (39) is the usual wrong pick.",
+    "high_yield": true,
+    "tags": [
+      "time-work",
+      "find-partner"
+    ],
+    "source_pattern": "together and one alone, find the other"
+  },
+  {
+    "id": "A-q_work-014",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "medium",
+    "question": "A and B can do a piece of work in 18 days, B and C in 24 days, and A and C in 36 days. In how many days can A alone do it?",
+    "options": [
+      "48 days",
+      "16 days",
+      "36 days",
+      "72 days"
+    ],
+    "answer": 0,
+    "explanation": "Adding the pairs: 2(A + B + C) = 1/18 + 1/24 + 1/36 = 9/72 = 1/8, so A + B + C = 1/16. A = 1/16 - (B + C) = 1/16 - 1/24 = 1/48, so A alone takes 48 days. 16 days is the time for all three together.",
+    "high_yield": true,
+    "tags": [
+      "time-work",
+      "pairs"
+    ],
+    "source_pattern": "three pairs given, one alone asked"
+  },
+  {
+    "id": "A-q_work-015",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "medium",
+    "question": "A can do a piece of work in 10 days and B in 15 days. They work together for 2 days and then A leaves. In how many days will B finish the remaining work?",
+    "options": [
+      "8 days",
+      "10 days",
+      "12 days",
+      "None of these"
+    ],
+    "answer": 1,
+    "explanation": "In 2 days they do 2 x (1/10 + 1/15) = 2 x 1/6 = 1/3. Remaining 2/3 at B's rate of 1/15 a day takes (2/3) x 15 = 10 days.",
+    "high_yield": true,
+    "tags": [
+      "time-work",
+      "leaves-midway"
+    ],
+    "source_pattern": "one worker leaves midway"
+  },
+  {
+    "id": "A-q_work-016",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "medium",
+    "question": "A, B and C undertake a piece of work for Rs. 3000. A alone can do it in 10 days and B alone in 15 days. With the help of C they finish it in 5 days. How much should C be paid?",
+    "options": [
+      "Rs. 500",
+      "Rs. 600",
+      "Rs. 750",
+      "Rs. 1000"
+    ],
+    "answer": 0,
+    "explanation": "C's one day's work = 1/5 - 1/10 - 1/15 = (6 - 3 - 2)/30 = 1/30. In 5 days C does 5/30 = 1/6 of the work, so C gets 3000/6 = Rs. 500. Splitting equally (Rs. 1000) ignores that pay follows work done.",
+    "high_yield": false,
+    "tags": [
+      "time-work",
+      "wages"
+    ],
+    "source_pattern": "wages with a third helper"
+  },
+  {
+    "id": "A-q_work-017",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "hard",
+    "question": "3 men and 4 women can complete a work in 12 days, while 6 men and 3 women can complete it in 8 days. In how many days can 8 women alone complete it?",
+    "options": [
+      "10 days",
+      "15 days",
+      "12 days",
+      "20 days"
+    ],
+    "answer": 1,
+    "explanation": "Work = 12(3M + 4W) = 8(6M + 3W), so 36M + 48W = 48M + 24W, giving 1M = 2W. Then 3M + 4W = 10W, and 10 women take 12 days, so the work is 120 woman-days. 8 women take 120/8 = 15 days.",
+    "high_yield": true,
+    "tags": [
+      "time-work",
+      "men-women"
+    ],
+    "source_pattern": "men and women, two conditions"
+  },
+  {
+    "id": "A-q_work-018",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "medium",
+    "question": "A is thrice as good a workman as B and therefore finishes a job in 40 days less than B. Working together, in how many days can they finish it?",
+    "options": [
+      "20 days",
+      "30 days",
+      "15 days",
+      "12 days"
+    ],
+    "answer": 2,
+    "explanation": "Times are in the ratio 1 : 3, and the difference of 2 parts is 40 days, so A takes 20 days and B takes 60. Together: 1/20 + 1/60 = 4/60 = 1/15, so 15 days.",
+    "high_yield": false,
+    "tags": [
+      "time-work",
+      "efficiency"
+    ],
+    "source_pattern": "k times as good, takes d days less"
+  },
+  {
+    "id": "A-q_work-019",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "hard",
+    "question": "A alone can do a piece of work in 8 days and B alone in 12 days. They work on alternate days, starting with A. In how many days will the work be completed?",
+    "options": [
+      "9 days",
+      "9 3/5 days",
+      "10 days",
+      "9 1/2 days"
+    ],
+    "answer": 3,
+    "explanation": "Two days (A then B) give 1/8 + 1/12 = 5/24. After 8 days 20/24 is done and 4/24 is left. On day 9, A does 3/24, leaving 1/24, which B (2/24 a day) finishes in half a day. Total 9 1/2 days. 9 3/5 is twice the 'both together' time, which is not the same thing.",
+    "high_yield": false,
+    "tags": [
+      "time-work",
+      "alternate-days"
+    ],
+    "source_pattern": "alternate days"
+  },
+  {
+    "id": "A-q_work-020",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "medium",
+    "question": "Working 8 hours a day, Ravi alone can complete a piece of work in 10 days and Sunil alone in 15 days. In how many days will they complete it together, working 6 hours a day?",
+    "options": [
+      "8 days",
+      "6 days",
+      "9 days",
+      "10 days"
+    ],
+    "answer": 0,
+    "explanation": "Ravi needs 8 x 10 = 80 hours and Sunil 8 x 15 = 120 hours. Together they need 80 x 120/200 = 48 hours, which at 6 hours a day is 8 days. 6 days is the answer only if they still worked 8 hours a day.",
+    "high_yield": true,
+    "tags": [
+      "time-work",
+      "hours-per-day"
+    ],
+    "source_pattern": "two workers with hours per day"
+  },
+  {
+    "id": "A-q_work-021",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "hard",
+    "question": "A software firm has trained its staff so that 24 programmers can write 24 programs of a similar kind in 24 hours. It receives an order for 60 such programs to be delivered in 16 hours. How many additional programmers must it employ?",
+    "options": [
+      "36",
+      "66",
+      "60",
+      "90"
+    ],
+    "answer": 1,
+    "explanation": "One programmer writes 1 program in 24 hours. For 60 programs in 16 hours: 60 x 24/16 = 90 programmers are needed, so 90 - 24 = 66 additional. 90 is the total, not the additional number asked.",
+    "high_yield": true,
+    "tags": [
+      "chain-rule",
+      "three-quantities"
+    ],
+    "source_pattern": "chain rule: programmers / programs / hours"
+  },
+  {
+    "id": "A-q_work-022",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "medium",
+    "question": "15 pumps working 6 hours a day can empty a reservoir in 8 days. In how many days can 12 pumps working 10 hours a day empty it?",
+    "options": [
+      "5 days",
+      "8 days",
+      "6 days",
+      "10 days"
+    ],
+    "answer": 2,
+    "explanation": "Work = 15 x 6 x 8 = 720 pump-hours. 12 pumps for 10 hours give 120 pump-hours a day, so 720/120 = 6 days (M1 x H1 x D1 = M2 x H2 x D2).",
+    "high_yield": true,
+    "tags": [
+      "chain-rule",
+      "men-hours-days"
+    ],
+    "source_pattern": "chain rule: men, hours and days"
+  },
+  {
+    "id": "A-q_work-023",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "medium",
+    "question": "30 men can finish a road in 30 days. After 6 days, 6 more men join them. In how many days in all is the road finished?",
+    "options": [
+      "20 days",
+      "24 days",
+      "25 days",
+      "26 days"
+    ],
+    "answer": 3,
+    "explanation": "Total work = 30 x 30 = 900 man-days; done in 6 days = 180; left = 720. With 36 men that takes 20 days, so the total is 6 + 20 = 26 days. 20 days is only the remaining part.",
+    "high_yield": true,
+    "tags": [
+      "chain-rule",
+      "men-added"
+    ],
+    "source_pattern": "workers added midway"
+  },
+  {
+    "id": "A-q_work-024",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "medium",
+    "question": "A fort has provisions for 150 soldiers for 45 days. After 10 days, 25 soldiers leave the fort. For how many more days will the remaining food last?",
+    "options": [
+      "42 days",
+      "35 days",
+      "40 days",
+      "54 days"
+    ],
+    "answer": 0,
+    "explanation": "After 10 days the food left is enough for 150 soldiers for 35 days = 5250 soldier-days. For 125 soldiers it lasts 5250/125 = 42 days. Using the full 45 days (answer 54) forgets the 10 days already used.",
+    "high_yield": false,
+    "tags": [
+      "chain-rule",
+      "provisions"
+    ],
+    "source_pattern": "chain rule: provisions for a garrison"
+  },
+  {
+    "id": "A-q_work-025",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "hard",
+    "question": "A contractor undertakes to finish a job in 40 days and employs 30 men. After 25 days he finds that only half of the work is done. How many more men must he employ to finish the job on time?",
+    "options": [
+      "15",
+      "20",
+      "30",
+      "50"
+    ],
+    "answer": 1,
+    "explanation": "Half the work took 30 x 25 = 750 man-days, so the other half also needs 750 man-days. In the remaining 15 days that needs 750/15 = 50 men, i.e. 20 more. 50 is the total strength, not the extra men.",
+    "high_yield": false,
+    "tags": [
+      "chain-rule",
+      "behind-schedule"
+    ],
+    "source_pattern": "contractor behind schedule, extra men"
+  },
+  {
+    "id": "A-q_work-026",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "easy",
+    "question": "Two pipes can fill a tank in 12 hours and 15 hours respectively, while a third pipe can empty the full tank in 20 hours. If all three pipes are opened together, in how much time will the tank be filled?",
+    "options": [
+      "5 hours",
+      "7 hours 30 minutes",
+      "10 hours",
+      "9 hours"
+    ],
+    "answer": 2,
+    "explanation": "Net part filled in 1 hour = 1/12 + 1/15 - 1/20 = (5 + 4 - 3)/60 = 1/10, so 10 hours. Adding the third pipe instead of subtracting it gives 5 hours.",
+    "high_yield": true,
+    "tags": [
+      "pipes",
+      "two-inlets-one-outlet"
+    ],
+    "source_pattern": "two inlets and one outlet together"
+  },
+  {
+    "id": "A-q_work-027",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "medium",
+    "question": "A pipe can fill a cistern in 6 hours. Because of a leak in the bottom, it takes 8 hours to fill. If the cistern is full, in how many hours will the leak alone empty it?",
+    "options": [
+      "2 hours",
+      "14 hours",
+      "48 hours",
+      "24 hours"
+    ],
+    "answer": 3,
+    "explanation": "Leak's part in 1 hour = 1/6 - 1/8 = 1/24, so the leak empties the full cistern in 24 hours. The extra 2 hours is the delay, not the leak's time.",
+    "high_yield": true,
+    "tags": [
+      "pipes",
+      "leak"
+    ],
+    "source_pattern": "leak found from the delay"
+  },
+  {
+    "id": "A-q_work-028",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "medium",
+    "question": "Two pipes A and B can fill a tank in 20 minutes and 30 minutes respectively. Both are opened together, but after 6 minutes pipe A is turned off. How much more time will B take to fill the tank?",
+    "options": [
+      "15 minutes",
+      "9 minutes",
+      "12 minutes",
+      "18 minutes"
+    ],
+    "answer": 0,
+    "explanation": "In 6 minutes both fill 6 x (1/20 + 1/30) = 6/12 = 1/2. B fills the other half in 30/2 = 15 minutes.",
+    "high_yield": true,
+    "tags": [
+      "pipes",
+      "pipe-closed"
+    ],
+    "source_pattern": "one pipe closed after some time"
+  },
+  {
+    "id": "A-q_work-029",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "medium",
+    "question": "A tank is filled in 6 hours by three pipes A, B and C together. Pipe C is twice as fast as B, and B is twice as fast as A. How much time will pipe A alone take to fill the tank?",
+    "options": [
+      "24 hours",
+      "42 hours",
+      "36 hours",
+      "Data inadequate"
+    ],
+    "answer": 1,
+    "explanation": "Rates A : B : C = 1 : 2 : 4, so together they work at 7 times A's rate. A alone therefore takes 7 x 6 = 42 hours.",
+    "high_yield": true,
+    "tags": [
+      "pipes",
+      "rate-ratio"
+    ],
+    "source_pattern": "three pipes with rates in ratio 1:2:4"
+  },
+  {
+    "id": "A-q_work-030",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "hard",
+    "question": "Two pipes can fill a tank in 10 minutes and 15 minutes respectively, and a waste pipe can empty 5 litres per minute. All three pipes working together fill the tank in 12 minutes. What is the capacity of the tank?",
+    "options": [
+      "30 litres",
+      "100 litres",
+      "60 litres",
+      "120 litres"
+    ],
+    "answer": 2,
+    "explanation": "Waste pipe's part per minute = (1/10 + 1/15) - 1/12 = 1/6 - 1/12 = 1/12, so it empties the full tank in 12 minutes. At 5 litres a minute the capacity is 5 x 12 = 60 litres.",
+    "high_yield": true,
+    "tags": [
+      "pipes",
+      "capacity"
+    ],
+    "source_pattern": "waste pipe in litres per minute, find capacity"
+  },
+  {
+    "id": "A-q_work-031",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "hard",
+    "question": "Three pipes A, B and C together can fill a tank in 4 hours. After they have worked together for 1 hour, C is closed, and A and B fill the remaining part in 6 hours. In how many hours can C alone fill the tank?",
+    "options": [
+      "6 hours",
+      "10 hours",
+      "12 hours",
+      "8 hours"
+    ],
+    "answer": 3,
+    "explanation": "In 1 hour 1/4 is filled; the remaining 3/4 takes A and B 6 hours, so A + B fill 1/8 per hour. C = 1/4 - 1/8 = 1/8 per hour, so C alone takes 8 hours.",
+    "high_yield": false,
+    "tags": [
+      "pipes",
+      "pipe-closed"
+    ],
+    "source_pattern": "three pipes, one closed midway"
+  },
+  {
+    "id": "A-q_work-032",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "medium",
+    "question": "Tap P alone can fill a cistern in 3 hours and tap Q alone in 6 hours. Tap R at the bottom can empty the full cistern in 4 hours. If all three taps are opened together at 8 a.m., when will the cistern be full?",
+    "options": [
+      "12 noon",
+      "10 a.m.",
+      "11 a.m.",
+      "2 p.m."
+    ],
+    "answer": 0,
+    "explanation": "Net part per hour = 1/3 + 1/6 - 1/4 = 3/12 = 1/4, so it takes 4 hours: full at 12 noon. 10 a.m. comes from ignoring tap R.",
+    "high_yield": false,
+    "tags": [
+      "pipes",
+      "two-inlets-one-outlet"
+    ],
+    "source_pattern": "inlets and outlet with clock time"
+  },
+  {
+    "id": "A-q_work-033",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "easy",
+    "question": "Pipe A can fill a tank in 10 hours and pipe B in 15 hours. If both pipes are opened together, what part of the tank is filled in 3 hours?",
+    "options": [
+      "1/4",
+      "1/2",
+      "1/3",
+      "3/5"
+    ],
+    "answer": 1,
+    "explanation": "In 1 hour both fill 1/10 + 1/15 = 1/6 of the tank, so in 3 hours they fill 3/6 = 1/2.",
+    "high_yield": false,
+    "tags": [
+      "pipes",
+      "part-filled"
+    ],
+    "source_pattern": "part filled in given time"
+  },
+  {
+    "id": "A-q_work-034",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "medium",
+    "question": "One pipe can fill a tank twice as fast as another pipe. Together the two pipes fill the tank in 30 minutes. In how many minutes will the slower pipe alone fill it?",
+    "options": [
+      "45 minutes",
+      "60 minutes",
+      "75 minutes",
+      "None of these"
+    ],
+    "answer": 3,
+    "explanation": "If the slower pipe has rate 1, the faster has 2; together 3 units a minute for 30 minutes = 90 units. The slower pipe alone takes 90 minutes, which is not among the listed times, so 'None of these'. 45 minutes is the faster pipe's time.",
+    "high_yield": false,
+    "tags": [
+      "pipes",
+      "rate-ratio"
+    ],
+    "source_pattern": "one pipe k times as fast"
+  },
+  {
+    "id": "A-q_work-035",
+    "section": "A",
+    "topic": "q_work",
+    "difficulty": "easy",
+    "question": "An inlet pipe can fill a tank in 9 hours and an outlet pipe can empty the full tank in 12 hours. If both pipes are opened together when the tank is empty, in how many hours will it be full?",
+    "options": [
+      "3 hours",
+      "21 hours",
+      "36 hours",
+      "None of these"
+    ],
+    "answer": 2,
+    "explanation": "Net part per hour = 1/9 - 1/12 = (4 - 3)/36 = 1/36, so 36 hours (ab/(b - a) = 108/3). 21 comes from adding the times.",
+    "high_yield": true,
+    "tags": [
+      "pipes",
+      "inlet-outlet"
+    ],
+    "source_pattern": "one inlet and one outlet"
   }
 ]

@@ -2,144 +2,101 @@ id: os_sched
 title: CPU Scheduling
 section: B
 group: Operating Systems
-summary: A teaching chapter on why the CPU needs a scheduler, the metrics used to judge one, and how FCFS, SJF, SRTF, priority, Round Robin and multilevel feedback queues behave. It shows how to draw a Gantt chart without mistakes and compute waiting, turnaround and response times, with every number checked by simulation.
-est_minutes: 64
+summary: Scheduling criteria and their definitions, the three schedulers and the dispatcher, the standard facts about FCFS, SJF, priority and Round Robin, and the one small numerical type that has appeared (average turnaround or waiting time for 4-5 processes).
+est_minutes: 36
 concepts:
-  - heading: Why this chapter matters and how C-CAT tests it
-    body_md: |
-      CPU scheduling is the most calculation-heavy topic in the Operating Systems group, and it is the one where a careful candidate gains marks that others lose. A typical item gives you three or four processes with burst times, possibly arrival times and priorities, names an algorithm, and asks for an average waiting time, an average turnaround time, or the completion time of one process. The rest of the items are one-line concept checks: which algorithm suffers from the convoy effect, which one is provably optimal, what aging is for, what happens to Round Robin when the quantum is very large or very small.
+- heading: How C-CAT asks this topic
+  body_md: |
+    Scheduling is in every paper, and nearly always as one-line concept questions. The item "Which is NOT an optimization criterion for a scheduling algorithm?" (answer: maximum turnaround time) appeared in three of four 2017 papers. Other repeated stems: turnaround time definition, dispatcher, short-term scheduler = CPU scheduler, Round Robin with a very big quantum = FCFS, which algorithm is non-preemptive. At most one numerical appears: an average turnaround time under non-preemptive SJF with five processes was asked once. Know the definitions cold and be able to do one small table.
+- heading: Scheduling criteria
+  body_md: |
+    | Criterion | Definition | Goal |
+    |---|---|---|
+    | CPU utilisation | Fraction of time the CPU is busy | **Maximise** |
+    | Throughput | Number of processes completed per unit time | **Maximise** |
+    | Turnaround time | Interval from submission to completion | Minimise |
+    | Waiting time | Total time spent waiting in the ready queue | Minimise |
+    | Response time | Time from submission until the first response is produced | Minimise |
 
-      Everything in the calculation items reduces to a single technique, which is to **draw the Gantt chart first** and read every number off it. Candidates who try to compute waiting times in their head fail on Round Robin and on preemptive algorithms; candidates who draw a one-line chart with the start and end time of each slice rarely make a mistake. The goal of this chapter is to make that drawing routine for every algorithm, and to give you the few formulas and the reasoning that justify the concept answers.
+    So "maximum turnaround time", "maximum waiting time" or "maximum response time" is never a criterion.
+- heading: Schedulers and dispatcher
+  body_md: |
+    - **Long-term scheduler (job scheduler)**: selects jobs from the job pool on disk and loads them into the ready queue; controls the degree of multiprogramming.
+    - **Short-term scheduler (CPU scheduler)**: selects one of the ready processes and allocates the CPU to it; runs most often.
+    - **Medium-term scheduler**: swaps processes out of and back into memory (swapping).
+    - **Dispatcher**: the module that **gives control of the CPU** to the process selected by the short-term scheduler (context switch, switch to user mode, jump to the right location). The time it takes is the dispatch latency.
+    - Scheduling means allowing jobs to use the processor, and it is the basis of multiprogrammed operating systems.
+- heading: 'Algorithms: the facts that are asked'
+  body_md: |
+    | Algorithm | Preemptive? | Facts |
+    |---|---|---|
+    | FCFS | No | Simplest; processes served in arrival order; long average waiting time (convoy effect). |
+    | SJF | No (the preemptive form is SRTF, shortest remaining time first) | **Minimum average waiting time**; long jobs may starve; burst length must be known. |
+    | Priority | Either | Problem: **starvation** (indefinite blocking) of low-priority processes; solution: **aging**. |
+    | Round Robin | Yes | For **time-sharing** systems; key parameter is the **time quantum**; very large quantum → behaves like **FCFS**; very small quantum → too many context switches. |
+    | Multilevel queue | - | Ready queue partitioned into separate queues, each with its own algorithm; a process is **permanently** assigned to one queue; scheduling is also needed between the queues. |
+    | Multilevel feedback queue | - | Like multilevel queue, but a process **can move** between queues. |
 
-      After reading, you should be able to define turnaround, waiting and response time and convert one into another; draw the chart for FCFS, non-preemptive SJF, SRTF, non-preemptive priority and Round Robin with and without arrival times; handle idle gaps and the tie rule at the end of a Round Robin quantum; and explain in a sentence each of the standard qualitative facts. All the numbers in the examples below were computed by a program that simulates each policy, not by hand.
+    - **Non-preemptive**: FCFS, SJF (basic), non-preemptive priority. **Preemptive**: Round Robin, SRTF, preemptive priority.
+    - **Windows** uses priority-based preemptive scheduling. (Linux uses the Completely Fair Scheduler.)
+- heading: The small numerical
+  body_md: |
+    Draw the order of execution (Gantt chart), write the completion time of each process, then:
 
-  - heading: The problem a scheduler solves
-    body_md: |
-      When several processes are ready to run and there is one CPU, someone has to choose. That someone is the **short-term scheduler**, and the rule it applies is the **scheduling algorithm**. The program that actually hands the CPU to the chosen process, switching the context, is the **dispatcher**, and the time it takes to stop one process and start another is the **dispatch latency**. Choosing well matters because different users want different things: the owner of a batch system wants as many jobs finished per hour as possible; a person at a keyboard wants a quick reaction; the operator wants the CPU never idle. No algorithm gives the best of all of these at once, which is why there are many.
+    - **Turnaround time = completion time - arrival time**
+    - **Waiting time = turnaround time - burst time**
 
-      A scheduling algorithm is either **non-preemptive**, meaning that once a process gets the CPU it keeps it until it finishes or blocks for I/O, or **preemptive**, meaning that the OS may take the CPU away, for example when a time slice ends or when a more deserving process arrives. Preemption improves responsiveness but costs context switches and needs care when data is shared.
-
-      The quantities that describe a process's experience are defined from three times that you are given or can read off the chart. **Arrival time (AT)** is when the process enters the ready queue. **Burst time (BT)** is the CPU time it needs in total. **Completion time (CT)** is when it finishes. From these: **Turnaround time (TAT) = CT - AT**, the total time from arrival to completion; **Waiting time (WT) = TAT - BT**, the time spent in the ready queue not running, which holds whenever there is no I/O; and **Response time (RT) = first time on CPU - AT**, the time until the process starts to respond at all. System-wide measures are **throughput**, jobs completed per unit time, and **CPU utilisation**, the fraction of time the CPU is busy. For a non-preemptive algorithm a process never waits again after its first run, so response time equals waiting time; for a preemptive one the response time is usually smaller than the waiting time.
-
-  - heading: First-Come First-Served and the convoy effect
-    body_md: |
-      The simplest policy serves processes in the order in which they arrive, with the ready queue as a plain FIFO line. It is non-preemptive and easy to implement, and its weakness is that the average waiting time can be long and depends heavily on the order. If one long job arrives first, every short job behind it waits for the whole long burst, like a line of shoppers with one or two items stuck behind a full trolley. This pile-up of short processes behind one long one is the **convoy effect**, and the usual exam answer to "which algorithm suffers from it" is FCFS.
-
-      The bursts 10, 2, 3, 5, all arriving at time 0 in that order, show the size of the problem. FCFS runs P1 from 0 to 10, P2 from 10 to 12, P3 from 12 to 15 and P4 from 15 to 20. The waiting times are 0, 10, 12, 15, the average is 37/4 = 9.25. Reorder the same jobs shortest-first and the average drops dramatically, as the next section shows.
-
-      Arrival times add one subtlety: **idle gaps**. If the CPU finishes everything that has arrived and the next process arrives later, the CPU sits idle until that arrival; the next process starts at its arrival time, not at the end of the previous one. Take P1 (AT 0, BT 6), P2 (AT 2, BT 3), P3 (AT 5, BT 4) and P4 (AT 20, BT 2). The chart is P1 0 to 6, P2 6 to 9, P3 9 to 13, idle from 13 to 20, P4 20 to 22. The waiting times are 0, 4, 4 and 0, an average of 2.00, and the turnaround times are 6, 7, 8 and 2, an average of 5.75. The CPU was busy for 15 of 22 time units, which is a utilisation of about 68 per cent. The classic error is to start P4 at 13 by simply adding bursts.
-
-  - heading: Shortest Job First, SRTF and why shortest-first is optimal
-    body_md: |
-      If the scheduler could know the burst length in advance, the best plan would be to run the shortest job first. **Shortest Job First (SJF)**, in its non-preemptive form, picks from the processes that have already arrived the one with the smallest burst, runs it to completion, then picks again. Return to the bursts 10, 2, 3, 5 arriving together. SJF orders them 2, 3, 5, 10, giving chart P2 0 to 2, P3 2 to 5, P4 5 to 10, P1 10 to 20, with waiting times 0, 2, 5 and 10 for the jobs in that order. The average is 17/4 = 4.25, compared with 9.25 under FCFS, an improvement of exactly 5.00.
-
-      The reason shortest-first wins is an exchange argument you can rebuild in a few lines. In a sequence of jobs with bursts b1, b2, ..., bn executed back to back from time 0, the first job's burst delays all n - 1 others, the second delays n - 2, and so on, and the last delays nobody. The total waiting time is therefore (n-1)b1 + (n-2)b2 + ... + 0·bn. Large multipliers should go with small bursts to keep the sum small, so the minimum is reached by ascending burst order. Check with 2, 3, 5, 10: 3·2 + 2·3 + 1·5 + 0 = 17. This proves that SJF gives the **minimum average waiting time among non-preemptive algorithms when all processes arrive together**, which is the exact wording of the exam question. If arrivals differ, non-preemptive SJF is not necessarily optimal.
-
-      The price of SJF is that long jobs can be postponed forever if short ones keep arriving, which is **starvation**. A second price is that the burst length is not really known; real systems estimate it from the past by *exponential averaging*: next prediction = α × (last actual burst) + (1 - α) × (last prediction). With α = 0.5, first guess 10 and actual bursts 6, 4, 6, the predictions run 8, then 6, then 6.
-
-      The **preemptive** version is **Shortest Remaining Time First (SRTF)**. Whenever a new process arrives, compare its burst with the *remaining* time of the running process; if the newcomer is shorter, preempt. Consider P1 (AT 0, BT 7), P2 (AT 2, BT 4), P3 (AT 4, BT 1), P4 (AT 5, BT 4). SRTF runs P1 from 0 to 2; at 2 P2 arrives with 4 against P1's remaining 5, so P2 runs 2 to 4; at 4 P3 arrives with 1 against P2's remaining 2, so P3 runs 4 to 5; at 5 P4 arrives with 4 and P2 has 2 left, so P2 resumes 5 to 7; then P4 7 to 11, and P1 finishes 11 to 16. The completion times are 16, 7, 5 and 11, so the waiting times are 9, 1, 0 and 2, an average of 3.00. The same set under non-preemptive SJF gives 4.00 (chart P1 0 to 7, P3 7 to 8, P2 8 to 12, P4 12 to 16) and under FCFS 4.75. SRTF is the algorithm that is provably optimal for average waiting time when arrivals differ, and the exam trap is to call SJF optimal in that setting.
-
-  - heading: Priority scheduling, starvation and aging
-    body_md: |
-      In priority scheduling each process carries a number and the CPU goes to the highest priority. Unless the question says otherwise, **a smaller number means a higher priority**; read the statement carefully because some systems do the opposite. It can be preemptive or non-preemptive, and SJF is in fact a special case in which the priority is the predicted burst length. The non-preemptive version works like SJF with a different key: among arrived processes, pick the best priority.
-
-      Try P1 (AT 0, BT 5, priority 3), P2 (AT 1, BT 4, priority 1), P3 (AT 2, BT 2, priority 2) and P4 (AT 3, BT 3, priority 1). At time 0 only P1 has arrived, so it starts and, being non-preemptive, runs to 5. Now P2, P3 and P4 are all waiting: P2 and P4 tie on priority 1, and P2 arrived earlier so it runs next, 5 to 9. Then P4, 9 to 12, and last P3, 12 to 14. The completion times 5, 9, 14 and 12 give turnaround times 5, 8, 12 and 9, an average of 8.50, and waiting times 0, 4, 10 and 6, an average of 5.00. When priorities tie, the standard tiebreaker is FCFS.
-
-      The danger is that a low-priority process may wait indefinitely while higher-priority ones keep arriving; this is **starvation** (or indefinite blocking). The cure is **aging**: gradually raise the priority of a process the longer it waits, so that eventually even the lowest-priority process becomes the highest. The statement "aging is used to prevent starvation" answers one of the most frequent concept items. Both SJF and priority scheduling can starve processes; FCFS and Round Robin cannot, because every process is guaranteed to reach the front of the queue.
-
-  - heading: Round Robin and the effect of the time quantum
-    body_md: |
-      **Round Robin (RR)** is the policy built for time-sharing. The ready queue is a FIFO line, but each process may run for at most one **time quantum** (or time slice) q. If it is not finished when the quantum ends, it is preempted and goes to the *back* of the queue; if it finishes earlier, it leaves at once and the next process starts immediately. Everyone gets a turn within (n - 1)q time units, so response time is good and no one starves.
-
-      Here is the procedure to avoid mistakes. Keep a written queue. Run the front process for min(q, remaining time) and record the slice on the chart. When the slice ends, first add to the back of the queue any process that has arrived by that moment, and *then* put the preempted process behind them. This tie rule is the one candidates forget, and it matters whenever a process arrives exactly at the end of a slice. Our simulations use it.
-
-      Start with the case where every process arrives at time 0. Bursts 6, 4 and 2 with q = 3 give the chart P1 0 to 3, P2 3 to 6, P3 6 to 8 (finished), P1 8 to 11 (finished), P2 11 to 12 (finished). The completion times are 11, 12 and 8, so turnaround equals completion time (arrivals are 0), and the waiting times are 11 - 6 = 5, 12 - 4 = 8 and 8 - 2 = 6, an average of 19/3 = 6.33. The response times are the first start times, 0, 3 and 6, an average of 3.00. A useful shortcut when all arrivals are 0: WT = CT - BT, read CT from the chart.
-
-      With arrivals, take P1 (AT 0, BT 5), P2 (AT 1, BT 3), P3 (AT 2, BT 1), P4 (AT 3, BT 2) and q = 2. At 0, only P1 is in the queue; it runs 0 to 2. P2 (arrived 1) and P3 (arrived 2) are by now in the queue, and P3 arrived exactly at the end of the slice, so it goes in before P1 is requeued: the queue becomes P2, P3, P1. P2 runs 2 to 4; P4 arrived at 3, during that run, so before P2 is requeued the queue is P3, P1, P4, and then P2 goes to the back: P3, P1, P4, P2. P3 runs 4 to 5 and finishes. P1 runs 5 to 7, leaving 1, and returns to the back behind P4 and P2. P4 runs 7 to 9 and finishes. P2 runs 9 to 10 and finishes. P1 runs 10 to 11. The completion times are 11, 10, 5 and 9, so the turnaround times are 11, 9, 3 and 6 and the waiting times are 6, 6, 2 and 4, an average of 4.50.
-
-      The quantum is the tuning knob. As **q becomes very large**, no process is ever preempted, and RR **behaves like FCFS**. As **q becomes very small**, the processes seem to run simultaneously at a fraction of the speed, response is best, but every few instructions the CPU does a context switch, so **context-switch overhead dominates** and throughput collapses. The rule of thumb is that q should be larger than the typical context-switch time and large enough that most short interactive requests finish within one quantum. The effect on a fixed set, the bursts 5, 3 and 8 arriving together, is shown below (simulation output).
-
-      | Quantum | Average waiting time | Average response time |
-      |---|---|---|
-      | 1 | 6.67 | 1.00 |
-      | 2 | 7.00 | 2.00 |
-      | 4 | 6.33 | 3.67 |
-      | 100 (like FCFS) | 4.33 | 4.33 |
-
-      Notice that Round Robin does **not** minimise average waiting time (here the FCFS-like q = 100 has the lowest), but it gives much better response time, which is what it is designed for.
-
-  - heading: Multilevel queues and multilevel feedback queues
-    body_md: |
-      Real systems mix the ideas above. A **multilevel queue** keeps several separate ready queues, for example interactive processes, system processes and batch processes, each with its own algorithm (typically RR for the interactive ones and FCFS for the batch ones) and a fixed priority between queues. A process stays in the queue where it was placed, so starvation of the lower queues is possible.
-
-      The **multilevel feedback queue (MLFQ)** lets processes move between queues according to their *observed behaviour*, so the scheduler does not have to know the burst lengths in advance. A new process starts in the highest-priority queue, which has the shortest quantum. If it uses its entire quantum, it looks CPU-bound and is **moved to a lower-priority queue**, which has a longer quantum. If it gives up the CPU early, for instance to wait for I/O, it looks interactive and stays where it is. In effect MLFQ approximates SJF by learning which processes are short. To stop starvation of the low queues, a process that waits too long is promoted back up, which is aging again. A question will usually ask what happens to a process that uses its whole quantum, and the answer is that it moves down to a lower-priority queue.
-
-  - heading: Exam patterns and a one-minute method
-    body_md: |
-      The calculation questions come in a handful of shapes. In the first, all processes arrive at 0 and the algorithm is FCFS or SJF: the waiting time of each job is the sum of the bursts that run before it, so you can answer without a chart; the SJF versus FCFS comparison is the same arithmetic done twice. In the second, arrivals differ and the algorithm is SRTF or preemptive priority: draw the chart one event at a time, at each arrival comparing the newcomer with the *remaining* time. In the third, the algorithm is Round Robin: keep the queue, apply the tie rule. In the fourth, you are given partial information and asked for a missing value: use WT = CT - AT - BT. For example, a process arriving at 3 with burst 6 and a waiting time of 9 completes at 3 + 6 + 9 = 18. This works for any algorithm provided there is no I/O.
-
-      Always read what is being averaged. Waiting time and turnaround time differ by exactly the burst time of the process, so the average turnaround is the average waiting plus the average burst; if you computed one of them and the options contain both, you can check your work by this relation. In the SRTF example above, the average burst is (7+4+1+4)/4 = 4, the average waiting 3.00 and the average turnaround 7.00, which satisfies the relation.
-
-      Check three habits before you mark an answer: arrival times were subtracted, idle gaps were respected, and the Round Robin queue order was right when an arrival coincided with the end of a slice. If you remember only five things: waiting is turnaround minus burst and turnaround is completion minus arrival; SJF is optimal for average waiting time among non-preemptive algorithms when all arrive together and SRTF when arrivals differ; FCFS suffers the convoy effect; priority and SJF can starve and aging cures it; and Round Robin behaves like FCFS for a huge quantum and drowns in context switches for a tiny one.
+    Non-preemptive SJF with arrival times: at time 0 only the processes that have arrived can be chosen, so the first arrival runs first; each time the CPU becomes free, pick the shortest burst among the processes that have already arrived.
 formulas:
-  - name: Turnaround time
-    formula: TAT = CT - AT
-    note: CT is completion time, AT arrival time.
-  - name: Waiting time
-    formula: WT = TAT - BT = CT - AT - BT
-    note: Valid when there is no I/O.
-  - name: Response time
-    formula: RT = first CPU time - AT
-    note: Equals waiting time for non-preemptive algorithms.
-  - name: Average
-    formula: avg = (sum of values) / n
-    note: Compute per process, then average. Average TAT = average WT + average BT.
-  - name: Total waiting for jobs in order from time 0
-    formula: "sum of WT = (n-1)b1 + (n-2)b2 + ... + 0*bn"
-    note: Explains why ascending burst order (SJF) is optimal when all arrive together.
-  - name: Exponential averaging of the next burst
-    formula: "next = a*(last actual) + (1-a)*(last prediction)"
-    note: a is between 0 and 1; a = 0.5 averages old and new equally.
+- name: Turnaround time
+  formula: TAT = completion time - arrival time
+  note: Submission to completion.
+- name: Waiting time
+  formula: WT = TAT - burst time
+  note: Time in the ready queue (no I/O assumed).
+- name: Average
+  formula: Average = sum over all processes / number of processes
+  note: Options usually include the average waiting time when turnaround is asked, and the reverse.
 shortcuts:
-  - All arrivals at 0 and FCFS/SJF - waiting time of a job = sum of bursts scheduled before it.
-  - For RR with all arrivals 0, WT = CT - BT; read CT off the chart.
-  - Total of all bursts = finish time of the last process when there is no idle time.
-  - Average TAT = average WT + average BT, which gives a free consistency check.
-  - In Round Robin, put newly arrived processes in the queue before the preempted one.
-  - Draw the chart as a single line of segments with times written under every boundary.
+- 'Only two criteria are maximised: CPU utilisation and throughput. Any ''maximum ... time'' option is the odd one out.'
+- 'FCFS with all arrivals at 0: waiting time of each process = sum of the bursts before it.'
+- Average turnaround = average waiting + average burst. Use it to check your answer.
 worked_examples:
-  - problem: Bursts 7, 4, 9 at time 0, Round Robin with q = 3. Average waiting time?
-    solution_md: |
-      Chart: P1 0-3, P2 3-6, P3 6-9, P1 9-12, P2 12-13, P3 13-16, P1 16-17, P3 17-20. The queue at each step: after P1's first slice the queue is P2, P3, P1; after P2's, P3, P1, P2; and so on. Completion times: P1 17, P2 13, P3 20. Waiting = CT - BT (all arrivals 0): 17-7 = 10, 13-4 = 9, 20-9 = 11. Average = 30/3 = **10.00 ms**.
-  - problem: P1(AT 0, BT 8), P2(AT 1, BT 4), P3(AT 2, BT 2) under SRTF - average waiting time?
-    solution_md: |
-      At 0 only P1 is present, so it runs. At 1, P2 arrives with 4 against P1's remaining 7, so P2 preempts. At 2, P3 arrives with 2 against P2's remaining 3, so P3 preempts and runs 2 to 4. At 4 the remaining times are P2 3 and P1 7, so P2 runs 4 to 7, then P1 runs 7 to 14. Chart: P1 0-1, P2 1-2, P3 2-4, P2 4-7, P1 7-14. Completion: P1 14, P2 7, P3 4. Waiting = CT - AT - BT: P1 = 14-0-8 = 6, P2 = 7-1-4 = 2, P3 = 4-2-2 = 0. Average = 8/3 = **2.67 ms**.
-  - problem: Bursts 5, 9, 2, 6 all at time 0. How much better is SJF than FCFS (listed order)?
-    solution_md: |
-      FCFS in the listed order: waiting times 0, 5, 14, 16, sum 35, average 8.75. SJF order 2, 5, 6, 9: waiting times 0, 2, 7, 13, sum 22, average 5.50. The improvement is 8.75 - 5.50 = **3.25 ms**. Using the weight formula, FCFS gives 3·5 + 2·9 + 1·2 + 0 = 35 and SJF gives 3·2 + 2·5 + 1·6 = 22, in agreement.
-  - problem: A process arrives at time 4, needs 6 ms of CPU with no I/O, and waits 9 ms in the ready queue in total. When does it complete, and what are its turnaround and response times if it first ran at 8?
-    solution_md: |
-      From WT = CT - AT - BT we get CT = AT + BT + WT = 4 + 6 + 9 = **19 ms**. Turnaround = CT - AT = 19 - 4 = **15 ms** (check: WT + BT = 9 + 6 = 15). Response time = first run - AT = 8 - 4 = **4 ms**. Because the response time (4) is smaller than the waiting time (9), the process must have been preempted at least once.
-  - problem: Round Robin with q = 4 for P1 (0, 5), P2 (0, 3), P3 (0, 8). Find the average waiting time and the average response time.
-    solution_md: |
-      Chart: P1 0-4, P2 4-7 (finishes), P3 7-11, P1 11-12 (finishes), P3 12-16 (finishes). Completion times: 12, 7, 16. Waiting = CT - BT: 7, 4, 8, sum 19, average **6.33 ms**. Response times (first start): 0, 4, 7, sum 11, average **3.67 ms**.
-  - problem: Non-preemptive SJF with P1(AT 0, BT 7), P2(AT 2, BT 4), P3(AT 4, BT 1), P4(AT 5, BT 4). Why does P3 not run at time 4, and what is the average waiting time?
-    solution_md: |
-      P1 started at 0, and since the algorithm is non-preemptive it cannot be interrupted, even though P3 (burst 1) arrives at 4. At 7, P1 ends and the arrived processes are P2 (4), P3 (1) and P4 (4); the shortest is P3, which runs 7 to 8. Then P2 and P4 tie at 4; FCFS breaks the tie, so P2 runs 8 to 12 and P4 12 to 16. Waiting times: P1 0, P2 8-2 = 6, P3 7-4 = 3, P4 12-5 = 7. Average = 16/4 = **4.00 ms**.
+- problem: 'Non-preemptive SJF. (Process, arrival, burst): P1 0, 6; P2 1, 2; P3 2, 4; P4 3, 1. Find the average turnaround time.'
+  solution_md: 'At 0 only P1 is present: P1 0-6. Now P2 (2), P3 (4), P4 (1) have arrived: P4 6-7, P2 7-9, P3 9-13. Turnaround = completion - arrival: P1 6, P2 8, P3 11, P4 4. Average = 29/4 = **7.25**. (Average waiting = 7.25 - 13/4 = 4.)'
+- problem: P1, P2, P3 arrive at time 0 in that order with bursts 10, 4, 6. Average waiting time under FCFS?
+  solution_md: Waiting times 0, 10, 14. Average = 24/3 = **8**.
+- problem: 'Which is not an optimization criterion: max CPU utilization, max throughput, max turnaround time, min waiting time?'
+  solution_md: '**Max turnaround time.** Turnaround time must be minimised.'
 traps:
-  - Using turnaround time when the question asks for waiting time, which differ by the process's own burst.
-  - Forgetting arrival times when computing waiting time, so that a process arriving at 5 is credited with waiting from 0.
-  - Ignoring CPU idle periods in FCFS, which makes later processes start too early.
-  - Wrong Round Robin queue order when a new process arrives exactly as a quantum ends; the arrival goes in front of the preempted process.
-  - Assuming SJF is optimal when arrivals differ and it is non-preemptive; SRTF is the optimal one then.
-  - Comparing a newcomer's full burst with the running process's full burst in SRTF, when the comparison is with its remaining time.
-  - Calling Round Robin the minimiser of average waiting time, when it is designed for response time and can have a longer average wait than FCFS.
-  - Assuming that a larger priority number always means higher priority, when most exam questions state that a smaller number is more urgent.
+- Turnaround time (submission to completion) versus response time (submission to first response).
+- The scheduler selects; the **dispatcher** gives control of the CPU.
+- Short-term = CPU scheduler; long-term = job scheduler. Do not swap them.
+- In non-preemptive SJF a short job that arrives later cannot interrupt the running job.
+- When the question asks turnaround, the average waiting time is always among the options.
+- 'Multilevel queue: processes do not move between queues (that is the feedback queue).'
 high_yield:
-  - Round Robin average waiting or turnaround time with a given quantum, with and without arrivals.
-  - FCFS versus SJF average waiting time comparison.
-  - SRTF Gantt chart with arrivals.
-  - Convoy effect, starvation and aging.
-  - Effect of very large or very small quantum.
-  - Missing-value questions using WT = CT - AT - BT; response time definition; MLFQ demotion.
-quiz_ids: [B-os_sched-001, B-os_sched-002, B-os_sched-003, B-os_sched-004, B-os_sched-006, B-os_sched-009, B-os_sched-010, B-os_sched-011, B-os_sched-014, B-os_sched-015]
+- '"Which is NOT a scheduling optimization criterion" → maximum turnaround time.'
+- Turnaround time and throughput definitions.
+- Dispatcher gives control of the CPU to the selected process.
+- Short-term scheduler = CPU scheduler; long-term scheduler loads jobs into the ready queue.
+- Round Robin with a very large quantum = FCFS; Round Robin is for time-sharing.
+- FCFS is non-preemptive.
+- Priority scheduling → starvation → aging.
+- SJF gives the minimum average waiting time.
+- One small average turnaround / waiting time table (SJF or FCFS).
+quiz_ids:
+- B-os_sched-017
+- B-os_sched-018
+- B-os_sched-019
+- B-os_sched-020
+- B-os_sched-021
+- B-os_sched-022
+- B-os_sched-023
+- B-os_sched-004
+- B-os_sched-024
+- B-os_sched-026
+- B-os_sched-027
+- B-os_sched-003
+- B-os_sched-030
+- B-os_sched-031

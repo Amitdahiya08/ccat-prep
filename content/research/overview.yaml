@@ -1,5 +1,5 @@
 # Researched on 2026-12-21; official figures come from cdac.in pages and the Feb-2027 Admission Booklet.
-retrieved_on: "2026-12-21"
+retrieved_on: "2026-12-25"
 disclaimer: >-
   Compiled from C-DAC's own pages and third-party reports on the retrieval date. C-DAC revises dates, fees and
   rules every cycle, so confirm everything on cdac.in / acts.cdac.in before acting. Anything marked
@@ -47,7 +47,7 @@ sections:
       - {title: "Admission page, Feb 2027 batch (course list, categories, pattern)", url: "https://cdac.in/index.aspx?id=edu_acts_PGDiplomaAdmission", retrieved: "2026-12-21"}
       - {title: "Admission Booklet, Feb 2027 batch, v1.0 (section 7.2, section 10)", url: "https://cdac.in/index.aspx?id=acts_photo&dynamicid=PDF/Admission%20Booklet%20V1_0.pdf", retrieved: "2026-12-21"}
     conflicts:
-      - "Official booklet puts Computer Fundamentals in Section A and lists C++ (not Java) and 'Big Data & AI' in Section B; this app's taxonomy files Computer Fundamentals under Section B and adds Python and Java topics from third-party reports. Treat Computer Fundamentals as needed for both papers, and Python/Java as extras not in the official syllabus."
+      - "Many third-party listings still show the pre-2023 syllabus (Computer Fundamentals in Section B, sometimes DBMS, Java or Python). Archived copies of the official page show DBMS, Java and Python were never in the C-CAT syllabus from 2017 to 2027; the app follows the official list."
   - id: courses
     title: Official course list and papers needed
     body_md: |
@@ -110,9 +110,10 @@ sections:
       4:30-5:30 pm); the exact slot is printed on the admit card.
 
       **What this app follows:** 50 questions, 150 marks, 60 minutes per section, +3 / -1, Section A then
-      Section B. This matches the official figures. Section-wise question counts inside a paper (for example 15
-      English, 20 quant, 15 reasoning) are **not published** by C-DAC; the app's mock blueprint is an estimate
-      from third-party reports.
+      Section B. This matches the official figures. Subject-wise question counts inside a paper are **not published** by
+      C-DAC; the app's mock blueprint (Section A: English 15, Quant 17, Reasoning 10, Computer Fundamentals 8;
+      Section B: C 12, Data Structures 8, OOP 9, OS 6, Networking 5, Big Data & AI 10) is an estimate from old
+      real papers and recent candidate reports. See "What real papers ask" below.
 
       | Item | Official (cdac.in, Feb 2027) | Third-party reports read | App follows |
       |---|---|---|---|
@@ -122,7 +123,7 @@ sections:
       | Marking | +3 / -1 / 0 | +3 / -1 | +3 / -1 / 0 |
       | Tie-break | Higher Section A marks first (see below) | Some say higher Section B marks | Section A first (official) |
       | Section A content | English, Quant, Reasoning, Computer Fundamentals & Programming Concepts | English, Quant, Reasoning | Official |
-      | Section B content | C, DS, C++ OOP, OS & Networking, Big Data & AI basics | C, DS, OOP, OS, Networking, DBMS/SQL, Python (varies by listing) | Official core plus extras |
+      | Section B content | C, DS, C++ OOP, OS & Networking, Big Data & AI basics | C, DS, OOP, OS, Networking, DBMS/SQL, Python (varies by listing) | Official |
       | Section C | A, B, C only for ESD/VLSI | 'Section C for DESD/DVLSI/DRAT' | Official |
       | Mode | Computerised at test centres | Online | Test-centre CBT |
       | Questions per topic | Not published | Varies by site | Estimate only |
@@ -135,7 +136,7 @@ sections:
       - {title: "Shiksha C-CAT exam pattern (search snippet only; page returned 403 to fetch)", url: "https://www.shiksha.com/college/centre-for-development-of-advanced-computing/cdac-c-cat-exam-pattern", retrieved: "2026-12-21"}
     conflicts:
       - "Tie-break: official booklet = more marks in Section A first, then correct/attempted ratio in the required sections; earlier project notes (Testbook 2023 summary) say higher Section B marks. The app follows the official booklet."
-      - "Official syllabus lists C++ for OOP; many third-party listings mention Java and Python. The app keeps Java/Python only as optional extra practice."
+      - "Official syllabus lists C++ for OOP; many third-party listings mention Java and Python. The app has no Java, Python or DBMS content because none is in the official syllabus or in any real paper found."
       - "Number of questions per topic inside a paper is not published anywhere official; any topic weightage is an estimate."
   - id: tie_break
     title: Ranking, qualifying rules and tie-breaks
@@ -285,10 +286,49 @@ sections:
         correct/attempted is the final tie-break.
       - Study in the 20-day plan order, take each mock under the timed screen-lock, then review every wrong answer
         and note the topic, not just the question.
-      - Learn the fundamentals tested repeatedly (number-system conversion, scheduling, tree traversals, pointer
-        output questions, syllogisms, blood relations) until they are routine.
+      - Learn the items real papers repeat until they are routine: one question per aptitude chapter (interest,
+        profit and loss, time and work, partnership, ages, clocks, probability), synonyms and antonyms, blood
+        relations and directions, C output questions on macros, strings and operators, sorting facts, C++
+        constructor and operator-overloading rules, and one-line OS, networking, Big Data and AI facts.
     sources: []
     conflicts: []
+  - id: what_is_asked
+    title: What real papers ask (basis of this app's questions)
+    body_md: |
+      C-DAC publishes no papers, sample questions or topic weightage. The question bank was rebuilt on
+      2026-12-25 from the best public evidence found:
+
+      - **Real papers (screen captures):** Section A of 10 Dec 2017, 17 Dec 2017 and 23 Jun 2019; Section B of
+        18 Jun, 25 Jun, 10 Dec and 17 Dec 2017, 1 Jul 2018 (partial) and 23 Jun 2019. These pre-date the July 2023
+        syllabus change.
+      - **After 2019:** no complete paper is public. The picture rests on candidate recall (the fullest is a
+        pooled list from the 5-6 Jul 2025 exam), first-hand topic counts from 6 Jul 2024, C-DAC Mumbai's own
+        practice mocks and talks, and coaching syllabus sheets.
+
+      **What they show**
+
+      | Subject | Style and what recurs | Not seen (so not in this app) |
+      |---|---|---|
+      | English | Synonyms and antonyms (3-4 each), one passage of 150-190 words with 2-5 questions, idioms, easy grammar blanks; sometimes two-blank completion, sentence correction, PQRS arrangement | One-word substitution, spelling, cloze passages, direct/indirect speech and active/passive drills |
+      | Quant | One question per R. S. Aggarwal chapter at placement-test level: interest, profit and loss, time and work, percentages, ratio, partnership, averages, ages, trains, HCF/LCM, probability, clocks; often pipes, mixtures, calendar, boats | Data interpretation, geometry theorems, trigonometry, logarithms, quadratics, statistics theory |
+      | Reasoning | Blood relations, directions, small seating sets, word-pair analogy, series, coding, ranking, one-line logic items | Figure questions, cubes and dice, input-output, statement-assumption, inequalities, large bank-PO sets |
+      | Computer Fundamentals (Section A since July 2023) | Very easy one-liners: memory types, CPU parts, devices, generations, software and OS basics, binary conversions, algorithm and flowchart definitions | MS Office, shortcuts, SQL, K-maps and Boolean simplification |
+      | C | Mostly "what is the output" on 2-14 line snippets: macros, strings and char pointers, short-circuit and comma operators, break/continue, struct/union basics, array indexing | Function pointers, enums, bit-fields, struct padding (a thin definition layer only) |
+      | Data Structures | One-line theory, no code: sorting complexity and properties, stack and queue, tree terms and formulas, BST/AVL/heap definitions, BFS/DFS | Algorithm traces, rotations, B-trees, probing numericals, recurrences |
+      | OOP using C++ | One-line theory: constructors and destructors, pillars, operator-overloading restrictions, exceptions, static, virtual, friend | Java, STL, diamond problem |
+      | OS and Networking | One-line theory, at most one numerical; scheduling concepts, paging, TLB, threads, semaphores; TCP/UDP, ports, OSI layers, devices, MAC, CRC | Banker's and page-replacement numericals, disk-scheduling sums, shell commands, cryptography |
+      | Big Data and AI (since July 2023) | About 10 very easy theory one-liners: the Vs, data types, OLTP/OLAP, Hadoop and NoSQL names; AI types, learning types, NLP | Maths, code, tool configuration details |
+
+      **Limits.** The split of 50 questions between subjects varies by shift and is an estimate. Every question
+      in the app is original; none is copied from a paper or a coaching site. Real papers re-ask stock facts, so
+      the bank covers each reported fact from several angles, but it cannot promise that a given paper stays
+      inside it.
+    sources:
+      - {title: "Archived official admission pages 2017-2027 (syllabus history)", url: "https://web.archive.org/web/*/https://www.cdac.in/index.aspx?id=edu_acts_PGDiplomaAdmission", retrieved: "2026-12-25"}
+      - {title: "Candidate recall, Aug 2025 batch (exam 5-6 Jul 2025), ccatpreparation.com", url: "https://ccatpreparation.com/articles/cdca-ccat-august-2025-exam/view", retrieved: "2026-12-25"}
+    conflicts:
+      - "Reports of the Computer Fundamentals count in Section A range from 4 to more than 20 per paper; the app uses 8."
+      - "Old real papers had English 20, Quant 15, Reasoning 15; recent candidate counts put Quant highest and Reasoning lowest."
   - id: past_papers
     title: Past papers and what this app's questions are
     body_md: |
@@ -297,7 +337,7 @@ sections:
 
       Every question in this app is **original** and written to match the topics and styles that candidates
       commonly report. Questions modelled on frequently reported patterns are flagged **high-yield**. The mocks'
-      "repeat rate" is the share of those high-yield pattern questions and re-used questions across mocks; it
+      "repeat rate" is the share of questions that come back from an earlier mock; it
       is **never** a claim that C-CAT repeats these exact items. Topic weightage in the app is an estimate from
       third-party reports, not an official figure.
     sources:

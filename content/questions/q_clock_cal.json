@@ -1,0 +1,551 @@
+[
+  {
+    "id": "A-q_clock_cal-001",
+    "section": "A",
+    "topic": "q_clock_cal",
+    "difficulty": "easy",
+    "question": "How many times are the hands of a clock at right angles in a day?",
+    "options": [
+      "22",
+      "24",
+      "44",
+      "48"
+    ],
+    "answer": 2,
+    "explanation": "The hands are at right angles 22 times in every 12 hours (not 24, because two positions are shared around 3 o'clock and 9 o'clock), so 44 times in a day.",
+    "high_yield": true,
+    "tags": [
+      "clock",
+      "counting-facts"
+    ],
+    "source_pattern": "right angles per day"
+  },
+  {
+    "id": "A-q_clock_cal-002",
+    "section": "A",
+    "topic": "q_clock_cal",
+    "difficulty": "easy",
+    "question": "How many times in a day are the hands of a clock in a straight line (either coinciding or pointing in opposite directions)?",
+    "options": [
+      "22",
+      "44",
+      "24",
+      "48"
+    ],
+    "answer": 1,
+    "explanation": "In 12 hours the hands coincide 11 times and are opposite 11 times, that is 22 times in a straight line. In 24 hours this happens 44 times.",
+    "high_yield": true,
+    "tags": [
+      "clock",
+      "counting-facts"
+    ],
+    "source_pattern": "straight line per day"
+  },
+  {
+    "id": "A-q_clock_cal-003",
+    "section": "A",
+    "topic": "q_clock_cal",
+    "difficulty": "easy",
+    "question": "How many times do the hour hand and the minute hand of a clock coincide in a day?",
+    "options": [
+      "22",
+      "24",
+      "44",
+      "12"
+    ],
+    "answer": 0,
+    "explanation": "The hands coincide 11 times in 12 hours (only once between 11 and 1, at 12 o'clock), so 22 times in 24 hours. 24 assumes one meeting in every hour.",
+    "high_yield": true,
+    "tags": [
+      "clock",
+      "counting-facts"
+    ],
+    "source_pattern": "coincide per day"
+  },
+  {
+    "id": "A-q_clock_cal-004",
+    "section": "A",
+    "topic": "q_clock_cal",
+    "difficulty": "medium",
+    "question": "In 12 hours, how many times do the two hands of a clock point in exactly opposite directions?",
+    "options": [
+      "12",
+      "22",
+      "24",
+      "11"
+    ],
+    "answer": 3,
+    "explanation": "The hands are opposite once in every hour except that the positions between 5 and 7 give only one (at 6 o'clock), so 11 times in 12 hours. 22 is the count for a full day.",
+    "high_yield": false,
+    "tags": [
+      "clock",
+      "counting-facts"
+    ],
+    "source_pattern": "opposite in 12 hours"
+  },
+  {
+    "id": "A-q_clock_cal-005",
+    "section": "A",
+    "topic": "q_clock_cal",
+    "difficulty": "medium",
+    "question": "Which of the following statements about a clock is NOT correct?",
+    "options": [
+      "The hands coincide 22 times in a day",
+      "The hands point in opposite directions 24 times in a day",
+      "The hands are at right angles 44 times in a day",
+      "In one hour the minute hand gains 55 minute spaces over the hour hand"
+    ],
+    "answer": 1,
+    "explanation": "The hands are opposite 11 times in 12 hours, so 22 times in a day, not 24. The other three are standard clock facts.",
+    "high_yield": true,
+    "tags": [
+      "clock",
+      "counting-facts",
+      "statement"
+    ],
+    "source_pattern": "which clock statement is wrong"
+  },
+  {
+    "id": "A-q_clock_cal-006",
+    "section": "A",
+    "topic": "q_clock_cal",
+    "difficulty": "medium",
+    "question": "What is the smaller angle between the hour hand and the minute hand of a clock at 9:20?",
+    "options": [
+      "160°",
+      "150°",
+      "170°",
+      "140°"
+    ],
+    "answer": 0,
+    "explanation": "Angle = |30H − 5.5M| = |270 − 110| = 160°. Treating the hour hand as still at 9 gives the wrong answer 150°; it has moved 10° by 9:20.",
+    "high_yield": true,
+    "tags": [
+      "clock",
+      "angle"
+    ],
+    "source_pattern": "angle between hands at a given time"
+  },
+  {
+    "id": "A-q_clock_cal-007",
+    "section": "A",
+    "topic": "q_clock_cal",
+    "difficulty": "medium",
+    "question": "At half past eight, the angle between the two hands of a clock is:",
+    "options": [
+      "60°",
+      "90°",
+      "105°",
+      "75°"
+    ],
+    "answer": 3,
+    "explanation": "Angle = |30 × 8 − 5.5 × 30| = |240 − 165| = 75°. 60° ignores the 15° the hour hand has moved past 8.",
+    "high_yield": false,
+    "tags": [
+      "clock",
+      "angle"
+    ],
+    "source_pattern": "angle between hands at a given time"
+  },
+  {
+    "id": "A-q_clock_cal-008",
+    "section": "A",
+    "topic": "q_clock_cal",
+    "difficulty": "easy",
+    "question": "A clock shows exactly 4 o'clock. The angle between its hands is:",
+    "options": [
+      "90°",
+      "100°",
+      "120°",
+      "150°"
+    ],
+    "answer": 2,
+    "explanation": "Each hour space is 30°. At 4 o'clock the hands are 4 hour spaces apart: 4 × 30° = 120°.",
+    "high_yield": false,
+    "tags": [
+      "clock",
+      "angle"
+    ],
+    "source_pattern": "angle between hands at an exact hour"
+  },
+  {
+    "id": "A-q_clock_cal-009",
+    "section": "A",
+    "topic": "q_clock_cal",
+    "difficulty": "medium",
+    "question": "Find the angle between the hands of a clock when the time is 5:15.",
+    "options": [
+      "60°",
+      "67.5°",
+      "62.5°",
+      "72.5°"
+    ],
+    "answer": 1,
+    "explanation": "Angle = |30 × 5 − 5.5 × 15| = |150 − 82.5| = 67.5°. 60° assumes the hour hand is still exactly on 5.",
+    "high_yield": false,
+    "tags": [
+      "clock",
+      "angle"
+    ],
+    "source_pattern": "angle between hands at a given time"
+  },
+  {
+    "id": "A-q_clock_cal-010",
+    "section": "A",
+    "topic": "q_clock_cal",
+    "difficulty": "easy",
+    "question": "An accurate clock shows 7 o'clock in the morning. Through how many degrees will the hour hand rotate when the clock shows 3 o'clock in the afternoon?",
+    "options": [
+      "240°",
+      "210°",
+      "270°",
+      "225°"
+    ],
+    "answer": 0,
+    "explanation": "From 7 a.m. to 3 p.m. is 8 hours, and the hour hand turns 30° per hour: 8 × 30° = 240°.",
+    "high_yield": true,
+    "tags": [
+      "clock",
+      "hour-hand"
+    ],
+    "source_pattern": "degrees turned by the hour hand"
+  },
+  {
+    "id": "A-q_clock_cal-011",
+    "section": "A",
+    "topic": "q_clock_cal",
+    "difficulty": "medium",
+    "question": "Through how many degrees does the hour hand of a clock rotate from 3 o'clock in the afternoon to 9:20 p.m. on the same day?",
+    "options": [
+      "180°",
+      "185°",
+      "190°",
+      "200°"
+    ],
+    "answer": 2,
+    "explanation": "The interval is 6 hours 20 minutes = 380 minutes. The hour hand moves 0.5° per minute, so it turns 380 × 0.5 = 190°. 180° ignores the extra 20 minutes.",
+    "high_yield": true,
+    "tags": [
+      "clock",
+      "hour-hand"
+    ],
+    "source_pattern": "degrees turned by the hour hand"
+  },
+  {
+    "id": "A-q_clock_cal-012",
+    "section": "A",
+    "topic": "q_clock_cal",
+    "difficulty": "easy",
+    "question": "By how many degrees does the hour hand of a clock move in 50 minutes?",
+    "options": [
+      "50°",
+      "30°",
+      "300°",
+      "25°"
+    ],
+    "answer": 3,
+    "explanation": "The hour hand covers 30° in 60 minutes, that is 0.5° per minute. In 50 minutes it moves 25°. 300° is what the minute hand covers in 50 minutes.",
+    "high_yield": false,
+    "tags": [
+      "clock",
+      "hour-hand"
+    ],
+    "source_pattern": "hour-hand speed"
+  },
+  {
+    "id": "A-q_clock_cal-013",
+    "section": "A",
+    "topic": "q_clock_cal",
+    "difficulty": "medium",
+    "question": "At what time between 3 and 4 o'clock will the hands of a clock coincide?",
+    "options": [
+      "16 4/11 minutes past 3",
+      "15 minutes past 3",
+      "16 minutes past 3",
+      "17 3/11 minutes past 3"
+    ],
+    "answer": 0,
+    "explanation": "At 3 o'clock the minute hand is 15 minute spaces behind. It gains 55 spaces in 60 minutes, so 15 spaces take 15 × 60/55 = 16 4/11 minutes. At 3:15 the hour hand has already moved ahead of the 3 mark.",
+    "high_yield": true,
+    "tags": [
+      "clock",
+      "coincide-time"
+    ],
+    "source_pattern": "time when hands coincide between two hours"
+  },
+  {
+    "id": "A-q_clock_cal-014",
+    "section": "A",
+    "topic": "q_clock_cal",
+    "difficulty": "hard",
+    "question": "At what time between 8 and 9 o'clock will the hands of a clock point in opposite directions?",
+    "options": [
+      "10 minutes past 8",
+      "10 5/11 minutes past 8",
+      "10 10/11 minutes past 8",
+      "11 1/11 minutes past 8"
+    ],
+    "answer": 2,
+    "explanation": "At 8 o'clock the hands are 40 minute spaces apart; to be opposite they must be 30 apart, so the minute hand must gain 10 spaces. Time = 10 × 60/55 = 10 10/11 minutes past 8.",
+    "high_yield": false,
+    "tags": [
+      "clock",
+      "opposite-time"
+    ],
+    "source_pattern": "time when hands are opposite between two hours"
+  },
+  {
+    "id": "A-q_clock_cal-015",
+    "section": "A",
+    "topic": "q_clock_cal",
+    "difficulty": "medium",
+    "question": "A clock loses 2 minutes every hour. It is set right at 6 a.m. What time will it show when the correct time is 6 p.m. on the same day?",
+    "options": [
+      "5:48 p.m.",
+      "5:36 p.m.",
+      "6:24 p.m.",
+      "5:24 p.m."
+    ],
+    "answer": 1,
+    "explanation": "In 12 hours the clock loses 12 × 2 = 24 minutes, so it shows 6:00 p.m. − 24 min = 5:36 p.m. 6:24 p.m. would be a clock that gains.",
+    "high_yield": false,
+    "tags": [
+      "clock",
+      "faulty-clock"
+    ],
+    "source_pattern": "clock that gains or loses"
+  },
+  {
+    "id": "A-q_clock_cal-016",
+    "section": "A",
+    "topic": "q_clock_cal",
+    "difficulty": "easy",
+    "question": "If 1st March of a year is a Friday, then 1st April of the same year will be a:",
+    "options": [
+      "Sunday",
+      "Saturday",
+      "Tuesday",
+      "Monday"
+    ],
+    "answer": 3,
+    "explanation": "March has 31 days = 4 weeks + 3 odd days. Friday + 3 days = Monday.",
+    "high_yield": true,
+    "tags": [
+      "calendar",
+      "odd-days"
+    ],
+    "source_pattern": "same date next month"
+  },
+  {
+    "id": "A-q_clock_cal-017",
+    "section": "A",
+    "topic": "q_clock_cal",
+    "difficulty": "medium",
+    "question": "If 10th August 2011 was a Wednesday, what day of the week was 10th August 2010?",
+    "options": [
+      "Monday",
+      "Thursday",
+      "Wednesday",
+      "Tuesday"
+    ],
+    "answer": 3,
+    "explanation": "From 10 Aug 2010 to 10 Aug 2011 there are 365 days (no 29 February in between), which is 1 odd day. So the earlier date is one day before Wednesday: Tuesday. Going forward by mistake gives Thursday.",
+    "high_yield": true,
+    "tags": [
+      "calendar",
+      "odd-days"
+    ],
+    "source_pattern": "day of week one year earlier"
+  },
+  {
+    "id": "A-q_clock_cal-018",
+    "section": "A",
+    "topic": "q_clock_cal",
+    "difficulty": "medium",
+    "question": "15th January 2012 was a Sunday. What day of the week was 15th January 2013?",
+    "options": [
+      "Tuesday",
+      "Monday",
+      "Wednesday",
+      "Saturday"
+    ],
+    "answer": 0,
+    "explanation": "The period from 15 Jan 2012 to 15 Jan 2013 contains 29 February 2012, so it has 366 days = 2 odd days. Sunday + 2 = Tuesday. Monday forgets the leap day.",
+    "high_yield": true,
+    "tags": [
+      "calendar",
+      "odd-days",
+      "leap-year"
+    ],
+    "source_pattern": "day of week one year later across a leap day"
+  },
+  {
+    "id": "A-q_clock_cal-019",
+    "section": "A",
+    "topic": "q_clock_cal",
+    "difficulty": "hard",
+    "question": "The calendar for the year 2009 will be the same for the year:",
+    "options": [
+      "2014",
+      "2016",
+      "2015",
+      "2020"
+    ],
+    "answer": 2,
+    "explanation": "Count odd days year by year from 2009: 1, 1, 1, 2 (2012 is a leap year), 1, 1 = 7 after 2014, so 1 January 2015 falls on the same day, and both 2009 and 2015 are ordinary years. So 2015 repeats 2009.",
+    "high_yield": true,
+    "tags": [
+      "calendar",
+      "same-calendar"
+    ],
+    "source_pattern": "year with the same calendar"
+  },
+  {
+    "id": "A-q_clock_cal-020",
+    "section": "A",
+    "topic": "q_clock_cal",
+    "difficulty": "hard",
+    "question": "Which of the following years will have the same calendar as the year 2014?",
+    "options": [
+      "2020",
+      "2025",
+      "2021",
+      "2024"
+    ],
+    "answer": 1,
+    "explanation": "Odd days from 2014: 2014(1), 2015(1), 2016(2), 2017(1), 2018(1), 2019(1), 2020(2), 2021(1), 2022(1), 2023(1), 2024(2) = 14, a multiple of 7 for the first time with a matching year type, so 2025 repeats 2014. 2020 and 2024 are leap years and cannot match an ordinary year.",
+    "high_yield": false,
+    "tags": [
+      "calendar",
+      "same-calendar"
+    ],
+    "source_pattern": "year with the same calendar"
+  },
+  {
+    "id": "A-q_clock_cal-021",
+    "section": "A",
+    "topic": "q_clock_cal",
+    "difficulty": "medium",
+    "question": "How many days are there from 15th August 2010 to 2nd October 2010, both days included?",
+    "options": [
+      "49",
+      "47",
+      "48",
+      "50"
+    ],
+    "answer": 0,
+    "explanation": "August 15 to 31 = 17 days, September = 30 days, October 1 to 2 = 2 days. Total = 49. Leaving out one of the end days gives 48.",
+    "high_yield": true,
+    "tags": [
+      "calendar",
+      "day-count"
+    ],
+    "source_pattern": "number of days between two dates, both included"
+  },
+  {
+    "id": "A-q_clock_cal-022",
+    "section": "A",
+    "topic": "q_clock_cal",
+    "difficulty": "easy",
+    "question": "The number of odd days in a leap year is:",
+    "options": [
+      "1",
+      "2",
+      "0",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "A leap year has 366 days = 52 weeks + 2 days, so it has 2 odd days. An ordinary year (365 days) has 1 odd day.",
+    "high_yield": false,
+    "tags": [
+      "calendar",
+      "odd-days",
+      "leap-year"
+    ],
+    "source_pattern": "odd days in a year"
+  },
+  {
+    "id": "A-q_clock_cal-023",
+    "section": "A",
+    "topic": "q_clock_cal",
+    "difficulty": "easy",
+    "question": "Which of the following is NOT a leap year?",
+    "options": [
+      "2000",
+      "1996",
+      "2400",
+      "2100"
+    ],
+    "answer": 3,
+    "explanation": "A century year is a leap year only if it is divisible by 400. 2100 is divisible by 4 but not by 400, so it is not a leap year. 2000 and 2400 are divisible by 400; 1996 is divisible by 4.",
+    "high_yield": true,
+    "tags": [
+      "calendar",
+      "leap-year"
+    ],
+    "source_pattern": "leap-year rule"
+  },
+  {
+    "id": "A-q_clock_cal-024",
+    "section": "A",
+    "topic": "q_clock_cal",
+    "difficulty": "easy",
+    "question": "Today is Thursday. What day of the week will it be after 75 days?",
+    "options": [
+      "Monday",
+      "Wednesday",
+      "Tuesday",
+      "Saturday"
+    ],
+    "answer": 2,
+    "explanation": "75 = 10 weeks + 5 days, so there are 5 odd days. Thursday + 5 days = Tuesday.",
+    "high_yield": false,
+    "tags": [
+      "calendar",
+      "odd-days"
+    ],
+    "source_pattern": "day after n days"
+  },
+  {
+    "id": "A-q_clock_cal-025",
+    "section": "A",
+    "topic": "q_clock_cal",
+    "difficulty": "medium",
+    "question": "How many odd days are there in 100 years?",
+    "options": [
+      "1",
+      "5",
+      "3",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "100 years contain 24 leap years and 76 ordinary years: 24 × 2 + 76 × 1 = 124 odd days = 17 weeks + 5 days, so 5 odd days. (The 100th year is not a leap year.)",
+    "high_yield": false,
+    "tags": [
+      "calendar",
+      "odd-days"
+    ],
+    "source_pattern": "odd days in a century"
+  },
+  {
+    "id": "A-q_clock_cal-026",
+    "section": "A",
+    "topic": "q_clock_cal",
+    "difficulty": "medium",
+    "question": "The last day of a century cannot be a:",
+    "options": [
+      "Tuesday",
+      "Monday",
+      "Wednesday",
+      "Friday"
+    ],
+    "answer": 0,
+    "explanation": "100, 200, 300 and 400 years have 5, 3, 1 and 0 odd days, so the last day of a century can only be Friday, Wednesday, Monday or Sunday. It can never be Tuesday, Thursday or Saturday.",
+    "high_yield": false,
+    "tags": [
+      "calendar",
+      "odd-days"
+    ],
+    "source_pattern": "last day of a century"
+  }
+]

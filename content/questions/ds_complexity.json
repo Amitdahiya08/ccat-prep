@@ -1,153 +1,9 @@
 [
   {
-    "id": "B-ds_complexity-001",
-    "section": "B",
-    "topic": "ds_complexity",
-    "difficulty": "easy",
-    "question": "What is the time complexity of this loop?\n```c\nfor (int i = 1; i < n; i = i * 2)\n    count++;\n```",
-    "options": [
-      "O(n)",
-      "O(log n)",
-      "O(n log n)",
-      "O(sqrt(n))"
-    ],
-    "answer": 1,
-    "explanation": "i takes the values 1, 2, 4, 8, ... so the loop stops after about log2(n) steps (n=1000 gives 10 iterations). Doubling is logarithmic; O(n) would need i = i + 1.",
-    "high_yield": true,
-    "tags": [
-      "loops",
-      "log"
-    ],
-    "source_pattern": "loop with doubling counter"
-  },
-  {
-    "id": "B-ds_complexity-002",
-    "section": "B",
-    "topic": "ds_complexity",
-    "difficulty": "easy",
-    "question": "How many times does the statement `x++` execute?\n```c\nfor (int i = 0; i < 10; i++)\n    for (int j = 0; j <= i; j++)\n        x++;\n```",
-    "options": [
-      "45",
-      "100",
-      "66",
-      "55"
-    ],
-    "answer": 3,
-    "explanation": "Inner loop runs i+1 times: 1+2+...+10 = 10*11/2 = 55. 45 forgets the j = i iteration (j < i), 100 treats the loops as independent.",
-    "high_yield": true,
-    "tags": [
-      "loops",
-      "nested"
-    ],
-    "source_pattern": "triangular nested loop count"
-  },
-  {
-    "id": "B-ds_complexity-003",
-    "section": "B",
-    "topic": "ds_complexity",
-    "difficulty": "easy",
-    "question": "How many times is the body executed?\n```c\nfor (int i = 1; i <= 100; i *= 3)\n    count++;\n```",
-    "options": [
-      "4",
-      "6",
-      "5",
-      "33"
-    ],
-    "answer": 2,
-    "explanation": "i = 1, 3, 9, 27, 81 then 243 > 100 stops: 5 iterations. 4 forgets i = 1, 33 assumes step 3 addition.",
-    "high_yield": true,
-    "tags": [
-      "loops",
-      "trace"
-    ],
-    "source_pattern": "loop count with multiplicative step"
-  },
-  {
-    "id": "B-ds_complexity-004",
-    "section": "B",
-    "topic": "ds_complexity",
-    "difficulty": "medium",
-    "question": "Solve the recurrence T(n) = 2T(n/2) + n, T(1) = 1.",
-    "options": [
-      "Theta(n log n)",
-      "Theta(n)",
-      "Theta(n^2)",
-      "Theta(log n)"
-    ],
-    "answer": 0,
-    "explanation": "Master theorem: a=2, b=2, f(n)=n = n^(log_b a), so Case 2 gives Theta(n log n). Each of the log n levels does n total work, as in merge sort.",
-    "high_yield": true,
-    "tags": [
-      "recurrence",
-      "master-theorem"
-    ],
-    "source_pattern": "divide and conquer recurrence"
-  },
-  {
-    "id": "B-ds_complexity-005",
-    "section": "B",
-    "topic": "ds_complexity",
-    "difficulty": "easy",
-    "question": "The recurrence T(n) = T(n-1) + n with T(1) = 1 has solution",
-    "options": [
-      "Theta(n)",
-      "Theta(n log n)",
-      "Theta(n^2)",
-      "Theta(2^n)"
-    ],
-    "answer": 2,
-    "explanation": "Unrolling: T(n) = n + (n-1) + ... + 1 = n(n+1)/2, which is Theta(n^2). Selection-style 'scan the rest each round' algorithms follow this pattern.",
-    "high_yield": true,
-    "tags": [
-      "recurrence"
-    ]
-  },
-  {
-    "id": "B-ds_complexity-006",
-    "section": "B",
-    "topic": "ds_complexity",
-    "difficulty": "easy",
-    "question": "Binary search satisfies which recurrence, and hence which worst-case time?",
-    "options": [
-      "T(n) = T(n/2) + 1, O(log n)",
-      "T(n) = 2T(n/2) + 1, O(n)",
-      "T(n) = T(n-1) + 1, O(n)",
-      "T(n) = T(n/2) + n, O(n)"
-    ],
-    "answer": 0,
-    "explanation": "Each probe does O(1) work and discards half the range, so T(n) = T(n/2) + 1 = O(log n). The other recurrences describe tree traversal, linear recursion and quickselect-like work.",
-    "high_yield": true,
-    "tags": [
-      "recurrence",
-      "binary-search"
-    ]
-  },
-  {
-    "id": "B-ds_complexity-007",
-    "section": "B",
-    "topic": "ds_complexity",
-    "difficulty": "medium",
-    "question": "Solve T(n) = 2T(n-1) + 1, T(0) = 0.",
-    "options": [
-      "Theta(n^2)",
-      "Theta(2^n)",
-      "Theta(n log n)",
-      "Theta(n)"
-    ],
-    "answer": 1,
-    "explanation": "Unrolling gives T(n) = 2^n - 1 (0, 1, 3, 7, 15, ...). Each call spawns two calls on an input only one smaller, so the call tree has about 2^n nodes, as in Tower of Hanoi.",
-    "high_yield": false,
-    "tags": [
-      "recurrence",
-      "exponential"
-    ],
-    "source_pattern": "Tower of Hanoi recurrence"
-  },
-  {
     "id": "B-ds_complexity-008",
     "section": "B",
     "topic": "ds_complexity",
-    "difficulty": "easy",
+    "difficulty": "medium",
     "question": "Arrange in increasing order of growth rate for large n: n log n, n^2, 2^n, n.",
     "options": [
       "n < n^2 < n log n < 2^n",
@@ -160,13 +16,14 @@
     "high_yield": false,
     "tags": [
       "growth-rate"
-    ]
+    ],
+    "source_pattern": "order of growth comparison"
   },
   {
     "id": "B-ds_complexity-009",
     "section": "B",
     "topic": "ds_complexity",
-    "difficulty": "easy",
+    "difficulty": "medium",
     "question": "Which notation expresses a tight (both upper and lower) bound on running time?",
     "options": [
       "Theta",
@@ -179,94 +36,14 @@
     "high_yield": false,
     "tags": [
       "notation"
-    ]
-  },
-  {
-    "id": "B-ds_complexity-010",
-    "section": "B",
-    "topic": "ds_complexity",
-    "difficulty": "medium",
-    "question": "What is the time complexity?\n```c\nfor (int i = n; i > 1; i = i / 2)\n    for (int j = 0; j < n; j++)\n        work();\n```",
-    "options": [
-      "O(n)",
-      "O(n^2)",
-      "O(n log n)",
-      "O(log n)"
     ],
-    "answer": 2,
-    "explanation": "Outer loop halves i: log2 n rounds; inner always runs n times. Total n * log n (n = 16 gives 64 = 16*4 calls).",
-    "high_yield": true,
-    "tags": [
-      "loops",
-      "log"
-    ],
-    "source_pattern": "nested loop with logarithmic outer"
-  },
-  {
-    "id": "B-ds_complexity-011",
-    "section": "B",
-    "topic": "ds_complexity",
-    "difficulty": "hard",
-    "question": "For n = 16, how many times does `work()` run, and what is the general complexity?\n```c\nfor (int i = 1; i <= n; i++)\n    for (int j = 1; j <= n; j += i)\n        work();\n```",
-    "options": [
-      "16 calls; O(n)",
-      "61 calls; O(n log n)",
-      "69 calls; O(n^2)",
-      "51 calls; O(n log n)"
-    ],
-    "answer": 1,
-    "explanation": "For each i the inner loop runs ceil(n/i) times: 16+8+6+4+4+3+3+2+2+2+2+2+2+2+2+1 = 61. The sum of n/i over i is n * H(n) = Theta(n log n).",
-    "high_yield": false,
-    "tags": [
-      "loops",
-      "harmonic"
-    ]
-  },
-  {
-    "id": "B-ds_complexity-012",
-    "section": "B",
-    "topic": "ds_complexity",
-    "difficulty": "easy",
-    "question": "What is the auxiliary stack space used by the recursive `fact(n)` that calls `fact(n-1)` until n = 1?",
-    "options": [
-      "O(1)",
-      "O(log n)",
-      "O(n^2)",
-      "O(n)"
-    ],
-    "answer": 3,
-    "explanation": "There are n active frames at the deepest point, each O(1), so stack space is O(n) even though only O(1) variables are declared.",
-    "high_yield": false,
-    "tags": [
-      "space",
-      "recursion"
-    ]
-  },
-  {
-    "id": "B-ds_complexity-013",
-    "section": "B",
-    "topic": "ds_complexity",
-    "difficulty": "medium",
-    "question": "Appending to a dynamic array that doubles its capacity when full has amortized cost per append of",
-    "options": [
-      "O(log n)",
-      "O(1)",
-      "O(n)",
-      "O(n log n)"
-    ],
-    "answer": 1,
-    "explanation": "Copy costs 1 + 2 + 4 + ... + n/2 < n over n appends, so total O(n) and O(1) each on average. A single resize is O(n) in the worst case.",
-    "high_yield": true,
-    "tags": [
-      "amortized"
-    ],
-    "source_pattern": "amortized dynamic array"
+    "source_pattern": "asymptotic notation meaning"
   },
   {
     "id": "B-ds_complexity-014",
     "section": "B",
     "topic": "ds_complexity",
-    "difficulty": "easy",
+    "difficulty": "medium",
     "question": "The best-case time of linear search on an array of n elements is",
     "options": [
       "O(1)",
@@ -279,122 +56,8 @@
     "high_yield": false,
     "tags": [
       "searching"
-    ]
-  },
-  {
-    "id": "B-ds_complexity-015",
-    "section": "B",
-    "topic": "ds_complexity",
-    "difficulty": "medium",
-    "question": "Which function is NOT O(n^2)?",
-    "options": [
-      "3n^2 + 5n + 7",
-      "n log n + 400n",
-      "5000n + 2n^(1.5)",
-      "n^2 log n"
     ],
-    "answer": 3,
-    "explanation": "n^2 log n grows faster than any constant multiple of n^2. The others are dominated by n^2 (n^1.5 and n log n are smaller than n^2).",
-    "high_yield": false,
-    "tags": [
-      "big-o"
-    ]
-  },
-  {
-    "id": "B-ds_complexity-016",
-    "section": "B",
-    "topic": "ds_complexity",
-    "difficulty": "easy",
-    "question": "Simplify the order of f(n) = 5n^3 + 2n^2 log n + 100.",
-    "options": [
-      "O(n^2 log n)",
-      "O(n^3 log n)",
-      "O(n^3)",
-      "O(100)"
-    ],
-    "answer": 2,
-    "explanation": "Drop constants and lower-order terms; the n^3 term dominates n^2 log n for large n.",
-    "high_yield": false,
-    "tags": [
-      "big-o"
-    ]
-  },
-  {
-    "id": "B-ds_complexity-017",
-    "section": "B",
-    "topic": "ds_complexity",
-    "difficulty": "medium",
-    "question": "Using the Master theorem, T(n) = 4T(n/2) + n has solution",
-    "options": [
-      "Theta(n)",
-      "Theta(n log n)",
-      "Theta(n^2)",
-      "Theta(n^2 log n)"
-    ],
-    "answer": 2,
-    "explanation": "a=4, b=2, n^(log2 4) = n^2 grows faster than f(n)=n, so Case 1 applies: Theta(n^2).",
-    "high_yield": false,
-    "tags": [
-      "master-theorem"
-    ]
-  },
-  {
-    "id": "B-ds_complexity-018",
-    "section": "B",
-    "topic": "ds_complexity",
-    "difficulty": "hard",
-    "question": "Using the Master theorem, T(n) = 3T(n/3) + n^2 has solution",
-    "options": [
-      "Theta(n)",
-      "Theta(n^2)",
-      "Theta(n log n)",
-      "Theta(n^2 log n)"
-    ],
-    "answer": 1,
-    "explanation": "a=3, b=3 gives n^(log3 3) = n. f(n)=n^2 is polynomially larger and the regularity condition 3(n/3)^2 = n^2/3 <= c n^2 holds, so Case 3: Theta(n^2).",
-    "high_yield": false,
-    "tags": [
-      "master-theorem"
-    ]
-  },
-  {
-    "id": "B-ds_complexity-019",
-    "section": "B",
-    "topic": "ds_complexity",
-    "difficulty": "medium",
-    "question": "How many times does the loop body run for n = 1000?\n```c\nwhile (n > 0) {\n    n = n / 2;\n    steps++;\n}\n```",
-    "options": [
-      "9",
-      "11",
-      "500",
-      "10"
-    ],
-    "answer": 3,
-    "explanation": "Integer division: 1000, 500, 250, 125, 62, 31, 15, 7, 3, 1 then 0: the body runs 10 times, i.e. floor(log2 1000) + 1.",
-    "high_yield": true,
-    "tags": [
-      "loops",
-      "trace"
-    ]
-  },
-  {
-    "id": "B-ds_complexity-020",
-    "section": "B",
-    "topic": "ds_complexity",
-    "difficulty": "medium",
-    "question": "An O(n^2) algorithm takes 4 ms for n = 1000. About how long will it take for n = 3000?",
-    "options": [
-      "36 ms",
-      "12 ms",
-      "27 ms",
-      "108 ms"
-    ],
-    "answer": 0,
-    "explanation": "Time scales as n^2: tripling n multiplies the time by 9, so 4 * 9 = 36 ms. 12 ms wrongly assumes linear scaling.",
-    "high_yield": false,
-    "tags": [
-      "scaling"
-    ]
+    "source_pattern": "best case of linear search"
   },
   {
     "id": "B-ds_complexity-021",
@@ -410,16 +73,17 @@
     ],
     "answer": 1,
     "explanation": "In linear structures each element has a single predecessor and successor. A tree node can have several children, so it is non-linear.",
-    "high_yield": false,
+    "high_yield": true,
     "tags": [
       "basics"
-    ]
+    ],
+    "source_pattern": "linear vs non-linear data structure"
   },
   {
     "id": "B-ds_complexity-022",
     "section": "B",
     "topic": "ds_complexity",
-    "difficulty": "easy",
+    "difficulty": "medium",
     "question": "An abstract data type (ADT) specifies",
     "options": [
       "the memory layout of the data in RAM",
@@ -432,68 +96,217 @@
     "high_yield": false,
     "tags": [
       "adt"
-    ]
+    ],
+    "source_pattern": "abstract data type definition"
   },
   {
-    "id": "B-ds_complexity-023",
+    "id": "B-ds_complexity-026",
     "section": "B",
     "topic": "ds_complexity",
     "difficulty": "easy",
-    "question": "An int array (4 bytes per int) starts at address 2000. What is the address of A[7] (0-based)?",
+    "question": "Which of the following is a non-primitive data structure?",
     "options": [
-      "2007",
-      "2024",
-      "2032",
-      "2028"
+      "Integer",
+      "Character",
+      "Array",
+      "Float"
     ],
-    "answer": 3,
-    "explanation": "Address = base + index * size = 2000 + 7*4 = 2028. 2007 forgets the element size; 2032 uses index 8.",
+    "answer": 2,
+    "explanation": "int, char and float are primitive (built-in, single-value) types. An array is built from them, so it is non-primitive.",
     "high_yield": true,
     "tags": [
-      "arrays",
-      "address"
+      "primitive",
+      "basics"
     ],
-    "source_pattern": "array element address"
+    "source_pattern": "primitive vs non-primitive data structure"
   },
   {
-    "id": "B-ds_complexity-024",
+    "id": "B-ds_complexity-027",
+    "section": "B",
+    "topic": "ds_complexity",
+    "difficulty": "easy",
+    "question": "Identify the primitive data structure among the options below.",
+    "options": [
+      "Stack",
+      "Queue",
+      "Linked list",
+      "Float"
+    ],
+    "answer": 3,
+    "explanation": "Primitive structures are the basic built-in types such as int, char and float. Stack, queue and linked list are non-primitive structures built on top of them.",
+    "high_yield": true,
+    "tags": [
+      "primitive",
+      "basics"
+    ],
+    "source_pattern": "primitive vs non-primitive data structure"
+  },
+  {
+    "id": "B-ds_complexity-028",
+    "section": "B",
+    "topic": "ds_complexity",
+    "difficulty": "easy",
+    "question": "What is the time complexity of accessing the element at a given index of an array?",
+    "options": [
+      "O(log n)",
+      "O(1)",
+      "O(n)",
+      "O(n log n)"
+    ],
+    "answer": 1,
+    "explanation": "The address is computed directly as base + index x element size, so the access takes constant time. O(n) is the cost of reaching the nth node of a linked list, not of an array.",
+    "high_yield": true,
+    "tags": [
+      "array",
+      "access-time"
+    ],
+    "source_pattern": "array index access O(1)"
+  },
+  {
+    "id": "B-ds_complexity-029",
+    "section": "B",
+    "topic": "ds_complexity",
+    "difficulty": "easy",
+    "question": "An array is a collection of elements that",
+    "options": [
+      "are of different types and share one name",
+      "are of the same type and have different names",
+      "are of the same type and share one name",
+      "are stored at scattered memory locations"
+    ],
+    "answer": 2,
+    "explanation": "An array holds elements of one data type in consecutive memory locations, all referred to by the same name and told apart by an index.",
+    "high_yield": true,
+    "tags": [
+      "array",
+      "definition"
+    ],
+    "source_pattern": "array definition (same name)"
+  },
+  {
+    "id": "B-ds_complexity-030",
     "section": "B",
     "topic": "ds_complexity",
     "difficulty": "medium",
-    "question": "A 2-D array M[5][6] of 2-byte elements is stored in row-major order at base address 1000, 0-based indices. What is the address of M[3][4]?",
+    "question": "In which of these structures are the elements arranged one after another in a single sequence (a linear data structure)?",
     "options": [
-      "1044",
-      "1038",
-      "1050",
-      "1042"
+      "Binary tree",
+      "Graph",
+      "Heap",
+      "Queue"
     ],
-    "answer": 0,
-    "explanation": "Offset = (3*6 + 4) elements = 22; 22*2 = 44 bytes, so 1044. 1038 mixes up row and column counts, 1042 gives M[3][3].",
-    "high_yield": true,
+    "answer": 3,
+    "explanation": "In a queue the elements are arranged one after another in a sequence. A tree, a graph and a heap (a kind of binary tree) are non-linear.",
+    "high_yield": false,
     "tags": [
-      "arrays",
-      "address"
+      "linear",
+      "non-linear"
     ],
-    "source_pattern": "row-major address"
+    "source_pattern": "linear vs non-linear data structure"
   },
   {
-    "id": "B-ds_complexity-025",
+    "id": "B-ds_complexity-031",
+    "section": "B",
+    "topic": "ds_complexity",
+    "difficulty": "medium",
+    "question": "Big-O notation is commonly used to express the ______ of an algorithm's running time.",
+    "options": [
+      "lower bound (best case)",
+      "upper bound (worst case)",
+      "exact running time in seconds",
+      "number of lines of code"
+    ],
+    "answer": 1,
+    "explanation": "O(g(n)) says the running time grows no faster than g(n), so it is used for the worst case. The lower bound is written with Omega.",
+    "high_yield": false,
+    "tags": [
+      "notation",
+      "big-o"
+    ],
+    "source_pattern": "asymptotic notation meaning"
+  },
+  {
+    "id": "B-ds_complexity-032",
+    "section": "B",
+    "topic": "ds_complexity",
+    "difficulty": "easy",
+    "question": "The two main factors used to judge the efficiency of an algorithm are",
+    "options": [
+      "time and space",
+      "time and accuracy",
+      "space and length of the code",
+      "speed of the processor and the language used"
+    ],
+    "answer": 0,
+    "explanation": "An algorithm is analysed by its time complexity (how running time grows) and space complexity (how much memory it needs). Processor speed and language are not properties of the algorithm.",
+    "high_yield": false,
+    "tags": [
+      "complexity",
+      "basics"
+    ],
+    "source_pattern": "time and space complexity"
+  },
+  {
+    "id": "B-ds_complexity-033",
+    "section": "B",
+    "topic": "ds_complexity",
+    "difficulty": "medium",
+    "question": "For a large input size n, which of the following time complexities is the most efficient?",
+    "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(log n)",
+      "O(n^2)"
+    ],
+    "answer": 2,
+    "explanation": "log n grows the slowest of the four: for n = 1024 the values are about 10, 1024, 10240 and 1048576.",
+    "high_yield": false,
+    "tags": [
+      "growth-rate"
+    ],
+    "source_pattern": "order of growth comparison"
+  },
+  {
+    "id": "B-ds_complexity-034",
     "section": "B",
     "topic": "ds_complexity",
     "difficulty": "hard",
-    "question": "The same 5x6 array (2 bytes each, base 1000, 0-based) is stored in column-major order. Address of M[3][4]?",
+    "question": "Pick the wrong statement about arrays.",
     "options": [
-      "1044",
-      "1052",
-      "1046",
-      "1036"
+      "All elements are of the same data type",
+      "Elements are stored in contiguous memory locations",
+      "Any element can be accessed directly using its index",
+      "Inserting an element at the beginning needs no shifting of other elements"
     ],
-    "answer": 2,
-    "explanation": "Column-major: offset = column*rows + row = 4*5 + 3 = 23 elements, 46 bytes, so 1046. Row-major would give 1044.",
+    "answer": 3,
+    "explanation": "To insert at the beginning every existing element must be moved one place to the right, which costs O(n). The other three statements are the defining properties of an array.",
+    "high_yield": true,
+    "tags": [
+      "array",
+      "wrong-statement"
+    ],
+    "source_pattern": "wrong statement about arrays"
+  },
+  {
+    "id": "B-ds_complexity-035",
+    "section": "B",
+    "topic": "ds_complexity",
+    "difficulty": "hard",
+    "question": "State true or false.\n1. An array is a non-primitive data structure.\n2. A stack is a non-linear data structure.",
+    "options": [
+      "True, True",
+      "True, False",
+      "False, True",
+      "False, False"
+    ],
+    "answer": 1,
+    "explanation": "An array is built from primitive types, so statement 1 is true. A stack is a linear structure (elements in a sequence), so statement 2 is false.",
     "high_yield": false,
     "tags": [
-      "arrays",
-      "address"
-    ]
+      "primitive",
+      "linear",
+      "true-false"
+    ],
+    "source_pattern": "two-statement true/false on DS basics"
   }
 ]

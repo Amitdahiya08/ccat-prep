@@ -138,23 +138,185 @@
     "source_pattern": "students between two ranks"
   },
   {
-    "id": "A-r_ranking-008",
+    "id": "A-r_ranking-009",
     "section": "A",
     "topic": "r_ranking",
     "difficulty": "medium",
-    "question": "How many letters of the English alphabet lie between the 5th letter from the left and the 8th letter from the right?",
+    "question": "Mohit is ninth from the left and fourteenth from the right in a row of boys. How many boys should be added to the row so that there are 30 boys in it?",
     "options": [
-      "12",
-      "13",
-      "14",
-      "11"
+      "7",
+      "8",
+      "9",
+      "22"
     ],
     "answer": 1,
-    "explanation": "5th from the left is E (position 5). 8th from the right has position 26 - 8 + 1 = 19, which is S. Letters between = 19 - 5 - 1 = 13.",
+    "explanation": "Boys in the row now = 9 + 14 - 1 = 22 (Mohit is counted in both positions). To make 30, add 30 - 22 = 8. Forgetting the '- 1' gives 23 and then 7; 22 is the present strength, not the number to add.",
     "high_yield": true,
     "tags": [
-      "alphabet-position"
+      "row-total"
     ],
-    "source_pattern": "alphabet rank from both ends"
+    "source_pattern": "position from both ends, then boys to be added"
+  },
+  {
+    "id": "A-r_ranking-010",
+    "section": "A",
+    "topic": "r_ranking",
+    "difficulty": "medium",
+    "question": "In a class of 46 students, Tina's rank is fifteenth from the last. Seema is 5 ranks ahead of Tina. What is Seema's rank from the start?",
+    "options": [
+      "26th",
+      "28th",
+      "27th",
+      "37th"
+    ],
+    "answer": 2,
+    "explanation": "Tina's rank from the start = 46 - 15 + 1 = 32. Seema is 5 ranks ahead, so her rank is 32 - 5 = 27th. Using 46 - 15 = 31 gives the wrong 26th; adding 5 instead of subtracting gives 37th.",
+    "high_yield": true,
+    "tags": [
+      "rank-conversion"
+    ],
+    "source_pattern": "ranks ahead of another, rank from the start"
+  },
+  {
+    "id": "A-r_ranking-011",
+    "section": "A",
+    "topic": "r_ranking",
+    "difficulty": "easy",
+    "question": "Among five friends, Kamal earns more than Lalit. Mohan earns less than Nitin, who earns less than Lalit. Omar earns more than Kamal. Who earns the least?",
+    "options": [
+      "Nitin",
+      "Lalit",
+      "Kamal",
+      "Mohan"
+    ],
+    "answer": 3,
+    "explanation": "Write one chain: Omar > Kamal > Lalit > Nitin > Mohan. Mohan is at the bottom. In 'Mohan earns less than Nitin, who earns less than Lalit', the word 'who' refers to Nitin.",
+    "high_yield": true,
+    "tags": [
+      "comparison-chain"
+    ],
+    "source_pattern": "comparison chain: who is the most / least"
+  },
+  {
+    "id": "A-r_ranking-012",
+    "section": "A",
+    "topic": "r_ranking",
+    "difficulty": "hard",
+    "question": "J, K, L, M and N are five cyclists in a race, and no two of them finish together. J and L each have at least two cyclists behind them at the finish. L and N each have not more than one cyclist ahead of them. Who finishes after exactly two cyclists and before exactly two others?",
+    "options": [
+      "J",
+      "K",
+      "L",
+      "M"
+    ],
+    "answer": 0,
+    "explanation": "'Not more than one ahead' puts L and N in the first two places. 'At least two behind' puts J and L in the first three places, so J must be third: two finish before him and two after. K and M take the last two places.",
+    "high_yield": true,
+    "tags": [
+      "race-order"
+    ],
+    "source_pattern": "race: at least / not more than conditions"
+  },
+  {
+    "id": "A-r_ranking-013",
+    "section": "A",
+    "topic": "r_ranking",
+    "difficulty": "easy",
+    "question": "Among five friends, Priya is taller than Qadir but shorter than Ritu. Sana is shorter than Qadir. Tara is taller than Ritu. Who is the second tallest?",
+    "options": [
+      "Tara",
+      "Ritu",
+      "Priya",
+      "Qadir"
+    ],
+    "answer": 1,
+    "explanation": "The chain is Tara > Ritu > Priya > Qadir > Sana. The second tallest is Ritu; Tara is the tallest.",
+    "high_yield": false,
+    "tags": [
+      "comparison-chain"
+    ],
+    "source_pattern": "comparison chain: who is second / in the middle"
+  },
+  {
+    "id": "A-r_ranking-014",
+    "section": "A",
+    "topic": "r_ranking",
+    "difficulty": "medium",
+    "question": "A is older than B. C is older than B. D is younger than B. Who is the oldest among the four?",
+    "options": [
+      "A",
+      "C",
+      "B",
+      "Cannot be determined"
+    ],
+    "answer": 3,
+    "explanation": "Both A and C are older than B, and D is the youngest, but nothing compares A with C. The oldest is either A or C, so it cannot be determined.",
+    "high_yield": false,
+    "tags": [
+      "comparison-chain",
+      "cannot-be-determined"
+    ],
+    "source_pattern": "comparison with missing link"
+  },
+  {
+    "id": "A-r_ranking-015",
+    "section": "A",
+    "topic": "r_ranking",
+    "difficulty": "medium",
+    "question": "In an examination, Rohan's rank is 14th from the top and 23rd from the bottom among the students who passed. Five students did not take the examination and four failed in it. How many students are there in the class?",
+    "options": [
+      "45",
+      "36",
+      "41",
+      "46"
+    ],
+    "answer": 0,
+    "explanation": "Students who passed = 14 + 23 - 1 = 36. Total = 36 + 5 absent + 4 failed = 45. 36 is only the number who passed; 46 forgets to subtract 1.",
+    "high_yield": true,
+    "tags": [
+      "row-total",
+      "pass-fail"
+    ],
+    "source_pattern": "rank among passed students, total strength"
+  },
+  {
+    "id": "A-r_ranking-016",
+    "section": "A",
+    "topic": "r_ranking",
+    "difficulty": "medium",
+    "question": "In a row of 35 children facing North, Mala is 12th from the left end and Nisha is 7th to the right of Mala. What is Nisha's position from the right end?",
+    "options": [
+      "16th",
+      "17th",
+      "18th",
+      "19th"
+    ],
+    "answer": 1,
+    "explanation": "Nisha is 12 + 7 = 19th from the left. From the right she is 35 - 19 + 1 = 17th. 19th is her position from the left, and 16th forgets the '+ 1'.",
+    "high_yield": false,
+    "tags": [
+      "rank-conversion"
+    ],
+    "source_pattern": "position from the other end"
+  },
+  {
+    "id": "A-r_ranking-017",
+    "section": "A",
+    "topic": "r_ranking",
+    "difficulty": "easy",
+    "question": "Kavita is 16th from either end of a row of girls. How many girls are there in the row?",
+    "options": [
+      "30",
+      "32",
+      "31",
+      "33"
+    ],
+    "answer": 2,
+    "explanation": "There are 15 girls on each side of Kavita, so the total is 15 + 15 + 1 = 31 (or 16 + 16 - 1). Adding 16 + 16 = 32 counts Kavita twice.",
+    "high_yield": false,
+    "tags": [
+      "row-total"
+    ],
+    "source_pattern": "same position from either end"
   }
 ]

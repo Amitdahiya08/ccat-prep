@@ -1,0 +1,112 @@
+id: ai_concepts
+title: "AI Basics: Definitions, Types, History & Agents"
+section: B
+group: "Big Data & AI"
+summary: >-
+  What AI is, the two ways of classifying it (narrow / general / super and reactive / limited memory / theory of mind /
+  self-aware), the few history facts that are asked, agents and environments, and one-line meanings of fuzzy logic and
+  genetic algorithms. Expect about 5 AI questions per paper, all one-line theory with no maths and no code.
+est_minutes: 43
+concepts:
+  - heading: What AI is
+    body_md: |
+      **Artificial Intelligence (AI)** = making machines perform tasks that normally need human intelligence: learning, reasoning, problem solving, understanding language, deciding.
+
+      - **Goal:** to simulate (mimic) human intelligence in machines. Not faster hardware, not faster internet, not "replacing all humans".
+      - Present-day AI has **no feelings and no consciousness**.
+      - Wrong options in the paper are usually other areas of computing: building websites, using databases, networking, "programming with if-else".
+  - heading: AI vs ML vs DL
+    body_md: |
+      **AI ⊃ ML ⊃ DL** (each one sits inside the previous one).
+
+      | Term | One-line meaning |
+      |---|---|
+      | AI | Machines that act intelligently (widest field) |
+      | Machine Learning (ML) | Part of AI: systems learn from data without being explicitly programmed |
+      | Deep Learning (DL) | Part of ML: uses neural networks with many layers |
+
+      Subfields / domains of AI: machine learning, natural language processing (NLP), computer vision, robotics, data science. Blockchain, networking and web development are **not** subfields of AI.
+  - heading: "Types of AI by capability: narrow, general, super"
+    body_md: |
+      | Type | Other names | Meaning | Exists today? |
+      |---|---|---|---|
+      | **Narrow AI** | Weak AI, ANI | Does one specific task or a limited range of tasks | **Yes** (all current AI) |
+      | **General AI** | Strong AI, AGI | Can do any intellectual task a human can, at human level | No |
+      | **Super AI** | ASI | Would surpass human intelligence in every field | No (hypothetical) |
+
+      Examples of narrow AI: voice assistants (Alexa, Siri), spam filters, recommendation systems, face recognition, chess programs.
+  - heading: "Types of AI by functionality: the four types"
+    body_md: |
+      Order from simplest to most advanced: **Reactive machines → Limited memory → Theory of mind → Self-aware**.
+
+      | Type | Key idea | Example / status |
+      |---|---|---|
+      | **Reactive machine** | No memory; reacts only to the current input | IBM Deep Blue (chess). Exists |
+      | **Limited memory** | Uses past data / recent observations to decide | Self-driving cars. Exists |
+      | **Theory of mind** | Would understand human emotions, beliefs and thoughts; interacts socially | Still being developed |
+      | **Self-aware** | Would have its own consciousness; knows its own existence; final stage | Hypothetical |
+
+      Only the first two exist today. "Supervised intelligence", "virtual memory" and similar names are fake types used as wrong options.
+  - heading: History facts that are asked
+    body_md: |
+      - **Alan Turing** is regarded as a founding father of AI. He proposed the **Turing test** (1950): a machine passes if a human judge cannot tell its replies from a human's. It tests human-like intelligent behaviour.
+      - **John McCarthy** coined the term "Artificial Intelligence" at the **Dartmouth Conference, 1956**. He is called the father of AI.
+      - **IBM Deep Blue** defeated world chess champion **Garry Kasparov** (1997).
+  - heading: Agents and environments
+    body_md: |
+      - **Agent:** anything that perceives its environment and acts upon it. An agent can be a human, a robot or a software program.
+      - **Sensors** = how the agent perceives (camera, microphone, keyboard input). **Effectors / actuators** = how it acts (motors, wheels, screen output).
+      - **Environment:** the surroundings in which the agent operates.
+      - **Fully observable** environment: the agent's sensors can see the complete state of the environment. Otherwise it is partially observable.
+  - heading: Applications, advantages and concerns
+    body_md: |
+      - **Everyday applications:** spam filters, voice assistants, self-driving cars, recommendations, face recognition, chatbots, fraud detection, medical diagnosis.
+      - **Advantages:** fewer human errors, works 24x7 without getting tired, handles repetitive jobs, processes large data quickly.
+      - **Disadvantages:** high cost of development and maintenance, no emotions or creativity, can cause job losses, depends on data.
+      - **Main challenge:** ethical concerns and bias (an AI system can pick up bias from the data it is trained on); also privacy.
+      - **Current trend:** **generative AI**, systems that create new content such as text, images or music.
+  - heading: Fuzzy logic, genetic algorithms, neural networks (one line each)
+    body_md: |
+      | Technique | Inspired by / idea | Remember |
+      |---|---|---|
+      | **Fuzzy logic** | Degrees of truth between 0 and 1 instead of only true/false | Handles imprecise or uncertain information |
+      | **Genetic algorithm** | Natural selection and evolution | Selection, crossover, mutation |
+      | **Neural network** | The human brain | Layers of connected neurons |
+formulas: []
+shortcuts:
+  - "\"Weak\" goes with Narrow; \"Strong\" goes with General."
+  - "Any system you can use today (assistant, filter, recommender, chess program) is Narrow AI."
+  - "No memory = reactive. Uses past data = limited memory. Understands emotions = theory of mind. Own consciousness = self-aware."
+  - "Turing = test. McCarthy = term (Dartmouth, 1956). Deep Blue = chess."
+  - "Sensors take in, effectors act out."
+  - "In a \"which is NOT a type of AI\" question, look for the name borrowed from another subject (supervised, virtual memory, parallel)."
+worked_examples:
+  - problem: "Which type of AI is designed for a specific task and is also called \"weak AI\"? (a) General AI (b) Narrow AI (c) Strong AI (d) Super AI"
+    solution_md: "**Narrow AI.** Weak AI = narrow AI. Strong AI is another name for General AI, so (a) and (c) say the same thing and both are wrong."
+  - problem: "Which is NOT a type of AI? (a) Reactive machines (b) Limited memory (c) Supervised intelligence (d) Theory of mind"
+    solution_md: "**Supervised intelligence.** The four functionality types are reactive machines, limited memory, theory of mind and self-aware. \"Supervised\" belongs to machine learning types."
+  - problem: "A self-driving car belongs to which type of AI?"
+    solution_md: "**Limited memory.** It uses recent observations (speed and position of other vehicles) to decide. A reactive machine such as Deep Blue uses only the current input."
+  - problem: "Who coined the term \"Artificial Intelligence\"? (a) Alan Turing (b) John McCarthy (c) Charles Babbage (d) Bill Gates"
+    solution_md: "**John McCarthy**, at the Dartmouth Conference in 1956. Turing is the tempting wrong option: he proposed the Turing test."
+  - problem: "Which of the following correctly relates AI, ML and DL?"
+    solution_md: "**DL is a subset of ML, which is a subset of AI.** AI is the widest circle; deep learning is the innermost."
+traps:
+  - "Strong AI is General AI, not Narrow AI. Narrow AI is the \"weak\" one."
+  - "General AI equals human level; Super AI goes beyond human level. Do not mix the two definitions."
+  - "Deep Blue is a reactive machine, even though it beat a world champion. Winning at chess is not General or Super AI."
+  - "Theory of mind understands the emotions of others; self-aware AI has its own consciousness."
+  - "Turing proposed the test; McCarthy coined the term. Papers put both names in the options."
+  - "Sensors and effectors are often swapped in the wrong option."
+  - "Neural networks are brain-inspired; genetic algorithms are evolution-inspired."
+  - "\"AI has emotions\" or \"AI always replaces humans completely\" type statements are the wrong ones."
+high_yield:
+  - "Best definition / primary goal of AI (machines simulating human intelligence)."
+  - "Narrow AI = weak AI = specific task; all current systems are narrow AI."
+  - "General AI (human level) vs Super AI (beyond human)."
+  - "\"Which is NOT a type of AI\" with one fake name among the real types."
+  - "The four types: reactive machines (no memory), limited memory (past data, self-driving car), theory of mind (emotions), self-aware (consciousness)."
+  - "AI ⊃ ML ⊃ DL; machine learning is a subfield of AI."
+  - "John McCarthy coined the term; Alan Turing and the Turing test."
+  - "Agent = sensors + effectors, working in an environment."
+quiz_ids: [B-ai_concepts-001, B-ai_concepts-002, B-ai_concepts-004, B-ai_concepts-007, B-ai_concepts-008, B-ai_concepts-009, B-ai_concepts-011, B-ai_concepts-015, B-ai_concepts-016, B-ai_concepts-017, B-ai_concepts-018, B-ai_concepts-020, B-ai_concepts-024, B-ai_concepts-025, B-ai_concepts-029]

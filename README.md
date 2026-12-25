@@ -70,9 +70,10 @@ It is honest to say this is **best effort**. A web page cannot lock your compute
 
 - **The questions are original practice questions.** They are modelled on the question patterns that candidates commonly report for C-CAT. They are not real past papers.
 - **C-DAC publishes no past papers.** Only memory-based versions circulate online, so nothing here claims to be an actual C-CAT question, and topic weightage is an estimate from third-party reports, not an official figure.
-- **What "repeat rate" means.** Each mock marks 10 to 14 of its 100 questions as repeats: high-yield patterns (for example round-robin waiting time, tree traversals, pointer output, number-system conversion, syllogisms) that also appeared in an earlier mock. It is a way to practise recurring patterns. It is never a claim that C-CAT repeats these exact items, or that any exam repeats a fixed share.
+- **What "repeat rate" means.** From Mock 3 onward each mock brings back 6 to 13 of its 100 questions from earlier mocks (never from the mock just before, and no question appears more than twice). Real papers re-ask stock facts, so this is spaced revision. It is never a claim that C-CAT repeats these exact items.
 - **Official facts** (dates, courses, eligibility, fees, ranking, syllabus) come from C-DAC's own pages and the [Feb-2027 Admission Booklet](https://cdac.in/index.aspx?id=acts_photo&dynamicid=PDF/Admission%20Booklet%20V1_0.pdf), retrieved on 2026-12-21. They change every cycle, so confirm on [cdac.in](https://cdac.in/index.aspx?id=acts) before acting. The Research page lists each source and any place where sources disagree.
-- **Computer Fundamentals.** The official booklet puts Computer Fundamentals & Concepts of Programming in Section A and lists C++ (not Java) in Section B. This app files Computer Fundamentals under Section B and adds Python and Java topics from third-party reports, so treat Computer Fundamentals as needed for both papers and Python/Java as extras outside the official syllabus. Section C (Category III courses) has notes only, no mocks.
+- **Syllabus followed.** The bank follows the official Feb-2027 syllabus: Section A is English, Quantitative Aptitude, Reasoning and Computer Fundamentals & Concepts of Programming; Section B is C, Data Structures, OOP using C++, Operating Systems & Networking, and Basics of Big Data & AI. There is no DBMS, Java or Python, because none has ever been in the official syllabus. Section C (Category III courses) has notes only, no mocks.
+- **How the questions were chosen.** Topics, style and level follow nine real papers from 2017-2019 and candidate reports from 2024-2026; the Research page ("What real papers ask") lists what is included, what was left out and how strong the evidence is.
 
 ## Configuration
 
@@ -120,7 +121,7 @@ uv run python scripts/smoke_test.py
 | Path | What |
 |---|---|
 | `ccatprep/` | FastAPI server, SQLite, exam engine, scoring |
-| `content/topics/`, `content/questions/` | Notes (YAML) and questions (JSON); `*.gen.json` come from `scripts/gen/*.py` |
+| `content/topics/`, `content/questions/` | Notes (YAML) and questions (JSON) |
 | `content/taxonomy.yaml`, `content/CONTRACT.md` | Syllabus, mock blueprint and the content schema |
 | `scripts/validate_content.py` | Schema, duplicate and coverage checks |
 | `scripts/build_mocks.py` | Builds `content/mocks/mock_01..20.json` and `report.json` (seeded, repeatable) |

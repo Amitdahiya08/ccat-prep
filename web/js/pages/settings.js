@@ -96,7 +96,7 @@ export async function render(root, ctx) {
   const about = h('div', {},
     h('ul', { class: 'about-list' },
       h('li', {}, 'All questions are original practice questions written for this app, modelled on the pattern candidates report for C-CAT. They are not real past papers and are not copied from any.'),
-      h('li', {}, 'The "repeat rate" in a mock means how many questions come from high-yield patterns that tend to recur, so you meet familiar question types. It is not a prediction that those exact questions will appear.'),
+      h('li', {}, 'The "repeat rate" in a mock means how many of its questions come back from earlier mocks, as spaced revision of facts that real papers tend to re-ask. It is not a prediction that those exact questions will appear.'),
       h('li', {}, 'The mock screen lock (fullscreen, tab-switch and copy detection) is best-effort. A browser cannot fully prevent switching away, so treat it as practice for exam discipline, not as proctoring.'),
       h('li', {}, 'Scores here are for self-assessment only and do not predict your real result.')));
 

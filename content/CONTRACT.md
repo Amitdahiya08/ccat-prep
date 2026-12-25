@@ -8,8 +8,9 @@ The project prepares candidates for C-CAT (C-DAC Common Admission Test), Section
 
 - Real C-CAT papers are not officially published. Only memory-based versions circulate on forums and coaching sites.
 - **Every question here is original.** Never copy or closely paraphrase a question from a coaching site, forum or book.
-- Questions modelled on commonly reported recurring patterns (round-robin waiting times, BST traversals, pointer and precedence output questions, number-system conversions, syllogisms, blood relations, etc.) carry `high_yield: true`.
-- The "repeat rate" of the mocks is the share of high-yield pattern questions and re-used questions across mocks. It is never a claim that C-CAT repeats these exact items.
+- The bank follows the official Feb-2027 syllabus and the evidence summarised in `research/overview.yaml` ("What real papers ask"): a topic or question style is included only if a real paper or a candidate report shows it. Subtopics with no such evidence are left out.
+- Questions modelled on patterns reported in every paper or often (for example macro expansion output, sorting complexity, constructor rules, one question per aptitude chapter, synonyms and antonyms, blood relations) carry `high_yield: true`.
+- The "repeat rate" of the mocks is the share of questions that come back from an earlier mock. It is never a claim that C-CAT repeats these exact items.
 - Honest disclaimer text the UI shows (use this wording or close to it): *"These are original practice questions modelled on question patterns that candidates commonly report for C-CAT. They are not real past papers. Topic weightage is an estimate from third-party reports, not an official figure."*
 
 ## Exam facts used by the app
@@ -22,8 +23,7 @@ Each section paper has 50 MCQs with 4 options, 60 minutes, +3 for correct, -1 fo
 content/
   taxonomy.yaml            sections, topics, mock_blueprint, exam
   topics/<topic_id>.yaml   notes, one per topic
-  questions/<topic_id>.json       handwritten questions (JSON array), numbers 001-499
-  questions/<topic_id>.gen.json   generator output (JSON array), numbers 500-999
+  questions/<topic_id>.json       questions (JSON array), numbers 001-499
   mocks/mock_NN.json       built by scripts/build_mocks.py (not hand-written)
   CONTRACT.md              this file
 ```
@@ -33,15 +33,15 @@ Topic ids come only from `taxonomy.yaml`. An unknown topic id (file name or fiel
 ## taxonomy.yaml
 
 Each topic: `id, title, section, group, owner_task, target_questions, min_questions, est_minutes, mock_bucket`.
-`mock_bucket` is one of ENG, QUANT, REASON (section A) or CF, C, DS, OOP, PY, OS, NET, DBMS (section B); `null` for section C. Section C topics have `target_questions: 0` (notes only).
-`mock_blueprint` gives questions per bucket per mock (A: 15/20/15, B: 5/9/9/5/2/7/6/7), difficulty mix, repeat range and `max_appearances: 3`. `exam` holds the marking scheme.
+`mock_bucket` is one of ENG, QUANT, REASON, CF (section A) or C, DS, OOP, OS, NET, BDAI (section B); `null` for section C. Section C topics have `target_questions: 0` (notes only).
+`mock_blueprint` gives questions per bucket per mock (A: ENG 15, QUANT 17, REASON 10, CF 8; B: C 12, DS 8, OOP 9, OS 6, NET 5, BDAI 10), difficulty mix, repeats per section and `max_appearances: 2`. `exam` holds the marking scheme.
 
 ## Question ID convention
 
 `<S>-<topic_id>-<NNN>` matching `^[ABC]-[a-z0-9_]+-\d{3,4}$`, e.g. `B-os_sched-012`.
 
 - `S` = section letter of the topic; `topic_id` = the topic's taxonomy id; `NNN` zero-padded.
-- Handwritten: 001-499 in `<topic>.json`. Generated: 500-999 in `<topic>.gen.json`.
+- Numbers 001-499 in `<topic>.json`. (The 500-999 range and `<topic>.gen.json` files belonged to generators that were retired in the December 2026 rebuild; the validator still accepts them.)
 - IDs are globally unique and never renumbered once published (mocks reference them).
 
 ## Question schema (JSON object)
@@ -51,7 +51,7 @@ Each topic: `id, title, section, group, owner_task, target_questions, min_questi
 | `id` | string | convention above; topic part must equal the file's topic |
 | `section` | "A" / "B" / "C" | equals the topic's section |
 | `topic` | string | taxonomy id, equals the file's topic |
-| `difficulty` | "easy" / "medium" / "hard" | target mix about 30/50/20 |
+| `difficulty` | "easy" / "medium" / "hard" | relative to the real paper; target mix about 40/47/13 |
 | `question` | string | plain text; code in fenced blocks, simple tables in markdown |
 | `options` | 4 strings | exactly 4, distinct, non-empty, similar length |
 | `answer` | int 0-3 | index into `options` |
@@ -59,6 +59,7 @@ Each topic: `id, title, section, group, owner_task, target_questions, min_questi
 | `high_yield` | bool | see below |
 | `tags` | list of strings | free subtopic labels, may be empty |
 | `source_pattern` | string, optional | short name of the reported pattern, never a claim of verbatim reproduction |
+| `set_id` | string, optional | questions sharing one passage or arrangement carry the same id (2-5 per set, same topic); each repeats the full passage or setup at the start of `question`; the mock builder keeps a set whole and adjacent |
 
 Example:
 
@@ -81,13 +82,12 @@ Example:
 ## Writing rules
 
 1. Original items only; plain exam-style wording; one unambiguous correct option.
-2. Every answer key is verified. Numeric items are computed in Python; C and Python snippets are actually run when a compiler/interpreter exists. Generators compute the answer, never hard-code it.
+2. Every answer key is verified. Numeric items are computed in Python; C and C++ snippets are compiled and run (64-bit, int 4 bytes); no key rests on undefined behaviour unless "Undefined behaviour" is itself the keyed option.
 3. `high_yield: true` marks patterns commonly reported for C-CAT-style papers. At least 15% of each topic's questions must be high-yield.
 4. Spread correct answers evenly over positions 0-3; the validator warns when one position exceeds 40% in a topic.
-5. Avoid "all of the above": the validator warns above 5% of a topic.
-6. No near-duplicates: token-set Jaccard of 0.9 or more within a topic is an error, and identical normalised text is an error across the whole bank.
-7. Difficulty mix about 30% easy, 50% medium, 20% hard.
-8. Generators are deterministic (fixed seed) and write `<topic>.gen.json`.
+5. Avoid "all of the above": the validator warns above 5% of a topic. "None of these" and "Cannot be determined" are live options in real aptitude papers and may be used.
+6. No near-duplicates: token-set Jaccard of 0.9 or more within a topic is an error (members of one set are exempt), and identical normalised text is an error across the whole bank. The same fact asked from different angles is wanted.
+7. Difficulty is relative to the real paper; mix about 40% easy, 47% medium, 13% hard.
 
 ## Notes schema (`topics/<topic_id>.yaml`)
 
@@ -130,7 +130,7 @@ quiz_ids: [B-os_sched-001, B-os_sched-002, B-os_sched-003, B-os_sched-004, B-os_
 
 ## Mock files (`mocks/mock_NN.json`)
 
-Built by `scripts/build_mocks.py`. Minimum shape the validator checks (`--check-mocks`): an object with `sections: {"A": [50 question ids], "B": [50 question ids]}`; every id exists, has the matching section, and is unique within the section. Extra keys (id, day, title, repeat stats) are allowed.
+Built by `scripts/build_mocks.py`. Minimum shape the validator checks (`--check-mocks`): an object with `sections: {"A": [50 question ids], "B": [50 question ids]}`; every id exists, has the matching section, and is unique within the section. `build_mocks.py --check` asserts the rest: blueprint counts per subject, subject-by-subject order, sets kept whole, repeats flagged with their first mock. Extra keys (id, day, title, repeat stats) are allowed.
 
 ## Validating
 

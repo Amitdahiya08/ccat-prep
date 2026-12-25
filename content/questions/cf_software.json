@@ -1,0 +1,912 @@
+[
+  {
+    "id": "A-cf_software-001",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "easy",
+    "question": "An operating system is which type of software?",
+    "options": [
+      "Programming language",
+      "Utility software",
+      "Application software",
+      "System software"
+    ],
+    "answer": 3,
+    "explanation": "The operating system manages the hardware and runs other programs, so it is system software. Application software is written for a user's task.",
+    "high_yield": true,
+    "tags": [
+      "software-types"
+    ],
+    "source_pattern": "OS is system software"
+  },
+  {
+    "id": "A-cf_software-002",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "easy",
+    "question": "Which of the following is an example of system software?",
+    "options": [
+      "MS Excel",
+      "Photoshop",
+      "Windows 11",
+      "VLC Media Player"
+    ],
+    "answer": 2,
+    "explanation": "Windows is an operating system, which is system software. Excel, Photoshop and VLC are application programs.",
+    "high_yield": true,
+    "tags": [
+      "software-types"
+    ],
+    "source_pattern": "example of system software"
+  },
+  {
+    "id": "A-cf_software-003",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "easy",
+    "question": "Which of the following is an example of application software?",
+    "options": [
+      "Compiler",
+      "MS Word",
+      "Device driver",
+      "Linux"
+    ],
+    "answer": 1,
+    "explanation": "MS Word does a user's task (word processing), so it is application software. Linux, device drivers and compilers are system software.",
+    "high_yield": true,
+    "tags": [
+      "software-types"
+    ],
+    "source_pattern": "example of application software"
+  },
+  {
+    "id": "A-cf_software-004",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "medium",
+    "question": "Which of the following is NOT system software?",
+    "options": [
+      "Spreadsheet program",
+      "Operating system",
+      "Device driver",
+      "Assembler"
+    ],
+    "answer": 0,
+    "explanation": "A spreadsheet is an application used directly by the end user. Operating systems, drivers and translators such as an assembler are system software.",
+    "high_yield": true,
+    "tags": [
+      "software-types"
+    ],
+    "source_pattern": "which is NOT system software"
+  },
+  {
+    "id": "A-cf_software-005",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "medium",
+    "question": "Which of the following is NOT application software?",
+    "options": [
+      "VLC Media Player",
+      "Photoshop",
+      "MS PowerPoint",
+      "Linux"
+    ],
+    "answer": 3,
+    "explanation": "Linux is an operating system: system software. The other three are application programs.",
+    "high_yield": true,
+    "tags": [
+      "software-types"
+    ],
+    "source_pattern": "which is NOT application software"
+  },
+  {
+    "id": "A-cf_software-006",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "medium",
+    "question": "Programs such as antivirus, disk cleanup and file compression tools are examples of:",
+    "options": [
+      "Application suites",
+      "Programming languages",
+      "Utility software",
+      "Firmware"
+    ],
+    "answer": 2,
+    "explanation": "Utilities are small system programs that help maintain and protect the computer.",
+    "high_yield": false,
+    "tags": [
+      "software-types",
+      "utility"
+    ],
+    "source_pattern": "utility software"
+  },
+  {
+    "id": "A-cf_software-007",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "easy",
+    "question": "A set of instructions that tells the computer what to do is called:",
+    "options": [
+      "Memory",
+      "Software",
+      "Peripheral",
+      "Hardware"
+    ],
+    "answer": 1,
+    "explanation": "Programs (instructions) are software. Hardware means the physical parts that can be touched.",
+    "high_yield": false,
+    "tags": [
+      "software-types"
+    ],
+    "source_pattern": "hardware vs software"
+  },
+  {
+    "id": "A-cf_software-008",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "easy",
+    "question": "Which of the following is NOT an operating system?",
+    "options": [
+      "Oracle",
+      "Windows",
+      "Linux",
+      "macOS"
+    ],
+    "answer": 0,
+    "explanation": "Oracle is a database management system (and the company that makes it). Windows, Linux and macOS are operating systems.",
+    "high_yield": true,
+    "tags": [
+      "os",
+      "not-an-os"
+    ],
+    "source_pattern": "which is NOT an operating system"
+  },
+  {
+    "id": "A-cf_software-009",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "easy",
+    "question": "Three of the following are operating systems. Pick the one that is NOT.",
+    "options": [
+      "Windows",
+      "Android",
+      "Unix",
+      "MS Word"
+    ],
+    "answer": 3,
+    "explanation": "MS Word is a word-processing application. Unix, Android and Windows are operating systems.",
+    "high_yield": true,
+    "tags": [
+      "os",
+      "not-an-os"
+    ],
+    "source_pattern": "which is NOT an operating system"
+  },
+  {
+    "id": "A-cf_software-010",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "medium",
+    "question": "Identify the one that is NOT an operating system.",
+    "options": [
+      "Ubuntu",
+      "iOS",
+      "Mozilla Firefox",
+      "MS-DOS"
+    ],
+    "answer": 2,
+    "explanation": "Firefox is a web browser, an application. Ubuntu (a Linux distribution), iOS and MS-DOS are operating systems.",
+    "high_yield": true,
+    "tags": [
+      "os",
+      "not-an-os"
+    ],
+    "source_pattern": "which is NOT an operating system"
+  },
+  {
+    "id": "A-cf_software-011",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "medium",
+    "question": "Which of the following is an operating system?",
+    "options": [
+      "Python",
+      "Ubuntu",
+      "MS Excel",
+      "Oracle"
+    ],
+    "answer": 1,
+    "explanation": "Ubuntu is a Linux-based operating system. Oracle is a database, Excel an application and Python a programming language.",
+    "high_yield": true,
+    "tags": [
+      "os"
+    ],
+    "source_pattern": "which is an operating system"
+  },
+  {
+    "id": "A-cf_software-012",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "easy",
+    "question": "Which of the following is an open-source operating system?",
+    "options": [
+      "Linux",
+      "Windows",
+      "macOS",
+      "iOS"
+    ],
+    "answer": 0,
+    "explanation": "Linux's source code is freely available to use and modify. Windows, macOS and iOS are proprietary.",
+    "high_yield": true,
+    "tags": [
+      "os",
+      "open-source"
+    ],
+    "source_pattern": "open-source operating system"
+  },
+  {
+    "id": "A-cf_software-013",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "medium",
+    "question": "Which of the following is an operating system used mainly on mobile phones?",
+    "options": [
+      "Firefox",
+      "Photoshop",
+      "Oracle",
+      "Android"
+    ],
+    "answer": 3,
+    "explanation": "Android is a mobile operating system. The other three are a database, an image editor and a web browser.",
+    "high_yield": false,
+    "tags": [
+      "os"
+    ],
+    "source_pattern": "which is an operating system"
+  },
+  {
+    "id": "A-cf_software-014",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "hard",
+    "question": "Which of the following is NOT a function of an operating system?",
+    "options": [
+      "Memory management",
+      "Process management",
+      "Translating a C program into machine code",
+      "File management"
+    ],
+    "answer": 2,
+    "explanation": "Translation of source code is the compiler's job. The operating system manages processes, memory, files and devices.",
+    "high_yield": true,
+    "tags": [
+      "os",
+      "functions"
+    ],
+    "source_pattern": "not a function of the OS"
+  },
+  {
+    "id": "A-cf_software-015",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "hard",
+    "question": "The core part of an operating system, which stays in memory all the time the computer is running, is the:",
+    "options": [
+      "Loader",
+      "Kernel",
+      "Compiler",
+      "Shell"
+    ],
+    "answer": 1,
+    "explanation": "The kernel is the heart of the operating system and runs all the time. The shell is only the user's command interface to it.",
+    "high_yield": false,
+    "tags": [
+      "os",
+      "kernel"
+    ],
+    "source_pattern": "kernel"
+  },
+  {
+    "id": "A-cf_software-016",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "medium",
+    "question": "Which statement best describes an operating system?",
+    "options": [
+      "It acts as an interface between the user and the computer hardware",
+      "It is a program used to type letters and reports",
+      "It is a hardware device fitted inside the CPU",
+      "It is a language used to write application programs"
+    ],
+    "answer": 0,
+    "explanation": "The operating system sits between the user/applications and the hardware and manages the computer's resources.",
+    "high_yield": true,
+    "tags": [
+      "os",
+      "functions"
+    ],
+    "source_pattern": "definition of an operating system"
+  },
+  {
+    "id": "A-cf_software-017",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "hard",
+    "question": "What is the first step when a computer is switched on (booting)?",
+    "options": [
+      "Loading application programs",
+      "User login",
+      "Loading the operating system",
+      "Power-On Self-Test (POST)"
+    ],
+    "answer": 3,
+    "explanation": "On power-on the BIOS first runs POST to check the hardware; only then is the operating system loaded, and login comes after that.",
+    "high_yield": false,
+    "tags": [
+      "os",
+      "booting"
+    ],
+    "source_pattern": "first step of booting"
+  },
+  {
+    "id": "A-cf_software-018",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "medium",
+    "question": "Booting a computer means:",
+    "options": [
+      "Installing a new application program on the hard disk",
+      "Connecting the computer to a network",
+      "Loading the operating system into main memory when the computer is started",
+      "Deleting temporary files from the hard disk"
+    ],
+    "answer": 2,
+    "explanation": "Booting is the start-up process: the BIOS (stored in ROM) checks the hardware and loads the operating system from disk into RAM.",
+    "high_yield": false,
+    "tags": [
+      "os",
+      "booting"
+    ],
+    "source_pattern": "meaning of booting"
+  },
+  {
+    "id": "A-cf_software-019",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "easy",
+    "question": "Which of the following is a high-level programming language?",
+    "options": [
+      "Binary code",
+      "Python",
+      "Assembly language",
+      "Machine code"
+    ],
+    "answer": 1,
+    "explanation": "Python uses English-like statements and is machine independent. Machine code and assembly are low-level languages.",
+    "high_yield": true,
+    "tags": [
+      "languages"
+    ],
+    "source_pattern": "which is a high-level language"
+  },
+  {
+    "id": "A-cf_software-020",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "easy",
+    "question": "Which language can a computer understand directly, without any translation?",
+    "options": [
+      "Machine language",
+      "Assembly language",
+      "High-level language",
+      "English language"
+    ],
+    "answer": 0,
+    "explanation": "Only machine language (binary instructions) is executed directly. Assembly and high-level programs must first be translated.",
+    "high_yield": true,
+    "tags": [
+      "languages"
+    ],
+    "source_pattern": "machine language"
+  },
+  {
+    "id": "A-cf_software-021",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "medium",
+    "question": "Assembly language writes instructions using:",
+    "options": [
+      "Pictures and icons",
+      "Full English sentences",
+      "Only the digits 0 and 1",
+      "Mnemonic codes such as ADD and MOV"
+    ],
+    "answer": 3,
+    "explanation": "Assembly replaces binary operation codes with short mnemonics. Only 0s and 1s describes machine language.",
+    "high_yield": false,
+    "tags": [
+      "languages",
+      "assembly"
+    ],
+    "source_pattern": "assembly language"
+  },
+  {
+    "id": "A-cf_software-022",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "easy",
+    "question": "A high-level language program is converted into machine language, all at once, by a:",
+    "options": [
+      "Loader",
+      "Linker",
+      "Compiler",
+      "Operating system"
+    ],
+    "answer": 2,
+    "explanation": "A compiler translates the whole source program into machine code before it runs. A linker joins object files and a loader places the program in memory.",
+    "high_yield": true,
+    "tags": [
+      "translators",
+      "compiler"
+    ],
+    "source_pattern": "what a compiler does"
+  },
+  {
+    "id": "A-cf_software-023",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "medium",
+    "question": "Which translator converts and executes a high-level program one statement at a time?",
+    "options": [
+      "Linker",
+      "Interpreter",
+      "Assembler",
+      "Compiler"
+    ],
+    "answer": 1,
+    "explanation": "An interpreter translates and runs line by line. A compiler translates the whole program first.",
+    "high_yield": true,
+    "tags": [
+      "translators",
+      "interpreter"
+    ],
+    "source_pattern": "compiler vs interpreter"
+  },
+  {
+    "id": "A-cf_software-024",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "medium",
+    "question": "An assembler converts:",
+    "options": [
+      "Assembly language into machine language",
+      "High-level language into assembly language",
+      "Machine language into high-level language",
+      "High-level language into machine language"
+    ],
+    "answer": 0,
+    "explanation": "The assembler translates mnemonics into machine code. High-level language to machine language is the job of a compiler or interpreter.",
+    "high_yield": true,
+    "tags": [
+      "translators",
+      "assembler"
+    ],
+    "source_pattern": "what an assembler does"
+  },
+  {
+    "id": "A-cf_software-025",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "medium",
+    "question": "Which of the following is NOT a language translator?",
+    "options": [
+      "Assembler",
+      "Interpreter",
+      "Compiler",
+      "Text editor"
+    ],
+    "answer": 3,
+    "explanation": "A text editor is used only to type the program. Compiler, interpreter and assembler are the three language translators.",
+    "high_yield": false,
+    "tags": [
+      "translators"
+    ],
+    "source_pattern": "which is NOT a translator"
+  },
+  {
+    "id": "A-cf_software-026",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "medium",
+    "question": "Which of the following is a low-level language?",
+    "options": [
+      "Java",
+      "Python",
+      "Assembly language",
+      "COBOL"
+    ],
+    "answer": 2,
+    "explanation": "Machine and assembly languages are low-level: close to the hardware and machine dependent. Java, Python and COBOL are high-level.",
+    "high_yield": true,
+    "tags": [
+      "languages"
+    ],
+    "source_pattern": "low-level vs high-level language"
+  },
+  {
+    "id": "A-cf_software-027",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "hard",
+    "question": "Which statement about a compiler and an interpreter is correct?",
+    "options": [
+      "Both are hardware devices used to run programs faster",
+      "A compiler translates the whole program at once, while an interpreter translates it line by line",
+      "A compiler works on assembly language, while an interpreter works on machine language",
+      "An interpreter translates the whole program at once, while a compiler translates it line by line"
+    ],
+    "answer": 1,
+    "explanation": "Compiler: whole program, then run. Interpreter: translate and run one statement at a time. Both are software and both work on high-level languages.",
+    "high_yield": true,
+    "tags": [
+      "translators"
+    ],
+    "source_pattern": "compiler vs interpreter"
+  },
+  {
+    "id": "A-cf_software-028",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "hard",
+    "question": "Machine language is known as a language of which generation?",
+    "options": [
+      "First generation (1GL)",
+      "Second generation (2GL)",
+      "Third generation (3GL)",
+      "Fourth generation (4GL)"
+    ],
+    "answer": 0,
+    "explanation": "Machine language is 1GL, assembly language is 2GL and high-level languages such as C and COBOL are 3GL.",
+    "high_yield": false,
+    "tags": [
+      "languages",
+      "language-generations"
+    ],
+    "source_pattern": "generations of languages"
+  },
+  {
+    "id": "A-cf_software-029",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "medium",
+    "question": "Compared with machine language, a program written in a high-level language is:",
+    "options": [
+      "Dependent on one particular type of processor",
+      "Written only with the digits 0 and 1",
+      "Executed directly by the CPU without translation",
+      "Easier to write and can run on different machines after translation"
+    ],
+    "answer": 3,
+    "explanation": "High-level languages are English-like and machine independent (portable), but they must be translated. The other options describe machine language.",
+    "high_yield": false,
+    "tags": [
+      "languages"
+    ],
+    "source_pattern": "low-level vs high-level language"
+  },
+  {
+    "id": "A-cf_software-030",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "medium",
+    "question": "Which of the following is NOT a high-level language?",
+    "options": [
+      "COBOL",
+      "FORTRAN",
+      "Assembly language",
+      "C++"
+    ],
+    "answer": 2,
+    "explanation": "Assembly is a low-level, machine-dependent language. COBOL, FORTRAN and C++ are high-level languages.",
+    "high_yield": true,
+    "tags": [
+      "languages"
+    ],
+    "source_pattern": "which is NOT a high-level language"
+  },
+  {
+    "id": "A-cf_software-031",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "hard",
+    "question": "Assembly language is called a language of which generation?",
+    "options": [
+      "Fourth generation",
+      "Second generation",
+      "Third generation",
+      "First generation"
+    ],
+    "answer": 1,
+    "explanation": "Assembly is the second-generation language (2GL). First generation is machine language; third is high-level languages.",
+    "high_yield": false,
+    "tags": [
+      "languages",
+      "language-generations"
+    ],
+    "source_pattern": "generations of languages"
+  },
+  {
+    "id": "A-cf_software-032",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "easy",
+    "question": "Which type of network is normally used to connect the computers inside one office building?",
+    "options": [
+      "LAN",
+      "WAN",
+      "MAN",
+      "VPN"
+    ],
+    "answer": 0,
+    "explanation": "A Local Area Network covers a small area such as a room, office or building. A WAN covers countries; a MAN covers a city.",
+    "high_yield": true,
+    "tags": [
+      "network",
+      "lan-wan"
+    ],
+    "source_pattern": "LAN / MAN / WAN"
+  },
+  {
+    "id": "A-cf_software-033",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "medium",
+    "question": "The Internet is the best-known example of a:",
+    "options": [
+      "MAN",
+      "PAN",
+      "LAN",
+      "WAN"
+    ],
+    "answer": 3,
+    "explanation": "The Internet spans the whole world, so it is a Wide Area Network, the largest type by area.",
+    "high_yield": true,
+    "tags": [
+      "network",
+      "lan-wan"
+    ],
+    "source_pattern": "LAN / MAN / WAN"
+  },
+  {
+    "id": "A-cf_software-034",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "medium",
+    "question": "A network that covers a whole city is called a:",
+    "options": [
+      "LAN",
+      "PAN",
+      "MAN",
+      "WAN"
+    ],
+    "answer": 2,
+    "explanation": "A Metropolitan Area Network covers a city: bigger than a LAN, smaller than a WAN. A PAN covers only the area around one person.",
+    "high_yield": false,
+    "tags": [
+      "network",
+      "lan-wan"
+    ],
+    "source_pattern": "LAN / MAN / WAN"
+  },
+  {
+    "id": "A-cf_software-035",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "easy",
+    "question": "What does HTTP stand for?",
+    "options": [
+      "Hyper Transfer Text Protocol",
+      "HyperText Transfer Protocol",
+      "HyperText Tracking Protocol",
+      "HyperText Transmission Protocol"
+    ],
+    "answer": 1,
+    "explanation": "HTTP = HyperText Transfer Protocol, the protocol used to fetch web pages.",
+    "high_yield": true,
+    "tags": [
+      "network",
+      "full-form",
+      "http"
+    ],
+    "source_pattern": "full form of HTTP"
+  },
+  {
+    "id": "A-cf_software-036",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "easy",
+    "question": "Which protocol is used to send e-mail?",
+    "options": [
+      "SMTP",
+      "FTP",
+      "HTTP",
+      "DNS"
+    ],
+    "answer": 0,
+    "explanation": "SMTP (Simple Mail Transfer Protocol) sends mail. FTP transfers files, HTTP fetches web pages and DNS turns names into IP addresses.",
+    "high_yield": true,
+    "tags": [
+      "network",
+      "smtp"
+    ],
+    "source_pattern": "protocol for sending email"
+  },
+  {
+    "id": "A-cf_software-037",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "medium",
+    "question": "Which protocol does a web browser use to request a web page from a website?",
+    "options": [
+      "SNMP",
+      "FTP",
+      "SMTP",
+      "HTTP"
+    ],
+    "answer": 3,
+    "explanation": "Web pages are transferred with HTTP (or its secure form HTTPS). SMTP is for mail and FTP for file transfer.",
+    "high_yield": true,
+    "tags": [
+      "network",
+      "http"
+    ],
+    "source_pattern": "protocol for accessing websites"
+  },
+  {
+    "id": "A-cf_software-038",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "medium",
+    "question": "What does a router do in a computer network?",
+    "options": [
+      "Stores web pages for future use",
+      "Converts a program into machine code",
+      "Forwards data packets between different networks",
+      "Protects the computer from power failure"
+    ],
+    "answer": 2,
+    "explanation": "A router connects networks and chooses the path for each packet from one network to another.",
+    "high_yield": true,
+    "tags": [
+      "network",
+      "router"
+    ],
+    "source_pattern": "function of a router"
+  },
+  {
+    "id": "A-cf_software-039",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "medium",
+    "question": "What is the function of a firewall?",
+    "options": [
+      "To convert domain names into IP addresses",
+      "To monitor network traffic and block unauthorised access",
+      "To store backup copies of files",
+      "To increase the speed of the processor"
+    ],
+    "answer": 1,
+    "explanation": "A firewall filters incoming and outgoing traffic by rules to keep out unauthorised access. Name-to-address conversion is done by DNS.",
+    "high_yield": false,
+    "tags": [
+      "network",
+      "firewall"
+    ],
+    "source_pattern": "function of a firewall"
+  },
+  {
+    "id": "A-cf_software-040",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "medium",
+    "question": "What is the main purpose of an IP address?",
+    "options": [
+      "To identify a device uniquely on a network",
+      "To identify the version of the operating system",
+      "To measure the speed of the processor",
+      "To show how much memory is free"
+    ],
+    "answer": 0,
+    "explanation": "Every device on a network gets an IP address so that data can be sent to the right machine.",
+    "high_yield": false,
+    "tags": [
+      "network",
+      "ip"
+    ],
+    "source_pattern": "purpose of an IP address"
+  },
+  {
+    "id": "A-cf_software-041",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "medium",
+    "question": "In which network topology are all devices connected to one central hub or switch?",
+    "options": [
+      "Mesh",
+      "Ring",
+      "Bus",
+      "Star"
+    ],
+    "answer": 3,
+    "explanation": "In a star topology every node has its own link to a central device. A bus uses one shared cable and a ring connects nodes in a circle.",
+    "high_yield": false,
+    "tags": [
+      "network",
+      "topology"
+    ],
+    "source_pattern": "star topology"
+  },
+  {
+    "id": "A-cf_software-042",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "medium",
+    "question": "The full form of URL is:",
+    "options": [
+      "Universal Resource Link",
+      "Uniform Routing Locator",
+      "Uniform Resource Locator",
+      "Unified Resource List"
+    ],
+    "answer": 2,
+    "explanation": "URL = Uniform Resource Locator, the address of a page or file on the web.",
+    "high_yield": false,
+    "tags": [
+      "network",
+      "full-form"
+    ],
+    "source_pattern": "full form of URL"
+  },
+  {
+    "id": "A-cf_software-043",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "medium",
+    "question": "Compared with HTTP, HTTPS is:",
+    "options": [
+      "An older version that is no longer used",
+      "The secure version, in which the data sent is encrypted",
+      "A protocol used only for sending e-mail",
+      "A faster version that works without the internet"
+    ],
+    "answer": 1,
+    "explanation": "The S in HTTPS stands for Secure: the data between browser and website is encrypted.",
+    "high_yield": false,
+    "tags": [
+      "network",
+      "http"
+    ],
+    "source_pattern": "HTTP vs HTTPS"
+  },
+  {
+    "id": "A-cf_software-044",
+    "section": "A",
+    "topic": "cf_software",
+    "difficulty": "medium",
+    "question": "What is the main job of the BIOS when a computer is switched on?",
+    "options": [
+      "To check the hardware and start loading the operating system",
+      "To protect the computer from viruses",
+      "To store the user's documents permanently",
+      "To connect the computer to the Internet"
+    ],
+    "answer": 0,
+    "explanation": "The BIOS, stored in ROM, runs the Power-On Self-Test and then starts loading the operating system into memory. It is not a storage area for user files and is not security software.",
+    "high_yield": false,
+    "tags": [
+      "booting",
+      "bios"
+    ],
+    "source_pattern": "purpose of BIOS"
+  }
+]

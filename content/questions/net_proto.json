@@ -4,427 +4,565 @@
     "section": "B",
     "topic": "net_proto",
     "difficulty": "easy",
-    "question": "Which well-known port number does HTTPS use by default?",
+    "question": "The well-known port number used by HTTPS is ___.",
     "options": [
       "80",
-      "8080",
-      "21",
-      "443"
+      "143",
+      "443",
+      "8080"
     ],
-    "answer": 3,
-    "explanation": "HTTPS (HTTP over TLS) listens on TCP 443. Port 80 is plain HTTP and 21 is the FTP control port.",
+    "answer": 2,
+    "explanation": "HTTPS uses TCP port 443. Port 80 is plain HTTP.",
     "high_yield": true,
     "tags": [
-      "ports"
-    ]
+      "ports",
+      "https"
+    ],
+    "source_pattern": "protocol and port number"
   },
   {
     "id": "B-net_proto-002",
     "section": "B",
     "topic": "net_proto",
     "difficulty": "easy",
-    "question": "SMTP, used to send mail between servers, listens on which well-known port?",
+    "question": "SMTP, which is used to send e-mail, uses which well-known port?",
     "options": [
       "25",
+      "53",
       "110",
-      "143",
-      "53"
+      "143"
     ],
     "answer": 0,
-    "explanation": "SMTP uses TCP 25. 110 is POP3, 143 is IMAP and 53 is DNS.",
+    "explanation": "SMTP = 25. Port 110 is POP3 and 143 is IMAP (both fetch mail); 53 is DNS.",
     "high_yield": true,
     "tags": [
       "ports",
-      "smtp"
-    ]
+      "smtp",
+      "email"
+    ],
+    "source_pattern": "protocol and port number"
   },
   {
     "id": "B-net_proto-003",
     "section": "B",
     "topic": "net_proto",
     "difficulty": "medium",
-    "question": "How does IMAP differ from POP3 in handling mailboxes?",
+    "question": "Which mail access protocol lets the user keep and organise mail in folders on the server and download messages selectively?",
     "options": [
-      "IMAP is used to send mail while POP3 receives it",
-      "IMAP keeps messages on the server and synchronises state across devices",
-      "IMAP always deletes mail after download",
-      "IMAP runs over UDP"
+      "POP3",
+      "SMTP",
+      "SNMP",
+      "IMAP"
     ],
-    "answer": 1,
-    "explanation": "IMAP manages the mailbox on the server, so folders and read flags are shared across devices. POP3 usually downloads and removes mail. Sending is SMTP.",
+    "answer": 3,
+    "explanation": "IMAP4 lets the user check headers, search and manage mailboxes on the server. POP3 is simpler and does not allow selective handling on the server; SMTP only pushes mail.",
     "high_yield": false,
     "tags": [
-      "email"
-    ]
+      "email",
+      "imap",
+      "pop3"
+    ],
+    "source_pattern": "POP3 vs IMAP"
   },
   {
     "id": "B-net_proto-004",
     "section": "B",
     "topic": "net_proto",
-    "difficulty": "medium",
-    "question": "Which transport protocol do ordinary DNS name queries use, and on which port?",
+    "difficulty": "easy",
+    "question": "Which protocol translates a domain name such as www.example.org into an IP address?",
     "options": [
-      "TCP, port 80",
-      "UDP, port 67",
-      "UDP, port 53",
-      "TCP, port 25"
+      "DHCP",
+      "DNS",
+      "ARP",
+      "FTP"
     ],
-    "answer": 2,
-    "explanation": "Small DNS queries and replies use UDP 53 to avoid setup cost. TCP 53 is used for zone transfers and large responses.",
-    "high_yield": true,
+    "answer": 1,
+    "explanation": "The Domain Name System maps names to IP addresses (well-known port 53). ARP maps an IP address to a MAC address, which is a different job.",
+    "high_yield": false,
     "tags": [
       "dns"
-    ]
+    ],
+    "source_pattern": "purpose of a protocol"
   },
   {
     "id": "B-net_proto-005",
     "section": "B",
     "topic": "net_proto",
     "difficulty": "easy",
-    "question": "Which sequence of segments forms the TCP connection establishment?",
+    "question": "The correct order of segments in the TCP three-way handshake is ___.",
     "options": [
-      "SYN, ACK, SYN-ACK",
-      "ACK, SYN, SYN-ACK",
-      "SYN, SYN, ACK",
-      "SYN, SYN-ACK, ACK"
+      "SYN, ACK, SYN+ACK",
+      "SYN, SYN+ACK, ACK",
+      "ACK, SYN, SYN+ACK",
+      "SYN+ACK, SYN, ACK"
     ],
-    "answer": 3,
-    "explanation": "The client sends SYN, the server replies SYN-ACK, and the client confirms with ACK (three-way handshake).",
+    "answer": 1,
+    "explanation": "The client sends SYN, the server answers SYN+ACK, and the client finishes with ACK.",
     "high_yield": true,
     "tags": [
       "tcp",
-      "handshake"
-    ]
-  },
-  {
-    "id": "B-net_proto-006",
-    "section": "B",
-    "topic": "net_proto",
-    "difficulty": "medium",
-    "question": "A normal TCP connection close exchanges how many segments?",
-    "options": [
-      "4 (FIN, ACK, FIN, ACK)",
-      "3 (SYN, SYN-ACK, ACK)",
-      "2 (FIN, ACK)",
-      "6"
+      "three-way-handshake"
     ],
-    "answer": 0,
-    "explanation": "Each direction is closed separately: FIN from one side acknowledged by ACK, then FIN from the other side acknowledged by ACK.",
-    "high_yield": false,
-    "tags": [
-      "tcp"
-    ]
+    "source_pattern": "three-way handshake"
   },
   {
     "id": "B-net_proto-007",
     "section": "B",
     "topic": "net_proto",
     "difficulty": "easy",
-    "question": "Which statement about UDP is correct?",
+    "question": "Which statement about UDP is true?",
     "options": [
-      "It guarantees in-order delivery using sequence numbers",
-      "It is connectionless, offers no delivery guarantee and has an 8-byte header",
-      "It performs a three-way handshake before data",
-      "It has a variable header of 20 to 60 bytes"
+      "It sets up a connection with a three-way handshake.",
+      "It retransmits lost segments.",
+      "It is connectionless and does not guarantee delivery.",
+      "It gives every byte a sequence number."
     ],
-    "answer": 1,
-    "explanation": "UDP is a thin best-effort protocol with a fixed 8-byte header. Sequence numbers, handshakes and 20-60 byte headers describe TCP.",
+    "answer": 2,
+    "explanation": "UDP is a connectionless, unreliable datagram protocol. Handshake, retransmission and byte numbering are all features of TCP.",
     "high_yield": true,
     "tags": [
-      "udp"
-    ]
+      "udp",
+      "tcp-vs-udp"
+    ],
+    "source_pattern": "TCP vs UDP"
   },
   {
     "id": "B-net_proto-008",
     "section": "B",
     "topic": "net_proto",
     "difficulty": "medium",
-    "question": "FTP uses which pair of ports in its default (active) mode?",
+    "question": "FTP uses well-known port ___ for the data connection and port ___ for the control connection.",
     "options": [
-      "20 for control and 21 for data",
-      "22 for control and 23 for data",
-      "21 for control and 20 for data",
-      "80 for control and 443 for data"
-    ],
-    "answer": 2,
-    "explanation": "FTP separates control (TCP 21) from data (TCP 20 in active mode), which is why it is called out-of-band.",
-    "high_yield": true,
-    "tags": [
-      "ftp"
-    ]
-  },
-  {
-    "id": "B-net_proto-009",
-    "section": "B",
-    "topic": "net_proto",
-    "difficulty": "easy",
-    "question": "HTTP is described as stateless. What does this mean?",
-    "options": [
-      "The connection is never closed",
-      "Every request must be encrypted",
-      "Only one request can be sent per connection",
-      "The server keeps no memory of earlier requests unless cookies or sessions are used"
-    ],
-    "answer": 3,
-    "explanation": "Each HTTP request is independent; session state is layered on top with cookies, tokens or server-side sessions.",
-    "high_yield": false,
-    "tags": [
-      "http"
-    ]
-  },
-  {
-    "id": "B-net_proto-010",
-    "section": "B",
-    "topic": "net_proto",
-    "difficulty": "easy",
-    "question": "Which HTTP status code class indicates an error on the server side?",
-    "options": [
-      "5xx",
-      "4xx",
-      "3xx",
-      "2xx"
-    ],
-    "answer": 0,
-    "explanation": "5xx means server error (for example 500, 503). 4xx are client errors such as 404, 3xx are redirects and 2xx are successes.",
-    "high_yield": true,
-    "tags": [
-      "http"
-    ]
-  },
-  {
-    "id": "B-net_proto-011",
-    "section": "B",
-    "topic": "net_proto",
-    "difficulty": "medium",
-    "question": "In DNS, which record type maps a host name to an IPv4 address?",
-    "options": [
-      "MX",
-      "A",
-      "CNAME",
-      "PTR"
+      "21; 20",
+      "20; 21",
+      "20; 22",
+      "23; 21"
     ],
     "answer": 1,
-    "explanation": "A records hold IPv4 addresses. MX names the mail exchanger, CNAME is an alias and PTR maps an address back to a name.",
-    "high_yield": false,
-    "tags": [
-      "dns"
-    ]
-  },
-  {
-    "id": "B-net_proto-012",
-    "section": "B",
-    "topic": "net_proto",
-    "difficulty": "easy",
-    "question": "Which protocol provides secure remote login on TCP port 22?",
-    "options": [
-      "Telnet",
-      "TFTP",
-      "SSH",
-      "SNMP"
-    ],
-    "answer": 2,
-    "explanation": "SSH encrypts the session on port 22. Telnet uses port 23 and sends everything in clear text.",
-    "high_yield": false,
+    "explanation": "Control connection = port 21, data connection = port 20. Read the order asked in the stem: here data comes first.",
+    "high_yield": true,
     "tags": [
       "ports",
-      "ssh"
-    ]
-  },
-  {
-    "id": "B-net_proto-013",
-    "section": "B",
-    "topic": "net_proto",
-    "difficulty": "medium",
-    "question": "A DHCP server listens on which UDP port?",
-    "options": [
-      "68",
-      "53",
-      "69",
-      "67"
+      "ftp"
     ],
-    "answer": 3,
-    "explanation": "DHCP servers use UDP 67 and clients use 68. 53 is DNS and 69 is TFTP.",
-    "high_yield": false,
-    "tags": [
-      "dhcp",
-      "ports"
-    ]
-  },
-  {
-    "id": "B-net_proto-014",
-    "section": "B",
-    "topic": "net_proto",
-    "difficulty": "medium",
-    "question": "RIP is a distance-vector protocol. What is its metric and the largest usable value?",
-    "options": [
-      "Hop count, 15",
-      "Bandwidth, 255",
-      "Cost from link speed, 65535",
-      "Hop count, 16"
-    ],
-    "answer": 0,
-    "explanation": "RIP counts hops; 15 is the maximum usable and 16 means unreachable (infinity), which limits network diameter.",
-    "high_yield": true,
-    "tags": [
-      "routing",
-      "rip"
-    ]
-  },
-  {
-    "id": "B-net_proto-015",
-    "section": "B",
-    "topic": "net_proto",
-    "difficulty": "medium",
-    "question": "Which statement describes OSPF?",
-    "options": [
-      "It is a distance-vector protocol using hop count",
-      "It is a link-state protocol that runs Dijkstra's shortest-path algorithm on a topology database",
-      "It is a path-vector protocol between autonomous systems",
-      "It uses broadcasts of the whole routing table every 30 seconds"
-    ],
-    "answer": 1,
-    "explanation": "OSPF routers flood link-state advertisements, build the same map and compute shortest paths with Dijkstra. Periodic full-table updates describe RIP.",
-    "high_yield": false,
-    "tags": [
-      "routing",
-      "ospf"
-    ]
-  },
-  {
-    "id": "B-net_proto-016",
-    "section": "B",
-    "topic": "net_proto",
-    "difficulty": "medium",
-    "question": "BGP is used for routing between autonomous systems. Which transport and port does it run on?",
-    "options": [
-      "UDP, port 520",
-      "TCP, port 520",
-      "TCP, port 179",
-      "UDP, port 179"
-    ],
-    "answer": 2,
-    "explanation": "BGP sessions run over TCP 179 and exchange path vectors. UDP 520 is RIP.",
-    "high_yield": true,
-    "tags": [
-      "routing",
-      "bgp"
-    ]
+    "source_pattern": "FTP ports"
   },
   {
     "id": "B-net_proto-017",
     "section": "B",
     "topic": "net_proto",
-    "difficulty": "easy",
-    "question": "In TCP, what does the receiver's advertised window (rwnd) control?",
+    "difficulty": "medium",
+    "question": "TCP provides flow control by using a ___ mechanism.",
     "options": [
-      "The route taken by segments",
-      "The maximum size of the IP header",
-      "The number of retransmission timers",
-      "How much unacknowledged data the sender may send, to avoid overflowing the receiver"
+      "checksum",
+      "three-way handshake",
+      "port number",
+      "sliding window"
     ],
     "answer": 3,
-    "explanation": "rwnd carries the free receive-buffer space, which is TCP's flow control. Congestion in the network is handled separately by cwnd.",
+    "explanation": "The receiver advertises a window and the sender may only send what fits in it, so the window slides as data is acknowledged. The checksum is for error detection, not flow control.",
     "high_yield": true,
     "tags": [
+      "tcp",
       "flow-control",
-      "tcp"
-    ]
+      "sliding-window"
+    ],
+    "source_pattern": "TCP sliding window"
   },
   {
-    "id": "B-net_proto-018",
+    "id": "B-net_proto-023",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "easy",
+    "question": "Which of these is a connection-oriented, reliable transport layer protocol?",
+    "options": [
+      "UDP",
+      "IP",
+      "ICMP",
+      "TCP"
+    ],
+    "answer": 3,
+    "explanation": "TCP sets up a connection and guarantees ordered delivery. UDP is the connectionless transport protocol; IP and ICMP are network layer protocols.",
+    "high_yield": false,
+    "tags": [
+      "tcp",
+      "tcp-vs-udp"
+    ],
+    "source_pattern": "TCP vs UDP"
+  },
+  {
+    "id": "B-net_proto-024",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "medium",
+    "question": "Live audio and video streaming usually prefers UDP to TCP because TCP ___.",
+    "options": [
+      "retransmits lost segments, which adds delay",
+      "cannot carry multimedia data",
+      "does not use port numbers",
+      "is a connectionless protocol"
+    ],
+    "answer": 0,
+    "explanation": "Real-time traffic prefers to lose a packet than to wait for it; TCP's retransmission causes delay and jitter. TCP does use ports and is connection-oriented.",
+    "high_yield": true,
+    "tags": [
+      "tcp-vs-udp",
+      "real-time"
+    ],
+    "source_pattern": "TCP vs UDP"
+  },
+  {
+    "id": "B-net_proto-025",
     "section": "B",
     "topic": "net_proto",
     "difficulty": "hard",
-    "question": "After a retransmission timeout, a TCP sender with cwnd = 24 MSS reacts as in classic TCP. What are the new ssthresh and cwnd?",
+    "question": "A client opens a TCP connection.\n\nSegment 1 (client to server): SYN, Seq = 4000\n\nSegment 2 (server to client): SYN, Seq = 9000, ACK = X\n\nSegment 3 (client to server): ACK = Y\n\nWhat are X and Y?",
     "options": [
-      "ssthresh = 12 MSS, cwnd = 1 MSS",
-      "ssthresh = 24 MSS, cwnd = 12 MSS",
-      "ssthresh = 12 MSS, cwnd = 12 MSS",
-      "ssthresh = 1 MSS, cwnd = 24 MSS"
+      "X = 4000, Y = 9000",
+      "X = 4001, Y = 9000",
+      "X = 4001, Y = 9001",
+      "X = 9001, Y = 4001"
     ],
-    "answer": 0,
-    "explanation": "On a timeout ssthresh becomes half the current cwnd (12) and cwnd restarts at 1 MSS in slow start. Keeping cwnd at ssthresh is fast recovery after triple duplicate ACKs.",
-    "high_yield": false,
+    "answer": 2,
+    "explanation": "An acknowledgment number is the next byte expected, and a SYN uses up one sequence number. So the server acknowledges 4000 + 1 and the client acknowledges 9000 + 1.",
+    "high_yield": true,
     "tags": [
-      "congestion-control",
-      "tcp"
-    ]
+      "tcp",
+      "three-way-handshake",
+      "ack-number"
+    ],
+    "source_pattern": "handshake sequence and ACK numbers"
   },
   {
-    "id": "B-net_proto-019",
+    "id": "B-net_proto-026",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "hard",
+    "question": "A TCP receiver sends a segment with acknowledgment number 501. What does this tell the sender?",
+    "options": [
+      "All bytes up to 501 have arrived; byte 502 is expected next.",
+      "All bytes up to 500 have arrived; byte 501 is expected next.",
+      "Exactly 501 segments have arrived so far.",
+      "The receiver has buffer space for 501 more bytes."
+    ],
+    "answer": 1,
+    "explanation": "The TCP acknowledgment number is the number of the next byte the receiver expects, so everything up to ACK - 1 has been received. Buffer space is given by the window field, not by ACK.",
+    "high_yield": true,
+    "tags": [
+      "tcp",
+      "ack-number"
+    ],
+    "source_pattern": "meaning of the ACK value"
+  },
+  {
+    "id": "B-net_proto-027",
     "section": "B",
     "topic": "net_proto",
     "difficulty": "medium",
-    "question": "Three duplicate ACKs trigger which TCP mechanism?",
+    "question": "Port numbers in the range 0 to 1023 are called ___ ports.",
     "options": [
-      "Slow start restart",
-      "Fast retransmit",
-      "Three-way handshake",
-      "Delayed acknowledgement"
+      "ephemeral",
+      "well-known",
+      "registered",
+      "dynamic"
     ],
     "answer": 1,
-    "explanation": "Three duplicate ACKs signal a lost segment, so the sender retransmits it at once without waiting for the timeout.",
+    "explanation": "0-1023 are the well-known ports given to standard servers (HTTP 80, FTP 21, DNS 53). Ephemeral (temporary) ports are the higher numbers a client picks for itself.",
     "high_yield": true,
     "tags": [
-      "congestion-control",
-      "tcp"
-    ]
+      "ports"
+    ],
+    "source_pattern": "well-known vs ephemeral ports"
   },
   {
-    "id": "B-net_proto-020",
+    "id": "B-net_proto-028",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "medium",
+    "question": "A browser connects to a web server. Which kind of port number does each side normally use?",
+    "options": [
+      "Server: a well-known port; client: an ephemeral port",
+      "Server: an ephemeral port; client: a well-known port",
+      "Both use the same well-known port",
+      "Both use ephemeral ports"
+    ],
+    "answer": 0,
+    "explanation": "Servers listen on fixed well-known ports so that clients can find them; the client's operating system picks a temporary (ephemeral) port for each connection.",
+    "high_yield": true,
+    "tags": [
+      "ports",
+      "client-server"
+    ],
+    "source_pattern": "well-known vs ephemeral ports"
+  },
+  {
+    "id": "B-net_proto-029",
     "section": "B",
     "topic": "net_proto",
     "difficulty": "easy",
-    "question": "What is the minimum size of a TCP header?",
+    "question": "The combination of an IP address and a port number is called a ___.",
     "options": [
-      "8 bytes",
-      "32 bytes",
-      "20 bytes",
-      "40 bytes"
+      "physical address",
+      "subnet mask",
+      "socket address",
+      "logical address"
     ],
     "answer": 2,
-    "explanation": "The fixed TCP header is 20 bytes (5 words); options extend it up to 60 bytes. 8 bytes is UDP.",
-    "high_yield": false,
+    "explanation": "Socket address = IP address + port number; it identifies one process on one host. The IP address alone is the logical address of the host.",
+    "high_yield": true,
     "tags": [
-      "tcp"
-    ]
+      "socket",
+      "ports"
+    ],
+    "source_pattern": "socket address"
   },
   {
-    "id": "B-net_proto-021",
+    "id": "B-net_proto-030",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "easy",
+    "question": "Which address is used to deliver data to the correct process (application program) running on a host?",
+    "options": [
+      "Port address",
+      "IP address",
+      "Physical address",
+      "Broadcast address"
+    ],
+    "answer": 0,
+    "explanation": "The IP address gets the packet to the host; the port number then picks the process on that host. The physical address only identifies the next node on the link.",
+    "high_yield": false,
+    "tags": [
+      "ports",
+      "addressing"
+    ],
+    "source_pattern": "port address"
+  },
+  {
+    "id": "B-net_proto-031",
     "section": "B",
     "topic": "net_proto",
     "difficulty": "medium",
-    "question": "Which HTTP behaviour is the default from HTTP/1.1 onwards?",
+    "question": "In the socket interface used with TCP, the BIND primitive is used to ___.",
     "options": [
-      "A new TCP connection for every object",
-      "Connection over UDP",
-      "Server push only",
-      "Persistent connections"
+      "release the connection",
+      "send data over the connection",
+      "wait for an incoming connection request",
+      "attach a local address to the socket"
     ],
     "answer": 3,
-    "explanation": "HTTP/1.1 keeps the TCP connection open for several requests unless Connection: close is sent, which cuts handshake overhead.",
+    "explanation": "BIND gives the socket its local address (IP address and port). Waiting for a request is LISTEN/ACCEPT and releasing the connection is CLOSE.",
+    "high_yield": false,
+    "tags": [
+      "socket",
+      "tcp"
+    ],
+    "source_pattern": "socket primitives"
+  },
+  {
+    "id": "B-net_proto-032",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "medium",
+    "question": "Which of the following protocols does NOT use UDP as its transport protocol?",
+    "options": [
+      "TFTP",
+      "DHCP",
+      "FTP",
+      "SNMP"
+    ],
+    "answer": 2,
+    "explanation": "FTP runs over TCP (ports 20 and 21). TFTP, DHCP and SNMP all run over UDP.",
+    "high_yield": true,
+    "tags": [
+      "udp",
+      "application-protocols"
+    ],
+    "source_pattern": "which protocol uses UDP"
+  },
+  {
+    "id": "B-net_proto-033",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "medium",
+    "question": "Which file transfer protocol runs over UDP instead of TCP?",
+    "options": [
+      "FTP",
+      "TFTP",
+      "HTTP",
+      "SMTP"
+    ],
+    "answer": 1,
+    "explanation": "Trivial File Transfer Protocol uses UDP (port 69). FTP, HTTP and SMTP are all TCP-based.",
+    "high_yield": false,
+    "tags": [
+      "udp",
+      "tftp"
+    ],
+    "source_pattern": "which protocol uses UDP"
+  },
+  {
+    "id": "B-net_proto-034",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "hard",
+    "question": "Match the protocols with their well-known port numbers.\n\nK: FTP (control), L: HTTP, M: DNS\n\nP: 53, Q: 21, R: 80",
+    "options": [
+      "K-Q, L-P, M-R",
+      "K-R, L-Q, M-P",
+      "K-P, L-R, M-Q",
+      "K-Q, L-R, M-P"
+    ],
+    "answer": 3,
+    "explanation": "FTP control = 21, HTTP = 80, DNS = 53.",
+    "high_yield": true,
+    "tags": [
+      "ports",
+      "match-the-following"
+    ],
+    "source_pattern": "match protocols with ports"
+  },
+  {
+    "id": "B-net_proto-035",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "hard",
+    "question": "A client downloads 6 files from an FTP server in one session. How many TCP connections are opened between the client and the server in total?",
+    "options": [
+      "1",
+      "6",
+      "7",
+      "12"
+    ],
+    "answer": 2,
+    "explanation": "FTP keeps one control connection for the whole session and opens a new data connection for each file: 1 + 6 = 7.",
+    "high_yield": false,
+    "tags": [
+      "ftp",
+      "tcp"
+    ],
+    "source_pattern": "FTP connection count"
+  },
+  {
+    "id": "B-net_proto-036",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "easy",
+    "question": "Which HTTP method does a browser use to request (retrieve) a web page from a server?",
+    "options": [
+      "POST",
+      "PUT",
+      "GET",
+      "DELETE"
+    ],
+    "answer": 2,
+    "explanation": "GET asks the server for a document. POST sends data to the server and PUT stores a document on it.",
     "high_yield": false,
     "tags": [
       "http"
-    ]
+    ],
+    "source_pattern": "HTTP methods"
   },
   {
-    "id": "B-net_proto-022",
+    "id": "B-net_proto-037",
     "section": "B",
     "topic": "net_proto",
-    "difficulty": "hard",
-    "question": "Which statement correctly contrasts distance-vector and link-state routing?",
+    "difficulty": "medium",
+    "question": "Which of the following is NOT an HTTP request method?",
     "options": [
-      "Link-state routers know the full topology, distance-vector routers only know distances reported by neighbours",
-      "Distance-vector routers flood updates to every router while link-state routers talk to neighbours only",
-      "Link-state routing suffers from count-to-infinity more than distance-vector",
-      "Distance-vector routing computes paths with Dijkstra's algorithm"
+      "HEAD",
+      "FETCH",
+      "POST",
+      "DELETE"
     ],
-    "answer": 0,
-    "explanation": "Link-state routers flood link information and each builds a complete map to run Dijkstra. Distance-vector routers (Bellman-Ford) trade distance tables with neighbours and can count to infinity.",
+    "answer": 1,
+    "explanation": "HTTP defines GET, HEAD, POST, PUT, DELETE, CONNECT, OPTIONS and TRACE (and PATCH). There is no FETCH method.",
     "high_yield": false,
     "tags": [
-      "routing"
-    ]
+      "http"
+    ],
+    "source_pattern": "HTTP methods"
+  },
+  {
+    "id": "B-net_proto-038",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "easy",
+    "question": "Which protocol automatically gives an IP address to a host when it joins a network?",
+    "options": [
+      "DNS",
+      "ARP",
+      "SMTP",
+      "DHCP"
+    ],
+    "answer": 3,
+    "explanation": "Dynamic Host Configuration Protocol hands out the IP address, mask, gateway and DNS server. DNS only resolves names; ARP finds MAC addresses.",
+    "high_yield": false,
+    "tags": [
+      "dhcp"
+    ],
+    "source_pattern": "purpose of a protocol"
+  },
+  {
+    "id": "B-net_proto-039",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "easy",
+    "question": "Which protocol is used to find the physical (MAC) address of a host when its IP address is known?",
+    "options": [
+      "ARP",
+      "RARP",
+      "ICMP",
+      "DNS"
+    ],
+    "answer": 0,
+    "explanation": "Address Resolution Protocol maps IP to MAC. RARP does the reverse (MAC to IP).",
+    "high_yield": false,
+    "tags": [
+      "arp"
+    ],
+    "source_pattern": "purpose of a protocol"
+  },
+  {
+    "id": "B-net_proto-040",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "medium",
+    "question": "ICMP, which hosts and routers use to report errors, belongs to which layer?",
+    "options": [
+      "Application layer",
+      "Transport layer",
+      "Network layer",
+      "Data link layer"
+    ],
+    "answer": 2,
+    "explanation": "ICMP is a network layer companion of IP (its messages travel inside IP datagrams). It is not a transport protocol and has no port numbers.",
+    "high_yield": false,
+    "tags": [
+      "icmp",
+      "layer-of-protocol"
+    ],
+    "source_pattern": "layer of a protocol"
+  },
+  {
+    "id": "B-net_proto-041",
+    "section": "B",
+    "topic": "net_proto",
+    "difficulty": "medium",
+    "question": "DNS, at its well-known port 53, can use the services of ___.",
+    "options": [
+      "either UDP or TCP",
+      "UDP only",
+      "TCP only",
+      "neither UDP nor TCP"
+    ],
+    "answer": 0,
+    "explanation": "DNS normally sends a query in a UDP datagram, but it switches to TCP when the response is too large for one datagram (and for zone transfers). So both transport protocols are used on port 53.",
+    "high_yield": true,
+    "tags": [
+      "dns",
+      "tcp-udp",
+      "ports"
+    ],
+    "source_pattern": "DNS uses UDP or TCP at port 53"
   }
 ]

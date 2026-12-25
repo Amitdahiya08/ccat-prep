@@ -1,0 +1,632 @@
+[
+  {
+    "id": "A-eng_completion-001",
+    "section": "A",
+    "topic": "eng_completion",
+    "difficulty": "easy",
+    "question": "Choose the option that best completes the sentence. The river was so ____ after the cloudburst that even strong swimmers did not dare to cross it.",
+    "options": [
+      "turbulent",
+      "stagnant",
+      "tranquil",
+      "shallow"
+    ],
+    "answer": 0,
+    "explanation": "The clue is that strong swimmers did not dare to cross, so the water must be rough: turbulent. Tranquil, shallow and stagnant water would be easy to cross.",
+    "high_yield": false,
+    "tags": [
+      "sentence-completion",
+      "one-blank"
+    ],
+    "source_pattern": "one-blank vocabulary completion"
+  },
+  {
+    "id": "A-eng_completion-002",
+    "section": "A",
+    "topic": "eng_completion",
+    "difficulty": "easy",
+    "question": "Choose the option that best completes the sentence. Because the wording of the notice was ____, different students understood it in different ways.",
+    "options": [
+      "precise",
+      "ambiguous",
+      "explicit",
+      "emphatic"
+    ],
+    "answer": 1,
+    "explanation": "A notice that can be read in more than one way is ambiguous. Precise and explicit wording would give one clear meaning, the opposite of what the sentence describes.",
+    "high_yield": false,
+    "tags": [
+      "sentence-completion",
+      "one-blank"
+    ],
+    "source_pattern": "one-blank vocabulary completion"
+  },
+  {
+    "id": "A-eng_completion-003",
+    "section": "A",
+    "topic": "eng_completion",
+    "difficulty": "easy",
+    "question": "Choose the option that best completes the sentence. The minister's promise proved ____; three years later not a single road had been repaired.",
+    "options": [
+      "solemn",
+      "binding",
+      "timely",
+      "hollow"
+    ],
+    "answer": 3,
+    "explanation": "The second clause shows that the promise was never kept, so it was empty: hollow. A binding promise is one that must be kept.",
+    "high_yield": false,
+    "tags": [
+      "sentence-completion",
+      "one-blank"
+    ],
+    "source_pattern": "one-blank vocabulary completion"
+  },
+  {
+    "id": "A-eng_completion-004",
+    "section": "A",
+    "topic": "eng_completion",
+    "difficulty": "easy",
+    "question": "Choose the option that best completes the sentence. Scientists remained sceptical of the claim because the evidence offered in its support was ____.",
+    "options": [
+      "compelling",
+      "abundant",
+      "flimsy",
+      "conclusive"
+    ],
+    "answer": 2,
+    "explanation": "'Because' links the doubt to weak evidence, so the blank needs a negative word: flimsy. The other three describe strong evidence, which would remove doubt.",
+    "high_yield": false,
+    "tags": [
+      "sentence-completion",
+      "one-blank"
+    ],
+    "source_pattern": "one-blank vocabulary completion"
+  },
+  {
+    "id": "A-eng_completion-005",
+    "section": "A",
+    "topic": "eng_completion",
+    "difficulty": "medium",
+    "question": "Choose the option that best completes the sentence. Although the plot of the film was ____, the superb acting made it worth watching.",
+    "options": [
+      "gripping",
+      "feeble",
+      "ingenious",
+      "original"
+    ],
+    "answer": 1,
+    "explanation": "'Although' signals a contrast with 'worth watching', so the plot must have been poor: feeble. The other options praise the plot and leave no contrast.",
+    "high_yield": false,
+    "tags": [
+      "sentence-completion",
+      "one-blank"
+    ],
+    "source_pattern": "one-blank vocabulary completion"
+  },
+  {
+    "id": "A-eng_completion-006",
+    "section": "A",
+    "topic": "eng_completion",
+    "difficulty": "medium",
+    "question": "Choose the option that best completes the sentence. A circus performer's life is necessarily ____: the troupe rarely stays in one town for more than a fortnight.",
+    "options": [
+      "affluent",
+      "sedentary",
+      "solitary",
+      "itinerant"
+    ],
+    "answer": 3,
+    "explanation": "The part after the colon explains the blank: moving from town to town is an itinerant life. Sedentary (settled in one place) is the opposite.",
+    "high_yield": true,
+    "tags": [
+      "sentence-completion",
+      "one-blank"
+    ],
+    "source_pattern": "one-blank vocabulary completion"
+  },
+  {
+    "id": "A-eng_completion-007",
+    "section": "A",
+    "topic": "eng_completion",
+    "difficulty": "hard",
+    "question": "Choose the option that best completes the sentence. Far from being ____, the new manager consulted every member of the team before taking even minor decisions.",
+    "options": [
+      "hesitant",
+      "diligent",
+      "autocratic",
+      "amiable"
+    ],
+    "answer": 2,
+    "explanation": "'Far from being' needs the opposite of a person who consults everyone, which is autocratic (ruling alone). Nothing in the sentence contrasts with diligent or amiable.",
+    "high_yield": false,
+    "tags": [
+      "sentence-completion",
+      "one-blank"
+    ],
+    "source_pattern": "one-blank vocabulary completion"
+  },
+  {
+    "id": "A-eng_completion-008",
+    "section": "A",
+    "topic": "eng_completion",
+    "difficulty": "medium",
+    "question": "Choose the option that best completes the sentence. The witness's account was so ____ with the CCTV footage that the judge accepted it without further questioning.",
+    "options": [
+      "consistent",
+      "incompatible",
+      "unfamiliar",
+      "careless"
+    ],
+    "answer": 0,
+    "explanation": "The judge accepted the account, so it must have agreed with the footage: consistent with. Incompatible would be a reason to reject it.",
+    "high_yield": false,
+    "tags": [
+      "sentence-completion",
+      "one-blank"
+    ],
+    "source_pattern": "one-blank vocabulary completion"
+  },
+  {
+    "id": "A-eng_completion-009",
+    "section": "A",
+    "topic": "eng_completion",
+    "difficulty": "medium",
+    "question": "Choose the option that best completes the sentence. Her ____ reply, just a single word, made it clear that she did not wish to discuss the matter further.",
+    "options": [
+      "cordial",
+      "verbose",
+      "elaborate",
+      "curt"
+    ],
+    "answer": 3,
+    "explanation": "A one-word reply that shuts down discussion is curt (rudely brief). Verbose and elaborate mean long, and cordial means warm.",
+    "high_yield": false,
+    "tags": [
+      "sentence-completion",
+      "one-blank"
+    ],
+    "source_pattern": "one-blank vocabulary completion"
+  },
+  {
+    "id": "A-eng_completion-010",
+    "section": "A",
+    "topic": "eng_completion",
+    "difficulty": "medium",
+    "question": "Choose the option that best completes the sentence. The scholar's ____ knowledge of history impressed even veteran professors, for there seemed to be no period he could not discuss in detail.",
+    "options": [
+      "encyclopaedic",
+      "superficial",
+      "meagre",
+      "patchy"
+    ],
+    "answer": 0,
+    "explanation": "Knowledge that covers every period in detail is encyclopaedic. The other three describe thin or incomplete knowledge, which would not impress professors.",
+    "high_yield": false,
+    "tags": [
+      "sentence-completion",
+      "one-blank"
+    ],
+    "source_pattern": "one-blank vocabulary completion"
+  },
+  {
+    "id": "A-eng_completion-011",
+    "section": "A",
+    "topic": "eng_completion",
+    "difficulty": "medium",
+    "question": "Choose the option that best completes the sentence. The drug gave only ____ relief; within a few hours the pain returned as sharply as before.",
+    "options": [
+      "miraculous",
+      "substantial",
+      "transient",
+      "permanent"
+    ],
+    "answer": 2,
+    "explanation": "The pain came back within hours, so the relief was short-lived: transient. 'Only' cannot go with permanent, substantial or miraculous relief.",
+    "high_yield": false,
+    "tags": [
+      "sentence-completion",
+      "one-blank"
+    ],
+    "source_pattern": "one-blank vocabulary completion"
+  },
+  {
+    "id": "A-eng_completion-012",
+    "section": "A",
+    "topic": "eng_completion",
+    "difficulty": "easy",
+    "question": "Choose the option that best completes the sentence. Despite repeated warnings from the technician, he ____ the safety instructions, and the machine overheated.",
+    "options": [
+      "drafted",
+      "disregarded",
+      "followed",
+      "memorised"
+    ],
+    "answer": 1,
+    "explanation": "'Despite repeated warnings' and the overheated machine show that he paid no attention to the instructions: disregarded.",
+    "high_yield": false,
+    "tags": [
+      "sentence-completion",
+      "one-blank"
+    ],
+    "source_pattern": "one-blank vocabulary completion"
+  },
+  {
+    "id": "A-eng_completion-013",
+    "section": "A",
+    "topic": "eng_completion",
+    "difficulty": "medium",
+    "question": "Choose the option that best completes the sentence. Since the two reports ____ each other on almost every point, the committee could not decide which one to believe.",
+    "options": [
+      "supported",
+      "preceded",
+      "resembled",
+      "contradicted"
+    ],
+    "answer": 3,
+    "explanation": "The committee had to choose which report to believe, so the reports must have disagreed: contradicted. If they supported or resembled each other, there would be no choice to make.",
+    "high_yield": false,
+    "tags": [
+      "sentence-completion",
+      "one-blank"
+    ],
+    "source_pattern": "one-blank vocabulary completion"
+  },
+  {
+    "id": "A-eng_completion-014",
+    "section": "A",
+    "topic": "eng_completion",
+    "difficulty": "easy",
+    "question": "Choose the option that best completes the sentence. It is ____ that many residents ignore the water-saving rules and thereby make the shortage even more ____ for the whole city.",
+    "options": [
+      "shameful; bearable",
+      "admirable; serious",
+      "regrettable; severe",
+      "fortunate; acute"
+    ],
+    "answer": 2,
+    "explanation": "Ignoring the rules is a bad thing (regrettable or shameful) and it makes the shortage worse (severe, acute or serious). Only 'regrettable; severe' is right in both blanks.",
+    "high_yield": true,
+    "tags": [
+      "sentence-completion",
+      "two-blank"
+    ],
+    "source_pattern": "two-blank sentence completion"
+  },
+  {
+    "id": "A-eng_completion-015",
+    "section": "A",
+    "topic": "eng_completion",
+    "difficulty": "medium",
+    "question": "Choose the option that best completes the sentence. Although the committee had been ____ about the plan at first, the successful trial run ____ most of its doubts.",
+    "options": [
+      "sceptical; dispelled",
+      "enthusiastic; removed",
+      "hostile; deepened",
+      "doubtful; confirmed"
+    ],
+    "answer": 0,
+    "explanation": "'Although' sets early doubt against a later change, and a successful trial removes doubts: sceptical; dispelled. A successful trial cannot confirm or deepen doubts, and an enthusiastic committee would have had none.",
+    "high_yield": true,
+    "tags": [
+      "sentence-completion",
+      "two-blank"
+    ],
+    "source_pattern": "two-blank sentence completion"
+  },
+  {
+    "id": "A-eng_completion-016",
+    "section": "A",
+    "topic": "eng_completion",
+    "difficulty": "easy",
+    "question": "Choose the option that best completes the sentence. The lecture was so ____ that even the most attentive students found it hard to stay ____.",
+    "options": [
+      "brief; seated",
+      "tedious; awake",
+      "lively; alert",
+      "absorbing; interested"
+    ],
+    "answer": 1,
+    "explanation": "'So ... that' gives cause and effect: a boring (tedious) lecture makes it hard to stay awake. A lively or absorbing lecture would make it easy to stay alert or interested.",
+    "high_yield": false,
+    "tags": [
+      "sentence-completion",
+      "two-blank"
+    ],
+    "source_pattern": "two-blank sentence completion"
+  },
+  {
+    "id": "A-eng_completion-017",
+    "section": "A",
+    "topic": "eng_completion",
+    "difficulty": "medium",
+    "question": "Choose the option that best completes the sentence. Critics who had ____ the young novelist's first book as shallow were forced to ____ their opinion when her second won the national award.",
+    "options": [
+      "praised; change",
+      "welcomed; withdraw",
+      "dismissed; revise",
+      "condemned; repeat"
+    ],
+    "answer": 2,
+    "explanation": "One dismisses or condemns a book 'as shallow'; the award then forces a change of view, so 'revise'. 'Condemned; repeat' fails on the second blank, and one cannot praise or welcome a book as shallow.",
+    "high_yield": true,
+    "tags": [
+      "sentence-completion",
+      "two-blank"
+    ],
+    "source_pattern": "two-blank sentence completion"
+  },
+  {
+    "id": "A-eng_completion-018",
+    "section": "A",
+    "topic": "eng_completion",
+    "difficulty": "medium",
+    "question": "Choose the option that best completes the sentence. Unlike her ____ brother, who spoke to everyone at the party, Meera was ____ and spent the evening in a corner.",
+    "options": [
+      "shy; withdrawn",
+      "arrogant; sociable",
+      "talkative; cheerful",
+      "gregarious; reserved"
+    ],
+    "answer": 3,
+    "explanation": "The brother who speaks to everyone is gregarious (fond of company); 'unlike' needs the opposite for Meera, reserved. 'Talkative; cheerful' fits the first blank only, and 'shy; withdrawn' gives no contrast.",
+    "high_yield": true,
+    "tags": [
+      "sentence-completion",
+      "two-blank"
+    ],
+    "source_pattern": "two-blank sentence completion"
+  },
+  {
+    "id": "A-eng_completion-019",
+    "section": "A",
+    "topic": "eng_completion",
+    "difficulty": "easy",
+    "question": "Choose the option that best completes the sentence. The new drug is no cure; it can ____ the pain for a few hours, but it does nothing to ____ the infection that causes it.",
+    "options": [
+      "cure; spread",
+      "relieve; eliminate",
+      "increase; treat",
+      "ignore; fight"
+    ],
+    "answer": 1,
+    "explanation": "A drug that is not a cure can only ease (relieve) the pain and does not remove (eliminate) the cause. 'Cure' contradicts 'no cure', and a drug does not increase or ignore pain.",
+    "high_yield": false,
+    "tags": [
+      "sentence-completion",
+      "two-blank"
+    ],
+    "source_pattern": "two-blank sentence completion"
+  },
+  {
+    "id": "A-eng_completion-020",
+    "section": "A",
+    "topic": "eng_completion",
+    "difficulty": "hard",
+    "question": "Choose the option that best completes the sentence. The historian's account is far from ____: he openly admires the king and ____ every fact that might show him in a bad light.",
+    "options": [
+      "impartial; suppresses",
+      "biased; hides",
+      "accurate; highlights",
+      "flattering; omits"
+    ],
+    "answer": 0,
+    "explanation": "An admirer who hides unfavourable facts is not neutral, so 'far from impartial' and 'suppresses'. 'Far from biased' and 'far from flattering' say the opposite of what the second clause shows, and an admirer would not highlight damaging facts.",
+    "high_yield": true,
+    "tags": [
+      "sentence-completion",
+      "two-blank"
+    ],
+    "source_pattern": "two-blank sentence completion"
+  },
+  {
+    "id": "A-eng_completion-021",
+    "section": "A",
+    "topic": "eng_completion",
+    "difficulty": "medium",
+    "question": "Choose the option that best completes the sentence. Though the two leaders appeared ____ in public, their private letters reveal a deep and lasting ____.",
+    "options": [
+      "cordial; hostility",
+      "distant; mistrust",
+      "friendly; affection",
+      "hostile; rivalry"
+    ],
+    "answer": 0,
+    "explanation": "'Though' requires the public face and the private feeling to be opposites: cordial in public, hostility in private. The other pairs point the same way in both blanks.",
+    "high_yield": true,
+    "tags": [
+      "sentence-completion",
+      "two-blank"
+    ],
+    "source_pattern": "two-blank sentence completion"
+  },
+  {
+    "id": "A-eng_completion-022",
+    "section": "A",
+    "topic": "eng_completion",
+    "difficulty": "medium",
+    "question": "Choose the option that best completes the sentence. The company's profits, which had been ____ for a decade, suddenly ____ when a cheaper rival entered the market.",
+    "options": [
+      "modest; soared",
+      "steady; plummeted",
+      "erratic; stabilised",
+      "declining; recovered"
+    ],
+    "answer": 1,
+    "explanation": "A cheaper rival hurts profits, so the second blank needs a fall: plummeted. 'Suddenly' then needs a calm state before it: steady. Profits would not recover, soar or stabilise because a rival arrived.",
+    "high_yield": true,
+    "tags": [
+      "sentence-completion",
+      "two-blank"
+    ],
+    "source_pattern": "two-blank sentence completion"
+  },
+  {
+    "id": "A-eng_completion-023",
+    "section": "A",
+    "topic": "eng_completion",
+    "difficulty": "medium",
+    "question": "Choose the option that best completes the sentence. Far from being ____ by the criticism, the young scientist became even more ____ to prove her theory.",
+    "options": [
+      "hurt; reluctant",
+      "encouraged; eager",
+      "flattered; anxious",
+      "discouraged; determined"
+    ],
+    "answer": 3,
+    "explanation": "'Far from being X, she became Y' needs X and Y to be opposites: not discouraged, but more determined. 'Hurt; reluctant' and 'encouraged; eager' point the same way in both blanks.",
+    "high_yield": true,
+    "tags": [
+      "sentence-completion",
+      "two-blank"
+    ],
+    "source_pattern": "two-blank sentence completion"
+  },
+  {
+    "id": "A-eng_completion-024",
+    "section": "A",
+    "topic": "eng_completion",
+    "difficulty": "medium",
+    "question": "Choose the option that best completes the sentence. The once ____ town now lies ____, its markets empty and its houses falling into ruin.",
+    "options": [
+      "remote; bustling",
+      "deserted; abandoned",
+      "prosperous; desolate",
+      "wealthy; crowded"
+    ],
+    "answer": 2,
+    "explanation": "'Once ... now' marks a change, and empty markets and ruined houses describe a desolate place that used to be prosperous. 'Bustling' and 'crowded' contradict the empty markets; 'deserted; abandoned' shows no change.",
+    "high_yield": true,
+    "tags": [
+      "sentence-completion",
+      "two-blank"
+    ],
+    "source_pattern": "two-blank sentence completion"
+  },
+  {
+    "id": "A-eng_completion-025",
+    "section": "A",
+    "topic": "eng_completion",
+    "difficulty": "hard",
+    "question": "Choose the option that best completes the sentence. Her argument, though ____ at first hearing, turned out on closer examination to be ____.",
+    "options": [
+      "absurd; ridiculous",
+      "plausible; flawed",
+      "weak; baseless",
+      "convincing; sound"
+    ],
+    "answer": 1,
+    "explanation": "'Though' and 'turned out' signal a reversal: it seemed reasonable (plausible) but was really flawed. The other pairs are near-synonyms and give no reversal.",
+    "high_yield": true,
+    "tags": [
+      "sentence-completion",
+      "two-blank"
+    ],
+    "source_pattern": "two-blank sentence completion"
+  },
+  {
+    "id": "A-eng_completion-026",
+    "section": "A",
+    "topic": "eng_completion",
+    "difficulty": "hard",
+    "question": "Choose the option that best completes the sentence. The essay is ____ in length but ____ in content: twenty pages that say almost nothing.",
+    "options": [
+      "impressive; meagre",
+      "excessive; substantial",
+      "brief; thin",
+      "modest; rich"
+    ],
+    "answer": 0,
+    "explanation": "Twenty pages make the length impressive; saying almost nothing makes the content meagre, and 'but' joins the two opposites. 'Substantial' and 'rich' contradict 'say almost nothing', and twenty pages are not brief.",
+    "high_yield": false,
+    "tags": [
+      "sentence-completion",
+      "two-blank"
+    ],
+    "source_pattern": "two-blank sentence completion"
+  },
+  {
+    "id": "A-eng_completion-027",
+    "section": "A",
+    "topic": "eng_completion",
+    "difficulty": "medium",
+    "question": "Choose the option that best completes the sentence. The manager's instructions were deliberately ____, so that he could later ____ responsibility if the project failed.",
+    "options": [
+      "clear; accept",
+      "detailed; deny",
+      "vague; evade",
+      "confusing; claim"
+    ],
+    "answer": 2,
+    "explanation": "Unclear (vague) instructions let a person escape (evade) blame later. Nobody plans to 'claim' responsibility for a failure, and clear or detailed instructions would pin the responsibility on him.",
+    "high_yield": false,
+    "tags": [
+      "sentence-completion",
+      "two-blank"
+    ],
+    "source_pattern": "two-blank sentence completion"
+  },
+  {
+    "id": "A-eng_completion-028",
+    "section": "A",
+    "topic": "eng_completion",
+    "difficulty": "medium",
+    "question": "Choose the option that best completes the sentence. Being ____ by nature, he saved most of his salary and regarded his colleagues' foreign holidays as sheer ____.",
+    "options": [
+      "generous; waste",
+      "miserly; necessity",
+      "lavish; luxury",
+      "frugal; extravagance"
+    ],
+    "answer": 3,
+    "explanation": "A man who saves most of his salary is frugal, and to such a man costly holidays are extravagance. 'Miserly' fits the first blank, but a miser would not call holidays a necessity.",
+    "high_yield": false,
+    "tags": [
+      "sentence-completion",
+      "two-blank"
+    ],
+    "source_pattern": "two-blank sentence completion"
+  },
+  {
+    "id": "A-eng_completion-029",
+    "section": "A",
+    "topic": "eng_completion",
+    "difficulty": "hard",
+    "question": "Choose the option that best completes the sentence. The treaty did not ____ the dispute; it merely ____ the fighting until the following spring.",
+    "options": [
+      "prolong; renewed",
+      "create; provoked",
+      "settle; intensified",
+      "resolve; postponed"
+    ],
+    "answer": 3,
+    "explanation": "'Not X; it merely Y' corrects a larger claim with a smaller one, and 'until the following spring' means the fighting was only put off: postponed, so the dispute was not resolved. A treaty that 'merely intensified' or 'renewed' the fighting makes no sense.",
+    "high_yield": false,
+    "tags": [
+      "sentence-completion",
+      "two-blank"
+    ],
+    "source_pattern": "two-blank sentence completion"
+  },
+  {
+    "id": "A-eng_completion-030",
+    "section": "A",
+    "topic": "eng_completion",
+    "difficulty": "hard",
+    "question": "Choose the option that best completes the sentence. Newspapers that had once ____ the invention as a toy were, within a decade, ____ it as the greatest advance of the age.",
+    "options": [
+      "derided; hailing",
+      "praised; celebrating",
+      "welcomed; condemning",
+      "ignored; dismissing"
+    ],
+    "answer": 0,
+    "explanation": "To call an invention 'a toy' is to mock it (derided); to call it 'the greatest advance of the age' is to praise it (hailing). One does not dismiss or condemn something 'as the greatest advance'.",
+    "high_yield": true,
+    "tags": [
+      "sentence-completion",
+      "two-blank"
+    ],
+    "source_pattern": "two-blank sentence completion"
+  }
+]

@@ -1,0 +1,124 @@
+id: bd_concepts
+title: "Big Data Basics: Vs, Data Types, OLTP/OLAP, Warehouses & Pipelines"
+section: B
+group: "Big Data & AI"
+summary: "What big data is, its 3 V's and 5 V's, the three types of data with examples, OLTP versus OLAP, data warehouse versus data lake, ETL and pipeline terms, and the one-line meaning of ACID, BASE and CAP. All of it is asked as one-line theory."
+est_minutes: 45
+concepts:
+  - heading: "How C-CAT tests this"
+    body_md: |
+      Section B carries about 10 questions on Big Data and AI together, roughly 5 on Big Data (third-party estimate; C-DAC publishes no weightage). They are one-line theory questions: no numericals, no code, no commands. Typical stems are "Which of the following is NOT one of the V's of Big Data?", "Which is an example of unstructured data?" and "What is the main difference between OLAP and OLTP?". The same few facts return with reshuffled options, so learn each fact well enough to spot it from any angle.
+
+  - heading: "What big data is"
+    body_md: |
+      **Big data** = data sets so large, fast-growing and complex that traditional tools (a single-server relational database, a spreadsheet) cannot store or process them efficiently.
+
+      - It includes **structured, semi-structured and unstructured** data together.
+      - It is **not** defined by a fixed size, and it is **not** always accurate.
+      - Examples: social media posts and clicks generated every second, sensor (IoT) feeds, card payments of millions of customers, web logs.
+      - Uses: fraud detection, recommendations, live traffic management, customer analysis.
+      - Not big data: one small spreadsheet, a single text file, a printed document, the stock register of one shop.
+      - **Big data analytics** = examining large data sets to find hidden patterns and useful information.
+
+  - heading: "The V's of big data"
+    body_md: |
+      | V | Meaning | Remember |
+      |---|---|---|
+      | **Volume** | Amount (size) of data | terabytes, petabytes |
+      | **Velocity** | Speed at which data is generated and processed | real-time feeds |
+      | **Variety** | Different forms of data | text, images, video, sensor data |
+      | **Veracity** | Trustworthiness, accuracy, quality | "can we trust it?" |
+      | **Value** | Usefulness, business benefit | "is it worth it?" |
+
+      - **Original 3 V's:** Volume, Velocity, Variety.
+      - **5 V's:** the 3 V's plus **Veracity and Value**.
+      - **Fake V's used as wrong options:** Viability, Visibility, Virtualization, Verification, Validity, Vision.
+      - Read the stem: "NOT one of the original 3 V's" can have Value or Veracity as the answer; "NOT one of the 5 V's" has a fake word as the answer.
+
+  - heading: "Three types of data"
+    body_md: |
+      | Type | Meaning | Examples |
+      |---|---|---|
+      | **Structured** | Fixed schema of rows and columns; fits an RDBMS and SQL | relational table, bank ledger, sales records |
+      | **Semi-structured** | No fixed table, but tags or keys describe the elements | JSON, XML |
+      | **Unstructured** | No predefined model | images, audio, video, free-text reviews |
+
+      "Fragmented" is not a type of data. A table with named columns is always structured, whatever it contains.
+
+  - heading: "OLTP versus OLAP"
+    body_md: |
+      | | OLTP | OLAP |
+      |---|---|---|
+      | Full form | Online **Transaction** Processing | Online **Analytical** Processing |
+      | Purpose | Day-to-day operations | Analysis, reporting, decision support |
+      | Workload | Many short inserts/updates (write-heavy) | Complex queries over lots of data (read-heavy) |
+      | Data | Current | Historical, aggregated |
+      | Examples | ATM, ticket booking, billing, payment gateway | sales-trend dashboard, five-year comparison by region |
+
+  - heading: "Data warehouse, data lake, data mart"
+    body_md: |
+      - **Data warehouse:** central store of integrated, historical, **processed and structured** data, used for analysis and reporting. It supports OLAP.
+      - **Data lake:** repository of large amounts of **raw data in its original format**, of any type (structured, semi-structured, unstructured).
+      - **Data mart:** a smaller subset of a warehouse built for one department (sales, finance).
+
+  - heading: "ETL and pipeline terms"
+    body_md: |
+      - **ETL = Extract, Transform, Load.** Extract reads data from sources; **Transform** cleans and converts it to the required format; Load writes it to the target (usually a warehouse).
+      - **ELT = Extract, Load, Transform.** Raw data is loaded first and transformed inside the target.
+      - **Batch processing:** collect data over a period, process it together. **Stream processing:** process each record continuously as it arrives (real time).
+      - **Data cleansing (cleaning):** detecting and correcting errors, duplicates and missing values before analysis.
+      - **Data ingestion:** moving data from its sources into a storage or processing system.
+      - **Orchestration:** coordinating many jobs so they run in the right order on a schedule.
+      - **Data engineering:** collecting, cleaning and transforming raw data into a form that is ready for analysis.
+      - **Data engineering lifecycle** (official reference book): generation, storage, ingestion, transformation, serving.
+
+  - heading: "ACID, BASE and CAP in one line each"
+    body_md: |
+      - **ACID** (relational databases): **A**tomicity, **C**onsistency, **I**solation, **D**urability. Atomicity = a transaction happens fully or not at all.
+      - **BASE** (NoSQL databases): **B**asically **A**vailable, **S**oft state, **E**ventual consistency.
+      - **CAP theorem:** **C**onsistency, **A**vailability, **P**artition tolerance; a distributed data store can fully guarantee only two of the three at once.
+
+  - heading: "Four types of analytics"
+    body_md: |
+      | Type | Question it answers |
+      |---|---|
+      | Descriptive | What happened? (monthly sales report) |
+      | Diagnostic | Why did it happen? |
+      | Predictive | What is likely to happen? |
+      | Prescriptive | What should we do? |
+formulas: []
+shortcuts:
+  - "3 V's = Volume, Velocity, Variety. Add Veracity and Value for 5."
+  - "T in OLTP = Transaction (operations); A in OLAP = Analytical (decisions)."
+  - "Lake = raw; warehouse = processed."
+  - "ACID goes with SQL databases, BASE goes with NoSQL."
+  - "If an option describes a table with columns, it is structured data."
+worked_examples:
+  - problem: "Which of the following is NOT one of the original 3 V's of Big Data? Volume / Value / Variety / Velocity"
+    solution_md: "The original three are Volume, Velocity and Variety. **Value** belongs only to the 5 V's, so it is the answer here."
+  - problem: "Which of the following is NOT one of the 5 V's of Big Data? Veracity / Value / Viability / Variety"
+    solution_md: "The 5 V's are Volume, Velocity, Variety, Veracity, Value. **Viability** is a fake V."
+  - problem: "Which is an example of unstructured data? An employee table / A JSON file / A video clip / A bank ledger in a database"
+    solution_md: "The table and the ledger are structured, the JSON file is semi-structured. **A video clip** has no predefined model, so it is unstructured."
+  - problem: "What is the main difference between OLAP and OLTP?"
+    solution_md: "OLTP runs day-to-day **transactions** (write-heavy, current data). OLAP runs **analysis** for decisions (read-heavy, historical data). Reject any option that swaps the two."
+  - problem: "A repository that holds raw data of all types in its original format is a ______."
+    solution_md: "**Data lake.** A data warehouse holds processed, structured data."
+traps:
+  - "Swapped OLTP/OLAP descriptions: the paper offers the correct sentence and its mirror image."
+  - "Veracity (accuracy) confused with Value (usefulness), and Velocity (speed) with Volume (size)."
+  - "\"NOT one of the original 3 V's\": Value or Veracity is correct there even though each is a real V."
+  - "Fake V words: Viability, Visibility, Virtualization, Verification, Validity."
+  - "JSON and XML are semi-structured, not unstructured."
+  - "\"Big data is always accurate\" and \"big data is only structured data\" are false statements."
+  - "Data lake described as storing only cleaned data: that is the warehouse."
+  - "Availability is part of CAP, not of ACID."
+high_yield:
+  - "Definition of big data and an example of it."
+  - "Which is NOT one of the 3 V's / 5 V's."
+  - "Which V means speed, trustworthiness, size or different formats."
+  - "Structured, semi-structured and unstructured data with examples."
+  - "Main difference between OLAP and OLTP; purpose of OLAP."
+  - "Purpose of a data warehouse; what a data lake is."
+  - "Full form of ETL; meaning of data cleansing."
+quiz_ids: [B-bd_concepts-001, B-bd_concepts-002, B-bd_concepts-004, B-bd_concepts-005, B-bd_concepts-006, B-bd_concepts-008, B-bd_concepts-009, B-bd_concepts-014, B-bd_concepts-015, B-bd_concepts-017, B-bd_concepts-020, B-bd_concepts-021, B-bd_concepts-025, B-bd_concepts-026, B-bd_concepts-029]

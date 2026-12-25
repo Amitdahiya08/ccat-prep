@@ -17,48 +17,7 @@
     "tags": [
       "category"
     ],
-    "source_pattern": "category odd one out"
-  },
-  {
-    "id": "A-r_classify-002",
-    "section": "A",
-    "topic": "r_classify",
-    "difficulty": "easy",
-    "question": "Pick the odd one out: Python, Java, C++, Linux",
-    "options": [
-      "Linux",
-      "Python",
-      "Java",
-      "C++"
-    ],
-    "answer": 0,
-    "explanation": "Python, Java and C++ are programming languages; Linux is an operating system.",
-    "high_yield": true,
-    "tags": [
-      "category",
-      "computer"
-    ],
-    "source_pattern": "computer category odd one out"
-  },
-  {
-    "id": "A-r_classify-003",
-    "section": "A",
-    "topic": "r_classify",
-    "difficulty": "easy",
-    "question": "Pick the odd one out: Triangle, Square, Cube, Circle",
-    "options": [
-      "Triangle",
-      "Square",
-      "Circle",
-      "Cube"
-    ],
-    "answer": 3,
-    "explanation": "Triangle, square and circle are flat (2-D) shapes; a cube is a solid (3-D) figure.",
-    "high_yield": false,
-    "tags": [
-      "category",
-      "shapes"
-    ]
+    "source_pattern": "odd word out (category)"
   },
   {
     "id": "A-r_classify-004",
@@ -78,7 +37,8 @@
     "tags": [
       "category",
       "geography"
-    ]
+    ],
+    "source_pattern": "odd word out (category)"
   },
   {
     "id": "A-r_classify-005",
@@ -99,7 +59,7 @@
       "number-odd-one-out",
       "cubes"
     ],
-    "source_pattern": "numeric odd one out"
+    "source_pattern": "odd number out (cubes)"
   },
   {
     "id": "A-r_classify-006",
@@ -115,38 +75,18 @@
     ],
     "answer": 0,
     "explanation": "17, 23 and 29 are prime. 51 = 3 x 17, so it is composite.",
-    "high_yield": true,
+    "high_yield": false,
     "tags": [
       "number-odd-one-out",
       "primes"
     ],
-    "source_pattern": "numeric odd one out"
-  },
-  {
-    "id": "A-r_classify-007",
-    "section": "A",
-    "topic": "r_classify",
-    "difficulty": "easy",
-    "question": "Pick the odd one out: 144, 169, 196, 200",
-    "options": [
-      "144",
-      "169",
-      "196",
-      "200"
-    ],
-    "answer": 3,
-    "explanation": "144 = 12^2, 169 = 13^2 and 196 = 14^2 are perfect squares; 200 lies between 14^2 and 15^2.",
-    "high_yield": false,
-    "tags": [
-      "number-odd-one-out",
-      "squares"
-    ]
+    "source_pattern": "odd number out (primes)"
   },
   {
     "id": "A-r_classify-008",
     "section": "A",
     "topic": "r_classify",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "question": "Pick the odd one out: BDF, HJL, NPR, TVY",
     "options": [
       "BDF",
@@ -161,88 +101,6 @@
       "letter-groups"
     ],
     "source_pattern": "letter group odd one out"
-  },
-  {
-    "id": "A-r_classify-009",
-    "section": "A",
-    "topic": "r_classify",
-    "difficulty": "medium",
-    "question": "Pick the odd one out: CF, GJ, KN, PT",
-    "options": [
-      "CF",
-      "GJ",
-      "PT",
-      "KN"
-    ],
-    "answer": 2,
-    "explanation": "In CF, GJ and KN the second letter is 3 places after the first. P to T is 4 places.",
-    "high_yield": false,
-    "tags": [
-      "letter-groups"
-    ]
-  },
-  {
-    "id": "A-r_classify-010",
-    "section": "A",
-    "topic": "r_classify",
-    "difficulty": "medium",
-    "question": "Pick the odd one out: Mouse, Keyboard, Scanner, Printer",
-    "options": [
-      "Printer",
-      "Mouse",
-      "Keyboard",
-      "Scanner"
-    ],
-    "answer": 0,
-    "explanation": "Mouse, keyboard and scanner send data into the computer (input devices); a printer produces output.",
-    "high_yield": true,
-    "tags": [
-      "category",
-      "computer"
-    ],
-    "source_pattern": "input/output device odd one out"
-  },
-  {
-    "id": "A-r_classify-011",
-    "section": "A",
-    "topic": "r_classify",
-    "difficulty": "medium",
-    "question": "Pick the odd one out: RAM, ROM, Cache, Compiler",
-    "options": [
-      "RAM",
-      "ROM",
-      "Cache",
-      "Compiler"
-    ],
-    "answer": 3,
-    "explanation": "RAM, ROM and cache are memory hardware; a compiler is software that translates programs.",
-    "high_yield": true,
-    "tags": [
-      "category",
-      "computer"
-    ],
-    "source_pattern": "hardware vs software odd one out"
-  },
-  {
-    "id": "A-r_classify-012",
-    "section": "A",
-    "topic": "r_classify",
-    "difficulty": "medium",
-    "question": "Pick the odd one out: Bubble sort, Merge sort, Quick sort, Binary search",
-    "options": [
-      "Bubble sort",
-      "Binary search",
-      "Merge sort",
-      "Quick sort"
-    ],
-    "answer": 1,
-    "explanation": "The first three arrange data in order (sorting algorithms); binary search finds an item in sorted data.",
-    "high_yield": true,
-    "tags": [
-      "category",
-      "algorithms"
-    ],
-    "source_pattern": "algorithm type odd one out"
   },
   {
     "id": "A-r_classify-013",
@@ -262,47 +120,70 @@
     "tags": [
       "category",
       "animals"
-    ]
+    ],
+    "source_pattern": "odd word out (category)"
   },
   {
-    "id": "A-r_classify-014",
+    "id": "A-r_classify-016",
     "section": "A",
     "topic": "r_classify",
     "difficulty": "easy",
-    "question": "Pick the odd one out: 121, 484, 676, 345",
+    "question": "Choose the word which is different from the rest.",
     "options": [
-      "345",
-      "121",
-      "484",
-      "676"
-    ],
-    "answer": 0,
-    "explanation": "121, 484 and 676 read the same backwards (palindromes); 345 reversed is 543.",
-    "high_yield": false,
-    "tags": [
-      "number-odd-one-out",
-      "palindromes"
-    ]
-  },
-  {
-    "id": "A-r_classify-015",
-    "section": "A",
-    "topic": "r_classify",
-    "difficulty": "hard",
-    "question": "Pick the odd one out: AZ, BY, CX, DV",
-    "options": [
-      "AZ",
-      "BY",
-      "CX",
-      "DV"
+      "See",
+      "Smell",
+      "Taste",
+      "Think"
     ],
     "answer": 3,
-    "explanation": "Each group has letters whose positions add to 27 (A+Z=1+26, B+Y=2+25, C+X=3+24). D+V = 4+22 = 26, so DV breaks it (the pair should be DW).",
+    "explanation": "See, smell and taste are things done with the sense organs (eyes, nose, tongue). Thinking is a mental activity and uses no sense organ.",
     "high_yield": true,
     "tags": [
-      "letter-groups",
-      "opposite-letter"
+      "odd-word",
+      "verbs"
     ],
-    "source_pattern": "opposite letter pair odd one out"
+    "source_pattern": "choose the word different from the rest (kind of action)"
+  },
+  {
+    "id": "A-r_classify-017",
+    "section": "A",
+    "topic": "r_classify",
+    "difficulty": "medium",
+    "question": "Three of the following four are alike in a certain way. Which one does not belong to the group?",
+    "options": [
+      "Violin",
+      "Guitar",
+      "Sitar",
+      "Flute"
+    ],
+    "answer": 3,
+    "explanation": "Violin, guitar and sitar are string instruments. The flute is a wind instrument, so it is the odd one.",
+    "high_yield": false,
+    "tags": [
+      "odd-word",
+      "category"
+    ],
+    "source_pattern": "odd word out (category)"
+  },
+  {
+    "id": "A-r_classify-018",
+    "section": "A",
+    "topic": "r_classify",
+    "difficulty": "medium",
+    "question": "Pick the odd one out: Cardiology, Geology, Neurology, Dermatology",
+    "options": [
+      "Cardiology",
+      "Geology",
+      "Neurology",
+      "Dermatology"
+    ],
+    "answer": 1,
+    "explanation": "Cardiology (heart), neurology (nerves) and dermatology (skin) are branches of medicine. Geology is the study of the earth and its rocks, so it is the odd one. The common ending -logy does not make the four alike.",
+    "high_yield": false,
+    "tags": [
+      "category",
+      "ology-words"
+    ],
+    "source_pattern": "odd word out among -ology words"
   }
 ]

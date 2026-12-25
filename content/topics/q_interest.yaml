@@ -1,0 +1,159 @@
+id: q_interest
+title: Simple & Compound Interest
+section: A
+group: Quantitative Aptitude
+summary: 'Interest is asked in every reported C-CAT paper, often as the first quant question. The stock patterns are: a sum doubling or tripling at simple interest, the sum from two amounts, CI for 2 or 3 years, the CI-SI difference for 2 years, and the sum from amounts in consecutive years at compound interest.'
+est_minutes: 38
+concepts:
+- heading: How C-CAT asks this chapter
+  body_md: |
+    One interest question in every real paper, sometimes two (one SI, one CI). Numbers are clean and the method is one formula.
+
+    Reported patterns (from real 2017 and 2019 papers, recent recalls and a C-DAC Mumbai faculty session):
+    - A sum at compound interest has given amounts after 2 years and after 3 years; find the sum.
+    - A sum doubles in n years at simple interest; when will it become 4 times.
+    - The difference between CI and SI for 2 years at 10% is given; find the sum.
+    - Direct SI (find the rate or the interest); CI for 2 years at 5% or 10%; new amount when the rate is raised.
+    - A loan taken for as many years as the rate of interest, with the interest paid given.
+- heading: Simple interest
+  body_md: |
+    Interest is charged on the original principal only, so it is the **same every year**.
+
+    - **SI = P × R × T / 100**, Amount A = P + SI.
+    - P = 100 × SI / (R × T), R = 100 × SI / (P × T), T = 100 × SI / (P × R).
+    - T is in years: 9 months = 9/12 year, 73 days = 73/365 = 1/5 year.
+    - Different rates for different periods: add the separate interests. Rs 1000 at 5% for 2 years and 6% for 3 years: 100 + 180 = Rs 280.
+    - If the rate rises by x%, the interest rises by x% of P for each year.
+    - **Time equal to rate:** P × R × R / 100 = SI, so R² = 100 × SI / P.
+    - **Interest is a fraction of the sum:** SI = (a/b) P gives R × T = 100 a / b.
+    - **Sum split between two rates:** write one equation, x at R1 and (total - x) at R2.
+- heading: Doubling, tripling and two-amount questions (simple interest)
+  body_md: |
+    **Sum becomes n times in T years at SI.** The interest is (n - 1) P, so **R × T = 100 (n - 1)**.
+    - Doubles in T years: R = 100/T. Doubles in 8 years gives 12.5%.
+    - Triples in 20 years: R = 200/20 = 10%.
+    - The time needed is proportional to (n - 1). Doubles in 7 years (interest P), so 4 times needs interest 3P: 3 × 7 = **21 years**, not 14 and not 28.
+
+    | Becomes | Interest needed | Time if it doubles in T years |
+    |---|---|---|
+    | 2 times | P | T |
+    | 3 times | 2P | 2T |
+    | 4 times | 3P | 3T |
+    | 5 times | 4P | 4T |
+
+    **Two amounts at SI.** The difference of the amounts is the interest for the gap in years. Amount Rs 1200 in 2 years and Rs 1350 in 5 years: 150 for 3 years, so 50 a year; sum = 1200 - 2 × 50 = Rs 1100; rate = 50/1100.
+- heading: Compound interest
+  body_md: |
+    Each year's interest is added to the principal, so interest is earned on interest.
+
+    - **A = P (1 + R/100)^n**, CI = A - P.
+    - For 2 or 3 years multiply step by step: 5% twice is × 1.1025; 10% twice is × 1.21; 10% three times is × 1.331; 20% twice is × 1.44; 4% twice is × 1.0816.
+    - **Half-yearly compounding:** rate R/2 per period, 2n periods. Rs 4000 at 10% p.a. half-yearly for 1 year: 4000 × 1.05² = Rs 4410.
+    - Different rates in different years: A = P (1 + R1/100)(1 + R2/100).
+    - For 1 year (compounded yearly) CI = SI. After that CI is always greater.
+
+    **Amounts in consecutive years.** The later amount divided by the earlier one is (1 + R/100).
+    Rs 4500 in 2 years and Rs 5400 in 3 years: interest in year 3 = 900 on 4500, so R = 20% = 1/5. Sum = 4500 × (5/6)² = Rs 3125.
+
+    **Doubling at CI.** If a sum doubles in T years, it becomes 4 times in 2T, 8 times in 3T, 16 times in 4T (powers of 2). Compare with SI, where 4 times takes 3T.
+- heading: Difference between CI and SI
+  body_md: |
+    For **2 years**: **CI - SI = P (R/100)²**. This is the interest on the first year's interest.
+    - Sum = difference × (100/R)². At 10% the sum is 100 times the difference (difference 85 gives Rs 8500). At 5% it is 400 times; at 4% it is 625 times; at 20% it is 25 times.
+    - Also CI - SI = (SI for one year) × R/100. So if SI for 2 years at 10% is Rs 800, CI = 800 + 10% of 400 = Rs 840.
+
+    For **3 years**: CI - SI = P (R/100)² (3 + R/100). This is rarely asked.
+
+    Half-yearly version for 1 year: difference between yearly and half-yearly interest = P (R/200)². On Rs 10000 at 10% it is Rs 25.
+formulas:
+- name: Simple interest
+  formula: SI = P × R × T / 100; A = P + SI
+  note: T in years; months/12, days/365.
+- name: Rate, time, principal
+  formula: R = 100 SI/(P T); T = 100 SI/(P R); P = 100 SI/(R T)
+  note: All from the same formula.
+- name: Sum becomes n times at SI
+  formula: R × T = 100 (n - 1)
+  note: 'Doubles: R = 100/T. Time for n times = (n - 1) × doubling time.'
+- name: Two amounts at SI
+  formula: yearly interest = (A2 - A1)/(T2 - T1); P = A1 - T1 × yearly interest
+  note: Rate = yearly interest / P × 100.
+- name: Time equal to rate
+  formula: R² = 100 × SI / P
+  note: 'Rs 500, interest 245: R² = 49, R = 7.'
+- name: Compound amount
+  formula: A = P (1 + R/100)^n; CI = A - P
+  note: 'Half-yearly: R/2 and 2n. Quarterly: R/4 and 4n.'
+- name: CI - SI for 2 years
+  formula: P (R/100)²
+  note: Sum = difference × (100/R)².
+- name: CI - SI for 3 years
+  formula: P (R/100)² (3 + R/100)
+  note: Rare.
+- name: Consecutive amounts at CI
+  formula: R = (A(n+1) - A(n)) / A(n) × 100; P = A(n) / (1 + R/100)^n
+  note: The ratio of the amounts is the yearly multiplier.
+- name: Doubling at CI
+  formula: 2^k times in k × T years
+  note: 4 times in 2T, 8 times in 3T.
+shortcuts:
+- 'Work with interest per year: 8% of 4500 is 360 a year, so 3 years give 1080.'
+- 'SI doubling: rate = 100 / years. Tripling: rate = 200 / years.'
+- 'CI for 2 years at R%: effective rate = 2R + R²/100 (5% gives 10.25%, 10% gives 21%, 20% gives 44%).'
+- CI for 3 years at 10% is 33.1% of the sum; at 5% it is 15.7625%.
+- CI - SI for 2 years at 10% is 1% of the sum; at 5% it is 0.25%; at 20% it is 4%.
+- 'Consecutive CI amounts: turn the rate into a fraction (20% = 1/5, so divide the amount by 6/5 for each year).'
+worked_examples:
+- problem: A sum of money at simple interest doubles itself in 10 years. In how many years will it become 5 times itself?
+  solution_md: |
+    Doubling needs interest P in 10 years. Five times needs interest 4P.
+    Time = 4 × 10 = **40 years** (rate is 10%).
+- problem: A sum amounts to Rs 2600 in 3 years and to Rs 3000 in 5 years at simple interest. Find the sum and the rate.
+  solution_md: |
+    Interest for 2 years = 3000 - 2600 = 400, so Rs 200 a year.
+    Sum = 2600 - 3 × 200 = **Rs 2000**. Rate = 200/2000 × 100 = **10%**.
+- problem: Find the compound interest on Rs 5000 at 4% per annum for 2 years.
+  solution_md: |
+    5000 × 1.04 = 5200. 5200 × 1.04 = 5408.
+    CI = 5408 - 5000 = **Rs 408** (SI would be Rs 400; the extra 8 is 4% of the first year's 200).
+- problem: The difference between CI and SI on a sum for 2 years at 5% per annum is Rs 15. Find the sum.
+  solution_md: |
+    P (5/100)² = 15, so P = 15 × 400 = **Rs 6000**.
+- problem: A sum at compound interest amounts to Rs 3600 in 2 years and Rs 4320 in 3 years. Find the sum.
+  solution_md: |
+    Interest in the third year = 720 on 3600, so R = 20%.
+    Sum = 3600 / (1.2 × 1.2) = 3600 / 1.44 = **Rs 2500**.
+- problem: Find the amount on Rs 2000 for 1 year at 20% per annum compounded half-yearly.
+  solution_md: |
+    Rate 10% per half-year, 2 periods. 2000 × 1.1 × 1.1 = **Rs 2420** (yearly compounding gives Rs 2400).
+traps:
+- Giving the amount when the interest is asked, or the interest when the amount is asked.
+- '''Doubles in 7 years at SI, 4 times in?'': 14 is the compound-interest answer and 28 is 4 × 7. The SI answer is 21.'
+- '''Triples in 20 years'': the interest is 2P, not 3P, so R = 10%, not 15%.'
+- Using months or days as years in SI.
+- Using the CI - SI formula P (R/100)² for 3 years; it holds only for 2 years.
+- Treating consecutive CI amounts as SI and subtracting the same interest for each earlier year.
+- Half-yearly compounding with the full yearly rate (10% twice) instead of half the rate twice.
+- Marking 'Data inadequate' on CI - SI or two-amount questions; the data is sufficient.
+high_yield:
+- 'Sum doubles or triples in T years at SI: find the rate, or the time to become n times.'
+- Sum (or rate) from the amounts after two different periods at SI.
+- CI or amount for 2 or 3 years at 5%, 10% or 20%.
+- 'CI - SI for 2 years: find the difference, the sum or the rate.'
+- Sum or rate from amounts in two consecutive years at CI.
+- 'Direct SI: find interest, rate, time or principal.'
+- Loan for as many years as the rate of interest.
+quiz_ids:
+- A-q_interest-001
+- A-q_interest-002
+- A-q_interest-005
+- A-q_interest-006
+- A-q_interest-008
+- A-q_interest-009
+- A-q_interest-010
+- A-q_interest-016
+- A-q_interest-017
+- A-q_interest-019
+- A-q_interest-020
+- A-q_interest-022
+- A-q_interest-025

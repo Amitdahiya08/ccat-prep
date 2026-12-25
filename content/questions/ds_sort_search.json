@@ -1,248 +1,45 @@
 [
   {
-    "id": "B-ds_sort_search-001",
-    "section": "B",
-    "topic": "ds_sort_search",
-    "difficulty": "easy",
-    "question": "Bubble sort (adjacent compare-and-swap from the left, ascending) is applied to 5 1 4 2 8. What is the array after the first pass?",
-    "options": [
-      "1 4 2 5 8",
-      "1 2 4 5 8",
-      "1 4 5 2 8",
-      "5 4 2 1 8"
-    ],
-    "answer": 0,
-    "explanation": "Compare pairs: (5,1) swap, (5,4) swap, (5,2) swap, (5,8) no swap. Result 1 4 2 5 8: the largest value bubbles to the end.",
-    "high_yield": true,
-    "tags": [
-      "bubble-sort",
-      "pass"
-    ],
-    "source_pattern": "bubble sort array after k passes"
-  },
-  {
-    "id": "B-ds_sort_search-002",
-    "section": "B",
-    "topic": "ds_sort_search",
-    "difficulty": "medium",
-    "question": "Bubble sort (ascending) on 64 34 25 12 22 11 90. What does the array look like after two passes?",
-    "options": [
-      "34 25 12 22 11 64 90",
-      "12 22 11 25 34 64 90",
-      "25 12 22 11 34 64 90",
-      "11 12 22 25 34 64 90"
-    ],
-    "answer": 2,
-    "explanation": "Pass 1: 34 25 12 22 11 64 90. Pass 2: 25 12 22 11 34 64 90. After k passes the k largest are fixed at the right end (here 64, 90).",
-    "high_yield": true,
-    "tags": [
-      "bubble-sort",
-      "pass"
-    ]
-  },
-  {
-    "id": "B-ds_sort_search-003",
-    "section": "B",
-    "topic": "ds_sort_search",
-    "difficulty": "medium",
-    "question": "How many swaps does bubble sort make in total to sort 3 1 4 2 5 ascending?",
-    "options": [
-      "4",
-      "3",
-      "2",
-      "6"
-    ],
-    "answer": 1,
-    "explanation": "Each swap fixes exactly one inversion. Inversions: (3,1), (3,2), (4,2) = 3. The count of swaps equals the number of inversions regardless of passes.",
-    "high_yield": true,
-    "tags": [
-      "bubble-sort",
-      "inversions"
-    ],
-    "source_pattern": "number of swaps = inversions"
-  },
-  {
-    "id": "B-ds_sort_search-004",
-    "section": "B",
-    "topic": "ds_sort_search",
-    "difficulty": "easy",
-    "question": "In a descending-ordered array of 4 elements sorted ascending by bubble sort, how many swaps occur?",
-    "options": [
-      "3",
-      "4",
-      "10",
-      "6"
-    ],
-    "answer": 3,
-    "explanation": "Fully reversed input has every pair inverted: n(n-1)/2 = 6 swaps, also the worst case.",
-    "high_yield": false,
-    "tags": [
-      "bubble-sort"
-    ]
-  },
-  {
-    "id": "B-ds_sort_search-005",
-    "section": "B",
-    "topic": "ds_sort_search",
-    "difficulty": "medium",
-    "question": "A standard (non-optimised) bubble sort with two nested loops sorts an array of 6 elements. How many comparisons does it make in total?",
-    "options": [
-      "30",
-      "15",
-      "36",
-      "21"
-    ],
-    "answer": 1,
-    "explanation": "Passes compare 5, 4, 3, 2, 1 adjacent pairs = 15 = n(n-1)/2, independent of the data. The optimised version with a swapped-flag needs only n-1 = 5 comparisons on already sorted input.",
-    "high_yield": true,
-    "tags": [
-      "bubble-sort",
-      "comparisons"
-    ],
-    "source_pattern": "comparison counts"
-  },
-  {
-    "id": "B-ds_sort_search-006",
-    "section": "B",
-    "topic": "ds_sort_search",
-    "difficulty": "easy",
-    "question": "Selection sort (select minimum, swap into position) on 29 10 14 37 13. What is the array after two passes?",
-    "options": [
-      "10 13 14 37 29",
-      "10 29 14 37 13",
-      "10 13 29 37 14",
-      "10 14 29 37 13"
-    ],
-    "answer": 0,
-    "explanation": "Pass 1: minimum 10 swaps with 29 -> 10 29 14 37 13. Pass 2: minimum of the rest is 13, swap with 29 (index 1) -> 10 13 14 37 29.",
-    "high_yield": true,
-    "tags": [
-      "selection-sort",
-      "pass"
-    ],
-    "source_pattern": "selection sort array after k passes"
-  },
-  {
     "id": "B-ds_sort_search-007",
     "section": "B",
     "topic": "ds_sort_search",
-    "difficulty": "easy",
-    "question": "The maximum number of swaps made by selection sort on n = 10 elements is",
+    "difficulty": "hard",
+    "question": "What is the maximum number of swaps made by selection sort on an array of 10 elements?",
     "options": [
-      "45",
       "10",
+      "45",
       "100",
       "9"
     ],
     "answer": 3,
-    "explanation": "One swap per pass for n-1 = 9 passes at most. Comparisons however are always 45. This low swap count is selection sort's selling point.",
-    "high_yield": false,
+    "explanation": "Selection sort makes at most one swap per pass and needs n - 1 passes, so at most 9 swaps. 45 is the number of comparisons, n(n-1)/2.",
+    "high_yield": true,
     "tags": [
       "selection-sort",
       "swaps"
-    ]
-  },
-  {
-    "id": "B-ds_sort_search-008",
-    "section": "B",
-    "topic": "ds_sort_search",
-    "difficulty": "medium",
-    "question": "How many comparisons does selection sort make on 8 elements?",
-    "options": [
-      "8",
-      "7",
-      "28",
-      "36"
     ],
-    "answer": 2,
-    "explanation": "It always scans the unsorted part fully: 7+6+5+4+3+2+1 = 28 comparisons, whatever the input order. 36 would be n(n+1)/2.",
-    "high_yield": false,
-    "tags": [
-      "selection-sort",
-      "comparisons"
-    ]
-  },
-  {
-    "id": "B-ds_sort_search-009",
-    "section": "B",
-    "topic": "ds_sort_search",
-    "difficulty": "medium",
-    "question": "Insertion sort (ascending) on 9 5 1 4 3. What is the array after inserting the elements at indices 1, 2 and 3?",
-    "options": [
-      "1 4 5 9 3",
-      "1 5 9 4 3",
-      "1 3 4 5 9",
-      "5 1 4 9 3"
-    ],
-    "answer": 0,
-    "explanation": "Index 1: 5 -> 5 9 1 4 3. Index 2: 1 -> 1 5 9 4 3. Index 3: 4 -> 1 4 5 9 3. The last element 3 is untouched so far.",
-    "high_yield": true,
-    "tags": [
-      "insertion-sort",
-      "pass"
-    ],
-    "source_pattern": "insertion sort state"
-  },
-  {
-    "id": "B-ds_sort_search-010",
-    "section": "B",
-    "topic": "ds_sort_search",
-    "difficulty": "medium",
-    "question": "How many element shifts (moves to the right) does insertion sort perform on 8 3 5 1?",
-    "options": [
-      "4",
-      "5",
-      "7",
-      "3"
-    ],
-    "answer": 1,
-    "explanation": "Shifts equal the number of inversions: (8,3), (8,5), (8,1), (3,1), (5,1) = 5.",
-    "high_yield": false,
-    "tags": [
-      "insertion-sort",
-      "inversions"
-    ]
+    "source_pattern": "swaps in selection sort"
   },
   {
     "id": "B-ds_sort_search-011",
     "section": "B",
     "topic": "ds_sort_search",
     "difficulty": "easy",
-    "question": "Which sorting algorithm has O(n) time on an already sorted array and is therefore preferred for nearly sorted data?",
+    "question": "Which sorting algorithm is the best choice when the array is already almost sorted?",
     "options": [
       "Selection sort",
       "Heap sort",
-      "Insertion sort",
-      "Plain quick sort with first-element pivot"
+      "Merge sort",
+      "Insertion sort"
     ],
-    "answer": 2,
-    "explanation": "Insertion sort only compares each element with its left neighbour when nothing needs to move: n-1 comparisons. Selection sort is Theta(n^2) always; first-pivot quicksort degrades to O(n^2) on sorted input.",
+    "answer": 3,
+    "explanation": "When few elements are out of place, insertion sort does almost no shifting and runs in close to O(n) time. Selection, heap and merge sort do the same amount of work whatever the input order.",
     "high_yield": true,
     "tags": [
       "insertion-sort",
-      "best-case"
+      "best-choice"
     ],
-    "source_pattern": "best case of insertion sort"
-  },
-  {
-    "id": "B-ds_sort_search-012",
-    "section": "B",
-    "topic": "ds_sort_search",
-    "difficulty": "medium",
-    "question": "The sorted lists 1 4 7 9 and 2 3 8 10 are merged. How many element comparisons does the merge step make?",
-    "options": [
-      "4",
-      "8",
-      "5",
-      "7"
-    ],
-    "answer": 3,
-    "explanation": "Compare until one list is exhausted: 1<2, 4>2, 4>3, 4<8, 7<8, 9>8, 9<10 -> 7 comparisons; then the remaining 10 is copied without comparison. Worst case is m+n-1 = 7.",
-    "high_yield": false,
-    "tags": [
-      "merge-sort",
-      "comparisons"
-    ]
+    "source_pattern": "insertion sort for nearly sorted data"
   },
   {
     "id": "B-ds_sort_search-013",
@@ -252,74 +49,34 @@
     "question": "Which statement about merge sort is TRUE?",
     "options": [
       "Its worst-case time is O(n^2) on reverse-sorted input",
-      "Its worst-case time is O(n log n) and it needs O(n) extra space for arrays",
-      "It sorts in place using O(1) extra space",
-      "It is not stable"
+      "It is a greedy algorithm",
+      "Its worst-case time is O(n log n) and it needs extra space to merge",
+      "Its time complexity is O(log n)"
     ],
-    "answer": 1,
-    "explanation": "Splitting gives log n levels, each merging n elements in total. Merging two array halves needs a temporary buffer. Taking the left element on ties makes it stable.",
+    "answer": 2,
+    "explanation": "Merge sort always halves the list (log n levels) and does O(n) merging per level, so it is O(n log n) in every case, and merging two halves of an array needs a temporary array. It is divide and conquer, not greedy.",
     "high_yield": true,
     "tags": [
-      "merge-sort"
+      "merge-sort",
+      "true-statement"
     ],
-    "source_pattern": "merge sort properties"
-  },
-  {
-    "id": "B-ds_sort_search-014",
-    "section": "B",
-    "topic": "ds_sort_search",
-    "difficulty": "hard",
-    "question": "Quick sort with the LAST element as pivot (Lomuto partition: i tracks the end of the 'smaller' region) is run on 10 80 30 90 40 50 70. What is the array after the first partition, and where does the pivot land?",
-    "options": [
-      "10 30 40 50 70 90 80; pivot at index 4",
-      "10 30 40 50 70 80 90; pivot at index 4",
-      "10 30 40 50 70 90 80; pivot at index 5",
-      "10 80 30 90 40 70 50; pivot at index 6"
-    ],
-    "answer": 0,
-    "explanation": "Pivot 70. Elements <= 70 are moved left in order (10, 30, 40, 50), then the pivot swaps into index 4. Result 10 30 40 50 70 90 80.",
-    "high_yield": true,
-    "tags": [
-      "quick-sort",
-      "partition"
-    ],
-    "source_pattern": "quick sort partition result"
-  },
-  {
-    "id": "B-ds_sort_search-015",
-    "section": "B",
-    "topic": "ds_sort_search",
-    "difficulty": "hard",
-    "question": "Quick sort partitions 5 3 8 4 2 7 1 10 using the FIRST element (5) as pivot with the classic two-pointer scheme (i moves right while a[i] <= pivot, j moves left while a[j] > pivot, swap, repeat, finally swap pivot with a[j]). What is the array after the first partition?",
-    "options": [
-      "1 2 3 4 5 7 8 10",
-      "3 5 8 4 2 7 1 10",
-      "1 3 2 4 5 7 8 10",
-      "2 3 1 4 5 7 8 10"
-    ],
-    "answer": 3,
-    "explanation": "i stops at 8 and j at 1 -> swap (5 3 1 4 2 7 8 10). Next i stops at 7 and j at 2; they have crossed, so the pivot swaps with a[j]: 2 3 1 4 5 7 8 10. Pivot 5 sits at index 4; left side <= 5, right side > 5.",
-    "high_yield": false,
-    "tags": [
-      "quick-sort",
-      "partition"
-    ]
+    "source_pattern": "true statement about merge sort"
   },
   {
     "id": "B-ds_sort_search-016",
     "section": "B",
     "topic": "ds_sort_search",
     "difficulty": "medium",
-    "question": "Quick sort that always picks the first element as pivot has worst-case time complexity O(n^2) when the input is",
+    "question": "Quick sort that always picks the first element as the pivot shows its worst-case behaviour when the input is",
     "options": [
-      "random",
-      "all elements in a bit-reversed order",
-      "already sorted (or reverse sorted)",
-      "of size less than 10"
+      "in random order",
+      "made of all distinct values",
+      "already sorted",
+      "of even length"
     ],
     "answer": 2,
-    "explanation": "A sorted input makes every partition split n-1 vs 0, giving T(n) = T(n-1) + n = O(n^2). Median-of-three or random pivots avoid the common cases.",
-    "high_yield": true,
+    "explanation": "On sorted input the first element is the smallest every time, so each partition splits n - 1 against 0 and the running time becomes O(n^2). Random order gives the average O(n log n).",
+    "high_yield": false,
     "tags": [
       "quick-sort",
       "worst-case"
@@ -331,7 +88,7 @@
     "section": "B",
     "topic": "ds_sort_search",
     "difficulty": "medium",
-    "question": "Which of the following sorting algorithms are stable in their standard implementations?",
+    "question": "Which of the following groups contains only stable sorting algorithms?",
     "options": [
       "Quick sort, heap sort, selection sort",
       "Merge sort, insertion sort, bubble sort",
@@ -339,322 +96,535 @@
       "Insertion sort, quick sort, selection sort"
     ],
     "answer": 1,
-    "explanation": "Stable sorts keep equal keys in input order. Selection sort (long-distance swaps), quick sort (partition swaps) and heap sort are not stable.",
+    "explanation": "A stable sort keeps equal keys in their original order. Merge, insertion and bubble sort are stable; quick sort, heap sort and selection sort are not, because they swap elements over long distances.",
     "high_yield": true,
     "tags": [
       "stability"
     ],
-    "source_pattern": "stable sorting algorithms"
-  },
-  {
-    "id": "B-ds_sort_search-018",
-    "section": "B",
-    "topic": "ds_sort_search",
-    "difficulty": "medium",
-    "question": "Average-case time complexity of quick sort and its extra space (average recursion stack) are respectively",
-    "options": [
-      "O(n log n) and O(log n)",
-      "O(n^2) and O(1)",
-      "O(n log n) and O(n)",
-      "O(n) and O(log n)"
-    ],
-    "answer": 0,
-    "explanation": "Balanced-ish splits give log n levels of O(n) work; the recursion stack holds O(log n) frames on average (O(n) worst case).",
-    "high_yield": false,
-    "tags": [
-      "quick-sort",
-      "complexity"
-    ]
-  },
-  {
-    "id": "B-ds_sort_search-019",
-    "section": "B",
-    "topic": "ds_sort_search",
-    "difficulty": "medium",
-    "question": "Binary search (mid = floor((low+high)/2), 0-based) looks for 52 in 3 8 12 17 21 25 30 34 39 43 48 52 57. Which indices are probed, in order?",
-    "options": [
-      "6, 9, 10",
-      "6, 9, 12",
-      "6, 8, 11",
-      "6, 9, 11"
-    ],
-    "answer": 3,
-    "explanation": "low=0, high=12: mid 6 (30 < 52) -> low=7; mid 9 (43 < 52) -> low=10; mid 11 (52 = key). Probes 6, 9, 11.",
-    "high_yield": true,
-    "tags": [
-      "binary-search",
-      "trace"
-    ],
-    "source_pattern": "binary search probe sequence"
-  },
-  {
-    "id": "B-ds_sort_search-020",
-    "section": "B",
-    "topic": "ds_sort_search",
-    "difficulty": "medium",
-    "question": "What is the maximum number of comparisons binary search needs to find a key (or report it absent) in a sorted array of 1000 elements?",
-    "options": [
-      "9",
-      "11",
-      "10",
-      "500"
-    ],
-    "answer": 2,
-    "explanation": "Each probe halves the range: 1000 -> 500 -> ... -> 1 takes floor(log2 1000) + 1 = 10 probes. 500 is linear search's average.",
-    "high_yield": true,
-    "tags": [
-      "binary-search",
-      "complexity"
-    ],
-    "source_pattern": "binary search worst-case comparisons"
+    "source_pattern": "stable sorting"
   },
   {
     "id": "B-ds_sort_search-021",
     "section": "B",
     "topic": "ds_sort_search",
     "difficulty": "easy",
-    "question": "Binary search can be applied directly only if the data are",
+    "question": "Binary search can be applied to an array only if the array is",
     "options": [
-      "stored in a linked list",
-      "all distinct integers",
-      "stored in a hash table",
-      "sorted and accessible by index"
-    ],
-    "answer": 3,
-    "explanation": "Jumping to the middle needs random access, and discarding half needs order. On a linked list reaching the middle costs O(n).",
-    "high_yield": false,
-    "tags": [
-      "binary-search"
-    ]
-  },
-  {
-    "id": "B-ds_sort_search-022",
-    "section": "B",
-    "topic": "ds_sort_search",
-    "difficulty": "easy",
-    "question": "On average, a successful linear search among 99 distinct elements (key equally likely to be anywhere) makes about how many comparisons?",
-    "options": [
-      "99",
-      "49",
-      "50",
-      "25"
-    ],
-    "answer": 2,
-    "explanation": "Average = (n + 1)/2 = (99 + 1)/2 = 50. Worst case is 99, best case 1.",
-    "high_yield": false,
-    "tags": [
-      "linear-search",
-      "average"
-    ]
-  },
-  {
-    "id": "B-ds_sort_search-023",
-    "section": "B",
-    "topic": "ds_sort_search",
-    "difficulty": "hard",
-    "question": "Shell sort on 23 12 1 8 34 54 2 3 performs one gapped insertion-sort pass with gap 3 (compare elements 3 apart). What is the array after this pass?",
-    "options": [
-      "1 2 3 8 12 23 34 54",
-      "2 3 1 8 12 54 23 34",
-      "1 12 23 3 8 34 2 54",
-      "8 12 1 23 34 54 3 2"
+      "of even size",
+      "sorted",
+      "free of duplicate values",
+      "stored in a linked list"
     ],
     "answer": 1,
-    "explanation": "Gap-3 subsequences: indices 0,3,6 (23, 8, 2 -> 2, 8, 23), 1,4,7 (12, 34, 3 -> 3, 12, 34), 2,5 (1, 54). Interleaved result 2 3 1 8 12 54 23 34.",
-    "high_yield": false,
-    "tags": [
-      "shell-sort"
-    ]
-  },
-  {
-    "id": "B-ds_sort_search-024",
-    "section": "B",
-    "topic": "ds_sort_search",
-    "difficulty": "medium",
-    "question": "LSD radix sort (stable) is applied to 170 45 75 90 802 24 2 66. What is the order after the first pass on the units digit?",
-    "options": [
-      "170 90 802 2 24 45 75 66",
-      "802 2 24 45 66 170 75 90",
-      "2 24 45 66 75 90 170 802",
-      "170 90 2 802 24 45 75 66"
-    ],
-    "answer": 0,
-    "explanation": "Group by units digit, keeping input order within a digit: 0 -> 170, 90; 2 -> 802, 2; 4 -> 24; 5 -> 45, 75; 6 -> 66. Result 170 90 802 2 24 45 75 66.",
+    "explanation": "Binary search throws away half of the remaining elements after each comparison, which is valid only when the elements are in sorted order. Size and duplicates do not matter.",
     "high_yield": true,
     "tags": [
-      "radix-sort"
+      "binary-search",
+      "precondition"
     ],
-    "source_pattern": "radix sort pass"
-  },
-  {
-    "id": "B-ds_sort_search-025",
-    "section": "B",
-    "topic": "ds_sort_search",
-    "difficulty": "medium",
-    "question": "Counting sort on n integers in the range 0..k runs in",
-    "options": [
-      "O(n log n) time",
-      "O(n * k) time",
-      "O(n + k) time",
-      "O(k^2) time"
-    ],
-    "answer": 2,
-    "explanation": "One pass to count, one pass over the k counters, one pass to place elements. It is not comparison based, so the n log n lower bound does not apply.",
-    "high_yield": false,
-    "tags": [
-      "counting-sort"
-    ]
-  },
-  {
-    "id": "B-ds_sort_search-026",
-    "section": "B",
-    "topic": "ds_sort_search",
-    "difficulty": "hard",
-    "question": "Heap sort (max-heap) on 4 10 3 5 1: after building the heap, the root is swapped with the last element and the heap size reduced by one and restored. What is the array after this first extraction step?",
-    "options": [
-      "5 4 3 1 10",
-      "10 5 3 4 1",
-      "1 5 3 4 10",
-      "5 1 3 4 10"
-    ],
-    "answer": 0,
-    "explanation": "Built heap 10 5 3 4 1. Swap 10 with the last element -> 1 5 3 4 10; sift 1 down (swap with 5, then 4) -> 5 4 3 1 10. 10 is now fixed in its final place.",
-    "high_yield": false,
-    "tags": [
-      "heap-sort"
-    ]
-  },
-  {
-    "id": "B-ds_sort_search-027",
-    "section": "B",
-    "topic": "ds_sort_search",
-    "difficulty": "hard",
-    "question": "Any comparison-based algorithm that sorts 5 distinct elements must, in the worst case, make at least how many comparisons?",
-    "options": [
-      "5",
-      "7",
-      "10",
-      "120"
-    ],
-    "answer": 1,
-    "explanation": "A decision tree needs at least 5! = 120 leaves, so height >= ceil(log2 120) = 7.",
-    "high_yield": false,
-    "tags": [
-      "lower-bound"
-    ]
-  },
-  {
-    "id": "B-ds_sort_search-028",
-    "section": "B",
-    "topic": "ds_sort_search",
-    "difficulty": "medium",
-    "question": "For which input distribution is interpolation search expected to take O(log log n) probes?",
-    "options": [
-      "Any sorted keys",
-      "Keys with exponentially growing gaps",
-      "Unsorted keys",
-      "Uniformly distributed sorted keys"
-    ],
-    "answer": 3,
-    "explanation": "It guesses the position proportionally to the key's value, which works well when values are spread evenly. For skewed data it degrades to O(n).",
-    "high_yield": false,
-    "tags": [
-      "interpolation-search"
-    ]
-  },
-  {
-    "id": "B-ds_sort_search-029",
-    "section": "B",
-    "topic": "ds_sort_search",
-    "difficulty": "easy",
-    "question": "Merge sort is used to sort 8 elements. How many individual merge operations (merging two sub-arrays) are performed in total?",
-    "options": [
-      "3",
-      "8",
-      "12",
-      "7"
-    ],
-    "answer": 3,
-    "explanation": "A binary merge tree over 8 leaves has 4 + 2 + 1 = 7 internal merges (n - 1 in general).",
-    "high_yield": false,
-    "tags": [
-      "merge-sort"
-    ]
+    "source_pattern": "binary search needs sorted input"
   },
   {
     "id": "B-ds_sort_search-030",
     "section": "B",
     "topic": "ds_sort_search",
-    "difficulty": "easy",
-    "question": "Which algorithm is generally preferred when the cost of writing (swapping) data is very high and only a few writes are acceptable?",
+    "difficulty": "medium",
+    "question": "Which sorting algorithm makes the fewest swaps, and so suits data where each swap is very costly?",
     "options": [
       "Bubble sort",
-      "Selection sort",
       "Insertion sort",
-      "Merge sort"
-    ],
-    "answer": 1,
-    "explanation": "Selection sort does at most n-1 swaps. Bubble and insertion sort move elements once per inversion; merge sort copies n elements per level.",
-    "high_yield": false,
-    "tags": [
-      "selection-sort"
-    ]
-  },
-  {
-    "id": "B-ds_sort_search-031",
-    "section": "B",
-    "topic": "ds_sort_search",
-    "difficulty": "medium",
-    "question": "What does using `mid = low + (high - low) / 2` instead of `(low + high) / 2` in binary search prevent?",
-    "options": [
-      "An infinite loop on duplicates",
-      "Reading outside the array",
-      "Integer overflow of low + high",
-      "Unstable behaviour"
+      "Selection sort",
+      "Quick sort"
     ],
     "answer": 2,
-    "explanation": "For very large indices low + high can exceed the int range; low + (high-low)/2 always stays within [low, high].",
+    "explanation": "Selection sort swaps at most once per pass: at most n - 1 swaps in all. Bubble sort and insertion sort can move elements O(n^2) times.",
     "high_yield": false,
     "tags": [
-      "binary-search"
-    ]
+      "selection-sort",
+      "swaps"
+    ],
+    "source_pattern": "swaps in selection sort"
   },
   {
     "id": "B-ds_sort_search-032",
     "section": "B",
     "topic": "ds_sort_search",
     "difficulty": "easy",
-    "question": "Which sorting algorithm repeatedly builds a sorted prefix by inserting the next element into its correct place, like arranging playing cards in the hand?",
+    "question": "Which sorting algorithm picks the next element and inserts it into its correct place among the elements already sorted, like arranging playing cards in the hand?",
     "options": [
-      "Insertion sort",
       "Selection sort",
+      "Insertion sort",
       "Bubble sort",
       "Heap sort"
     ],
-    "answer": 0,
-    "explanation": "That is the definition of insertion sort: shift larger sorted elements right and drop the new element into the gap.",
+    "answer": 1,
+    "explanation": "That is the working of insertion sort: larger sorted elements are shifted right and the new element is dropped into the gap. Selection sort instead searches the unsorted part for the minimum.",
     "high_yield": false,
     "tags": [
-      "insertion-sort"
-    ]
+      "insertion-sort",
+      "definition"
+    ],
+    "source_pattern": "identify the sort from its method"
   },
   {
-    "id": "B-ds_sort_search-033",
+    "id": "B-ds_sort_search-034",
+    "section": "B",
+    "topic": "ds_sort_search",
+    "difficulty": "easy",
+    "question": "What is the time complexity of merge sort on an array of n elements?",
+    "options": [
+      "O(n log n)",
+      "O(n)",
+      "O(n^2)",
+      "O(log n)"
+    ],
+    "answer": 0,
+    "explanation": "The array is halved log n times and each level of merging handles all n elements, giving O(n log n) in the best, average and worst case.",
+    "high_yield": true,
+    "tags": [
+      "merge-sort",
+      "complexity"
+    ],
+    "source_pattern": "merge sort complexity"
+  },
+  {
+    "id": "B-ds_sort_search-035",
+    "section": "B",
+    "topic": "ds_sort_search",
+    "difficulty": "easy",
+    "question": "What is the worst-case number of comparisons made by bubble sort on n elements?",
+    "options": [
+      "O(n^2)",
+      "O(n)",
+      "O(n log n)",
+      "O(log n)"
+    ],
+    "answer": 0,
+    "explanation": "Bubble sort compares adjacent pairs in up to n - 1 passes, about n(n-1)/2 comparisons in all, which is O(n^2).",
+    "high_yield": true,
+    "tags": [
+      "bubble-sort",
+      "complexity"
+    ],
+    "source_pattern": "bubble sort worst case"
+  },
+  {
+    "id": "B-ds_sort_search-036",
+    "section": "B",
+    "topic": "ds_sort_search",
+    "difficulty": "easy",
+    "question": "What is the worst-case time complexity of quick sort?",
+    "options": [
+      "O(n^2)",
+      "O(n log n)",
+      "O(n)",
+      "O(log n)"
+    ],
+    "answer": 0,
+    "explanation": "When the pivot is always the smallest or largest element, each partition removes only one element and quick sort takes O(n^2). O(n log n) is its average case, the usual wrong pick.",
+    "high_yield": true,
+    "tags": [
+      "quick-sort",
+      "complexity"
+    ],
+    "source_pattern": "quick sort worst case"
+  },
+  {
+    "id": "B-ds_sort_search-037",
+    "section": "B",
+    "topic": "ds_sort_search",
+    "difficulty": "hard",
+    "question": "Which of the following sorting algorithms has the same time complexity in the best, average and worst cases?",
+    "options": [
+      "Quick sort",
+      "Insertion sort",
+      "Bubble sort with an early-exit flag",
+      "Merge sort"
+    ],
+    "answer": 3,
+    "explanation": "Merge sort is O(n log n) for every input. Quick sort degrades to O(n^2) in the worst case, while insertion sort and flagged bubble sort improve to O(n) on sorted input.",
+    "high_yield": true,
+    "tags": [
+      "merge-sort",
+      "complexity"
+    ],
+    "source_pattern": "same complexity in all cases"
+  },
+  {
+    "id": "B-ds_sort_search-038",
     "section": "B",
     "topic": "ds_sort_search",
     "difficulty": "medium",
-    "question": "Jump search on a sorted array of n elements uses jumps of size sqrt(n) followed by a linear scan inside one block. Its time complexity is",
+    "question": "Which of the following algorithms has a worst-case time complexity of O(n log n)?",
     "options": [
-      "O(log n)",
-      "O(n)",
-      "O(n log n)",
-      "O(sqrt(n))"
+      "Heap sort",
+      "Quick sort",
+      "Bubble sort",
+      "Insertion sort"
     ],
-    "answer": 3,
-    "explanation": "About sqrt(n) jumps plus at most sqrt(n) linear steps. It is slower than binary search but needs only forward movement.",
+    "answer": 0,
+    "explanation": "Heap sort is O(n log n) in all cases. Quick sort is O(n log n) only on average and falls to O(n^2) in the worst case, like bubble and insertion sort.",
     "high_yield": false,
     "tags": [
-      "jump-search"
-    ]
+      "heap-sort",
+      "complexity"
+    ],
+    "source_pattern": "heap sort complexity"
+  },
+  {
+    "id": "B-ds_sort_search-039",
+    "section": "B",
+    "topic": "ds_sort_search",
+    "difficulty": "easy",
+    "question": "What is the average-case time complexity of quick sort?",
+    "options": [
+      "O(n^2)",
+      "O(n log n)",
+      "O(n)",
+      "O(log n)"
+    ],
+    "answer": 1,
+    "explanation": "With reasonably balanced partitions there are about log n levels, each doing O(n) work: O(n log n). O(n^2) is only the worst case.",
+    "high_yield": false,
+    "tags": [
+      "quick-sort",
+      "complexity"
+    ],
+    "source_pattern": "quick sort average case"
+  },
+  {
+    "id": "B-ds_sort_search-040",
+    "section": "B",
+    "topic": "ds_sort_search",
+    "difficulty": "easy",
+    "question": "What is the worst-case time complexity of insertion sort?",
+    "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(1)",
+      "O(n^2)"
+    ],
+    "answer": 3,
+    "explanation": "On reverse-sorted input every new element is shifted past all the sorted ones, 1 + 2 + ... + (n-1) shifts, which is O(n^2). O(n) is its best case, on sorted input.",
+    "high_yield": false,
+    "tags": [
+      "insertion-sort",
+      "complexity"
+    ],
+    "source_pattern": "insertion sort complexity"
+  },
+  {
+    "id": "B-ds_sort_search-041",
+    "section": "B",
+    "topic": "ds_sort_search",
+    "difficulty": "medium",
+    "question": "What is the time complexity of selection sort when the input array is already sorted?",
+    "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(n^2)",
+      "O(1)"
+    ],
+    "answer": 2,
+    "explanation": "Selection sort scans the whole unsorted part for the minimum in every pass whatever the order of the data, so it is O(n^2) even in the best case. O(n) is the best case of insertion sort.",
+    "high_yield": false,
+    "tags": [
+      "selection-sort",
+      "complexity"
+    ],
+    "source_pattern": "selection sort complexity"
+  },
+  {
+    "id": "B-ds_sort_search-042",
+    "section": "B",
+    "topic": "ds_sort_search",
+    "difficulty": "medium",
+    "question": "Which of the following is NOT a divide and conquer algorithm?",
+    "options": [
+      "Merge sort",
+      "Quick sort",
+      "Insertion sort",
+      "Binary search"
+    ],
+    "answer": 2,
+    "explanation": "Merge sort, quick sort and binary search all split the problem into smaller parts and solve those. Insertion sort simply grows a sorted part one element at a time.",
+    "high_yield": true,
+    "tags": [
+      "divide-and-conquer"
+    ],
+    "source_pattern": "not divide and conquer"
+  },
+  {
+    "id": "B-ds_sort_search-043",
+    "section": "B",
+    "topic": "ds_sort_search",
+    "difficulty": "easy",
+    "question": "Merge sort is based on which algorithm design technique?",
+    "options": [
+      "Greedy method",
+      "Dynamic programming",
+      "Backtracking",
+      "Divide and conquer"
+    ],
+    "answer": 3,
+    "explanation": "Merge sort divides the list into two halves, sorts each half recursively and then combines (merges) them: divide and conquer.",
+    "high_yield": false,
+    "tags": [
+      "merge-sort",
+      "divide-and-conquer"
+    ],
+    "source_pattern": "merge sort is divide and conquer"
+  },
+  {
+    "id": "B-ds_sort_search-044",
+    "section": "B",
+    "topic": "ds_sort_search",
+    "difficulty": "hard",
+    "question": "Find the WRONG statement.",
+    "options": [
+      "The worst-case time complexity of quick sort is O(n log n)",
+      "Binary search assumes that the array is sorted",
+      "Insertion sort works well when only a few elements are out of place",
+      "The time complexity of merge sort is O(n log n)"
+    ],
+    "answer": 0,
+    "explanation": "Quick sort is O(n log n) on average but O(n^2) in the worst case. The other three statements are standard facts.",
+    "high_yield": true,
+    "tags": [
+      "wrong-statement",
+      "complexity"
+    ],
+    "source_pattern": "find the wrong statement"
+  },
+  {
+    "id": "B-ds_sort_search-045",
+    "section": "B",
+    "topic": "ds_sort_search",
+    "difficulty": "medium",
+    "question": "Which of the following is NOT a stable sorting algorithm?",
+    "options": [
+      "Merge sort",
+      "Insertion sort",
+      "Quick sort",
+      "Bubble sort"
+    ],
+    "answer": 2,
+    "explanation": "Partitioning in quick sort swaps elements across long distances, so equal keys can change their relative order. Merge, insertion and bubble sort keep equal keys in their original order.",
+    "high_yield": true,
+    "tags": [
+      "stability"
+    ],
+    "source_pattern": "not a stable sort"
+  },
+  {
+    "id": "B-ds_sort_search-046",
+    "section": "B",
+    "topic": "ds_sort_search",
+    "difficulty": "easy",
+    "question": "A sorting algorithm is called stable if",
+    "options": [
+      "elements with equal keys keep their original relative order",
+      "it takes the same time for every input",
+      "it needs no extra memory",
+      "it never makes more than n swaps"
+    ],
+    "answer": 0,
+    "explanation": "Stability is only about equal keys staying in the order in which they appeared in the input. Needing no extra memory is the meaning of in-place, a different property.",
+    "high_yield": false,
+    "tags": [
+      "stability",
+      "definition"
+    ],
+    "source_pattern": "stable sorting"
+  },
+  {
+    "id": "B-ds_sort_search-047",
+    "section": "B",
+    "topic": "ds_sort_search",
+    "difficulty": "easy",
+    "question": "Which sorting algorithm repeatedly compares adjacent elements and swaps them if they are in the wrong order?",
+    "options": [
+      "Selection sort",
+      "Merge sort",
+      "Bubble sort",
+      "Quick sort"
+    ],
+    "answer": 2,
+    "explanation": "Bubble sort works only on neighbouring pairs, so after each pass the largest remaining element has moved to the end. Selection sort compares against the current minimum, not against neighbours.",
+    "high_yield": false,
+    "tags": [
+      "bubble-sort",
+      "definition"
+    ],
+    "source_pattern": "identify the sort from its method"
+  },
+  {
+    "id": "B-ds_sort_search-048",
+    "section": "B",
+    "topic": "ds_sort_search",
+    "difficulty": "easy",
+    "question": "Which sorting algorithm repeatedly finds the smallest element of the unsorted part and places it at the beginning of that part?",
+    "options": [
+      "Insertion sort",
+      "Bubble sort",
+      "Merge sort",
+      "Selection sort"
+    ],
+    "answer": 3,
+    "explanation": "Selecting the minimum and swapping it into position is selection sort. Insertion sort takes the next element as it comes and inserts it into the sorted part.",
+    "high_yield": false,
+    "tags": [
+      "selection-sort",
+      "definition"
+    ],
+    "source_pattern": "identify the sort from its method"
+  },
+  {
+    "id": "B-ds_sort_search-049",
+    "section": "B",
+    "topic": "ds_sort_search",
+    "difficulty": "easy",
+    "question": "Which sorting algorithm works by choosing a pivot and partitioning the array around it?",
+    "options": [
+      "Quick sort",
+      "Merge sort",
+      "Heap sort",
+      "Bubble sort"
+    ],
+    "answer": 0,
+    "explanation": "Quick sort places the pivot in its final position with smaller elements on its left and larger on its right, then sorts the two parts. Merge sort splits at the middle without any pivot.",
+    "high_yield": false,
+    "tags": [
+      "quick-sort",
+      "definition"
+    ],
+    "source_pattern": "identify the sort from its method"
+  },
+  {
+    "id": "B-ds_sort_search-050",
+    "section": "B",
+    "topic": "ds_sort_search",
+    "difficulty": "medium",
+    "question": "At most how many passes does bubble sort need to sort an array of n elements?",
+    "options": [
+      "n",
+      "n - 1",
+      "n + 1",
+      "n / 2"
+    ],
+    "answer": 1,
+    "explanation": "Each pass puts one more element in its final place, and when n - 1 elements are placed the last one is automatically in position, so n - 1 passes are enough.",
+    "high_yield": false,
+    "tags": [
+      "bubble-sort",
+      "passes"
+    ],
+    "source_pattern": "passes in bubble sort"
+  },
+  {
+    "id": "B-ds_sort_search-051",
+    "section": "B",
+    "topic": "ds_sort_search",
+    "difficulty": "easy",
+    "question": "What is the worst-case time complexity of binary search on a sorted array of n elements?",
+    "options": [
+      "O(n)",
+      "O(log n)",
+      "O(n log n)",
+      "O(1)"
+    ],
+    "answer": 1,
+    "explanation": "Each comparison halves the part of the array still to be searched, so at most about log2 n comparisons are needed. O(1) is only the best case, when the key is the middle element.",
+    "high_yield": true,
+    "tags": [
+      "binary-search",
+      "complexity"
+    ],
+    "source_pattern": "binary search complexity"
+  },
+  {
+    "id": "B-ds_sort_search-052",
+    "section": "B",
+    "topic": "ds_sort_search",
+    "difficulty": "easy",
+    "question": "What is the worst-case time complexity of linear search in an array of n elements?",
+    "options": [
+      "O(log n)",
+      "O(n^2)",
+      "O(1)",
+      "O(n)"
+    ],
+    "answer": 3,
+    "explanation": "If the key is the last element or is absent, every one of the n elements is compared once: O(n). It never needs n^2 comparisons.",
+    "high_yield": true,
+    "tags": [
+      "linear-search",
+      "complexity"
+    ],
+    "source_pattern": "linear search complexity"
+  },
+  {
+    "id": "B-ds_sort_search-053",
+    "section": "B",
+    "topic": "ds_sort_search",
+    "difficulty": "hard",
+    "question": "State true or false. 1. Linear search works only on a sorted array. 2. Binary search takes O(log n) time in the worst case.",
+    "options": [
+      "True, True",
+      "False, True",
+      "True, False",
+      "False, False"
+    ],
+    "answer": 1,
+    "explanation": "Linear search checks elements one by one and works on any array, sorted or not, so statement 1 is false. It is binary search that needs sorted data, and its worst case is O(log n).",
+    "high_yield": true,
+    "tags": [
+      "linear-search",
+      "binary-search",
+      "true-false"
+    ],
+    "source_pattern": "two-statement true/false on searching"
+  },
+  {
+    "id": "B-ds_sort_search-054",
+    "section": "B",
+    "topic": "ds_sort_search",
+    "difficulty": "medium",
+    "question": "An unsorted array has 50 elements. In the worst case, how many comparisons does linear search make to find a given key that is present in the array?",
+    "options": [
+      "25",
+      "50",
+      "49",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": "The worst case is when the key is the last element, so all 50 elements are compared. 25 is roughly the average case, and 6 is about log2 50, which belongs to binary search on sorted data.",
+    "high_yield": false,
+    "tags": [
+      "linear-search",
+      "comparisons"
+    ],
+    "source_pattern": "linear search comparisons"
+  },
+  {
+    "id": "B-ds_sort_search-055",
+    "section": "B",
+    "topic": "ds_sort_search",
+    "difficulty": "easy",
+    "question": "In each step, binary search compares the key with",
+    "options": [
+      "the middle element of the current range",
+      "the first element of the current range",
+      "the last element of the current range",
+      "every element of the current range"
+    ],
+    "answer": 0,
+    "explanation": "Comparing with the middle element lets binary search discard half of the range each time. Comparing with every element is linear search.",
+    "high_yield": false,
+    "tags": [
+      "binary-search",
+      "definition"
+    ],
+    "source_pattern": "how binary search works"
   }
 ]

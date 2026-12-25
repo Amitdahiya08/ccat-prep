@@ -4,730 +4,857 @@
   "section": "B",
   "topic": "c_arrays_str",
   "difficulty": "easy",
-  "question": "What does this program print?\n\n```c\nint main(void) {\n    int a[5] = {1, 2};\n    int i;\n    for (i = 0; i < 5; i++) printf(\"%d \", a[i]);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "question": "What is the output of the following C code?\n\n```c\nint a[5] = {1, 2};\nprintf(\"%d\", a[3]);\n```",
   "options": [
-   "1 2 garbage garbage garbage",
-   "1 2 2 2 2",
-   "Compilation error",
-   "1 2 0 0 0"
+   "Garbage value",
+   "2",
+   "0",
+   "Compile time error"
   ],
-  "answer": 3,
-  "explanation": "When an initialiser list is shorter than the array, the remaining elements are zero-initialised.",
-  "high_yield": true,
+  "answer": 2,
+  "explanation": "When an initialiser list is shorter than the array, the remaining elements are set to 0, so a[3] is 0. Garbage appears only when a local array has no initialiser at all.",
+  "high_yield": false,
   "tags": [
    "arrays",
-   "initialisation"
+   "partial-initialisation"
   ],
-  "source_pattern": "partial array initialiser"
+  "source_pattern": "1D array partial initialisation gives zeros"
  },
  {
   "id": "B-c_arrays_str-002",
   "section": "B",
   "topic": "c_arrays_str",
   "difficulty": "easy",
-  "question": "Assuming 4-byte int, what is printed?\n\n```c\nint main(void) {\n    int a[] = {1, 2, 3, 4, 5, 6};\n    printf(\"%zu %zu\", sizeof(a), sizeof(a) / sizeof(a[0]));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "question": "What is the output of the following C code?\n\n```c\nint a[] = {1, 2, 3, 4, 5, 6};\nprintf(\"%lu\", sizeof(a) / sizeof(a[0]));\n```\n\nAssume the size of int is 4 bytes.",
   "options": [
-   "6 6",
-   "24 24",
-   "24 6",
-   "6 24"
+   "6",
+   "24",
+   "4",
+   "1"
   ],
-  "answer": 2,
-  "explanation": "With no explicit size the compiler sizes the array from the initialiser: 6 ints * 4 bytes = 24 bytes. Dividing by the element size gives the element count, 6.",
-  "high_yield": true,
+  "answer": 0,
+  "explanation": "sizeof(a) is 6 x 4 = 24 bytes and sizeof(a[0]) is 4 bytes, so the division gives the element count 6. 24 is the size in bytes, not the count.",
+  "high_yield": false,
   "tags": [
-   "sizeof",
-   "arrays"
+   "arrays",
+   "sizeof"
   ],
-  "source_pattern": "array length via sizeof"
+  "source_pattern": "sizeof(array)/sizeof(element)"
  },
  {
   "id": "B-c_arrays_str-003",
   "section": "B",
   "topic": "c_arrays_str",
   "difficulty": "medium",
-  "question": "What is the output?\n\n```c\nint main(void) {\n    int a[] = {10, 20, 30};\n    printf(\"%d %d\", a[1], 2[a]);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "question": "What is the output of the following C code?\n\n```c\nint a[] = {10, 20, 30};\nprintf(\"%d %d\", a[1], 2[a]);\n```",
   "options": [
    "20 20",
-   "20 30",
    "10 30",
-   "Compilation error"
+   "Compile time error",
+   "20 30"
   ],
-  "answer": 1,
-  "explanation": "a[i] is defined as *(a + i), and addition is commutative, so `2[a]` is the same as `a[2]` = 30.",
-  "high_yield": false,
+  "answer": 3,
+  "explanation": "2[a] means *(2 + a), which is the same as a[2] = 30. It is legal C, so there is no compile error.",
+  "high_yield": true,
   "tags": [
-   "indexing"
-  ]
+   "arrays",
+   "commutative-index"
+  ],
+  "source_pattern": "3[a] commutative indexing"
  },
  {
   "id": "B-c_arrays_str-004",
   "section": "B",
   "topic": "c_arrays_str",
   "difficulty": "medium",
-  "question": "What does this program print?\n\n```c\nint main(void) {\n    int m[2][3] = {{1, 2, 3}, {4, 5, 6}};\n    printf(\"%d %d\", m[1][2], *(*(m + 1) + 0));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "question": "What is the output of the following C code?\n\n```c\nint m[2][3] = {{1, 2, 3}, {4, 5, 6}};\nprintf(\"%d\", *(*(m + 1) + 2));\n```",
   "options": [
-   "3 4",
-   "6 4",
-   "6 5",
-   "5 4"
+   "3",
+   "6",
+   "5",
+   "Garbage value"
   ],
   "answer": 1,
-  "explanation": "m[1][2] is the last element, 6. `m + 1` points at row 1, `*(m + 1)` is that row decayed to a pointer to its first element, and adding 0 and dereferencing gives m[1][0] = 4.",
+  "explanation": "*(m + 1) is row 1 and adding 2 moves to column 2, so the expression is m[1][2] = 6. 3 would be m[0][2].",
   "high_yield": true,
   "tags": [
-   "2d-arrays",
+   "2d-array",
    "pointer-notation"
   ],
-  "source_pattern": "2D array element via pointer"
- },
- {
-  "id": "B-c_arrays_str-005",
-  "section": "B",
-  "topic": "c_arrays_str",
-  "difficulty": "medium",
-  "question": "On a 64-bit gcc system, what is printed?\n\n```c\nint main(void) {\n    int m[3][4];\n    printf(\"%zu %zu %zu\", sizeof(m), sizeof(m[0]), sizeof(m) / sizeof(m[0]));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "48 16 3",
-   "12 4 3",
-   "48 4 12",
-   "48 16 12"
-  ],
-  "answer": 0,
-  "explanation": "m holds 3*4 = 12 ints = 48 bytes. Each row m[0] is 4 ints = 16 bytes. 48/16 = 3 rows.",
-  "high_yield": false,
-  "tags": [
-   "2d-arrays",
-   "sizeof"
-  ]
+  "source_pattern": "*(*(mat+i)+j) is mat[i][j]"
  },
  {
   "id": "B-c_arrays_str-006",
   "section": "B",
   "topic": "c_arrays_str",
   "difficulty": "medium",
-  "question": "What is printed?\n\n```c\nint main(void) {\n    int m[2][2] = {1, 2, 3};\n    printf(\"%d %d %d %d\", m[0][0], m[0][1], m[1][0], m[1][1]);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "question": "What is the output of the following C code?\n\n```c\nint m[2][2] = {1, 2, 3};\nprintf(\"%d %d\", m[1][0], m[1][1]);\n```",
   "options": [
-   "1 2 3 3",
-   "1 0 2 3",
-   "1 2 0 3",
-   "1 2 3 0"
+   "2 3",
+   "3 0",
+   "3 Garbage value",
+   "Compile time error"
   ],
-  "answer": 3,
-  "explanation": "A flat initialiser fills a 2D array in row-major order: m[0][0]=1, m[0][1]=2, m[1][0]=3. The unspecified m[1][1] is zero.",
+  "answer": 1,
+  "explanation": "Without inner braces the values fill the array row by row: m[0][0]=1, m[0][1]=2, m[1][0]=3. The missing last element is set to 0, not garbage.",
   "high_yield": false,
   "tags": [
-   "2d-arrays",
-   "initialisation"
-  ]
- },
- {
-  "id": "B-c_arrays_str-007",
-  "section": "B",
-  "topic": "c_arrays_str",
-  "difficulty": "medium",
-  "question": "What does this program print?\n\n```c\nint main(void) {\n    int m[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 10}};\n    int i, d = 0, ad = 0;\n    for (i = 0; i < 3; i++) {\n        d += m[i][i];\n        ad += m[i][2 - i];\n    }\n    printf(\"%d %d\", d, ad);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "15 16",
-   "16 16",
-   "16 15",
-   "15 15"
+   "2d-array",
+   "partial-initialisation"
   ],
-  "answer": 2,
-  "explanation": "Main diagonal: 1 + 5 + 10 = 16. Anti-diagonal: m[0][2] + m[1][1] + m[2][0] = 3 + 5 + 7 = 15.",
-  "high_yield": false,
-  "tags": [
-   "2d-arrays",
-   "matrix"
-  ]
+  "source_pattern": "2D array partial initialisation"
  },
  {
   "id": "B-c_arrays_str-008",
   "section": "B",
   "topic": "c_arrays_str",
   "difficulty": "easy",
-  "question": "What is printed?\n\n```c\nint main(void) {\n    char s[] = \"hello\";\n    printf(\"%zu %zu\", strlen(s), sizeof(s));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "question": "What is the output of the following C code?\n\n```c\nchar s[] = \"hello\";\nprintf(\"%lu %lu\", strlen(s), sizeof(s));\n```",
   "options": [
    "5 5",
    "6 6",
-   "5 6",
-   "6 5"
+   "6 5",
+   "5 6"
   ],
-  "answer": 2,
-  "explanation": "strlen counts characters before the terminating '\\0' (5). sizeof includes the terminator, so the array is 6 bytes.",
+  "answer": 3,
+  "explanation": "strlen counts the characters before the terminating '\\0' (5). sizeof gives the whole array including the '\\0' (6).",
   "high_yield": true,
   "tags": [
    "strings",
    "strlen",
    "sizeof"
   ],
-  "source_pattern": "strlen versus sizeof"
+  "source_pattern": "strlen versus sizeof of a char array"
  },
  {
   "id": "B-c_arrays_str-009",
   "section": "B",
   "topic": "c_arrays_str",
-  "difficulty": "easy",
-  "question": "What does the following print?\n\n```c\nint main(void) {\n    char s[10] = \"hi\";\n    printf(\"%zu %zu\", strlen(s), sizeof(s));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "difficulty": "medium",
+  "question": "What is the output of the following C code?\n\n```c\nchar s[10] = \"hi\";\nprintf(\"%lu %lu\", strlen(s), sizeof(s));\n```",
   "options": [
-   "2 3",
    "2 10",
-   "10 10",
-   "3 10"
+   "2 3",
+   "3 10",
+   "10 10"
   ],
-  "answer": 1,
-  "explanation": "sizeof reports the declared array size, 10, whatever the content. strlen stops at the first '\\0', after 'h' and 'i', and returns 2.",
+  "answer": 0,
+  "explanation": "strlen stops at the first '\\0', giving 2. sizeof reports the declared array size, 10 bytes, whatever the string stored in it.",
   "high_yield": false,
   "tags": [
    "strings",
    "strlen",
    "sizeof"
-  ]
+  ],
+  "source_pattern": "strlen versus sizeof of a char array"
  },
  {
   "id": "B-c_arrays_str-010",
   "section": "B",
   "topic": "c_arrays_str",
   "difficulty": "hard",
-  "question": "What is the output?\n\n```c\nint main(void) {\n    char s[] = \"ab\\0cd\";\n    printf(\"%zu %zu\", strlen(s), sizeof(s));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "question": "What is the output of the following C code?\n\n```c\nchar s[] = \"ab\\0cd\";\nprintf(\"%lu %lu\", strlen(s), sizeof(s));\n```",
   "options": [
-   "2 6",
    "5 6",
    "2 5",
-   "4 6"
+   "2 6",
+   "5 5"
   ],
-  "answer": 0,
-  "explanation": "The escape `\\0` embeds a null character, so strlen stops there and returns 2. sizeof counts the whole array: a, b, \\0, c, d and the implicit terminator = 6 bytes.",
+  "answer": 2,
+  "explanation": "strlen stops at the embedded '\\0' after \"ab\", so it is 2. The array still stores a, b, \\0, c, d and the final \\0: 6 bytes.",
   "high_yield": true,
   "tags": [
    "strings",
-   "null-terminator"
+   "embedded-null",
+   "sizeof"
   ],
-  "source_pattern": "embedded null in string literal"
+  "source_pattern": "embedded '\\0' in a string"
  },
  {
   "id": "B-c_arrays_str-011",
   "section": "B",
   "topic": "c_arrays_str",
   "difficulty": "easy",
-  "question": "What is printed?\n\n```c\nint main(void) {\n    char a[20] = \"Good\";\n    strcat(a, \" Day\");\n    printf(\"%s %zu\", a, strlen(a));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "question": "What is the output of the following C code?\n\n```c\nchar a[20] = \"Good\";\nstrcat(a, \"Day\");\nprintf(\"%s %lu\", a, strlen(a));\n```",
   "options": [
-   "Good Day 7",
+   "GoodDay 7",
    "Good 4",
-   "Good Day 20",
-   "Good Day 8"
+   "GoodDay 8",
+   "DayGood 7"
   ],
-  "answer": 3,
-  "explanation": "strcat appends \" Day\" after the existing terminator, giving \"Good Day\", which is 4 + 4 = 8 characters. The destination must be large enough, and 20 bytes is.",
-  "high_yield": false,
-  "tags": [
-   "strcat",
-   "strings"
-  ]
- },
- {
-  "id": "B-c_arrays_str-012",
-  "section": "B",
-  "topic": "c_arrays_str",
-  "difficulty": "medium",
-  "question": "What does this program print?\n\n```c\nint main(void) {\n    printf(\"%d %d %d\", strcmp(\"a\", \"a\") == 0, strcmp(\"b\", \"a\") > 0, strcmp(\"Z\", \"a\") < 0);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "1 1 0",
-   "1 0 1",
-   "0 1 1",
-   "1 1 1"
-  ],
-  "answer": 3,
-  "explanation": "strcmp returns zero for equal strings and compares character codes otherwise. 'b' (98) > 'a' (97) gives a positive value, and 'Z' (90) < 'a' (97) gives a negative one, so upper case sorts before lower case.",
-  "high_yield": false,
-  "tags": [
-   "strcmp",
-   "ascii"
-  ]
- },
- {
-  "id": "B-c_arrays_str-013",
-  "section": "B",
-  "topic": "c_arrays_str",
-  "difficulty": "easy",
-  "question": "What is printed?\n\n```c\nint main(void) {\n    char *p = \"hello\";\n    printf(\"%c %s\", *(p + 1), p + 3);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "h lo",
-   "e llo",
-   "e lo",
-   "l lo"
-  ],
-  "answer": 2,
-  "explanation": "p points at 'h'. `*(p + 1)` is 'e'. `p + 3` points at the second 'l', and %s prints from there: \"lo\".",
-  "high_yield": true,
-  "tags": [
-   "pointers",
-   "strings"
-  ],
-  "source_pattern": "string pointer arithmetic"
- },
- {
-  "id": "B-c_arrays_str-014",
-  "section": "B",
-  "topic": "c_arrays_str",
-  "difficulty": "easy",
-  "question": "What is the output?\n\n```c\nint main(void) {\n    char s[] = \"hello\";\n    int i, n = strlen(s);\n    for (i = n - 1; i >= 0; i--) printf(\"%c\", s[i]);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "hello",
-   "olleh",
-   "ollehh",
-   "oleh"
-  ],
-  "answer": 1,
-  "explanation": "The loop walks the string from index 4 down to 0, printing the characters in reverse.",
+  "answer": 0,
+  "explanation": "strcat appends the second string to the end of the first, giving \"GoodDay\" with 7 characters. The '\\0' is not counted by strlen.",
   "high_yield": false,
   "tags": [
    "strings",
-   "loops"
-  ]
+   "strcat"
+  ],
+  "source_pattern": "strcat and strlen"
  },
  {
   "id": "B-c_arrays_str-015",
   "section": "B",
   "topic": "c_arrays_str",
   "difficulty": "easy",
-  "question": "What does this print?\n\n```c\nint main(void) {\n    char s[] = \"abc\";\n    s[1] = 'X';\n    printf(\"%s\", s);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "question": "What is the output of the following C code?\n\n```c\nchar s[] = \"cat\";\ns[0] = 'b';\nprintf(\"%s\", s);\n```",
   "options": [
-   "aXc",
-   "abc",
-   "Xbc",
-   "Segmentation fault"
+   "cat",
+   "b",
+   "bat",
+   "Compile time error"
   ],
-  "answer": 0,
-  "explanation": "`char s[] = \"abc\"` copies the literal into a modifiable array, so changing s[1] is legal. Compare with `char *p = \"abc\"`, where modification is undefined.",
+  "answer": 2,
+  "explanation": "s is a char array holding its own copy of the string, so an element can be changed: s[0] becomes 'b'. Only the array name itself cannot be reassigned.",
   "high_yield": false,
   "tags": [
    "strings",
-   "arrays-vs-pointers"
-  ]
- },
- {
-  "id": "B-c_arrays_str-016",
-  "section": "B",
-  "topic": "c_arrays_str",
-  "difficulty": "medium",
-  "question": "What is the status of the following fragment?\n\n```c\nchar *p = \"abc\";\np[0] = 'x';\n```",
-  "options": [
-   "Undefined behaviour; it usually crashes because string literals are stored in read-only memory",
-   "Well defined; p[0] becomes 'x' and the string is \"xbc\"",
-   "A compile-time error because p is not const",
-   "Well defined; the assignment is silently ignored"
+   "char-array"
   ],
-  "answer": 0,
-  "explanation": "Modifying a string literal is undefined behaviour. On common platforms the literal lives in a read-only segment so the write faults at run time. Use `char p[] = \"abc\"` if you need to modify it.",
-  "high_yield": true,
-  "tags": [
-   "strings",
-   "undefined-behaviour"
-  ],
-  "source_pattern": "modifying string literal"
+  "source_pattern": "modifying a char array element"
  },
  {
   "id": "B-c_arrays_str-017",
   "section": "B",
   "topic": "c_arrays_str",
   "difficulty": "medium",
-  "question": "What is printed?\n\n```c\nint main(void) {\n    printf(\"%s\", \"abc\" + 1);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "question": "What is the output of the following C code?\n\n```c\nprintf(\"%s\", \"CDAC\" + 2);\n```",
   "options": [
-   "abc",
-   "b",
-   "c",
-   "bc"
-  ],
-  "answer": 3,
-  "explanation": "A string literal in an expression becomes a pointer to its first character. Adding 1 moves to 'b', and %s prints the rest of the string, \"bc\".",
-  "high_yield": false,
-  "tags": [
-   "strings",
-   "pointer-arithmetic"
-  ]
- },
- {
-  "id": "B-c_arrays_str-018",
-  "section": "B",
-  "topic": "c_arrays_str",
-  "difficulty": "hard",
-  "question": "A programmer writes `char c[] = {'a', 'b', 'c'};` and passes `c` to `strlen`. What is the problem?",
-  "options": [
-   "strlen returns 3 because there are three characters",
-   "The initialiser is a compile-time error",
-   "The array has no terminating '\\0', so it is not a string and strlen reads past the end (undefined behaviour)",
-   "strlen returns 4 because it counts an implicit terminator"
-  ],
-  "answer": 2,
-  "explanation": "Only a string literal initialiser adds '\\0' automatically. A brace list of characters creates exactly three chars, and strlen would keep scanning memory until it happens to find a zero byte.",
-  "high_yield": false,
-  "tags": [
-   "strings",
-   "null-terminator"
-  ]
- },
- {
-  "id": "B-c_arrays_str-019",
-  "section": "B",
-  "topic": "c_arrays_str",
-  "difficulty": "easy",
-  "question": "What does the program output?\n\n```c\nint main(void) {\n    char s[] = \"hello\";\n    int i;\n    for (i = 0; s[i]; i++) s[i] = toupper(s[i]);\n    printf(\"%s\", s);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "hello",
-   "HELLO",
-   "Hello",
-   "H"
+   "CDAC",
+   "AC",
+   "A",
+   "Compile time error"
   ],
   "answer": 1,
-  "explanation": "The loop condition `s[i]` is true until the terminating '\\0' is reached, so every letter is converted to upper case.",
+  "explanation": "A string literal is the address of its first character; adding 2 moves to the third character, and %s prints from there to the '\\0': AC.",
   "high_yield": false,
   "tags": [
    "strings",
-   "ctype"
-  ]
- },
- {
-  "id": "B-c_arrays_str-020",
-  "section": "B",
-  "topic": "c_arrays_str",
-  "difficulty": "easy",
-  "question": "What is the value printed?\n\n```c\nint main(void) {\n    char s[] = \"education\";\n    int i, v = 0;\n    for (i = 0; s[i]; i++)\n        if (strchr(\"aeiou\", s[i])) v++;\n    printf(\"%d\", v);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "4",
-   "5",
-   "6",
-   "3"
+   "pointer-offset"
   ],
-  "answer": 1,
-  "explanation": "The vowels in e-d-u-c-a-t-i-o-n are e, u, a, i, o, so v = 5.",
-  "high_yield": false,
-  "tags": [
-   "strings",
-   "strchr"
-  ]
- },
- {
-  "id": "B-c_arrays_str-021",
-  "section": "B",
-  "topic": "c_arrays_str",
-  "difficulty": "medium",
-  "question": "What is printed?\n\n```c\nint main(void) {\n    printf(\"%zu\", strlen(\"ab\\tc\\\\\"));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "5",
-   "6",
-   "7",
-   "4"
-  ],
-  "answer": 0,
-  "explanation": "The escapes count as one character each: a, b, the tab `\\t`, c and one backslash `\\\\`. That is 5 characters.",
-  "high_yield": false,
-  "tags": [
-   "strings",
-   "escape-sequences"
-  ]
- },
- {
-  "id": "B-c_arrays_str-022",
-  "section": "B",
-  "topic": "c_arrays_str",
-  "difficulty": "medium",
-  "question": "What does this program print?\n\n```c\nint main(void) {\n    char s[] = \"computer\";\n    char *p = strchr(s, 'p');\n    printf(\"%s %ld\", p, (long)(p - s));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "puter 4",
-   "compu 3",
-   "computer 3",
-   "puter 3"
-  ],
-  "answer": 3,
-  "explanation": "strchr returns a pointer to the first 'p', at index 3 (c-o-m-p). Printing from p gives \"puter\", and p - s is the index, 3.",
-  "high_yield": false,
-  "tags": [
-   "strchr",
-   "pointer-arithmetic"
-  ]
- },
- {
-  "id": "B-c_arrays_str-023",
-  "section": "B",
-  "topic": "c_arrays_str",
-  "difficulty": "easy",
-  "question": "What is printed?\n\n```c\nint main(void) {\n    char *p = strstr(\"hello world\", \"wor\");\n    printf(\"%s\", p);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "wor",
-   "hello",
-   "world",
-   "orld"
-  ],
-  "answer": 2,
-  "explanation": "strstr returns a pointer to the first occurrence of the sub-string inside the text, so printing from there shows the remainder of the text: \"world\".",
-  "high_yield": false,
-  "tags": [
-   "strstr"
-  ]
- },
- {
-  "id": "B-c_arrays_str-024",
-  "section": "B",
-  "topic": "c_arrays_str",
-  "difficulty": "easy",
-  "question": "Find the value printed by this loop.\n\n```c\nint main(void) {\n    int sq[5], k, total = 0;\n    for (k = 0; k < 5; k++) {\n        sq[k] = k * k;\n        if (k % 2 == 0) total += sq[k];\n    }\n    printf(\"%d\", total);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "30",
-   "6",
-   "20",
-   "16"
-  ],
-  "answer": 2,
-  "explanation": "The squares are 0, 1, 4, 9, 16. Only even k are added: 0 + 4 + 16 = 20 (adding every square would give 30).",
-  "high_yield": false,
-  "tags": [
-   "arrays",
-   "loops"
-  ]
- },
- {
-  "id": "B-c_arrays_str-025",
-  "section": "B",
-  "topic": "c_arrays_str",
-  "difficulty": "hard",
-  "question": "What is the output?\n\n```c\nint main(void) {\n    int a[] = {2, 4, 6, 8, 10};\n    int lo = 0, hi = 4, mid, steps = 0, key = 10;\n    while (lo <= hi) {\n        mid = (lo + hi) / 2;\n        steps++;\n        if (a[mid] == key) break;\n        else if (a[mid] < key) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    printf(\"%d %d\", mid, steps);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "4 1",
-   "4 3",
-   "3 3",
-   "2 2"
-  ],
-  "answer": 1,
-  "explanation": "Step 1: mid = 2, a[2] = 6 < 10 so lo = 3. Step 2: mid = 3, a[3] = 8 < 10 so lo = 4. Step 3: mid = 4, a[4] = 10 matches, and the loop breaks. mid = 4 after 3 steps.",
-  "high_yield": true,
-  "tags": [
-   "binary-search",
-   "arrays"
-  ],
-  "source_pattern": "binary search trace"
- },
- {
-  "id": "B-c_arrays_str-026",
-  "section": "B",
-  "topic": "c_arrays_str",
-  "difficulty": "medium",
-  "question": "What does the array contain after one bubble-sort pass? Find the printed output.\n\n```c\nint main(void) {\n    int a[] = {5, 1, 4, 2, 8};\n    int j, t;\n    for (j = 0; j < 4; j++)\n        if (a[j] > a[j + 1]) { t = a[j]; a[j] = a[j + 1]; a[j + 1] = t; }\n    for (j = 0; j < 5; j++) printf(\"%d \", a[j]);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "1 4 2 5 8",
-   "1 2 4 5 8",
-   "1 4 2 8 5",
-   "5 1 4 2 8"
-  ],
-  "answer": 0,
-  "explanation": "Pass: (5,1) swap -> 1 5 4 2 8; (5,4) swap -> 1 4 5 2 8; (5,2) swap -> 1 4 2 5 8; (5,8) no swap. One pass carries the largest-so-far to the end but does not finish sorting.",
-  "high_yield": true,
-  "tags": [
-   "sorting",
-   "bubble-sort"
-  ],
-  "source_pattern": "bubble sort pass"
- },
- {
-  "id": "B-c_arrays_str-027",
-  "section": "B",
-  "topic": "c_arrays_str",
-  "difficulty": "medium",
-  "question": "What is printed?\n\n```c\nint main(void) {\n    char a[] = \"hi\", b[] = \"hi\";\n    printf(\"%d\", a == b);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "1",
-   "2",
-   "Compilation error",
-   "0"
-  ],
-  "answer": 3,
-  "explanation": "`==` on two array names compares their addresses, and two separate arrays are at different addresses, so the result is 0. Use strcmp to compare contents.",
-  "high_yield": false,
-  "tags": [
-   "strings",
-   "comparison"
-  ]
- },
- {
-  "id": "B-c_arrays_str-028",
-  "section": "B",
-  "topic": "c_arrays_str",
-  "difficulty": "easy",
-  "question": "What is printed?\n\n```c\nint main(void) {\n    printf(\"%zu %zu\", sizeof(\"abc\"), strlen(\"abc\"));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "3 3",
-   "4 4",
-   "3 4",
-   "4 3"
-  ],
-  "answer": 3,
-  "explanation": "The literal \"abc\" is an array of 4 chars including '\\0', so sizeof is 4 while strlen is 3.",
-  "high_yield": true,
-  "tags": [
-   "sizeof",
-   "strlen"
-  ],
-  "source_pattern": "sizeof string literal"
- },
- {
-  "id": "B-c_arrays_str-029",
-  "section": "B",
-  "topic": "c_arrays_str",
-  "difficulty": "medium",
-  "question": "The input is `hello world` and the code is `char s[20]; scanf(\"%s\", s);`. What does s contain?",
-  "options": [
-   "\"hello world\"",
-   "\"world\"",
-   "\"hello\"",
-   "An empty string"
-  ],
-  "answer": 2,
-  "explanation": "%s stops reading at the first whitespace, leaving \" world\" in the input buffer. Use `fgets` or `scanf(\"%[^\\n]\", s)` to read a whole line.",
-  "high_yield": true,
-  "tags": [
-   "scanf",
-   "strings"
-  ],
-  "source_pattern": "scanf %s stops at space"
- },
- {
-  "id": "B-c_arrays_str-030",
-  "section": "B",
-  "topic": "c_arrays_str",
-  "difficulty": "medium",
-  "question": "Which is a valid way to declare a function that accepts a 2D int array with 3 columns?",
-  "options": [
-   "void f(int a[][])",
-   "void f(int a[][3])",
-   "void f(int a[3][])",
-   "void f(int a[][], int c)"
-  ],
-  "answer": 1,
-  "explanation": "Only the first dimension may be omitted, because the compiler needs the row length to compute the address of a[i][j] = base + (i*3 + j)*sizeof(int). `int (*a)[3]` is an equivalent form.",
-  "high_yield": false,
-  "tags": [
-   "2d-arrays",
-   "functions"
-  ]
- },
- {
-  "id": "B-c_arrays_str-031",
-  "section": "B",
-  "topic": "c_arrays_str",
-  "difficulty": "hard",
-  "question": "What does this program print?\n\n```c\nint main(void) {\n    int a[3] = {[1] = 5};\n    printf(\"%d %d %d\", a[0], a[1], a[2]);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "0 5 0",
-   "5 0 0",
-   "5 5 5",
-   "0 5 5"
-  ],
-  "answer": 0,
-  "explanation": "The C99 designated initialiser `[1] = 5` sets element 1 only; every other element is zero-initialised.",
-  "high_yield": false,
-  "tags": [
-   "initialisation",
-   "c99"
-  ]
+  "source_pattern": "string literal plus offset"
  },
  {
   "id": "B-c_arrays_str-032",
   "section": "B",
   "topic": "c_arrays_str",
   "difficulty": "medium",
-  "question": "What is printed?\n\n```c\nint main(void) {\n    char names[3][6] = {\"Ann\", \"Bob\", \"Cathy\"};\n    printf(\"%s %c\", names[1], names[2][0]);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "question": "What is the output of the following C code?\n\n```c\nchar city[3][8] = {\"Pune\", \"Mumbai\", \"Nagpur\"};\nprintf(\"%s %c\", city[1], city[2][0]);\n```",
   "options": [
-   "Bob C",
-   "Ann C",
-   "Bob B",
-   "Bob Cathy"
-  ],
-  "answer": 0,
-  "explanation": "names is an array of 3 rows of 6 chars. names[1] is the row \"Bob\", and names[2][0] is the first character of \"Cathy\", 'C'. Each row needs 6 bytes since \"Cathy\" plus its terminator is 6.",
-  "high_yield": false,
-  "tags": [
-   "2d-arrays",
-   "strings"
-  ]
- },
- {
-  "id": "B-c_arrays_str-033",
-  "section": "B",
-  "topic": "c_arrays_str",
-  "difficulty": "medium",
-  "question": "What is the output?\n\n```c\nint pal(const char *s) {\n    int i = 0, j = strlen(s) - 1;\n    while (i < j)\n        if (s[i++] != s[j--]) return 0;\n    return 1;\n}\nint main(void) {\n    printf(\"%d %d\", pal(\"madam\"), pal(\"hello\"));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "1 1",
-   "0 0",
-   "0 1",
-   "1 0"
+   "Pune M",
+   "Mumbai M",
+   "Pune N",
+   "Mumbai N"
   ],
   "answer": 3,
-  "explanation": "pal compares characters from both ends moving inwards. \"madam\" matches at every pair, giving 1. \"hello\" fails at the first pair ('h' vs 'o'), giving 0.",
+  "explanation": "city[1] is the second row (the string \"Mumbai\") and city[2][0] is the first character of the third row, 'N'.",
   "high_yield": false,
   "tags": [
    "strings",
-   "palindrome"
-  ]
- },
- {
-  "id": "B-c_arrays_str-034",
-  "section": "B",
-  "topic": "c_arrays_str",
-  "difficulty": "medium",
-  "question": "What does the program print?\n\n```c\nint main(void) {\n    char s[] = \"education\";\n    printf(\"%s\", s + strlen(s) - 2);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "ion",
-   "n",
-   "on",
-   "ed"
+   "2d-char-array"
   ],
-  "answer": 2,
-  "explanation": "strlen is 9, so s + 7 points at index 7, which is 'o' (e-d-u-c-a-t-i-o-n: index 7 is 'o', index 8 is 'n'). Printing from there gives \"on\".",
-  "high_yield": false,
-  "tags": [
-   "strings",
-   "pointer-arithmetic"
-  ]
+  "source_pattern": "2D char array of names"
  },
  {
-  "id": "B-c_arrays_str-035",
+  "id": "B-c_arrays_str-037",
   "section": "B",
   "topic": "c_arrays_str",
   "difficulty": "easy",
-  "question": "What is printed?\n\n```c\nint main(void) {\n    int a[5] = {1, 2, 3, 4, 5};\n    int i, t;\n    for (i = 0; i < 2; i++) { t = a[i]; a[i] = a[4 - i]; a[4 - i] = t; }\n    for (i = 0; i < 5; i++) printf(\"%d \", a[i]);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "question": "What is the output of the following C code?\n\n```c\nint a[] = {7, 14, 21, 28, 35};\nprintf(\"%d\\n\", 3[a]);\n```",
   "options": [
-   "5 2 3 4 1",
-   "5 4 3 2 1",
-   "1 2 3 4 5",
-   "4 5 3 1 2"
+   "Compile time error",
+   "21",
+   "3",
+   "28"
   ],
-  "answer": 1,
-  "explanation": "Swapping a[0] with a[4] and a[1] with a[3] reverses the array in place; the middle element a[2] stays where it is.",
-  "high_yield": false,
+  "answer": 3,
+  "explanation": "3[a] is *(3 + a), identical to a[3], which is 28. The compiler accepts it because addition is commutative.",
+  "high_yield": true,
   "tags": [
    "arrays",
-   "reversal"
-  ]
+   "commutative-index"
+  ],
+  "source_pattern": "3[a] commutative indexing"
  },
  {
-  "id": "B-c_arrays_str-036",
+  "id": "B-c_arrays_str-038",
   "section": "B",
   "topic": "c_arrays_str",
   "difficulty": "medium",
-  "question": "What is the output?\n\n```c\nint main(void) {\n    char s[] = \"AbC\";\n    int i;\n    for (i = 0; s[i]; i++)\n        s[i] = islower(s[i]) ? toupper(s[i]) : tolower(s[i]);\n    printf(\"%s\", s);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+  "question": "What is the output of the following C code?\n\n```c\nint y[] = {9, 4, 6, 0, 8};\nprintf(\"%d\\n\", 3[y] * 5);\n```",
   "options": [
-   "ABC",
-   "aBc",
-   "abc",
-   "AbC"
+   "15",
+   "0",
+   "30",
+   "Compile time error"
   ],
   "answer": 1,
-  "explanation": "Each letter is flipped: 'A' is not lower case, so tolower gives 'a'; 'b' is lower so it becomes 'B'; 'C' becomes 'c'.",
+  "explanation": "3[y] is y[3], which is 0, and 0 * 5 = 0. Reading it as 3 * 5 (15) or as y[2] * 5 (30) is the trap.",
+  "high_yield": true,
+  "tags": [
+   "arrays",
+   "commutative-index"
+  ],
+  "source_pattern": "5[y]*3 commutative indexing"
+ },
+ {
+  "id": "B-c_arrays_str-039",
+  "section": "B",
+  "topic": "c_arrays_str",
+  "difficulty": "medium",
+  "question": "If `a` is an int array and `i` is a valid int index, which of the following is NOT equivalent to `a[i]`?",
+  "options": [
+   "*(a + i)",
+   "i[a]",
+   "*a + i",
+   "*(i + a)"
+  ],
+  "answer": 2,
+  "explanation": "a[i] is defined as *(a + i), and because addition is commutative i[a] and *(i + a) are the same. *a + i adds i to the value of the first element instead.",
+  "high_yield": true,
+  "tags": [
+   "arrays",
+   "commutative-index",
+   "pointer-notation"
+  ],
+  "source_pattern": "a[i], *(a+i), i[a] equivalence"
+ },
+ {
+  "id": "B-c_arrays_str-040",
+  "section": "B",
+  "topic": "c_arrays_str",
+  "difficulty": "medium",
+  "question": "What is the output of the following C code?\n\n```c\nint a[2][3] = {{5}, {3, 7}};\nprintf(\"%d\\n\", a[0][2]);\n```",
+  "options": [
+   "0",
+   "5",
+   "7",
+   "Garbage value"
+  ],
+  "answer": 0,
+  "explanation": "Row 0 is initialised with only one value, so a[0][1] and a[0][2] become 0. Partially initialised arrays never hold garbage.",
+  "high_yield": true,
+  "tags": [
+   "2d-array",
+   "partial-initialisation"
+  ],
+  "source_pattern": "2D array partial initialisation"
+ },
+ {
+  "id": "B-c_arrays_str-041",
+  "section": "B",
+  "topic": "c_arrays_str",
+  "difficulty": "medium",
+  "question": "What is the output of the following C code?\n\n```c\nint x[2][3] = {{4}, {6, 2, 9}};\nprintf(\"%d\\n\", x[1][0] + x[0][1]);\n```",
+  "options": [
+   "10",
+   "8",
+   "6",
+   "Garbage value"
+  ],
+  "answer": 2,
+  "explanation": "x[1][0] is 6 and x[0][1] was not given a value, so it is 0: 6 + 0 = 6. 10 wrongly takes x[0][1] as 4.",
+  "high_yield": true,
+  "tags": [
+   "2d-array",
+   "partial-initialisation"
+  ],
+  "source_pattern": "2D array partial initialisation"
+ },
+ {
+  "id": "B-c_arrays_str-042",
+  "section": "B",
+  "topic": "c_arrays_str",
+  "difficulty": "hard",
+  "question": "What is the output of the following C code?\n\n```c\n#include<stdio.h>\nint main()\n{\n    int i, j;\n    int mat[2][2] = {1, 2, 3, 4};\n    for(i = 0; i < 2; i++)\n        for(j = 0; j < 2; j++)\n            printf(\"%d \", *(*(mat + j) + i));\n    return 0;\n}\n```",
+  "options": [
+   "1 3 2 4",
+   "1 2 3 4",
+   "4 3 2 1",
+   "4 2 3 1"
+  ],
+  "answer": 0,
+  "explanation": "*(*(mat + j) + i) is mat[j][i], so the inner loop walks down a column: mat[0][0], mat[1][0], mat[0][1], mat[1][1] = 1 3 2 4. 1 2 3 4 would need mat[i][j].",
+  "high_yield": true,
+  "tags": [
+   "2d-array",
+   "pointer-notation",
+   "loops"
+  ],
+  "source_pattern": "*(*(mat+j)+i) column-wise print"
+ },
+ {
+  "id": "B-c_arrays_str-043",
+  "section": "B",
+  "topic": "c_arrays_str",
+  "difficulty": "easy",
+  "question": "What happens when this C code is compiled and executed?\n\n```c\nint num[] = {4, 5, 6};\nnum++;\nprintf(\"%d\", *num);\n```",
+  "options": [
+   "It prints 5",
+   "It prints 4",
+   "It prints a garbage value",
+   "Compile time error"
+  ],
+  "answer": 3,
+  "explanation": "An array name is not a modifiable lvalue, so num++ is rejected by the compiler. Only a pointer variable such as int *p = num; can be incremented.",
+  "high_yield": true,
+  "tags": [
+   "arrays",
+   "lvalue",
+   "compile-error"
+  ],
+  "source_pattern": "array name cannot be incremented"
+ },
+ {
+  "id": "B-c_arrays_str-044",
+  "section": "B",
+  "topic": "c_arrays_str",
+  "difficulty": "medium",
+  "question": "What is the output of the following C code?\n\n```c\nint a[] = {10, 20, 30, 40};\nprintf(\"%d %d\", *(a + 2), *a + 2);\n```",
+  "options": [
+   "30 30",
+   "30 12",
+   "12 30",
+   "30 10"
+  ],
+  "answer": 1,
+  "explanation": "*(a + 2) is a[2] = 30. In *a + 2 the * binds first, so it is a[0] + 2 = 12.",
+  "high_yield": false,
+  "tags": [
+   "arrays",
+   "pointer-notation",
+   "precedence"
+  ],
+  "source_pattern": "*(a+i) versus *a+i"
+ },
+ {
+  "id": "B-c_arrays_str-045",
+  "section": "B",
+  "topic": "c_arrays_str",
+  "difficulty": "easy",
+  "question": "What is the output of the following C code?\n\n```c\n#include<stdio.h>\nint a[3];\nint main()\n{\n    printf(\"%d\", a[1]);\n    return 0;\n}\n```",
+  "options": [
+   "Garbage value",
+   "0",
+   "1",
+   "Compile time error"
+  ],
+  "answer": 1,
+  "explanation": "A global (or static) array that is not initialised is filled with zeros. Only an uninitialised local (auto) array holds garbage.",
+  "high_yield": false,
+  "tags": [
+   "arrays",
+   "global",
+   "default-value"
+  ],
+  "source_pattern": "global array default value"
+ },
+ {
+  "id": "B-c_arrays_str-046",
+  "section": "B",
+  "topic": "c_arrays_str",
+  "difficulty": "easy",
+  "question": "An int array is declared inside a function as `int marks[5];` with no initialiser. What do its elements contain?",
+  "options": [
+   "0 in every element",
+   "1 in every element",
+   "NULL in every element",
+   "Garbage values"
+  ],
+  "answer": 3,
+  "explanation": "A local (auto) array without an initialiser is not cleared, so its elements hold garbage. Zeros are guaranteed only for global/static arrays or when at least one initialiser is given.",
+  "high_yield": false,
+  "tags": [
+   "arrays",
+   "default-value"
+  ],
+  "source_pattern": "default value of a local int array"
+ },
+ {
+  "id": "B-c_arrays_str-047",
+  "section": "B",
+  "topic": "c_arrays_str",
+  "difficulty": "medium",
+  "question": "Predict the result of the following C code.\n\n```c\nint src[3] = {1, 2, 3}, dst[3];\ndst = src;\nprintf(\"%d\", dst[1]);\n```",
+  "options": [
+   "Compile time error",
+   "2",
+   "1",
+   "Garbage value"
+  ],
+  "answer": 0,
+  "explanation": "Arrays cannot be assigned as a whole; the array name dst is not a modifiable lvalue. Elements must be copied one by one (or with memcpy).",
+  "high_yield": true,
+  "tags": [
+   "arrays",
+   "lvalue",
+   "compile-error"
+  ],
+  "source_pattern": "array assignment does not compile"
+ },
+ {
+  "id": "B-c_arrays_str-048",
+  "section": "B",
+  "topic": "c_arrays_str",
+  "difficulty": "easy",
+  "question": "In a C expression, the name of an array (for example `arr` in `int arr[10];`) gives",
+  "options": [
+   "the value of its first element",
+   "the number of elements in the array",
+   "the address of its first element",
+   "the address of its last element"
+  ],
+  "answer": 2,
+  "explanation": "The array name converts to a pointer to element 0, so arr is the same as &arr[0]. The value of the first element is *arr.",
+  "high_yield": true,
+  "tags": [
+   "arrays",
+   "array-name"
+  ],
+  "source_pattern": "array name is the base address"
+ },
+ {
+  "id": "B-c_arrays_str-050",
+  "section": "B",
+  "topic": "c_arrays_str",
+  "difficulty": "easy",
+  "question": "What is the output of the following C code?\n\n```c\nchar *ptr;\nchar str[] = \"Sunday\";\nptr = str;\nptr += 3;\nprintf(\"%s\", ptr);\n```",
+  "options": [
+   "day",
+   "Sun",
+   "d",
+   "Sunday"
+  ],
+  "answer": 0,
+  "explanation": "ptr starts at 'S' and moves 3 characters ahead to 'd'. %s prints from that address up to the '\\0', so the output is day.",
+  "high_yield": true,
+  "tags": [
+   "strings",
+   "char-pointer"
+  ],
+  "source_pattern": "ptr=str; ptr+=n; printf %s"
+ },
+ {
+  "id": "B-c_arrays_str-051",
+  "section": "B",
+  "topic": "c_arrays_str",
+  "difficulty": "medium",
+  "question": "What is the output of the following C code?\n\n```c\nchar *ptr;\nchar str[] = \"Exam\";\nptr = str;\nstr++;\nprintf(\"%s\", ptr);\n```",
+  "options": [
+   "Exam",
+   "xam",
+   "Compile time error",
+   "E"
+  ],
+  "answer": 2,
+  "explanation": "str is an array name, which is not a modifiable lvalue, so str++ does not compile. ptr++ would have been fine because ptr is a pointer variable.",
+  "high_yield": true,
+  "tags": [
+   "strings",
+   "lvalue",
+   "compile-error"
+  ],
+  "source_pattern": "str++ on an array name"
+ },
+ {
+  "id": "B-c_arrays_str-052",
+  "section": "B",
+  "topic": "c_arrays_str",
+  "difficulty": "medium",
+  "question": "What is the output of the following C code?\n\n```c\nchar name[6] = {'P', 'U', '\\0', 'N', 'E'};\nprintf(\"%s\", name);\n```",
+  "options": [
+   "PUNE",
+   "PU",
+   "PU\\0NE",
+   "PU0NE"
+  ],
+  "answer": 1,
+  "explanation": "%s stops at the first null character, so only PU is printed. The characters stored after the '\\0' are never reached.",
+  "high_yield": true,
+  "tags": [
+   "strings",
+   "embedded-null"
+  ],
+  "source_pattern": "char array with '\\0' in the middle"
+ },
+ {
+  "id": "B-c_arrays_str-053",
+  "section": "B",
+  "topic": "c_arrays_str",
+  "difficulty": "easy",
+  "question": "What is the output of the following C code?\n\n```c\nchar s[] = \"CDAC\";\nprintf(\"%lu\", strlen(s));\n```",
+  "options": [
+   "5",
+   "3",
+   "Compile time error",
+   "4"
+  ],
+  "answer": 3,
+  "explanation": "strlen returns the number of characters before the terminating '\\0', which is 4. 5 is sizeof(s).",
+  "high_yield": true,
+  "tags": [
+   "strings",
+   "strlen"
+  ],
+  "source_pattern": "strlen of a string"
+ },
+ {
+  "id": "B-c_arrays_str-054",
+  "section": "B",
+  "topic": "c_arrays_str",
+  "difficulty": "hard",
+  "question": "What is the output of the following C code?\n\n```c\n#include<stdio.h>\n#include<string.h>\nvoid show(char *x)\n{\n    printf(\"%lu \", strlen(x));\n    printf(\"%lu\", sizeof(x));\n}\nint main()\n{\n    char arr[50] = \"Hello World\";\n    show(arr);\n    return 0;\n}\n```\n\nAssume the size of a pointer is 8 bytes.",
+  "options": [
+   "11 50",
+   "50 50",
+   "11 11",
+   "11 8"
+  ],
+  "answer": 3,
+  "explanation": "strlen counts the 11 characters of \"Hello World\". Inside the function x is only a char pointer, so sizeof(x) is the pointer size 8, not the array size 50.",
+  "high_yield": true,
+  "tags": [
+   "strings",
+   "sizeof",
+   "pointer-parameter"
+  ],
+  "source_pattern": "strlen versus sizeof of a pointer parameter"
+ },
+ {
+  "id": "B-c_arrays_str-055",
+  "section": "B",
+  "topic": "c_arrays_str",
+  "difficulty": "hard",
+  "question": "What is the output of the following C code?\n\n```c\n#include<stdio.h>\nint main()\n{\n    char lang[3][10] = {\"java\", \"perl\", \"ruby\"};\n    char *t;\n    t = lang[0];\n    lang[0] = lang[2];\n    lang[2] = t;\n    printf(\"%s %s\", lang[0], lang[2]);\n    return 0;\n}\n```",
+  "options": [
+   "ruby java",
+   "Compile time error",
+   "java ruby",
+   "Runtime error"
+  ],
+  "answer": 1,
+  "explanation": "lang[0] and lang[2] are arrays (rows of a 2D char array), and an array cannot be assigned to. The swap would compile only if lang were an array of char pointers.",
+  "high_yield": true,
+  "tags": [
+   "strings",
+   "2d-char-array",
+   "compile-error"
+  ],
+  "source_pattern": "names[3]=names[4] row assignment"
+ },
+ {
+  "id": "B-c_arrays_str-056",
+  "section": "B",
+  "topic": "c_arrays_str",
+  "difficulty": "hard",
+  "question": "What is the output of the following C code?\n\n```c\n#include<stdio.h>\n#include<string.h>\nchar *get()\n{\n    static char buf[20];\n    return buf;\n}\nint main()\n{\n    strcpy(get(), \"CCAT\");\n    printf(\"%s\", get());\n    return 0;\n}\n```",
+  "options": [
+   "Prints nothing",
+   "Compile time error",
+   "CCAT",
+   "Garbage value"
+  ],
+  "answer": 2,
+  "explanation": "buf is static, so it exists for the whole program and both calls return the same address. strcpy writes \"CCAT\" into it and the second call prints it.",
+  "high_yield": true,
+  "tags": [
+   "strings",
+   "static",
+   "char-pointer"
+  ],
+  "source_pattern": "static buffer returned by pointer"
+ },
+ {
+  "id": "B-c_arrays_str-057",
+  "section": "B",
+  "topic": "c_arrays_str",
+  "difficulty": "medium",
+  "question": "What is the output of the following C code?\n\n```c\nif(strcmp(\"cdac\", \"cdac\"))\n    printf(\"Same\");\nelse\n    printf(\"Different\");\n```",
+  "options": [
+   "Different",
+   "Same",
+   "Compile time error",
+   "SameDifferent"
+  ],
+  "answer": 0,
+  "explanation": "strcmp returns 0 when the two strings are equal, and 0 is false, so the else branch runs. The labels in the code are deliberately misleading.",
   "high_yield": false,
   "tags": [
    "strings",
-   "ctype"
-  ]
+   "strcmp"
+  ],
+  "source_pattern": "strcmp returns 0 for equal strings"
+ },
+ {
+  "id": "B-c_arrays_str-058",
+  "section": "B",
+  "topic": "c_arrays_str",
+  "difficulty": "easy",
+  "question": "Which character marks the end of every string in C?",
+  "options": [
+   "'\\n' (newline character)",
+   "'0' (digit zero)",
+   "'\\0' (null character)",
+   "';' (semicolon)"
+  ],
+  "answer": 2,
+  "explanation": "The compiler appends the null character '\\0' (ASCII value 0) to every string constant. The digit '0' has ASCII value 48 and is an ordinary character.",
+  "high_yield": false,
+  "tags": [
+   "strings",
+   "null-terminator"
+  ],
+  "source_pattern": "string terminator"
+ },
+ {
+  "id": "B-c_arrays_str-059",
+  "section": "B",
+  "topic": "c_arrays_str",
+  "difficulty": "easy",
+  "question": "How many bytes does the array `s` occupy after the declaration `char s[] = \"CCAT\";`?",
+  "options": [
+   "5",
+   "4",
+   "6",
+   "8"
+  ],
+  "answer": 0,
+  "explanation": "The four characters plus the automatically added '\\0' need 5 bytes. 4 is the string length returned by strlen.",
+  "high_yield": false,
+  "tags": [
+   "strings",
+   "sizeof",
+   "null-terminator"
+  ],
+  "source_pattern": "bytes needed to store a string"
+ },
+ {
+  "id": "B-c_arrays_str-060",
+  "section": "B",
+  "topic": "c_arrays_str",
+  "difficulty": "medium",
+  "question": "What is the output of the following C code?\n\n```c\nchar s[] = \"Hello\";\nprintf(\"%c %c\", *s + 1, *(s + 1));\n```",
+  "options": [
+   "e e",
+   "H e",
+   "I l",
+   "I e"
+  ],
+  "answer": 3,
+  "explanation": "*s + 1 takes the first character 'H' and adds 1 to its code, giving 'I'. *(s + 1) is the second character 'e'.",
+  "high_yield": true,
+  "tags": [
+   "strings",
+   "precedence",
+   "pointer-notation"
+  ],
+  "source_pattern": "*s+1 versus *(s+1)"
+ },
+ {
+  "id": "B-c_arrays_str-061",
+  "section": "B",
+  "topic": "c_arrays_str",
+  "difficulty": "medium",
+  "question": "What is the output of the following C code?\n\n```c\nchar s[] = \"C-DAC\";\nint i;\nfor(i = 0; s[i] != '\\0'; i++);\nprintf(\"%d\", i);\n```",
+  "options": [
+   "6",
+   "5",
+   "0",
+   "4"
+  ],
+  "answer": 1,
+  "explanation": "The semicolon after for makes the loop body empty, so the loop just counts characters until '\\0': i ends at 5 and is printed once.",
+  "high_yield": false,
+  "tags": [
+   "strings",
+   "loops",
+   "empty-body"
+  ],
+  "source_pattern": "for loop with empty body counting characters"
+ },
+ {
+  "id": "B-c_arrays_str-062",
+  "section": "B",
+  "topic": "c_arrays_str",
+  "difficulty": "medium",
+  "question": "What is the output of the following C code?\n\n```c\nchar s[] = \"India\";\ns[2] = '\\0';\nprintf(\"%s %lu\", s, strlen(s));\n```",
+  "options": [
+   "India 5",
+   "In 2",
+   "In 5",
+   "Ind 3"
+  ],
+  "answer": 1,
+  "explanation": "Writing '\\0' at index 2 ends the string there, so %s prints In and strlen returns 2. The remaining characters are still in memory but are not part of the string.",
+  "high_yield": false,
+  "tags": [
+   "strings",
+   "embedded-null",
+   "strlen"
+  ],
+  "source_pattern": "placing '\\0' inside a string"
+ },
+ {
+  "id": "B-c_arrays_str-063",
+  "section": "B",
+  "topic": "c_arrays_str",
+  "difficulty": "hard",
+  "question": "What does the following C statement print?\n\n```c\nprintf(\"%c\", 2[\"PUNE\"]);\n```",
+  "options": [
+   "U",
+   "Compile time error",
+   "E",
+   "N"
+  ],
+  "answer": 3,
+  "explanation": "2[\"PUNE\"] is the same as \"PUNE\"[2], the third character of the literal, which is 'N'. Index 1 would give 'U'.",
+  "high_yield": false,
+  "tags": [
+   "strings",
+   "commutative-index"
+  ],
+  "source_pattern": "commutative indexing on a string literal"
+ },
+ {
+  "id": "B-c_arrays_str-064",
+  "section": "B",
+  "topic": "c_arrays_str",
+  "difficulty": "medium",
+  "question": "What is the output of the following C code?\n\n```c\nchar s[10];\ns = \"Hello\";\nprintf(\"%s\", s);\n```",
+  "options": [
+   "Compile time error",
+   "Hello",
+   "Garbage value",
+   "H"
+  ],
+  "answer": 0,
+  "explanation": "An array cannot be assigned with = after its declaration; s is not a modifiable lvalue. Use strcpy(s, \"Hello\") or initialise it in the declaration.",
+  "high_yield": false,
+  "tags": [
+   "strings",
+   "lvalue",
+   "compile-error"
+  ],
+  "source_pattern": "assigning a string to an array name"
+ },
+ {
+  "id": "B-c_arrays_str-065",
+  "section": "B",
+  "topic": "c_arrays_str",
+  "difficulty": "medium",
+  "question": "What is the output of the following C code?\n\n```c\nchar s[] = \"abc\";\nprintf(\"%d\", s[3]);\n```",
+  "options": [
+   "99",
+   "Garbage value",
+   "0",
+   "Compile time error"
+  ],
+  "answer": 2,
+  "explanation": "s has 4 elements: 'a', 'b', 'c' and the terminating '\\0' at index 3, whose value is 0. 99 is the code of 'c' at index 2.",
+  "high_yield": false,
+  "tags": [
+   "strings",
+   "null-terminator"
+  ],
+  "source_pattern": "value of the terminating '\\0'"
  }
 ]

@@ -1,177 +1,156 @@
 id: q_tsd
-title: Time, Speed & Distance
+title: "Time, Speed & Distance: Trains, Boats & Streams"
 section: A
 group: Quantitative Aptitude
-summary: A chapter on motion problems built from one relation, distance equals speed times time. It covers unit conversion, average speed, relative speed for trains and meetings, and boats in streams, with the shortcuts that make each a thirty-second question.
-est_minutes: 40
+summary: Three R.S. Aggarwal chapters built on distance = speed x time. Real C-CAT papers take one speed or train question in every paper and, in recent cycles, usually one on boats and streams, all at one-minute level with clean numbers.
+est_minutes: 41
 concepts:
-  - heading: Why this chapter matters and how C-CAT tests it
+  - heading: What the real paper asks
     body_md: |
-      Time, speed and distance is a favourite of aptitude papers because it looks like physics but needs only multiplication and division. The hard part is not the arithmetic; it is deciding which speed to use. Is the speed of the train relative to the ground or relative to the man walking beside it? Is the average speed the mean of two speeds? Does the boat's speed include the stream? A candidate who answers those three questions correctly will rarely lose marks here.
+      | Chapter | How often | Reported question types |
+      |---|---|---|
+      | Time and distance | every paper | speed in km/hr from metres and minutes; ratio of two speeds in mixed units; average speed for a round trip; late and early; partly on foot, partly by cycle |
+      | Trains | most papers | passes a pole or a standing man; platform or bridge; passes a moving man; two trains in the same or opposite directions; two trains leaving at different times, where do they meet |
+      | Boats and streams | recent papers | distance or time downstream; still-water speed from a downstream and an upstream trip; speed of the stream; round trip |
 
-      C-CAT-style papers usually contain a few of the following: a train crossing a pole, a platform or another train; an average-speed question for a round trip; a boat going downstream and upstream; two vehicles moving towards each other or one chasing another; and a unit-conversion or percentage-change question in which speed rises or falls by some percent. After this chapter you should be able to recognise each pattern from its first sentence and write down the setup in a single line.
-
-      The method throughout is to translate the words into the relation **distance = speed x time**, make the units agree, and then solve for the unknown. Most wrong answers come from mixing minutes with hours or metres with kilometres, so the chapter begins with the units.
-  - heading: The basic relation and its units
+      Not reported, so not covered here: races, circular tracks, escalators. Options are plain values, with "None of these", "Data inadequate" or "Cannot be determined" sometimes as the fourth option.
+  - heading: Basic relation and units
     body_md: |
-      Speed tells you how much distance is covered in one unit of time. If a car covers 150 km in 2.5 hours its speed is 150/2.5 = 60 km/h. The three quantities are tied together by one relation, which can be rearranged as needed: **distance = speed x time**, **speed = distance / time**, **time = distance / speed**. If you picture a triangle with distance on top and speed and time below, covering the quantity you want leaves the operation you need.
+      **Distance = Speed x Time**, so Speed = Distance / Time and Time = Distance / Speed. Units must agree.
 
-      The relation only works when the units agree. A speed in km/h needs a time in hours and gives a distance in kilometres; a speed in m/s needs seconds and gives metres. The two common speed units are linked by a factor you should know cold. One km/h is 1000 m in 3600 s, which is 5/18 m/s. So to go from **km/h to m/s multiply by 5/18**, and from **m/s to km/h multiply by 18/5**. For instance, 72 km/h = 72 x 5/18 = 20 m/s, and 15 m/s = 15 x 18/5 = 54 km/h.
-
-      Many questions give time in minutes. A bus running at 45 km/h for 40 minutes covers 45 x 40/60 = 30 km. A reliable habit is to convert minutes to a fraction of an hour immediately (40 min = 2/3 hour), rather than carrying a mixed unit forward. A handful of speeds make m/s clean and are favourites of question-setters: 36 km/h = 10 m/s, 54 km/h = 15 m/s, 72 km/h = 20 m/s, 90 km/h = 25 m/s, 108 km/h = 30 m/s. Recognise these and you can skip the conversion.
-  - heading: Speed and time move in opposite directions
+      - km/hr to m/s: multiply by **5/18**. m/s to km/hr: multiply by **18/5**.
+      - Learn these: 18 km/hr = 5 m/s, 36 = 10, 54 = 15, 72 = 20, 90 = 25, 108 = 30.
+      - Minutes to hours: divide by 60 (12 min = 1/5 hr, 20 min = 1/3 hr, 40 min = 2/3 hr, 45 min = 3/4 hr).
+      - x metres per minute = 0.06x km/hr (600 m a minute = 36 km/hr).
+      - **Ratio of speeds:** put both speeds in the same unit first, then reduce.
+      - For the same distance, speed and time are inverse: speeds a : b give times b : a. Speed down 20% means time up 25%.
+  - heading: Average speed, late and early, same time
     body_md: |
-      For a fixed distance, a higher speed means a shorter time. They are **inversely proportional**. If the speeds are in the ratio a : b, the times for the same distance are in the ratio b : a. If you drive at 60 km/h instead of 40 km/h (speeds 3 : 2), the journey takes 2/3 of the time.
-
-      This leads to the percent-change patterns that students often get wrong. If speed falls by 20%, the new speed is 0.8 of the old, so the time is 1/0.8 = 1.25 times as long, an increase of **25%**, not 20%. In general, if the speed falls by r%, the time increases by r x 100/(100 - r) percent. Conversely, a speed increase of 25% means the new time is 1/1.25 = 0.8 of the old, a 20% saving. The percentage change in time is always computed on the old time, which is a different base from that of the speed, so the two numbers differ.
-
-      A classic story question uses the same idea: "Walking at 3/4 of his usual speed, a man reaches his office 20 minutes late. What is his usual time?" Speeds are in the ratio 3 : 4, so times are in the ratio 4 : 3. The slow journey takes one-third longer than usual, and that extra third is 20 minutes, so the usual time is 60 minutes. The slow journey takes 80 minutes, and 80 - 60 = 20 confirms it.
-
-      Another form: "Walking at 3 km/h he is 10 minutes late; at 4 km/h he is 5 minutes early. How far is the destination?" Between the two plans the time differs by 15 minutes (a quarter of an hour). With distance D, D/3 - D/4 = 1/4, so D/12 = 1/4 and D = 3 km. The shortcut is D = v1 x v2/(v2 - v1) x total time difference in hours = 12 x 1/4 = 3.
-  - heading: Average speed - the mistake everyone makes once
+      - **Average speed = total distance / total time.** Never the plain mean of the speeds.
+      - Equal distances at a and b (round trip): **2ab/(a + b)**. 40 and 60 give 48; 80 and 120 give 96; 20 and 30 give 24.
+      - **Late and early:** at speed a he is p minutes late, at speed b (faster) he is q minutes early: d/a - d/b = (p + q)/60 hours, so **d = ab(p + q) / (60(b - a))**. If he is late both times, use the difference of the minutes.
+      - **Fraction of usual speed:** at m/n of the usual speed the time becomes n/m of the usual time. The change in time is the given minutes. At 3/4 speed, time is 4/3; the extra 1/3 = minutes late.
+      - **"At b km/hr instead of a km/hr he would cover d km more":** same time t, so t = d/(b - a) and the actual distance is a x t.
+      - **Partly at one speed, partly at another** (total distance D in T hours): let t hours be at the first speed, a x t + b(T - t) = D.
+  - heading: Relative speed, meeting and overtaking
     body_md: |
-      Average speed is **total distance divided by total time**. It is not the average of the speeds unless special conditions hold. Suppose you travel 60 km at 60 km/h and the next 60 km at 40 km/h. The first leg takes 1 hour and the second takes 1.5 hours. The total distance is 120 km and the total time is 2.5 hours, so the average speed is 120/2.5 = 48 km/h. The simple mean of the two speeds is 50, which is wrong, and it is almost certainly among the options.
-
-      Why is the answer smaller than 50? Because you spend more time at the slower speed. The average is pulled towards the speed you travel at for longer. When the **distances are equal**, the average speed is the harmonic mean, **2ab/(a + b)**; for 60 and 40 that is 2 x 60 x 40/100 = 48. When the **times are equal**, you spend equal time at each speed, and the average is the ordinary mean (a + b)/2. So if a car drives for one hour at 60 and one hour at 40, the average is 50.
-
-      The formula for equal distances appears so often that it is worth memorising, but it only applies to two equal parts. For unequal distances, or for three legs, fall back to total distance over total time. A trip of 90 km at 45 km/h and back at 30 km/h takes 2 h + 3 h = 5 h for 180 km, so the average is 36 km/h. Check with the formula: 2 x 45 x 30/75 = 36.
-
-      Be careful with wording: "average speed" is for the whole journey, while "average of the speeds" is rarely asked. If a question gives distances and times for each leg, always compute totals first.
-  - heading: Relative speed - the engine behind trains and meetings
+      - Opposite directions (towards each other): **add** the speeds.
+      - Same direction: **subtract** the speeds.
+      - Meeting: time = distance between them / sum of speeds.
+      - **Later start, same direction:** head start = first speed x delay. Time to catch up = head start / difference of speeds. Meeting point from the start = faster speed x that time.
+      - If the catching time is given instead, both have covered the same distance: faster speed x its time = slower speed x (its time + delay).
+  - heading: Trains
     body_md: |
-      When two objects move, what often matters is how fast the gap between them changes. This is their **relative speed**. If they move in **opposite directions** (or towards each other), the gap shrinks (or grows) by the **sum** of their speeds. If they move in the **same direction**, the gap changes by the **difference** of their speeds. Imagine two friends walking towards each other along a corridor at 3 m/s and 2 m/s; each second the gap closes by 5 m. If one walks behind the other at 3 and 2 m/s the gap closes by only 1 m each second.
+      A train has length, so the distance covered while crossing includes it. Work in metres, seconds and m/s.
 
-      Meeting problems follow directly. Two towns are 300 km apart and two cars leave at the same moment towards each other at 40 and 60 km/h. The closing speed is 100 km/h, so they meet after 300/100 = 3 hours; the faster car has gone 180 km and the slower one 120 km. The distances covered by each in the meeting time are in the ratio of their speeds. For a chase, suppose one car leaves two hours earlier at 30 km/h and a second follows at 50 km/h. The head start is 60 km and the gap closes by 20 km/h, so the second catches the first after 60/20 = 3 hours of its own travel.
+      | Train crosses | Distance | Speed to use |
+      |---|---|---|
+      | pole, signal, standing man | length of train | speed of train |
+      | platform, bridge, tunnel | train + platform | speed of train |
+      | man moving the same way | length of train | train - man |
+      | man moving the opposite way | length of train | train + man |
+      | another train, same direction | sum of lengths | difference of speeds |
+      | another train, opposite direction | sum of lengths | sum of speeds |
 
-      On a circular track of length 400 m, two runners at 5 and 3 m/s moving in opposite directions meet every 400/8 = 50 s; moving in the same direction the faster gains a full lap on the slower every 400/2 = 200 s. The principle is the same: the gap to be made up is one lap, and relative speed decides how long that takes.
-
-      The word "relative" also covers moving observers: when you sit in a car at 60 km/h and another car overtakes at 70 km/h, you see it moving at 10 km/h. For any problem featuring a moving observer, work in the observer's frame by subtracting or adding his speed.
-  - heading: Trains - what distance is really being covered
-    body_md: |
-      A train has length, and that length is what makes train problems different. To cross something, the train must cover its own length plus the length of whatever it crosses, because it has only finished crossing when its tail has passed the far end. Crossing a **pole, a signal or a standing man** involves no extra length, so the distance is the train's length. Crossing a **platform or a bridge** needs train length plus platform length. Crossing **another train** needs the sum of both lengths.
-
-      For a 150 m train that passes a pole in 10 s, speed = 150/10 = 15 m/s = 54 km/h. A 200 m train taking 25 s to cross a 300 m platform covers 500 m in 25 s, so its speed is 20 m/s, or 72 km/h. Keep both the distance and time in consistent units and convert only once at the end.
-
-      With two trains, use relative speed. Take trains of 150 m and 100 m running at 54 and 36 km/h. Moving in opposite directions, the relative speed is 90 km/h = 25 m/s, and the distance is 250 m, so they cross in 250/25 = 10 s. Moving in the same direction, the relative speed is 18 km/h = 5 m/s, so the faster one takes 250/5 = 50 s to pass the slower one completely. The two answers differ by a factor of five, so choosing the wrong direction is expensive.
-
-      When a train passes a man walking in the same direction at 6 km/h and takes 12 s to cross him, with length 180 m, the relative speed is 180/12 = 15 m/s = 54 km/h; since the man walks at 6 km/h in the same direction, the train goes at 54 + 6 = 60 km/h. If the man walked towards the train, you would subtract his speed instead.
+      - Pole in t1 seconds and platform (P metres) in t2 seconds: speed = P/(t2 - t1), train length = speed x t1.
+      - Two equal trains cross in opposite directions, one twice as fast: sum of speeds = total length / time = 3 x slower speed.
+      - When the answer is a speed, convert m/s back to km/hr at the end; in "passes a man" questions add back (same direction) or take off (opposite direction) the man's speed.
   - heading: Boats and streams
     body_md: |
-      A boat in still water has its own speed, say b. A stream flowing at speed s carries the boat along with it when it goes **downstream**, and works against it when going **upstream**. So the effective speeds are **downstream = b + s** and **upstream = b - s**. Think of walking on a moving walkway: with the belt you go faster, against it you slow down.
+      Let b = speed of the boat in still water and s = speed of the stream (current).
 
-      The two effective speeds contain both unknowns, which lets you recover them: **b = (downstream + upstream)/2** and **s = (downstream - upstream)/2**. Suppose a boat covers 24 km downstream in 2 hours and returns in 4 hours. Downstream speed is 12 km/h and upstream is 6 km/h. Then the boat's own speed is (12 + 6)/2 = 9 km/h and the stream's is (12 - 6)/2 = 3 km/h.
-
-      A round trip is a place where the average-speed error returns. Take b = 18 km/h and s = 3 km/h. Going 63 km downstream at 21 km/h takes 3 hours; coming back at 15 km/h takes 4.2 hours. The round trip of 126 km takes 7.2 hours, so the average speed is 17.5 km/h, not 18, because the boat spends longer going against the stream.
-
-      Another popular pattern: "Upstream takes three times as long as downstream for the same distance." Then the speed ratio is 3 : 1 downstream to upstream. So b + s = 3(b - s), which gives b = 2s. If b = 5 km/h, then s = 2.5 km/h. The ratio of times is the inverse of the ratio of speeds, again the same principle as before.
-  - heading: Exam patterns and how to attack each in under a minute
-    body_md: |
-      **"Convert km/h to m/s or the reverse."** Multiply by 5/18 for m/s. If the number is a multiple of 18 you can do it mentally (36 gives 10, 54 gives 15).
-
-      **"Train crosses a pole / platform."** Distance = train length (pole) or train plus platform. Divide by time. Check the unit of the answer before you pick an option.
-
-      **"Two trains, how long to cross."** Add the lengths, work out relative speed (add for opposite, subtract for same direction), convert km/h to m/s, divide. The three common errors are forgetting to add the lengths, using the wrong direction and not converting units.
-
-      **"Average speed for a round trip."** If the two distances are equal, use 2ab/(a + b). Otherwise add distances and times. Never average the speeds.
-
-      **"Boat downstream and upstream."** Write the two effective speeds and solve for b and s. If the question gives times for a distance, compute the speeds first.
-
-      **"Meeting or overtaking."** Compute the closing speed and divide the initial gap by it. For a chase with a head start, the gap is head start = slower speed x head start time.
-
-      **"Speed changes by r%."** Time changes by r x 100/(100 - r) percent in the opposite direction. For a 20% reduction, a 25% rise in time; for a 25% rise in speed, a 20% fall in time. If you are pressed, assume a convenient speed like 100 and a distance like 100 and compute directly.
-
-      When two options are close, think about which slip each one represents: the simple average of speeds, the unadded lengths, the unconverted unit. Recognising the slip is also an elimination tool.
-  - heading: If you remember only five things
-    body_md: |
-      First, distance = speed x time, and the units must agree; km/h to m/s is multiplication by 5/18, and the reverse is 18/5. Second, for a fixed distance speed and time are inversely proportional, so a fall of r% in speed raises the time by r x 100/(100 - r) percent. Third, average speed is total distance over total time; for two equal distances it is 2ab/(a + b), never (a + b)/2. Fourth, relative speed adds for opposite directions and subtracts for the same direction, and a train must cover its own length plus the length of whatever it crosses (just its own length for a pole). Fifth, with a stream, downstream = b + s and upstream = b - s, so b = (D + U)/2 and s = (D - U)/2.
+      - **Downstream** (with the stream) = b + s. **Upstream** (against it) = b - s.
+      - **b = (downstream + upstream)/2**, **s = (downstream - upstream)/2**.
+      - If a trip is given as "24 km in 2 hours", first turn each trip into a speed.
+      - Round trip of d km each way: time = d/(b + s) + d/(b - s).
+      - Finding s from a round-trip time: write the equation, or test the options (the numbers are chosen to divide exactly).
+      - Upstream takes k times as long as downstream over the same distance: b + s = k(b - s).
 formulas:
-  - name: Basic relation
-    formula: Distance = Speed x Time
-    note: Keep units consistent; km/h with hours, m/s with seconds.
   - name: Unit conversion
-    formula: km/h x 5/18 = m/s;  m/s x 18/5 = km/h
-    note: 36, 54, 72, 90 km/h are 10, 15, 20, 25 m/s.
+    formula: "km/hr x 5/18 = m/s; m/s x 18/5 = km/hr"
+    note: Trains are done in m/s, answers are often wanted in km/hr.
   - name: Average speed, equal distances
-    formula: 2ab/(a + b)
-    note: Never the simple mean of the two speeds.
-  - name: Average speed, equal times
-    formula: (a + b)/2
-    note: Only when the times, not the distances, are equal.
-  - name: Train crossing
-    formula: Time = (L1 + L2)/relative speed
-    note: Use L2 = 0 for a pole or a man.
-  - name: Relative speed
-    formula: Opposite - a + b;  same direction - a - b
-    note: Convert km/h to m/s before using lengths in metres.
-  - name: Speed change and time
-    formula: Time changes by r x 100/(100 - r) % if speed falls r%
-    note: Speed and time are inversely proportional.
-  - name: Meeting time
-    formula: t = D/(a + b)
-    note: Vehicles starting together towards each other.
+    formula: 2ab / (a + b)
+    note: Round trip or two equal legs. For unequal legs use total distance / total time.
+  - name: Late and early
+    formula: d = ab(p + q) / (60(b - a))
+    note: p minutes late at a km/hr, q minutes early at b km/hr.
+  - name: Catching up
+    formula: time = (first speed x delay) / (difference of speeds)
+    note: Meeting distance = faster speed x this time.
+  - name: Train and pole
+    formula: time = length of train / speed
+    note: Same for a standing man or a signal post.
+  - name: Train and platform
+    formula: time = (train + platform) / speed
+    note: Same for bridge and tunnel.
+  - name: Two trains
+    formula: "time = (L1 + L2) / (u + v) opposite; (L1 + L2) / (u - v) same direction"
+    note: Convert the relative speed to m/s.
   - name: Boat speeds
-    formula: B = (D + U)/2, S = (D - U)/2
-    note: D and U are downstream and upstream speeds.
+    formula: "down = b + s, up = b - s"
+    note: b in still water, s the stream.
+  - name: Still water and stream
+    formula: "b = (down + up)/2, s = (down - up)/2"
+    note: Half the sum and half the difference.
+  - name: Round trip by boat
+    formula: T = d/(b + s) + d/(b - s)
+    note: d is the one-way distance.
 shortcuts:
-  - For equal distances the average speed is the harmonic mean; for equal times it is the ordinary mean.
-  - Pick speeds that make m/s clean - 36, 54, 72, 90, 108 km/h are 10, 15, 20, 25, 30 m/s.
-  - "If the speed ratio is a : b, the time ratio for the same distance is b : a."
-  - For a late-and-early problem, distance = v1 v2/(v2 - v1) x total time difference in hours.
-  - In a meeting problem the distances covered are in the ratio of the speeds.
-  - Assume a convenient distance (such as the LCM of the speeds) to avoid fractions.
+  - "Multiples of 18 convert at sight: 36, 54, 72, 90, 108 km/hr are 10, 15, 20, 25, 30 m/s."
+  - "Round trip at a and b: 2ab/(a + b). The answer is always a little below the plain average."
+  - "Late-early questions: the time gap is the sum of the minutes (late + early); distance = gap in hours x ab/(b - a)."
+  - "Pole time and platform time: the extra seconds cover only the platform, so speed = platform / extra seconds."
+  - "Later start: gap = speed of the first x delay; it closes at the difference of speeds."
+  - "Boats: half the sum is the boat, half the difference is the stream."
+  - "Stream from a round-trip time: plug the options into d/(b + s) + d/(b - s); one of them gives whole or half hours."
 worked_examples:
-  - problem: A 200 m train crosses a 300 m platform in 25 seconds. Find its speed in km/h.
+  - problem: A man crosses a 450 m long road in 3 minutes. What is his speed in km/hr?
     solution_md: |
-      Distance covered = 200 + 300 = 500 m, time = 25 s, so speed = 500/25 = 20 m/s.
-
-      Convert: 20 x 18/5 = **72 km/h**.
-
-      A common slip is to use 300 m only, which gives 12 m/s = 43.2 km/h.
-  - problem: Two trains of lengths 150 m and 100 m run at 54 km/h and 36 km/h. How long to cross each other when (a) moving in opposite directions, (b) in the same direction?
+      450 m in 180 s = 2.5 m/s = 2.5 x 18/5 = **9 km/hr**.
+  - problem: A car goes from P to Q at 30 km/hr and returns at 60 km/hr. Find the average speed.
     solution_md: |
-      Total length = 250 m.
-
-      (a) Relative speed = 54 + 36 = 90 km/h = 25 m/s. Time = 250/25 = **10 s**.
-
-      (b) Relative speed = 54 - 36 = 18 km/h = 5 m/s. Time = 250/5 = **50 s**.
-  - problem: A man travels 90 km at 45 km/h and returns the same 90 km at 30 km/h. Find his average speed for the round trip.
+      2 x 30 x 60/(30 + 60) = 3600/90 = **40 km/hr** (not 45).
+  - problem: Walking at 4 km/hr a clerk is 9 minutes late; at 5 km/hr he is 6 minutes early. How far is the office?
     solution_md: |
-      Time out = 90/45 = 2 h. Time back = 90/30 = 3 h. Total time = 5 h for 180 km.
-
-      Average speed = 180/5 = **36 km/h**.
-
-      Check with 2ab/(a + b) = 2 x 45 x 30/75 = 36. The simple mean 37.5 is the trap.
-  - problem: A boat takes 2 hours to go 24 km downstream and 4 hours to return. Find the speed of the boat in still water and of the stream.
+      Gap = 15 minutes = 1/4 hour. d/4 - d/5 = 1/4, so d/20 = 1/4 and d = **5 km**.
+  - problem: Two trains leave a station at 9:00 a.m. and 9:30 a.m. in the same direction at 50 km/hr and 75 km/hr. How far from the station does the second overtake the first?
     solution_md: |
-      Downstream = 24/2 = 12 km/h. Upstream = 24/4 = 6 km/h.
-
-      Boat = (12 + 6)/2 = **9 km/h**. Stream = (12 - 6)/2 = **3 km/h**.
-  - problem: A student walking at 3 km/h reaches school 10 minutes late, and walking at 4 km/h reaches 5 minutes early. Find the distance to the school.
+      Head start = 50 x 1/2 = 25 km. Closing speed = 25 km/hr, so 1 hour. Distance = 75 x 1 = **75 km**.
+  - problem: A train 200 m long running at 90 km/hr crosses a platform in 20 seconds. Find the length of the platform.
     solution_md: |
-      The difference in time between the two walks is 15 minutes = 1/4 hour.
-
-      D/3 - D/4 = 1/4, so D/12 = 1/4 and **D = 3 km**.
-
-      Using the shortcut, 3 x 4/(4 - 3) x 1/4 = 3.
-  - problem: Two cars are 300 km apart and start together towards each other at 40 and 60 km/h. When and where do they meet?
+      90 km/hr = 25 m/s. Distance in 20 s = 500 m = train + platform, so platform = **300 m**.
+  - problem: A train 130 m long passes a man, running at 6 km/hr in the same direction, in 9 seconds. Find the speed of the train.
     solution_md: |
-      Closing speed = 100 km/h, so time = 300/100 = **3 hours**.
-
-      The slower car covers 40 x 3 = **120 km** from its start, and the faster covers 180 km.
-
-      The distances are in the ratio 40 : 60, the ratio of the speeds.
+      Relative speed = 130/9 m/s = 130/9 x 18/5 = 52 km/hr. Train = 52 + 6 = **58 km/hr**.
+  - problem: Two trains 110 m and 90 m long run in opposite directions at 42 km/hr and 30 km/hr. How long do they take to cross each other?
+    solution_md: |
+      Relative speed = 72 km/hr = 20 m/s. Distance = 200 m. Time = **10 seconds**.
+  - problem: A boat covers 30 km downstream in 2 hours and the same distance upstream in 3 hours. Find the speed of the boat in still water and of the stream.
+    solution_md: |
+      Downstream 15 km/hr, upstream 10 km/hr. Boat = (15 + 10)/2 = **12.5 km/hr**, stream = (15 - 10)/2 = **2.5 km/hr**.
+  - problem: A motorboat with a still-water speed of 9 km/hr goes 12 km downstream and returns in 3 hours. Find the speed of the stream.
+    solution_md: |
+      12/(9 + s) + 12/(9 - s) = 3 gives 12 x 18 = 3(81 - s x s), so 81 - s x s = 72 and s = **3 km/hr**. Check: 12/12 + 12/6 = 1 + 2 = 3 hours.
 traps:
-  - Averaging two speeds directly, when the average over equal distances is the harmonic mean and over unequal parts must be total distance over total time.
-  - Forgetting to add the lengths of the train and the platform, or of both trains, when the objects are of finite length.
-  - Subtracting speeds for trains moving in opposite directions, or adding them for trains moving the same way.
-  - Mixing minutes with hours or metres with kilometres in the same equation, so that the answer is off by a factor of 60, 1000 or 3.6.
-  - Taking the percent change in time equal to the percent change in speed, when the two are measured on different bases.
-  - Forgetting that a round trip in a stream is slower than the boat's own speed, because more time is spent against the current.
-  - Treating a man walking in the same direction as a stationary pole, instead of subtracting his speed from the train's.
+  - Taking the plain average of two speeds for a round trip (50 instead of 48).
+  - "Leaving the answer in m/s when km/hr is asked, or multiplying km/hr by seconds without converting."
+  - "Train and platform: forgetting to add the train's own length, or forgetting to take it off when the platform length is asked."
+  - "Two trains: using one length instead of the sum of the lengths."
+  - Adding speeds for the same direction or subtracting them for opposite directions.
+  - "Train passes a moving man: the distance is only the train's length, and the result of length/time is the relative speed, not the train's speed."
+  - "Later start: giving the distance run by the slower one after the delay instead of the distance from the starting station."
+  - "Boats: reporting the difference of the two speeds as the stream without halving it, or giving the stream when the still-water speed is asked."
+  - "Round trip by boat: using the still-water speed both ways."
+  - "Late and early: subtracting the minutes when one is late and the other early (they add)."
 high_yield:
-  - Train crossing a pole, a platform or another train.
-  - Average speed for a round trip.
-  - Boat upstream and downstream speeds, and finding the stream's speed.
-  - Meeting and overtaking problems.
-  - Percent change in speed and the matching change in time.
-quiz_ids: [A-q_tsd-001, A-q_tsd-004, A-q_tsd-005, A-q_tsd-006, A-q_tsd-007, A-q_tsd-008, A-q_tsd-009, A-q_tsd-010, A-q_tsd-012]
+  - Speed in km/hr from metres and minutes, and the ratio of two speeds given in different units.
+  - Average speed for a round trip at two speeds.
+  - "Train passes a pole or a standing man: find the length or the speed."
+  - "Train crosses a platform or bridge: find the time or the platform length."
+  - "Train passes a man moving in the same direction: find the train's speed."
+  - Two trains crossing in the same and in opposite directions.
+  - "Two trains leaving at different times: where are they together."
+  - "Boat: distance downstream in given minutes; still-water speed from a downstream and an upstream trip."
+  - "Boat round trip: total time, or the speed of the stream from the total time."
+quiz_ids: [A-q_tsd-013, A-q_tsd-014, A-q_tsd-017, A-q_tsd-015, A-q_tsd-020, A-q_tsd-022, A-q_tsd-023, A-q_tsd-007, A-q_tsd-006, A-q_tsd-025, A-q_tsd-027, A-q_tsd-030, A-q_tsd-031, A-q_tsd-032, A-q_tsd-033]

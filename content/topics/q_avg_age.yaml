@@ -1,180 +1,149 @@
 id: q_avg_age
-title: Averages, Ages & Mixtures
+title: Averages & Ages
 section: A
 group: Quantitative Aptitude
-summary: A chapter on the mean as total over count, and how to work with totals when members are added, removed or replaced. It then builds age problems from equations with past and future shifts, and mixtures from weighted means and alligation.
+summary: "Averages and problems on ages each appear in every real paper, one easy question each. Averages: always work with totals (average x count). Ages: name the present age, shift every person by the same number of years, and write one equation per statement."
 est_minutes: 40
 concepts:
-  - heading: Why this chapter matters and how C-CAT tests it
+  - heading: "What the paper asks"
     body_md: |
-      Averages, ages and mixtures are three topics that share a single skill: translating a sentence into a total or an equation and solving it. They are common in aptitude papers because the sentences sound ordinary - "the average of a class", "a father three times as old as his son", "rice at two different prices is mixed" - yet each one hides a small trap about what exactly is being averaged or when exactly the ages are measured.
+      | Chapter | Types seen in real papers and recalls |
+      |---|---|
+      | Averages | average of five numbers is 27, one excluded and it becomes 25, find the excluded number; run rate needed in the remaining overs; average price of one kind of article from the overall average; teacher's age when the class average rises; average of the first n natural numbers; replacing one member |
+      | Ages | ratio of ages now is 4 : 3 and one person's age after 6 years is given; "A is two years older than B who is twice as old as C, total 27"; "in 10 years A will be twice as old as B was 10 years ago"; father and son with a sum and a past multiple; ratio now and ratio after n years |
 
-      You can expect a few short questions in each flavour. For averages: the effect of replacing, adding or removing a member, the average of consecutive numbers, a batsman's average after another innings, or the combined average of two groups. For ages: a present-age question with a ratio or multiple, perhaps with "x years ago" or "after y years". For mixtures: the price of a blend, or the ratio in which two items must be mixed to reach a target price.
-
-      After this chapter you should be able to turn any average into a total, track how the total changes when the group changes, write age statements as linear equations with the right shift, and use a weighted mean or alligation for blends. Each type is solvable in well under a minute once you commit to working with totals.
-  - heading: What an average really is
+      All are one-equation questions with whole-number answers. Average speed is covered in the Time, Speed & Distance topic and mixture prices in Mixtures & Alligation.
+  - heading: "Averages: think in totals"
     body_md: |
-      The **average (arithmetic mean)** of a set of numbers is their sum divided by how many there are. The average of 12, 15, 18, 20 and 25 is 90/5 = 18. The statement can be turned around, and this is the form you will use most: **total = average x count**. If the average mark of 40 students is 55, then the marks add up to 40 x 55 = 2200.
+      **Average = total / count**, so **total = average x count**. Nearly every question is solved by writing two totals and subtracting.
 
-      Why is the total so useful? Because totals add, while averages do not. If you know the total, you can see exactly what changes when somebody joins, leaves, or is replaced, and then divide by the new count. Averages are a summary; totals are what you can actually manipulate. A habit worth building: the moment you see "average", write "total = ..." next to it.
+      | Type | Method |
+      |---|---|
+      | One number excluded or included | number = old total - new total (or new total - old total) |
+      | New member raises the average of n items by r | new member = new average + r x n (teacher = 15 + 1 x 24 = 39) |
+      | Member leaves | remove his value from the total, divide by the reduced count |
+      | One member replaced, average rises by r | new = old member + n x r (count stays n) |
+      | Two groups | (n1 x a1 + n2 x a2)/(n1 + n2), never the plain mean of a1 and a2 unless n1 = n2 |
+      | One group's average from the overall | group total = overall total - other group's total |
+      | Number in each group from the averages | alligation: n1 : n2 = (a2 - m) : (m - a1), where m is the overall average |
+      | Wrong entry | corrected average = old average + (correct - wrong)/n |
+      | Run rate | runs still needed / overs left |
+      | Batsman scores s in the nth innings and the average rises by r | old average = s - n x r, new average = s - (n - 1) x r |
+      | Every number multiplied by k and c added | average becomes k x average + c |
 
-      An average has an everyday picture: imagine all the values were poured into a pot and shared out evenly. Each person's share is the average. Values above the average give up some to the pot, and values below take some. The sum of these excesses and shortfalls, measured from the average, is always zero. This gives a quick way to compute averages of numbers that sit close together: pick a convenient guess, add the signed differences, and divide by the count. For 98, 101, 99, 102, guess 100: differences -2, +1, -1, +2 add to zero, so the average is exactly 100.
-  - heading: Adding, removing and replacing members
+      **Evenly spaced numbers.** The average is the middle value, or (first + last)/2.
+
+      | Set | Average |
+      |---|---|
+      | First n natural numbers | (n + 1)/2 |
+      | First n even numbers | n + 1 |
+      | First n odd numbers | n |
+      | First n multiples of k | k(n + 1)/2 |
+  - heading: "Ages: one unknown, shift everyone"
     body_md: |
-      When a member is **replaced**, the count stays the same, so the change in the total equals the count times the change in the average. If the average of 8 numbers is 40 and a number 56 is replaced by 80, the total rises by 24, so the average rises by 24/8 = 3, giving 43. Going backwards: if replacing one number by 30 raises the average of 5 numbers from 20 to 22, the total rose by 5 x 2 = 10, so the old number was 30 - 10 = 20.
+      1. Let the present age of the youngest (or the person asked for) be x, or use the ratio as 4k and 3k.
+      2. "n years ago" subtracts n from **every** person; "n years hence" adds n to every person.
+      3. Write one equation per statement and solve. Check the answer in the statement.
 
-      When a member is **added**, the count grows by one. The average of 9 numbers is 35 and a tenth is added so that the average becomes 37. The new total is 10 x 37 = 370, the old total is 9 x 35 = 315, so the new number is 55. A useful reading: the new number must first make up for the rise of 2 for each of the 10 members (20 in all) on top of the old average 35, so it is 35 + 20 = 55. In symbols, **new member = old average + (n + 1) x rise**, where n is the original count.
+      | Statement | Equation |
+      |---|---|
+      | Ratio of A and B is 4 : 3; after 6 years A will be 26 | 4k = 20, so k = 5 and B = 15 |
+      | Ratio now 3 : 4, after 5 years 4 : 5 | (3k + 5)/(4k + 5) = 4/5 |
+      | Ratio 5 years ago 2 : 3, 5 years hence 3 : 4 | (2k + 10)/(3k + 10) = 3/4; present ages are 2k + 5 and 3k + 5 |
+      | A is 3 years older than B, who is thrice C; total 38 | (3x + 3) + 3x + x = 38 |
+      | In 8 years A will be twice as old as B was 8 years ago; A = B + 6 | (B + 6) + 8 = 2(B - 8) |
+      | Father and son total 66; 3 years ago father was 4 times the son | 3 years ago the total was 66 - 6 = 60, split 4 : 1 |
+      | Father is 28 years older; in 4 years he will be twice the son | (s + 28) + 4 = 2(s + 4) |
+      | "I was as old as you are now when you were born" | parent's age = 2 x child's age |
+      | Children born at intervals of d years | ages x, x + d, x + 2d, ... |
 
-      When a member **leaves**, subtract their value from the total and divide by the reduced count. Ten of 40 students leave and their average was 40 against an overall of 55. Total before = 2200, leavers' total = 400, remaining total = 1800 for 30 students, an average of 60. Notice that the leavers were below the class average, so the average of those who remain is above 55.
+      **Facts that never change:** the difference of two ages is constant; the sum of k ages rises by k x n in n years; a ratio of ages changes with time.
 
-      The batting-average story is just the "add a member" case. A cricketer has an average of 36 after 11 innings and wants to raise it to 38 after the next. The required score is 36 + 12 x 2 = 60. Check: 11 x 36 = 396, plus 60 gives 456, and 456/12 = 38.
-  - heading: Groups, combined averages and corrected data
-    body_md: |
-      When two groups of different sizes are combined, the overall average is the **weighted mean**: (n1 x a1 + n2 x a2)/(n1 + n2). If 25 boys average 72 and 15 girls average 56, the totals are 1800 and 840, the overall total is 2640 for 40 students, and the average is 66. It is not the simple mean of 72 and 56, which would be 64, because there are more boys. The overall average always lies between the two group averages and is closer to the larger group.
-
-      A neat check follows from that: the combined average divides the gap between the group averages in the inverse ratio of their sizes. Here the gap is 16, and the boys and girls are in the ratio 5 : 3, so the average is 3/8 of the way from the boys' 72 towards the girls' 56, which is 72 - 6 = 66.
-
-      Another frequent pattern is a **correction**. The average of 10 numbers is found to be 40, but one number was read as 52 when it should have been 25. The total was too big by 27, so the correct average is 40 - 2.7 = 37.3. Whenever a mistake is found in the data, work out how far the total moves and shift the average by that amount divided by the count.
-
-      Averages of regular sequences have shortcuts. For any evenly spaced set of numbers (an arithmetic progression) the average is (first + last)/2, which is the middle value. The first n natural numbers average (n + 1)/2, the first n odd numbers average n, and the first n even numbers average n + 1. So the first 20 even numbers have average 21, and five consecutive odd numbers with a mean of 31 are 27, 29, 31, 33 and 35. If every number is multiplied by k and then increased by c, the average undergoes the same transformation: new average = k x old average + c.
-  - heading: Ages - setting up the equations
-    body_md: |
-      An age problem is a puzzle with a clock inside it. Each statement describes ages at a particular time - now, some years ago, or some years later - and your job is to express every statement in terms of present ages. The method is mechanical. Let the smaller or the most-referred-to person's present age be x. Express the other person's present age in terms of x using the present-time statement. Then, for each statement about the past or future, add or subtract the shift **from every person**, and write the condition as an equation.
-
-      Two facts hold in every age problem. The **difference** between two people's ages never changes. And after t years, the **sum** of the ages of k people rises by k x t (two people: 2t). These facts save time: for example, if the sum of two ages is 50 now, it was 40 five years ago and will be 60 five years later.
-
-      A first example: a mother is five times as old as her daughter now, and after 6 years she will be three times as old. Let the daughter be d, the mother 5d. After 6 years: 5d + 6 = 3(d + 6), so 5d + 6 = 3d + 18, 2d = 12, d = 6. The mother is 30. Check: after 6 years they are 36 and 12, and 36 is three times 12.
-
-      Another example uses both past and future: five years ago A was three times as old as B, and five years from now A will be twice as old. Let the present ages be a and b. Then a - 5 = 3(b - 5) and a + 5 = 2(b + 5). The first gives a = 3b - 10; the second gives a = 2b + 5. So 3b - 10 = 2b + 5, b = 15 and a = 35. Always plug your answer back into both statements, because an age problem with two statements is easy to misread.
-  - heading: Ages given as ratios
-    body_md: |
-      Many age questions state a ratio rather than a multiple. If the ratio of present ages is 3 : 5, write the ages as 3x and 5x. A ratio at another time gives an equation. Suppose the ratio after 6 years is 2 : 3. Then (3x + 6)/(5x + 6) = 2/3, so 3(3x + 6) = 2(5x + 6), which gives 9x + 18 = 10x + 12, so x = 6. The present ages are 18 and 30, and after six years they are 24 and 36, whose ratio is 2 : 3 as required.
-
-      It is tempting to apply the shift to the ratio itself, but a ratio does not shift: only the ages do. A ratio of 3 : 5 now does not become 3 + 6 : 5 + 6, that is 9 : 11, after six years unless the unit happens to be 1. This mistake is among the most common, so always shift ages, never ratio parts. Another trap is applying the shift to only one person, forgetting the other.
-
-      Sometimes the problem gives the sum of the ages instead. If the sum is 50 and one is 6 years older, the two ages are (50 + 6)/2 = 28 and (50 - 6)/2 = 22. For the average age of a group, think in totals: if the average age of 4 persons is 30 and a fifth person joins, making the average 28, the fifth person's age is 5 x 28 - 4 x 30 = 20. A family whose youngest has just been born provides a known extra step: before the birth the total was lower by that child's age, and the count was lower by one.
-  - heading: Mixtures and alligation
-    body_md: |
-      A **mixture** problem asks for the average price (or concentration) of a blend. It is a weighted mean in disguise. The price per kg of a mixture is the **total cost divided by the total quantity**. If 20 kg of rice at Rs 30 per kg is mixed with 30 kg at Rs 45 per kg, the total cost is 600 + 1350 = 1950 for 50 kg, so the mixture is worth Rs 39 per kg. If the mixture is sold at Rs 39 the dealer neither gains nor loses. The simple mean of 30 and 45 is 37.5, which is wrong because more of the dearer rice was used.
-
-      **Alligation** reverses the problem: given the two prices and the target price, find the ratio in which they must be mixed. Cheaper price c, dearer price d, mean m. The quantities are in the ratio (d - m) : (m - c), that is, the cheaper quantity is proportional to the distance of the dearer price from the mean, and vice versa. To get a mixture worth Rs 38 from rice at 30 and 45: the cheaper to dearer ratio is (45 - 38) : (38 - 30) = 7 : 8. Check with 7 kg and 8 kg: cost 210 + 360 = 570 for 15 kg, which is Rs 38 per kg.
-
-      Imagine a seesaw with the mean as the pivot: the further the price is from the pivot, the less of it you need to balance. That is why the quantities are in the inverse ratio of the distances.
-
-      The same weighted-mean logic works for any "mean of means" question: marks of two sections, speeds over equal and unequal distances, or concentration of acid in two solutions. Wherever you see "mixed" or "combined", reach for totals or alligation rather than the simple mean of the two values.
-  - heading: Exam patterns and how to attack each in under a minute
-    body_md: |
-      **"The average of n numbers is a; one is replaced by b."** The old number is b minus n times the change in the average (or plus, depending on direction). Think in totals.
-
-      **"The average rises by r when a new number is added."** New number = old average + (n + 1) x r. For a batsman's next innings, use exactly this.
-
-      **"Average of two groups."** Weighted mean; the answer lies between the two averages and nearer the bigger group. Eliminate any option that is not between them.
-
-      **"Average of consecutive or evenly spaced numbers."** Take the middle value, or (first + last)/2. For "first n even" use n + 1, for "first n odd" use n.
-
-      **"Each number changes by a rule."** Apply the same rule to the average: multiply by k and add c.
-
-      **"x years ago / after y years."** Name the present age, shift every person, write one equation per statement, solve, and verify in both.
-
-      **"Ratio of ages now and later."** Write 3x and 5x, then use the shifted ages in the later ratio.
-
-      **"Mixture price."** Total cost over total quantity. For the ratio to reach a target price use alligation (far over near).
-
-      If you are down to two options, check which slip would generate each one: the simple mean of the two averages, forgetting the new member in the count, or shifting only one age. The right answer is usually the one these slips do not produce.
-  - heading: If you remember only five things
-    body_md: |
-      First, an average is total divided by count, so work with totals: total = average x count, and a change in the average times the count equals the change in the total. Second, a replaced member changes the total by new minus old, an added member must supply the old average plus (n + 1) times the rise, and a combined average is a weighted mean that lies nearer the larger group. Third, the average of any evenly spaced list is (first + last)/2, which is the middle value. Fourth, in age problems define the present age, shift every person by the same number of years, and remember that differences never change while the sum of k ages rises by k times the shift; ratios never shift. Fifth, a mixture's price is total cost over total quantity, and alligation gives the ratio as (dearer - mean) : (mean - cheaper).
+      **Cannot be determined.** If only the ratio of present ages is given, the ratio after some years cannot be found (3 and 4 give 8 : 9 after 5 years, 15 and 20 give 4 : 5). Real papers use "Cannot be determined" and "Data inadequate" as live options.
 formulas:
   - name: Average and total
-    formula: Average = Total / Count;  Total = Average x Count
-    note: Work with totals whenever the group changes.
-  - name: Replacement
-    formula: New = Old + n x (change in average)
-    note: n is the number of members, which stays the same.
-  - name: Adding a member
-    formula: New member = old average + (n + 1) x rise
-    note: Rise is the increase in the average, n the old count.
-  - name: Weighted average
-    formula: (n1 a1 + n2 a2)/(n1 + n2)
-    note: Never the simple mean of a1 and a2 unless n1 = n2.
-  - name: Mixture price
-    formula: Mean price = total cost / total quantity
-    note: Use totals, not the mean of the prices.
-  - name: Alligation
-    formula: "Cheaper : Dearer = (d - m) : (m - c)"
-    note: c and d are the two prices, m the target price.
-  - name: Average of an AP
-    formula: (first + last)/2
-    note: Holds for any arithmetic progression, e.g. consecutive integers.
-  - name: Ages after t years
-    formula: Sum of k ages rises by k x t; differences stay fixed
-    note: Shift every person, never a single person or a ratio.
+    formula: "Average = Total / Count;  Total = Average x Count"
+    note: "Work with totals whenever the group changes."
+  - name: Member added
+    formula: "New member = new average + rise x old count"
+    note: "Same as (n + 1) x new average - n x old average."
+  - name: Member replaced
+    formula: "New member = old member + n x (rise in average)"
+    note: "Use a fall as a negative rise. The count n does not change."
+  - name: Two groups
+    formula: "Combined average = (n1 a1 + n2 a2)/(n1 + n2)"
+    note: "It lies between a1 and a2, nearer the bigger group."
+  - name: Group sizes by alligation
+    formula: "n1 : n2 = (a2 - m) : (m - a1)"
+    note: "m is the overall average, a1 < m < a2."
+  - name: Wrong entry
+    formula: "Correct average = old average + (correct value - wrong value)/n"
+    note: "Sign matters: a value read too low raises the corrected average."
+  - name: First n numbers
+    formula: "Natural: (n + 1)/2;  even: n + 1;  odd: n;  multiples of k: k(n + 1)/2"
+    note: "For any evenly spaced set the average is (first + last)/2."
+  - name: Required run rate
+    formula: "(target - runs scored) / overs remaining"
+    note: "Runs scored = overs bowled x run rate so far."
+  - name: Ages over time
+    formula: "Difference of ages is constant; sum of k ages changes by k x n in n years"
+    note: "Shift every person, never the ratio terms."
 shortcuts:
-  - For consecutive numbers the average is the middle value; the first n natural numbers average (n + 1)/2.
-  - Average speed and average mark questions use totals, not means of means.
-  - In ages, "x years ago" subtracts from every person, so subtract 2x from a two-person sum.
-  - Check each age answer by plugging back into both statements.
-  - A combined average lies between the group averages and nearer the larger group, which eliminates options quickly.
-  - If every value is transformed by k x + c, the average is transformed the same way.
+  - "Teacher or new member: new average + (rise x old count)."
+  - "Replacement: change in total = count x change in average, so add that to the person who left."
+  - "When a father becomes twice as old as his son, the son's age equals the difference of their ages."
+  - "For ratio-now and ratio-later questions where each term simply goes up by 1 (3 : 4 now, 4 : 5 after 5 years), one ratio unit equals the years added: k = 5."
+  - "Use the options: plug each candidate age back into the statement when the algebra looks long."
 worked_examples:
-  - problem: The average of 8 numbers is 40. One of the numbers, 56, is replaced by 80. Find the new average.
+  - problem: "The average of seven numbers is 20. If one number is excluded, the average becomes 18. Find the excluded number."
     solution_md: |
-      Old total = 8 x 40 = 320. New total = 320 - 56 + 80 = 344.
+      Total of seven = 140. Total of the remaining six = 108.
 
-      New average = 344/8 = **43**.
-
-      Shortcut: the total rose by 24, so the average rose by 24/8 = 3.
-  - problem: A cricketer has an average of 36 after 11 innings. How many runs must he score in his next innings to raise the average to 38?
+      Excluded number = 140 - 108 = **32**.
+  - problem: "In the first 10 overs of a 50-over match the run rate was 3.6. What run rate is needed in the remaining 40 overs to reach a target of 256?"
     solution_md: |
-      Total after 11 innings = 11 x 36 = 396. Required total after 12 innings = 12 x 38 = 456.
+      Runs made = 10 x 3.6 = 36. Runs needed = 256 - 36 = 220.
 
-      Runs needed = 456 - 396 = **60**.
-
-      Shortcut: 36 + 12 x 2 = 60.
-  - problem: 25 boys have an average mark of 72 and 15 girls have an average mark of 56. Find the average mark of all 40 students.
+      Required rate = 220/40 = **5.5**.
+  - problem: "3 chairs and 7 stools are bought at an average price of Rs 310. The average price of a stool is Rs 250. Find the average price of a chair."
     solution_md: |
-      Boys' total = 25 x 72 = 1800. Girls' total = 15 x 56 = 840.
+      Total = 10 x 310 = Rs 3100. Stools = 7 x 250 = Rs 1750.
 
-      Overall = 2640/40 = **66**.
-
-      The answer lies between 56 and 72 and nearer 72 because there are more boys. The simple mean 64 is the trap.
-  - problem: A mother is five times as old as her daughter. After 6 years she will be three times as old. Find their present ages.
+      Chairs = 3100 - 1750 = Rs 1350, so one chair averages **Rs 450**.
+  - problem: "The ratio of the present ages of X and Y is 5 : 4. After 8 years X will be 48. What is Y's present age?"
     solution_md: |
-      Let the daughter be d years, the mother 5d.
+      X is 40 now, so 5k = 40 and k = 8.
 
-      After 6 years: 5d + 6 = 3(d + 6), so 5d + 6 = 3d + 18, 2d = 12, d = 6.
-
-      Daughter **6 years**, mother **30 years**.
-
-      Check: after 6 years they are 12 and 36, and 36 = 3 x 12.
-  - problem: "The present ages of two people are in the ratio 3 : 5. After 6 years the ratio will be 2 : 3. Find their present ages."
+      Y = 4 x 8 = **32 years**.
+  - problem: "In 6 years, A will be twice as old as B was 6 years ago. A is now 5 years older than B. Find B's present age."
     solution_md: |
-      Present ages 3x and 5x. After 6 years: (3x + 6)/(5x + 6) = 2/3.
+      A = B + 5. In 6 years A is B + 11. Six years ago B was B - 6.
 
-      Cross-multiply: 9x + 18 = 10x + 12, so x = 6.
-
-      Present ages are **18 and 30**. After 6 years 24 and 36, whose ratio is 2 : 3.
-
-      Wrong approach: adding 6 to the ratio parts (9 : 11).
-  - problem: In what ratio must rice at Rs 30 per kg be mixed with rice at Rs 45 per kg so that the mixture is worth Rs 38 per kg?
+      B + 11 = 2(B - 6) gives B = **23 years** (A = 28; check: 34 = 2 x 17).
+  - problem: "The sum of the ages of a father and son is 50 years. Five years ago the father was 7 times as old as the son. Find the son's present age."
     solution_md: |
-      Cheaper : dearer = (45 - 38) : (38 - 30) = 7 : 8.
+      Five years ago the sum was 50 - 10 = 40, in the ratio 7 : 1, so the son was 5.
 
-      Check with 7 kg and 8 kg: cost = 210 + 360 = 570 for 15 kg, which is 570/15 = Rs 38 per kg.
-
-      The ratio is **7 : 8**.
+      The son is **10 years** old now (father 40).
 traps:
-  - Averaging the averages of unequal groups instead of dividing the combined total by the combined count.
-  - Forgetting that the new member is counted in the new total, so the count becomes n + 1.
-  - Mixing present and past ages in the same equation, or reading "x years ago" as a statement about the present.
-  - Applying the future-age shift to only one of two people, or adding the shift to the terms of a ratio.
-  - Taking the simple mean of two prices in a mixture instead of weighting by quantity.
-  - Reversing the alligation ratio, so that the cheaper item gets the larger share when the target is close to the dearer price.
-  - Forgetting to remove the leaver's own value from the total before dividing by the reduced count.
+  - "Taking the plain mean of two group averages when the groups are unequal."
+  - "Forgetting that a new member changes the count to n + 1, or that a replacement leaves it at n."
+  - "Adding only the rise (1.5 kg) to the replaced person's weight instead of n times the rise."
+  - "Using n/2 for the average of the first n natural numbers; it is (n + 1)/2."
+  - "Giving a total (Rs 300 for 4 pens) when the question asks for the average."
+  - "Shifting only one person's age, or subtracting n once from a two-person sum instead of 2n."
+  - "Giving the age n years ago, or the other person's age, when the present age of a particular person is asked; the options always contain these."
+  - "Assuming a ratio of ages stays the same after some years."
+  - "Reading 'twice as old as B was 10 years ago' as twice B's present age."
 high_yield:
-  - Average after replacing or adding a member.
-  - Batting average after one more innings.
-  - Ages with a past or future shift and a multiple or ratio.
-  - Combined average of two groups.
-  - Mixture price and the ratio found by alligation.
-quiz_ids: [A-q_avg_age-002, A-q_avg_age-003, A-q_avg_age-005, A-q_avg_age-007, A-q_avg_age-008, A-q_avg_age-009, A-q_avg_age-010, A-q_avg_age-011, A-q_avg_age-012]
+  - "Average of n numbers; one number excluded or included; find that number."
+  - "Teacher's age when including the teacher raises the class average by 1."
+  - "Required run rate in the remaining overs."
+  - "Average price of one kind of article from the overall average."
+  - "Average of the first n natural numbers."
+  - "Ratio of present ages with one future age given."
+  - "Ratio of ages now and after n years."
+  - "Three ages linked (A older than B, B a multiple of C) with the total given."
+  - "In n years A will be twice as old as B was n years ago."
+  - "Father-son: sum of ages and a multiple some years ago."
+quiz_ids: [A-q_avg_age-007, A-q_avg_age-010, A-q_avg_age-011, A-q_avg_age-013, A-q_avg_age-014, A-q_avg_age-015, A-q_avg_age-016, A-q_avg_age-017, A-q_avg_age-018, A-q_avg_age-021, A-q_avg_age-022, A-q_avg_age-023, A-q_avg_age-024, A-q_avg_age-026]

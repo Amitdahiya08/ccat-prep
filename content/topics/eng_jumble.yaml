@@ -1,140 +1,156 @@
 id: eng_jumble
-title: Para Jumbles & Sentence Ordering
+title: Sentence Arrangement (PQRS)
 section: A
 group: English
-summary: "A para jumble is a small logic puzzle: every sentence carries clues about what must come before and after it. This chapter teaches you to read those clues, to find the opener, to build mandatory pairs, and to use the answer options to cut the search so that most jumbles take under a minute."
-est_minutes: 36
+summary: "Sentence arrangement appears in some C-CAT slots and not in others: 0 to 2 questions per paper (2 in one July 2024 slot). A sentence or a short paragraph is split into four parts labelled P, Q, R and S, and the options are strings such as QPSR. These notes give the method for each of the three forms and the clues that fix the order."
+est_minutes: 35
 concepts:
-  - heading: "Why this matters and how C-CAT tests it"
+  - heading: "The three forms that are asked"
     body_md: |
-      A para jumble gives you four or five sentences in the wrong order, labelled P, Q, R, S (and sometimes T), and asks for the order that makes a meaningful paragraph. A second commonly reported form fixes the first and last sentences, S1 and S6, and asks you to arrange the four in between. In both forms the answer is one of four strings such as *QRPS*, and that fact is the most useful thing to know about the question: you do not have to build the whole paragraph from nothing, you only have to find clues that eliminate wrong strings.
+      | Form | What you are given | What you must find |
+      |---|---|---|
+      | **Parts of one sentence** | A fixed opening such as "It was only after" and four fragments P, Q, R, S | The order that makes one grammatical sentence |
+      | **Sentences of a paragraph** | Four sentences P, Q, R, S | The order that makes a sensible paragraph |
+      | **Fixed first (and last) sentence** | S1 (and sometimes S6) fixed, with P, Q, R, S in between | The order of the four middle sentences |
 
-      Candidates often treat jumbles as a matter of taste, reading each order and hoping it "flows". That is slow and unreliable. A paragraph written by a competent author is held together by visible threads: a noun introduced once and then replaced by a pronoun, a connector such as *however* that needs something to contrast with, a date that fixes a sequence, a question that needs its answer. Find those threads and the order is forced.
+      In every form the answer is one of four strings (for example QPSR), and that is the most useful fact about the question: **you do not build the order from nothing; you find one or two firm links and strike out the options that break them.**
 
-      After this chapter you should be able to find the opening sentence with confidence, link sentences by pronouns, connectors, time and logic, create fixed pairs and use them to remove options, and handle the S1-S6 version. You should also know when to stop: a jumble is worth about a minute, and if the clues are weak, the options usually reveal which pair to test.
+      Time: about 60 seconds each. With +3 / -1 marking, mark the answer once you have a firm link that leaves one option standing.
 
-  - heading: "Think of a paragraph as a chain"
+  - heading: "Parts of one sentence: let grammar decide"
     body_md: |
-      Imagine the sentences as links in a chain, where each link has a hook at one end and a loop at the other. A hook is something that points backward, such as a pronoun that needs a noun, or a connector that needs a previous idea. A loop is something that a later sentence may attach to, such as a newly introduced noun, a claim that needs an example, or a question that needs an answer. The first link has a loop but no hook, and the last link has a hook but usually no loop. Your task is to find which sentence has no hook, which has the clearest hook, and which loop fits which hook.
+      Here the clues are grammatical, not logical.
 
-      This picture explains why random order reads badly. If you put a sentence with a hook first, the reader meets *they* or *however* with nothing behind them, and the paragraph feels broken at once. It also explains why the connection must be specific. The pronoun *it* in a sentence does not link to just any earlier sentence; it needs a singular thing that was named earlier, and only one or two sentences in the set name such a thing. When you test a link, ask the question: "what does this word point back to, and is the pointed-to thing in the sentence that I have placed before it?"
+      1. **Read the fixed opening and ask what it needs next.**
+         - A subject ("The scientist", "Although the match") needs its **verb**.
+         - "It was only after / It was in 1947" needs the event or time, and then **that** + clause.
+         - An article or preposition at the end of a part needs a noun in the next part.
+      2. **Join the pairs that cannot be separated**: verb + object ("had to postpone" + "the final match"), preposition + noun, "who/which" + its verb, "to" + verb.
+      3. **Know the inverted openings.** After these the helping verb comes **before** the subject:
 
-      Keep a small running example in mind for all the sections below. Take a paragraph about a library: *Q: A library card gives access to more than books. R: Many branches lend films and tools. P: They also run free classes. S: It is, in short, a bargain.* The reasoning in each section below uses clues from this paragraph and some others.
+      | Opening | Pattern | Example |
+      |---|---|---|
+      | Hardly / Scarcely had | had + subject + past participle + **when** | Hardly had he sat down when the phone rang. |
+      | No sooner had | had + subject + past participle + **than** | No sooner had he sat down than the phone rang. |
+      | Not only | did/was + subject ... **but (also)** | Not only did he apologise but he also paid. |
+      | So + adjective | verb + subject + **that** | So heavy was the rain that the match was postponed. |
+      | Never / Seldom / Rarely | have/did + subject + verb | Never have I seen such a crowd. |
 
-  - heading: "Finding the opening sentence"
+      4. **Know the paired connectors.** One half tells you where the other goes: *although ... (yet)*, *both ... and*, *either ... or*, *neither ... nor*, *not only ... but also*, *so ... that*, *such ... that*, *the more ... the less/fewer*, *as soon as ...*, *unless ...*.
+      5. **Read the finished sentence once.** If any join sounds wrong, it is wrong.
+
+  - heading: "Sentences of a paragraph: find the opener"
     body_md: |
-      The opener is the sentence that can stand alone. It introduces the topic with a full noun phrase rather than a pronoun, and it contains no word that depends on an earlier statement. The words that rule a sentence out as an opener include pronouns that need a referent (*he, she, it, they, this, that, such, these*), connectors of addition, contrast or result (*also, however, but, yet, therefore, thus, then, besides*), and phrases like *in addition*, *on the other hand* or *as a result*. A definite article can also be a warning: *the problem* usually refers to a problem already mentioned, whereas *a problem* introduces one.
+      The opener is the sentence that can stand alone. It names the topic with a full noun and carries no word that points backward.
 
-      In the library example, P begins with *They* and so cannot open, S begins with *It is, in short*, a conclusion marker, and R names *Many branches*, which could open but says something specific that needs the claim of Q first. Q alone makes a general statement, introduces the subject *a library card* and promises more to follow ("more than books"). It is the opener.
+      A sentence **cannot** open the paragraph if it starts with or depends on:
+      - a pronoun without a noun: *he, she, it, they, this, that, these, such*;
+      - a connector: *however, but, yet, also, moreover, therefore, thus, so, then, later, as a result, in short*;
+      - "the + noun" where the noun has not been introduced (*the sorted material*, *this growth*, *that share*).
 
-      A good opener is often a general statement, a definition, a question, or a scene-setter that gives the time and place. Be careful with sentences that are general but contain a hidden hook, such as "Such behaviour is common among young birds", which looks like a general claim but begins with *Such*. Also remember that sometimes two sentences pass the no-hook test, for example a definition and a date; the options usually include only one of them as a starting letter, which settles the matter.
+      Typical openers: a general statement ("Water covers most of the Earth's surface"), a definition, or the first event of a story with the person's full name ("Ravi found a wallet lying on the road").
 
-  - heading: "Pronoun and noun links"
+      Check the first letters of the options. If your opener is the first letter of only one option, you are done.
+
+  - heading: "Links that fix the order"
     body_md: |
-      A pronoun points to the nearest suitable noun before it, and that noun must be in an earlier sentence. When you see *they*, find a plural noun in another sentence; when you see *it*, find a singular thing; for *he* or *she*, find a person. In the library example, *They* in P points to *Many branches* in R, so R must come before P, and the pair RP is fixed. Without even reading the rest you now know that any option with P before R is wrong.
+      | Clue | What it tells you | Example |
+      |---|---|---|
+      | **Pronoun** | The noun it stands for is in an earlier sentence | "*It* then moves north" comes after "The monsoon arrives in Kerala" |
+      | **This / that / such + noun** | The thing was described just before | "*This growth* puts pressure on housing" follows "Cities are growing faster than ever" |
+      | **Repeated word** | The second mention follows the first | "Cooked food was easier to digest" follows "they learned to cook food" |
+      | **a / an, then the** | *a* introduces, *the* refers back | "a wallet" comes before "the card" inside it |
+      | **Contrast word** (*however, but, yet*) | Follows the statement it contrasts with | "However, only a tiny share of it is fresh" follows "Water covers most of the Earth" |
+      | **Addition word** (*also, moreover, besides*) | Follows the first point of the same kind | |
+      | **Result word** (*therefore, thus, as a result, consequently*) | Follows the cause | "Careful use ... is therefore essential" closes the paragraph |
+      | **Time words** (*at first, then, later, soon, eventually, finally, today*) and **dates** | Earlier time first; *today/now* comes last | early June, then mid-July |
+      | **Process order** | Real-world sequence | separate waste, collect, sort, melt |
 
-      Demonstratives work the same way but are stronger. *This*, *that*, *these* and *such* summarise a whole idea. "This explains why jars found in ancient tombs were still edible" needs a sentence before it that gives an explanation, and "Such neighbourhoods keep shops, schools and offices within walking distance" needs a sentence that describes a kind of neighbourhood. When *this* is followed by a noun (*this problem*, *this method*), look for that noun or a description of it in an earlier sentence.
+      Two sentences joined by a firm link make a **mandatory pair** (for example R-P). Strike out every option in which the pair is reversed or split.
 
-      The reverse holds for the first mention of a thing. When a noun appears with *a* or with its full name, it is probably being introduced, so the sentence containing it comes before any sentence that refers to it with *the*, *it* or *they*. A sentence that names a person in full (*Maya Rao*) precedes one that uses only the surname or *she*. Learn to scan every sentence for its "first mention" and "back mention" words.
-
-  - heading: "Connectors and logical signals"
+  - heading: "Fixed first and last sentence (S1 ... S6)"
     body_md: |
-      Connectors tell you the logical relation between a sentence and the one before it. *Also, moreover, besides, in addition* signal an extra point on the same line. *However, but, yet, still, on the other hand* signal a contrast, so there must be something earlier to contrast with. *Therefore, thus, hence, so, consequently, as a result* signal a result that follows a cause. *For example, for instance* signal an illustration that follows a general claim. *First, next, then, later, finally* signal order in time or in steps, and *in short, in conclusion, to sum up* usually mark the final sentence.
+      1. Read S1 and S6 first; together they tell you where the paragraph starts and where it must arrive.
+      2. Find the sentence that **follows S1** naturally (it often picks up a noun from S1 with a pronoun, or begins with *at first*).
+      3. Find the sentence that **leads into S6** (S6 often begins with *thus, therefore, today, finally* and sums up the sentence before it).
+      4. With the first and last middle sentences fixed, only two orders are possible; one link between the remaining two settles it.
 
-      Beyond connectors, look for the larger patterns of reasoning. A **question** is followed by its answer. A **problem** is followed by its solution, and a **cause** by its effect. A **general statement** is followed by the example that supports it, while a **claim** is followed by the evidence. A **myth** ("many people believe that goldfish have a three-second memory") is followed by the correction ("trained goldfish have learned to ..."), and the correction usually starts with a contrast word such as *in fact* or *yet*. These pairs are what you use as mandatory pairs in the options.
+      When only S1 is given, do steps 2 and 4 and use the result or conclusion sentence as the last one.
 
-      Beware of one fault: a connector alone does not pick the exact position. *However* only says "after something I contrast with"; to place the sentence you must work out which earlier sentence it contrasts with. Read the sentence, name in plain words what it contradicts, and look for that claim among the others.
-
-  - heading: "Time, dates and chronological jumbles"
+  - heading: "Using the options"
     body_md: |
-      Some jumbles are a story or a history, and the right order is the order of events. The clues are dates (*in 1857, by 1900*), time expressions (*first, at last, the next day, after a while, finally*), and the order of the verbs. A story about a boy who is late for school will begin with the situation, move to the obstacle, and end with the result; a story about a process, such as the growth of a plant, follows the process from the seed to the fruit.
+      1. Find the opener (or the part that must follow the fixed opening). Strike options with a different first letter.
+      2. Find one mandatory pair. Strike options that break it.
+      3. If two options remain, look at the **first place where they differ** and test only that join.
+      4. Read the surviving order once from start to finish before marking.
 
-      Consider four sentences about a trip to the station: *P: She boarded the train. Q: She reached the station early. R: She bought a ticket. S: The train pulled out.* The natural order is Q (arrival), R (ticket), P (boarding), S (departure). No pronoun or connector is needed. You use real-world sequence knowledge, which is also what makes this form the easiest if you are calm. Be careful with stories that jump back in time; a past perfect (*had left*) often signals that the sentence tells something that happened before the main events and so belongs earlier than you might think.
-
-      For historical or scientific passages, an order from general to specific is common: a broad introduction, then the stages, then a current example. When two sentences both contain dates, put the earlier date first unless a flashback is signalled. When a sentence mentions *today* or *now*, it normally sits near the end.
-
-  - heading: "Using the options to cut the search"
-    body_md: |
-      The four options are a gift. Write them in a column and look at the first letters. If three of the four options begin with *Q*, then either Q is the opener or the question setter is trying to mislead you, and in either case testing Q first is efficient. If all four options begin with different letters, find the opener and the answer is probably the single option that starts with it. Next, look at the pairs. If you have found a fixed pair such as RP, strike out every option in which P comes before R, or in which another sentence separates them where they must be adjacent.
-
-      The method in practice has three moves. Find the opener, strike options. Find one solid pair (a pronoun with its noun, a question with its answer), strike options. If two options remain, compare them at the first place they differ and ask which of the two is better supported by a clue. It is rare to need more than these three moves; most four-sentence jumbles are solved by the first two.
-
-      Do not stop after the first two sentences. A common error is that the first pair is right, the options split on the later part, and the candidate guesses. Check the last sentence too, because the conclusion is often easy to recognise: *therefore, thus, in short, finally*, or a sentence that sums up the whole idea. An option that places a concluding sentence in the middle is wrong whatever else it gets right.
-
-  - heading: "The S1 and S6 form: fixed first and last sentences"
-    body_md: |
-      When S1 and S6 are given, the opener problem disappears, but a new task takes its place: you must connect S1 to the first free sentence and the last free sentence to S6. Read S1 and S6 first and describe the paragraph in a few words: what is it about, and what does it conclude? Then scan P, Q, R and S for the sentence that answers S1 naturally, and for the sentence that leads into S6.
-
-      Here is an example. S1: *Honey is one of the few foods that hardly ever spoils.* S6: *Small wonder, then, that it was once used to treat wounds.* The four to arrange are: *P: Bacteria need water to grow, and honey has very little. Q: This explains why jars found in ancient tombs were still edible. R: The main reason lies in its chemistry. S: It is also naturally acidic, which discourages microbes further.* S1 says honey rarely spoils; the natural next sentence is R, which promises a reason. P gives the first reason (little water). S adds a second with *also*. Q begins with *This explains why*, which needs the reasons to be given first, and S6 says "small wonder, then", which follows from the proof in Q. The order is R, P, S, Q.
-
-      Notice what each clue contributed. *The main reason* in R answers S1, so R is first. *Also* in S requires a previous reason, so P comes before S. *This explains* in Q requires the reasons to be complete, so Q comes after S. *Small wonder, then* sits in S6 and needs a sentence about the long life of honey, which is Q. With S1 and S6 fixed, every other sentence has a hook, and the order falls out.
-
-  - heading: "Worked patterns and how long to spend"
-    body_md: |
-      Two small patterns recur. In the first, a general statement is followed by two or three supporting points and a closing comment. For example: *Q: Many cities now synchronise traffic lights along main roads. R: Sensors count vehicles and adjust the green signal. S: Drivers therefore spend less time idling at crossings. P: Such a system also saves fuel and cuts pollution.* Q opens because it is a general statement with no hook. R describes how it works. S gives the first benefit, using *therefore*. P says *Such a system also*, so it must follow a description of the system and a first benefit, and the answer is QRSP.
-
-      In the second, a short narrative moves forward in time, and you must place each event by the logical sequence and the time signals. In any form, test your chosen order by reading it once from beginning to end: if a pronoun has no noun, or a *however* has nothing to contrast with, something is out of place.
-
-      Budget about 60 to 75 seconds for a four-sentence jumble and a little more for a five-sentence one. If after 30 seconds you have an opener and one pair, look at the options and pick the survivor. If you cannot find any firm clue, choose the option that has the opener you think most likely and the least suspicious pairs, mark it, and move on, because an unanswered question scores zero while a good elimination guess has a positive expected value under +3 and -1 marking.
+      Do not read all four options in full as paragraphs and choose the one that "sounds best": after two readings every order begins to sound possible.
 
   - heading: "If you remember only five things"
     body_md: |
-      First, the opener is a self-contained sentence that introduces the topic with a noun and has no pronoun, demonstrative or connector that points backward. Second, link sentences by what they point back to: *they* and *it* need a noun in an earlier sentence, *this* and *such* need an idea, and *however* needs something to contrast with. Third, look for pairs that must stay together, such as a question and its answer, a claim and its example, or a noun and its pronoun, and delete every option that splits them. Fourth, in a story or a history, follow time: dates, *first, then, finally*, and the past perfect for earlier events. Fifth, let the options help: find the opener, find one solid pair, and compare the two survivors at the first place they differ. In an S1-S6 paragraph, use S1 to find the sentence that follows it and S6 to find the sentence that leads into it.
-formulas: []
+      1. The options are the tool: find one firm link, eliminate, repeat.
+      2. A part or sentence beginning with a pronoun, *this/such*, or a connector is not the opener.
+      3. Hardly ... when, no sooner ... than, not only ... but also, so ... that: the helping verb comes before the subject.
+      4. Time words and dates give the order of a story or a history; *today* and *therefore* usually close it.
+      5. Always read the final order once; a pronoun with no noun before it means a mistake.
+formulas:
+  - name: Elimination routine
+    formula: "opener -> one mandatory pair -> compare the last two options at the first difference"
+    note: "Most four-part questions are settled by the first two steps."
+  - name: Hardly / Scarcely
+    formula: "Hardly had + subject + past participle ... when ..."
+    note: "Hardly and scarcely take when; no sooner takes than."
+  - name: Not only
+    formula: "Not only + did/was + subject + verb ... but (subject) also ..."
+    note: "The 'but also' part always comes second."
+  - name: So ... that
+    formula: "So + adjective + verb + subject + that + result"
+    note: "Example: So heavy was the rain that the match was postponed."
+  - name: The more ... the less
+    formula: "The + comparative + clause, the + comparative + clause"
+    note: "Each half begins with 'the' + a comparative word."
 shortcuts:
-  - "Spot a mandatory pair (a sentence with 'Such behaviour' must come after the behaviour is described) and strike options that split it."
-  - "A sentence with a definite article or pronoun but no earlier noun cannot be first."
-  - "Conclusions contain therefore, thus, in short, finally, or 'small wonder, then'."
-  - "Write the options in a column and look at the first letters; the opener decides most of them."
-  - "Question-answer, problem-solution, claim-example and myth-correction are strong mandatory pairs."
-  - "In story jumbles, put events in real-world order; a past perfect clause belongs earlier."
-  - "If two options remain, compare them at the first position where they differ and ask which has the clearer clue."
+  - Look at the first letters of the four options before anything else; they limit the possible openers.
+  - A sentence with 'also' can never be the first of its kind; a sentence with 'therefore' or 'thus' is usually last or second last.
+  - In a story, the sentence with the person's full name comes first and the sentences with he or she follow.
+  - A part ending in a verb that needs an object (had to postpone, did the stranger return) must be followed by the part holding that object.
+  - A part beginning with 'that', 'when', 'than', 'but' or 'and' cannot come first after the fixed opening.
+  - With S1 and S6 given, fix the sentence after S1 and the sentence before S6 first.
 worked_examples:
-  - problem: "P: They also run free classes. Q: A library card gives access to more than books. R: Many branches lend films and tools. S: It is, in short, a bargain. Arrange in order."
+  - problem: |
+      Parts of a sentence. "Scarcely had / P: when it began to rain / Q: the farmers / R: and they ran for shelter / S: finished sowing". Options: (a) QSPR (b) SQPR (c) QSRP (d) PRQS
     solution_md: |
-      Q is a general standalone opener; P starts with *They* and S with *It is, in short*, so neither can open.
-      *They* in P points to *Many branches* in R, so R comes before P (pair RP).
-      S is a conclusion (*in short*), so it is last. Order: **QRPS**.
-  - problem: "P: Elections follow. Q: Parties announce candidates. R: The government dissolves parliament. S: Campaigns begin. Arrange in order."
+      "Scarcely had" takes **subject + past participle**: Q then S ("the farmers finished sowing"). "Scarcely" pairs with **when**, so P is next; R begins with "and" and follows P. Order **QSPR**, option (a). Sentence: Scarcely had the farmers finished sowing when it began to rain and they ran for shelter.
+  - problem: |
+      Parts of a sentence. "The committee decided / P: until the audit report / Q: to delay the payment / R: had been examined / S: by all its members". Options: (a) PRSQ (b) QPRS (c) QRPS (d) PQRS
     solution_md: |
-      This is a chronological chain of events: the government dissolves parliament (R), parties name candidates (Q), campaigns begin (S), and elections follow (P).
-      Order: **RQSP**. No pronouns are needed because the real-world sequence fixes the order.
-  - problem: "Which of these cannot open a paragraph: 'It then moves north.' or 'The monsoon arrives in early June.'?"
+      "decided" needs **to + verb**: Q first. Only (b) and (c) start with Q. "until the audit report" (P) needs its verb "had been examined" (R), so P-R, and "by all its members" (S) tells who examined it. Order **QPRS**, option (b).
+  - problem: |
+      Paragraph. P: It was soon carried by merchants to Arabia and then to Europe. Q: Today no branch of science could work without it. R: The decimal system of numbers was developed in ancient India. S: There it slowly replaced the clumsy Roman numerals. Options: (a) RSPQ (b) PRSQ (c) RPQS (d) RPSQ
     solution_md: |
-      *It then moves north* begins with the pronoun *It* and the sequence word *then*, so it depends on an earlier sentence that names the thing that moves.
-      *The monsoon arrives in early June* introduces the subject with a full noun phrase and a date. So the first sentence cannot open the paragraph, and the second can.
-  - problem: "Q: Many cities now synchronise traffic lights along main roads. R: Sensors count vehicles and adjust the green signal. S: Drivers therefore spend less time idling at crossings. P: Such a system also saves fuel and cuts pollution. Arrange in order."
+      **Opener**: R, the only sentence with a full noun and no backward pointer (P and S have "it", Q has "Today ... it"). Strike (b). **Pair**: "There" in S means Europe, named at the end of P, so P-S. Strike (a). "Today" closes the paragraph, so Q is last: **RPSQ**, option (d).
+  - problem: |
+      Paragraph. P: The animal, however, refused to leave the gate. Q: The dog's owner had gone abroad for a month. R: Neighbours offered it food and a place to sleep. S: It sat there every evening until he returned. Options: (a) QRPS (b) RQPS (c) QPRS (d) QRSP
     solution_md: |
-      Q is a general statement with no hook, so it opens. R describes how the system works.
-      S states the first benefit (*therefore*). P says *Such a system also*, so it follows both the description and the first benefit.
-      Order: **QRSP**.
-  - problem: "S1: Honey is one of the few foods that hardly ever spoils. P: Bacteria need water to grow, and honey has very little. Q: This explains why jars found in ancient tombs were still edible. R: The main reason lies in its chemistry. S: It is also naturally acidic, which discourages microbes further. S6: Small wonder, then, that it was once used to treat wounds. Arrange P, Q, R, S."
+      Q names the dog and its owner in full, so it opens; R and S use "it" and P has "however". "however" in P must contrast with an offer, so R-P. "there" in S means the gate named in P, so P-S. Order **QRPS**, option (a).
+  - problem: |
+      Fixed first and last sentence. S1: A bill does not become law the moment it is drafted. P: If both Houses pass it, it goes to the President. Q: It is first introduced in one House of Parliament. R: Members debate it and may suggest changes. S: The other House then takes it up in the same way. S6: Only after the President signs it does it become an Act. Options: (a) QSRP (b) QRSP (c) RQSP (d) QRPS
     solution_md: |
-      R promises a reason, so it follows S1. P gives the first reason and S adds a second with *also*.
-      Q begins with *This explains why*, so it must come after the reasons, and S6 (*small wonder, then*) follows the evidence in Q.
-      Order: **RPSQ**.
+      After S1, "first" in Q starts the process: Q. Before S6 (the President signs) must come P, which sends the bill to the President. That leaves R and S for the middle: debate in the first House (R) comes before "The other House then" (S). Order **QRSP**, option (b).
 traps:
-  - "Picking an opener that begins with a pronoun or demonstrative, which has no noun behind it."
-  - "Ignoring a mandatory pair and choosing an option that separates it, such as a noun and the sentence that says 'they'."
-  - "Stopping after the first two sentences without testing the rest of the order against the options."
-  - "Treating a mid-paragraph 'however' as a possible opener, when it must contrast with a previous claim."
-  - "Placing a concluding sentence (therefore, in short) in the middle because the rest of the string looks right."
-  - "Forgetting that a past perfect sentence often describes an earlier event, and ordering a story strictly by the sentence tense."
-  - "Reading for 'flow' and personal taste instead of testing each pronoun and connector against an actual earlier noun or idea."
-  - "In S1-S6 questions, not reading S1 and S6 first, so the middle sentences are linked to each other but not to the frame."
+  - Choosing an opener that begins with he, it, they, this, such or however.
+  - Putting the 'also' sentence before the first point it adds to.
+  - Placing a 'therefore' or 'thus' sentence in the middle when it sums up the whole paragraph.
+  - "After 'Hardly had' or 'Not only', putting the subject before the helping verb, or pairing hardly with than and no sooner with when."
+  - Splitting a verb from its object or a relative pronoun (who, which) from the noun it describes.
+  - Getting the first pair right and guessing the rest; the options usually differ in the last two positions.
+  - Stopping at an order that merely sounds acceptable without checking every pronoun against the sentence before it.
+  - Forgetting that with S1 and S6 given, the last middle sentence must lead into S6.
 high_yield:
-  - "Four-sentence PQRS jumbles built on pronoun and connector links."
-  - "Chronological narrative jumbles."
-  - "Six-sentence orderings with fixed S1 and S6."
-  - "Question-answer and claim-example pairs."
-quiz_ids:
-  - A-eng_jumble-001
-  - A-eng_jumble-004
-  - A-eng_jumble-007
-  - A-eng_jumble-010
-  - A-eng_jumble-013
-  - A-eng_jumble-016
-  - A-eng_jumble-019
-  - A-eng_jumble-022
-  - A-eng_jumble-025
-  - A-eng_jumble-028
+  - "Four parts P, Q, R, S with options like QPSR; 0-2 questions per paper."
+  - "Parts of one sentence after a fixed opening: subject needs verb, verb needs object, 'It was ... that'."
+  - "Paragraph of four sentences in time order: dates, at first, later, today."
+  - "Pronoun and 'this / such' links that create a mandatory pair."
+  - "Inverted openings: Hardly had ... when, No sooner had ... than, Not only did ... but also, So ... that."
+  - "Fixed first and last sentence (S1 and S6) with P, Q, R, S between them."
+quiz_ids: [A-eng_jumble-001, A-eng_jumble-004, A-eng_jumble-010, A-eng_jumble-013, A-eng_jumble-016, A-eng_jumble-033, A-eng_jumble-034, A-eng_jumble-035, A-eng_jumble-036, A-eng_jumble-037, A-eng_jumble-039]

@@ -142,6 +142,9 @@ def check_question(q, where: str, topics: dict[str, dict], file_topic: str, is_g
     if "source_pattern" in q and not isinstance(q["source_pattern"], str):
         rep.err(f"{tag}: source_pattern must be a string")
         ok = False
+    if "set_id" in q and not (isinstance(q["set_id"], str) and re.fullmatch(r"[a-z0-9_]{2,24}", q["set_id"])):
+        rep.err(f"{tag}: set_id must be a short lowercase id")
+        ok = False
     return ok
 
 
@@ -183,7 +186,11 @@ def check_duplicates(by_topic: dict[str, list[dict]], scope: set[str] | None, re
     seen_text: dict[str, str] = {}
     for topic, qs in by_topic.items():
         in_scope = scope is None or topic in scope
-        items: list[tuple[str, str, set[str]]] = []
+        items: list[tuple[str, str, set[str], str | None]] = []
+        set_sizes = Counter(q.get("set_id") for q in qs if isinstance(q.get("set_id"), str))
+        for sid, n in set_sizes.items():
+            if in_scope and not 2 <= n <= 5:
+                rep.err(f"{topic}: set '{sid}' has {n} questions (sets need 2-5)")
         for q in qs:
             qid = str(q.get("id"))
             if qid in seen_ids:
@@ -201,13 +208,15 @@ def check_duplicates(by_topic: dict[str, list[dict]], scope: set[str] | None, re
                 seen_text[text] = qid
             toks = set(text.split())
             if in_scope:
-                for other_id, other_text, other in items:
+                for other_id, other_text, other, other_set in items:
                     if other_text == text:
                         continue
+                    if q.get("set_id") and q.get("set_id") == other_set:
+                        continue  # set members share one passage or setup on purpose
                     union = len(toks | other)
                     if union and len(toks & other) / union >= NEAR_DUP_JACCARD:
                         rep.err(f"{qid}: near-duplicate of {other_id} (token Jaccard >= {NEAR_DUP_JACCARD})")
-            items.append((qid, text, toks))
+            items.append((qid, text, toks, q.get("set_id")))
 
 
 def check_notes(root: Path, topics: dict[str, dict], by_topic, scope: set[str] | None, strict: bool, rep: Report) -> None:

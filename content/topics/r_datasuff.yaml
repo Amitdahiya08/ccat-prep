@@ -2,154 +2,69 @@ id: r_datasuff
 title: Data Sufficiency
 section: A
 group: Reasoning
-summary: Data sufficiency asks whether the information given is enough to answer a question, not what the answer is. This chapter teaches the judging order, the difference between a value question and a yes-or-no question, the usual ways in which a statement turns out to be insufficient, and how to decide quickly without solving everything.
-est_minutes: 22
+summary: A question followed by statements I and II; decide which statements are needed to answer it. Seen in the
+  2019 paper (year of birth); zero or one question. You never need the actual answer, only whether it can be found.
+est_minutes: 32
 concepts:
-- heading: "Why this topic matters and how C-CAT tests it"
+- heading: What the paper asks
   body_md: |
-    Data sufficiency is a different kind of question from almost everything else in a reasoning paper. You are given a question, such as "What is the value of x?" or "Is n divisible by 6?", followed by two statements. You are not asked for the answer. You are asked whether the statements, taken alone or together, contain enough information to find it. The four options say which of these situations holds: the first statement alone is enough, the second statement alone is enough, both are needed together, or even both together are not enough.
+    2019: a year-of-birth question with the stem "Which statement(s) is/are needed to find the answer?" and the options Only I / Only II / Both I and II together / Data insufficient. Example of the pattern: "In which year was Sunil born? I. Sunil is 27 years younger than his father. II. Sunil's sister Meena, who was born in 1992, is 30 years younger than their father." (Both: the father was born in 1962, so Sunil in 1989.)
 
-    Candidates commonly report this format in the reasoning section, usually as a short run of questions on numbers, ages, percentages, profit and loss, and simple geometry. The mathematics involved is school level. What makes the question tricky is the temptation either to solve completely, which wastes time, or to stop too early and call a statement sufficient because it looks promising. A statement that narrows a number down to two values is not sufficient; a statement that gives a value only after some cleverness is.
-
-    After this chapter you should be able to read the question, decide whether it asks for a value or for a yes-or-no verdict, test each statement on its own and then both together in a fixed order, and recognise the handful of devices by which setters make a statement look sufficient when it is not.
-- heading: "What \"sufficient\" means"
+    The questions are reasoning-flavoured: age or birth year, blood relation, ranking or comparison, day or date, a simple count.
+- heading: Method
   body_md: |
-    A statement is sufficient when it allows exactly one answer to the question. For a value question, that means exactly one possible value. For a yes-or-no question, it means the answer is always yes or always no, whichever it is. A statement that allows two values, or that makes the answer yes in some cases and no in others, is insufficient, even if it is closer to a complete answer than the other statement.
+    1. Read the question and note what kind of answer it needs (one year, one person, one day).
+    2. Take statement **I alone**, forgetting II. Does it fix a single answer?
+    3. Take statement **II alone**, forgetting I.
+    4. Only if neither works alone, **combine** them.
+    5. If the combination still leaves two or more possible answers, the data is insufficient.
 
-    Compare two questions about the same statement. Question one: "What is x? Statement: x squared is 16." Here x could be 4 or -4, so there are two values and the statement is insufficient. Question two: "Is x equal to 4 or -4? Statement: x squared is 16." Now the answer is always yes, so the statement is sufficient, even though it did not tell you the value of x. This contrast is the core of the topic: sufficiency is relative to the question, not to the statement in isolation.
-
-    Two background rules apply. First, the statements are true and never contradict each other, so you do not have to test whether a pair is consistent. Second, you use only the facts of the question and ordinary knowledge, such as the number of days in a week or the formula for the area of a rectangle. You must not import assumptions from the real world, such as supposing that an unnamed age is a whole number or that two people are the same height.
-- heading: "The order of judging"
+    "Sufficient" means exactly one answer. Do not carry information from one statement into the other during steps 2 and 3, and do not assume anything not stated (for example that two people are of the same age).
+- heading: Typical patterns
   body_md: |
-    The safest routine has four steps. First, read the question and write down exactly what must be found: a number, a name, or a yes or no. Second, take Statement I alone and ask whether it fixes a single answer, ignoring Statement II completely. Third, take Statement II alone in the same way, ignoring Statement I. Fourth, only if neither is sufficient alone, put the two together and ask whether the pair fixes a single answer. The four possible outcomes then give the four options.
-
-    The most common error is to carry information from one statement into the judging of the other. When you evaluate Statement II alone, you must forget everything that Statement I told you. If you let Statement I leak in, you will call II sufficient when it is not, and your answer will lean towards "II alone" or "either alone" when it should have been "both together".
-
-    A second tip is to test statements in the order that makes the task lighter. Often the second statement is a tidy equation, and the first is wordy; judge the tidy one first, and you may know the answer to the whole question after one step. Keep a small table on your rough sheet: I: yes/no, II: yes/no, together: yes/no, and fill it in as you go.
-
-    A note on the options. Many data sufficiency questions in textbooks have a fifth option, "each statement alone is sufficient". The four-option version used in this practice bank leaves that out, and questions are constructed so that the case does not arise. If you meet the fifth option in another paper, choose it when both statements fix the same single answer separately.
-- heading: "Value questions and how statements fail"
-  body_md: |
-    For a value question, a statement fails in a small number of ways, and learning them is the quickest route to speed. The statement may give too few equations, such as one equation in two unknowns. With a - b = 4 alone you cannot find a and b, or a + b. The statement may give an equation with more than one solution, such as a quadratic: y squared - 5y + 6 = 0 has solutions 2 and 3, so it does not fix y. The statement may involve a square or an absolute value, hiding a plus-or-minus: x squared is 16 allows two values, and |x| = 3 does too. The statement may be a restriction rather than a value, such as "x is a prime less than 10", which allows 2, 3, 5 and 7. And the statement may fix a ratio when you need an amount: knowing that 30% of a class are girls does not give the class size.
-
-    Putting statements together is often the cure for these failures. Two equations in two unknowns usually fix both. A square plus a sign condition, such as x squared = 49 and x > 0, fixes x = 7. A ratio plus one actual amount fixes the whole. A quadratic with a restriction, such as y squared - 5y + 6 = 0 and y is a prime less than 3, fixes y = 2. When you combine two statements, ask whether the combination gives exactly one value, not merely whether it narrows things down.
-
-    Do not solve more than is needed. If one statement gives an equation in a single unknown that is linear, you can see at once that it fixes the unknown; there is no need to compute the value. Save arithmetic for the cases where the result is not obvious, such as a quadratic where the roots might coincide with a restriction.
-- heading: "Yes-or-no questions"
-  body_md: |
-    A yes-or-no question changes what sufficiency means. You do not need to find a value; you need the answer to be the same in every case that the statement allows. A statement that always gives "no" is as sufficient as one that always gives "yes". A statement that gives "yes" for some cases and "no" for others is not sufficient.
-
-    The procedure is to look for a counterexample. Take the question "Is the positive integer n divisible by 12?" with Statement I, "n is divisible by 4", and Statement II, "n is divisible by 3". Alone, I allows n = 4 (answer no) and n = 12 (answer yes), so it is insufficient. II allows n = 3 (no) and n = 12 (yes), so it is insufficient. Together, n is divisible by both 4 and 3, and since 4 and 3 share no factor, n is divisible by their product, 12; the answer is always yes. So both together are needed.
-
-    Now change the numbers. Take the question "Is n divisible by 12?" with I, "n is divisible by 6", and II, "n is divisible by 9". Together, n must be a multiple of the lowest common multiple of 6 and 9, which is 18. But 18 is not divisible by 12, while 36 is. So together we have a no and a yes, and the pair is not sufficient. The difference between the two cases is that 4 and 3 have no common factor, whereas 6 and 9 share a factor of 3, so their combination is not their product. This is the most common trap in divisibility questions.
-
-    For a yes-or-no question about sign or size, such as "Is x greater than 0?", test with a negative number, zero, a fraction and a large number. If I says "x cubed is greater than 0", then x must be positive, because a cube has the same sign as its base; I is sufficient. If II says "x squared is greater than 0", then x can be -3, so II is not.
-- heading: "Word-problem questions: ages, work, profit"
-  body_md: |
-    In word problems, count the unknowns and count the independent equations. Each statement contributes zero or more equations, and sufficiency means you end up with as many independent equations as unknowns, with no hidden second solution.
-
-    Take an age question. "How old is Neel? I. Neel is 4 years older than Pia. II. In 6 years, the sum of the ages of Neel and Pia will be 40." The unknowns are Neel's age n and Pia's age p. Statement I gives n - p = 4, one equation, insufficient. Statement II gives (n + 6) + (p + 6) = 40, so n + p = 28, one equation, insufficient. Together, n - p = 4 and n + p = 28 give n = 16, so both together are sufficient.
-
-    A work question: "In how many days can A alone finish a job? I. A and B together can finish it in 10 days. II. B alone can finish it in 15 days." Statement I gives A's rate plus B's rate, 1/10 per day, but not A's alone. II gives only B's rate. Together, A's rate is 1/10 - 1/15 = 1/30, so A alone takes 30 days. Both together are needed.
-
-    A profit question: "What is the cost price of an article? I. It is sold for Rs 900. II. It is sold at a profit of 25%." Together, the selling price is 125% of the cost, so the cost is 900 / 1.25 = Rs 720. Neither alone works, because a selling price without a profit rate, or a rate without an amount, leaves the cost open.
-
-    When the question mixes in a hidden condition, such as "integer sides" or "whole numbers", use it. A perimeter of 40 gives sides summing to 20 in a rectangle, and with integer sides there are several pairs (1, 19), (2, 18) and so on, so the area is not fixed unless something else restricts it.
-- heading: "Geometry and number-property questions"
-  body_md: |
-    For geometry, ask what is needed to fix the shape or the measure, and whether each statement supplies it. A triangle with two sides given, 9 and 12, is a right triangle if the third side is 15, since 9 squared plus 12 squared is 81 + 144 = 225, which is 15 squared. Knowing only that the third side is an integer leaves many possibilities, so it does not decide whether the triangle is right-angled, but knowing that it equals 15 does. The principle is that a measure, not a property that merely holds for many values, is what makes a statement sufficient.
-
-    For number properties, such as prime, even, divisible by, or a perfect square, build a short list of small counterexamples. A statement "n is odd" does not decide whether n is prime, because 9 is odd and not prime while 7 is odd and prime. A statement "n is greater than 10" adds nothing about primality either. Together, odd and greater than 10 still allow 13 (prime) and 15 (not), so the pair is insufficient. When a property can be both true and false among the numbers the statement allows, the statement is not sufficient.
-
-    A final class is the calendar and the weekday. "On which weekday does the 20th fall? I. The first Monday of the month is on the 4th." The first Monday on the 4th means that the 4th is a Monday, so 11th, 18th are Mondays and the 20th is two days later, a Wednesday. Here one statement is enough because the weekday of one date fixes all the others in the month.
-- heading: "Attacking the question in under a minute"
-  body_md: |
-    Start by writing down what is asked and its type. Then judge I alone, II alone, and then both. For each judgement, aim to spend ten to fifteen seconds: you are looking for a decisive feature, not for a solution. If the statement gives a single linear equation in one unknown, it is sufficient. If it gives one equation in two unknowns, it is not, unless a constraint such as "integers" or "positive" shrinks the possibilities to one. If it involves squares or absolute values, look for the sign ambiguity. If it is a yes-or-no question, find a pair of examples, one yes and one no, to kill the statement quickly.
-
-    Elimination also helps. If you have decided that Statement I alone is not sufficient and Statement II alone is not sufficient, then your answer must be one of the last two options, and you only need to decide whether the pair together is enough. If you decide that I alone is sufficient, you only need to check II alone, and the final answer is either "I alone" or, if the pair format has it, "either alone".
-
-    And accept that you will not always know. If a question needs more than a minute, mark the likeliest option and move on. The marking scheme gives +3 for a correct answer and subtracts 1 for a wrong one, so a guess that you believe has better than a one-in-four chance of being right is worth making.
-- heading: "If you remember only five things"
-  body_md: |
-    First, sufficient means a single answer to the question: one value for a value question, always yes or always no for a yes-or-no question. Second, judge I alone, then II alone, forgetting I, then the two together, in that order. Third, squares, absolute values and quadratics hide a second solution, and ratios without an amount fix nothing. Fourth, for yes-or-no questions hunt for a counterexample; in divisibility, remember that two divisors fix the product only if they share no common factor. Fifth, count unknowns against independent equations, and do not solve more than you need.
+    - **Birth year / age**: a year plus an age difference fixes another year; a difference alone does not.
+    - **Comparison**: to find the tallest of three you need a full chain (P > Q and Q > R). If the two top candidates are never compared, the data is insufficient.
+    - **Day of the week**: one known date-and-day fixes every other date of that month; the number of days in the month does not help.
+    - **Relation**: one statement that links both persons is enough; extra family facts are padding.
+    - **Count from a percentage**: a percentage alone gives no count; a percentage plus the matching number does.
 formulas:
-- name: Sufficient for a value question
-  formula: exactly one possible value
-  note: Two values (for example plus and minus) means insufficient.
-- name: Sufficient for a yes-or-no question
-  formula: the answer is the same in every case allowed
-  note: Always no is as sufficient as always yes.
-- name: Equation count
-  formula: independent equations >= unknowns
-  note: One equation in two unknowns never fixes both, unless integer or sign limits help.
-- name: Divisibility by a product
-  formula: divisible by a and by b implies divisible by lcm(a, b)
-  note: It implies divisibility by a x b only when a and b have no common factor.
-- name: Combined work rate
-  formula: rate of A = combined rate - rate of B
-  note: Rates add; days are reciprocals of rates.
-- name: Selling price and profit
-  formula: cost price = selling price / (1 + profit fraction)
-  note: Needs both a rupee amount and a rate.
+- name: Decision order
+  formula: I alone -> II alone -> both -> not sufficient
+  note: Stop at the first step that fixes one answer.
+- name: Percentage and part
+  formula: whole = part / (percentage / 100)
+  note: 14 boys = 70% gives 20 students.
 shortcuts:
-- Judge Statement II alone as if Statement I did not exist.
-- A square or an absolute value in a statement is a signal to test the negative root.
-- For yes-or-no, find one "yes" example and one "no" example; if you can, the statement is insufficient.
-- Count unknowns and independent equations before doing any arithmetic.
-- If both statements alone fail, the answer is one of the last two options; decide by testing the pair.
+- Do not calculate the final value; stop when you see it can be found.
+- A statement that does not mention the thing asked can never be sufficient alone.
+- Try to build two different cases from the same data; if you can, it is not sufficient.
 worked_examples:
-- problem: What is the value of the integer x? I. x squared = 49. II. x is greater than 0.
+- problem: In which year was Anita born? I. Anita's brother Vivek was born in 1998. II. Anita celebrated her 18th
+    birthday in 2015.
   solution_md: |
-    Statement I alone gives x = 7 or x = -7, two values, so it is not sufficient. Statement II alone says only that x is positive, which allows infinitely many values.
-
-    Together, x squared = 49 and x > 0 give x = 7 only. Both statements are needed, so the answer is **both together are sufficient, but neither alone is**.
-- problem: Is the positive integer n divisible by 12? I. n is divisible by 6. II. n is divisible by 9.
+    I alone: no link between the ages. II alone: 2015 - 18 = 1997. **II alone is sufficient.**
+- problem: Who is the tallest of P, Q and R? I. P is taller than Q. II. R is shorter than Q.
   solution_md: |
-    Statement I alone allows n = 6 (not divisible by 12) and n = 12 (divisible), so it is not sufficient. Statement II alone allows n = 9 (no) and n = 36 (yes), so it is not sufficient either.
-
-    Together, n is a multiple of lcm(6, 9) = 18. The multiple 18 is not divisible by 12, but 36 is. The pair gives both a no and a yes, so **even both together are not sufficient**.
-- problem: In how many days can A alone finish a job? I. A and B together finish it in 10 days. II. B alone finishes it in 15 days.
+    I alone: R unknown. II alone: P unknown. Together P > Q > R. **Both are needed.**
+- problem: Who is the heaviest among A, B, C and D? I. A is heavier than B and C. II. D is heavier than C.
   solution_md: |
-    Statement I alone gives only the combined rate, 1/10 of the job per day, so A's rate is open. Statement II alone gives B's rate and says nothing about A.
-
-    Together, A's rate is 1/10 - 1/15 = 1/30 of the job per day, so A alone takes 30 days. The answer is **both together are sufficient, but neither alone is**.
-- problem: Is the real number x less than 1? I. x squared is less than 1. II. x is greater than -1.
-  solution_md: |
-    Statement I says that x squared < 1, which means -1 < x < 1. Every such x is less than 1, so the answer is always yes and Statement I alone is sufficient.
-
-    Statement II says x > -1, which allows 0.5 (yes) and 5 (no), so it is not sufficient. The answer is **Statement I alone is sufficient, but II alone is not**.
-- problem: What is the cost price of an article, in rupees? I. It is sold for Rs 900. II. It is sold at a profit of 25%.
-  solution_md: |
-    A selling price alone does not fix the cost, since the profit could be anything; a profit percentage alone does not fix an amount. Neither statement alone is enough.
-
-    Together, selling price = 125% of cost price, so cost price = 900 / 1.25 = Rs 720. The answer is **both together are sufficient, but neither alone is**.
-- problem: How old is Neel? I. Neel is 4 years older than Pia. II. After 6 years, the sum of Neel's and Pia's ages will be 40.
-  solution_md: |
-    Let Neel be n and Pia be p. Statement I gives n - p = 4, one equation in two unknowns, so it is not sufficient. Statement II gives n + p + 12 = 40, so n + p = 28, again one equation in two unknowns.
-
-    Together, n - p = 4 and n + p = 28 give n = 16. The answer is **both together are sufficient, but neither alone is**.
+    A and D are never compared, so either could be the heaviest. **Not sufficient even together.**
 traps:
-- Leaking information from Statement I into the judging of Statement II, which turns an insufficient statement into an apparently sufficient one.
-- Calling a statement sufficient because it gives x squared = 16, when it allows two values and so fixes nothing.
-- Solving the whole problem to a numerical answer when only the decision "enough or not" is needed, which wastes time.
-- Assuming two divisors fix their product, when they do so only if they share no common factor, as the 6-and-9 example shows.
-- Confusing a yes-or-no question with a value question, so that a statement giving "always no" is wrongly rejected as having no value.
-- Importing an unstated assumption, such as that an age is a whole number or that an unnamed length is an integer, to rescue a statement.
-- Treating a percentage as an amount, as in "30% of the class are girls", which gives no class size without an actual count.
-- Not noticing that a statement is a restriction such as "greater than 10", which narrows the cases without fixing any one of them.
+- Using statement I while testing statement II alone.
+- Marking 'both' when one statement alone already answers the question.
+- Marking 'both' because the statements look related, without checking that a single answer comes out.
+- Assuming unstated facts.
 high_yield:
-- Value questions where one statement gives a square or a quadratic and the other gives a sign or a restriction.
-- Divisibility yes-or-no questions with two statements about divisors.
-- Age, work and profit questions where each statement supplies one equation.
-- Yes-or-no questions about sign, such as whether a number is positive, with cubes and squares in the statements.
+- Year of birth from an age difference and a known year.
+- Comparison of three or four persons.
+- Day of the week of a date.
 quiz_ids:
-- A-r_datasuff-001
-- A-r_datasuff-002
-- A-r_datasuff-003
-- A-r_datasuff-004
-- A-r_datasuff-005
 - A-r_datasuff-007
-- A-r_datasuff-008
-- A-r_datasuff-011
+- A-r_datasuff-009
+- A-r_datasuff-012
 - A-r_datasuff-013
-- A-r_datasuff-015
+- A-r_datasuff-016
+- A-r_datasuff-017
+- A-r_datasuff-018
+- A-r_datasuff-019
+- A-r_datasuff-020

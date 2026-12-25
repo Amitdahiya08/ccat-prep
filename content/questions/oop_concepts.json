@@ -1,865 +1,973 @@
 [
- {
-  "id": "B-oop_concepts-001",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "easy",
-  "question": "Wrapping data and the functions that work on it into a single unit, and restricting direct access to the data, is called:",
-  "options": [
-   "Polymorphism",
-   "Inheritance",
-   "Encapsulation",
-   "Recursion"
-  ],
-  "answer": 2,
-  "explanation": "A class bundles data members with member functions and uses access specifiers to protect the data; that bundling plus protection is encapsulation. Polymorphism is about one interface with many forms and inheritance is about reuse of a parent class.",
-  "high_yield": false,
-  "tags": [
-   "encapsulation"
-  ]
- },
- {
-  "id": "B-oop_concepts-002",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "easy",
-  "question": "Showing only the essential features of an object and hiding the implementation details is the idea of:",
-  "options": [
-   "Overloading",
-   "Abstraction",
-   "Inheritance",
-   "Dynamic memory allocation"
-  ],
-  "answer": 1,
-  "explanation": "Abstraction exposes what an object does (its interface) and hides how it does it. A car driver uses the steering wheel without knowing the mechanism. It is often confused with encapsulation, which is the mechanism of bundling and access control.",
-  "high_yield": false,
-  "tags": [
-   "abstraction"
-  ]
- },
- {
-  "id": "B-oop_concepts-003",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "easy",
-  "question": "Class C is derived from class B, and class B is derived from class A. This form of inheritance is:",
-  "options": [
-   "Multilevel inheritance",
-   "Multiple inheritance",
-   "Hierarchical inheritance",
-   "Single inheritance"
-  ],
-  "answer": 0,
-  "explanation": "A chain A -> B -> C is multilevel. Single has one base and one derived class, multiple has two or more direct bases, hierarchical has several classes derived from one base.",
-  "high_yield": true,
-  "tags": [
-   "inheritance",
-   "types"
-  ],
-  "source_pattern": "inheritance"
- },
- {
-  "id": "B-oop_concepts-004",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "medium",
-  "question": "In C++, class D derives from B and C, and both B and C derive from A. The ambiguity of having two copies of A inside D is removed by:",
-  "options": [
-   "Making A's members private",
-   "Declaring D as a friend of A",
-   "Using function overloading in D",
-   "Declaring A as a virtual base class of B and C"
-  ],
-  "answer": 3,
-  "explanation": "This is the diamond problem. With `class B : virtual public A` and `class C : virtual public A`, D holds a single shared A subobject. Access specifiers or overloading do not change how many A subobjects exist.",
-  "high_yield": true,
-  "tags": [
-   "inheritance",
-   "diamond"
-  ],
-  "source_pattern": "inheritance"
- },
- {
-  "id": "B-oop_concepts-005",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "easy",
-  "question": "Which of the following is an example of compile-time (static) polymorphism?",
-  "options": [
-   "Virtual function call through a base pointer",
-   "Function overloading",
-   "Overriding a base class method",
-   "Dynamic_cast on a base reference"
-  ],
-  "answer": 1,
-  "explanation": "The compiler picks an overloaded function by looking at argument types, so the binding is early. Virtual calls and overriding are resolved at run time using the object's real type.",
-  "high_yield": true,
-  "tags": [
-   "polymorphism",
-   "compile-time"
-  ],
-  "source_pattern": "polymorphism"
- },
- {
-  "id": "B-oop_concepts-006",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "easy",
-  "question": "Run-time polymorphism in C++ is achieved through:",
-  "options": [
-   "Function overloading",
-   "Operator overloading",
-   "Virtual functions and base class pointers or references",
-   "Templates"
-  ],
-  "answer": 2,
-  "explanation": "A virtual function lets the call be resolved by the dynamic type of the object. Overloading, operator overloading and templates are all settled at compile time.",
-  "high_yield": true,
-  "tags": [
-   "polymorphism",
-   "run-time"
-  ],
-  "source_pattern": "polymorphism"
- },
- {
-  "id": "B-oop_concepts-007",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "medium",
-  "question": "Which statement correctly distinguishes overriding from overloading?",
-  "options": [
-   "Overloading needs inheritance while overriding does not",
-   "Overriding requires different parameter lists in the subclass",
-   "Overriding redefines an inherited method with the same signature in a subclass; overloading uses the same name with different parameters",
-   "Both are resolved only at run time"
-  ],
-  "answer": 2,
-  "explanation": "Overriding keeps the name and parameter list and replaces the parent's behaviour in the child. Overloading needs no inheritance and the parameter lists must differ. Overloading is a compile-time choice, overriding is a run-time choice.",
-  "high_yield": true,
-  "tags": [
-   "overloading",
-   "overriding"
-  ],
-  "source_pattern": "overloading"
- },
- {
-  "id": "B-oop_concepts-008",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "easy",
-  "question": "Which statement about a constructor is correct?",
-  "options": [
-   "It has the same name as the class and no return type",
-   "It must always return void",
-   "It can be declared static",
-   "It is called explicitly like a normal method after object creation"
-  ],
-  "answer": 0,
-  "explanation": "A constructor is named like its class and has no return type, not even void. It runs automatically when the object is created. It cannot be static since it initialises a particular object.",
-  "high_yield": false,
-  "tags": [
-   "constructor"
-  ]
- },
- {
-  "id": "B-oop_concepts-009",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "medium",
-  "question": "In C++, which of the following cannot be declared virtual?",
-  "options": [
-   "Destructor",
-   "Ordinary member function",
-   "Constructor",
-   "Pure member function"
-  ],
-  "answer": 2,
-  "explanation": "A virtual call needs the object's vptr, which is set up by the constructor itself, so a constructor cannot be virtual. Destructors should be virtual in a polymorphic base class.",
-  "high_yield": true,
-  "tags": [
-   "constructor",
-   "virtual"
-  ],
-  "source_pattern": "constructor"
- },
- {
-  "id": "B-oop_concepts-010",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "easy",
-  "question": "If no access specifier is written, the members of a C++ `class` are ______ and the members of a `struct` are ______.",
-  "options": [
-   "public, private",
-   "protected, public",
-   "private, private",
-   "private, public"
-  ],
-  "answer": 3,
-  "explanation": "The only language difference between class and struct is the default access (and default inheritance mode): class defaults to private, struct to public.",
-  "high_yield": true,
-  "tags": [
-   "access-specifier",
-   "struct"
-  ],
-  "source_pattern": "access specifier"
- },
- {
-  "id": "B-oop_concepts-011",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "easy",
-  "question": "Which members of a base class are directly accessible inside a publicly derived class?",
-  "options": [
-   "Public and protected members",
-   "Only public members",
-   "Only protected members",
-   "Public, protected and private members"
-  ],
-  "answer": 0,
-  "explanation": "Private members are never directly accessible to derived classes. Protected members exist precisely for this purpose: visible to subclasses but not to outside code.",
-  "high_yield": false,
-  "tags": [
-   "access-specifier"
-  ]
- },
- {
-  "id": "B-oop_concepts-012",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "medium",
-  "question": "A static member function in C++ can directly access:",
-  "options": [
-   "All non-static data members",
-   "Only static data members and other static functions",
-   "Only private members",
-   "The this pointer"
-  ],
-  "answer": 1,
-  "explanation": "A static member function belongs to the class, not to an object, so it has no this pointer and cannot touch non-static members without an object.",
-  "high_yield": true,
-  "tags": [
-   "static"
-  ],
-  "source_pattern": "static"
- },
- {
-  "id": "B-oop_concepts-013",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "easy",
-  "question": "An abstract class:",
-  "options": [
-   "Cannot have any data members",
-   "Cannot be inherited",
-   "Must have all its methods private",
-   "Cannot be instantiated and may contain pure virtual functions"
-  ],
-  "answer": 3,
-  "explanation": "A class with at least one pure virtual function (`virtual void f() = 0;`) is abstract; you cannot create objects of it, but you can use pointers or references to it and derive concrete classes.",
-  "high_yield": true,
-  "tags": [
-   "abstract-class"
-  ],
-  "source_pattern": "abstract class"
- },
- {
-  "id": "B-oop_concepts-014",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "medium",
-  "question": "Which difference between an interface and an abstract class (as used in Java) is correct?",
-  "options": [
-   "An interface can hold constructors, an abstract class cannot",
-   "A class can implement many interfaces but extend only one abstract class",
-   "An abstract class cannot have concrete methods",
-   "An interface can be instantiated directly"
-  ],
-  "answer": 1,
-  "explanation": "Java allows single class inheritance but multiple interface implementation. Abstract classes may have constructors and concrete methods; interfaces cannot have constructors and cannot be instantiated.",
-  "high_yield": false,
-  "tags": [
-   "interface",
-   "abstract-class"
-  ]
- },
- {
-  "id": "B-oop_concepts-015",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "easy",
-  "question": "Two methods in the same class are declared as `int f(int a)` and `double f(int a)`. This is:",
-  "options": [
-   "Valid overloading",
-   "A compile-time error because only the return type differs",
-   "Valid overriding",
-   "Valid only if one is static"
-  ],
-  "answer": 1,
-  "explanation": "Overloading requires a different parameter list (number, type or order). The return type alone is not part of the signature used to choose a function, so the second declaration is a redeclaration error.",
-  "high_yield": true,
-  "tags": [
-   "overloading"
-  ],
-  "source_pattern": "overloading"
- },
- {
-  "id": "B-oop_concepts-016",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "easy",
-  "question": "Inside a non-static member function, `this` refers to:",
-  "options": [
-   "The object on which the function was called",
-   "The class itself",
-   "The base class object",
-   "The most recently created object"
-  ],
-  "answer": 0,
-  "explanation": "this is an implicit pointer to the invoking object. It is how members are reached, and it is why static functions, which have no invoking object, cannot use it.",
-  "high_yield": false,
-  "tags": [
-   "this"
-  ]
- },
- {
-  "id": "B-oop_concepts-017",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "medium",
-  "question": "Which statement about a destructor is true?",
-  "options": [
-   "It can be overloaded by parameter type",
-   "It takes no parameters, has no return type and cannot be overloaded",
-   "It must be called explicitly by the programmer",
-   "A class can have several destructors"
-  ],
-  "answer": 1,
-  "explanation": "A class has exactly one destructor, named ~ClassName, with no parameters. It runs automatically when the object's lifetime ends, so it cannot be overloaded.",
-  "high_yield": true,
-  "tags": [
-   "destructor"
-  ],
-  "source_pattern": "destructor"
- },
- {
-  "id": "B-oop_concepts-018",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "easy",
-  "question": "A `Car` class that contains an `Engine` object as a member demonstrates which relationship?",
-  "options": [
-   "Has-a (composition)",
-   "Is-a (inheritance)",
-   "Uses-a through friendship",
-   "Overloading"
-  ],
-  "answer": 0,
-  "explanation": "Containing an object as a member models a has-a relationship. Inheritance models is-a, as in Dog is an Animal.",
-  "high_yield": true,
-  "tags": [
-   "has-a",
-   "composition"
-  ],
-  "source_pattern": "has a"
- },
- {
-  "id": "B-oop_concepts-019",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "medium",
-  "question": "What separates composition from aggregation?",
-  "options": [
-   "Aggregation always uses inheritance",
-   "Composition uses pointers, aggregation uses references only",
-   "There is no difference at all",
-   "In composition the part cannot outlive the whole; in aggregation it can exist independently"
-  ],
-  "answer": 3,
-  "explanation": "A room's walls are destroyed with the room (composition); a team's players still exist when the team is dissolved (aggregation). Both are has-a relationships and neither requires inheritance.",
-  "high_yield": false,
-  "tags": [
-   "composition",
-   "aggregation"
-  ]
- },
- {
-  "id": "B-oop_concepts-020",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "medium",
-  "question": "Dynamic (late) binding of a function call means that:",
-  "options": [
-   "The function is decided by the compiler from the pointer type",
-   "The function to run is decided at run time from the object's actual type",
-   "The function is linked before compilation",
-   "The function address is fixed in the header file"
-  ],
-  "answer": 1,
-  "explanation": "With virtual functions the call goes through the vtable of the actual object, so a base pointer to a derived object runs the derived version. Early binding is decided from the declared type at compile time.",
-  "high_yield": true,
-  "tags": [
-   "binding"
-  ],
-  "source_pattern": "binding"
- },
- {
-  "id": "B-oop_concepts-021",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "easy",
-  "question": "A class and an object are related as:",
-  "options": [
-   "A class is a blueprint and an object is an instance of it",
-   "An object is a blueprint and a class is an instance",
-   "Both are the same thing",
-   "A class is stored in a register and an object in the stack only"
-  ],
-  "answer": 0,
-  "explanation": "A class defines the data and behaviour; objects are the concrete instances that occupy memory. Many objects can be made from one class.",
-  "high_yield": false,
-  "tags": [
-   "class",
-   "object"
-  ]
- },
- {
-  "id": "B-oop_concepts-022",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "medium",
-  "question": "The copy constructor of a class T is invoked when:",
-  "options": [
-   "An object is passed by reference",
-   "A pointer to the object is copied",
-   "An object is assigned to an already existing object",
-   "An object is passed to a function by value"
-  ],
-  "answer": 3,
-  "explanation": "Pass by value makes a new parameter object as a copy of the argument. Pass by reference or pointer copies no object. Assignment to an existing object uses the copy assignment operator, not the copy constructor.",
-  "high_yield": true,
-  "tags": [
-   "copy-constructor"
-  ],
-  "source_pattern": "copy constructor"
- },
- {
-  "id": "B-oop_concepts-023",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "medium",
-  "question": "A class holds a raw pointer to dynamically allocated memory, and the compiler-generated copy constructor is used. The result is a:",
-  "options": [
-   "Deep copy with a separate block for each object",
-   "Compile-time error",
-   "Copy that is automatically reference counted",
-   "Shallow copy, where both objects point to the same memory"
-  ],
-  "answer": 3,
-  "explanation": "The default copy constructor copies members one by one, so only the pointer value is copied. Both objects then share one block and a double delete can occur. A user-defined copy constructor must allocate and copy the block to get a deep copy.",
-  "high_yield": true,
-  "tags": [
-   "deep-copy",
-   "shallow-copy"
-  ],
-  "source_pattern": "deep copy"
- },
- {
-  "id": "B-oop_concepts-024",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "easy",
-  "question": "Data hiding in a class is mainly achieved by declaring data members:",
-  "options": [
-   "public",
-   "static",
-   "private",
-   "inline"
-  ],
-  "answer": 2,
-  "explanation": "Private members can be used only by member functions (and friends), so outside code cannot change the data directly. Public exposes it, static and inline are unrelated to visibility.",
-  "high_yield": false,
-  "tags": [
-   "data-hiding"
-  ]
- },
- {
-  "id": "B-oop_concepts-025",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "medium",
-  "question": "Operator overloading is an example of:",
-  "options": [
-   "Run-time polymorphism",
-   "Compile-time polymorphism",
-   "Encapsulation only",
-   "Dynamic binding"
-  ],
-  "answer": 1,
-  "explanation": "An overloaded operator is simply a function with a special name, selected by the operand types at compile time.",
-  "high_yield": false,
-  "tags": [
-   "operator-overloading"
-  ]
- },
- {
-  "id": "B-oop_concepts-026",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "medium",
-  "question": "Which operators cannot be overloaded in C++?",
-  "options": [
-   "+  -  *  /",
-   "[]  ()  ->",
-   "new and delete",
-   "::  .  .*  ?:  and sizeof"
-  ],
-  "answer": 3,
-  "explanation": "The scope resolution, member access, pointer-to-member, conditional and sizeof operators are fixed by the language. Arithmetic operators, subscript, call, arrow, new and delete can all be overloaded.",
-  "high_yield": true,
-  "tags": [
-   "operator-overloading"
-  ],
-  "source_pattern": "operator overloading"
- },
- {
-  "id": "B-oop_concepts-027",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "easy",
-  "question": "Which relationship does inheritance model?",
-  "options": [
-   "Has-a",
-   "Uses-a",
-   "Is-a",
-   "Part-of"
-  ],
-  "answer": 2,
-  "explanation": "A derived class is a specialised kind of its base, such as Circle is a Shape. Has-a is composition.",
-  "high_yield": false,
-  "tags": [
-   "inheritance"
-  ]
- },
- {
-  "id": "B-oop_concepts-028",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "medium",
-  "question": "The main purpose of inheritance is to:",
-  "options": [
-   "Hide the data of a class",
-   "Reuse and extend existing class code",
-   "Allocate memory dynamically",
-   "Convert a class into a function"
-  ],
-  "answer": 1,
-  "explanation": "A derived class gets the members of its base and can add or specialise them, giving code reuse and a type hierarchy. Hiding data is encapsulation.",
-  "high_yield": false,
-  "tags": [
-   "inheritance"
-  ]
- },
- {
-  "id": "B-oop_concepts-029",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "medium",
-  "question": "A static method in Java:",
-  "options": [
-   "Cannot be overridden; a same-signature static method in a subclass hides it",
-   "Is overridden like any instance method",
-   "Can be abstract",
-   "Always requires an object to be called"
-  ],
-  "answer": 0,
-  "explanation": "Static methods are bound to the class at compile time, so there is no run-time dispatch. A subclass method with the same signature hides the parent's version. A static method cannot be abstract.",
-  "high_yield": true,
-  "tags": [
-   "static",
-   "overriding"
-  ],
-  "source_pattern": "static"
- },
- {
-  "id": "B-oop_concepts-030",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "medium",
-  "question": "When an object of a derived class is created, the order in which constructors run is:",
-  "options": [
-   "Derived class constructor first, then base",
-   "Only the derived constructor runs",
-   "Base class constructor first, then derived class constructor",
-   "The order is decided at run time"
-  ],
-  "answer": 2,
-  "explanation": "The base part must exist before the derived part can use it, so the base constructor completes first. Destructors run in the opposite order.",
-  "high_yield": true,
-  "tags": [
-   "constructor",
-   "inheritance"
-  ],
-  "source_pattern": "constructor"
- },
- {
-  "id": "B-oop_concepts-031",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "medium",
-  "question": "For an automatic object of a derived class, destructors run in this order:",
-  "options": [
-   "Derived destructor, then base destructor",
-   "Base destructor, then derived destructor",
-   "Both in an unspecified order",
-   "Only the base destructor"
-  ],
-  "answer": 0,
-  "explanation": "Destruction is the reverse of construction: derived first, then members, then the base. Constructors go base to derived.",
-  "high_yield": true,
-  "tags": [
-   "destructor",
-   "inheritance"
-  ],
-  "source_pattern": "destructor"
- },
- {
-  "id": "B-oop_concepts-032",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "medium",
-  "question": "A friend function of a class:",
-  "options": [
-   "Is a member and can be inherited",
-   "Cannot access private members",
-   "Is not a member but can access the private members of the class",
-   "Is called with the this pointer"
-  ],
-  "answer": 2,
-  "explanation": "Friendship grants access to private and protected members without making the function a member. It has no this pointer and friendship is not inherited.",
-  "high_yield": false,
-  "tags": [
-   "friend"
-  ]
- },
- {
-  "id": "B-oop_concepts-033",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "hard",
-  "question": "A base class has `void show(int)` and a derived class defines `void show()`. Calling `d.show(5)` on a derived object results in:",
-  "options": [
-   "Calling the base show(int)",
-   "A compile-time error, because the derived show hides the base overloads",
-   "Calling the derived show() with argument ignored",
-   "A run-time exception"
-  ],
-  "answer": 1,
-  "explanation": "In C++ a name declared in a derived class hides all base functions of that name (name hiding), even with different parameters. Use `using Base::show;` or `d.Base::show(5)` to reach the base version.",
-  "high_yield": false,
-  "tags": [
-   "name-hiding",
-   "overloading"
-  ]
- },
- {
-  "id": "B-oop_concepts-034",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "medium",
-  "question": "In C++, with `class D : private B`, the public members of B become ______ members of D.",
-  "options": [
-   "private",
-   "public",
-   "protected",
-   "inaccessible"
-  ],
-  "answer": 0,
-  "explanation": "Private inheritance makes every public and protected base member private in the derived class. Members that were private in B stay inaccessible. Public inheritance keeps public as public.",
-  "high_yield": true,
-  "tags": [
-   "private-inheritance",
-   "access-specifier"
-  ],
-  "source_pattern": "private inheritance"
- },
- {
-  "id": "B-oop_concepts-035",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "hard",
-  "question": "A class keeps its constructor private and exposes a static function that returns a single stored instance. This design restricts the class so that:",
-  "options": [
-   "It cannot be inherited by any class",
-   "It can have no member functions",
-   "At most one object of it can exist",
-   "Its objects always live on the stack"
-  ],
-  "answer": 2,
-  "explanation": "With a private constructor, outside code cannot create objects; the class creates one instance itself and hands it out. That is the Singleton idea. Inheritance is restricted only incidentally, and storage is usually static or heap.",
-  "high_yield": false,
-  "tags": [
-   "singleton",
-   "constructor"
-  ]
- },
- {
-  "id": "B-oop_concepts-036",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "medium",
-  "question": "How many constructors and destructors can a C++ class have?",
-  "options": [
-   "Any number of constructors (overloaded) but only one destructor",
-   "Only one of each",
-   "Any number of both",
-   "One constructor and any number of destructors"
-  ],
-  "answer": 0,
-  "explanation": "Constructors can be overloaded with different parameter lists (default, parameterised, copy). The destructor takes no arguments, so there can be only one.",
-  "high_yield": true,
-  "tags": [
-   "constructor",
-   "overloading"
-  ],
-  "source_pattern": "constructor"
- },
- {
-  "id": "B-oop_concepts-037",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "medium",
-  "question": "A base class function is not virtual. A base pointer holds the address of a derived object and calls that function. Which version runs?",
-  "options": [
-   "The derived class version",
-   "Neither, it is a compile error",
-   "It depends on the heap layout",
-   "The base class version"
-  ],
-  "answer": 3,
-  "explanation": "Without virtual, the call is bound at compile time from the pointer's static type, so Base::f runs. Marking the function virtual in the base switches to dynamic dispatch.",
-  "high_yield": false,
-  "tags": [
-   "slicing",
-   "polymorphism"
-  ]
- },
- {
-  "id": "B-oop_concepts-038",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "hard",
-  "question": "Given `void f(int, double);` and `void f(double, int);`, the call `f(1, 2);` results in:",
-  "options": [
-   "Calling f(int, double)",
-   "A compile-time ambiguity error",
-   "Calling f(double, int)",
-   "Run-time selection of the closer match"
-  ],
-  "answer": 1,
-  "explanation": "Each candidate needs one conversion (int to double) in exactly one argument and an exact match in the other, so neither is better overall. The compiler reports an ambiguous call.",
-  "high_yield": true,
-  "tags": [
-   "overloading",
-   "ambiguity"
-  ],
-  "source_pattern": "overloading"
- },
- {
-  "id": "B-oop_concepts-039",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "medium",
-  "question": "In OOP terminology, invoking a member function on an object is also described as:",
-  "options": [
-   "Overloading the object",
-   "Encapsulating the object",
-   "Serialising the object",
-   "Sending a message to the object"
-  ],
-  "answer": 3,
-  "explanation": "Objects communicate by sending messages, which in C++ and Java is a method call: the sender names the object, the method and the arguments.",
-  "high_yield": false,
-  "tags": [
-   "message-passing"
-  ]
- },
- {
-  "id": "B-oop_concepts-040",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "easy",
-  "question": "If a C++ class defines no constructor at all, the compiler:",
-  "options": [
-   "Refuses to compile the class",
-   "Generates none, so objects cannot be created",
-   "Generates a default constructor",
-   "Generates a private constructor"
-  ],
-  "answer": 2,
-  "explanation": "The compiler supplies a public default constructor when no constructor is declared. If any constructor is declared by the user, the implicit default one is not generated.",
-  "high_yield": true,
-  "tags": [
-   "constructor",
-   "default"
-  ],
-  "source_pattern": "constructor"
- },
- {
-  "id": "B-oop_concepts-041",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "medium",
-  "question": "Which pair correctly matches the polymorphism type with its mechanism?",
-  "options": [
-   "Run time: virtual function; compile time: overloaded function",
-   "Run time: overloaded function; compile time: virtual function",
-   "Run time: template; compile time: virtual function",
-   "Run time: inline function; compile time: overriding"
-  ],
-  "answer": 0,
-  "explanation": "Overloaded functions and templates are resolved by the compiler, whereas virtual functions need the vtable at run time.",
-  "high_yield": false,
-  "tags": [
-   "polymorphism"
-  ]
- },
- {
-  "id": "B-oop_concepts-042",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "medium",
-  "question": "A getter and setter pair guarding a private field primarily supports:",
-  "options": [
-   "Run-time polymorphism",
-   "Multiple inheritance",
-   "Operator overloading",
-   "Encapsulation, since access goes through controlled methods"
-  ],
-  "answer": 3,
-  "explanation": "Making the field private and exposing validated accessors lets the class protect its invariants. This is an application of encapsulation.",
-  "high_yield": false,
-  "tags": [
-   "encapsulation",
-   "abstraction"
-  ]
- },
- {
-  "id": "B-oop_concepts-043",
-  "section": "B",
-  "topic": "oop_concepts",
-  "difficulty": "hard",
-  "question": "What is `sizeof` an empty C++ class (no members, no virtual functions) on a typical compiler?",
-  "options": [
-   "0 bytes",
-   "4 bytes",
-   "1 byte",
-   "8 bytes"
-  ],
-  "answer": 2,
-  "explanation": "Distinct objects must have distinct addresses, so even an empty class occupies at least one byte. A class with a virtual function would additionally hold a vptr.",
-  "high_yield": false,
-  "tags": [
-   "object-size"
-  ]
- }
+  {
+    "id": "B-oop_concepts-001",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "easy",
+    "question": "Wrapping up data and the functions that work on that data into one unit (a class) is known as:",
+    "options": [
+      "Encapsulation",
+      "Inheritance",
+      "Polymorphism",
+      "Overloading"
+    ],
+    "answer": 0,
+    "explanation": "Encapsulation is the binding of data members and member functions into a single unit. Inheritance is about reuse and polymorphism about many forms.",
+    "high_yield": true,
+    "tags": [
+      "encapsulation",
+      "pillars"
+    ],
+    "source_pattern": "definition of encapsulation"
+  },
+  {
+    "id": "B-oop_concepts-002",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "easy",
+    "question": "Showing only the essential features of an object to the user and hiding the background details is called:",
+    "options": [
+      "Polymorphism",
+      "Inheritance",
+      "Abstraction",
+      "Overloading"
+    ],
+    "answer": 2,
+    "explanation": "Abstraction means presenting the essential features without the implementation details. Polymorphism and inheritance do not hide anything.",
+    "high_yield": true,
+    "tags": [
+      "abstraction",
+      "pillars"
+    ],
+    "source_pattern": "definition of abstraction"
+  },
+  {
+    "id": "B-oop_concepts-003",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "easy",
+    "question": "Class C is derived from class B, and class B is derived from class A. This form of inheritance is called:",
+    "options": [
+      "Multiple inheritance",
+      "Multilevel inheritance",
+      "Hierarchical inheritance",
+      "Hybrid inheritance"
+    ],
+    "answer": 1,
+    "explanation": "A chain A -> B -> C is multilevel inheritance. Multiple inheritance means one class with two or more direct base classes.",
+    "high_yield": true,
+    "tags": [
+      "inheritance",
+      "types"
+    ],
+    "source_pattern": "name the inheritance type"
+  },
+  {
+    "id": "B-oop_concepts-005",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "medium",
+    "question": "Which of the following is an example of compile-time polymorphism?",
+    "options": [
+      "Virtual function",
+      "Dynamic binding",
+      "Function overriding",
+      "Function overloading"
+    ],
+    "answer": 3,
+    "explanation": "Overloaded functions are selected by the compiler from the argument list, so this is compile-time (static) polymorphism. Virtual functions and overriding are resolved at run time.",
+    "high_yield": true,
+    "tags": [
+      "polymorphism",
+      "compile-time"
+    ],
+    "source_pattern": "compile-time vs run-time polymorphism"
+  },
+  {
+    "id": "B-oop_concepts-006",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "medium",
+    "question": "Run-time polymorphism in C++ is achieved using:",
+    "options": [
+      "Function overloading",
+      "Operator overloading",
+      "Inline functions",
+      "Virtual functions"
+    ],
+    "answer": 3,
+    "explanation": "A virtual function called through a base class pointer or reference is bound at run time. Function and operator overloading are resolved at compile time.",
+    "high_yield": true,
+    "tags": [
+      "polymorphism",
+      "run-time"
+    ],
+    "source_pattern": "compile-time vs run-time polymorphism"
+  },
+  {
+    "id": "B-oop_concepts-007",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "hard",
+    "question": "Which statement about function overloading and function overriding is correct?",
+    "options": [
+      "Overloading needs a base class and a derived class; overriding is done inside one class",
+      "Overloading uses the same name with different parameter lists; overriding redefines a base class function in a derived class",
+      "Overloading and overriding are both resolved at run time through virtual functions",
+      "Overriding uses the same name with different parameter lists; overloading keeps the same signature"
+    ],
+    "answer": 1,
+    "explanation": "Overloading: same name, different parameters, same scope, chosen at compile time. Overriding: a derived class gives a new body to a base class function with the same signature.",
+    "high_yield": true,
+    "tags": [
+      "polymorphism",
+      "overloading",
+      "overriding"
+    ],
+    "source_pattern": "overloading vs overriding"
+  },
+  {
+    "id": "B-oop_concepts-013",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "easy",
+    "question": "A class that is designed only to act as a base for other classes, and of which no object can be created, is called:",
+    "options": [
+      "An abstract class",
+      "A friend class",
+      "A concrete class",
+      "A derived class"
+    ],
+    "answer": 0,
+    "explanation": "An abstract class cannot be instantiated; it only supplies a common interface for its derived classes. A concrete class is one whose objects can be created.",
+    "high_yield": true,
+    "tags": [
+      "abstract-class",
+      "abstraction"
+    ],
+    "source_pattern": "abstract class definition"
+  },
+  {
+    "id": "B-oop_concepts-015",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "hard",
+    "question": "Two functions in the same scope are declared as `int area(int s);` and `float area(int s);`. This is:",
+    "options": [
+      "Valid function overloading",
+      "Valid function overriding",
+      "A compile-time error, because only the return type differs",
+      "Valid only if one of them is inline"
+    ],
+    "answer": 2,
+    "explanation": "Overloaded functions must differ in the number or types of their parameters. A different return type alone is not enough, so the compiler reports an error.",
+    "high_yield": true,
+    "tags": [
+      "polymorphism",
+      "overloading"
+    ],
+    "source_pattern": "function overloading definition"
+  },
+  {
+    "id": "B-oop_concepts-018",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "easy",
+    "question": "A class `Car` contains an object of class `Engine` as one of its data members. The relationship between Car and Engine is:",
+    "options": [
+      "Is-a",
+      "Kind-of",
+      "Has-a",
+      "Friend-of"
+    ],
+    "answer": 2,
+    "explanation": "Containing an object of another class is a has-a relationship (containment). Is-a (kind-of) is the relationship modelled by inheritance.",
+    "high_yield": false,
+    "tags": [
+      "association",
+      "has-a"
+    ],
+    "source_pattern": "is-a vs has-a relationship"
+  },
+  {
+    "id": "B-oop_concepts-019",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "medium",
+    "question": "In which relationship does the part have no independent existence, so that destroying the whole object also destroys its parts?",
+    "options": [
+      "Composition",
+      "Aggregation",
+      "Generalisation",
+      "Dependency"
+    ],
+    "answer": 0,
+    "explanation": "Composition is the strong has-a: the part lives and dies with the whole. In aggregation the part can exist on its own; generalisation is inheritance.",
+    "high_yield": false,
+    "tags": [
+      "association",
+      "composition",
+      "aggregation"
+    ],
+    "source_pattern": "types of association"
+  },
+  {
+    "id": "B-oop_concepts-020",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "medium",
+    "question": "Dynamic (late) binding means that the function to be executed for a call is decided:",
+    "options": [
+      "At compile time",
+      "At link time",
+      "During preprocessing",
+      "At run time"
+    ],
+    "answer": 3,
+    "explanation": "Late binding links the call to the function body while the program runs, based on the actual object. Binding at compile time is early (static) binding.",
+    "high_yield": true,
+    "tags": [
+      "polymorphism",
+      "binding"
+    ],
+    "source_pattern": "early vs late binding"
+  },
+  {
+    "id": "B-oop_concepts-021",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "easy",
+    "question": "Which statement correctly relates a class and an object?",
+    "options": [
+      "An object is a blueprint and a class is an instance of it",
+      "A class is a blueprint and an object is an instance of it",
+      "A class and an object are two names for the same thing",
+      "A class is a function and an object is its return value"
+    ],
+    "answer": 1,
+    "explanation": "A class describes the data and functions; objects are the variables (instances) created from that description.",
+    "high_yield": true,
+    "tags": [
+      "class-object"
+    ],
+    "source_pattern": "object is an instance of a class"
+  },
+  {
+    "id": "B-oop_concepts-024",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "easy",
+    "question": "Data hiding in a C++ class is achieved mainly by declaring the data members as:",
+    "options": [
+      "public",
+      "private",
+      "static",
+      "extern"
+    ],
+    "answer": 1,
+    "explanation": "Private members can be used only by the member functions (and friends) of the class, so the data is hidden from the rest of the program. Public members are open to everyone.",
+    "high_yield": true,
+    "tags": [
+      "data-hiding",
+      "encapsulation"
+    ],
+    "source_pattern": "private section gives data hiding"
+  },
+  {
+    "id": "B-oop_concepts-027",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "easy",
+    "question": "Inheritance models which relationship between classes?",
+    "options": [
+      "Has-a",
+      "Uses-a",
+      "Is-a",
+      "Part-of"
+    ],
+    "answer": 2,
+    "explanation": "A derived class is a kind of its base class (a Manager is an Employee). Has-a and part-of describe containment.",
+    "high_yield": false,
+    "tags": [
+      "inheritance",
+      "is-a"
+    ],
+    "source_pattern": "is-a vs has-a relationship"
+  },
+  {
+    "id": "B-oop_concepts-028",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "easy",
+    "question": "The main advantage of inheritance is:",
+    "options": [
+      "Reusability of existing code",
+      "Hiding of data",
+      "Faster execution",
+      "Lower memory usage"
+    ],
+    "answer": 0,
+    "explanation": "A derived class reuses the members of the base class and only adds what is new. Data hiding comes from encapsulation, not from inheritance.",
+    "high_yield": true,
+    "tags": [
+      "inheritance",
+      "reusability"
+    ],
+    "source_pattern": "inheritance gives reusability"
+  },
+  {
+    "id": "B-oop_concepts-039",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "medium",
+    "question": "In object-oriented terminology, calling a member function of an object is described as:",
+    "options": [
+      "Sending a message to the object",
+      "Overloading the object",
+      "Instantiating the object",
+      "Deriving from the object"
+    ],
+    "answer": 0,
+    "explanation": "Objects communicate by message passing: a call names the object, the function (message) and the arguments.",
+    "high_yield": false,
+    "tags": [
+      "message-passing"
+    ],
+    "source_pattern": "OOP terminology"
+  },
+  {
+    "id": "B-oop_concepts-041",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "medium",
+    "question": "Which pair correctly matches the type of polymorphism with the mechanism that provides it?",
+    "options": [
+      "Compile time: virtual function; run time: function overloading",
+      "Compile time: virtual function; run time: operator overloading",
+      "Compile time: function overloading; run time: virtual function",
+      "Compile time: function overriding; run time: operator overloading"
+    ],
+    "answer": 2,
+    "explanation": "Function and operator overloading are compile-time polymorphism; virtual functions (overriding) give run-time polymorphism.",
+    "high_yield": false,
+    "tags": [
+      "polymorphism"
+    ],
+    "source_pattern": "compile-time vs run-time polymorphism"
+  },
+  {
+    "id": "B-oop_concepts-042",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "medium",
+    "question": "A class keeps `balance` private and allows it to change only through its public functions `deposit()` and `withdraw()`. This mainly illustrates:",
+    "options": [
+      "Polymorphism",
+      "Encapsulation",
+      "Inheritance",
+      "Dynamic binding"
+    ],
+    "answer": 1,
+    "explanation": "Keeping data private and reaching it only through the class's own functions is encapsulation (data hiding). No base class or many-forms behaviour is involved.",
+    "high_yield": false,
+    "tags": [
+      "encapsulation",
+      "data-hiding"
+    ],
+    "source_pattern": "encapsulation applied"
+  },
+  {
+    "id": "B-oop_concepts-044",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "easy",
+    "question": "Which of the following is NOT a feature of object-oriented programming?",
+    "options": [
+      "Inheritance",
+      "Polymorphism",
+      "Encapsulation",
+      "Multitasking"
+    ],
+    "answer": 3,
+    "explanation": "Encapsulation, abstraction, inheritance and polymorphism are the OOP features. Multitasking is an operating system feature.",
+    "high_yield": true,
+    "tags": [
+      "pillars"
+    ],
+    "source_pattern": "not a feature of OOP"
+  },
+  {
+    "id": "B-oop_concepts-045",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "easy",
+    "question": "Which set lists the four basic pillars of object-oriented programming?",
+    "options": [
+      "Encapsulation, compilation, inheritance, recursion",
+      "Abstraction, iteration, inheritance, polymorphism",
+      "Encapsulation, abstraction, inheritance, multiprogramming",
+      "Encapsulation, abstraction, inheritance, polymorphism"
+    ],
+    "answer": 3,
+    "explanation": "The four pillars are encapsulation, abstraction, inheritance and polymorphism. Recursion, iteration, compilation and multiprogramming are not OOP concepts.",
+    "high_yield": false,
+    "tags": [
+      "pillars"
+    ],
+    "source_pattern": "OOP principles"
+  },
+  {
+    "id": "B-oop_concepts-046",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "easy",
+    "question": "A variable whose type is a class is called:",
+    "options": [
+      "A constructor",
+      "An object",
+      "A member function",
+      "A namespace"
+    ],
+    "answer": 1,
+    "explanation": "An object is an instance (variable) of a class. A constructor is the function that initialises it.",
+    "high_yield": false,
+    "tags": [
+      "class-object"
+    ],
+    "source_pattern": "object is an instance of a class"
+  },
+  {
+    "id": "B-oop_concepts-047",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "easy",
+    "question": "The ability of one function name or operator to behave differently in different situations is called:",
+    "options": [
+      "Polymorphism",
+      "Encapsulation",
+      "Inheritance",
+      "Abstraction"
+    ],
+    "answer": 0,
+    "explanation": "Polymorphism means one name, many forms. Encapsulation binds data and functions, and inheritance derives new classes.",
+    "high_yield": true,
+    "tags": [
+      "polymorphism",
+      "pillars"
+    ],
+    "source_pattern": "definition of polymorphism"
+  },
+  {
+    "id": "B-oop_concepts-048",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "easy",
+    "question": "The term polymorphism literally means:",
+    "options": [
+      "Many classes",
+      "Hidden data",
+      "Many forms",
+      "Single unit"
+    ],
+    "answer": 2,
+    "explanation": "Poly = many, morph = form. 'Single unit' describes encapsulation and 'hidden data' describes data hiding.",
+    "high_yield": false,
+    "tags": [
+      "polymorphism"
+    ],
+    "source_pattern": "definition of polymorphism"
+  },
+  {
+    "id": "B-oop_concepts-049",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "easy",
+    "question": "Which OOP concept is also described as data (information) hiding?",
+    "options": [
+      "Polymorphism",
+      "Inheritance",
+      "Encapsulation",
+      "Overloading"
+    ],
+    "answer": 2,
+    "explanation": "Encapsulation keeps data inside the class and away from outside functions, which is why it is linked with data hiding.",
+    "high_yield": true,
+    "tags": [
+      "encapsulation",
+      "data-hiding"
+    ],
+    "source_pattern": "data hiding is encapsulation"
+  },
+  {
+    "id": "B-oop_concepts-050",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "medium",
+    "question": "Which statement about encapsulation is NOT correct?",
+    "options": [
+      "It lets one class acquire the members of another class",
+      "It binds data and the functions that use it into a class",
+      "It helps protect data from direct outside access",
+      "It is implemented in C++ with the help of classes"
+    ],
+    "answer": 0,
+    "explanation": "Acquiring the members of another class is inheritance. The other three statements describe encapsulation.",
+    "high_yield": true,
+    "tags": [
+      "encapsulation"
+    ],
+    "source_pattern": "which statement is wrong: encapsulation"
+  },
+  {
+    "id": "B-oop_concepts-051",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "medium",
+    "question": "A programmer uses `cout` to print a value without knowing how the stream class sends characters to the screen. Which OOP idea does this show?",
+    "options": [
+      "Inheritance",
+      "Polymorphism",
+      "Dynamic binding",
+      "Abstraction"
+    ],
+    "answer": 3,
+    "explanation": "Using something through its interface without knowing its implementation is abstraction.",
+    "high_yield": false,
+    "tags": [
+      "abstraction"
+    ],
+    "source_pattern": "abstraction applied"
+  },
+  {
+    "id": "B-oop_concepts-052",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "medium",
+    "question": "Which statement about abstraction is true?",
+    "options": [
+      "It means one function name can have many forms",
+      "It focuses on what an object does, not on how it does it",
+      "It allows a class to be derived from several base classes",
+      "It is the process of creating objects from a class"
+    ],
+    "answer": 1,
+    "explanation": "Abstraction exposes the essential behaviour and hides the implementation. 'Many forms' is polymorphism and creating objects is instantiation.",
+    "high_yield": true,
+    "tags": [
+      "abstraction"
+    ],
+    "source_pattern": "definition of abstraction"
+  },
+  {
+    "id": "B-oop_concepts-053",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "medium",
+    "question": "For a class with non-static data members, memory for the data members is allocated when:",
+    "options": [
+      "The class is declared",
+      "An object of the class is created",
+      "The member functions are defined",
+      "The program is compiled"
+    ],
+    "answer": 1,
+    "explanation": "A class declaration only describes a type. Storage for the data members is set aside for each object when it is created.",
+    "high_yield": false,
+    "tags": [
+      "class-object",
+      "memory"
+    ],
+    "source_pattern": "class vs object"
+  },
+  {
+    "id": "B-oop_concepts-054",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "hard",
+    "question": "Which statement about classes and objects is wrong?",
+    "options": [
+      "A class is a user-defined data type",
+      "Any number of objects can be created from one class",
+      "Each object has its own copy of the non-static data members",
+      "Memory for the data members is reserved as soon as the class is defined, even if no object exists"
+    ],
+    "answer": 3,
+    "explanation": "Defining a class reserves no memory for non-static data; that happens per object. The other three statements are true.",
+    "high_yield": true,
+    "tags": [
+      "class-object"
+    ],
+    "source_pattern": "which statement is wrong: class and object"
+  },
+  {
+    "id": "B-oop_concepts-055",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "easy",
+    "question": "In inheritance, the existing class is called the ______ class and the new class created from it is called the ______ class.",
+    "options": [
+      "derived, base",
+      "friend, base",
+      "base, derived",
+      "abstract, friend"
+    ],
+    "answer": 2,
+    "explanation": "The base (parent, super) class is inherited from; the derived (child, sub) class inherits.",
+    "high_yield": false,
+    "tags": [
+      "inheritance",
+      "terminology"
+    ],
+    "source_pattern": "inheritance terminology"
+  },
+  {
+    "id": "B-oop_concepts-056",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "medium",
+    "question": "Which statement about inheritance is NOT true?",
+    "options": [
+      "The base class automatically gets the new members added in the derived class",
+      "The derived class can add data and functions of its own",
+      "It supports reuse of existing code",
+      "A derived class object also contains the members of the base class"
+    ],
+    "answer": 0,
+    "explanation": "Inheritance flows one way: the derived class receives base class members, never the reverse.",
+    "high_yield": false,
+    "tags": [
+      "inheritance"
+    ],
+    "source_pattern": "which statement is wrong: inheritance"
+  },
+  {
+    "id": "B-oop_concepts-057",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "medium",
+    "question": "Function overloading means:",
+    "options": [
+      "Several functions with the same name but different parameter lists",
+      "Several functions with the same name and the same parameter list",
+      "Several functions with different names that do the same job",
+      "A function that calls itself repeatedly"
+    ],
+    "answer": 0,
+    "explanation": "Overloaded functions share a name and differ in the number or types of parameters. A function calling itself is recursion.",
+    "high_yield": true,
+    "tags": [
+      "polymorphism",
+      "overloading"
+    ],
+    "source_pattern": "function overloading definition"
+  },
+  {
+    "id": "B-oop_concepts-058",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "medium",
+    "question": "The compiler selects among overloaded functions on the basis of:",
+    "options": [
+      "The return type of the function",
+      "The access specifier of the function",
+      "The number and types of the arguments",
+      "The order in which the functions were defined"
+    ],
+    "answer": 2,
+    "explanation": "The argument list in the call is matched against the parameter lists. The return type plays no part in choosing an overload.",
+    "high_yield": false,
+    "tags": [
+      "polymorphism",
+      "overloading"
+    ],
+    "source_pattern": "function overloading definition"
+  },
+  {
+    "id": "B-oop_concepts-059",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "medium",
+    "question": "Compile-time polymorphism is also known as:",
+    "options": [
+      "Late binding",
+      "Early binding",
+      "Dynamic binding",
+      "Run-time binding"
+    ],
+    "answer": 1,
+    "explanation": "When the call is linked to the function at compile time it is early (static) binding. Late, dynamic and run-time binding all name the other kind.",
+    "high_yield": false,
+    "tags": [
+      "polymorphism",
+      "binding"
+    ],
+    "source_pattern": "early vs late binding"
+  },
+  {
+    "id": "B-oop_concepts-060",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "medium",
+    "question": "Function overriding is possible only when:",
+    "options": [
+      "Two functions in the same class have the same name",
+      "The functions have different numbers of arguments",
+      "The function is declared as a friend",
+      "There is a base class and a derived class"
+    ],
+    "answer": 3,
+    "explanation": "Overriding means a derived class redefines a function inherited from its base class, so inheritance is required. Same name in one class with different arguments is overloading.",
+    "high_yield": false,
+    "tags": [
+      "polymorphism",
+      "overriding"
+    ],
+    "source_pattern": "overloading vs overriding"
+  },
+  {
+    "id": "B-oop_concepts-061",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "medium",
+    "question": "Which of the following languages does NOT support object-oriented programming?",
+    "options": [
+      "C++",
+      "Python",
+      "C#",
+      "C"
+    ],
+    "answer": 3,
+    "explanation": "C is a procedural language with no classes, inheritance or polymorphism. The other three support classes and objects.",
+    "high_yield": true,
+    "tags": [
+      "c-vs-cpp"
+    ],
+    "source_pattern": "not an object-oriented language"
+  },
+  {
+    "id": "B-oop_concepts-062",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "medium",
+    "question": "Procedural programming gives primary importance to ______, whereas object-oriented programming gives primary importance to ______.",
+    "options": [
+      "data, functions",
+      "functions, data",
+      "objects, functions",
+      "classes, procedures"
+    ],
+    "answer": 1,
+    "explanation": "A procedural program is organised around functions (procedures); an OOP program is organised around data, grouped into objects.",
+    "high_yield": false,
+    "tags": [
+      "procedural-vs-oop"
+    ],
+    "source_pattern": "procedural vs OOP"
+  },
+  {
+    "id": "B-oop_concepts-063",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "hard",
+    "question": "Which statement about C++ in comparison with C is NOT true?",
+    "options": [
+      "In C++ every function must be a member of some class",
+      "C++ supports classes and objects",
+      "C++ allows two functions to have the same name",
+      "C++ supports both procedural and object-oriented styles"
+    ],
+    "answer": 0,
+    "explanation": "C++ still allows ordinary non-member functions such as main(). It adds classes and function overloading and keeps the procedural style of C.",
+    "high_yield": true,
+    "tags": [
+      "c-vs-cpp"
+    ],
+    "source_pattern": "C vs C++"
+  },
+  {
+    "id": "B-oop_concepts-064",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "medium",
+    "question": "Object-oriented programming follows a ______ approach to program design, while procedural programming follows a ______ approach.",
+    "options": [
+      "top-down, bottom-up",
+      "top-down, top-down",
+      "bottom-up, top-down",
+      "bottom-up, bottom-up"
+    ],
+    "answer": 2,
+    "explanation": "OOP first builds the objects (classes) and then combines them: bottom-up. Procedural design splits the main task into smaller functions: top-down.",
+    "high_yield": false,
+    "tags": [
+      "procedural-vs-oop"
+    ],
+    "source_pattern": "procedural vs OOP"
+  },
+  {
+    "id": "B-oop_concepts-065",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "easy",
+    "question": "Words such as `class`, `public` and `virtual`, which have a fixed meaning in C++ and cannot be used as names, are called:",
+    "options": [
+      "Identifiers",
+      "Literals",
+      "Keywords",
+      "Operators"
+    ],
+    "answer": 2,
+    "explanation": "Keywords are the reserved words of the language. Identifiers are the names chosen by the programmer.",
+    "high_yield": true,
+    "tags": [
+      "tokens",
+      "keywords"
+    ],
+    "source_pattern": "keywords are reserved words"
+  },
+  {
+    "id": "B-oop_concepts-066",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "medium",
+    "question": "The name that a programmer gives to a variable, function, array or class is:",
+    "options": [
+      "An identifier",
+      "A keyword",
+      "A punctuator",
+      "A manipulator"
+    ],
+    "answer": 0,
+    "explanation": "Identifiers are user-chosen names. Keywords are reserved, and a manipulator (such as endl) formats stream output.",
+    "high_yield": false,
+    "tags": [
+      "tokens",
+      "identifiers"
+    ],
+    "source_pattern": "identifiers name program elements"
+  },
+  {
+    "id": "B-oop_concepts-067",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "medium",
+    "question": "Class `Animal` declares a function `speak()`, and the derived classes `Dog` and `Cat` each provide their own `speak()`. The same call `speak()` then gives a different result for each kind of object. This shows:",
+    "options": [
+      "Encapsulation",
+      "Data hiding",
+      "Abstraction",
+      "Polymorphism"
+    ],
+    "answer": 3,
+    "explanation": "One interface with a different behaviour for each object type is polymorphism. Nothing here is being hidden or bound into a unit.",
+    "high_yield": false,
+    "tags": [
+      "polymorphism"
+    ],
+    "source_pattern": "polymorphism applied"
+  },
+  {
+    "id": "B-oop_concepts-068",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "hard",
+    "question": "Which of the following is NOT an advantage of object-oriented programming?",
+    "options": [
+      "Existing code can be reused through inheritance",
+      "Programs always run faster than equivalent procedural programs",
+      "Data is protected from accidental change by data hiding",
+      "Programs are easier to maintain because they are built from objects"
+    ],
+    "answer": 1,
+    "explanation": "OOP improves reuse, security of data and maintainability. It makes no promise about speed; virtual calls can even add overhead.",
+    "high_yield": false,
+    "tags": [
+      "benefits"
+    ],
+    "source_pattern": "which is NOT: benefits of OOP"
+  },
+  {
+    "id": "B-oop_concepts-069",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "medium",
+    "question": "Consider the statements. (i) Abstraction hides implementation details and shows only the essential features. (ii) Encapsulation binds data and functions into a single unit. Which option is correct?",
+    "options": [
+      "Both (i) and (ii) are true",
+      "(i) is true and (ii) is false",
+      "(i) is false and (ii) is true",
+      "Both (i) and (ii) are false"
+    ],
+    "answer": 0,
+    "explanation": "Both are the standard definitions: abstraction = essential features without details; encapsulation = data and functions in one unit.",
+    "high_yield": false,
+    "tags": [
+      "abstraction",
+      "encapsulation"
+    ],
+    "source_pattern": "true/false statement pair"
+  },
+  {
+    "id": "B-oop_concepts-070",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "hard",
+    "question": "Consider the statements. (i) Overloaded functions must differ in their parameter lists. (ii) Function overloading is a form of run-time polymorphism. Which option is correct?",
+    "options": [
+      "Both (i) and (ii) are true",
+      "(i) is true and (ii) is false",
+      "(i) is false and (ii) is true",
+      "Both (i) and (ii) are false"
+    ],
+    "answer": 1,
+    "explanation": "(i) is true. (ii) is false: overloading is resolved by the compiler, so it is compile-time polymorphism.",
+    "high_yield": false,
+    "tags": [
+      "polymorphism",
+      "overloading"
+    ],
+    "source_pattern": "true/false statement pair"
+  },
+  {
+    "id": "B-oop_concepts-071",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "easy",
+    "question": "Which feature of object-oriented programming mainly provides reusability of code?",
+    "options": [
+      "Abstraction",
+      "Polymorphism",
+      "Encapsulation",
+      "Inheritance"
+    ],
+    "answer": 3,
+    "explanation": "A derived class reuses the members of its base class, so inheritance is the reuse feature. Encapsulation and abstraction are about hiding, polymorphism about many forms.",
+    "high_yield": true,
+    "tags": [
+      "inheritance",
+      "reusability"
+    ],
+    "source_pattern": "feature that gives code reusability"
+  },
+  {
+    "id": "B-oop_concepts-072",
+    "section": "B",
+    "topic": "oop_concepts",
+    "difficulty": "medium",
+    "question": "In a state diagram used in object-oriented analysis and design, a guard is:",
+    "options": [
+      "A condition that must be true for the transition to take place",
+      "The state in which the object starts its life",
+      "An action carried out when a state is entered",
+      "The event that destroys the object"
+    ],
+    "answer": 0,
+    "explanation": "A guard is a Boolean condition written on a transition; the event causes the transition only if the guard is true. Entry actions and the initial state are other parts of the diagram.",
+    "high_yield": false,
+    "tags": [
+      "ooad",
+      "state-diagram"
+    ],
+    "source_pattern": "OOAD term definition (guard)"
+  }
 ]

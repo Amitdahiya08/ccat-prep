@@ -1,51 +1,9 @@
 [
   {
-    "id": "B-ds_linear-001",
-    "section": "B",
-    "topic": "ds_linear",
-    "difficulty": "easy",
-    "question": "Evaluate the postfix expression `5 3 2 * + 4 -`.",
-    "options": [
-      "3",
-      "7",
-      "9",
-      "-3"
-    ],
-    "answer": 1,
-    "explanation": "Push 5, 3, 2. `*` pops 2 and 3 giving 6; `+` pops 6 and 5 giving 11; push 4; `-` pops 4 and 11 giving 11 - 4 = 7. The first-popped value is the RIGHT operand.",
-    "high_yield": true,
-    "tags": [
-      "postfix",
-      "evaluation"
-    ],
-    "source_pattern": "postfix evaluation"
-  },
-  {
-    "id": "B-ds_linear-002",
-    "section": "B",
-    "topic": "ds_linear",
-    "difficulty": "medium",
-    "question": "Evaluate the postfix expression `8 2 / 3 - 4 2 * +`.",
-    "options": [
-      "5",
-      "13",
-      "9",
-      "7"
-    ],
-    "answer": 2,
-    "explanation": "8 2 / = 4; 4 3 - = 1; 4 2 * = 8; 1 8 + = 9. Order of operands matters for - and /.",
-    "high_yield": true,
-    "tags": [
-      "postfix",
-      "evaluation"
-    ],
-    "source_pattern": "postfix evaluation"
-  },
-  {
     "id": "B-ds_linear-003",
     "section": "B",
     "topic": "ds_linear",
-    "difficulty": "easy",
+    "difficulty": "medium",
     "question": "Convert the infix expression `a+b*c-d/e` to postfix.",
     "options": [
       "ab+c*d-e/",
@@ -59,13 +17,13 @@
     "tags": [
       "infix-postfix"
     ],
-    "source_pattern": "infix to postfix"
+    "source_pattern": "infix to postfix conversion"
   },
   {
     "id": "B-ds_linear-004",
     "section": "B",
     "topic": "ds_linear",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "question": "Convert `(a+b)*(c-d)/e` to postfix.",
     "options": [
       "ab+cd-*e/",
@@ -75,199 +33,18 @@
     ],
     "answer": 0,
     "explanation": "Brackets first: (a+b) -> ab+, (c-d) -> cd-. Then * and / are same precedence, left to right: (ab+ cd- *) e /. Result ab+cd-*e/.",
-    "high_yield": true,
+    "high_yield": false,
     "tags": [
       "infix-postfix"
-    ]
-  },
-  {
-    "id": "B-ds_linear-005",
-    "section": "B",
-    "topic": "ds_linear",
-    "difficulty": "hard",
-    "question": "Convert `a^b^c` to postfix, treating ^ as right-associative.",
-    "options": [
-      "ab^c^",
-      "a^bc^",
-      "abc^^",
-      "abc^^^"
     ],
-    "answer": 2,
-    "explanation": "Right associativity means a^(b^c). When the second ^ arrives it does NOT pop the first, so postfix is abc^^. Left-associative operators would give ab^c^.",
-    "high_yield": true,
-    "tags": [
-      "infix-postfix",
-      "associativity"
-    ],
-    "source_pattern": "exponent associativity"
-  },
-  {
-    "id": "B-ds_linear-006",
-    "section": "B",
-    "topic": "ds_linear",
-    "difficulty": "medium",
-    "question": "Convert `a*b+c/d` to prefix.",
-    "options": [
-      "*+ab/cd",
-      "+*ab/cd",
-      "+*ab/dc",
-      "ab*cd/+"
-    ],
-    "answer": 1,
-    "explanation": "Parse as (a*b) + (c/d). Operator goes before its operands: + (* a b) (/ c d) = +*ab/cd. The last option is postfix.",
-    "high_yield": true,
-    "tags": [
-      "infix-prefix"
-    ],
-    "source_pattern": "infix to prefix"
-  },
-  {
-    "id": "B-ds_linear-007",
-    "section": "B",
-    "topic": "ds_linear",
-    "difficulty": "medium",
-    "question": "Which prefix (Polish) notation, with operators written before their operands, equals the bracketed infix expression `(a-b)*c+d`?",
-    "options": [
-      "+*-abcd",
-      "*-abc+d",
-      "+-*abcd",
-      "+*-cabd"
-    ],
-    "answer": 0,
-    "explanation": "((a-b)*c) + d: prefix of (a-b) is -ab, of the product is *-abc, of the sum is +*-abcd. Result +*-abcd.",
-    "high_yield": false,
-    "tags": [
-      "infix-prefix"
-    ]
-  },
-  {
-    "id": "B-ds_linear-008",
-    "section": "B",
-    "topic": "ds_linear",
-    "difficulty": "medium",
-    "question": "Evaluate the prefix expression `- * 4 5 + 2 3`.",
-    "options": [
-      "17",
-      "25",
-      "-15",
-      "15"
-    ],
-    "answer": 3,
-    "explanation": "Scan right to left: push 3, 2; + gives 5; push 5, 4; * gives 4*5 = 20 (first pop is the LEFT operand); - gives 20 - 5 = 15.",
-    "high_yield": false,
-    "tags": [
-      "prefix",
-      "evaluation"
-    ]
-  },
-  {
-    "id": "B-ds_linear-009",
-    "section": "B",
-    "topic": "ds_linear",
-    "difficulty": "hard",
-    "question": "While converting `a+b*(c^d-e)^(f+g*h)-i` to postfix with the standard operator-stack algorithm (^ right-associative), what is the maximum number of symbols on the stack at once, counting '(' ?",
-    "options": [
-      "5",
-      "7",
-      "6",
-      "8"
-    ],
-    "answer": 2,
-    "explanation": "Tracing the algorithm the stack peaks at 6 while g*h is read inside the second bracket: +, *, ^, (, +, * are all waiting. Postfix result: abcd^e-fgh*+^*+i-.",
-    "high_yield": false,
-    "tags": [
-      "infix-postfix",
-      "stack-depth"
-    ],
-    "source_pattern": "stack depth in conversion"
-  },
-  {
-    "id": "B-ds_linear-010",
-    "section": "B",
-    "topic": "ds_linear",
-    "difficulty": "medium",
-    "question": "Integers 1, 2, 3, 4, 5 are pushed onto a stack in this order, with pops allowed at any time. Which output sequence is IMPOSSIBLE?",
-    "options": [
-      "3 2 5 4 1",
-      "4 3 5 1 2",
-      "1 2 3 4 5",
-      "2 1 4 3 5"
-    ],
-    "answer": 1,
-    "explanation": "After 4 3 5 pop, the stack holds 1, 2 with 2 on top, so 2 must pop before 1. '4 3 5 1 2' pops 1 first, which is impossible. The others follow valid push/pop interleavings.",
-    "high_yield": true,
-    "tags": [
-      "stack",
-      "permutation"
-    ],
-    "source_pattern": "impossible stack output sequence"
-  },
-  {
-    "id": "B-ds_linear-011",
-    "section": "B",
-    "topic": "ds_linear",
-    "difficulty": "hard",
-    "question": "Elements 1, 2, 3, 4 are pushed in order onto an initially empty stack, with pops interleaved arbitrarily. How many distinct output sequences are possible?",
-    "options": [
-      "12",
-      "16",
-      "24",
-      "14"
-    ],
-    "answer": 3,
-    "explanation": "The count is the Catalan number C4 = (1/5)*C(8,4) = 14. Brute force over all 24 permutations confirms 14 are achievable (C3 = 5 for three elements).",
-    "high_yield": false,
-    "tags": [
-      "stack",
-      "catalan"
-    ]
-  },
-  {
-    "id": "B-ds_linear-012",
-    "section": "B",
-    "topic": "ds_linear",
-    "difficulty": "easy",
-    "question": "An empty stack undergoes: push 5, push 3, pop, push 8, pop, pop, push 2. What is on top, and what is the sequence of popped values?",
-    "options": [
-      "top = 2; popped 3, 8, 5",
-      "top = 5; popped 3, 8, 2",
-      "top = 2; popped 5, 8, 3",
-      "top = 8; popped 3, 8, 5"
-    ],
-    "answer": 0,
-    "explanation": "Pops return the latest pushed: 3, then 8, then 5. After the last push the stack holds only 2. Popped: 3, 8, 5.",
-    "high_yield": false,
-    "tags": [
-      "stack",
-      "trace"
-    ]
-  },
-  {
-    "id": "B-ds_linear-013",
-    "section": "B",
-    "topic": "ds_linear",
-    "difficulty": "medium",
-    "question": "A circular queue is stored in an array of size 6 (indices 0-5). `front` = 4 is the first element and `rear` = 1 is the last element (indices, not next-free slot). How many elements does it hold?",
-    "options": [
-      "4",
-      "3",
-      "5",
-      "2"
-    ],
-    "answer": 0,
-    "explanation": "Elements occupy indices 4, 5, 0, 1: that is (rear - front + n) % n + 1 = (1 - 4 + 6) % 6 + 1 = 4.",
-    "high_yield": true,
-    "tags": [
-      "circular-queue"
-    ],
-    "source_pattern": "circular queue element count"
+    "source_pattern": "infix to postfix conversion"
   },
   {
     "id": "B-ds_linear-014",
     "section": "B",
     "topic": "ds_linear",
-    "difficulty": "easy",
-    "question": "In an array-based circular queue of size N where one slot is deliberately left empty, with `front` at the first element and `rear` at the last, the queue is full when",
+    "difficulty": "hard",
+    "question": "The overflow (queue full) condition for a circular queue stored in an array of size N, with `front` and `rear` indices, is",
     "options": [
       "rear == N - 1",
       "(rear + 1) % N == front",
@@ -275,7 +52,7 @@
       "front == 0"
     ],
     "answer": 1,
-    "explanation": "The slot after rear would be the front. rear == front means a single element or empty (depending on convention); rear == N-1 only says rear reached the end, which a circular queue can wrap past.",
+    "explanation": "The queue is full when the slot after rear, taken circularly, is the front. rear == N - 1 is the full test of a linear queue only; a circular queue can wrap past the end. rear == front does not mean full.",
     "high_yield": true,
     "tags": [
       "circular-queue"
@@ -283,69 +60,10 @@
     "source_pattern": "circular queue full condition"
   },
   {
-    "id": "B-ds_linear-015",
-    "section": "B",
-    "topic": "ds_linear",
-    "difficulty": "easy",
-    "question": "A circular queue implemented with an array of size n and no separate counter can hold at most how many elements?",
-    "options": [
-      "n",
-      "n + 1",
-      "n - 1",
-      "n / 2"
-    ],
-    "answer": 2,
-    "explanation": "One slot is sacrificed so that 'full' (rear+1 == front) is distinguishable from 'empty' (rear == front).",
-    "high_yield": true,
-    "tags": [
-      "circular-queue"
-    ]
-  },
-  {
-    "id": "B-ds_linear-016",
-    "section": "B",
-    "topic": "ds_linear",
-    "difficulty": "easy",
-    "question": "A queue is empty. Perform enqueue 4, enqueue 7, dequeue, enqueue 9, enqueue 2, dequeue, dequeue. Which values were dequeued, in order, and what is at the front now?",
-    "options": [
-      "7, 4, 9; front = 2",
-      "4, 7, 2; front = 9",
-      "2, 9, 7; front = 4",
-      "4, 7, 9; front = 2"
-    ],
-    "answer": 3,
-    "explanation": "FIFO: dequeues return the oldest items. Order 4, 7, 9; the remaining queue is [2] so the front is 2.",
-    "high_yield": false,
-    "tags": [
-      "queue",
-      "trace"
-    ]
-  },
-  {
-    "id": "B-ds_linear-017",
-    "section": "B",
-    "topic": "ds_linear",
-    "difficulty": "medium",
-    "question": "A deque starts empty. Operations: push_front 1, push_back 2, push_front 3, push_back 4, pop_front, pop_back, push_front 5, pop_back. What does the deque contain, front to back, after these operations?",
-    "options": [
-      "5, 3, 1",
-      "3, 1, 5",
-      "5, 3, 2",
-      "5, 1"
-    ],
-    "answer": 3,
-    "explanation": "After four pushes: 3, 1, 2, 4. pop_front removes 3, pop_back removes 4 -> 1, 2. push_front 5 -> 5, 1, 2. pop_back removes 2 -> 5, 1.",
-    "high_yield": false,
-    "tags": [
-      "deque",
-      "trace"
-    ]
-  },
-  {
     "id": "B-ds_linear-018",
     "section": "B",
     "topic": "ds_linear",
-    "difficulty": "easy",
+    "difficulty": "medium",
     "question": "Deleting the last node of a singly linked list that has only a head pointer takes",
     "options": [
       "O(n) time",
@@ -354,138 +72,13 @@
       "O(n^2) time"
     ],
     "answer": 0,
-    "explanation": "You must walk to the second-last node to reset its next pointer; without a back pointer or tail link there is no shortcut. Insertion at the head, in contrast, is O(1).",
-    "high_yield": true,
+    "explanation": "The second-last node must be found by walking from the head so that its next pointer can be set to NULL, and a singly linked list has no backward links to shortcut this. Insertion at the head, in contrast, is O(1).",
+    "high_yield": false,
     "tags": [
       "linked-list",
       "complexity"
     ],
-    "source_pattern": "linked list delete complexity"
-  },
-  {
-    "id": "B-ds_linear-019",
-    "section": "B",
-    "topic": "ds_linear",
-    "difficulty": "medium",
-    "question": "The slow/fast pointer method (slow moves 1 step, fast moves 2, loop while fast and fast->next exist) is run on the list 10 -> 20 -> 30 -> 40 -> 50 -> 60. Which value does slow point to at the end?",
-    "options": [
-      "30",
-      "40",
-      "50",
-      "60"
-    ],
-    "answer": 1,
-    "explanation": "Steps: (slow,fast) = (10,10) -> (20,30) -> (30,50) -> (40,NULL). Fast reaches NULL, so slow = 40. For an odd list (7 nodes) slow ends on the true middle, 40, too.",
-    "high_yield": true,
-    "tags": [
-      "linked-list",
-      "two-pointer"
-    ],
-    "source_pattern": "middle of linked list"
-  },
-  {
-    "id": "B-ds_linear-020",
-    "section": "B",
-    "topic": "ds_linear",
-    "difficulty": "medium",
-    "question": "What does this program print? (Nodes hold 1 -> 2 -> 3 -> 4 -> 5 initially.)\n```c\nstruct N *prev = NULL, *cur = head, *nxt;\nfor (int k = 0; k < 3; k++) {\n    nxt = cur->next;\n    cur->next = prev;\n    prev = cur;\n    cur = nxt;\n}\nhead->next = cur;\nhead = prev;\nfor (struct N *p = head; p; p = p->next) printf(\"%d \", p->v);\n```",
-    "options": [
-      "5 4 3 2 1",
-      "1 2 3 4 5",
-      "3 2 1 4 5",
-      "3 2 1"
-    ],
-    "answer": 2,
-    "explanation": "The loop reverses the first three nodes (3 -> 2 -> 1). Then the old head (1) is linked to cur = node 4, so the tail 4 -> 5 stays. Compiled and run: 3 2 1 4 5.",
-    "high_yield": true,
-    "tags": [
-      "linked-list",
-      "pointers",
-      "c-trace"
-    ],
-    "source_pattern": "partial linked list reversal"
-  },
-  {
-    "id": "B-ds_linear-021",
-    "section": "B",
-    "topic": "ds_linear",
-    "difficulty": "medium",
-    "question": "Which technique detects a cycle in a singly linked list using O(1) extra space?",
-    "options": [
-      "Floyd's tortoise and hare (two pointers)",
-      "Storing every visited address in a hash set",
-      "Reversing the list and counting nodes",
-      "Running a depth-first search with a stack"
-    ],
-    "answer": 0,
-    "explanation": "The fast pointer (2 steps) eventually meets the slow pointer (1 step) if a cycle exists. A hash set works but needs O(n) space.",
-    "high_yield": false,
-    "tags": [
-      "linked-list",
-      "cycle"
-    ]
-  },
-  {
-    "id": "B-ds_linear-022",
-    "section": "B",
-    "topic": "ds_linear",
-    "difficulty": "medium",
-    "question": "How many pointer assignments are needed to insert a new node in the middle of a doubly linked list (between two existing nodes, both addresses known)?",
-    "options": [
-      "2",
-      "3",
-      "6",
-      "4"
-    ],
-    "answer": 3,
-    "explanation": "New node's prev and next (2), plus the left neighbour's next and the right neighbour's prev (2) = 4. A singly linked insert needs only 2.",
-    "high_yield": false,
-    "tags": [
-      "linked-list",
-      "doubly"
-    ]
-  },
-  {
-    "id": "B-ds_linear-023",
-    "section": "B",
-    "topic": "ds_linear",
-    "difficulty": "easy",
-    "question": "Which data structure is most natural for implementing the 'undo' operation of an editor?",
-    "options": [
-      "Queue",
-      "Stack",
-      "Binary tree",
-      "Hash table"
-    ],
-    "answer": 1,
-    "explanation": "Undo reverses the most recent action first (LIFO), which is exactly a stack. A queue would undo the oldest action first.",
-    "high_yield": true,
-    "tags": [
-      "stack",
-      "applications"
-    ],
-    "source_pattern": "stack applications"
-  },
-  {
-    "id": "B-ds_linear-024",
-    "section": "B",
-    "topic": "ds_linear",
-    "difficulty": "easy",
-    "question": "Which string has balanced brackets?",
-    "options": [
-      "([)]",
-      "((())",
-      "{[()]}()",
-      "{[}]"
-    ],
-    "answer": 2,
-    "explanation": "A stack matches each closer with the most recent opener. '([)]' closes ) while [ is on top; '((())' leaves one ( open; '{[}]' closes } while [ is on top.",
-    "high_yield": true,
-    "tags": [
-      "stack",
-      "parentheses"
-    ],
-    "source_pattern": "balanced parentheses"
+    "source_pattern": "linked list operation cost"
   },
   {
     "id": "B-ds_linear-025",
@@ -504,13 +97,14 @@
     "high_yield": false,
     "tags": [
       "stack"
-    ]
+    ],
+    "source_pattern": "stack overflow / underflow"
   },
   {
     "id": "B-ds_linear-026",
     "section": "B",
     "topic": "ds_linear",
-    "difficulty": "easy",
+    "difficulty": "medium",
     "question": "Which operation is O(1) for an array but O(n) for a singly linked list?",
     "options": [
       "Insertion at the head",
@@ -523,144 +117,657 @@
     "high_yield": false,
     "tags": [
       "array-vs-list"
-    ]
+    ],
+    "source_pattern": "linked list vs array"
   },
   {
-    "id": "B-ds_linear-027",
+    "id": "B-ds_linear-034",
     "section": "B",
     "topic": "ds_linear",
-    "difficulty": "medium",
-    "question": "An array holds 10 elements in positions 0-9 (capacity 20). Inserting a new element at index 2 requires shifting how many existing elements?",
+    "difficulty": "easy",
+    "question": "Which operation adds a new element to the top of a stack?",
     "options": [
-      "2",
-      "8",
-      "10",
-      "7"
+      "pop",
+      "push",
+      "peek",
+      "enqueue"
     ],
     "answer": 1,
-    "explanation": "Elements at indices 2..9 move one place right: 10 - 2 = 8 shifts. Insertion at index n needs none; at index 0 needs all 10.",
-    "high_yield": false,
+    "explanation": "push inserts at the top and pop removes from the top. peek only reads the top element; enqueue belongs to a queue.",
+    "high_yield": true,
     "tags": [
-      "array",
-      "insertion"
-    ]
+      "stack",
+      "operations"
+    ],
+    "source_pattern": "stack operation names"
   },
   {
-    "id": "B-ds_linear-028",
+    "id": "B-ds_linear-035",
     "section": "B",
     "topic": "ds_linear",
-    "difficulty": "medium",
-    "question": "A priority queue serves the smallest priority number first and, on ties, the earlier arrival. Items arrive in the order A(3), B(1), C(2), D(1). In what order are they served?",
+    "difficulty": "easy",
+    "question": "Which stack operation returns the top element without removing it?",
     "options": [
-      "B D A C",
-      "A C B D",
-      "D B C A",
-      "B D C A"
+      "pop",
+      "push",
+      "peek",
+      "dequeue"
+    ],
+    "answer": 2,
+    "explanation": "peek (also called peep or top) only reads the top element. pop also reads it but removes it from the stack.",
+    "high_yield": false,
+    "tags": [
+      "stack",
+      "operations"
+    ],
+    "source_pattern": "stack operation names"
+  },
+  {
+    "id": "B-ds_linear-036",
+    "section": "B",
+    "topic": "ds_linear",
+    "difficulty": "easy",
+    "question": "The data structure in which the element inserted last is removed first is a",
+    "options": [
+      "queue",
+      "tree",
+      "graph",
+      "stack"
     ],
     "answer": 3,
-    "explanation": "Priority 1: B (earlier) then D; priority 2: C; priority 3: A. Order: B D C A.",
-    "high_yield": false,
+    "explanation": "Last In First Out (LIFO) is the stack rule. A queue is First In First Out.",
+    "high_yield": true,
     "tags": [
-      "priority-queue"
-    ]
+      "stack",
+      "lifo"
+    ],
+    "source_pattern": "stack is LIFO"
   },
   {
-    "id": "B-ds_linear-029",
+    "id": "B-ds_linear-037",
     "section": "B",
     "topic": "ds_linear",
     "difficulty": "medium",
-    "question": "Two stacks implement a queue: enqueue pushes onto the in-stack; dequeue pops from the out-stack, first moving everything from the in-stack when the out-stack is empty. The amortized cost of dequeue is",
+    "question": "Which of the following is NOT an application of a stack?",
     "options": [
-      "O(1)",
-      "O(n)",
-      "O(log n)",
-      "O(n^2)"
+      "Handling function calls and returns",
+      "Scheduling of jobs sent to a printer",
+      "Checking for balanced parentheses",
+      "Converting infix expressions to postfix"
+    ],
+    "answer": 1,
+    "explanation": "Print jobs are served in the order they arrive, which needs a queue. Function calls, bracket matching and infix-to-postfix conversion all use a stack.",
+    "high_yield": true,
+    "tags": [
+      "stack",
+      "applications"
+    ],
+    "source_pattern": "not an application of stack"
+  },
+  {
+    "id": "B-ds_linear-038",
+    "section": "B",
+    "topic": "ds_linear",
+    "difficulty": "medium",
+    "question": "While checking an expression for balanced brackets with a stack, which symbols are pushed onto the stack?",
+    "options": [
+      "Closing brackets",
+      "Operators",
+      "Opening brackets",
+      "Operands"
+    ],
+    "answer": 2,
+    "explanation": "Each opening bracket is pushed; a closing bracket causes a pop and a match check. Operators and operands are skipped.",
+    "high_yield": true,
+    "tags": [
+      "stack",
+      "balancing-symbols"
+    ],
+    "source_pattern": "balancing symbols: what is pushed"
+  },
+  {
+    "id": "B-ds_linear-039",
+    "section": "B",
+    "topic": "ds_linear",
+    "difficulty": "medium",
+    "question": "In the bracket-balancing algorithm using a stack, what is done when a closing bracket is read?",
+    "options": [
+      "The closing bracket is pushed onto the stack",
+      "The whole stack is cleared",
+      "The bottom element of the stack is removed",
+      "The top of the stack is popped and matched with it"
+    ],
+    "answer": 3,
+    "explanation": "The most recent unmatched opening bracket is on top, so it is popped and compared with the closing bracket. Closing brackets are never pushed.",
+    "high_yield": false,
+    "tags": [
+      "stack",
+      "balancing-symbols"
+    ],
+    "source_pattern": "balancing symbols: what is pushed"
+  },
+  {
+    "id": "B-ds_linear-040",
+    "section": "B",
+    "topic": "ds_linear",
+    "difficulty": "easy",
+    "question": "Which data structure is used by the system to manage function calls and recursion?",
+    "options": [
+      "Queue",
+      "Stack",
+      "Linked list",
+      "Tree"
+    ],
+    "answer": 1,
+    "explanation": "Each call pushes an activation record and each return pops it, so the most recent call finishes first (LIFO).",
+    "high_yield": true,
+    "tags": [
+      "stack",
+      "recursion"
+    ],
+    "source_pattern": "stack used for recursion"
+  },
+  {
+    "id": "B-ds_linear-041",
+    "section": "B",
+    "topic": "ds_linear",
+    "difficulty": "easy",
+    "question": "Trying to push an element onto a stack that is already full results in",
+    "options": [
+      "stack underflow",
+      "a memory leak",
+      "stack overflow",
+      "a dangling pointer"
+    ],
+    "answer": 2,
+    "explanation": "Overflow = push on a full stack. Underflow is the opposite case, a pop on an empty stack.",
+    "high_yield": false,
+    "tags": [
+      "stack",
+      "overflow"
+    ],
+    "source_pattern": "stack overflow / underflow"
+  },
+  {
+    "id": "B-ds_linear-042",
+    "section": "B",
+    "topic": "ds_linear",
+    "difficulty": "medium",
+    "question": "In the linked representation of a stack, the node whose link field is NULL is the",
+    "options": [
+      "bottom of the stack",
+      "top of the stack",
+      "middle of the stack",
+      "most recently pushed node"
     ],
     "answer": 0,
-    "explanation": "Each element is moved at most once from the in-stack to the out-stack, so n operations cost O(n) in total even though one dequeue can cost O(n).",
+    "explanation": "Push and pop happen at the head of the list, so the head is the top. The last node, whose next pointer is NULL, was pushed first and is the bottom.",
+    "high_yield": true,
+    "tags": [
+      "stack",
+      "linked-stack"
+    ],
+    "source_pattern": "linked stack: null pointer marks the bottom"
+  },
+  {
+    "id": "B-ds_linear-043",
+    "section": "B",
+    "topic": "ds_linear",
+    "difficulty": "easy",
+    "question": "Which data structure is used to convert an infix expression to postfix?",
+    "options": [
+      "Queue",
+      "Stack",
+      "Tree",
+      "Array of pointers"
+    ],
+    "answer": 1,
+    "explanation": "Operators wait on a stack until operators of lower precedence or a closing bracket arrive. Operands go straight to the output.",
+    "high_yield": true,
+    "tags": [
+      "stack",
+      "infix-postfix"
+    ],
+    "source_pattern": "stack used for infix to postfix"
+  },
+  {
+    "id": "B-ds_linear-044",
+    "section": "B",
+    "topic": "ds_linear",
+    "difficulty": "medium",
+    "question": "Pick the wrong statement about a stack.",
+    "options": [
+      "It follows the LIFO principle",
+      "It can be implemented with an array or a linked list",
+      "pop on an empty stack causes underflow",
+      "Insertion and deletion are done at opposite ends"
+    ],
+    "answer": 3,
+    "explanation": "Both push and pop happen at the same end, the top. Insertion and deletion at opposite ends describes a queue.",
+    "high_yield": false,
+    "tags": [
+      "stack",
+      "wrong-statement"
+    ],
+    "source_pattern": "wrong statement about stack"
+  },
+  {
+    "id": "B-ds_linear-045",
+    "section": "B",
+    "topic": "ds_linear",
+    "difficulty": "easy",
+    "question": "Which operation inserts an element into a queue?",
+    "options": [
+      "Dequeue",
+      "Enqueue",
+      "Push",
+      "Pop"
+    ],
+    "answer": 1,
+    "explanation": "Enqueue adds at the rear and dequeue removes from the front. Push and pop are the stack operations.",
+    "high_yield": true,
+    "tags": [
+      "queue",
+      "operations"
+    ],
+    "source_pattern": "queue operation names"
+  },
+  {
+    "id": "B-ds_linear-046",
+    "section": "B",
+    "topic": "ds_linear",
+    "difficulty": "easy",
+    "question": "In a queue, insertion and deletion take place at the ______ and ______ respectively.",
+    "options": [
+      "front, rear",
+      "rear, rear",
+      "rear, front",
+      "front, front"
+    ],
+    "answer": 2,
+    "explanation": "New elements join at the rear and leave from the front, which gives FIFO order. Both at the same end would be a stack.",
+    "high_yield": true,
+    "tags": [
+      "queue",
+      "front-rear"
+    ],
+    "source_pattern": "queue insertion at rear, deletion at front"
+  },
+  {
+    "id": "B-ds_linear-047",
+    "section": "B",
+    "topic": "ds_linear",
+    "difficulty": "easy",
+    "question": "Which data structure serves its elements on a First In First Out (FIFO) basis?",
+    "options": [
+      "queue",
+      "stack",
+      "binary tree",
+      "hash table"
+    ],
+    "answer": 0,
+    "explanation": "First In First Out (FIFO) is the queue rule. A stack removes the most recently inserted element first.",
     "high_yield": false,
     "tags": [
       "queue",
-      "two-stacks"
-    ]
+      "fifo"
+    ],
+    "source_pattern": "queue is FIFO"
   },
   {
-    "id": "B-ds_linear-030",
+    "id": "B-ds_linear-048",
     "section": "B",
     "topic": "ds_linear",
     "difficulty": "medium",
-    "question": "Evaluate with standard precedence (^ highest, right-associative; * and / left to right): 2 + 3 * 4 ^ 2 / 6 - 1",
+    "question": "A singly linked list that allows only Insert_first() and Delete_first() behaves as a",
     "options": [
-      "13",
-      "9",
-      "7",
-      "10"
-    ],
-    "answer": 1,
-    "explanation": "4^2 = 16; 3*16 = 48; 48/6 = 8; 2 + 8 - 1 = 9. Left-to-right without precedence would give a wrong value.",
-    "high_yield": false,
-    "tags": [
-      "infix",
-      "precedence"
-    ]
-  },
-  {
-    "id": "B-ds_linear-031",
-    "section": "B",
-    "topic": "ds_linear",
-    "difficulty": "easy",
-    "question": "In postfix `9 3 -`, the result is 6 and not -6 because",
-    "options": [
-      "subtraction is commutative in postfix",
-      "the first popped value is the left operand",
-      "the second popped value is the left operand",
-      "operators are applied right to left"
-    ],
-    "answer": 2,
-    "explanation": "Pop gives 3 first (right operand), then 9 (left operand): 9 - 3 = 6. Mixing this up is the classic evaluation mistake.",
-    "high_yield": false,
-    "tags": [
-      "postfix",
-      "traps"
-    ]
-  },
-  {
-    "id": "B-ds_linear-032",
-    "section": "B",
-    "topic": "ds_linear",
-    "difficulty": "easy",
-    "question": "Pushing the characters a, b, c, d onto a stack and then popping all of them gives",
-    "options": [
-      "a b c d",
-      "a d b c",
-      "d a c b",
-      "d c b a"
+      "queue",
+      "deque",
+      "tree",
+      "stack"
     ],
     "answer": 3,
-    "explanation": "LIFO order reverses the sequence.",
+    "explanation": "Inserting and deleting at the same end gives LIFO behaviour, which is a stack. Insert_end() with Delete_first() would give a queue.",
     "high_yield": false,
     "tags": [
-      "stack"
-    ]
+      "linked-list",
+      "stack",
+      "queue"
+    ],
+    "source_pattern": "stack/queue derived from linked-list operations"
   },
   {
-    "id": "B-ds_linear-033",
+    "id": "B-ds_linear-049",
     "section": "B",
     "topic": "ds_linear",
     "difficulty": "medium",
-    "question": "A circular singly linked list keeps only a `tail` pointer (tail->next is the head). Which pair of operations are both O(1)?",
+    "question": "Which pair of operations on a singly linked list gives the behaviour of a queue?",
     "options": [
-      "Insert at front and delete from rear",
-      "Insert at front and insert at rear",
-      "Delete from rear and search a key",
-      "Reverse the list and insert at rear"
+      "Insert at the beginning and delete from the beginning",
+      "Insert at the end and delete from the beginning",
+      "Insert at the end and delete from the end",
+      "Insert in the middle and delete from the middle"
     ],
     "answer": 1,
-    "explanation": "head = tail->next gives both ends; inserting at the rear is tail->next = new; tail = new. Deleting the rear still needs the predecessor of tail, an O(n) walk.",
+    "explanation": "A queue inserts at one end and deletes from the other (FIFO). Inserting and deleting at the same end gives a stack.",
+    "high_yield": true,
+    "tags": [
+      "linked-list",
+      "queue"
+    ],
+    "source_pattern": "stack/queue derived from linked-list operations"
+  },
+  {
+    "id": "B-ds_linear-050",
+    "section": "B",
+    "topic": "ds_linear",
+    "difficulty": "hard",
+    "question": "In a circular queue stored in an array of size n, rear is at index n-1 and the queue is not full. At which index is the next element inserted?",
+    "options": [
+      "n",
+      "n - 1",
+      "0",
+      "n - 2"
+    ],
+    "answer": 2,
+    "explanation": "rear advances as (rear + 1) % n, and (n - 1 + 1) % n = 0, so the queue wraps to the start of the array. Index n does not exist.",
+    "high_yield": false,
+    "tags": [
+      "circular-queue"
+    ],
+    "source_pattern": "circular queue wrap-around"
+  },
+  {
+    "id": "B-ds_linear-051",
+    "section": "B",
+    "topic": "ds_linear",
+    "difficulty": "medium",
+    "question": "Print jobs sent to a shared printer are served in the order they arrive. Which data structure suits this best?",
+    "options": [
+      "Stack",
+      "Queue",
+      "Binary search tree",
+      "Graph"
+    ],
+    "answer": 1,
+    "explanation": "Serving in arrival order is FIFO, which is a queue. A stack would print the latest job first.",
+    "high_yield": false,
+    "tags": [
+      "queue",
+      "applications"
+    ],
+    "source_pattern": "queue application"
+  },
+  {
+    "id": "B-ds_linear-052",
+    "section": "B",
+    "topic": "ds_linear",
+    "difficulty": "medium",
+    "question": "In a priority queue, the element removed first is the one",
+    "options": [
+      "that was inserted first",
+      "that was inserted last",
+      "with the highest priority",
+      "at the middle position"
+    ],
+    "answer": 2,
+    "explanation": "A priority queue ignores arrival order and removes the element with the highest priority (largest value in a max priority queue).",
+    "high_yield": false,
+    "tags": [
+      "priority-queue"
+    ],
+    "source_pattern": "priority queue definition"
+  },
+  {
+    "id": "B-ds_linear-053",
+    "section": "B",
+    "topic": "ds_linear",
+    "difficulty": "medium",
+    "question": "State true or false.\n1. In a queue, new elements are inserted at the front.\n2. In a stack, insertion and deletion are done at the same end.",
+    "options": [
+      "True, True",
+      "True, False",
+      "False, True",
+      "False, False"
+    ],
+    "answer": 2,
+    "explanation": "A queue inserts at the rear and deletes from the front, so statement 1 is false. A stack pushes and pops at the top, so statement 2 is true.",
+    "high_yield": false,
+    "tags": [
+      "queue",
+      "stack",
+      "true-false"
+    ],
+    "source_pattern": "two-statement true/false on stack and queue"
+  },
+  {
+    "id": "B-ds_linear-054",
+    "section": "B",
+    "topic": "ds_linear",
+    "difficulty": "easy",
+    "question": "What is the postfix form of the infix expression P*Q+R?",
+    "options": [
+      "PQR*+",
+      "PQ+R*",
+      "PQR+*",
+      "PQ*R+"
+    ],
+    "answer": 3,
+    "explanation": "* has higher precedence, so P*Q is written first as PQ*, then R is added: PQ*R+. PQR*+ would mean P+Q*R.",
+    "high_yield": true,
+    "tags": [
+      "infix-postfix"
+    ],
+    "source_pattern": "infix to postfix conversion"
+  },
+  {
+    "id": "B-ds_linear-055",
+    "section": "B",
+    "topic": "ds_linear",
+    "difficulty": "medium",
+    "question": "For the infix expression M-N/K, what is the equivalent postfix expression?",
+    "options": [
+      "MNK/-",
+      "MN-K/",
+      "MN/K-",
+      "MNK-/"
+    ],
+    "answer": 0,
+    "explanation": "/ binds tighter than -, so N/K becomes NK/ and the whole expression is M (NK/) - = MNK/-. MN-K/ would mean (M-N)/K.",
+    "high_yield": true,
+    "tags": [
+      "infix-postfix"
+    ],
+    "source_pattern": "infix to postfix conversion"
+  },
+  {
+    "id": "B-ds_linear-056",
+    "section": "B",
+    "topic": "ds_linear",
+    "difficulty": "medium",
+    "question": "The postfix equivalent of A+(B-C)*D is",
+    "options": [
+      "AB+C-D*",
+      "ABC-D*+",
+      "ABC-*D+",
+      "ABCD-*+"
+    ],
+    "answer": 1,
+    "explanation": "The bracket gives BC-. Then (BC-)*D gives BC-D*, and finally A + that gives ABC-D*+.",
+    "high_yield": true,
+    "tags": [
+      "infix-postfix",
+      "brackets"
+    ],
+    "source_pattern": "infix to postfix conversion"
+  },
+  {
+    "id": "B-ds_linear-057",
+    "section": "B",
+    "topic": "ds_linear",
+    "difficulty": "hard",
+    "question": "Convert the expression ((P - (Q / R) + S) * ((T ^ U) - V)) to postfix notation.",
+    "options": [
+      "P Q R / S + - T U ^ V - *",
+      "P Q R / - S + T U V ^ - *",
+      "P Q R / - S + T U ^ V - *",
+      "P Q / R - S + T U ^ V - *"
+    ],
+    "answer": 2,
+    "explanation": "Left bracket: P - (QR/) + S is evaluated left to right, giving PQR/-S+. Right bracket: TU^V-. The final * joins them. The option with S + - wrongly does the addition before the subtraction.",
+    "high_yield": true,
+    "tags": [
+      "infix-postfix",
+      "brackets"
+    ],
+    "source_pattern": "long infix to postfix conversion"
+  },
+  {
+    "id": "B-ds_linear-058",
+    "section": "B",
+    "topic": "ds_linear",
+    "difficulty": "easy",
+    "question": "For inserting an element at the beginning of a list, which representation is the most efficient?",
+    "options": [
+      "Linked list",
+      "Array",
+      "Binary search tree",
+      "Hash table"
+    ],
+    "answer": 0,
+    "explanation": "A linked list only changes the head pointer, O(1). An array has to shift every existing element one place.",
+    "high_yield": true,
+    "tags": [
+      "linked-list",
+      "array-vs-list"
+    ],
+    "source_pattern": "linked list better for insert/delete at the front"
+  },
+  {
+    "id": "B-ds_linear-059",
+    "section": "B",
+    "topic": "ds_linear",
+    "difficulty": "easy",
+    "question": "What is the time needed to access the nth element of a singly linked list?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n^2)",
+      "O(n)"
+    ],
+    "answer": 3,
+    "explanation": "There is no index arithmetic in a linked list: the nodes must be followed one by one from the head. O(1) access belongs to arrays.",
+    "high_yield": true,
+    "tags": [
+      "linked-list",
+      "complexity"
+    ],
+    "source_pattern": "nth element access in a linked list"
+  },
+  {
+    "id": "B-ds_linear-060",
+    "section": "B",
+    "topic": "ds_linear",
+    "difficulty": "easy",
+    "question": "In a circular linked list, the link field of the last node contains",
+    "options": [
+      "NULL",
+      "the address of the first node",
+      "the address of the last node itself",
+      "the address of the second-last node"
+    ],
+    "answer": 1,
+    "explanation": "The last node points back to the first node, so the list has no NULL end. A NULL link in the last node describes an ordinary singly linked list.",
     "high_yield": false,
     "tags": [
       "linked-list",
       "circular"
-    ]
+    ],
+    "source_pattern": "circular linked list definition"
+  },
+  {
+    "id": "B-ds_linear-061",
+    "section": "B",
+    "topic": "ds_linear",
+    "difficulty": "medium",
+    "question": "Which of the following is NOT an advantage of a linked list over an array?",
+    "options": [
+      "Direct access to any element by its position",
+      "Its size can grow and shrink at run time",
+      "Insertion at the front needs no shifting",
+      "Memory is allocated only when a node is needed"
+    ],
+    "answer": 0,
+    "explanation": "A linked list must be traversed from the head to reach a position, so it has no direct (random) access. The other three are its real advantages.",
+    "high_yield": false,
+    "tags": [
+      "linked-list",
+      "array-vs-list"
+    ],
+    "source_pattern": "linked list vs array"
+  },
+  {
+    "id": "B-ds_linear-062",
+    "section": "B",
+    "topic": "ds_linear",
+    "difficulty": "medium",
+    "question": "Pick the wrong statement about a singly linked list.",
+    "options": [
+      "Each node holds data and a pointer to the next node",
+      "The link field of the last node is NULL",
+      "It can be traversed only in the forward direction",
+      "Its nodes are stored in contiguous memory locations"
+    ],
+    "answer": 3,
+    "explanation": "Nodes are allocated separately and can lie anywhere in memory; the pointers connect them. Contiguous storage is a property of arrays.",
+    "high_yield": false,
+    "tags": [
+      "linked-list",
+      "wrong-statement"
+    ],
+    "source_pattern": "wrong statement about linked list"
+  },
+  {
+    "id": "B-ds_linear-063",
+    "section": "B",
+    "topic": "ds_linear",
+    "difficulty": "easy",
+    "question": "Inserting an element into a queue and deleting an element from a queue are called ______ and ______ respectively.",
+    "options": [
+      "enqueue, dequeue",
+      "dequeue, enqueue",
+      "push, pop",
+      "enqueue, pop"
+    ],
+    "answer": 0,
+    "explanation": "Enqueue adds an element at the rear and dequeue removes one from the front. Push and pop are the stack operations, so \"enqueue, pop\" mixes the two structures.",
+    "high_yield": true,
+    "tags": [
+      "queue",
+      "enqueue",
+      "dequeue"
+    ],
+    "source_pattern": "queue operation names"
+  },
+  {
+    "id": "B-ds_linear-064",
+    "section": "B",
+    "topic": "ds_linear",
+    "difficulty": "easy",
+    "question": "Which operation removes the element at the top of a stack?",
+    "options": [
+      "push",
+      "peek",
+      "enqueue",
+      "pop"
+    ],
+    "answer": 3,
+    "explanation": "pop removes (and returns) the top element. peek only reads the top element without removing it, and push inserts a new one.",
+    "high_yield": true,
+    "tags": [
+      "stack",
+      "pop"
+    ],
+    "source_pattern": "stack operation names"
   }
 ]

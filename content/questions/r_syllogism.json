@@ -4,107 +4,49 @@
     "section": "A",
     "topic": "r_syllogism",
     "difficulty": "easy",
-    "question": "Statements: All cats are dogs. Some dogs are birds.\nConclusions:\nI. Some cats are birds\nII. Some birds are dogs\nWhich of the following is correct?",
+    "question": "Statements: All cats are dogs. Some dogs are birds.\nConclusions:\nI. Some cats are birds.\nII. Some birds are dogs.\nWhich of the conclusions logically follow(s) from the statements?",
     "options": [
       "Only conclusion I follows",
-      "Both I and II follow",
       "Only conclusion II follows",
+      "Both I and II follow",
       "Neither I nor II follows"
     ],
-    "answer": 2,
-    "explanation": "Some dogs are birds converts to Some birds are dogs, so II follows. The cats lie wholly inside dogs but the dogs that are birds may be outside the cats, so I need not hold.",
+    "answer": 1,
+    "explanation": "'Some dogs are birds' can be turned round to give 'Some birds are dogs', so II follows. The dogs that are birds need not be cats, so I does not follow (All + Some gives no conclusion).",
     "high_yield": true,
     "tags": [
-      "conversion"
+      "syllogism",
+      "two-statements"
     ],
-    "source_pattern": "some-converse with an all premise"
+    "source_pattern": "two statements, two conclusions (All + Some)"
   },
   {
     "id": "A-r_syllogism-002",
     "section": "A",
     "topic": "r_syllogism",
     "difficulty": "easy",
-    "question": "Statements: Some tables are chairs. All chairs are desks.\nConclusions:\nI. Some tables are desks\nII. Some desks are chairs\nWhich of the following is correct?",
+    "question": "Statements: Some tables are chairs. All chairs are desks.\nConclusions:\nI. Some tables are desks.\nII. Some desks are chairs.\nWhich of the conclusions logically follow(s) from the statements?",
     "options": [
-      "Both I and II follow",
       "Only conclusion I follows",
       "Only conclusion II follows",
+      "Both I and II follow",
       "Neither I nor II follows"
     ],
-    "answer": 0,
-    "explanation": "The tables that are chairs are also desks (all chairs are desks), so I follows. Some tables are chairs, so chairs is non-empty, and those chairs are desks: some desks are chairs, so II follows.",
+    "answer": 2,
+    "explanation": "The tables that are chairs are also desks, so I follows (Some + All gives Some). 'All chairs are desks' turned round gives 'Some desks are chairs', so II follows too.",
     "high_yield": true,
     "tags": [
-      "chain"
+      "syllogism",
+      "two-statements"
     ],
-    "source_pattern": "some-all chain"
+    "source_pattern": "two statements, two conclusions (Some + All)"
   },
   {
     "id": "A-r_syllogism-003",
     "section": "A",
     "topic": "r_syllogism",
     "difficulty": "medium",
-    "question": "Statements: No flowers are stones. Some stones are metals.\nConclusions:\nI. No flowers are metals\nII. Some metals are not flowers\nWhich of the following is correct?",
-    "options": [
-      "Only conclusion I follows",
-      "Both I and II follow",
-      "Neither I nor II follows",
-      "Only conclusion II follows"
-    ],
-    "answer": 3,
-    "explanation": "The stones that are metals cannot be flowers, so some metals are not flowers: II follows. Flowers might still include a metal that is not a stone, so I does not follow.",
-    "high_yield": true,
-    "tags": [
-      "negative-premise"
-    ],
-    "source_pattern": "no + some conclusion"
-  },
-  {
-    "id": "A-r_syllogism-004",
-    "section": "A",
-    "topic": "r_syllogism",
-    "difficulty": "medium",
-    "question": "Statements: All rivers are lakes. Some lakes are ponds.\nConclusions:\nI. Some rivers are ponds\nII. No rivers are ponds\nWhich of the following is correct?",
-    "options": [
-      "Only conclusion I follows",
-      "Either I or II follows",
-      "Only conclusion II follows",
-      "Neither I nor II follows"
-    ],
-    "answer": 1,
-    "explanation": "The statements link rivers and ponds only through lakes, so neither I nor II is forced. But I and II are contradictories: one of them must be true, so Either I or II follows.",
-    "high_yield": true,
-    "tags": [
-      "complementary-pair"
-    ],
-    "source_pattern": "either-or complementary pair"
-  },
-  {
-    "id": "A-r_syllogism-005",
-    "section": "A",
-    "topic": "r_syllogism",
-    "difficulty": "medium",
-    "question": "Statements: Some shirts are red things.\nConclusions:\nI. All shirts are red things\nII. Some shirts are not red things\nWhich of the following is correct?",
-    "options": [
-      "Only conclusion I follows",
-      "Only conclusion II follows",
-      "Neither I nor II follows",
-      "Either I or II follows"
-    ],
-    "answer": 3,
-    "explanation": "All shirts are red and Some shirts are not red are contradictories, so at least one holds in every case, yet neither is forced by the statement alone: Either I or II follows.",
-    "high_yield": true,
-    "tags": [
-      "complementary-pair"
-    ],
-    "source_pattern": "either-or complementary pair"
-  },
-  {
-    "id": "A-r_syllogism-006",
-    "section": "A",
-    "topic": "r_syllogism",
-    "difficulty": "medium",
-    "question": "Statements: All apples are fruits. No fruits are stones. Some stones are gems.\nConclusions:\nI. No apples are gems\nII. Some gems are not apples\nWhich of the following is correct?",
+    "question": "Statements: No flowers are stones. Some stones are metals.\nConclusions:\nI. No flowers are metals.\nII. Some metals are not flowers.\nWhich of the conclusions logically follow(s) from the statements?",
     "options": [
       "Only conclusion I follows",
       "Only conclusion II follows",
@@ -112,286 +54,117 @@
       "Neither I nor II follows"
     ],
     "answer": 1,
-    "explanation": "Apples are fruits and no fruit is a stone, so no apple is a stone. The gems that are stones are therefore not apples, which is II. A gem that is not a stone could be an apple, so I fails.",
+    "explanation": "The metals that are stones cannot be flowers, so 'Some metals are not flowers' follows. Other metals may still be flowers, so 'No flowers are metals' does not follow.",
     "high_yield": false,
     "tags": [
-      "chain",
-      "negative-premise"
-    ]
-  },
-  {
-    "id": "A-r_syllogism-007",
-    "section": "A",
-    "topic": "r_syllogism",
-    "difficulty": "medium",
-    "question": "Statements: Some doctors are teachers. All teachers are writers. No writers are singers.\nConclusions:\nI. Some doctors are not singers\nII. Some writers are doctors\nWhich of the following is correct?",
-    "options": [
-      "Both I and II follow",
-      "Only conclusion I follows",
-      "Only conclusion II follows",
-      "Neither I nor II follows"
+      "syllogism",
+      "two-statements"
     ],
-    "answer": 0,
-    "explanation": "The doctors who are teachers are writers, and no writer is a singer, so some doctors are not singers (I). The same doctors are writers, so some writers are doctors (II).",
-    "high_yield": true,
-    "tags": [
-      "long-chain"
-    ],
-    "source_pattern": "three-statement chain"
-  },
-  {
-    "id": "A-r_syllogism-008",
-    "section": "A",
-    "topic": "r_syllogism",
-    "difficulty": "easy",
-    "question": "Statements: All bikes are cars. All cars are buses. Some buses are trucks.\nConclusions:\nI. Some trucks are cars\nII. Some bikes are trucks\nWhich of the following is correct?",
-    "options": [
-      "Only conclusion I follows",
-      "Only conclusion II follows",
-      "Neither I nor II follows",
-      "Both I and II follow"
-    ],
-    "answer": 2,
-    "explanation": "The buses that are trucks may lie entirely outside the cars, and the bikes sit inside cars, so neither the trucks-cars link nor the bikes-trucks link is forced.",
-    "high_yield": false,
-    "tags": [
-      "no-link"
-    ]
-  },
-  {
-    "id": "A-r_syllogism-009",
-    "section": "A",
-    "topic": "r_syllogism",
-    "difficulty": "medium",
-    "question": "Statements: Some pens are not ink. All ink are liquids.\nConclusions:\nI. Some pens are not liquids\nII. Some liquids are not pens\nWhich of the following is correct?",
-    "options": [
-      "Neither I nor II follows",
-      "Only conclusion I follows",
-      "Only conclusion II follows",
-      "Both I and II follow"
-    ],
-    "answer": 0,
-    "explanation": "The pens that are not ink could still be liquids, and nothing says any liquid lies outside the pens. A negative particular premise rarely gives a conclusion, so neither follows.",
-    "high_yield": true,
-    "tags": [
-      "particular-negative"
-    ],
-    "source_pattern": "some-not premise"
-  },
-  {
-    "id": "A-r_syllogism-010",
-    "section": "A",
-    "topic": "r_syllogism",
-    "difficulty": "medium",
-    "question": "Statements: No birds are fish. No fish are plants.\nConclusions:\nI. No birds are plants\nII. Some birds are plants\nWhich of the following is correct?",
-    "options": [
-      "Only conclusion I follows",
-      "Only conclusion II follows",
-      "Either I or II follows",
-      "Neither I nor II follows"
-    ],
-    "answer": 2,
-    "explanation": "Two negative premises give no conclusion, so neither I nor II is forced. I and II are contradictories, though, so Either I or II follows.",
-    "high_yield": true,
-    "tags": [
-      "two-negatives",
-      "complementary-pair"
-    ],
-    "source_pattern": "two negative premises"
-  },
-  {
-    "id": "A-r_syllogism-011",
-    "section": "A",
-    "topic": "r_syllogism",
-    "difficulty": "easy",
-    "question": "Statements: Some sofas are beds. All beds are racks. All racks are shelves.\nConclusions:\nI. Some sofas are shelves\nII. Some shelves are beds\nWhich of the following is correct?",
-    "options": [
-      "Only conclusion I follows",
-      "Both I and II follow",
-      "Only conclusion II follows",
-      "Neither I nor II follows"
-    ],
-    "answer": 1,
-    "explanation": "The sofas that are beds are racks and then shelves, which gives I. Some sofas are beds, so beds is non-empty, and those beds are shelves: some shelves are beds, which is II.",
-    "high_yield": false,
-    "tags": [
-      "chain"
-    ]
+    "source_pattern": "two statements, two conclusions (No + Some)"
   },
   {
     "id": "A-r_syllogism-012",
     "section": "A",
     "topic": "r_syllogism",
     "difficulty": "easy",
-    "question": "Statements: All kings are rich people. No rich people are lazy people.\nConclusions:\nI. No kings are lazy people\nII. Some lazy people are kings\nWhich of the following is correct?",
-    "options": [
-      "Only conclusion II follows",
-      "Both I and II follow",
-      "Neither I nor II follows",
-      "Only conclusion I follows"
-    ],
-    "answer": 3,
-    "explanation": "Every king is rich and no rich person is lazy, so no king is lazy (I). II says some lazy people are kings, which directly contradicts I, so it fails.",
-    "high_yield": false,
-    "tags": [
-      "all-no"
-    ]
-  },
-  {
-    "id": "A-r_syllogism-013",
-    "section": "A",
-    "topic": "r_syllogism",
-    "difficulty": "hard",
-    "question": "Statements: Some bags are boxes. No boxes are jars. All jars are cups.\nConclusions:\nI. Some bags are not jars\nII. Some bags are not cups\nWhich of the following is correct?",
-    "options": [
-      "Only conclusion II follows",
-      "Only conclusion I follows",
-      "Both I and II follow",
-      "Neither I nor II follows"
-    ],
-    "answer": 1,
-    "explanation": "The bags that are boxes cannot be jars, so some bags are not jars (I). Those bags could still be cups through a route other than jars, so II is not forced.",
-    "high_yield": false,
-    "tags": [
-      "negative-premise"
-    ]
-  },
-  {
-    "id": "A-r_syllogism-014",
-    "section": "A",
-    "topic": "r_syllogism",
-    "difficulty": "medium",
-    "question": "Statements: All ministers are leaders. Some leaders are not honest people.\nConclusions:\nI. Some ministers are not honest people\nII. Some honest people are not ministers\nWhich of the following is correct?",
+    "question": "Statements: All kings are rich people. No rich people are lazy people.\nConclusions:\nI. No kings are lazy people.\nII. Some lazy people are kings.\nWhich of the conclusions logically follow(s) from the statements?",
     "options": [
       "Only conclusion I follows",
       "Only conclusion II follows",
       "Both I and II follow",
       "Neither I nor II follows"
     ],
-    "answer": 3,
-    "explanation": "The leaders who are not honest may be non-ministers, and nothing forces any honest person outside the ministers either, so neither follows.",
+    "answer": 0,
+    "explanation": "Every king is rich and no rich person is lazy, so no king is lazy: I follows (All + No gives No). II says the opposite of I, so it cannot follow.",
     "high_yield": true,
     "tags": [
-      "particular-negative"
+      "syllogism",
+      "two-statements"
     ],
-    "source_pattern": "some-not premise"
+    "source_pattern": "two statements, two conclusions (All + No)"
   },
   {
     "id": "A-r_syllogism-015",
     "section": "A",
     "topic": "r_syllogism",
-    "difficulty": "easy",
-    "question": "Statements: Some actors are singers. Some singers are dancers.\nConclusions:\nI. Some actors are dancers\nII. Some dancers are actors\nWhich of the following is correct?",
-    "options": [
-      "Only conclusion I follows",
-      "Only conclusion II follows",
-      "Neither I nor II follows",
-      "Both I and II follow"
-    ],
-    "answer": 2,
-    "explanation": "Two particular premises never yield a conclusion: the actors who sing and the dancers who sing may be different singers. Neither follows.",
-    "high_yield": true,
-    "tags": [
-      "two-particulars"
-    ],
-    "source_pattern": "two particular premises"
-  },
-  {
-    "id": "A-r_syllogism-016",
-    "section": "A",
-    "topic": "r_syllogism",
-    "difficulty": "easy",
-    "question": "Statements: All parrots are birds. Some birds are green things.\nConclusions:\nI. Some parrots are green things\nII. Some green things are birds\nWhich of the following is correct?",
-    "options": [
-      "Only conclusion II follows",
-      "Only conclusion I follows",
-      "Both I and II follow",
-      "Neither I nor II follows"
-    ],
-    "answer": 0,
-    "explanation": "Some birds are green converts to Some green things are birds, so II follows. The green birds need not be parrots, so I does not follow.",
-    "high_yield": true,
-    "tags": [
-      "conversion"
-    ],
-    "source_pattern": "some-converse with an all premise"
-  },
-  {
-    "id": "A-r_syllogism-017",
-    "section": "A",
-    "topic": "r_syllogism",
     "difficulty": "medium",
-    "question": "Statements: No walls are windows. Some windows are doors. All doors are gates.\nConclusions:\nI. Some gates are not walls\nII. No walls are gates\nWhich of the following is correct?",
-    "options": [
-      "Only conclusion II follows",
-      "Both I and II follow",
-      "Only conclusion I follows",
-      "Neither I nor II follows"
-    ],
-    "answer": 2,
-    "explanation": "The windows that are doors are gates and are not walls, so some gates are not walls (I). A gate that is not a door could still be a wall, so II is not forced.",
-    "high_yield": false,
-    "tags": [
-      "chain",
-      "negative-premise"
-    ]
-  },
-  {
-    "id": "A-r_syllogism-018",
-    "section": "A",
-    "topic": "r_syllogism",
-    "difficulty": "hard",
-    "question": "Statements: All tigers are cats. Some cats are wild animals. All wild animals are dangerous animals. No dangerous animals are pets.\nConclusions:\nI. Some cats are not pets\nII. No tigers are pets\nWhich of the following is correct?",
+    "question": "Statements: Some actors are singers. Some singers are dancers.\nConclusions:\nI. Some actors are dancers.\nII. Some dancers are actors.\nWhich of the conclusions logically follow(s) from the statements?",
     "options": [
       "Only conclusion I follows",
       "Only conclusion II follows",
       "Both I and II follow",
       "Neither I nor II follows"
-    ],
-    "answer": 0,
-    "explanation": "The cats that are wild are dangerous and so are not pets, giving I. The tigers may be cats outside the wild ones, so we cannot say no tiger is a pet.",
-    "high_yield": true,
-    "tags": [
-      "long-chain"
-    ],
-    "source_pattern": "four-statement chain"
-  },
-  {
-    "id": "A-r_syllogism-019",
-    "section": "A",
-    "topic": "r_syllogism",
-    "difficulty": "medium",
-    "question": "Statements: All eagles are birds. Some birds are black things. No birds are fish.\nWhich of the following is a possibility, that is, can be true without contradicting the statements?",
-    "options": [
-      "Some eagles are not birds",
-      "No birds are black things",
-      "Some eagles are fish",
-      "Some eagles are black things"
     ],
     "answer": 3,
-    "explanation": "Nothing rules out the black birds being eagles, so Some eagles are black is possible. The other three each contradict a statement: eagles are birds, some birds are black, and no bird is a fish.",
+    "explanation": "Two 'Some' statements give no definite conclusion: the singers who are actors and the singers who are dancers may be different people. So neither conclusion follows.",
     "high_yield": false,
     "tags": [
-      "possibility"
-    ]
+      "syllogism",
+      "two-statements"
+    ],
+    "source_pattern": "two statements, two conclusions (Some + Some)"
   },
   {
-    "id": "A-r_syllogism-020",
+    "id": "A-r_syllogism-021",
+    "section": "A",
+    "topic": "r_syllogism",
+    "difficulty": "easy",
+    "question": "Choose the set in which the statements are logically related, that is, the third statement of the set follows from the first two.\n\nI. All engineers are logical.\nII. Meera is an engineer.\nIII. Meera is logical.\nIV. Meera is not logical.\nV. Some logical people are not engineers.",
+    "options": [
+      "I, II, III",
+      "I, II, IV",
+      "II, III, V",
+      "I, IV, V"
+    ],
+    "answer": 0,
+    "explanation": "All engineers are logical (I) and Meera is an engineer (II), so Meera is logical (III). IV contradicts this, and V is not supported by any two of the statements.",
+    "high_yield": true,
+    "tags": [
+      "logical-statements",
+      "deduction"
+    ],
+    "source_pattern": "choose the logically related set of statements"
+  },
+  {
+    "id": "A-r_syllogism-022",
+    "section": "A",
+    "topic": "r_syllogism",
+    "difficulty": "medium",
+    "question": "Choose the set in which the statements are logically related, that is, the third statement of the set follows from the first two.\n\nI. No reptile has fur.\nII. A cobra is a reptile.\nIII. A cobra has fur.\nIV. A cobra does not have fur.\nV. Some animals have fur.",
+    "options": [
+      "I, II, III",
+      "II, V, III",
+      "I, II, IV",
+      "I, V, IV"
+    ],
+    "answer": 2,
+    "explanation": "No reptile has fur (I) and a cobra is a reptile (II), so a cobra does not have fur (IV). III contradicts I and II. In 'I, V, IV' nothing says that a cobra is a reptile, so IV is not forced.",
+    "high_yield": false,
+    "tags": [
+      "logical-statements",
+      "deduction"
+    ],
+    "source_pattern": "choose the logically related set of statements"
+  },
+  {
+    "id": "A-r_syllogism-023",
     "section": "A",
     "topic": "r_syllogism",
     "difficulty": "hard",
-    "question": "Statements: Some books are pens. No pens are clips.\nWhich of the following is a possibility, that is, can be true without contradicting the statements?",
+    "question": "Choose the set in which the statements are logically related, that is, the third statement of the set follows from the first two.\n\nI. Every member of the club owns a bicycle.\nII. Sana does not own a bicycle.\nIII. Sana is a member of the club.\nIV. Sana is not a member of the club.\nV. Sana owns a car.",
     "options": [
-      "Some clips are pens",
-      "All clips are books",
-      "All books are clips",
-      "All pens are clips"
+      "I, III, II",
+      "I, V, IV",
+      "II, V, III",
+      "I, II, IV"
     ],
-    "answer": 1,
-    "explanation": "Clips and pens share nothing, so clips can only be books: All clips are books is consistent. Some clips are pens breaks the second statement, and the other two options force pens to overlap clips.",
+    "answer": 3,
+    "explanation": "If every member owns a bicycle (I) and Sana owns none (II), Sana cannot be a member (IV). 'I, III, II' is a contradiction: a member must own a bicycle. Owning a car (V) tells nothing about membership.",
     "high_yield": false,
     "tags": [
-      "possibility"
-    ]
+      "logical-statements",
+      "deduction"
+    ],
+    "source_pattern": "choose the logically related set of statements"
   }
 ]

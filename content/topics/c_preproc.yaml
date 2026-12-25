@@ -1,0 +1,233 @@
+id: c_preproc
+title: Preprocessor & Macros
+section: B
+group: C Programming
+summary: 'Revision notes on #define text substitution (missing parentheses, macro constants as lvalues, ## token pasting), macros vs functions, #include and header files, and conditional compilation.'
+est_minutes: 40
+concepts:
+- heading: How C-CAT asks this topic
+  body_md: |
+    Macros are the single most regular C subtopic: five of the six real papers available have a macro question, and most have two. Almost all of them are output questions built on **one fact: a macro is text substitution done before compilation**.
+
+    The templates that repeat:
+
+    1. A macro without parentheses used in an expression (`TIMES4(1+3)`, `m*n` with `#define m 3+1`), and the reverse trap where the argument brings its own brackets (`SQR((2+3))`).
+    2. A `#define`d constant used like a variable (`a += 2`): compile time error.
+    3. `##` token pasting that builds a variable name.
+    4. One line of theory: what preprocessor directives are for; header files hold declarations, not definitions.
+
+    Method for every output question: **write out the expanded line exactly, then apply normal precedence.** Never evaluate the argument or the macro body first.
+- heading: What the preprocessor does
+  body_md: |
+    The preprocessor runs **before** the compiler and only rewrites the source text. Build order: **preprocessing, compilation, assembly, linking**.
+
+    | Directive | Job |
+    |---|---|
+    | `#define` / `#undef` | define / remove a macro (macro expansion) |
+    | `#include` | insert the contents of a file (file inclusion) |
+    | `#if` `#ifdef` `#ifndef` `#elif` `#else` `#endif` | conditional compilation |
+    | `#pragma` | special, compiler-specific instructions |
+
+    - A directive starts with `#`, has **no semicolon** at the end, and may appear anywhere in the file, even inside a function.
+    - The preprocessor does **not** check syntax or types, does not allocate memory and does nothing at run time.
+- heading: '#define: object-like macros (constants)'
+  body_md: |
+    `#define MAX 100` makes the preprocessor replace every later `MAX` by the text `100`. MAX is not a variable: it has no type and no memory, and it cannot be assigned to.
+
+    **Used as an lvalue: compile time error.**
+
+    ```c
+    #define k 25
+    int main() { printf("%d", k -= 5); }    /* becomes 25 -= 5 : error */
+    ```
+
+    The same holds for `k++`, `k = 5`, and for `int k = 3;` (which becomes `int 25 = 3;`).
+
+    **The replacement is the raw text, not its value.**
+
+    ```c
+    #define m 3+1
+    #define n 2+2
+    printf("%d", m * n);      /* 3+1 * 2+2 = 3 + 2 + 2 = 7, not 16 */
+    ```
+
+    ```c
+    #define GAP 9-4
+    printf("%d", 20 - GAP);   /* 20 - 9-4 = 7, not 15 */
+    ```
+
+    A macro body may use another macro; expansion simply continues: with `#define A 3` and `#define B A+2`, `B * B` is `3+2 * 3+2` = 11.
+
+    Other points:
+
+    - A semicolon in the `#define` line becomes part of the replacement: `#define N 5;` puts that semicolon wherever N is used, e.g. `printf("%d", N);` becomes `printf("%d", 5;);`, a compile time error.
+    - A macro is known from its `#define` line to the **end of the file** (or to `#undef`). Braces do not limit it: a macro defined inside one function can be used in the functions below it.
+    - `#undef X` removes the definition; a later `#define X 8` gives X a new meaning from that line onwards.
+- heading: '#define: macros with arguments'
+  body_md: |
+    The argument text is pasted into the body as it is.
+
+    | Definition | Use | Expanded text | Value |
+    |---|---|---|---|
+    | `#define TIMES4(X) X*4` | `TIMES4(1+3)` | `1+3*4` | 13 |
+    | `#define SQR(x) x*x` | `SQR(3+1)` | `3+1*3+1` | 7 |
+    | `#define SQR(x) x*x` | `SQR((2+3))` | `(2+3)*(2+3)` | 25 |
+    | `#define SQR(x) x*x` | `36 / SQR(3)` | `36 / 3*3` | 36 |
+    | `#define DOUBLE(x) x+x` | `5 * DOUBLE(2)` | `5 * 2+2` | 12 |
+    | `#define AREA(l, b) l*b` | `AREA(2+3, 4)` | `2+3*4` | 14 |
+
+    Two different failures are being tested:
+
+    - **argument not parenthesised**: an argument containing `+` or `-` is split by the `*` in the body;
+    - **whole body not parenthesised**: an operator outside the macro grabs part of the body.
+
+    The safe form brackets every argument and the whole body: `#define ADD(a, b) ((a) + (b))`. With it `2 * ADD(3, 4)` is 14; with `a + b` or `(a) + (b)` it is `2 * 3 + 4` = 10.
+
+    When the call itself has double brackets, such as `SQR((2+3))`, the brackets travel with the argument and the "expected" answer is correct.
+- heading: '## (token pasting) and # (stringizing)'
+  body_md: |
+    **`##` joins two tokens into one token.** It does not add and does not multiply.
+
+    ```c
+    #define GLUE(p, q) p##q
+    int c = 5, d = 6, cd = 70;
+    printf("%d", cd + GLUE(c, d));    /* GLUE(c, d) is the variable cd : 70 + 70 = 140 */
+    ```
+
+    ```c
+    #define NAME(a, b) a##b
+    int sum7 = 30;
+    printf("%d", NAME(sum, 7));       /* sum7 : 30 */
+    ```
+
+    With two numbers, `CAT(12, 34)` is the single number `1234`.
+
+    **`#`** in front of a parameter turns the argument into a string literal: with `#define STR(x) #x`, `STR(10+20)` is `"10+20"`. This one has not been seen in the real papers; know the definition only.
+- heading: Macro vs function
+  body_md: |
+    | | Macro | Function |
+    |---|---|---|
+    | Handled by | preprocessor (text substitution) | compiler |
+    | Type checking of arguments | **none** | yes |
+    | Call overhead at run time | none (code is pasted in place) | yes (call and return) |
+    | Code size | grows with every use | one copy |
+    | Argument evaluated | every time it appears in the body | exactly once |
+
+    Because the argument text is repeated, a side effect is repeated too: with `#define MAX(a, b) ((a) > (b) ? (a) : (b))` and `i = 5`, `MAX(i++, 3)` increments i twice and gives 6, leaving i = 7.
+- heading: '#include and header files'
+  body_md: |
+    - `#include` pastes the whole file at that line.
+    - `#include <file.h>` searches only the standard include directories. `#include "file.h"` searches the current (source file) directory first, then the standard ones.
+    - **Standard header files contain declarations (function prototypes) and macros, not the function definitions.** The compiled bodies of `printf`, `strlen` and the rest are in the standard C library, and the **linker** attaches them to the program.
+    - `stdio.h` declares `printf` / `scanf`; `string.h` declares `strlen` / `strcpy`; `stdlib.h` declares `malloc` / `free`.
+- heading: Conditional compilation
+  body_md: |
+    The preprocessor keeps one branch and deletes the others before the compiler sees the code.
+
+    ```c
+    #define DEBUG
+    #ifdef DEBUG
+        printf("A");      /* kept: DEBUG is defined (an empty definition counts) */
+    #else
+        printf("B");      /* removed */
+    #endif
+    ```
+
+    - `#ifdef NAME`: true if NAME is defined. `#ifndef NAME`: true if it is not.
+    - `#if expr` / `#elif expr` / `#else`: conditions are tested in order and **only the first true branch** is compiled. With `#define V 2`, the chain `#if V > 3 ... #elif V > 1 ... #else ...` keeps the `#elif` part.
+    - Every `#if`, `#ifdef` or `#ifndef` needs a closing `#endif`.
+formulas:
+- name: Expansion rule
+  formula: macro use = replacement text with the arguments pasted in unchanged
+  note: Expand first, then apply operator precedence to the resulting line.
+- name: Safe macro form
+  formula: '#define NAME(a, b) ((a) op (b))'
+  note: Brackets round every argument and round the whole body.
+- name: Token pasting
+  formula: a##b = single token ab
+  note: x##y with variables x, y refers to a variable named xy; 12##34 is 1234.
+shortcuts:
+- Rewrite the line with the macro replaced, character for character, before calculating anything.
+- '`*` or `/` next to an unbracketed `+` or `-` after expansion: the multiplication is done first.'
+- 'A macro name on the left of `=`, `+=`, `++`: Compile time error.'
+- '`##` in the macro: look for a variable whose name is the two arguments joined.'
+- 'Argument written with double brackets, `SQR((2+3))`: the ordinary answer (25) is right.'
+worked_examples:
+- problem: |
+    Output?
+
+    ```c
+    #define TIMES4(X) X*4
+    int main() { int y; y = TIMES4(1+3); printf("%d", y); }
+    ```
+  solution_md: 'Expansion: `y = 1+3*4;` = 1 + 12 = **13** (not 16).'
+- problem: |
+    Output?
+
+    ```c
+    #define m 3+1
+    #define n 2+2
+    int main() { printf("%d", m*n); }
+    ```
+  solution_md: 'Expansion: `3+1*2+2` = 3 + 2 + 2 = **7** (not 16).'
+- problem: |
+    Output?
+
+    ```c
+    #define k 25
+    int main() { printf("%d", k -= 5); }
+    ```
+  solution_md: 'Expansion: `25 -= 5`. A constant cannot be assigned to. **Compile time error.**'
+- problem: |
+    Output?
+
+    ```c
+    #define GLUE(p, q) p##q
+    int main() { int c = 5, d = 6, cd = 70; printf("%d", cd + GLUE(c, d)); }
+    ```
+  solution_md: '`GLUE(c, d)` pastes the tokens into `cd`. So the expression is `cd + cd` = **140** (not 70 + 5 + 6).'
+- problem: |
+    Output?
+
+    ```c
+    #define SQR(x) x * x
+    int main() { printf("%d", SQR((2+3))); }
+    ```
+  solution_md: 'The argument is `(2+3)` including its brackets: `(2+3) * (2+3)` = **25**. With `SQR(2+3)` it would be `2+3 * 2+3` = 11.'
+- problem: Function definitions are present in the standard header files. True or false?
+  solution_md: '**False.** Header files contain only declarations (prototypes) and macros. The definitions are in the library that the linker adds.'
+traps:
+- 'Evaluating the macro argument first: `SQR(3+1)` is 7, not 16.'
+- 'Evaluating an object-like macro first: `#define m 3+1` is the text `3+1`, not 4.'
+- 'Missing the left-to-right rule in `36 / SQR(3)`: it is `36 / 3 * 3` = 36.'
+- 'Applying the "no brackets" trap when the call already has double brackets: `SQR((2+3))` is 25.'
+- Treating `##` as addition or as multiplication. It joins names.
+- Answering 20 for `k -= 5` when `k` is a macro for 25. It does not compile.
+- Believing a macro defined inside a function is local to that function.
+- Saying header files contain the definitions of library functions.
+- Saying macros are type checked or are processed at run time.
+- Ending a `#define` line with a semicolon.
+high_yield:
+- 'Macro argument without brackets: `#define TIMES4(X) X*4` with `TIMES4(1+3)` is 13.'
+- 'Two object-like macros multiplied: `#define m 3+1`, `#define n 2+2`, `m*n` is 7.'
+- 'Argument with double brackets: `SQR((2+3))` is 25.'
+- 'A macro constant on the left of an assignment (`k -= 5`): Compile time error.'
+- '`##` token pasting: `GLUE(c, d)` becomes the variable `cd`; `NAME(sum, 7)` becomes `sum7`.'
+- Preprocessor directives are used for macro expansion, file inclusion and conditional compilation.
+- Standard header files contain only declarations; definitions come from the library at link time.
+- 'Macro vs function: no type checking, no call overhead, expanded before compilation.'
+quiz_ids:
+- B-c_preproc-001
+- B-c_preproc-002
+- B-c_preproc-003
+- B-c_preproc-005
+- B-c_preproc-007
+- B-c_preproc-008
+- B-c_preproc-010
+- B-c_preproc-011
+- B-c_preproc-013
+- B-c_preproc-014
+- B-c_preproc-016
+- B-c_preproc-020
+- B-c_preproc-030
+- B-c_preproc-031

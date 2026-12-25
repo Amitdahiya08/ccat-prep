@@ -1,219 +1,101 @@
 id: net_proto
-title: Protocols & Application Layer
+title: "Transport & Application Protocols, Ports"
 section: B
 group: Networking
-summary: A readable chapter on ports, TCP against UDP, the three-way handshake, flow and congestion control,
-  DNS, HTTP and mail, and the routing protocols RIP, OSPF and BGP. It teaches the facts you must memorise
-  and the small calculations (ACK numbers, cwnd traces) that the questions ask for.
-est_minutes: 28
+summary: "TCP against UDP, the three-way handshake and acknowledgment numbers, port numbers and socket addresses, and what each common protocol (HTTP, FTP, SMTP, POP3, IMAP, DNS, DHCP, ARP, ICMP) does and which port it uses. This is the most asked part of networking in C-CAT."
+est_minutes: 38
 concepts:
-- heading: Why this chapter matters and how C-CAT tests it
-  body_md: |
-    Almost every networking question in a C-CAT-style paper that is not about IP addressing or the OSI layers comes from this chapter. The questions fall into three families. The first is pure recall: "Which port does SMTP use?", "How many segments close a TCP connection?", "Which HTTP status class means a server error?". These are free marks if you have the facts in your head and lost marks if you do not, because no amount of reasoning will reconstruct a port number. The second family is small arithmetic: the value of the congestion window after a few round trips, or the acknowledgement number that follows a segment. These take under a minute once you know the rules. The third family is comparison: TCP against UDP, POP3 against IMAP, RIP against OSPF against BGP, distance-vector against link-state. Here the examiner offers four plausible-sounding sentences and exactly one is accurate.
+  - heading: "How C-CAT asks this topic"
+    body_md: |
+      Transport-layer and application-protocol facts appear in every paper on record, 1 to 3 questions each. They are one-liners ("the port of X is", "which protocol does Y", "which is NOT an HTTP method"), sometimes a **match-the-following** of protocols with ports, and at most one tiny arithmetic item: the ACK number of a handshake, or the number of FTP connections.
+  - heading: "TCP against UDP"
+    body_md: |
+      | | TCP | UDP |
+      |---|---|---|
+      | Connection | **connection-oriented** (three-way handshake) | **connectionless** |
+      | Reliability | reliable: acknowledgments, retransmission, ordering | unreliable: no acknowledgment, no retransmission |
+      | Data seen as | a stream of numbered bytes (segments) | independent datagrams |
+      | Flow control | yes, **sliding window** | none |
+      | Speed / overhead | slower, 20-byte header | faster, 8-byte header |
+      | Used by | HTTP, HTTPS, FTP, SMTP, POP3, IMAP, Telnet | DNS queries, DHCP, TFTP, SNMP, live audio/video |
 
-    After reading this chapter you should be able to do four things without hesitation. You should be able to name the transport protocol and port of the common services. You should be able to narrate a TCP connection from the first SYN to the last ACK of the close, and say what each side is promising. You should be able to trace the congestion window through slow start, congestion avoidance, a timeout and a triple duplicate acknowledgement. And you should be able to say, in one sentence each, how the three routing protocols differ.
+      TCP is **not wanted for real-time streaming** because it **retransmits** lost segments, which adds delay. Both are transport layer protocols and both use port numbers.
+  - heading: "Three-way handshake and acknowledgment numbers"
+    body_md: |
+      Connection set-up: **SYN**, then **SYN + ACK**, then **ACK**.
 
-    The chapter is organised the way a protocol actually travels. We start with the idea of a port, because everything else hangs on it. Then comes the choice between TCP and UDP, followed by TCP's connection set-up and tear-down, its flow control and its congestion control. After that we climb to the application layer: DNS, HTTP, mail and file transfer. We finish with the routing protocols, which are not application protocols at all but are conventionally studied alongside them. Throughout, the running picture is a single browser fetching a web page, because that one action touches DNS, TCP, HTTP and routing in turn.
-- heading: 'Ports: how one machine talks to many programs'
-  body_md: |
-    An IP address identifies a machine, but a machine runs many programs at once: a browser, a mail client, a file-sync tool. When a packet arrives, the operating system must decide which program receives it. The answer is the **port number**, a 16-bit integer (0 to 65535) carried in the transport header. Think of the IP address as the street address of an apartment block and the port as the flat number: the postman needs both.
+      - The **acknowledgment number is the next byte expected**. ACK = 501 means all bytes up to 500 have arrived.
+      - A SYN uses up one sequence number. If the client's SYN has Seq = x, the server replies ACK = x + 1. If the server's SYN has Seq = y, the client replies ACK = y + 1.
+      - For data: a segment with sequence number s carrying n bytes is acknowledged with s + n.
+  - heading: "Ports and sockets"
+    body_md: |
+      - The **port address** identifies the **process** (application program) on a host. IP address = host, MAC address = next node on the link.
+      - **Well-known ports: 0 to 1023**, used by servers. **Ephemeral (temporary) ports**: the higher numbers (1024 to 65535 in the usual exam wording), chosen by the **client**.
+      - **Socket address = IP address + port number.**
+      - Socket primitives: SOCKET (create), **BIND (attach a local address to the socket)**, LISTEN (ready to accept), ACCEPT (wait for a connection), CONNECT (client starts a connection), SEND, RECEIVE, CLOSE (release).
+  - heading: "Protocols, what they do, and their ports"
+    body_md: |
+      | Protocol | Job | Port | Transport |
+      |---|---|---|---|
+      | **HTTP** | web pages | **80** | TCP |
+      | **HTTPS** | secure web | **443** | TCP |
+      | **FTP** | file transfer | **21 control, 20 data** | TCP |
+      | **TFTP** | simple file transfer | 69 | **UDP** |
+      | **SMTP** | sending (pushing) mail | **25** | TCP |
+      | **POP3** | fetching mail, simple, no selective handling on the server | 110 | TCP |
+      | **IMAP** | fetching mail, folders on server, selective download | 143 | TCP |
+      | **DNS** | domain name to IP address | **53** | UDP (TCP for large replies) |
+      | **DHCP** | gives hosts an IP address automatically | 67 / 68 | UDP |
+      | **Telnet** | remote login | 23 | TCP |
+      | **SNMP** | network management | 161 | UDP |
 
-    A server program announces that it is waiting for requests by *listening* on a port. To spare everyone from having to guess, the common services have agreed **well-known ports**, in the range 0 to 1023. A client, on the other hand, is given a temporary, high-numbered **ephemeral port** by its own operating system for the duration of a conversation. A web request therefore travels from, say, source port 52744 on your laptop to destination port 443 on the server, and the reply travels back with the two numbers swapped. A connection is identified by the whole quadruple of source address, source port, destination address and destination port, which is how a server can serve thousands of browsers all talking to port 443.
+      **FTP** keeps one **control** connection for the whole session and opens a **new data connection for every file**: n files need n + 1 TCP connections.
 
-    The table below is the one list in this chapter that you simply have to memorise. Learn it in numeric order, because the order itself is a memory aid: file transfer and remote login come first, then mail, then name lookup, then the web.
-
-    | Service | Port | Transport | Note |
-    |---|---|---|---|
-    | FTP | 20 data, 21 control | TCP | two connections |
-    | SSH | 22 | TCP | secure remote login |
-    | Telnet | 23 | TCP | remote login, no encryption |
-    | SMTP | 25 | TCP | sending mail |
-    | DNS | 53 | UDP for queries, TCP for zone transfers | |
-    | DHCP | 67 server, 68 client | UDP | |
-    | HTTP | 80 | TCP | |
-    | POP3 | 110 | TCP | download mail |
-    | IMAP | 143 | TCP | mail kept on server |
-    | HTTPS | 443 | TCP | HTTP over TLS |
-    | BGP | 179 | TCP | routing between ASes |
-
-    A useful grouping: 20 and 21 are FTP, 22 and 23 are the two remote-login protocols, 25 is the first of the mail trio (25, 110, 143), 53 is DNS, and 80 and 443 are the web. DHCP at 67 and 68 is the odd one that is easy to forget; remember it by "the server is the lower number" because the server (67) starts at a smaller number than the client (68).
-- heading: 'TCP and UDP: choosing a transport'
-  body_md: |
-    Both protocols sit at the transport layer and both use ports, but they make opposite promises. **UDP**, the User Datagram Protocol, promises almost nothing. It takes a chunk of data from the application, adds an 8-byte header holding the source port, destination port, length and checksum, and hands it to IP. There is no connection set-up, no acknowledgement, no retransmission, no ordering. If a datagram is lost, nobody notices. That sounds like a defect, but it is exactly what you want when the application either does not care about an occasional loss (a live video frame that is already stale by the time it could be retransmitted) or wants to handle reliability itself, or when the whole exchange is a single question and a single answer (a DNS lookup). Without any set-up, a UDP exchange costs one round trip at the most.
-
-    **TCP**, the Transmission Control Protocol, promises a reliable, ordered stream of bytes. Before any data moves, the two ends perform a handshake. Every byte is numbered, the receiver acknowledges what it has received, and the sender retransmits whatever is not acknowledged in time. The receiver puts out-of-order segments back in sequence. Two control loops, flow control and congestion control, stop the sender from overwhelming either the receiver or the network. The price of all this is a header of at least 20 bytes (up to 60 with options), a start-up delay for the handshake, and state kept by both ends for the life of the connection.
-
-    A quick comparison table is how this appears in examinations:
-
-    | Property | TCP | UDP |
-    |---|---|---|
-    | Connection | connection-oriented | connectionless |
-    | Reliability | acknowledged, retransmitted | best effort |
-    | Ordering | guaranteed | not guaranteed |
-    | Header | 20 to 60 bytes | 8 bytes |
-    | Flow / congestion control | yes | no |
-    | Typical users | web, mail, file transfer, SSH | DNS queries, DHCP, streaming, voice, games |
-
-    When an option says "UDP guarantees delivery" or "TCP header is 8 bytes", you can reject it at once. The most commonly tested sentence is the correct one for UDP: *connectionless, no delivery guarantee, 8-byte header*. Be careful with one detail that trips candidates: DNS is not "TCP only" or "UDP only". Ordinary name queries and answers use UDP port 53 because they are small and a lost one is simply asked again; TCP port 53 is used when a response is too large for a single datagram and for zone transfers between name servers.
-- heading: 'The TCP connection: opening, numbering, closing'
-  body_md: |
-    Reliability begins with a shared starting point. The two ends must agree that a connection exists and must tell each other the sequence number at which each will start counting bytes. This is done in three segments, the **three-way handshake**. The client sends a segment with the **SYN** flag set and its initial sequence number. The server replies with a segment carrying both **SYN** and **ACK**: it acknowledges the client's number and announces its own. The client finishes with an **ACK**. Only after the third segment can the client be sure the server is alive and reachable in both directions, and the client may in fact attach data to that third segment.
-
-    ```
-     Client                                Server
-       | -- SYN, seq=x ------------------>  |  "I count from x"
-       | <-- SYN+ACK, seq=y, ack=x+1 -----  |  "I count from y; expect x+1"
-       | -- ACK, ack=y+1 ---------------->  |  "Understood; expect y+1"
-       |         ... data both ways ...     |
-       | -- FIN ------------------------->  |  "I have nothing more to send"
-       | <-------------------------- ACK -  |  "Noted"
-       | <-------------------------- FIN -  |  "Neither do I"
-       | -- ACK ------------------------->  |  "Noted"; client then closes
-    ```
-
-    Closing takes **four** segments rather than three because TCP connections are full-duplex: each direction is shut down independently. A FIN means "I will send no more", not "I will receive no more". The side that receives a FIN acknowledges it immediately but may still have data of its own to send, so its own FIN can come later. That is the whole reason the second and third segments are usually not merged. The usual shorthand is "FIN, ACK, FIN, ACK", and an exam answer of four segments is right; three-segment close is a favourite wrong option.
-
-    The numbering rule needs a sentence of its own because it is where candidates lose marks. The **sequence number** of a segment is the number of the first data byte it carries. The **acknowledgement number** a receiver sends back is *the number of the next byte it expects*. So if a segment arrives with sequence number 5000 and 400 bytes of data, it contains bytes 5000 to 5399, and the acknowledgement is 5400, which is 5000 plus 400. Never add one to that when data was carried. The "plus one" belongs only to the handshake and the FIN, because SYN and FIN each consume one sequence number even though they carry no data; that is why the SYN-ACK acknowledges x+1.
-
-    Finally, remember the header: the fixed part is 20 bytes, and a field called the data offset (counted in 4-byte words, four bits wide) lets options extend it to a maximum of 60 bytes. A question asking for the *minimum* TCP header size wants 20.
-- heading: 'Flow control: do not drown the receiver'
-  body_md: |
-    Imagine a fast sender and a slow receiver whose operating system buffers incoming bytes until the application reads them. If the sender simply blasted data, the buffer would overflow and segments would be discarded, forcing retransmissions. TCP prevents this with the **sliding window**. In every acknowledgement the receiver includes a field called the **receive window** or **rwnd**: the amount of free buffer space it has right now. The sender is not allowed to have more than rwnd bytes sent but not yet acknowledged. When the application reads data and the buffer drains, the advertised window grows and the sender may continue; if the application stalls, the window shrinks to zero and the sender pauses.
-
-    The key sentence for the examination is therefore: **rwnd limits how much unacknowledged data the sender may have in flight so that the receiver's buffer is not overrun.** It is a statement about the receiver. It says nothing about the network between the two machines, which is the business of the next section.
-
-    A rough throughput formula follows from this. A sender can have at most one window of data in flight, and the first of that data is acknowledged one round-trip time after it was sent. So the throughput cannot exceed *window divided by RTT*. A 64 KB window over a path with a 100 ms round trip gives at most 64 x 1024 x 8 / 0.1 = 5,242,880 bits per second, about 5.2 Mbps, no matter how fast the underlying link may be. This is why high-latency paths need large windows.
-- heading: 'Congestion control: do not drown the network'
-  body_md: |
-    A receiver can have plenty of buffer space while a router somewhere in the middle has a full queue. When routers overflow they drop packets, and a sender that responds to drops by retransmitting at full speed only makes things worse. TCP therefore maintains a second window, the **congestion window cwnd**, which is its own running estimate of how much the *network* can absorb. The amount that is actually allowed in flight is the smaller of the two: **window in use = min(cwnd, rwnd)**.
-
-    TCP does not know the capacity, so it probes. It starts timidly with cwnd = 1 MSS (maximum segment size) in **slow start**. The name is misleading, because the growth is exponential: each acknowledgement received increases cwnd by one MSS, so the window doubles every round trip: 1, 2, 4, 8, 16. Slow start continues until cwnd reaches a threshold called **ssthresh**. After that the connection enters **congestion avoidance**, in which the window grows linearly, by one MSS per round trip: 16, 17, 18, 19. The idea is to approach the unknown limit quickly at first and then cautiously.
-
-    Loss is how TCP learns that it has gone too far, and it reacts differently depending on how the loss showed itself.
-
-    - **Timeout** means that nothing at all came back, a sign of serious congestion. The sender sets ssthresh to half of the current cwnd, resets cwnd to 1 MSS, and begins slow start again.
-    - **Three duplicate ACKs** means that one segment was lost but later segments are still arriving, so the network is still moving. The sender retransmits the missing segment at once without waiting for a timer (**fast retransmit**), halves the window and carries on in congestion avoidance rather than starting from 1 (**fast recovery**).
-
-    Here is a trace that you should be able to reproduce, with ssthresh = 16 MSS and no loss. The value of cwnd at the start of RTT number 0, 1, 2, ... is: 1, 2, 4, 8, 16, 17, 18, 19, 20. Notice what happens at the threshold: the sequence reaches 16 and stops doubling, and from then on rises by one. If instead ssthresh were 10, the doubling would be capped at the threshold, giving 1, 2, 4, 8, 10, 11, 12. Different textbooks make slightly different conventions about the step that crosses the threshold; the examination will nearly always choose numbers that land exactly on it, as the first example does, so the ambiguity rarely bites.
-- heading: 'Application layer: DNS, HTTP, mail and file transfer'
-  body_md: |
-    People remember names and machines need addresses, so the **Domain Name System** is the Internet's phone book. A resolver asks a hierarchy of name servers (root, top-level domain, authoritative) and caches the answers. The data lives in *resource records*, and the types you must know are these: **A** maps a name to an IPv4 address, **AAAA** to an IPv6 address, **MX** names the mail server for a domain, **CNAME** makes one name an alias of another, **NS** names the authoritative name servers, and **PTR** maps an address back to a name (reverse lookup). As we have seen, queries normally go by UDP port 53.
-
-    **HTTP** is the protocol of the web. The client sends a request, a method such as GET or POST plus a path and headers, and the server sends a response beginning with a three-digit **status code**. The first digit gives the class, and the classes are the part that is examined: 1xx informational, **2xx success** (200 OK), **3xx redirection** (301 moved permanently, 304 not modified), **4xx client error** (404 not found, 403 forbidden), **5xx server error** (500, 503). A quick way to hold this: 4 means *you* made a mistake, 5 means *we* did. HTTP is called **stateless** because the server treats every request on its own and keeps no memory of the previous one. Cookies and server-side sessions are bolted on to give an illusion of memory: the server hands the browser a token and the browser returns it with each request. From HTTP/1.1 onwards connections are **persistent** by default, meaning several requests reuse one TCP connection instead of paying for a new handshake each time. HTTPS is simply HTTP carried inside TLS.
-
-    Mail has three protocols with three different jobs, and examiners enjoy mixing them. **SMTP** (port 25) *pushes* mail: from your client to your server and from server to server. **POP3** (port 110) and **IMAP** (port 143) let you *retrieve* mail. POP3's usual behaviour is to download messages to one device and delete them from the server, which suits a single machine. IMAP leaves the messages on the server and synchronises their state, read, flagged, in folders, across all your devices. The sentence "SMTP sends, POP3 downloads, IMAP syncs" covers nearly every question.
-
-    **FTP** is unusual in that it uses two connections: a **control** connection on port 21 carrying commands and a **data** connection, traditionally from port 20, carrying files. **SSH** on port 22 provides encrypted remote login and file copying and replaced Telnet (port 23), which sent everything, passwords included, in clear text. **DHCP** hands a newly connected host its IP address, mask, gateway and DNS server, using UDP ports 67 (server) and 68 (client).
-- heading: 'Routing protocols: RIP, OSPF and BGP'
-  body_md: |
-    Routers must learn which way to send a packet, and the routing protocols are how they exchange that knowledge. The world is divided into **autonomous systems** (ASes), each a set of networks under one administration, such as a university or an ISP. Protocols that operate inside an AS are called interior gateway protocols; the protocol between ASes is an exterior one.
-
-    **RIP**, the Routing Information Protocol, is a **distance-vector** protocol. Each router periodically tells its neighbours its whole table of "destination and distance", and from what neighbours say it works out its own table: "I can reach network N through neighbour X, at a cost of the neighbour's distance plus one." The metric is the **hop count**, and the largest usable value is **15**; a distance of 16 means infinity, "unreachable". RIP is simple but converges slowly and cannot be used in large networks.
-
-    **OSPF**, Open Shortest Path First, is a **link-state** protocol. Instead of gossiping distances, every router floods a description of its own links to every other router in the area. Each router thus ends up with an identical map of the entire topology and runs **Dijkstra's shortest-path algorithm** on it to produce its table. The metric is a configurable cost, usually derived from link bandwidth. OSPF converges fast and scales better, and, like RIP, works inside one AS.
-
-    **BGP**, the Border Gateway Protocol, is the routing protocol *between* autonomous systems and holds the Internet together. It is a **path-vector** protocol: advertisements carry the whole list of ASes on the way to a destination, which allows loop detection and lets administrators apply *policy* (which neighbours to prefer or avoid) rather than merely choosing the shortest. BGP runs over **TCP port 179**.
-
-    The distinction examiners like: in distance-vector, routers know only distances and next hops learned from neighbours; in link-state, routers know the *full topology*. Keep a three-line card in your mind: RIP, vector, hops, max 15; OSPF, link-state, Dijkstra, cost; BGP, path vector, between ASes, TCP 179.
-- heading: Exam patterns and how to attack them
-  body_md: |
-    **Recall questions** (ports, status codes, header sizes). Answer them in ten seconds or skip them; do not try to derive. If you are unsure of one port, eliminate options that belong to another protocol you do know. Ports below 1024 are well-known, so any option offering a five-digit number for a standard service can be struck out.
-
-    **Handshake and close questions.** "How many segments to establish?" three. "How many to terminate?" four. "Which flags in the second segment?" SYN and ACK. Draw the little diagram above if more than one number is asked.
-
-    **ACK-number arithmetic.** ACK = sequence + data bytes. If a question gives a sequence number and *segment size including header*, subtract the header first. If it mentions SYN or FIN, add one.
-
-    **Congestion-window arithmetic.** Write the sequence of cwnd values across a line, doubling to the threshold, then adding one. After a timeout, write "ssthresh = old cwnd / 2, cwnd = 1" before anything else. For example, if cwnd is 24 when a timeout occurs, ssthresh becomes 12 and cwnd becomes 1. If the question says three duplicate ACKs, classic Reno halves the window and continues in avoidance. Finally remember min(cwnd, rwnd) when a question gives both.
-
-    **Comparison questions.** Read all four options before choosing; the trap is usually an option that is true for the *other* protocol. "Link-state routers know the full topology; distance-vector routers know only distances" is the standard correct statement.
-
-    **If you remember only five things:** (1) ports in numeric order: 20/21, 22, 23, 25, 53, 80, 110, 143, 443, with DHCP 67/68 and BGP 179; (2) TCP is reliable, ordered and connection-oriented with a header of at least 20 bytes, UDP is connectionless with an 8-byte header; (3) handshake is three segments SYN, SYN-ACK, ACK, and the close is four; (4) ACK number is the next expected byte, and cwnd doubles to ssthresh, then grows by one, and a timeout sets ssthresh to half and cwnd to 1; (5) RIP is distance-vector with 15 hops, OSPF is link-state using Dijkstra, BGP is path-vector over TCP between autonomous systems.
+      **HTTP methods**: GET (request a document), HEAD, POST (send data to the server), PUT, DELETE, CONNECT, OPTIONS, TRACE. Names such as FETCH, TAIL, COPY or PUSH are not HTTP methods.
+  - heading: "Helper protocols of the network layer"
+    body_md: |
+      - **ARP**: known **IP address to MAC address**. **RARP**: MAC address to IP address.
+      - **ICMP**: error reporting and queries (ping uses it). It is a **network layer** protocol.
+      - IP itself is network layer; TCP and UDP are transport layer; HTTP, FTP, SMTP, DNS and DHCP are application layer.
 formulas:
-- name: TCP ACK number
-  formula: ACK = seq + bytes received
-  note: Next expected byte; SYN and FIN each count as one.
-- name: Sending window
-  formula: min(cwnd, rwnd)
-  note: Limited by both the network and the receiver.
-- name: Throughput bound
-  formula: window / RTT
-  note: One window is delivered per round trip.
-- name: Slow start
-  formula: cwnd doubles each RTT until ssthresh
-  note: Then +1 MSS per RTT (congestion avoidance).
-- name: After a timeout
-  formula: ssthresh = cwnd / 2; cwnd = 1 MSS
-  note: 'Triple duplicate ACK: halve and continue, without dropping to 1.'
+  - name: Handshake acknowledgment
+    formula: "ACK = sequence number of the received SYN + 1"
+    note: "SYN Seq 4000 is answered with ACK 4001."
+  - name: Acknowledgment of data
+    formula: "ACK = sequence number + number of data bytes"
+    note: "ACK N means bytes up to N - 1 were received."
+  - name: FTP connections
+    formula: "connections = 1 control + 1 per file"
+    note: "6 files in one session = 7 TCP connections."
 shortcuts:
-- 'Memorise ports in numeric order: 20/21 FTP, 22 SSH, 23 Telnet, 25 SMTP, 53 DNS, 67/68 DHCP, 80 HTTP,
-  110 POP3, 143 IMAP, 443 HTTPS, 179 BGP.'
-- For cwnd growth write the list 1, 2, 4, 8, ... up to ssthresh, then add one per step; do not compute
-  powers of two in your head.
-- 'Handshake is three segments, teardown four: the extra one is because each direction closes separately.'
-- A port above 1023 for a standard service in an option is almost always wrong; strike it first.
-- 4xx means the client's fault, 5xx the server's fault.
+  - "Port ladder: FTP 20/21, Telnet 23, SMTP 25, DNS 53, HTTP 80, POP3 110, IMAP 143, HTTPS 443."
+  - "FTP: control 21, data 20. Read which one the blank asks for first."
+  - "UDP family: DNS, DHCP, TFTP, SNMP. Mail and web protocols are TCP."
+  - "Server = well-known port, client = ephemeral port."
 worked_examples:
-- problem: |
-    ssthresh = 16 MSS, cwnd starts at 1 MSS, no loss. What is cwnd at the start of the 6th round trip, counting the start as RTT 0?
-  solution_md: |
-    Write the values one RTT at a time. RTT 0: 1. Slow start doubles: RTT 1: 2, RTT 2: 4, RTT 3: 8, RTT 4: 16. Now cwnd equals ssthresh, so congestion avoidance begins and the window adds one MSS per RTT: RTT 5: 17, RTT 6: 18.
-
-    After 6 round trips cwnd = **18 MSS**. (Check by the shape: four doublings take us to 16, and the remaining two round trips each add one.)
-- problem: |
-    A segment with sequence number 5000 carries 400 bytes of data. What acknowledgement number does the receiver send, and what would it be if the next segment arrives with sequence number 5400 and 100 bytes?
-  solution_md: |
-    The first segment carries bytes 5000 through 5399. The receiver expects 5400 next, so ACK = 5000 + 400 = **5400**. When the second segment arrives, it carries bytes 5400 to 5499, so the next expected byte is 5400 + 100 = **5500**. The ACK number is always sequence plus data length; there is no extra +1 because these are data segments, not SYN or FIN.
-- problem: |
-    A TCP sender has cwnd = 24 MSS when a timeout occurs. Give ssthresh and cwnd immediately afterwards, and then list cwnd for the next five RTTs.
-  solution_md: |
-    A timeout is treated as severe congestion: ssthresh = 24 / 2 = **12 MSS** and cwnd = **1 MSS**. Slow start now runs again: RTT 1: 2, RTT 2: 4, RTT 3: 8, RTT 4: 12 (the doubling would give 16, but it is capped at the threshold), RTT 5: 13. So the values are 1, 2, 4, 8, 12, 13.
-- problem: |
-    The sender has cwnd = 40 MSS but the receiver advertises a window equal to 25 MSS (MSS = 1000 bytes), and RTT = 50 ms. What is the best-case throughput?
-  solution_md: |
-    Window in use = min(40, 25) = 25 MSS = 25,000 bytes. Throughput is at most window / RTT = 25,000 x 8 bits / 0.05 s = 200,000 / 0.05 = **4,000,000 bps = 4 Mbps**. The receiver, not the network, is the limit here; enlarging cwnd would not help.
-- problem: |
-    A browser wants a page from a site; list the order of protocol events from typing the name to receiving the page, and give the ports involved.
-  solution_md: |
-    First the host asks DNS for the A record of the name: a UDP datagram to port 53. With the address in hand, the browser opens a TCP connection to port 443 (HTTPS) or 80 (HTTP): SYN, SYN-ACK, ACK. For HTTPS, a TLS handshake follows. Then the HTTP GET request is sent and a response with status 200 is returned; because HTTP/1.1 connections persist, the next request on the same page reuses the connection. When finished, FIN, ACK, FIN, ACK close it. The client's own port is an ephemeral one, above 1023.
-- problem: |
-    Router R learns from neighbour N that N can reach network X in 3 hops using RIP. What distance does R record for X through N, and what would happen if N reported 15?
-  solution_md: |
-    RIP adds one hop for the link to the neighbour: R records 3 + 1 = **4**. If N reported 15, R would compute 16, which RIP treats as infinity, so the route is **unreachable**. This is why the diameter of a RIP network is limited to 15 hops.
+  - problem: "Segment 1 (client to server): SYN, Seq = 4000. Segment 2 (server to client): SYN, Seq = 9000, ACK = X. Segment 3: ACK = Y. Find X and Y."
+    solution_md: "Each side acknowledges the other's SYN with sequence + 1. **X = 4001, Y = 9001.**"
+  - problem: "A receiver sends ACK = 501. Which bytes has it received?"
+    solution_md: "ACK is the next byte expected, so bytes **up to 500** have arrived."
+  - problem: "A client downloads 6 files from an FTP server in one session. How many TCP connections are opened?"
+    solution_md: "One control connection plus one data connection per file: 1 + 6 = **7**."
+  - problem: "Which does NOT use UDP: TFTP, DHCP, FTP, SNMP?"
+    solution_md: "**FTP** uses TCP (ports 20 and 21). The other three use UDP."
 traps:
-- Adding 1 to the ACK number when a data segment arrives; the ACK is sequence plus length, and the plus-one
-  applies only to SYN and FIN, which consume a sequence number.
-- Believing DNS always uses TCP or always uses UDP; queries normally use UDP port 53 but large responses
-  and zone transfers use TCP.
-- Confusing cwnd with rwnd; cwnd is the sender's estimate of network capacity while rwnd is the receiver's
-  advertised free buffer, and the sender obeys the minimum of the two.
-- Saying the UDP header is 20 bytes; it is 8 bytes, and 20 is the minimum for TCP.
-- Claiming the TCP close is a three-way exchange; each direction is closed separately so it is normally
-  four segments.
-- 'Mixing up the mail protocols: SMTP sends mail, whereas POP3 and IMAP retrieve it, and only IMAP leaves
-  messages on the server and keeps devices in sync.'
-- Resetting cwnd to 1 after three duplicate ACKs; that is the response to a timeout, whereas duplicate
-  ACKs trigger fast retransmit and recovery.
-- Writing 15 as RIP's infinity; 15 is the largest usable hop count, and 16 means unreachable.
-- Thinking HTTP being stateless means it cannot keep users logged in; the state is added above HTTP by
-  cookies and sessions.
+  - "FTP port order: control is 21 and data is 20; options give both orders."
+  - "ACK N does not mean byte N has arrived; it means byte N is expected next."
+  - "DNS normally uses UDP on port 53 but can use TCP. If an option says 'TCP or UDP', that is the complete answer."
+  - "SMTP only sends mail; POP3 and IMAP fetch it. SNMP (management) is a favourite look-alike distractor for SMTP."
+  - "ARP is IP to MAC; RARP is MAC to IP; DNS is name to IP."
+  - "ICMP and ARP are network layer protocols, not transport or application."
+  - "TFTP uses UDP, FTP uses TCP."
 high_yield:
-- Port numbers of the common protocols
-- TCP three-way handshake and four-segment close
-- Slow start, congestion avoidance and timeout arithmetic
-- RIP vs OSPF vs BGP
-- TCP vs UDP properties and header sizes
-- POP3 vs IMAP vs SMTP
-- HTTP status classes and statelessness
-quiz_ids:
-- B-net_proto-001
-- B-net_proto-002
-- B-net_proto-004
-- B-net_proto-006
-- B-net_proto-008
-- B-net_proto-010
-- B-net_proto-012
-- B-net_proto-013
-- B-net_proto-015
-- B-net_proto-017
-- B-net_proto-019
-- B-net_proto-021
+  - "TCP = connection-oriented, reliable, sliding-window flow control; UDP = connectionless, unreliable."
+  - "Port numbers: HTTP 80, HTTPS 443, FTP 21/20, SMTP 25, DNS 53; match-the-following form."
+  - "Server uses a well-known port (0-1023), client uses an ephemeral port."
+  - "Socket address = IP address + port number; port address identifies the process."
+  - "Handshake SYN, SYN+ACK, ACK and the X = seq + 1 acknowledgment item."
+  - "Protocols on UDP (TFTP, DNS, DHCP) against protocols on TCP (FTP, SMTP, HTTP)."
+  - "GET is the HTTP method that requests a document; spot the name that is not an HTTP method."
+  - "ARP finds the MAC address for a known IP address."
+quiz_ids: [B-net_proto-001, B-net_proto-005, B-net_proto-007, B-net_proto-008, B-net_proto-017, B-net_proto-024, B-net_proto-025, B-net_proto-026, B-net_proto-028, B-net_proto-029, B-net_proto-032, B-net_proto-034, B-net_proto-039]

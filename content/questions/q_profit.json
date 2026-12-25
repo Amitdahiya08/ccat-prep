@@ -4,121 +4,127 @@
     "section": "A",
     "topic": "q_profit",
     "difficulty": "easy",
-    "question": "A bag sold for Rs 480 gives a loss of 20%. What was its cost price?",
+    "question": "A bag is sold for Rs 480 at a loss of 20%. What was its cost price?",
     "options": [
-      "Rs 576",
       "Rs 600",
+      "Rs 576",
       "Rs 384",
       "Rs 500"
     ],
-    "answer": 1,
-    "explanation": "CP = 480 x 100/80 = 600. Adding 20% to 480 would be wrong because the loss is on cost.",
-    "high_yield": false,
+    "answer": 0,
+    "explanation": "SP = 80% of CP, so CP = 480 / 0.8 = Rs 600. Adding 20% of 480 gives Rs 576, which takes the percentage on the wrong base.",
+    "high_yield": true,
     "tags": [
-      "cost-price"
-    ]
+      "cp-from-sp"
+    ],
+    "source_pattern": "cost price from SP and loss percent"
   },
   {
     "id": "A-q_profit-002",
     "section": "A",
     "topic": "q_profit",
     "difficulty": "easy",
-    "question": "An article bought for Rs 200 is sold for Rs 250. What is the profit percent?",
+    "question": "An article bought for Rs 250 is sold for Rs 300. What is the profit percent?",
     "options": [
+      "16 2/3%",
       "20%",
-      "50%",
       "25%",
-      "30%"
+      "50%"
     ],
-    "answer": 2,
-    "explanation": "Profit = 50 on cost 200, i.e. 25%. Using 50/250 = 20% takes the wrong base.",
+    "answer": 1,
+    "explanation": "Profit = 50 on a cost of 250, so profit % = 50/250 x 100 = 20%. Dividing by the selling price gives 16 2/3%, which is wrong.",
     "high_yield": true,
     "tags": [
-      "profit"
-    ]
+      "profit-percent"
+    ],
+    "source_pattern": "profit percent from CP and SP"
   },
   {
     "id": "A-q_profit-003",
     "section": "A",
     "topic": "q_profit",
     "difficulty": "easy",
-    "question": "A jacket is marked at Rs 800 and sold at a discount of 15%. What is the selling price?",
+    "question": "A jacket is marked at Rs 800 and sold at a discount of 15%. What is its selling price?",
     "options": [
       "Rs 685",
       "Rs 700",
-      "Rs 650",
-      "Rs 680"
+      "Rs 680",
+      "Rs 785"
     ],
-    "answer": 3,
-    "explanation": "Discount = 120, so SP = 800 - 120 = 680.",
-    "high_yield": false,
+    "answer": 2,
+    "explanation": "Discount = 15% of 800 = 120, so SP = 800 - 120 = Rs 680.",
+    "high_yield": true,
     "tags": [
       "discount"
-    ]
+    ],
+    "source_pattern": "selling price after a discount"
   },
   {
     "id": "A-q_profit-004",
     "section": "A",
     "topic": "q_profit",
-    "difficulty": "medium",
-    "question": "A shirt of marked price Rs 1000 is given successive discounts of 20% and 10%. What is the price paid?",
+    "difficulty": "easy",
+    "question": "A shirt with a marked price of Rs 1500 is sold at successive discounts of 20% and 5%. What price does the buyer pay?",
     "options": [
-      "Rs 720",
-      "Rs 700",
-      "Rs 730",
-      "Rs 800"
+      "Rs 1125",
+      "Rs 1200",
+      "Rs 1150",
+      "Rs 1140"
     ],
-    "answer": 0,
-    "explanation": "After 20%: 800. After 10% of 800: 720. Adding the discounts to 30% would give 700.",
+    "answer": 3,
+    "explanation": "1500 x 0.8 = 1200, and 1200 x 0.95 = Rs 1140. Adding the discounts to 25% gives Rs 1125, which is wrong because the second discount is on the reduced price.",
     "high_yield": true,
     "tags": [
       "successive-discount"
-    ]
+    ],
+    "source_pattern": "price after two successive discounts"
   },
   {
     "id": "A-q_profit-005",
     "section": "A",
     "topic": "q_profit",
-    "difficulty": "medium",
-    "question": "The cost of 12 pens equals the selling price of 10 pens. What is the profit percent?",
+    "difficulty": "easy",
+    "question": "The cost price of 15 pens is equal to the selling price of 12 pens. What is the profit percent?",
     "options": [
-      "10%",
       "20%",
-      "16.67%",
-      "25%"
+      "25%",
+      "3%",
+      "16 2/3%"
     ],
     "answer": 1,
-    "explanation": "12c = 10s so s = 1.2c, a 20% profit. Gain per pen sold 2c on cost 10c.",
+    "explanation": "Let the CP of each pen be Re 1. SP of 12 pens = Rs 15 against a cost of Rs 12, so profit = 3/12 = 25%. Dividing by 15 gives 20%, which is wrong.",
     "high_yield": true,
     "tags": [
-      "profit"
-    ]
+      "cp-sp-articles"
+    ],
+    "source_pattern": "CP of m articles equals SP of n articles"
   },
   {
     "id": "A-q_profit-006",
     "section": "A",
     "topic": "q_profit",
     "difficulty": "hard",
-    "question": "A vendor sells 15 oranges for Rs 40 and loses 20%. How many oranges should he sell for Rs 40 to gain 20%?",
+    "question": "By selling 15 oranges for Rs 40, a vendor loses 20%. How many oranges should he sell for Rs 40 to gain 20%?",
     "options": [
       "12",
       "8",
       "10",
-      "15"
+      "18"
     ],
     "answer": 2,
-    "explanation": "CP of 15 oranges = 40/0.8 = 50, so CP per orange = 10/3. For a 20% gain the SP per orange = 4, so 40/4 = 10 oranges.",
-    "high_yield": true,
+    "explanation": "CP of 15 oranges = 40 / 0.8 = Rs 50. For a 20% gain, 15 oranges must sell for Rs 60, that is Rs 4 each, so Rs 40 buys 10 oranges.",
+    "high_yield": false,
     "tags": [
-      "by-count"
-    ]
+      "articles-per-rupee"
+    ],
+    "source_pattern": "number of articles for a rupee to change loss into gain"
   },
   {
     "id": "A-q_profit-007",
     "section": "A",
     "topic": "q_profit",
     "difficulty": "medium",
-    "question": "A sells an article to B at a profit of 20%, and B sells it to C at a profit of 25%. If C pays Rs 1500, what did A pay for it?",
+    "question": "A sells an article to B at a profit of 20% and B sells it to C at a profit of 25%. If C pays Rs 1500 for it, what did the article cost A?",
     "options": [
       "Rs 750",
       "Rs 1200",
@@ -126,105 +132,414 @@
       "Rs 1000"
     ],
     "answer": 3,
-    "explanation": "CP of A = 1500/(1.25 x 1.2) = 1500/1.5 = 1000. Adding the profits to 45% gives a wrong divisor.",
-    "high_yield": true,
+    "explanation": "Cost to A x 1.2 x 1.25 = 1500, so cost to A = 1500 / 1.5 = Rs 1000.",
+    "high_yield": false,
     "tags": [
-      "chain-profit"
-    ]
+      "chain-sale"
+    ],
+    "source_pattern": "article sold through a chain"
   },
   {
     "id": "A-q_profit-008",
     "section": "A",
     "topic": "q_profit",
-    "difficulty": "hard",
-    "question": "What single discount equals successive discounts of 20%, 25% and 10%?",
+    "difficulty": "medium",
+    "question": "Successive discounts of 30% and 10% are equivalent to a single discount of:",
     "options": [
-      "46%",
-      "54%",
-      "55%",
-      "40%"
+      "40%",
+      "37%",
+      "33%",
+      "63%"
     ],
-    "answer": 0,
-    "explanation": "Multiplier = 0.8 x 0.75 x 0.9 = 0.54, so the single discount is 46%. The figure 54% is what is paid, not the discount.",
+    "answer": 1,
+    "explanation": "Price paid = 0.7 x 0.9 = 0.63 of the marked price, so the single discount is 37%. Adding gives 40%, which is wrong; 63% is the part paid, not the discount.",
     "high_yield": true,
     "tags": [
       "successive-discount"
-    ]
+    ],
+    "source_pattern": "single discount equivalent to two successive discounts"
   },
   {
-    "id": "A-q_profit-009",
+    "id": "A-q_profit-013",
     "section": "A",
     "topic": "q_profit",
     "difficulty": "easy",
-    "question": "What is the simple interest on Rs 4500 at 8% per annum for 3 years?",
+    "question": "A table is bought for Rs 750 and sold for Rs 690. What is the loss percent?",
     "options": [
-      "Rs 1008",
-      "Rs 1080",
-      "Rs 1240",
-      "Rs 1440"
-    ],
-    "answer": 1,
-    "explanation": "SI = 4500 x 8 x 3/100 = 1080.",
-    "high_yield": false,
-    "tags": [
-      "simple-interest"
-    ]
-  },
-  {
-    "id": "A-q_profit-010",
-    "section": "A",
-    "topic": "q_profit",
-    "difficulty": "medium",
-    "question": "A sum of money doubles itself in 8 years at simple interest. What is the rate per annum?",
-    "options": [
-      "8%",
-      "10%",
-      "12.5%",
-      "15%"
-    ],
-    "answer": 2,
-    "explanation": "SI = principal in 8 years, so rate = 100/8 = 12.5%.",
-    "high_yield": true,
-    "tags": [
-      "simple-interest"
-    ]
-  },
-  {
-    "id": "A-q_profit-011",
-    "section": "A",
-    "topic": "q_profit",
-    "difficulty": "medium",
-    "question": "What is the amount on Rs 5000 at 10% per annum compound interest after 2 years?",
-    "options": [
-      "Rs 6000",
-      "Rs 5500",
-      "Rs 6100",
-      "Rs 6050"
+      "6%",
+      "9%",
+      "12%",
+      "8%"
     ],
     "answer": 3,
-    "explanation": "5000 x 1.1 x 1.1 = 6050. Simple interest would give 6000.",
+    "explanation": "Loss = 60 on a cost of 750, so loss % = 60/750 x 100 = 8%.",
     "high_yield": true,
     "tags": [
-      "compound-interest"
-    ]
+      "loss-percent"
+    ],
+    "source_pattern": "loss percent from CP and SP"
   },
   {
-    "id": "A-q_profit-012",
+    "id": "A-q_profit-014",
+    "section": "A",
+    "topic": "q_profit",
+    "difficulty": "easy",
+    "question": "Ramesh buys an article for Rs 80 and sells it at a gain of 40 paise. What is his gain percent?",
+    "options": [
+      "0.5%",
+      "5%",
+      "0.05%",
+      "2%"
+    ],
+    "answer": 0,
+    "explanation": "Gain = Rs 0.40 on a cost of Rs 80, so gain % = 0.40/80 x 100 = 0.5%. Keep both figures in the same unit before dividing.",
+    "high_yield": true,
+    "tags": [
+      "profit-percent",
+      "paise"
+    ],
+    "source_pattern": "gain in paise on a rupee cost"
+  },
+  {
+    "id": "A-q_profit-015",
+    "section": "A",
+    "topic": "q_profit",
+    "difficulty": "easy",
+    "question": "A trader sells a cooler for Rs 1500 and makes a profit of 20%. What is the cost price of the cooler?",
+    "options": [
+      "Rs 1200",
+      "Rs 1300",
+      "Rs 1250",
+      "Rs 1800"
+    ],
+    "answer": 2,
+    "explanation": "SP = 120% of CP, so CP = 1500 / 1.2 = Rs 1250. Subtracting 20% of 1500 gives Rs 1200, which takes the profit on the selling price.",
+    "high_yield": true,
+    "tags": [
+      "cp-from-sp"
+    ],
+    "source_pattern": "cost price from SP and profit percent"
+  },
+  {
+    "id": "A-q_profit-016",
+    "section": "A",
+    "topic": "q_profit",
+    "difficulty": "medium",
+    "question": "A man buys an old scooter for Rs 9000 and spends Rs 1000 on its repairs. If he sells the scooter for Rs 11500, what is his gain percent?",
+    "options": [
+      "25%",
+      "27 7/9%",
+      "15%",
+      "12 1/2%"
+    ],
+    "answer": 2,
+    "explanation": "Total cost = 9000 + 1000 = Rs 10000. Gain = 1500, so gain % = 15%. Repairs and other overheads are part of the cost price.",
+    "high_yield": false,
+    "tags": [
+      "overheads",
+      "profit-percent"
+    ],
+    "source_pattern": "profit percent with repair cost"
+  },
+  {
+    "id": "A-q_profit-017",
+    "section": "A",
+    "topic": "q_profit",
+    "difficulty": "medium",
+    "question": "If the cost price of 20 chairs is equal to the selling price of 25 chairs, what is the loss percent?",
+    "options": [
+      "25%",
+      "20%",
+      "5%",
+      "16 2/3%"
+    ],
+    "answer": 1,
+    "explanation": "Let the CP of each chair be Re 1. 25 chairs cost Rs 25 and sell for Rs 20, so the loss is 5 on 25 = 20%. Dividing by 20 gives 25%, which is wrong.",
+    "high_yield": true,
+    "tags": [
+      "cp-sp-articles"
+    ],
+    "source_pattern": "CP of m articles equals SP of n articles, loss case"
+  },
+  {
+    "id": "A-q_profit-018",
+    "section": "A",
+    "topic": "q_profit",
+    "difficulty": "medium",
+    "question": "The cost price of 30 articles is the same as the selling price of x articles. If the profit is 20%, what is the value of x?",
+    "options": [
+      "24",
+      "36",
+      "25",
+      "20"
+    ],
+    "answer": 2,
+    "explanation": "Let CP of each be Re 1; then SP of each is Rs 1.20. SP of x articles = 1.2x = 30, so x = 25.",
+    "high_yield": false,
+    "tags": [
+      "cp-sp-articles"
+    ],
+    "source_pattern": "CP of m equals SP of x, find x"
+  },
+  {
+    "id": "A-q_profit-019",
+    "section": "A",
+    "topic": "q_profit",
+    "difficulty": "medium",
+    "question": "On selling 30 pens, a shopkeeper gains an amount equal to the selling price of 5 pens. What is his gain percent?",
+    "options": [
+      "16 2/3%",
+      "25%",
+      "14 2/7%",
+      "20%"
+    ],
+    "answer": 3,
+    "explanation": "SP of 30 pens - CP of 30 pens = SP of 5 pens, so CP of 30 pens = SP of 25 pens. Gain = 5 on 25 = 20%. Dividing 5 by 30 gives 16 2/3%, which is wrong.",
+    "high_yield": true,
+    "tags": [
+      "gain-equals-sp"
+    ],
+    "source_pattern": "gain equal to SP of n articles"
+  },
+  {
+    "id": "A-q_profit-020",
+    "section": "A",
+    "topic": "q_profit",
+    "difficulty": "medium",
+    "question": "A vendor buys lemons at 6 for Rs 5 and sells them at 5 for Rs 6. What is his gain percent?",
+    "options": [
+      "20%",
+      "44%",
+      "36%",
+      "30 5/9%"
+    ],
+    "answer": 1,
+    "explanation": "CP of one = 5/6, SP of one = 6/5. SP/CP = 36/25 = 1.44, so the gain is 44%. Or take 30 lemons: cost Rs 25, sale Rs 36, gain 11 on 25.",
+    "high_yield": false,
+    "tags": [
+      "buy-sell-rate"
+    ],
+    "source_pattern": "bought at a for Rs b, sold at c for Rs d"
+  },
+  {
+    "id": "A-q_profit-021",
+    "section": "A",
+    "topic": "q_profit",
+    "difficulty": "easy",
+    "question": "A shopkeeper marks his goods 30% above the cost price and allows a discount of 10% on the marked price. What is his profit percent?",
+    "options": [
+      "20%",
+      "13%",
+      "27%",
+      "17%"
+    ],
+    "answer": 3,
+    "explanation": "Let CP = 100. MP = 130 and SP = 130 x 0.9 = 117, a profit of 17%. Subtracting 10 from 30 gives 20%, which is wrong because the discount is on the marked price.",
+    "high_yield": true,
+    "tags": [
+      "markup-discount"
+    ],
+    "source_pattern": "marked above cost and discount allowed"
+  },
+  {
+    "id": "A-q_profit-022",
+    "section": "A",
+    "topic": "q_profit",
+    "difficulty": "medium",
+    "question": "A trader marks his goods 20% above the cost price and then allows a discount of 20%. What is his gain or loss percent?",
+    "options": [
+      "4% loss",
+      "No gain, no loss",
+      "4% gain",
+      "2% loss"
+    ],
+    "answer": 0,
+    "explanation": "Let CP = 100. MP = 120 and SP = 120 x 0.8 = 96, a loss of 4%. The markup and the discount do not cancel because they have different bases.",
+    "high_yield": true,
+    "tags": [
+      "markup-discount"
+    ],
+    "source_pattern": "equal markup and discount"
+  },
+  {
+    "id": "A-q_profit-023",
     "section": "A",
     "topic": "q_profit",
     "difficulty": "hard",
-    "question": "A sum at simple interest amounts to Rs 1200 in 2 years and to Rs 1350 in 5 years. What is the sum?",
+    "question": "A trader marks his goods 40% above the cost price. What discount percent should he allow on the marked price so as to gain 12%?",
     "options": [
-      "Rs 1100",
-      "Rs 1000",
-      "Rs 1050",
-      "Rs 1150"
+      "28%",
+      "20%",
+      "25%",
+      "12%"
+    ],
+    "answer": 1,
+    "explanation": "Let CP = 100, so MP = 140 and the required SP = 112. Discount = 28 on 140 = 20%. Rs 28 is the discount amount; taking it as a percent of the cost gives the wrong option 28%.",
+    "high_yield": false,
+    "tags": [
+      "markup-discount"
+    ],
+    "source_pattern": "discount to be allowed for a given profit"
+  },
+  {
+    "id": "A-q_profit-024",
+    "section": "A",
+    "topic": "q_profit",
+    "difficulty": "medium",
+    "question": "An article costs Rs 540. At what price should it be marked so that after allowing a discount of 10% the seller still gains 20%?",
+    "options": [
+      "Rs 720",
+      "Rs 648",
+      "Rs 702",
+      "Rs 750"
     ],
     "answer": 0,
-    "explanation": "Interest for 3 years = 150, so 50 a year. Principal = 1200 - 2 x 50 = 1100.",
+    "explanation": "Required SP = 540 x 1.2 = Rs 648. This is 90% of the marked price, so MP = 648 / 0.9 = Rs 720.",
+    "high_yield": false,
+    "tags": [
+      "marked-price"
+    ],
+    "source_pattern": "marked price for a given discount and profit"
+  },
+  {
+    "id": "A-q_profit-025",
+    "section": "A",
+    "topic": "q_profit",
+    "difficulty": "medium",
+    "question": "A man sells two watches at the same price. On one he gains 20% and on the other he loses 20%. What is his overall gain or loss percent?",
+    "options": [
+      "4% loss",
+      "No gain, no loss",
+      "4% gain",
+      "0.4% loss"
+    ],
+    "answer": 0,
+    "explanation": "When two articles are sold at the same price with a gain and a loss of x%, there is always a loss of (x/10)^2 % = (20/10)^2 = 4%.",
     "high_yield": true,
     "tags": [
-      "simple-interest"
-    ]
+      "two-articles-same-sp"
+    ],
+    "source_pattern": "two articles sold at the same price, gain and loss x%"
+  },
+  {
+    "id": "A-q_profit-026",
+    "section": "A",
+    "topic": "q_profit",
+    "difficulty": "hard",
+    "question": "A dealer sells two radios for Rs 990 each. On one he gains 10% and on the other he loses 10%. What is his total gain or loss?",
+    "options": [
+      "No gain, no loss",
+      "Gain of Rs 20",
+      "Loss of Rs 20",
+      "Loss of Rs 10"
+    ],
+    "answer": 2,
+    "explanation": "Cost prices are 990/1.1 = Rs 900 and 990/0.9 = Rs 1100, total Rs 2000. Total SP = Rs 1980, so he loses Rs 20 (1%).",
+    "high_yield": false,
+    "tags": [
+      "two-articles-same-sp"
+    ],
+    "source_pattern": "two articles sold at the same price, loss in rupees"
+  },
+  {
+    "id": "A-q_profit-027",
+    "section": "A",
+    "topic": "q_profit",
+    "difficulty": "medium",
+    "question": "A dishonest dealer claims to sell his goods at the cost price but uses a weight of 875 g for a kilogram. What is his gain percent?",
+    "options": [
+      "12 1/2%",
+      "14%",
+      "14 2/7%",
+      "87 1/2%"
+    ],
+    "answer": 2,
+    "explanation": "He gives 875 g and charges for 1000 g. Gain = 125 g on 875 g = 125/875 x 100 = 14 2/7%. Dividing by 1000 gives 12 1/2%, which is wrong.",
+    "high_yield": true,
+    "tags": [
+      "false-weight"
+    ],
+    "source_pattern": "dishonest dealer using a false weight"
+  },
+  {
+    "id": "A-q_profit-028",
+    "section": "A",
+    "topic": "q_profit",
+    "difficulty": "medium",
+    "question": "By selling a chair for Rs 720, a man loses 10%. At what price should he sell it to gain 5%?",
+    "options": [
+      "Rs 756",
+      "Rs 800",
+      "Rs 828",
+      "None of these"
+    ],
+    "answer": 3,
+    "explanation": "CP = 720 / 0.9 = Rs 800. For a 5% gain, SP = 800 x 1.05 = Rs 840, which is not listed, so the answer is 'None of these'. Rs 828 comes from adding 15% to 720.",
+    "high_yield": false,
+    "tags": [
+      "sp-for-target-profit"
+    ],
+    "source_pattern": "SP at a loss given, find SP for a gain"
+  },
+  {
+    "id": "A-q_profit-029",
+    "section": "A",
+    "topic": "q_profit",
+    "difficulty": "medium",
+    "question": "A bookseller makes a profit of 10% by selling a book for Rs 264. If he sells it for Rs 228 instead, what is his profit or loss percent?",
+    "options": [
+      "Loss of 5%",
+      "Loss of 3%",
+      "Profit of 5%",
+      "Loss of 15%"
+    ],
+    "answer": 0,
+    "explanation": "CP = 264 / 1.1 = Rs 240. At Rs 228 the loss is 12 on 240 = 5%.",
+    "high_yield": false,
+    "tags": [
+      "sp-for-target-profit"
+    ],
+    "source_pattern": "profit at one SP given, find result at another SP"
+  },
+  {
+    "id": "A-q_profit-030",
+    "section": "A",
+    "topic": "q_profit",
+    "difficulty": "hard",
+    "question": "A merchant has 50 kg of rice. He sells a part of it at 10% profit and the rest at 5% loss. On the whole he gains 4%. What quantity is sold at 10% profit?",
+    "options": [
+      "20 kg",
+      "30 kg",
+      "25 kg",
+      "35 kg"
+    ],
+    "answer": 1,
+    "explanation": "By alligation, (quantity at 10%) : (quantity at -5%) = (4 - (-5)) : (10 - 4) = 9 : 6 = 3 : 2. So 3/5 of 50 = 30 kg is sold at 10% profit. Check: 30 x 10 - 20 x 5 = 200 = 4% of 50 x 100.",
+    "high_yield": false,
+    "tags": [
+      "alligation",
+      "part-profit-part-loss"
+    ],
+    "source_pattern": "part sold at profit and part at loss"
+  },
+  {
+    "id": "A-q_profit-031",
+    "section": "A",
+    "topic": "q_profit",
+    "difficulty": "medium",
+    "question": "The profit earned by selling an article for Rs 920 is equal to the loss incurred when it is sold for Rs 680. What is the cost price of the article?",
+    "options": [
+      "Rs 800",
+      "Rs 780",
+      "Rs 820",
+      "Rs 240"
+    ],
+    "answer": 0,
+    "explanation": "920 - CP = CP - 680, so 2 CP = 1600 and CP = Rs 800. The cost price is the average of the two selling prices.",
+    "high_yield": false,
+    "tags": [
+      "equal-profit-loss"
+    ],
+    "source_pattern": "profit at one price equals loss at another"
   }
 ]

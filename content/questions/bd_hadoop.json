@@ -1,0 +1,853 @@
+[
+  {
+    "id": "B-bd_hadoop-001",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "easy",
+    "question": "What is Apache Hadoop primarily used for?",
+    "options": [
+      "Designing web pages",
+      "Editing images and videos",
+      "Distributed storage and processing of very large data sets",
+      "Sending and receiving e-mail"
+    ],
+    "answer": 2,
+    "explanation": "Hadoop is an open-source framework that stores and processes big data across clusters of ordinary computers.",
+    "high_yield": true,
+    "tags": [
+      "hadoop"
+    ],
+    "source_pattern": "what is Hadoop used for"
+  },
+  {
+    "id": "B-bd_hadoop-002",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "medium",
+    "question": "Which of the following is NOT a core component of Hadoop?",
+    "options": [
+      "MySQL",
+      "MapReduce",
+      "HDFS",
+      "YARN"
+    ],
+    "answer": 0,
+    "explanation": "Hadoop's core parts are HDFS (storage), MapReduce (processing) and YARN (resource management). MySQL is a separate relational database.",
+    "high_yield": true,
+    "tags": [
+      "hadoop",
+      "components"
+    ],
+    "source_pattern": "NOT a component of Hadoop"
+  },
+  {
+    "id": "B-bd_hadoop-003",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "medium",
+    "question": "Hadoop is designed to run on clusters of:",
+    "options": [
+      "Mainframes without a network",
+      "A single supercomputer only",
+      "Mobile phones only",
+      "Low-cost commodity computers"
+    ],
+    "answer": 3,
+    "explanation": "Hadoop scales out by adding ordinary, inexpensive machines to a cluster instead of relying on one costly machine.",
+    "high_yield": false,
+    "tags": [
+      "hadoop"
+    ],
+    "source_pattern": "Hadoop runs on commodity hardware"
+  },
+  {
+    "id": "B-bd_hadoop-004",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "easy",
+    "question": "What does HDFS stand for?",
+    "options": [
+      "Hadoop Data File Storage",
+      "Hadoop Distributed File System",
+      "High Density File System",
+      "Hadoop Dynamic File Service"
+    ],
+    "answer": 1,
+    "explanation": "HDFS is the Hadoop Distributed File System, the storage layer of Hadoop.",
+    "high_yield": true,
+    "tags": [
+      "hdfs",
+      "full-form"
+    ],
+    "source_pattern": "full form of HDFS"
+  },
+  {
+    "id": "B-bd_hadoop-005",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "easy",
+    "question": "Which component of Hadoop is responsible for storing data?",
+    "options": [
+      "MapReduce",
+      "HDFS",
+      "YARN",
+      "Pig"
+    ],
+    "answer": 1,
+    "explanation": "HDFS stores the data. MapReduce processes it, YARN manages resources and Pig is a scripting tool.",
+    "high_yield": true,
+    "tags": [
+      "hdfs",
+      "components"
+    ],
+    "source_pattern": "storage component of Hadoop"
+  },
+  {
+    "id": "B-bd_hadoop-006",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "easy",
+    "question": "Which technology is most commonly used to store Big Data across many machines as a distributed file system?",
+    "options": [
+      "Oracle Database",
+      "Hadoop HDFS",
+      "MySQL",
+      "Microsoft SQL Server"
+    ],
+    "answer": 1,
+    "explanation": "HDFS is a distributed file system built for big data. MySQL, Oracle and SQL Server are relational database systems.",
+    "high_yield": true,
+    "tags": [
+      "hdfs",
+      "storage"
+    ],
+    "source_pattern": "technology used to store big data"
+  },
+  {
+    "id": "B-bd_hadoop-007",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "medium",
+    "question": "How does HDFS protect data against the failure of a machine?",
+    "options": [
+      "It keeps copies of each data block on several nodes",
+      "It prints a paper copy of each file",
+      "It deletes files that are not used often",
+      "It stores every file on a single node only"
+    ],
+    "answer": 0,
+    "explanation": "HDFS splits files into blocks and replicates each block on different DataNodes, so data survives when one node fails.",
+    "high_yield": false,
+    "tags": [
+      "hdfs",
+      "fault-tolerance"
+    ],
+    "source_pattern": "HDFS replication for fault tolerance"
+  },
+  {
+    "id": "B-bd_hadoop-008",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "medium",
+    "question": "In HDFS, what is the function of the NameNode?",
+    "options": [
+      "It keeps the metadata of the file system, such as where blocks are stored",
+      "It stores the actual data blocks",
+      "It runs the user's SQL queries",
+      "It draws charts of the stored data"
+    ],
+    "answer": 0,
+    "explanation": "The NameNode is the master that holds metadata (file names, directory tree, block locations). The actual blocks are kept on DataNodes.",
+    "high_yield": true,
+    "tags": [
+      "namenode",
+      "hdfs"
+    ],
+    "source_pattern": "function of the NameNode"
+  },
+  {
+    "id": "B-bd_hadoop-009",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "medium",
+    "question": "In HDFS, which nodes store the actual data blocks?",
+    "options": [
+      "Edge nodes",
+      "NameNodes",
+      "DataNodes",
+      "Query nodes"
+    ],
+    "answer": 2,
+    "explanation": "DataNodes are the worker nodes that hold the blocks. The NameNode holds only metadata about them.",
+    "high_yield": true,
+    "tags": [
+      "datanode",
+      "hdfs"
+    ],
+    "source_pattern": "function of the DataNode"
+  },
+  {
+    "id": "B-bd_hadoop-010",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "hard",
+    "question": "In HDFS, the NameNode and the DataNodes work in which kind of arrangement?",
+    "options": [
+      "Sender and receiver",
+      "Master and slaves (workers)",
+      "Client and browser",
+      "Compiler and interpreter"
+    ],
+    "answer": 1,
+    "explanation": "HDFS has a master-slave design: one NameNode (master) directs many DataNodes (slaves/workers).",
+    "high_yield": false,
+    "tags": [
+      "namenode",
+      "datanode",
+      "hdfs"
+    ],
+    "source_pattern": "HDFS master-slave architecture"
+  },
+  {
+    "id": "B-bd_hadoop-011",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "easy",
+    "question": "What is MapReduce used for in Hadoop?",
+    "options": [
+      "Managing user passwords",
+      "Displaying web pages",
+      "Processing large data sets in parallel across a cluster",
+      "Storing files on disk"
+    ],
+    "answer": 2,
+    "explanation": "MapReduce is Hadoop's data-processing model. Storage is the job of HDFS.",
+    "high_yield": true,
+    "tags": [
+      "mapreduce"
+    ],
+    "source_pattern": "what is MapReduce used for"
+  },
+  {
+    "id": "B-bd_hadoop-012",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "medium",
+    "question": "In MapReduce, which phase converts the input data into intermediate key-value pairs?",
+    "options": [
+      "Commit",
+      "Map",
+      "Reduce",
+      "Load"
+    ],
+    "answer": 1,
+    "explanation": "The Map phase reads the input and emits key-value pairs. The Reduce phase later summarises the values of each key.",
+    "high_yield": false,
+    "tags": [
+      "mapreduce",
+      "phases"
+    ],
+    "source_pattern": "MapReduce phases"
+  },
+  {
+    "id": "B-bd_hadoop-013",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "hard",
+    "question": "In MapReduce, which phase aggregates the values belonging to each key to produce the final output?",
+    "options": [
+      "Map",
+      "Reduce",
+      "Input split",
+      "Extract"
+    ],
+    "answer": 1,
+    "explanation": "The Reduce phase receives all values for a key and combines them into the final result. The Map phase only produces the intermediate pairs.",
+    "high_yield": false,
+    "tags": [
+      "mapreduce",
+      "phases"
+    ],
+    "source_pattern": "MapReduce phases"
+  },
+  {
+    "id": "B-bd_hadoop-014",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "medium",
+    "question": "What is the role of YARN in Hadoop?",
+    "options": [
+      "Resource management and job scheduling",
+      "Storing data blocks",
+      "Writing SQL-like queries",
+      "Visualising results"
+    ],
+    "answer": 0,
+    "explanation": "YARN (Yet Another Resource Negotiator) allocates cluster resources and schedules jobs. Data storage is done by HDFS.",
+    "high_yield": true,
+    "tags": [
+      "yarn"
+    ],
+    "source_pattern": "role of YARN"
+  },
+  {
+    "id": "B-bd_hadoop-015",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "medium",
+    "question": "In Hadoop, YARN stands for:",
+    "options": [
+      "Yearly Archive Resource Network",
+      "Yet Another Record Node",
+      "Yet Another Resource Negotiator",
+      "Yield And Reduce Network"
+    ],
+    "answer": 2,
+    "explanation": "YARN is Yet Another Resource Negotiator, the resource-management layer of Hadoop.",
+    "high_yield": false,
+    "tags": [
+      "yarn",
+      "full-form"
+    ],
+    "source_pattern": "full form of YARN"
+  },
+  {
+    "id": "B-bd_hadoop-016",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "medium",
+    "question": "Which of the following is a data warehousing tool built on top of Hadoop?",
+    "options": [
+      "Redis",
+      "Tableau",
+      "Kafka",
+      "Hive"
+    ],
+    "answer": 3,
+    "explanation": "Apache Hive provides data warehousing and SQL-like querying over data stored in Hadoop. Kafka is for streaming, Tableau for visualisation and Redis is a key-value store.",
+    "high_yield": true,
+    "tags": [
+      "hive"
+    ],
+    "source_pattern": "Hadoop-based data warehousing tool"
+  },
+  {
+    "id": "B-bd_hadoop-017",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "medium",
+    "question": "Which Big Data tool lets users query data in Hadoop with an SQL-like language?",
+    "options": [
+      "Hive",
+      "Pig",
+      "HDFS",
+      "YARN"
+    ],
+    "answer": 0,
+    "explanation": "Hive offers HiveQL, a language similar to SQL. Pig uses its own scripting language (Pig Latin); YARN and HDFS are not query tools.",
+    "high_yield": true,
+    "tags": [
+      "hive",
+      "hiveql"
+    ],
+    "source_pattern": "tool that uses SQL-like queries"
+  },
+  {
+    "id": "B-bd_hadoop-018",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "easy",
+    "question": "HiveQL is the query language of which tool?",
+    "options": [
+      "Apache Hive",
+      "Apache Spark",
+      "Apache Pig",
+      "Apache Kafka"
+    ],
+    "answer": 0,
+    "explanation": "HiveQL (Hive Query Language) is used in Apache Hive. Pig's language is Pig Latin.",
+    "high_yield": false,
+    "tags": [
+      "hive",
+      "hiveql"
+    ],
+    "source_pattern": "HiveQL belongs to Hive"
+  },
+  {
+    "id": "B-bd_hadoop-019",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "easy",
+    "question": "Pig Latin is the scripting language of which tool?",
+    "options": [
+      "Apache Kafka",
+      "Apache Pig",
+      "Apache Hive",
+      "Apache HBase"
+    ],
+    "answer": 1,
+    "explanation": "Pig Latin scripts are written for Apache Pig. Hive uses HiveQL.",
+    "high_yield": true,
+    "tags": [
+      "pig"
+    ],
+    "source_pattern": "Pig Latin belongs to Pig"
+  },
+  {
+    "id": "B-bd_hadoop-020",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "medium",
+    "question": "What is Apache Pig mainly used for?",
+    "options": [
+      "Sending messages between applications",
+      "Drawing dashboards for managers",
+      "Storing images in the cloud",
+      "Writing data-processing scripts that run on Hadoop"
+    ],
+    "answer": 3,
+    "explanation": "Pig is a high-level platform whose scripts (in Pig Latin) analyse large data sets on Hadoop without hand-written MapReduce code.",
+    "high_yield": false,
+    "tags": [
+      "pig"
+    ],
+    "source_pattern": "purpose of Apache Pig"
+  },
+  {
+    "id": "B-bd_hadoop-021",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "easy",
+    "question": "Which of the following databases is commonly used for Big Data applications on top of Hadoop?",
+    "options": [
+      "MySQL",
+      "SQLite",
+      "HBase",
+      "MS Access"
+    ],
+    "answer": 2,
+    "explanation": "HBase is the NoSQL database of the Hadoop ecosystem. MySQL, SQLite and MS Access are traditional relational databases.",
+    "high_yield": true,
+    "tags": [
+      "hbase",
+      "nosql"
+    ],
+    "source_pattern": "database used for big data"
+  },
+  {
+    "id": "B-bd_hadoop-022",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "medium",
+    "question": "Apache HBase is best described as a:",
+    "options": [
+      "Tool for drawing charts and graphs",
+      "Spreadsheet program for small data",
+      "Relational database that uses only SQL",
+      "Column-oriented NoSQL database that runs on top of HDFS"
+    ],
+    "answer": 3,
+    "explanation": "HBase is a distributed, column-oriented NoSQL database built on HDFS for fast read/write access to very large tables.",
+    "high_yield": false,
+    "tags": [
+      "hbase",
+      "nosql"
+    ],
+    "source_pattern": "what is HBase"
+  },
+  {
+    "id": "B-bd_hadoop-023",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "easy",
+    "question": "Which of the following is a NoSQL database?",
+    "options": [
+      "PostgreSQL",
+      "Oracle Database",
+      "HBase",
+      "Microsoft SQL Server"
+    ],
+    "answer": 2,
+    "explanation": "HBase is NoSQL. Oracle, PostgreSQL and SQL Server are relational (SQL) databases.",
+    "high_yield": false,
+    "tags": [
+      "hbase",
+      "nosql",
+      "examples"
+    ],
+    "source_pattern": "identify the NoSQL database"
+  },
+  {
+    "id": "B-bd_hadoop-024",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "easy",
+    "question": "What is Apache Spark primarily known for?",
+    "options": [
+      "Designing database tables",
+      "Storing e-mail messages",
+      "Backing up operating systems",
+      "Fast, in-memory processing of large data sets"
+    ],
+    "answer": 3,
+    "explanation": "Spark is a distributed data-processing engine that keeps data in memory, which makes it fast.",
+    "high_yield": true,
+    "tags": [
+      "spark"
+    ],
+    "source_pattern": "what is Spark used for"
+  },
+  {
+    "id": "B-bd_hadoop-025",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "medium",
+    "question": "Why is Apache Spark generally faster than Hadoop MapReduce?",
+    "options": [
+      "It processes data in memory instead of writing every step to disk",
+      "It skips part of the data",
+      "It uses a smaller data set",
+      "It does not use a cluster"
+    ],
+    "answer": 0,
+    "explanation": "Spark keeps intermediate results in RAM, while MapReduce writes them to disk between steps. Both run on clusters and process all the data.",
+    "high_yield": false,
+    "tags": [
+      "spark",
+      "mapreduce"
+    ],
+    "source_pattern": "Spark vs MapReduce"
+  },
+  {
+    "id": "B-bd_hadoop-026",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "medium",
+    "question": "Which of the following is used for real-time streaming of data in the Big Data ecosystem?",
+    "options": [
+      "HDFS",
+      "Apache Hive",
+      "Apache Pig",
+      "Apache Kafka"
+    ],
+    "answer": 3,
+    "explanation": "Kafka is a distributed event-streaming (messaging) platform for real-time data. Hive and Pig are batch-oriented query and scripting tools, and HDFS is storage.",
+    "high_yield": true,
+    "tags": [
+      "kafka",
+      "streaming"
+    ],
+    "source_pattern": "real-time streaming tool"
+  },
+  {
+    "id": "B-bd_hadoop-027",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "hard",
+    "question": "Apache Kafka is best described as a:",
+    "options": [
+      "Distributed messaging and event-streaming platform",
+      "Distributed file system",
+      "Data visualisation tool",
+      "Relational database management system"
+    ],
+    "answer": 0,
+    "explanation": "Kafka carries streams of messages (events) between producers and consumers in real time. It is not a relational database or a file system.",
+    "high_yield": false,
+    "tags": [
+      "kafka",
+      "streaming"
+    ],
+    "source_pattern": "what is Kafka"
+  },
+  {
+    "id": "B-bd_hadoop-028",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "easy",
+    "question": "Which type of database is typically used to store Big Data that does not fit into fixed tables?",
+    "options": [
+      "Hierarchical file folder",
+      "Relational database",
+      "NoSQL database",
+      "Flat-file spreadsheet"
+    ],
+    "answer": 2,
+    "explanation": "NoSQL databases have flexible schemas and scale across many machines, so they suit varied big data. Relational databases need fixed tables.",
+    "high_yield": true,
+    "tags": [
+      "nosql"
+    ],
+    "source_pattern": "type of database used for big data"
+  },
+  {
+    "id": "B-bd_hadoop-029",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "easy",
+    "question": "Which of the following is an example of a NoSQL database?",
+    "options": [
+      "PostgreSQL",
+      "SQLite",
+      "MySQL",
+      "Cassandra"
+    ],
+    "answer": 3,
+    "explanation": "Apache Cassandra is a NoSQL (wide-column) database. MySQL, PostgreSQL and SQLite are relational databases.",
+    "high_yield": true,
+    "tags": [
+      "nosql",
+      "examples"
+    ],
+    "source_pattern": "example of a NoSQL database"
+  },
+  {
+    "id": "B-bd_hadoop-030",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "medium",
+    "question": "Which of the following is NOT a NoSQL database?",
+    "options": [
+      "Cassandra",
+      "MongoDB",
+      "MySQL",
+      "HBase"
+    ],
+    "answer": 2,
+    "explanation": "MySQL is a relational database that uses SQL and fixed tables. MongoDB, Cassandra and HBase are all NoSQL.",
+    "high_yield": true,
+    "tags": [
+      "nosql",
+      "examples"
+    ],
+    "source_pattern": "NOT a NoSQL database"
+  },
+  {
+    "id": "B-bd_hadoop-031",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "medium",
+    "question": "The four main categories of NoSQL databases do NOT include:",
+    "options": [
+      "Key-value",
+      "Graph",
+      "Document",
+      "Relational"
+    ],
+    "answer": 3,
+    "explanation": "The four NoSQL types are document, key-value, column-family (wide-column) and graph. Relational databases are the SQL kind.",
+    "high_yield": true,
+    "tags": [
+      "nosql",
+      "nosql-types"
+    ],
+    "source_pattern": "types of NoSQL databases"
+  },
+  {
+    "id": "B-bd_hadoop-032",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "medium",
+    "question": "MongoDB belongs to which type of NoSQL database?",
+    "options": [
+      "Document database",
+      "Graph database",
+      "Key-value store",
+      "Column-family store"
+    ],
+    "answer": 0,
+    "explanation": "MongoDB stores data as JSON-like documents, so it is a document database.",
+    "high_yield": true,
+    "tags": [
+      "nosql",
+      "nosql-types",
+      "mongodb"
+    ],
+    "source_pattern": "MongoDB is a document database"
+  },
+  {
+    "id": "B-bd_hadoop-033",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "medium",
+    "question": "What is the primary benefit of NoSQL databases for Big Data?",
+    "options": [
+      "Support for only small data sets",
+      "Strict fixed schema for every record",
+      "Easy horizontal scaling and a flexible schema",
+      "They need no computers to run"
+    ],
+    "answer": 2,
+    "explanation": "NoSQL databases scale out across many servers and accept data whose structure varies. A strict fixed schema is a feature of relational databases.",
+    "high_yield": false,
+    "tags": [
+      "nosql"
+    ],
+    "source_pattern": "benefit of NoSQL"
+  },
+  {
+    "id": "B-bd_hadoop-034",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "hard",
+    "question": "Which type of NoSQL database is best suited for data made of entities and the relationships between them, such as a social network?",
+    "options": [
+      "Column-family store",
+      "Graph database",
+      "Key-value store",
+      "Document database"
+    ],
+    "answer": 1,
+    "explanation": "Graph databases store nodes and the edges (relationships) between them, which fits social-network connections.",
+    "high_yield": false,
+    "tags": [
+      "nosql",
+      "nosql-types"
+    ],
+    "source_pattern": "which NoSQL type fits the data"
+  },
+  {
+    "id": "B-bd_hadoop-035",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "easy",
+    "question": "Which of the following is a cloud storage service commonly used for Big Data?",
+    "options": [
+      "Amazon S3",
+      "MS Excel",
+      "Notepad",
+      "SQLite"
+    ],
+    "answer": 0,
+    "explanation": "Amazon S3 is a cloud object-storage service used to hold very large amounts of data. Excel, SQLite and Notepad are local desktop tools.",
+    "high_yield": true,
+    "tags": [
+      "s3",
+      "cloud-storage"
+    ],
+    "source_pattern": "cloud storage for big data"
+  },
+  {
+    "id": "B-bd_hadoop-036",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "medium",
+    "question": "In Amazon S3, what does S3 stand for?",
+    "options": [
+      "Structured Storage Server",
+      "Simple SQL Service",
+      "Secure Server System",
+      "Simple Storage Service"
+    ],
+    "answer": 3,
+    "explanation": "S3 is Simple Storage Service, the object-storage service of Amazon Web Services.",
+    "high_yield": false,
+    "tags": [
+      "s3",
+      "full-form"
+    ],
+    "source_pattern": "full form of S3"
+  },
+  {
+    "id": "B-bd_hadoop-037",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "medium",
+    "question": "What is the main advantage of cloud storage for Big Data?",
+    "options": [
+      "It removes the need for any network",
+      "It works only for structured data",
+      "Data is always stored on the user's own PC",
+      "Storage can grow or shrink on demand"
+    ],
+    "answer": 3,
+    "explanation": "Cloud storage is scalable and flexible: capacity is added when needed and paid for as used. It is reached over a network and accepts any type of data.",
+    "high_yield": false,
+    "tags": [
+      "cloud-storage"
+    ],
+    "source_pattern": "advantage of cloud storage"
+  },
+  {
+    "id": "B-bd_hadoop-038",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "easy",
+    "question": "Which of the following is a data visualisation tool?",
+    "options": [
+      "YARN",
+      "Tableau",
+      "HBase",
+      "Kafka"
+    ],
+    "answer": 1,
+    "explanation": "Tableau (like Power BI) turns data into charts and dashboards. HBase is a database, Kafka a streaming platform and YARN a resource manager.",
+    "high_yield": false,
+    "tags": [
+      "visualisation",
+      "tools"
+    ],
+    "source_pattern": "data visualisation tool"
+  },
+  {
+    "id": "B-bd_hadoop-039",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "hard",
+    "question": "Redis and Amazon DynamoDB are commonly given as examples of which type of NoSQL database?",
+    "options": [
+      "Graph database",
+      "Key-value store",
+      "Document warehouse",
+      "Relational database"
+    ],
+    "answer": 1,
+    "explanation": "Redis and DynamoDB store values that are looked up by a unique key, so they are key-value stores. Neo4j is the usual graph example and MongoDB the document example.",
+    "high_yield": false,
+    "tags": [
+      "nosql",
+      "nosql-types"
+    ],
+    "source_pattern": "NoSQL type examples"
+  },
+  {
+    "id": "B-bd_hadoop-040",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "hard",
+    "question": "Which of the following statements about HDFS is correct?",
+    "options": [
+      "It can store only tables with fixed columns",
+      "It is a query language for Hadoop",
+      "It splits large files into blocks and spreads them over many machines",
+      "It keeps every file whole on one machine"
+    ],
+    "answer": 2,
+    "explanation": "HDFS breaks files into blocks distributed (and replicated) across DataNodes. It is a file system that stores any type of data, not a query language.",
+    "high_yield": false,
+    "tags": [
+      "hdfs"
+    ],
+    "source_pattern": "true statement about HDFS"
+  },
+  {
+    "id": "B-bd_hadoop-041",
+    "section": "B",
+    "topic": "bd_hadoop",
+    "difficulty": "easy",
+    "question": "Which of the following programming languages is widely used for Big Data analytics?",
+    "options": [
+      "HTML",
+      "CSS",
+      "Python",
+      "XML"
+    ],
+    "answer": 2,
+    "explanation": "Python (along with Java, Scala and R) is a common language for big data work. HTML, CSS and XML are markup or style languages, not programming languages for analytics.",
+    "high_yield": false,
+    "tags": [
+      "languages"
+    ],
+    "source_pattern": "big data programming languages"
+  }
+]

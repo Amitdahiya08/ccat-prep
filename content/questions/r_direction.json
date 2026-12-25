@@ -20,26 +20,6 @@
     "source_pattern": "shadow at sunrise"
   },
   {
-    "id": "A-r_direction-002",
-    "section": "A",
-    "topic": "r_direction",
-    "difficulty": "medium",
-    "question": "At sunset, Meena's shadow falls on her left side. Which direction is she facing?",
-    "options": [
-      "South",
-      "North",
-      "East",
-      "West"
-    ],
-    "answer": 0,
-    "explanation": "At sunset the Sun is in the west, so the shadow points east. If east is on her left, she faces south (facing south, east is on your left).",
-    "high_yield": true,
-    "tags": [
-      "shadow"
-    ],
-    "source_pattern": "shadow at sunset"
-  },
-  {
     "id": "A-r_direction-003",
     "section": "A",
     "topic": "r_direction",
@@ -145,7 +125,7 @@
     "id": "A-r_direction-008",
     "section": "A",
     "topic": "r_direction",
-    "difficulty": "hard",
+    "difficulty": "medium",
     "question": "Kabir walks 6 m south, 8 m west, 6 m north and then 3 m east. How far and in which direction is he from the start?",
     "options": [
       "5 m east",
@@ -159,5 +139,379 @@
     "tags": [
       "displacement"
     ]
+  },
+  {
+    "id": "A-r_direction-009",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "easy",
+    "question": "Sneha walks 24 km towards the South, then turns left and walks 7 km. How far is she from the starting point?",
+    "options": [
+      "31 km",
+      "25 km",
+      "17 km",
+      "27 km"
+    ],
+    "answer": 1,
+    "explanation": "The two legs are at right angles, so the distance is the hypotenuse: sqrt(24^2 + 7^2) = sqrt(625) = 25 km. 31 km is the total distance walked, not the shortest distance.",
+    "high_yield": true,
+    "tags": [
+      "pythagoras"
+    ],
+    "source_pattern": "two legs at a right angle: shortest distance"
+  },
+  {
+    "id": "A-r_direction-010",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "easy",
+    "question": "Meera is facing South. She turns to her right, then makes an about-turn, and then turns to her left. Which direction is she facing now?",
+    "options": [
+      "East",
+      "South",
+      "North",
+      "West"
+    ],
+    "answer": 2,
+    "explanation": "Right of South is West. An about-turn from West gives East. Left of East is North. Remember that a right turn is clockwise: N, E, S, W.",
+    "high_yield": true,
+    "tags": [
+      "facing",
+      "turns-only"
+    ],
+    "source_pattern": "facing which direction after turns"
+  },
+  {
+    "id": "A-r_direction-011",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "easy",
+    "question": "Farida left her hostel on a cycle and rode 12 km South, then 7 km East, then 4 km North and finally 7 km West. In which direction from her hostel is she now?",
+    "options": [
+      "North",
+      "East",
+      "West",
+      "South"
+    ],
+    "answer": 3,
+    "explanation": "The 7 km East and 7 km West cancel. 12 km South and 4 km North leave her 8 km South of the hostel. Cancel the opposite legs before you draw anything.",
+    "high_yield": true,
+    "tags": [
+      "displacement",
+      "absolute-directions"
+    ],
+    "source_pattern": "walk with four legs: final direction"
+  },
+  {
+    "id": "A-r_direction-012",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "medium",
+    "question": "A girl jogs 4 km towards the North and then turns right and jogs 7 km. She again turns left and jogs 5 km. Finally she turns to her left and jogs 7 km. How far is she from the starting point, and in which direction?",
+    "options": [
+      "9 km North",
+      "16 km North",
+      "9 km South",
+      "14 km East"
+    ],
+    "answer": 0,
+    "explanation": "North 4, then right (East) 7, then left (North) 5, then left (West) 7. East 7 and West 7 cancel; North 4 + 5 = 9. She is 9 km North of the start. 14 km East adds the two 7 km legs instead of cancelling them.",
+    "high_yield": true,
+    "tags": [
+      "displacement",
+      "relative-turns"
+    ],
+    "source_pattern": "walk with left/right turns: distance and direction"
+  },
+  {
+    "id": "A-r_direction-013",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "hard",
+    "question": "A dog started chasing a cat from a gate. It ran 12√2 m towards the North-East, from there 4 m towards the West, then 7 m towards the South, and finally 8 m towards the West, where it caught the cat under a tree. In which direction is the gate with respect to the tree?",
+    "options": [
+      "North",
+      "South",
+      "South-West",
+      "North-East"
+    ],
+    "answer": 1,
+    "explanation": "12√2 m North-East is 12 m East and 12 m North. East-West: 12 - 4 - 8 = 0. North-South: 12 - 7 = 5 m North. The tree is 5 m North of the gate, so the gate is to the South of the tree. 'North' answers the reverse question.",
+    "high_yield": true,
+    "tags": [
+      "diagonal",
+      "reverse-reference"
+    ],
+    "source_pattern": "diagonal leg and direction of start from end"
+  },
+  {
+    "id": "A-r_direction-014",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "medium",
+    "question": "Ramesh walked 40 m towards the West, took a left turn and walked 30 m. Then he took a right turn and walked 20 m. In which direction is he now from the starting point?",
+    "options": [
+      "North-West",
+      "South",
+      "South-West",
+      "West"
+    ],
+    "answer": 2,
+    "explanation": "West 40, left of West is South 30, right of South is West 20. He is 60 m West and 30 m South of the start, which is South-West. The amounts need not be equal for the answer to be 'South-West'.",
+    "high_yield": true,
+    "tags": [
+      "displacement",
+      "relative-turns"
+    ],
+    "source_pattern": "walk with turns: final direction (two-letter)"
+  },
+  {
+    "id": "A-r_direction-015",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "medium",
+    "question": "Anu is facing North. Turning to her right she walks 25 m, then turning to her left she walks 30 m, then turning to her left again she walks 25 m, and finally turning to her left once more she walks 50 m. How far is she from her original position, and in which direction?",
+    "options": [
+      "20 m North",
+      "50 m South",
+      "30 m North",
+      "20 m South"
+    ],
+    "answer": 3,
+    "explanation": "East 25, North 30, West 25, South 50. East and West cancel; 30 North - 50 South = 20 m South. The first move is the turn, not a walk towards North.",
+    "high_yield": true,
+    "tags": [
+      "facing-start",
+      "relative-turns"
+    ],
+    "source_pattern": "\"I am facing ..., turning right I go ...\" walk"
+  },
+  {
+    "id": "A-r_direction-016",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "medium",
+    "question": "A cyclist starts from point P and rides 4 km towards the West to Q. He turns right and rides 9 km to R, then turns right again and rides 16 km to S. What is the shortest distance between P and S?",
+    "options": [
+      "15 km",
+      "12 km",
+      "21 km",
+      "29 km"
+    ],
+    "answer": 0,
+    "explanation": "West 4, North 9, East 16. Net East = 16 - 4 = 12 km, net North = 9 km. Shortest distance = sqrt(12^2 + 9^2) = sqrt(225) = 15 km. 29 km is the total length of the ride.",
+    "high_yield": true,
+    "tags": [
+      "pythagoras",
+      "relative-turns"
+    ],
+    "source_pattern": "three legs then shortest distance"
+  },
+  {
+    "id": "A-r_direction-017",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "medium",
+    "question": "I walk 30 m towards the North, turn left and walk 12 m, then turn left again, walk 14 m and stop. What is the minimum distance I have to walk to get back to my starting point?",
+    "options": [
+      "16 m",
+      "20 m",
+      "28 m",
+      "56 m"
+    ],
+    "answer": 1,
+    "explanation": "North 30, West 12, South 14. I am 12 m West and 30 - 14 = 16 m North of the start. Minimum distance = sqrt(12^2 + 16^2) = sqrt(400) = 20 m. 16 m is only the North-South gap.",
+    "high_yield": false,
+    "tags": [
+      "pythagoras"
+    ],
+    "source_pattern": "minimum distance back to the start"
+  },
+  {
+    "id": "A-r_direction-018",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "hard",
+    "question": "Amar and Bala start from the same point. Amar walks 6 km towards the North and Bala walks 6 km towards the South. Then each of them turns to his own left and walks 8 km. How far apart are they now?",
+    "options": [
+      "12 km",
+      "16 km",
+      "20 km",
+      "28 km"
+    ],
+    "answer": 2,
+    "explanation": "Amar: North 6, then left (West) 8. Bala: South 6, then left (East) 8. They are 16 km apart East-West and 12 km apart North-South, so the distance is sqrt(16^2 + 12^2) = 20 km. Their left turns are in opposite directions because they face opposite ways.",
+    "high_yield": false,
+    "tags": [
+      "two-persons",
+      "pythagoras"
+    ],
+    "source_pattern": "two persons walking: distance between them"
+  },
+  {
+    "id": "A-r_direction-019",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "hard",
+    "question": "A man is facing North. He turns 90° in the clockwise direction, then 135° in the anticlockwise direction, and then 180° in the clockwise direction. Which direction is he facing now?",
+    "options": [
+      "North-West",
+      "South-West",
+      "North-East",
+      "South-East"
+    ],
+    "answer": 3,
+    "explanation": "Net turn = 90 - 135 + 180 = 135° clockwise. 135° clockwise from North is South-East (90° is East, 45° more is South-East). Add clockwise turns and subtract anticlockwise ones before looking at the compass.",
+    "high_yield": false,
+    "tags": [
+      "degrees",
+      "facing"
+    ],
+    "source_pattern": "turns given in degrees"
+  },
+  {
+    "id": "A-r_direction-020",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "easy",
+    "question": "Karan walks 2 km towards the South, then turns to his right and walks 3 km. He then turns to his left and walks 2 km, and again turns to his left and walks 4 km. In which direction is he walking in the last stretch?",
+    "options": [
+      "East",
+      "West",
+      "South",
+      "North"
+    ],
+    "answer": 0,
+    "explanation": "He starts facing South. Right of South is West, left of West is South, and left of South is East. The distances do not matter when only the final facing direction is asked.",
+    "high_yield": false,
+    "tags": [
+      "facing",
+      "relative-turns"
+    ],
+    "source_pattern": "facing which direction after turns"
+  },
+  {
+    "id": "A-r_direction-021",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "easy",
+    "question": "Rahul's school is to the West of his house, and the library is to the North of the school. In which direction is Rahul's house from the library?",
+    "options": [
+      "North-West",
+      "South-East",
+      "South-West",
+      "North-East"
+    ],
+    "answer": 1,
+    "explanation": "From the house go West to the school and then North to the library, so the library is North-West of the house. The house is therefore South-East of the library. The question asks the direction from the library, not from the house.",
+    "high_yield": false,
+    "tags": [
+      "relative-position"
+    ],
+    "source_pattern": "relative position of places"
+  },
+  {
+    "id": "A-r_direction-022",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "medium",
+    "question": "One morning just after sunrise, Nitin started walking towards the Sun. After 1 km he turned to his right and walked 1 km, then turned to his right again and walked 1 km, and then turned to his left. Which direction is he facing now?",
+    "options": [
+      "North",
+      "East",
+      "South",
+      "West"
+    ],
+    "answer": 2,
+    "explanation": "The Sun rises in the East, so he starts facing East. Right of East is South, right of South is West, and left of West is South.",
+    "high_yield": false,
+    "tags": [
+      "sun",
+      "facing"
+    ],
+    "source_pattern": "sunrise reference then turns"
+  },
+  {
+    "id": "A-r_direction-023",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "medium",
+    "question": "Pooja walks 9 m towards the North, turns to her right and walks 40 m. What is the shortest distance between her starting point and her final position?",
+    "options": [
+      "49 m",
+      "31 m",
+      "45 m",
+      "None of these"
+    ],
+    "answer": 3,
+    "explanation": "The legs are at right angles: sqrt(9^2 + 40^2) = sqrt(1681) = 41 m. 41 m is not among the options, so the answer is 'None of these'. 49 m is the sum and 31 m the difference of the two legs.",
+    "high_yield": false,
+    "tags": [
+      "pythagoras",
+      "none-of-these"
+    ],
+    "source_pattern": "two legs at a right angle: shortest distance"
+  },
+  {
+    "id": "A-r_direction-024",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "easy",
+    "question": "Deepa walks 10 m towards the North and then turns right and walks 10 m. In which direction is her starting point from her present position?",
+    "options": [
+      "South-West",
+      "North-East",
+      "South-East",
+      "North-West"
+    ],
+    "answer": 0,
+    "explanation": "She is 10 m North and 10 m East of the start, that is, North-East of it. So the starting point lies to her South-West. 'North-East' is her direction from the start, which is the reverse of what is asked.",
+    "high_yield": true,
+    "tags": [
+      "reverse-reference"
+    ],
+    "source_pattern": "direction of start from end"
+  },
+  {
+    "id": "A-r_direction-025",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "medium",
+    "question": "Sunil walks 20 m towards the North and then 10 m to his right. Then, every time turning to his left, he walks 5 m, 10 m and 15 m respectively. How far is he now from his starting point, and in which direction?",
+    "options": [
+      "10 m South",
+      "10 m North",
+      "25 m North",
+      "15 m South"
+    ],
+    "answer": 1,
+    "explanation": "North 20, East 10, North 5, West 10, South 15. East and West cancel; 20 + 5 - 15 = 10 m North. Each left turn moves one step anticlockwise: East, North, West, South.",
+    "high_yield": false,
+    "tags": [
+      "displacement",
+      "relative-turns"
+    ],
+    "source_pattern": "\"every time turning to his left\" walk"
+  },
+  {
+    "id": "A-r_direction-026",
+    "section": "A",
+    "topic": "r_direction",
+    "difficulty": "medium",
+    "question": "Asha walks towards the North, then turns left, then turns left again and then turns right. She walks the same distance before each turn and after the last turn. In which direction is she from her starting point?",
+    "options": [
+      "North-West",
+      "South-West",
+      "West",
+      "South"
+    ],
+    "answer": 2,
+    "explanation": "Take each stretch as 1 unit: North 1, West 1, South 1, West 1. North and South cancel, leaving 2 units West. Left of North is West, left of West is South, right of South is West.",
+    "high_yield": false,
+    "tags": [
+      "displacement",
+      "equal-steps"
+    ],
+    "source_pattern": "same distance on every stretch"
   }
 ]

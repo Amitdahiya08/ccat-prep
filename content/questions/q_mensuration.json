@@ -1,0 +1,173 @@
+[
+  {
+    "id": "A-q_mensuration-001",
+    "section": "A",
+    "topic": "q_mensuration",
+    "difficulty": "hard",
+    "question": "A hall is 24 m long and 12 m broad. If the sum of the areas of the floor and the ceiling is equal to the sum of the areas of the four walls, the volume of the hall is:",
+    "options": [
+      "2304 m³",
+      "1728 m³",
+      "2592 m³",
+      "3456 m³"
+    ],
+    "answer": 0,
+    "explanation": "2 × (24 × 12) = 2 × (24 + 12) × h gives 576 = 72h, so h = 8 m. Volume = 24 × 12 × 8 = 2304 m³.",
+    "high_yield": true,
+    "tags": [
+      "volume",
+      "room"
+    ],
+    "source_pattern": "hall: floor + ceiling = four walls"
+  },
+  {
+    "id": "A-q_mensuration-002",
+    "section": "A",
+    "topic": "q_mensuration",
+    "difficulty": "easy",
+    "question": "The length and breadth of a rectangle are in the ratio 4 : 3 and its perimeter is 56 m. The area of the rectangle is:",
+    "options": [
+      "168 m²",
+      "196 m²",
+      "768 m²",
+      "192 m²"
+    ],
+    "answer": 3,
+    "explanation": "2(4x + 3x) = 56 gives x = 4, so the sides are 16 m and 12 m and the area is 192 m². 196 m² is the area of a square with the same perimeter.",
+    "high_yield": true,
+    "tags": [
+      "area",
+      "rectangle"
+    ],
+    "source_pattern": "rectangle from ratio and perimeter"
+  },
+  {
+    "id": "A-q_mensuration-003",
+    "section": "A",
+    "topic": "q_mensuration",
+    "difficulty": "easy",
+    "question": "The circumference of a circle is 44 cm. Its area is (take π = 22/7):",
+    "options": [
+      "144 cm²",
+      "154 cm²",
+      "308 cm²",
+      "616 cm²"
+    ],
+    "answer": 1,
+    "explanation": "2πr = 44 gives r = 7 cm. Area = πr² = (22/7) × 49 = 154 cm². 616 cm² uses the diameter 14 as the radius.",
+    "high_yield": true,
+    "tags": [
+      "area",
+      "circle"
+    ],
+    "source_pattern": "circle area from circumference"
+  },
+  {
+    "id": "A-q_mensuration-004",
+    "section": "A",
+    "topic": "q_mensuration",
+    "difficulty": "medium",
+    "question": "The sides of a triangle are 6 cm, 8 cm and 10 cm. The area of the triangle is:",
+    "options": [
+      "30 cm²",
+      "40 cm²",
+      "24 cm²",
+      "48 cm²"
+    ],
+    "answer": 2,
+    "explanation": "6² + 8² = 10², so it is a right-angled triangle with legs 6 and 8. Area = ½ × 6 × 8 = 24 cm². 48 cm² forgets the half.",
+    "high_yield": false,
+    "tags": [
+      "area",
+      "triangle"
+    ],
+    "source_pattern": "area of a right triangle from its sides"
+  },
+  {
+    "id": "A-q_mensuration-005",
+    "section": "A",
+    "topic": "q_mensuration",
+    "difficulty": "medium",
+    "question": "A room is 8 m long, 6 m broad and 4 m high. What is the cost of painting its four walls at Rs. 15 per square metre?",
+    "options": [
+      "Rs. 1440",
+      "Rs. 2880",
+      "Rs. 3120",
+      "Rs. 1680"
+    ],
+    "answer": 3,
+    "explanation": "Area of four walls = 2 × (8 + 6) × 4 = 112 m². Cost = 112 × 15 = Rs. 1680. Rs. 2880 uses the volume 192 instead of the wall area.",
+    "high_yield": true,
+    "tags": [
+      "area",
+      "room",
+      "four-walls"
+    ],
+    "source_pattern": "area of four walls of a room"
+  },
+  {
+    "id": "A-q_mensuration-006",
+    "section": "A",
+    "topic": "q_mensuration",
+    "difficulty": "medium",
+    "question": "If each side of a square is increased by 10%, its area increases by:",
+    "options": [
+      "10%",
+      "21%",
+      "20%",
+      "100%"
+    ],
+    "answer": 1,
+    "explanation": "New area = 1.1 × 1.1 = 1.21 times the old area, an increase of 21%. 20% just doubles the 10% and ignores the 1% cross term.",
+    "high_yield": false,
+    "tags": [
+      "area",
+      "square",
+      "percentage-change"
+    ],
+    "source_pattern": "percentage change in area"
+  },
+  {
+    "id": "A-q_mensuration-007",
+    "section": "A",
+    "topic": "q_mensuration",
+    "difficulty": "easy",
+    "question": "The volume of a cube is 125 cm³. Its total surface area is:",
+    "options": [
+      "100 cm²",
+      "125 cm²",
+      "150 cm²",
+      "25 cm²"
+    ],
+    "answer": 2,
+    "explanation": "Edge = cube root of 125 = 5 cm. Total surface area = 6 × 5² = 150 cm². 100 cm² counts only the four side faces.",
+    "high_yield": false,
+    "tags": [
+      "volume",
+      "cube",
+      "surface-area"
+    ],
+    "source_pattern": "cube: volume to surface area"
+  },
+  {
+    "id": "A-q_mensuration-008",
+    "section": "A",
+    "topic": "q_mensuration",
+    "difficulty": "medium",
+    "question": "How many square tiles of side 30 cm are needed to cover the floor of a room 6 m long and 4.5 m wide?",
+    "options": [
+      "300",
+      "30",
+      "270",
+      "900"
+    ],
+    "answer": 0,
+    "explanation": "Floor area = 600 cm × 450 cm = 270000 cm². Each tile covers 900 cm². Number of tiles = 270000 / 900 = 300.",
+    "high_yield": false,
+    "tags": [
+      "area",
+      "tiles"
+    ],
+    "source_pattern": "number of tiles for a floor"
+  }
+]

@@ -1,199 +1,159 @@
 id: q_profit
-title: Profit, Loss, Discount & Interest
+title: Profit, Loss & Discount
 section: A
 group: Quantitative Aptitude
-summary: A chapter on the one idea behind every shop and bank question - a percentage is always taken on a base. You will learn which base applies to profit, discount, simple interest and compound interest, and how multipliers turn long chains into one multiplication.
-est_minutes: 40
+summary: 'One profit-and-loss question appears in every C-CAT paper, usually very easy: profit or loss percent from CP and SP, CP of m articles equal to SP of n, marked price and discount, two articles sold at the same price, and the dishonest dealer. Profit is always on cost price and discount is always on marked price.'
+est_minutes: 38
 concepts:
-  - heading: Why this chapter matters and how C-CAT tests it
-    body_md: |
-      Profit and loss, discount and interest are the most "everyday" part of quantitative aptitude, and that is exactly why examiners like them. The arithmetic is light, but the questions are written so that a hurried reader takes a percentage on the wrong base and lands neatly on one of the wrong options. A typical C-CAT-style paper in this area gives you a handful of short word problems: a shopkeeper marks up and then discounts, two articles are sold at the same price with a gain on one and a loss on the other, a sum doubles at simple interest, or you are asked for compound interest for two years.
+- heading: How C-CAT asks this chapter
+  body_md: |
+    The quant part has one question from this chapter in every reported paper (some candidates report two: "one general, one on discount"). The level is the first solved examples of R.S. Aggarwal.
 
-      After working through this chapter you should be able to do four things without hesitation. First, name the base of any percentage in the sentence you are reading. Second, convert a percentage change into a multiplier such as 1.25 or 0.8 and chain several of them. Third, run simple and compound interest in your head for two or three years. Fourth, spot the half-dozen standard patterns (cost of m equals selling price of n, equal selling price with equal gain and loss, successive discounts, CI minus SI) and answer them in under a minute.
+    Reported patterns (from real 2017 and 2019 papers, recent recalls and C-DAC Mumbai practice forms):
+    - Loss percent from a purchase price and a sale price, with a paise figure in the sale price.
+    - Gain of a few paise on an article costing some rupees; gain percent.
+    - Gain on selling n metres of cloth equal to the selling price of k metres; gain percent.
+    - Cost price of m articles equal to the selling price of n articles; marked above cost and a discount allowed; two successive discounts.
 
-      With a marking scheme of +3 for a correct answer and -1 for a wrong one, these are good questions to attempt early: each takes thirty to sixty seconds once the patterns are familiar, and the wrong options are usually the products of the standard slips listed at the end of this chapter, so knowing the slips also helps you eliminate.
-  - heading: Cost price, selling price and the golden rule of the base
-    body_md: |
-      The **cost price (CP)** is what the seller paid for the article. The **selling price (SP)** is what the buyer pays. If SP is more than CP the seller makes a **profit** equal to SP minus CP; if it is less, the seller bears a **loss** equal to CP minus SP. Overheads such as transport or repairs are added to the cost price when a question mentions them.
+    Interest questions are a separate chapter (see Simple & Compound Interest).
+- heading: Cost price, selling price, profit and loss
+  body_md: |
+    - **CP** = what the seller paid, including overheads such as repairs and transport.
+    - **SP** = what the seller receives.
+    - Profit = SP - CP (when SP > CP). Loss = CP - SP (when SP < CP).
+    - **Profit % = profit / CP × 100. Loss % = loss / CP × 100.** The base is the cost price unless the question says otherwise.
 
-      The percentage form is where mistakes begin. **Profit percent = profit / CP x 100** and **loss percent = loss / CP x 100**. The base is the cost price, always, unless the problem explicitly says "profit on the selling price". Think of CP as the whole you started with: a profit of 15% means that for every 100 rupees you put in, you got 115 back.
+    Multipliers: a gain of 20% means SP = 1.2 × CP; a loss of 20% means SP = 0.8 × CP.
+    - CP and percent given: SP = CP × (100 ± p)/100.
+    - SP and percent given: **CP = SP × 100 / (100 + gain %)** or **SP × 100 / (100 - loss %)**. Divide; do not take the percent of the SP.
+    - Changing the target: "sold for Rs 720 at a loss of 10%; what SP gives a 5% gain?" Find CP first (720 / 0.9 = 800), then 800 × 1.05 = 840.
+    - Chain of sales: multiply the multipliers. A gains 20%, B gains 25%: C pays 1.2 × 1.25 = 1.5 times A's cost.
+    - Units: a gain of 40 paise on a cost of Rs 80 is 0.40/80 × 100 = 0.5%.
+- heading: Article-count patterns
+  body_md: |
+    **CP of m articles = SP of n articles.** Take the CP of one article as Re 1. Then n articles cost Rs n and sell for Rs m.
+    - Gain or loss % = **(m - n)/n × 100** (positive = gain, negative = loss). The denominator is the number of articles **sold**.
+    - CP of 15 = SP of 12: gain 3/12 = 25%. CP of 12 = SP of 16: loss 4/16 = 25%.
 
-      Here is a quick illustration. An article bought for Rs 500 is sold for Rs 575. The profit is 75 and the base is 500, so the profit percent is 75/500 = 15%. A beginner who divides by the selling price gets 75/575 = 13.04%, which is a classic wrong option. The same rule governs a loss: an article bought for Rs 750 and sold at a loss of 12% fetches 750 x 0.88 = Rs 660, because 12% of 750 is 90 and 750 - 90 = 660.
+    **Gain equals the SP of k articles on selling n articles.** SP of n - CP of n = SP of k, so CP of n = SP of (n - k). Gain % = **k/(n - k) × 100**. Selling 36 m with gain = SP of 6 m gives 6/30 = 20%.
+    If the gain equals the **CP** of k articles, gain % = k/n × 100.
 
-      The direct formulas follow from the same idea. For a profit of P%, **SP = CP x (100 + P)/100**; for a loss of L%, **SP = CP x (100 - L)/100**. Rearranged, **CP = SP x 100/(100 + P)** or **SP x 100/(100 - L)**. You need not memorise four formulas; remember only that SP is some factor times CP, and divide by that factor when you want to go backwards.
-  - heading: Multipliers - the fastest way to think
-    body_md: |
-      A percentage change is a multiplication in disguise. A gain of 25% turns 100 into 125, so it multiplies by **1.25**. A loss of 20% turns 100 into 80, so it multiplies by **0.8**. A discount of 10% multiplies by **0.9**. Once you think this way, a chain of events becomes a chain of multiplications and you read the final answer off the product.
+    **Bought at a for Rs b, sold at c for Rs d.** CP each = b/a, SP each = d/c. Compare them, or take the LCM of a and c as the number of articles. Bought 6 for Rs 5, sold 5 for Rs 6: on 30 articles, cost 25 and sale 36, gain 44%.
 
-      Going backwards is just as easy: to undo a multiplier you divide by it. Suppose a trader sells for Rs 1320 and thereby gains 10%. The selling price is 1.1 times the cost, so the cost is 1320 / 1.1 = Rs 1200. Notice that you did not compute 10% of 1320 and subtract; that would give 1188, which is wrong because 10% was taken on the cost, not on 1320. Whenever a problem hands you the final figure and a percentage, ask yourself which figure the percentage was taken on, and divide by the multiplier rather than subtracting a percentage of the final figure.
+    **"x for a rupee" to change a loss into a gain.** Find the CP of the lot first, then the new SP, then the count.
+- heading: Marked price and discount
+  body_md: |
+    - **Marked price (MP)** = list price or tag price. **Discount** is always a percent of the **marked price**.
+    - SP = MP × (100 - d)/100.
+    - Marked m% above cost and discount d% allowed: profit % = **m - d - md/100**. Example: 30% above, 10% off gives 30 - 10 - 3 = 17% profit. With 20% above and 20% off the result is a 4% **loss**.
+    - Discount needed for a target profit: take CP = 100. Marked 40% above gives MP 140; a 12% profit needs SP 112; discount = 28/140 = 20%.
+    - Marked price needed: SP = CP × (100 + p)/100, then MP = SP × 100/(100 - d).
 
-      A small table of multipliers is worth having in your head. Gains of 10, 20, 25, 50 percent become 1.1, 1.2, 1.25, 1.5. Losses of 10, 20, 25, 50 percent become 0.9, 0.8, 0.75, 0.5. A 12.5% change is 1/8, so the multipliers are 9/8 and 7/8. Percentages with friendly fractions (20% = 1/5, 25% = 1/4, 33.33% = 1/3) let you do the whole question as fractions, which is often quicker than decimals.
-  - heading: Marked price, markup and discount
-    body_md: |
-      Shops do not sell at the price printed on the tag. The **marked price (MP)** or list price is the tag. A **discount** is a reduction from the marked price, so the price actually paid is **SP = MP x (100 - d)/100**. The base of the discount is the marked price, not the cost price. The shopkeeper's profit, on the other hand, is still measured on the cost price. Two different bases in one problem is the whole difficulty, so write them side by side.
+    **Successive discounts** are multiplied. 20% and 10% leave 0.8 × 0.9 = 0.72, a single discount of **28%**, not 30%. Formula: a + b - ab/100. Common pairs: 10 and 10 give 19; 20 and 5 give 24; 20 and 10 give 28; 25 and 20 give 40; 30 and 10 give 37.
+- heading: Same selling price, false weights, part lots
+  body_md: |
+    **Two articles sold at the same price, one at x% gain and one at x% loss.** There is always a **loss of (x/10)² %** on the whole. For 20% the loss is 4%; for 10% it is 1%. To get rupees: the two CPs are SP/(1 + x/100) and SP/(1 - x/100); add them and subtract 2 × SP.
 
-      Take a worked picture. A shopkeeper buys an item for Rs 800 and marks it 25% above cost, so MP = 800 x 1.25 = Rs 1000. He then allows a discount of 12%, so SP = 1000 x 0.88 = Rs 880. His profit is 880 - 800 = 80, and the profit percent is 80/800 = 10%. In multiplier language: 1.25 x 0.88 = 1.10, a profit of 10% on cost. The three lines of arithmetic collapse to one product.
+    **Dishonest dealer.** He claims to sell at cost price but gives less weight. Gain % = **error / (true weight - error) × 100**. Using 900 g for 1 kg: 100/900 = 11 1/9%. Using 800 g: 200/800 = 25%. The base is what he actually gives, not 1000 g.
 
-      Many questions run in reverse: "A trader marks his goods 40% above cost and gives a discount so that he still makes a profit of 12%. What is the discount?" Let the cost be 100. MP = 140. SP must be 112. The discount is 140 - 112 = 28 on a marked price of 140, which is 28/140 = 20%. Notice that the discount percent is the discount divided by the marked price, 140, not by the cost, 100. Setting cost to 100 is a standard trick: because every quantity is a percentage of cost, any convenient cost gives the same final percentage.
+    **Part at a profit, part at a loss.** Use alligation on the percentages. Parts at p1% and p2% with overall p%: quantities are in the ratio (p - p2) : (p1 - p), with a loss written as a negative percent.
 
-      If a question gives a "discount" and asks for the "profit", compute SP first, then compare with CP. If it gives a "profit" and asks for the "discount", fix CP at 100, find MP and SP, and take the discount on MP.
-  - heading: Successive discounts and successive changes
-    body_md: |
-      When a shop offers "20% off, and a further 10% off at the till", the two discounts are not added. The second is taken on the already reduced price. Using multipliers, the price becomes MP x 0.8 x 0.9 = MP x 0.72, so the effective discount is 28%, not 30%. The shortcut formula for two successive percentage changes of a and b is **a + b + ab/100**, where discounts carry a negative sign: (-20) + (-10) + (-20)(-10)/100 = -30 + 2 = -28, a 28% reduction.
-
-      For three or more discounts, multipliers are far safer than the formula. A chain of 20%, 25% and 10% gives 0.8 x 0.75 x 0.9 = 0.54, so the customer pays 54% of the marked price and the single equivalent discount is 100 - 54 = 46%. Notice that the order in which the discounts are applied does not matter, because multiplication is commutative; this occasionally lets you rearrange to get friendlier arithmetic (0.8 x 0.75 = 0.6 first).
-
-      The same logic covers any successive change: population growing 10% then 20%, a price rising 20% then falling 20%. The result of +20% then -20% is 1.2 x 0.8 = 0.96, a net fall of 4%, never zero. This is the same mathematics that makes a gain and a loss of equal percent produce a net loss, discussed next. A related common question asks "by what percent must a price that has fallen 20% rise to return to the original?" Since 0.8 x r = 1, r = 1.25, an increase of 25%. The rise is bigger than the fall because it is taken on a smaller base.
-  - heading: The standard patterns examiners keep using
-    body_md: |
-      **Cost of m articles equals selling price of n articles.** Suppose the cost of 20 articles equals the selling price of 16 articles. Imagine each article costs Re 1. Then the cost of 16 articles is Rs 16 while their selling price is Rs 20, so the profit is 4 on a cost of 16, which is 25%. The general result is profit % = (m - n)/n x 100 when m is greater than n (the denominator is the number whose SP you are using). If m is less than n, the same expression gives a negative value, meaning a loss.
-
-      **Equal selling price, one gain and one loss of the same percent.** Two articles are sold at Rs 2400 each, one at a gain of 25% and the other at a loss of 25%. The first cost 2400/1.25 = Rs 1920 and the second cost 2400/0.75 = Rs 3200. The total cost is 5120, the total revenue is 4800, so the trader loses 320, which is 320/5120 = 6.25% of the total cost. The general rule is **net loss % = x^2/100**, here 25^2/100 = 6.25. It is always a loss, never break-even, because the loss is taken on the larger cost.
-
-      **Dishonest weights.** A trader sells at cost price but uses a weight of 900 g instead of 1 kg. He gives 900 g and is paid for 1000 g, so his gain is 100 g on 900 g of goods, which is 100/900 = 11.11%. The false-weight formula is gain % = error/(true value - error) x 100, where the error is the shortfall.
-
-      **A chain of dealers.** A sells to B at 20% profit, B sells to C at 25% profit, C pays Rs 1500. Multipliers give 1500 = A's cost x 1.2 x 1.25 = A's cost x 1.5, so A's cost is Rs 1000. A profit chain is one product.
-  - heading: Simple interest
-    body_md: |
-      When you borrow, you pay for the use of the money. The amount borrowed is the **principal (P)**, the yearly charge is the **rate (R)** expressed as a percent per annum, and the duration is the **time (T)** in years. In **simple interest** the interest every year is calculated on the original principal only, so it is the same amount each year: **SI = P x R x T / 100**. The **amount** the borrower finally returns is A = P + SI = P(1 + RT/100).
-
-      The picture to hold in mind is a staircase of equal steps. At 8% on Rs 4500, each year adds 360, so after three years the interest is 1080 and the amount is 5580. If a question gives you two amounts at two different times, the difference between them is the interest for the intervening time, which reveals the yearly interest. For example, a sum becomes Rs 1100 after 2 years and Rs 1250 after 5 years. The 3 extra years added 150, so each year adds 50. In 2 years the interest was 100, and the principal is 1100 - 100 = Rs 1000. The rate is 50/1000 = 5% per annum.
-
-      Doubling problems are common. If a sum doubles in T years at simple interest, the interest equals the principal, so P = P x R x T/100 and **R = 100/T**. A sum doubling in 8 years has R = 12.5%; one that triples in 10 years has interest 2P, so R = 200/10 = 20%. Another useful observation: simple interest is a straight line in time, so interest for 3 years is exactly one and a half times the interest for 2 years.
-
-      Watch the time unit. If T is given in months, divide by 12; if in days, divide by 365 (or 360 only if the question says so). Rates quoted per month need the matching time unit.
-  - heading: Compound interest
-    body_md: |
-      In **compound interest** the interest of each period is added to the principal, and the next period's interest is calculated on this larger sum, so interest earns interest. After n periods the amount is **A = P (1 + R/100)^n** and **CI = A - P**. This is just the multiplier idea again: each year multiplies the money by (1 + R/100), and n years multiply it n times.
-
-      Take Rs 5000 at 10% for two years. Year one: 5000 x 1.1 = 5500. Year two: 5500 x 1.1 = 6050. Amount Rs 6050, so CI = Rs 1050 (whereas SI would be Rs 1000). For two or three years it is faster to multiply step by step than to expand a power, and you can read each year's interest straight off the intermediate figure. A useful table is 1.1^2 = 1.21, 1.1^3 = 1.331, 1.05^2 = 1.1025, 1.2^2 = 1.44.
-
-      If interest is compounded **half-yearly**, the rate per period is R/2 and the number of periods is 2n. Rs 8000 at 10% per annum compounded half-yearly for one year is 8000 x 1.05 x 1.05 = Rs 8820. Quarterly compounding uses R/4 and 4n. The question always states the compounding frequency, so read it before reaching for the formula.
-
-      A variation uses different rates in different years, for instance 10% in the first year and 20% in the second. Then A = P x 1.1 x 1.2 without any power. When time is a whole number plus a fraction (say 2 1/2 years), compound for the whole years and apply simple interest on the resulting amount for the fraction, unless the question states otherwise.
-  - heading: The difference between CI and SI
-    body_md: |
-      Because the first year's interest is identical under both methods, the first difference appears in year two, when interest is earned on the first year's interest. Therefore, for two years, **CI - SI = P (R/100)^2**. Check on Rs 10,000 at 10%: SI = 2000, CI = 2100, difference = 100, and 10,000 x (0.1)^2 = 100. This is exactly the interest earned on the first year's interest of 1000 at 10%.
-
-      For three years the difference is **CI - SI = P (R/100)^2 (3 + R/100)**. With the same figures, 10,000 x 0.01 x 3.1 = 310; indeed CI = 3310 and SI = 3000. If you forget the three-year formula, compute CI by multiplying 1.1 three times (1.331) and SI directly, which takes ten seconds.
-
-      Examiners like to run the formula backwards: "The difference between CI and SI on a sum for 2 years at 5% is Rs 50. Find the sum." Substitute: 50 = P x 0.0025, so P = 20,000. A related pattern gives the difference and asks for the rate when the SI is also given. Because CI - SI over 2 years divided by the SI of one year equals R/100, if the difference is Rs 100 and the one-year SI is Rs 1000, then R/100 = 100/1000 and R = 10%. Remember that for the same sum, rate and time, CI is never less than SI, and the two are equal only for one year.
-  - heading: Exam patterns and how to attack each in under a minute
-    body_md: |
-      **"Find the profit percent given CP and SP."** Subtract, divide by CP, done. Write the cost under the fraction before you divide, to avoid the wrong base.
-
-      **"Marked up by x%, discounted by y%."** Multiply (1 + x/100) and (1 - y/100). The product minus 1 is the profit fraction. Do not add or subtract percentages.
-
-      **"Same SP, gain on one, loss on the other, same percent."** The answer is a loss of (x^2/100)% on the total cost. Check the options: if one says "no profit no loss", you know it is a trap.
-
-      **"Cost of m equals SP of n."** Use (m - n)/n x 100, with the denominator being the number whose SP you took. For a quick check, assume each article costs Re 1.
-
-      **"Successive discounts, find the single equivalent."** Multiply the multipliers and subtract from 1. Three discounts mean three multipliers.
-
-      **"SI doubling or tripling."** R = 100/T for doubling, 200/T for tripling. For SI between two dates, subtract amounts to get the yearly interest.
-
-      **"Compound interest for 2 or 3 years."** Multiply step by step; for CI minus SI over two years, use P(R/100)^2.
-
-      **"Find the principal from the amount."** Divide the amount by (1 + RT/100) for SI, or by (1 + R/100)^n for CI. Never subtract a percentage of the amount.
-
-      When two options are close, ask which slip would have produced each: an option equal to the answer from the wrong base, one from adding discounts, one from using SI instead of CI. The right answer is the one that survives your own cross-check.
-  - heading: If you remember only five things
-    body_md: |
-      First, a percentage is only meaningful with its base: profit and loss are on cost price, discount is on marked price, simple interest is on the original principal, and compound interest is on the growing balance. Second, turn every percentage change into a multiplier (1.2, 0.9) and chain them; undo them by dividing. Third, successive discounts never add, and equal gain and loss percentages on equal selling prices always give a loss of x^2/100 percent. Fourth, simple interest is a straight line, SI = PRT/100, and doubling in T years means R = 100/T; compound interest multiplies by (1 + R/100) each period, with R/2 and 2n for half-yearly. Fifth, for two years CI - SI = P(R/100)^2, and you can always find any of these quantities by assuming a convenient cost of 100 or a convenient principal like 10,000 and letting percentages carry the rest.
+    **Equal profit and loss at two prices.** If the profit at SP1 equals the loss at SP2, CP = (SP1 + SP2)/2.
 formulas:
-  - name: Profit and loss percent
-    formula: Profit % = (SP - CP)/CP x 100;  Loss % = (CP - SP)/CP x 100
-    note: The base is always the cost price unless the question says otherwise.
-  - name: Selling price from percent
-    formula: "SP = CP (100 + P)/100  (loss: 100 - L)"
-    note: Divide by the same factor to go from SP back to CP.
-  - name: Discount
-    formula: SP = MP (100 - d)/100
-    note: The discount base is the marked price.
-  - name: Equal SP, gain and loss x%
-    formula: Net loss % = x^2/100
-    note: Always a loss, never break-even.
-  - name: Successive changes
-    formula: a + b + ab/100  (discounts negative)
-    note: For three or more changes multiply the multipliers.
-  - name: Cost of m = SP of n
-    formula: Profit % = (m - n)/n x 100
-    note: A negative value means a loss.
-  - name: Simple interest
-    formula: SI = P R T / 100;  A = P (1 + RT/100)
-    note: Doubling in T years needs R = 100/T.
-  - name: Compound amount
-    formula: A = P (1 + R/100)^n;  CI = A - P
-    note: Half-yearly means R/2 and 2n.
-  - name: CI minus SI
-    formula: 2 years P (R/100)^2;  3 years P (R/100)^2 (3 + R/100)
-    note: The interest earned on earlier interest.
+- name: Profit and loss percent
+  formula: Profit % = (SP - CP)/CP × 100; Loss % = (CP - SP)/CP × 100
+  note: Base is cost price, with overheads added.
+- name: SP from CP
+  formula: SP = CP × (100 + gain %)/100 or CP × (100 - loss %)/100
+  note: 'Multiplier form: 1.2 for +20%, 0.8 for -20%.'
+- name: CP from SP
+  formula: CP = SP × 100/(100 + gain %) or SP × 100/(100 - loss %)
+  note: Divide by the multiplier.
+- name: CP of m = SP of n
+  formula: gain or loss % = (m - n)/n × 100
+  note: Negative value means loss.
+- name: Gain = SP of k articles on selling n
+  formula: gain % = k/(n - k) × 100
+  note: If gain = CP of k articles, gain % = k/n × 100.
+- name: Discount
+  formula: SP = MP × (100 - d)/100
+  note: Discount is on marked price.
+- name: Markup m% and discount d%
+  formula: profit % = m - d - md/100
+  note: Negative value means loss.
+- name: Two successive discounts a% and b%
+  formula: single discount = a + b - ab/100
+  note: Order does not matter.
+- name: Same SP, gain x% and loss x%
+  formula: loss % = (x/10)²
+  note: Always a loss.
+- name: False weight
+  formula: gain % = error/(true weight - error) × 100
+  note: Dealer sells at cost price.
+- name: Equal profit and loss at two prices
+  formula: CP = (SP1 + SP2)/2
+  note: Profit at SP1 equals loss at SP2.
 shortcuts:
-  - Set the cost to 100 (or the principal to a round number) and read every percentage straight off.
-  - Use multipliers - 1.2 x 0.9 = 1.08 for a 20% markup followed by a 10% discount, a profit of 8%.
-  - For "cost of m items = SP of n items" use (m - n)/n x 100 and sanity check by assuming Re 1 per item.
-  - To undo a percentage, divide by the multiplier; never subtract a percentage of the final figure.
-  - For CI over two or three years multiply step by step (1.1, 1.21, 1.331) rather than expanding a power.
-  - For SI between two dates, the difference of the amounts gives the interest for the gap, so the yearly interest follows at once.
+- Take CP = 100 for any question that asks only for a percent.
+- 'Use fractions for the percent: 20% gain means SP = 6/5 CP, so CP = 5/6 SP; 25% gain means CP = 4/5 SP; 20% loss means CP = 5/4 SP.'
+- 'CP of m = SP of n: the percent is (m - n)/n; write it down before reading the options.'
+- 'Markup and discount, or two discounts: use a + b + ab/100 with signs (+30, -10 gives +17).'
+- 'Same SP with equal gain and loss percent: answer is a loss of x²/100 percent without any calculation.'
+- False weight of 900 g, 800 g, 750 g for a kilogram gives 11 1/9%, 25%, 33 1/3%.
 worked_examples:
-  - problem: A shopkeeper buys an article for Rs 1250, marks it Rs 1600 and allows a discount of 15%. Find his profit percent.
-    solution_md: |
-      The discount is taken on the marked price. SP = 1600 x 0.85 = Rs 1360.
-
-      Profit = 1360 - 1250 = Rs 110, and the base is the cost price 1250.
-
-      Profit % = 110/1250 x 100 = **8.8%**.
-
-      A trap here is to divide by 1360 (giving 8.09%) or to subtract 15% from the markup percentage.
-  - problem: The cost price of 20 articles equals the selling price of 16 articles. Find the profit percent.
-    solution_md: |
-      Let each article cost Re 1. Then 20 articles cost Rs 20, which is the selling price of 16 articles, so 16 articles are sold for Rs 20.
-
-      The cost of those 16 articles is Rs 16 and they are sold for Rs 20, a profit of Rs 4.
-
-      Profit % = 4/16 x 100 = **25%**, which is (20 - 16)/16 x 100.
-  - problem: Two articles are sold at Rs 2400 each. One is sold at a gain of 25% and the other at a loss of 25%. Find the overall gain or loss percent.
-    solution_md: |
-      Cost of the first = 2400/1.25 = Rs 1920. Cost of the second = 2400/0.75 = Rs 3200.
-
-      Total cost = 5120; total selling price = 4800.
-
-      Loss = 320, and loss % = 320/5120 x 100 = **6.25%**, which matches the formula x^2/100 = 625/100.
-  - problem: A sum of money becomes Rs 1100 after 2 years and Rs 1250 after 5 years at simple interest. Find the sum and the rate.
-    solution_md: |
-      The extra 3 years added 1250 - 1100 = Rs 150, so each year adds Rs 50.
-
-      Interest for 2 years = 100, so the principal = 1100 - 100 = **Rs 1000**.
-
-      Rate = 50/1000 x 100 = **5% per annum**.
-  - problem: Find the compound interest on Rs 15,000 for 2 years at 8% per annum, and the difference between CI and SI.
-    solution_md: |
-      A = 15000 x 1.08 x 1.08 = 15000 x 1.1664 = Rs 17,496. CI = 17,496 - 15,000 = **Rs 2,496**.
-
-      SI = 15000 x 8 x 2/100 = Rs 2,400.
-
-      Difference = 2,496 - 2,400 = **Rs 96**; check with the formula 15000 x (0.08)^2 = 15000 x 0.0064 = 96.
-  - problem: A trader marks his goods 40% above cost and allows a discount so that his profit is 12%. What is the discount percent?
-    solution_md: |
-      Take cost = 100. Marked price = 140. Selling price for 12% profit = 112.
-
-      Discount = 140 - 112 = 28, on a marked price of 140.
-
-      Discount % = 28/140 x 100 = **20%**.
+- problem: A chair is bought for Rs 640 and sold for Rs 608. Find the loss percent.
+  solution_md: |
+    Loss = 640 - 608 = 32. Loss % = 32/640 × 100 = **5%**.
+    The base is the cost price 640, not 608.
+- problem: The cost price of 18 books is equal to the selling price of 15 books. Find the gain percent.
+  solution_md: |
+    Let the CP of each book be Re 1. 15 books cost Rs 15 and sell for Rs 18.
+    Gain % = 3/15 × 100 = **20%**.
+- problem: A trader sells 50 metres of cloth and gains the selling price of 10 metres. Find his gain percent.
+  solution_md: |
+    SP of 50 - CP of 50 = SP of 10, so CP of 50 = SP of 40.
+    Gain % = 10/40 × 100 = **25%**, not 10/50 = 20%.
+- problem: A shopkeeper marks his goods 25% above cost and allows a discount of 12%. Find his profit percent.
+  solution_md: |
+    Let CP = 100. MP = 125. SP = 125 × 0.88 = 110.
+    Profit = **10%**. By formula: 25 - 12 - 3 = 10.
+- problem: Two cycles are sold for Rs 1200 each, one at a gain of 25% and the other at a loss of 25%. Find the overall result.
+  solution_md: |
+    Loss % = (25/10)² = 6.25%.
+    In rupees: CPs are 1200/1.25 = 960 and 1200/0.75 = 1600, total 2560. Total SP = 2400. **Loss of Rs 160.**
+- problem: A dealer claims to sell at cost price but uses a weight of 950 g for 1 kg. Find his gain percent.
+  solution_md: |
+    Gain = 50 g on 950 g given. Gain % = 50/950 × 100 = **5 5/19%**.
 traps:
-  - Computing profit on the selling price instead of the cost price, which gives a smaller percentage and a tempting wrong option.
-  - Applying a discount to the cost price instead of the marked price, when the discount is defined on the tag price.
-  - Adding successive discounts (20% and 10% become 28%, not 30%) because each discount is taken on a smaller price.
-  - Believing that equal gain and equal loss percentages cancel, when they always leave a net loss of x^2/100 percent.
-  - Calling the amount the "interest", or forgetting to subtract the principal when asked for compound interest.
-  - Using the annual rate and the number of years for half-yearly compounding, instead of halving the rate and doubling the periods.
-  - Finding the cost price by subtracting a percentage of the selling price, instead of dividing the selling price by the multiplier.
-  - Treating the time as years when it is given in months or days, which scales the interest by the wrong factor.
+- Dividing the profit by the selling price instead of the cost price (50 on 250 is 20%, not 16 2/3%).
+- 'Finding CP by taking the percent of SP: sold for 480 at 20% loss means CP = 480/0.8 = 600, not 480 + 96.'
+- 'Adding successive discounts: 20% and 10% make 28%, not 30%.'
+- 'Subtracting discount from markup: 30% up and 10% off is 17% profit, not 20%.'
+- Saying 'no gain, no loss' when two articles are sold at the same price at equal gain and loss percent. It is always a loss.
+- In 'CP of m = SP of n', dividing by m instead of n.
+- In 'gain equals SP of 6 m on selling 36 m', answering 16 2/3% (6/36). The answer is 6/30 = 20%.
+- In the false-weight question, dividing the error by 1000 g instead of by the weight actually given.
+- Forgetting to add repair or transport cost to the cost price.
+- Mixing rupees and paise.
 high_yield:
-  - Marked price, discount and the resulting profit percent.
-  - Same selling price with equal gain and loss percent.
-  - Successive discounts as a single equivalent discount.
-  - Cost of m articles equals selling price of n articles.
-  - Simple interest doubling or tripling, and interest between two dates.
-  - CI versus SI difference for two years.
-quiz_ids: [A-q_profit-001, A-q_profit-002, A-q_profit-004, A-q_profit-005, A-q_profit-008, A-q_profit-009, A-q_profit-010, A-q_profit-011, A-q_profit-012]
+- Profit or loss percent from CP and SP, including gain in paise on a rupee cost.
+- CP from SP and gain or loss percent.
+- CP of m articles = SP of n articles; gain equal to SP of k articles.
+- 'Marked above cost and discount allowed: profit percent.'
+- 'Two successive discounts: price paid and single equivalent discount.'
+- 'Two articles sold at the same price at x% gain and x% loss: loss of (x/10)² %.'
+- Dishonest dealer using a false weight.
+quiz_ids:
+- A-q_profit-001
+- A-q_profit-002
+- A-q_profit-004
+- A-q_profit-005
+- A-q_profit-008
+- A-q_profit-013
+- A-q_profit-014
+- A-q_profit-017
+- A-q_profit-019
+- A-q_profit-021
+- A-q_profit-022
+- A-q_profit-025
+- A-q_profit-027

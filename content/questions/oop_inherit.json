@@ -1,0 +1,702 @@
+[
+  {
+    "id": "B-oop_inherit-001",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "easy",
+    "question": "`class Car : public Vehicle, public Machine { };` is an example of ______ inheritance.",
+    "options": [
+      "Multilevel",
+      "Hierarchical",
+      "Single",
+      "Multiple"
+    ],
+    "answer": 3,
+    "explanation": "One derived class (Car) has two direct base classes, which is multiple inheritance. Multilevel would be a chain such as Vehicle -> Car -> SportsCar.",
+    "high_yield": true,
+    "tags": [
+      "inheritance-types",
+      "multiple"
+    ],
+    "source_pattern": "name the inheritance type from a declaration"
+  },
+  {
+    "id": "B-oop_inherit-002",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "easy",
+    "question": "Given the declarations below, which type of inheritance is shown?\n\n```cpp\nclass Person { };\nclass Student : public Person { };\nclass Scholar : public Student { };\n```",
+    "options": [
+      "Multiple inheritance",
+      "Multilevel inheritance",
+      "Hierarchical inheritance",
+      "Hybrid inheritance"
+    ],
+    "answer": 1,
+    "explanation": "Scholar derives from Student, which itself derives from Person: a chain of levels, so it is multilevel. Multiple inheritance needs one class with two or more direct bases.",
+    "high_yield": true,
+    "tags": [
+      "inheritance-types",
+      "multilevel"
+    ],
+    "source_pattern": "name the inheritance type from a declaration"
+  },
+  {
+    "id": "B-oop_inherit-003",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "easy",
+    "question": "Classes Circle, Square and Triangle are each derived directly from the single base class Shape. This arrangement is called:",
+    "options": [
+      "Multiple inheritance",
+      "Multilevel inheritance",
+      "Single inheritance",
+      "Hierarchical inheritance"
+    ],
+    "answer": 3,
+    "explanation": "Several derived classes sharing one base class form hierarchical inheritance. Multiple inheritance is the opposite picture: one derived class with several bases.",
+    "high_yield": false,
+    "tags": [
+      "inheritance-types",
+      "hierarchical"
+    ],
+    "source_pattern": "name the inheritance type"
+  },
+  {
+    "id": "B-oop_inherit-004",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "medium",
+    "question": "A design that combines two or more forms of inheritance, for example multilevel together with multiple, is called:",
+    "options": [
+      "Hybrid inheritance",
+      "Hierarchical inheritance",
+      "Nested inheritance",
+      "Polymorphic inheritance"
+    ],
+    "answer": 0,
+    "explanation": "A mixture of inheritance forms is hybrid inheritance. 'Nested' and 'polymorphic' inheritance are not C++ inheritance types.",
+    "high_yield": false,
+    "tags": [
+      "inheritance-types",
+      "hybrid"
+    ],
+    "source_pattern": "name the inheritance type"
+  },
+  {
+    "id": "B-oop_inherit-005",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "medium",
+    "question": "Which of the following is NOT a type of inheritance in C++?",
+    "options": [
+      "Multiple inheritance",
+      "Multilevel inheritance",
+      "Distributed inheritance",
+      "Hierarchical inheritance"
+    ],
+    "answer": 2,
+    "explanation": "The forms are single, multiple, multilevel, hierarchical and hybrid. There is no 'distributed' inheritance.",
+    "high_yield": false,
+    "tags": [
+      "inheritance-types"
+    ],
+    "source_pattern": "which is NOT a type of inheritance"
+  },
+  {
+    "id": "B-oop_inherit-006",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "easy",
+    "question": "In the declaration `class Manager : public Employee { };`, the class Employee is called the:",
+    "options": [
+      "Base class",
+      "Derived class",
+      "Friend class",
+      "Nested class"
+    ],
+    "answer": 0,
+    "explanation": "The class being inherited from is the base (parent) class; Manager, which inherits, is the derived (child) class.",
+    "high_yield": false,
+    "tags": [
+      "inheritance",
+      "terminology"
+    ],
+    "source_pattern": "base class / derived class terms"
+  },
+  {
+    "id": "B-oop_inherit-007",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "medium",
+    "question": "With `class D : protected B { };`, the public members of B become ______ members of D.",
+    "options": [
+      "public",
+      "protected",
+      "private",
+      "inaccessible"
+    ],
+    "answer": 1,
+    "explanation": "Protected inheritance turns the public and protected members of the base into protected members of the derived class. They would stay public only under public inheritance.",
+    "high_yield": true,
+    "tags": [
+      "access-modes",
+      "protected-inheritance"
+    ],
+    "source_pattern": "protected-mode inheritance"
+  },
+  {
+    "id": "B-oop_inherit-008",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "medium",
+    "question": "When a class is derived in private mode, the public and protected members of the base class become ______ in the derived class.",
+    "options": [
+      "protected",
+      "private",
+      "public",
+      "static"
+    ],
+    "answer": 1,
+    "explanation": "Private inheritance makes every accessible base member private in the derived class. Protected would be the result of protected-mode derivation.",
+    "high_yield": false,
+    "tags": [
+      "access-modes",
+      "private-inheritance"
+    ],
+    "source_pattern": "access mode of inherited members"
+  },
+  {
+    "id": "B-oop_inherit-009",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "easy",
+    "question": "If no access mode is written, as in `class D : B { };`, the class D inherits from B in which mode?",
+    "options": [
+      "private",
+      "public",
+      "protected",
+      "virtual"
+    ],
+    "answer": 0,
+    "explanation": "For a class declared with the keyword class, the default mode of inheritance is private, just as the default member access is private.",
+    "high_yield": false,
+    "tags": [
+      "access-modes",
+      "default"
+    ],
+    "source_pattern": "default inheritance mode"
+  },
+  {
+    "id": "B-oop_inherit-010",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "medium",
+    "question": "Whatever the mode of inheritance, which members of a base class can a derived class's member functions never access directly?",
+    "options": [
+      "Protected members",
+      "Public members",
+      "Public static members",
+      "Private members"
+    ],
+    "answer": 3,
+    "explanation": "Private members are accessible only inside the base class itself (and its friends). Protected members exist exactly so that derived classes can reach them.",
+    "high_yield": true,
+    "tags": [
+      "access-modes",
+      "private"
+    ],
+    "source_pattern": "protected vs private reach in a derived class"
+  },
+  {
+    "id": "B-oop_inherit-011",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "easy",
+    "question": "A base class has a data member that its derived classes must use directly, but code outside the class hierarchy must not touch. The member should be declared:",
+    "options": [
+      "private",
+      "public",
+      "friend",
+      "protected"
+    ],
+    "answer": 3,
+    "explanation": "Protected members are visible in the class and in its derived classes but not to outside code. Private would hide the member from the derived classes too.",
+    "high_yield": false,
+    "tags": [
+      "access-specifiers",
+      "protected"
+    ],
+    "source_pattern": "protected reach"
+  },
+  {
+    "id": "B-oop_inherit-012",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "hard",
+    "question": "Consider the code below (the header <iostream> and `using namespace std;` are present). Which statement is true?\n\n```cpp\nclass Account {\n    int bal;\npublic:\n    Account() { bal = 0; }\n    void show() { cout << bal; }\n};\nclass Savings : protected Account { };\n\nint main() {\n    Account a;\n    Savings s;\n    a.show();   // call 1\n    s.show();   // call 2\n    return 0;\n}\n```",
+    "options": [
+      "Only call 2 compiles",
+      "Only call 1 compiles",
+      "Both calls compile",
+      "Neither call compiles"
+    ],
+    "answer": 1,
+    "explanation": "show() is public in Account, so call 1 is fine. Protected inheritance makes show() a protected member of Savings, so it cannot be called on s from main().",
+    "high_yield": true,
+    "tags": [
+      "access-modes",
+      "protected-inheritance",
+      "code-reasoning"
+    ],
+    "source_pattern": "protected-inheritance code reasoning"
+  },
+  {
+    "id": "B-oop_inherit-013",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "easy",
+    "question": "Class Puppy is derived from class Dog, and Dog has no base class. How many constructors are called when one Puppy object is created?",
+    "options": [
+      "2",
+      "1",
+      "3",
+      "0"
+    ],
+    "answer": 0,
+    "explanation": "The Dog (base) constructor runs first and then the Puppy (derived) constructor, so two constructors are called.",
+    "high_yield": true,
+    "tags": [
+      "constructor",
+      "inheritance",
+      "count"
+    ],
+    "source_pattern": "how many constructors run for a derived object"
+  },
+  {
+    "id": "B-oop_inherit-016",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "easy",
+    "question": "When a derived class object goes out of scope, the destructors are called in which order?",
+    "options": [
+      "Base class destructor first, then derived class destructor",
+      "Only the base class destructor is called",
+      "Only the derived class destructor is called",
+      "Derived class destructor first, then base class destructor"
+    ],
+    "answer": 3,
+    "explanation": "Destruction is the reverse of construction: the derived destructor runs first and the base destructor last.",
+    "high_yield": true,
+    "tags": [
+      "destructor",
+      "order"
+    ],
+    "source_pattern": "destructor order in inheritance"
+  },
+  {
+    "id": "B-oop_inherit-019",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "hard",
+    "question": "Which of the following is NOT inherited by a derived class from its base class?",
+    "options": [
+      "Public member functions of the base class",
+      "Protected data members of the base class",
+      "Constructors and destructor of the base class",
+      "Public static members of the base class"
+    ],
+    "answer": 2,
+    "explanation": "Constructors and the destructor belong to their own class and are not inherited; the derived class only calls them. Ordinary public and protected members are inherited.",
+    "high_yield": false,
+    "tags": [
+      "inheritance",
+      "constructor"
+    ],
+    "source_pattern": "what is not inherited"
+  },
+  {
+    "id": "B-oop_inherit-021",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "easy",
+    "question": "Function overloading is an example of:",
+    "options": [
+      "Run-time polymorphism",
+      "Encapsulation",
+      "Compile-time polymorphism",
+      "Inheritance"
+    ],
+    "answer": 2,
+    "explanation": "The compiler picks the overloaded version from the argument list, so the call is bound at compile time. Run-time polymorphism needs virtual functions.",
+    "high_yield": true,
+    "tags": [
+      "overloading",
+      "compile-time"
+    ],
+    "source_pattern": "overloading = compile-time polymorphism"
+  },
+  {
+    "id": "B-oop_inherit-022",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "medium",
+    "question": "A derived class redefines a virtual function of its base class with the same name and the same parameter list. This is called:",
+    "options": [
+      "Function overriding",
+      "Function overloading",
+      "Operator overloading",
+      "Data hiding"
+    ],
+    "answer": 0,
+    "explanation": "Same signature in a derived class is overriding. Overloading needs a different parameter list and does not need inheritance.",
+    "high_yield": true,
+    "tags": [
+      "overriding",
+      "definition"
+    ],
+    "source_pattern": "overloading vs overriding"
+  },
+  {
+    "id": "B-oop_inherit-023",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "hard",
+    "question": "Which statement about function overloading and function overriding is WRONG?",
+    "options": [
+      "Overloading is resolved at compile time",
+      "Overriding requires a base class and a derived class",
+      "An overriding function has the same signature as the base class function",
+      "Overloaded functions must have different return types"
+    ],
+    "answer": 3,
+    "explanation": "Overloaded functions must differ in their parameter lists; the return type may be the same or different and plays no part in choosing the function. The other three statements are correct.",
+    "high_yield": false,
+    "tags": [
+      "overloading",
+      "overriding",
+      "wrong-statement"
+    ],
+    "source_pattern": "which statement is wrong: overloading vs overriding"
+  },
+  {
+    "id": "B-oop_inherit-024",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "easy",
+    "question": "Early binding is also known as:",
+    "options": [
+      "Dynamic binding",
+      "Static binding",
+      "Late binding",
+      "Run-time binding"
+    ],
+    "answer": 1,
+    "explanation": "Early binding is done by the compiler, so it is static (compile-time) binding. Dynamic, late and run-time binding are three names for the opposite idea.",
+    "high_yield": false,
+    "tags": [
+      "binding",
+      "early-binding"
+    ],
+    "source_pattern": "early vs late binding"
+  },
+  {
+    "id": "B-oop_inherit-025",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "medium",
+    "question": "Which of the following is resolved at run time (late binding)?",
+    "options": [
+      "A call to an overloaded function",
+      "A call to an overloaded operator",
+      "A virtual function called through a base class pointer",
+      "A call to a function template"
+    ],
+    "answer": 2,
+    "explanation": "Only a virtual call through a base pointer or reference waits until run time to pick the function. Overloaded functions, overloaded operators and templates are all settled by the compiler.",
+    "high_yield": false,
+    "tags": [
+      "binding",
+      "late-binding",
+      "virtual"
+    ],
+    "source_pattern": "early vs late binding"
+  },
+  {
+    "id": "B-oop_inherit-026",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "easy",
+    "question": "Virtual functions in C++ are used to achieve:",
+    "options": [
+      "Run-time polymorphism",
+      "Compile-time polymorphism",
+      "Data hiding",
+      "Function overloading"
+    ],
+    "answer": 0,
+    "explanation": "A virtual function lets the call be bound at run time according to the actual object, which is run-time polymorphism (dynamic binding).",
+    "high_yield": true,
+    "tags": [
+      "virtual",
+      "run-time-polymorphism"
+    ],
+    "source_pattern": "virtual functions give run-time binding"
+  },
+  {
+    "id": "B-oop_inherit-027",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "easy",
+    "question": "Which of the following best describes a virtual function?",
+    "options": [
+      "A base class member function declared with the keyword virtual so that derived classes can override it",
+      "A member function that cannot be redefined in any derived class",
+      "A function that is defined outside every class and has no body",
+      "A static member function that is shared by all objects of the class"
+    ],
+    "answer": 0,
+    "explanation": "A virtual function is declared with virtual in the base class and is meant to be overridden; the version called depends on the actual object. A virtual function can never be static.",
+    "high_yield": true,
+    "tags": [
+      "virtual",
+      "definition"
+    ],
+    "source_pattern": "virtual function definition"
+  },
+  {
+    "id": "B-oop_inherit-028",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "medium",
+    "question": "Which of the following is NOT true about the vtable (virtual table)?",
+    "options": [
+      "Every object of the class contains its own copy of the vtable",
+      "The vtable is maintained once per class",
+      "The vtable holds the addresses of the virtual functions of the class",
+      "The vtable is used to achieve run-time polymorphism"
+    ],
+    "answer": 0,
+    "explanation": "There is one vtable per class, shared by all its objects. Each object holds only a hidden pointer (vptr) to that table, not the table itself.",
+    "high_yield": true,
+    "tags": [
+      "vtable",
+      "vptr",
+      "not-true"
+    ],
+    "source_pattern": "vtable: which is not true"
+  },
+  {
+    "id": "B-oop_inherit-029",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "medium",
+    "question": "Each object of a class that has virtual functions contains a hidden:",
+    "options": [
+      "Copy of every virtual function",
+      "Pointer to the base class constructor",
+      "Copy of the vtable of its class",
+      "Pointer to the vtable of its class (vptr)"
+    ],
+    "answer": 3,
+    "explanation": "The compiler adds a vptr to every object; it points to the class's single vtable. The table and the functions themselves are not copied into each object.",
+    "high_yield": false,
+    "tags": [
+      "vtable",
+      "vptr"
+    ],
+    "source_pattern": "vptr per object, vtable per class"
+  },
+  {
+    "id": "B-oop_inherit-030",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "medium",
+    "question": "A base class pointer holds the address of a derived class object. A function with the same signature is defined in both classes and is NOT declared virtual. Calling it through the pointer executes:",
+    "options": [
+      "The derived class version",
+      "The base class version",
+      "Both versions, base first",
+      "Nothing; it is a compile-time error"
+    ],
+    "answer": 1,
+    "explanation": "Without virtual the call is bound at compile time from the type of the pointer, so the base version runs. The derived version would run only if the function were virtual.",
+    "high_yield": false,
+    "tags": [
+      "binding",
+      "early-binding",
+      "virtual"
+    ],
+    "source_pattern": "non-virtual call through a base pointer"
+  },
+  {
+    "id": "B-oop_inherit-031",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "medium",
+    "question": "What is the output of this program?\n\n```cpp\n#include <iostream>\nusing namespace std;\nclass Shape {\npublic:\n    void name() { cout << \"Shape\"; }\n};\nclass Polygon : public Shape {\npublic:\n    void name() { cout << \"Polygon\"; }\n};\nclass Square : public Polygon { };\n\nint main() {\n    Square s;\n    s.name();\n    return 0;\n}\n```",
+    "options": [
+      "Shape",
+      "ShapePolygon",
+      "Polygon",
+      "Compile-time error"
+    ],
+    "answer": 2,
+    "explanation": "Square has no name() of its own, so the search goes up to the nearest base, Polygon, whose name() hides the one in Shape.",
+    "high_yield": true,
+    "tags": [
+      "multilevel",
+      "call-resolution",
+      "output"
+    ],
+    "source_pattern": "multilevel inheritance call resolution output"
+  },
+  {
+    "id": "B-oop_inherit-032",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "hard",
+    "question": "Which statement about virtual functions is NOT correct?",
+    "options": [
+      "A destructor can be declared virtual",
+      "A constructor can be declared virtual",
+      "A virtual function must be a member function of a class",
+      "A virtual function cannot be a static member function"
+    ],
+    "answer": 1,
+    "explanation": "Constructors can never be virtual, because the object (and its vptr) does not exist yet when the constructor is chosen. Destructors can be virtual, and virtual functions must be non-static members.",
+    "high_yield": true,
+    "tags": [
+      "virtual",
+      "constructor",
+      "not-true"
+    ],
+    "source_pattern": "constructor cannot be virtual"
+  },
+  {
+    "id": "B-oop_inherit-033",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "easy",
+    "question": "How many objects of an abstract class can exist at any point of time?",
+    "options": [
+      "1",
+      "0",
+      "2",
+      "Any number"
+    ],
+    "answer": 1,
+    "explanation": "An abstract class cannot be instantiated, so the count is always zero. Only pointers and references to it can be declared.",
+    "high_yield": true,
+    "tags": [
+      "abstract-class",
+      "instances"
+    ],
+    "source_pattern": "abstract class cannot be instantiated"
+  },
+  {
+    "id": "B-oop_inherit-034",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "medium",
+    "question": "In C++, a class is called an abstract class when it has:",
+    "options": [
+      "At least one virtual function",
+      "At least one pure virtual function",
+      "No data members",
+      "Only private constructors"
+    ],
+    "answer": 1,
+    "explanation": "One pure virtual function is enough to make the class abstract. An ordinary virtual function with a body does not make a class abstract.",
+    "high_yield": false,
+    "tags": [
+      "abstract-class",
+      "pure-virtual"
+    ],
+    "source_pattern": "abstract class definition"
+  },
+  {
+    "id": "B-oop_inherit-035",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "medium",
+    "question": "Which of the following declares a pure virtual function?",
+    "options": [
+      "`virtual void draw() { }`",
+      "`void virtual draw() = null;`",
+      "`virtual void draw() = 0;`",
+      "`pure virtual void draw();`"
+    ],
+    "answer": 2,
+    "explanation": "A pure virtual function is written with the pure specifier `= 0` and no body in the class. `virtual void draw() { }` is an ordinary virtual function with an empty body.",
+    "high_yield": false,
+    "tags": [
+      "pure-virtual",
+      "syntax"
+    ],
+    "source_pattern": "pure virtual function syntax"
+  },
+  {
+    "id": "B-oop_inherit-036",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "medium",
+    "question": "Which of the following is an important use of an abstract class?",
+    "options": [
+      "To create objects faster than a normal class",
+      "To give a common interface that its derived classes must implement",
+      "To stop other classes from inheriting from it",
+      "To make all its members private automatically"
+    ],
+    "answer": 1,
+    "explanation": "An abstract class exists to be a base class: it fixes an interface (the pure virtual functions) and leaves the implementation to the derived classes.",
+    "high_yield": true,
+    "tags": [
+      "abstract-class",
+      "use"
+    ],
+    "source_pattern": "use of abstract classes"
+  },
+  {
+    "id": "B-oop_inherit-037",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "hard",
+    "question": "Class Shape has a pure virtual function area(). Class Ring is derived from Shape and does not define area(). Which statement is true?",
+    "options": [
+      "Ring objects can be created, and area() does nothing for them",
+      "The definition of class Ring itself gives a compile-time error",
+      "Ring objects use the area() of Shape at run time",
+      "Ring is also an abstract class, so no Ring object can be created"
+    ],
+    "answer": 3,
+    "explanation": "A derived class that does not override every inherited pure virtual function stays abstract. Declaring Ring is legal; only creating a Ring object is an error.",
+    "high_yield": false,
+    "tags": [
+      "abstract-class",
+      "pure-virtual"
+    ],
+    "source_pattern": "derived class that does not override a pure virtual"
+  },
+  {
+    "id": "B-oop_inherit-038",
+    "section": "B",
+    "topic": "oop_inherit",
+    "difficulty": "hard",
+    "question": "Shape is an abstract class. Which of the following statements is valid?",
+    "options": [
+      "`Shape s;`",
+      "`Shape arr[3];`",
+      "`Shape *p;`",
+      "`Shape *q = new Shape;`"
+    ],
+    "answer": 2,
+    "explanation": "Pointers (and references) to an abstract class are allowed and are how run-time polymorphism is used. The other three statements try to create Shape objects, which is not allowed.",
+    "high_yield": false,
+    "tags": [
+      "abstract-class",
+      "valid-statement"
+    ],
+    "source_pattern": "pick the valid statement: abstract class"
+  }
+]

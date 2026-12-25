@@ -1,216 +1,117 @@
 id: oop_cpp
-title: C++ Specifics
+title: "C++ Classes, Constructors, Destructors, Static & Friend"
 section: B
-group: Object-Oriented Programming
-summary: How C++ objects live and die, how virtual dispatch works through the vptr and vtable, when copies are made, and how references, overloads, templates, operators and the STL containers behave. Written as a teaching chapter for the output-prediction questions that dominate this topic.
-est_minutes: 64
+group: "OOP using C++"
+summary: The C++ class facts that C-CAT repeats - properties and call order of constructors and destructors, default access, static members, friend functions, the this pointer, inline functions, new/delete and the dot/arrow syntax for calling members. Mostly one-line recall, with an occasional "pick the valid statement" item.
+est_minutes: 43
 concepts:
-  - heading: Why this chapter matters and how C-CAT tests it
+  - heading: How this topic is asked
     body_md: |
-      The C++ questions in Section B are almost all of one kind: you are shown twenty lines of code, there is no compiler, and you must say what is printed. The code is small and deterministic, so the questions are fair, but they are built around a short list of rules that most candidates half remember. The rules concern the order of construction and destruction, which function a call reaches when virtual and non-virtual functions are mixed, how many times a copy is made, how references and pointers differ, and a few library behaviours of `vector`, `map`, `set` and `string`.
-
-      The method that works is mechanical. Never try to see the answer; instead write a timeline. For lifetime questions, write each constructor and destructor call as an event on a line. For virtual questions, write the declared type and the real type of the object and decide for each call which one applies. For copy questions, mark every place where an object is created from another one. With those three habits you can answer almost every item in under a minute and without guessing.
-
-      All outputs quoted in this chapter were produced by compiling and running the code (C++17, a 64-bit machine with 4-byte int, 8-byte pointers and little-endian order). The conceptual vocabulary, such as what polymorphism and encapsulation mean, is in the OOP Concepts chapter; this one concentrates on how C++ actually behaves.
-
-  - heading: Object lifetime - the order of construction and destruction
+      Constructors and destructors appear in **every** real paper (1-2 questions), usually as "which is NOT a property", "which is a valid prototype" or "how many constructors are called". Static members, access specifiers, member-call syntax and inline functions come up in about half the papers. Code is rare and short: at most one 10-15 line output question, typically on constructor/destructor order. Learn the lists below word for word.
+  - heading: Constructor - properties
     body_md: |
-      An object is built from the ground up. Before the body of a constructor runs, the compiler first builds every base class, in the order the bases are written in the class header, and then every member object, in the order the members are *declared* in the class, and only then executes the constructor's own body. Destruction is the exact reverse: the destructor's body runs first, then the members are destroyed from last declared to first declared, then the bases from last to first.
-
-      The part that trips people is the phrase "order of declaration". You can write a member initializer list in any order you like, but the order in which you write it has no effect. The following program makes the point.
+      - Same name as the class. **No return type, not even void.** Valid prototype in class `Stack`: `Stack();` (not `void Stack();`, not `int Stack(int);`).
+      - Called **automatically when an object is created**, once per object.
+      - **Can be overloaded** (several constructors with different parameter lists). **Cannot be virtual.**
+      - **Default constructor** = constructor that takes no arguments. If a class has no constructor at all, the compiler supplies a default constructor.
+      - A parameterised constructor takes arguments; a copy constructor creates a new object from an existing object of the same class.
+      - Normally declared in the public section so that objects can be created anywhere.
+  - heading: Destructor - properties and when it runs
+    body_md: |
+      - Name is `~ClassName`. No return type, **no arguments**, therefore **cannot be overloaded**: exactly one per class. (A destructor *can* be virtual; a constructor cannot.)
+      - Runs automatically when an object is destroyed:
+        - a local (automatic) object: when it **goes out of scope**;
+        - an object created with `new`: when **`delete`** is applied to its pointer (not when the pointer goes out of scope).
+      - Writing your own destructor is necessary when the class **acquires memory with `new`** (typically in its constructor); the destructor must `delete` it.
+  - heading: Constructors and destructors with inheritance
+    body_md: |
+      - Creating a derived object calls one constructor for **each class in the chain**: X derived from Y -> 2 constructors; C from B from A -> 3.
+      - Order of construction: **base first, then derived**. Order of destruction: the reverse, **derived first, then base**.
+      - A derived constructor passes arguments to the base constructor in the initialiser list: `Circle(int r, int c) : Shape(c) { }`.
 
       ```cpp
-      struct Engine  { Engine(){cout<<"Engine+ ";}   ~Engine(){cout<<"Engine- ";} };
-      struct Wheel   { Wheel(){cout<<"Wheel+ ";}     ~Wheel(){cout<<"Wheel- ";} };
-      struct Vehicle {
-          Vehicle(){cout<<"Vehicle+ ";}  ~Vehicle(){cout<<"Vehicle- ";}
-      };
-      struct Car : Vehicle {
-          Wheel w; Engine e;                       // declared: w first, then e
-          Car() : e(), w() { cout << "Car+ "; }    // written: e first, then w
-          ~Car() { cout << "Car- "; }
-      };
-      int main(){ { Car c; cout << "| "; } }
-      // Vehicle+ Wheel+ Engine+ Car+ | Car- Engine- Wheel- Vehicle-
+      class A { public: A(){ cout << "A "; }  ~A(){ cout << "~A "; } };
+      class B : public A { public: B(){ cout << "B "; }  ~B(){ cout << "~B "; } };
+      int main() { B b; }          // prints: A B ~B ~A
       ```
-
-      Read the output as a story. The base `Vehicle` is built first. Then the members: `w` is declared before `e`, so Wheel is built before Engine even though the initializer list mentions `e` first. Then the body prints `Car+`. The bar marks the end of the block's work; after it the destruction runs in reverse: `Car-`, then Engine, then Wheel, then the base. Locals in a function are also destroyed in reverse order of declaration, and this still holds when the function is left by an exception: the system *unwinds the stack*, destroying the locals created so far. For `void f(){ G x; cout << "f "; throw 1; }` called inside a `try` with `catch(int)`, the output is `f ~G caught`, because x is destroyed while the exception is on its way to the handler and before the handler's body runs.
-
-      A related fact for global and static objects: they are constructed before `main` begins (globals) or on first use (function statics), and destroyed after `main` ends, in the reverse order of construction.
-
-  - heading: Virtual functions, the vptr and the vtable
+  - heading: Access specifiers
     body_md: |
-      Why does a call through a base pointer sometimes reach the derived function? Because a class that has at least one virtual function carries a hidden table. The compiler builds, once per class, an array of function pointers called the **vtable** (virtual table), with one slot for each virtual function. Every object of such a class carries one extra hidden pointer, the **vptr**, that points to its own class's vtable. A virtual call `p->speak()` is compiled as "follow the object's vptr to the table, fetch the slot for `speak`, call that". Since the vptr was set when the object was constructed as a Dog, the call reaches `Dog::speak` even though `p` is declared `Animal*`.
+      | Specifier | Who can access the member |
+      |---|---|
+      | `private` | member functions of the same class and its friends only |
+      | `protected` | the same class, its friends, and member functions of derived classes |
+      | `public` | any function in the program |
 
-      The cost is visible in the object size. On a 64-bit machine an empty `struct E{}` has size 1, a struct with one int has size 4, and a struct whose only content is a virtual function has size 8, the size of the hidden pointer. A non-virtual call has no such lookup: it is a direct call chosen by the compiler from the declared type.
-
-      ```cpp
-      struct A{ void f(){cout<<"A::f ";} virtual void g(){cout<<"A::g ";} };
-      struct B:A{ void f(){cout<<"B::f ";} void g(){cout<<"B::g ";} };
-      B b;  A* p = &b;  p->f();  p->g();        // A::f B::g
-      ```
-
-      The line `p->f()` uses the declared type and reaches `A::f`. The line `p->g()` uses the vtable and reaches `B::g`. When both calls are on the same pointer in the same question, expect exactly this split.
-
-      A function with `= 0` after its declaration is **pure virtual** and makes the class abstract: you may not create an object of it but you may use pointers to it. `Shape* p = new Square(3); p->area()` with `Square::area` returning side times side prints 9 for a 3-sided square. Two more rules complete the picture. When you `delete` a derived object through a base pointer, the base destructor must be virtual; otherwise only the base destructor runs, which is undefined behaviour. With a virtual base destructor the sequence is derived destructor, then base destructor. And **default arguments are bound statically**: they come from the declared type of the pointer even when the body comes from the derived class.
-
-      ```cpp
-      struct B { virtual void f(int x = 10){ cout << "B" << x << " "; } };
-      struct D : B { void f(int x = 20){ cout << "D" << x << " "; } };
-      D d; B* p = &d;  p->f();  d.f();  p->f(7);      // D10 D20 D7
-      ```
-
-      The first call picks the body of D (run-time) but the default value 10 of B (compile-time), giving `D10`. Calling on the object itself gives D's own default, `D20`. An explicit argument ends the confusion: `D7`.
-
-  - heading: The virtual call inside a constructor
+      - Members of a **class are private by default**; members of a **struct are public by default**. Apart from this default access (and the default inheritance mode: private for a class, public for a struct) the two are the same in C++.
+      - A derived class inherits private members but cannot access them directly.
+  - heading: Calling members - dot, arrow and scope resolution
     body_md: |
-      A very popular trap is a virtual function called from a constructor or destructor. The reasoning follows directly from the lifetime rule: while the base part is under construction, the derived part has not been built. The object, at that moment, is only a base object, and the vptr points to the base's vtable. A virtual call from the base constructor therefore reaches the base version of the function, not the derived override. The destructor works in the mirror image: by the time the base destructor runs, the derived part is already gone.
+      With `Box b; Box *p = &b;` and a public function `show()`:
 
-      ```cpp
-      struct Shape {
-          Shape(){ cout << "Shape ctor: "; who(); }
-          virtual void who(){ cout << "I am Shape\n"; }
-          virtual ~Shape(){ cout << "~Shape\n"; }
-      };
-      struct Circle : Shape {
-          Circle(){ cout << "Circle ctor: "; who(); }
-          void who(){ cout << "I am Circle\n"; }
-          ~Circle(){ cout << "~Circle\n"; }
-      };
-      int main(){ Shape* p = new Circle; p->who(); delete p; }
-      ```
+      | Form | Valid? |
+      |---|---|
+      | `b.show();` | yes - object uses the **dot** operator |
+      | `p->show();` | yes - pointer uses the **arrow** operator |
+      | `(*p).show();` | yes - same as the arrow form |
+      | `p.show();`, `b->show();`, `*p.show();`, `p::show();` | no |
 
-      The printed lines are, in order: `Shape ctor: I am Shape`, `Circle ctor: I am Circle`, `I am Circle`, `~Circle`, `~Shape`. The first line shows the rule: the call to `who()` inside the Shape constructor does not reach Circle. The second shows that once the Circle constructor body is running the object has become a Circle. The third shows the normal virtual call through the pointer. The last two show the virtual destructor at work: derived first, then base. Had the destructor not been virtual, `delete p` would have run only `~Shape`, and the Circle part would never be properly destroyed.
-
-      The practical summary is two sentences. Inside constructors and destructors, virtual calls behave as non-virtual calls resolved at the class currently being built or destroyed. Everywhere else, a virtual call looks at the real object.
-
-  - heading: Copying, assignment and slicing
-    body_md: |
-      The word "copy" hides two different operations that the exam loves to confuse. The **copy constructor** creates a *new* object from an existing one. It runs when you initialise with `T b = a;` or `T b(a);`, when you pass an object by value to a function, and when a function returns an object by value (unless the compiler elides the copy). The **copy assignment operator** overwrites an object that *already exists*: `c = a;`. The easiest way to remember is to ask whether a brand-new variable appears on the left. A declaration with `=` is construction, a bare `=` is assignment.
-
-      ```cpp
-      struct T {
-          int id;
-          T(int i):id(i){ cout << "make" << id << " "; }
-          T(const T& o):id(o.id+100){ cout << "copy" << id << " "; }
-          T& operator=(const T& o){ cout << "assign "; id=o.id; return *this; }
-          ~T(){ cout << "kill" << id << " "; }
-      };
-      void take(T t){ cout << "in "; }
-      int main(){ T a(1);  T b = a;  T c(2);  c = a;  take(a);  cout << "| "; }
-      // make1 copy101 make2 assign copy101 in kill101 | kill1 kill101 kill1
-      ```
-
-      Trace it. `T a(1)` prints `make1`. `T b = a` is a copy constructor, so the new object gets id 101. `T c(2)` prints `make2`. `c = a` is assignment on an existing object, printing `assign` and making c's id equal to 1. `take(a)` copies a into the parameter (`copy101`), runs the body (`in`), and the parameter is destroyed on exit (`kill101`). After the bar, the three locals die in reverse order of creation: c (now id 1), b (id 101), a (id 1). This is why you should write each event as a line when counting copies.
-
-      A counter example from exam style is a static counter that adds 1 in the default constructor and 10 in the copy constructor. For `T a; f(a); T b = a;` with `f` taking its argument by value, the count goes 1, then 11 for the by-value parameter, then 21 for `T b = a`. Those two calls to the copy constructor are the whole question.
-
-      **Slicing** happens when a derived object is copied into a base *object* (not a pointer or reference). Only the base part is copied, the vptr of the new object is the base's, and the virtual behaviour is lost. With `struct Animal{ virtual const char* name(){return "animal";} }; struct Cat:Animal{ const char* name(){return "cat";} };` and `Cat c; Animal sliced = c; Animal& ref = c;` the line `cout << sliced.name() << " " << ref.name();` prints `animal cat`. The reference is an alias of the real Cat, the sliced variable is a true Animal.
-
-      Finally, the default copy is member-wise, which for a raw owning pointer copies the address and not the data. That shallow copy is why classes that own memory define their own copy constructor, assignment operator and destructor together.
-
-  - heading: References, pointers and new/delete
-    body_md: |
-      A **reference** is a second name for an existing variable. It must be initialised when it is declared, it can never be null, and once bound it can never be made to refer to something else. Everything done through the reference is done to the original. The line `r = b;` therefore does not rebind `r`; it assigns the value of b into the variable r refers to. The following run shows how often this is tested.
-
-      ```cpp
-      int a = 1, b = 2;
-      int& r = a;
-      r = b;            // a becomes 2; r still refers to a
-      r += 10;          // a becomes 12
-      cout << a << " " << b;       // 12 2
-      ```
-
-      A **pointer**, in contrast, can be null, can be reseated to point elsewhere, and needs an explicit `*` to reach the target. The two `const` forms differ by where the `const` sits relative to the star. `const int* p` is a pointer to a constant int: you may move p but you may not write through it. `int* const p` is a constant pointer: you may write through it but may not make it point elsewhere. Read the declaration from the name outwards: "p is a const pointer to int" for the second one. With `int* const p2 = &a; *p2 = 50;` the variable a becomes 50, and with `const int* p1 = &a; p1 = &b;` the pointer moves and `*p1` reads 2.
-
-      Passing arguments shows the same difference. A function taking `int&` or `int*` can change the caller's variable; one taking `int` changes only its own copy. For `a = 3` and the three calls `inc(a)` by reference, `incp(&a)` by pointer and `incv(a)` by value, each adding 1, the final value of a is 5, because the by-value call is lost.
-
-      `new` allocates memory *and* calls the constructor; `delete` calls the destructor *and* frees the memory. The array forms must be paired: memory from `new[]` is released by `delete[]`. `new int[3]` gives uninitialised ints, but `new P[3]` for a class `P` with a default member initialiser calls the constructor for each of the three elements, which is why `struct P{int x=1;}` allocated three times and one element changed to 5 sums to 7.
-
+      The scope resolution operator `::` is used with a **class name**: to define a member outside the class (`void Box::show() { }`) and to access static members (`Box::count`).
   - heading: Static members and the this pointer
     body_md: |
-      A static data member is shared by all objects of the class. The standard exam fragment gives a constructor that does `id = ++n;` where `n` is static. After three objects `a`, `b`, `c` have been created, `A::n` is 3, `b.id` is 2 and `c.n`, which is just another way of writing `A::n`, is also 3. The syntax `object.staticMember` is legal and refers to the single shared copy, which surprises people who expect each object to have its own.
-
-      A static member function has no `this` pointer, because it is not called on an object. It may use only static members directly and is called as `ClassName::function()`. A normal member function receives a hidden `this` pointing to the object it was called on, and the member names inside it really mean `this->name`.
-
-      When a question has a counter that changes in several different constructors, do not just count the objects. Make a small table with one row per event, and in each row note which of the default, parameterised and copy constructors ran and how much each adds. This is the same table method used for the copy-counting problems above.
-
-  - heading: Overloading, templates and operator functions
+      - A **static data member** belongs to the class, not to any object: one copy **shared by all objects**. A constructor doing `n++` on a static `n` counts the objects created (three objects -> 3).
+      - Access: `ClassName::member`, or through any object (`obj.member`, `ptr->member`). `ClassName.member` is invalid.
+      - A **static member function** can directly access **only static members**, can be called as `ClassName::f()` without any object, and has **no this pointer**.
+      - **this** holds the address of the object that called the function. It is passed as a hidden argument to **all non-static member functions**; static and friend functions do not get it.
+  - heading: Friend functions
     body_md: |
-      When several functions share a name the compiler picks the best match for the call in this order: an exact match, then a **promotion** (char, short and bool to int; float to double), then a standard conversion (such as int to double), then a user-defined conversion. Consider three overloads `show(int)`, `show(double)` and `show(char)`. The calls `show(3)`, `show(2.0)`, `show('x')`, `show(2.0f)`, `show(true)` and `show((short)1)` select, in order, `int double char double int int`. The float is promoted to double, and both the bool and the short are promoted to int. A common distractor is that a candidate calls the *closest-looking* function; follow the promotion rule instead.
-
-      A **template** is a recipe from which the compiler generates a function (or class) for each type used, at compile time. With `template<class T> T big(T a, T b){ return a>b?a:b; }` the call `big(3,9)` produces 9, `big(2.5,1.5)` produces 2.5, and `big<double>(3,4.5)` forces T to be double and produces 4.5. A call like `big(3, 4.5)` without the explicit type would be an error, because the two arguments suggest two different types for one T.
-
-      An operator can be overloaded as a function with a special name. The one that appears in questions is increment. The prefix form `operator++()` increments the object and returns the new value (usually by reference), while the postfix form takes a dummy `int` parameter, `operator++(int)`, saves a copy of the old value, increments, and returns the old copy. If `C c(5); C d = c++; C e = ++c;` is run, `d` holds the old 5 and `e` holds the new value 7, while c itself ends at 7; the printed values `c.x d.x e.x` are `7 5 7`. The operators that **cannot** be overloaded are `::` (scope), `.` (member access), `.*`, `?:` and `sizeof`. The keyword `explicit` before a one-argument constructor stops the compiler from using that constructor for silent conversions, so `Foo f = 5;` becomes an error while `Foo f(5);` still works.
-
-  - heading: STL basics and typical library questions
+      - Declared inside the class with the keyword `friend`, but it is **not a member** of the class.
+      - It can access the **private and protected** members of the class.
+      - Called like an ordinary function, `f(obj)`, not with an object and the dot operator; it has no this pointer.
+      - A friend class: if B is a friend of A, the member functions of B can access the private members of A (not the other way round).
+  - heading: Inline functions, new/delete, namespace, const
     body_md: |
-      The Standard Template Library is the set of ready-made containers. `vector<int>` is a dynamic array: `push_back` adds at the end, `pop_back` removes the last element, `size()` returns the count and `back()` the last element. Starting from `{4,5,6}`, after `push_back(7)` and `pop_back()` the size is 3 and `back()` is 6, which prints as `36` when printed together. `set<int>` keeps unique values in sorted order: the initialiser `{3,1,3,2}` gives a set with three elements whose first element is 1.
-
-      `map<string,int>` stores key-value pairs sorted by key, one entry per key. The subscript operator is the subtle part. `m["k"]` on a missing key does not fail; it *inserts* the key with the default value (0 for an int) and returns that. After an access to a missing key `"k"`, the map has size 1 and the stored value is 0. Iterating a map visits the keys in sorted order, so after storing z and then a, the loop prints a before z. Use `m.find(key)` or `m.count(key)` if you want to look without inserting.
-
-      For `string`, `size()` is the length, `substr(pos, len)` returns a piece, and `find` returns the position of the first match or the special constant `string::npos` when there is none. With `s = "banana"`, `s.find("na")` is 2, `s.find("x") == string::npos` is true, and `s.substr(2,3)` is `nan`. Note that `substr` takes a start position and a *length*, not an end position; mixing it up with the Java method of the same name (start and end) is a classic slip.
-
-  - heading: Exam patterns, the one-minute method, and five things to remember
-    body_md: |
-      The output-prediction problems fall into six patterns, and each has a fixed method. For **lifetime order** problems, list bases, members in declaration order, body; then reverse. For **virtual versus non-virtual** problems, decide the declared type, decide the real type, and apply: non-virtual uses declared, virtual uses real, except inside a constructor or destructor where the class being built or destroyed wins. For **copy counting**, mark each by-value parameter, each by-value return and each `T x = y;`, and treat plain assignment separately. For **reference and pointer** problems, remember that assigning to a reference assigns to its target. For **overload resolution**, apply exact, promotion, conversion. For **STL**, remember that sets sort and deduplicate, maps sort by key and the subscript inserts.
-
-      Do not forget to check the first thing the compiler checks: does the code compile at all? Options like "compile-time error" are sometimes correct, for instance for creating an object of an abstract class, an ambiguous overload, or a write through a pointer to const. A quick scan for those costs ten seconds.
-
-      If you remember only five things: members are built in declaration order, not initializer-list order, and everything is destroyed in reverse; virtual calls follow the real object but default arguments follow the declared type; a virtual call inside a constructor stays in the class under construction; `T b = a;` is copy construction, `b = a;` is assignment, and copying a derived object into a base variable slices it; and a reference is an alias, so `r = b` copies a value instead of rebinding.
-formulas:
-  - name: Order of construction
-    formula: "bases (header order) -> members (declaration order) -> constructor body"
-    note: Destruction is the exact reverse; the initializer list order is ignored.
-  - name: Where each call goes
-    formula: "non-virtual: declared type; virtual: real object (except inside ctor/dtor); default argument: declared type"
-    note: A base reference or pointer to a derived object follows this rule; a sliced base object is a plain base.
-  - name: Overload ranking
-    formula: "exact match > promotion > standard conversion > user conversion"
-    note: "Promotions: char/short/bool -> int, float -> double. Ties in different arguments are ambiguous."
-  - name: Object size hints (64-bit)
-    formula: "empty class = 1; class with virtual function adds an 8-byte vptr"
-    note: Alignment padding is covered in the structures chapter.
+      - **Inline**: the compiler substitutes the function body at the place of the call, avoiding call overhead. Best for **small, frequently called** functions. It is only a request (ignored for large or recursive functions) and usually makes the executable larger. A member function defined inside the class body is inline by default.
+      - **new** allocates memory dynamically and calls the constructor; **delete** calls the destructor and frees the memory. Both are operators (`malloc`/`free` are C library functions).
+      - **Memory leak**: memory allocated with new whose address is lost without delete. (Dangling pointer = pointer kept after the memory was freed.)
+      - **namespace**: a named scope that organises names and avoids name collisions (`std::cout`).
+      - **const** on a parameter tells the compiler the function must not modify that argument.
+formulas: []
 shortcuts:
-  - For output questions, write the object lifetime as a timeline, one event per line, and mark every copy.
-  - Ask two things about each call - is it virtual, and is it through a pointer/reference or by value.
-  - Count static counter changes separately for each constructor type; use a table, not the head.
-  - A declaration with = is construction, a bare = is assignment; the new-variable test settles it.
-  - For STL, remember the three one-liners - set sorts and removes duplicates, map sorts by key and [] inserts, find returns npos on failure.
+  - "Constructor: same name, no return type, can be overloaded, cannot be virtual."
+  - "Destructor: ~name, no arguments, no return type, only one per class, cannot be overloaded. Valid prototype: `~Queue();`"
+  - "Construction base -> derived; destruction derived -> base. Count one constructor per class in the chain."
+  - "Object -> dot. Pointer -> arrow. Class name -> ::"
+  - "Static = belongs to the class; static function sees only static members and has no this."
+  - "class default private, struct default public."
 worked_examples:
-  - problem: "`struct A{ A(){cout<<\"A \";} };  struct M{ M(){cout<<\"M \";} };  struct B : A { M m; B(){cout<<\"B \";} };` What does `B b;` print, and what is the order of destruction?"
-    solution_md: |
-      The base A is constructed first, then the member m (class M), then the body of B runs. The output is `A M B`. Destruction reverses it: B's destructor body first, then the member m is destroyed, then the base A, so a destructor that printed its class letter would give `B M A`. The initializer list, if there were one, would not change this.
-  - problem: "`struct A{ virtual void f(int x=1){cout<<\"A\"<<x<<\" \";} }; struct B:A{ void f(int x=2){cout<<\"B\"<<x<<\" \";} };` With `B b; A* p=&b;` what do `p->f();` and `b.f();` print?"
-    solution_md: |
-      The function is virtual, so `p->f()` runs the body from B. The default argument, though, is bound at compile time from the declared type of the pointer, `A*`, so the value is 1. The output is `B1`. The call `b.f()` uses B's own default, so it prints `B2`. Together: `B1 B2`.
-  - problem: "`A a = b;` where b is a B and A has a virtual `get`. Does `a.get()` call B::get? And `A& r = b;`?"
-    solution_md: |
-      No for the first. Initialising an A variable from a B copies only the A part and gives a true A object whose vptr points at A's table, so `a.get()` calls `A::get`. This is slicing. For the reference, `r` is another name for b, the object is still a B, and `r.get()` calls `B::get`. In a typical exam version `A(int x):v(x)`, `B(int x):A(x*2)`, `get()` returning v in A and v+1 in B, and `B b(5)`, the stored v is 10, so `a.get()` gives `10` and `r.get()` gives `11`.
-  - problem: "`static int c; T(){c++;}  T(const T&){c+=10;}` and `T a; f(a); T b=a;` with f taking T by value. What is c at the end?"
-    solution_md: |
-      Make a table. `T a;` runs the default constructor: c = 1. The call `f(a)` builds the by-value parameter with the copy constructor: c = 11. `T b = a;` is a copy construction of a new variable: c = 21. Nothing in the destructors changes c in this problem. The answer is **21**.
-  - problem: "What is printed? `int a=5; int& r=a; int b=10; r=b; r++; cout<<a<<\" \"<<b;`"
-    solution_md: |
-      `r` is bound to a for its whole life. `r = b` copies the value 10 into a. `r++` then increments a to 11. The variable b was only read and stays 10. The output is **11 10**. A wrong answer such as `5 11` comes from imagining that `r = b` rebinds the reference.
-  - problem: "Which overloads are chosen for `f(1); f(1.5); f('a'); f(1.5f); f(true);` given `f(int)`, `f(double)` and `f(char)`?"
-    solution_md: |
-      `f(1)`: an int literal matches `f(int)` exactly. `f(1.5)`: a double matches `f(double)`. `f('a')`: a char matches `f(char)` exactly. `f(1.5f)`: no exact match, and the promotion float to double beats the conversion float to int, so `f(double)`. `f(true)`: the promotion bool to int applies, so `f(int)`. The sequence is `int double char double int`.
+  - problem: "Which of the following is NOT a property of a constructor? (a) Same name as the class (b) No return type (c) Can be overloaded (d) Can be virtual"
+    solution_md: "(a), (b), (c) are true. A constructor **cannot be virtual**, so (d)."
+  - problem: "Class C is derived from B, which is derived from A. How many constructors run for `C obj;` and in what order?"
+    solution_md: "One per class in the chain: **3**, in the order A, B, C. The destructors later run as ~C, ~B, ~A."
+  - problem: "Class Counter has a public static member total; c1 is an object. Which access is invalid: `Counter::total`, `c1.total`, `Counter.total`?"
+    solution_md: "`Counter::total` (class name with ::) and `c1.total` (through an object) are both valid. **`Counter.total`** is invalid because the dot needs an object on its left."
+  - problem: "Given `Rect r, *q = &r;` pick the valid calls of the public function area(): `r.area()`, `q->area()`, `q.area()`, `r->area()`."
+    solution_md: "Object with dot and pointer with arrow: **`r.area()`** and **`q->area()`** are valid. `q.area()` and `r->area()` are compile-time errors."
 traps:
-  - Assuming members are initialised in the order of the initializer list, when the order of declaration in the class is the only one that counts.
-  - Expecting a virtual call inside a constructor or destructor to reach the derived override, when the object is only the class currently being built or destroyed.
-  - Taking the default argument of a virtual function from the derived class, when it is bound statically from the declared type of the pointer or reference.
-  - Calling `T b = a;` an assignment, when it creates a new object and runs the copy constructor; only `b = a;` on an existing b is an assignment.
-  - Forgetting slicing when a derived object is copied into a base variable, which loses its virtual behaviour because the copy is a real base object.
-  - Deleting a derived object through a base pointer when the base destructor is not virtual, which skips the derived destructor.
-  - Thinking `r = b` rebinds a reference, when it assigns the value of b to the variable the reference already names.
-  - Using `m[k]` on a map to test for a key, when the subscript inserts a default entry and changes the size.
+  - Writing `void` before a constructor. A constructor has no return type at all.
+  - Saying a destructor can be overloaded. It takes no arguments, so there is only one.
+  - Reversing the order - constructors run base first; destructors run derived first.
+  - Thinking an object created with new is destroyed when its pointer goes out of scope. Only delete destroys it; otherwise the memory leaks.
+  - Thinking a friend function is a member of the class or is called with the dot operator.
+  - Thinking a static member function can use non-static data or the this pointer.
+  - Using `ClassName.member` for a static member. The correct forms are `ClassName::member` or `object.member`.
+  - Thinking protected members are accessible from any function. They are open only to the class, its friends and derived classes.
+  - Thinking inline always makes the program smaller or that the compiler must obey it.
 high_yield:
-  - Constructor and destructor order (bases, members in declaration order, body), including a member object and exceptions.
-  - Virtual versus non-virtual call through a base pointer, and default arguments.
-  - How many times the copy constructor runs for by-value parameters, returns and initialisations.
-  - Prefix versus postfix increment operators.
-  - Static member counters shared by all objects.
-  - Reference behaviour (r = b assigns, does not rebind) and const pointer forms.
-  - Overload resolution with promotions; STL vector, set, map and string behaviours.
-quiz_ids: [B-oop_cpp-001, B-oop_cpp-002, B-oop_cpp-003, B-oop_cpp-004, B-oop_cpp-005, B-oop_cpp-008, B-oop_cpp-010, B-oop_cpp-011, B-oop_cpp-015, B-oop_cpp-017, B-oop_cpp-024, B-oop_cpp-029]
+  - "'Not a property of a constructor' -> can be virtual. Valid prototype -> `ClassName();`"
+  - "A class with no constructor uses the default constructor."
+  - "Destructor runs when the object goes out of scope or when delete is used on a dynamic object."
+  - "X derives from Y -> 2 constructors are called; base constructor first."
+  - "Base initialiser syntax `Derived(args) : Base(arg) { }`."
+  - "Members of a class are private by default; protected = class + derived classes."
+  - "Static members belong to the class; a static function accesses only static members."
+  - "Calling a member - `obj.f()` and `ptr->f()`."
+  - "Friend function - defined outside the class scope, can access private and protected members."
+  - "Inline functions are preferred for small functions to avoid call overhead."
+  - "this is passed implicitly to all non-static member functions."
+quiz_ids: [B-oop_cpp-037, B-oop_cpp-038, B-oop_cpp-040, B-oop_cpp-042, B-oop_cpp-045, B-oop_cpp-048, B-oop_cpp-051, B-oop_cpp-052, B-oop_cpp-053, B-oop_cpp-058, B-oop_cpp-063, B-oop_cpp-065, B-oop_cpp-068, B-oop_cpp-056]

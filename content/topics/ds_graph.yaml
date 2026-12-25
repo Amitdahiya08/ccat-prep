@@ -2,163 +2,94 @@ id: ds_graph
 title: Graphs & Traversals
 section: B
 group: Data Structures
-summary: Graphs as a way of describing connections. You will learn how graphs are stored, how breadth-first and
-  depth-first search differ and how to trace each, how Kruskal and Prim find a minimum spanning tree, how Dijkstra
-  finds shortest paths, how to topologically sort a DAG, and the counting formulas that C-CAT likes to test.
-est_minutes: 58
+summary: Graph terms, degree of a vertex, BFS and DFS with the data structure each one uses, and the well-known graph
+  algorithms by name. C-CAT asks at most one graph question per paper and it is always one-line recall.
+est_minutes: 35
 concepts:
-- heading: Why this matters and how C-CAT tests it
+- heading: How C-CAT asks graphs
   body_md: |
-    A graph is the most general data structure in the syllabus: a set of things and a set of connections between them. Road maps, friendships, course prerequisites and computer networks are all graphs. In a C-CAT paper the graph questions are small and procedural. You are handed a handful of edges or an adjacency list and asked for a BFS or DFS visiting order, the weight of a minimum spanning tree, the shortest distance to a vertex, a valid ordering of tasks, or a count from a formula such as the number of edges of a complete graph. A few questions ask for the complexity of a standard algorithm or which algorithm fails under a given condition.
+    A paper has zero or one graph question. Reported patterns:
 
-    The reason these are easy marks is that every one of them is a deterministic table-filling exercise. The hard part is discipline, not insight: apply the tie-breaking rule the question states, write down the state after each step, and never skip. This chapter explains why each algorithm works so that you remember its rules rather than memorising its output.
+    - "Which data structure is used for BFS?" / "... for DFS?" (the most repeated graph question)
+    - "Which algorithms are used for graph traversal?"
+    - "Pick the wrong statement about the degree of a node"
+    - "Which algorithm is used for shortest path / minimum spanning tree / cycle detection?"
 
-    After reading you should be able to write the adjacency list of a drawn graph, run BFS and DFS with a stated neighbour order, run Kruskal's and Prim's algorithms on a small weighted graph, run Dijkstra's algorithm with a distance table, find a topological order with Kahn's method, count edges, degrees and components using the standard identities, and recite the complexities of the main algorithms.
-- heading: Terms and how graphs are stored
+    You are never asked to run Dijkstra, Prim or Kruskal on a weighted graph, to write a BFS or DFS order, or to do a topological sort. Know what each algorithm is **for**, not how to trace it.
+- heading: Terms
   body_md: |
-    A **graph** G = (V, E) consists of vertices V and edges E. In an **undirected** graph an edge {u, v} has no direction; in a **directed** graph (digraph) an edge u -> v goes one way. A **weighted** graph attaches a number, such as a distance or a cost, to each edge. A **path** is a sequence of vertices joined by edges, a **cycle** is a path that returns to its start, and a graph is **connected** if there is a path between every pair of vertices. A **simple** graph has no self-loops and no repeated edges between the same pair. The **degree** of a vertex is the number of edges touching it; in a directed graph this splits into in-degree and out-degree.
-
-    There are two standard ways to store a graph on V vertices and E edges. The **adjacency matrix** is a V x V table whose entry [u][v] is 1 (or the weight) if there is an edge from u to v. It tests whether an edge exists in O(1), but always takes O(V^2) space, even if the graph has few edges, and finding all neighbours of a vertex takes O(V). For an undirected graph the matrix is symmetric. For a directed graph, the number of 1s in row i is the out-degree of vertex i and the number of 1s in column i is its in-degree. The **adjacency list** keeps, for each vertex, a list of its neighbours. It takes O(V + E) space and lists the neighbours of u in time proportional to its degree, which is why it is the usual choice for sparse graphs.
-
-    Three identities are worth knowing before anything else. In an undirected graph the sum of all degrees equals 2E, because each edge contributes one to the degree of each of its two ends; so 10 edges means the degrees sum to 20, and the number of odd-degree vertices is always even. A complete undirected graph on n vertices has n(n-1)/2 edges (every pair connected once), so 8 vertices give 28 edges, while a directed graph without self-loops can have up to n(n-1) edges, 30 for six vertices. A forest with V vertices and c trees has V - c edges, so ten vertices in three trees give seven edges, and a spanning tree of a connected graph on 12 vertices has 11 edges.
-- heading: Breadth-first search
+    | Term | Meaning |
+    |---|---|
+    | Graph | A set of vertices (nodes) joined by edges. A non-linear data structure |
+    | Undirected / directed | Edges without direction / with direction |
+    | Weighted graph | Every edge carries a weight (cost, distance) |
+    | Degree of a vertex | Number of edges incident on (meeting at) that vertex |
+    | Path | A sequence of vertices joined by edges |
+    | Cycle | A path that starts and ends at the same vertex |
+    | Connected graph | There is a path between every pair of vertices |
+    | Tree | A connected graph with no cycles; n vertices and n - 1 edges |
+    | Spanning tree | A tree that contains all the vertices of a connected graph; it has n - 1 edges |
+    | Minimum spanning tree (MST) | The spanning tree with the smallest total edge weight |
+- heading: Degree of a vertex
   body_md: |
-    Breadth-first search (BFS) explores a graph in widening circles around the start vertex: first the start, then everything one edge away, then everything two edges away, and so on. It is implemented with a **queue**. Mark the start as visited and enqueue it. Repeatedly dequeue a vertex u, and for each neighbour of u that has not been visited, mark it visited and enqueue it. The order in which vertices are dequeued is the BFS order.
-
-    Consider this undirected graph, written as adjacency lists with neighbours in alphabetical order:
-
-    ```
-    M: N, O          N: M, P, Q        O: M, Q, R
-    P: N             Q: N, O, S        R: O, S
-    S: Q, R
-    ```
-
-    BFS from M. Queue = [M]. Dequeue M, enqueue its unvisited neighbours N and O. Dequeue N, enqueue P and Q (M is visited). Dequeue O, whose neighbours M and Q are visited, so enqueue R. Dequeue P, nothing new. Dequeue Q, enqueue S. Then R and S produce nothing new. The visiting order is **M N O P Q R S**. A program run of this procedure gives the same result.
-
-    Because BFS visits vertices in order of their distance from the start, the first time it reaches a vertex it has found a path with the fewest edges. That makes BFS the right tool for the shortest path in an **unweighted** graph, measured in number of edges. Its time is O(V + E) with adjacency lists and O(V^2) with an adjacency matrix, since each vertex is queued once and each edge examined once or twice.
-- heading: Depth-first search
+    - Each ordinary edge at a vertex counts **1**.
+    - A **self-loop counts 2**, because both of its ends are at that vertex.
+    - The degree is the total for that one vertex. It is **not** the number of edges in the whole graph.
+    - Sum of the degrees of all vertices = **2 x number of edges** (every edge has two ends).
+- heading: BFS and DFS
   body_md: |
-    Depth-first search (DFS) behaves like exploring a maze: go as deep as possible along one corridor, and when you hit a dead end, back up to the last junction with an unexplored branch. It is naturally recursive, and with an explicit stack it is iterative. From a vertex u, mark it visited and then, for each neighbour v in the stated order, if v is unvisited, run DFS on v.
+    The two graph traversal algorithms are **breadth-first search (BFS)** and **depth-first search (DFS)**.
 
-    On the same graph, DFS from M with alphabetical neighbours goes like this. Visit M, then its first neighbour N. From N the first unvisited neighbour is P. P has only N, which is visited, so back up to N. The next unvisited neighbour of N is Q. From Q the neighbours are N (visited), O (unvisited), so go to O. From O the neighbours are M and Q (visited) and R, so go to R. From R the unvisited neighbour is S. The order is **M N P Q O R S**. Compare this with the BFS order M N O P Q R S on the same graph: both start the same way but diverge because BFS widens while DFS dives. Every exam question of this kind says which neighbour order to use, either alphabetical or the order in which edges are listed. Use that rule at every vertex, not only at the first.
+    | | BFS | DFS |
+    |---|---|---|
+    | Data structure | **Queue** (FIFO) | **Stack** (LIFO) or recursion |
+    | Order | Level by level, nearest vertices first | Goes as deep as possible, then backtracks |
+    | Known use | Fewest-edge path in an unweighted graph | Cycle detection |
+    | Tree equivalent | Level-order traversal | Preorder / inorder / postorder |
 
-    DFS has the same O(V + E) cost. It is the engine behind many other jobs: finding connected components, detecting cycles, topological sorting and finding paths. One way to count connected components is to run a traversal from every unvisited vertex; the number of traversals started is the number of components. For vertices 1 to 9 with edges 1-2, 2-3, 4-5, 6-7, 7-8, 8-6, the components are {1, 2, 3}, {4, 5}, {6, 7, 8} and the isolated vertex {9}, which makes four; beginners often forget the isolated vertex.
-- heading: Minimum spanning trees
+    Adding an edge between two vertices that are already connected by a path creates a cycle. Removing an edge or a vertex can never create one.
+- heading: Algorithms by name
   body_md: |
-    A **spanning tree** of a connected graph is a subgraph that includes every vertex, is connected and has no cycle; it has exactly V - 1 edges. In a weighted graph, the **minimum spanning tree** (MST) is the spanning tree of smallest total weight. Think of connecting villages with roads at the lowest total cost. If all edge weights are distinct, the MST is unique.
+    | Problem | Algorithm |
+    |---|---|
+    | Graph traversal | BFS, DFS |
+    | Shortest path from a single source in a weighted graph | **Dijkstra's** algorithm |
+    | Minimum spanning tree | **Prim's** and **Kruskal's** algorithms |
+    | Cycle detection | DFS |
 
-    Our running weighted graph has six vertices and these edges: P-Q 4, P-R 3, Q-R 2, Q-S 6, R-S 5, R-T 9, S-T 1, S-U 7, T-U 3.
-
-    **Kruskal's algorithm** sorts all edges by weight and goes through them in order, adding an edge when it connects two different components and rejecting it if it would form a cycle. Sorted: S-T 1, Q-R 2, P-R 3, T-U 3, P-Q 4, R-S 5, Q-S 6, S-U 7, R-T 9. S-T joins two vertices, accepted. Q-R accepted. P-R accepted (P joins the Q-R group). T-U accepted (U joins S-T). P-Q rejected, since P and Q are already connected through R. R-S accepted: this joins {P, Q, R} with {S, T, U}. All six vertices are connected with five edges, so the rest are rejected. The weight is 1 + 2 + 3 + 3 + 5 = **14**. To tell whether an edge makes a cycle, you ask whether its endpoints are already in the same group; that is the union-find structure, and Kruskal runs in O(E log E).
-
-    **Prim's algorithm** grows a single tree from a starting vertex, always adding the cheapest edge that leaves the tree. From P: the candidate edges are P-Q 4 and P-R 3, so add R (cost 3). Now the edges leaving {P, R} are P-Q 4, Q-R 2, R-S 5, R-T 9; add Q via 2. Next the cheapest leaving {P, Q, R} is R-S 5 (Q-S is 6): add S. Then S-T 1 adds T, and T-U 3 adds U. The order of addition is P, R, Q, S, T, U and the total is again 3 + 2 + 5 + 1 + 3 = **14**. Prim costs O(V^2) with a simple array and O(E log V) with a heap. Both algorithms always produce a tree of the same total weight, even though they pick edges in a different order.
-- heading: Shortest paths
-  body_md: |
-    The **single-source shortest path** problem asks for the cheapest route from one vertex to every other. **Dijkstra's algorithm** solves it for graphs whose edge weights are non-negative. Keep a table of tentative distances, with 0 for the source and infinity elsewhere. Repeat: pick the unfinished vertex with the smallest tentative distance, declare it final, and **relax** each of its edges, meaning that for each neighbour v, if dist[u] + w(u, v) is smaller than dist[v], update dist[v].
-
-    On the weighted graph above, run from P. Start: P = 0. Finalise P; relaxing gives Q = 4 and R = 3. The smallest unfinished is R (3); finalise it and relax: Q stays 4 (3 + 2 = 5 is worse), S = 3 + 5 = 8, T = 3 + 9 = 12. Next is Q (4): its edge to S gives 4 + 6 = 10, which is worse than 8, so no change. Next is S (8): T = 8 + 1 = 9 beats 12 and U = 8 + 7 = 15. Next is T (9): U = 9 + 3 = 12 beats 15. Finally U (12). The finalisation order is **P R Q S T U** and the shortest distances are Q 4, R 3, S 8, T 9, U 12. Notice that the best route to S goes through R, not through Q, and the best route to U goes P-R-S-T-U. The run was checked with a heap-based implementation. Dijkstra costs O(V^2) with an array and O((V + E) log V) with a heap.
-
-    Dijkstra's reasoning is that once the closest unfinished vertex is picked, no later path can be shorter, because every other route must pass through a vertex that is at least as far away and then add a non-negative amount. A **negative edge** breaks that argument. Suppose S->A costs 2, S->B costs 5 and B->A costs -4. Dijkstra finalises A at distance 2 first, but the real shortest distance is 5 - 4 = 1. For graphs with negative edges use **Bellman-Ford**, which relaxes all edges V - 1 times in O(VE) and can also detect a negative cycle. For the shortest paths between **all pairs** of vertices use **Floyd-Warshall**, a triple loop over vertices that takes O(V^3).
-- heading: Topological sorting of DAGs
-  body_md: |
-    A **directed acyclic graph** (DAG) is a directed graph with no cycle. A **topological order** is a listing of its vertices such that for every edge u -> v, u comes before v. It exists only for DAGs: if there were a cycle, each vertex on it would have to come before the next, around and around, which is impossible. Typical uses are scheduling tasks with prerequisites and ordering compilation.
-
-    **Kahn's algorithm** works with in-degrees. Count the number of incoming edges for each vertex. Repeatedly take a vertex whose in-degree is 0, output it, delete it and its outgoing edges (lowering the in-degree of each target), and continue. If at some point no vertex has in-degree 0 but vertices remain, there is a cycle. The alternative is to run DFS and list the vertices in **reverse order of finishing time**.
-
-    Take the dressing example: shirt -> tie, tie -> jacket, trousers -> belt, belt -> jacket, trousers -> shoes, socks -> shoes. The in-degrees are shirt 0, socks 0, trousers 0, tie 1, belt 1, jacket 2, shoes 2. Whenever several vertices have in-degree 0, a question will say how to choose, such as alphabetical order. Taking the alphabetically smallest each time gives shirt (frees tie), socks, tie (frees nothing yet, jacket still needs belt), trousers (frees belt), belt (frees jacket), jacket, shoes: **shirt, socks, tie, trousers, belt, jacket, shoes**. Many other orders are valid; a program that tests every permutation counts 111 valid orders for this DAG. So when a question asks "which of these is a valid topological order", test every edge against the positions in each option, and when it asks for the order produced by a stated rule, apply the rule exactly.
-- heading: Other facts that are tested
-  body_md: |
-    A graph is **bipartite**, meaning its vertices can be coloured with two colours so that every edge joins different colours, exactly when it contains no cycle of odd length. A BFS or DFS that alternately colours levels is the test. Trees are always bipartite.
-
-    An **Euler path** uses every edge exactly once. A connected undirected graph has an Euler circuit (starting and ending at the same vertex) when every vertex has even degree, and an Euler path that is not a circuit when exactly two vertices have odd degree; the path must then start at one odd vertex and end at the other. By **Cayley's formula** the number of distinct labelled spanning trees of the complete graph K_n is n^(n-2), so K_4 has 16.
-
-    The complexities worth holding in a single list are: BFS and DFS O(V + E) with adjacency lists; Kruskal O(E log E); Prim O(V^2) with an array and O(E log V) with a heap; Dijkstra O(V^2) with an array and O((V + E) log V) with a heap; Bellman-Ford O(VE); Floyd-Warshall O(V^3). A graph is **dense** when E is close to V^2, in which case the matrix and the simple array versions are fine, and **sparse** when E is close to V, in which case lists and heaps win.
-
-    Which structure solves what, in one line each: queue gives BFS and shortest hop count; stack or recursion gives DFS; a priority queue gives Dijkstra and heap-based Prim; union-find gives Kruskal; in-degree counting gives Kahn.
-- heading: Exam patterns and how to attack each one
-  body_md: |
-    **BFS or DFS order.** First write the adjacency list in the order the question specifies, since the edge list may be given in an arbitrary order and "alphabetical" means sorting each list. Then run the algorithm with a visible queue (BFS) or by writing the recursion path (DFS). Do not guess the order from the picture.
-
-    **MST weight.** Sort the edges, then go down the list marking each accepted or rejected. Stop at V - 1 accepted edges. If asked about Prim, start at the stated vertex and write the candidate edges at each step. Both give the same weight.
-
-    **Dijkstra.** Draw a table with a row for each step and a column for each vertex. Cross out finalised vertices. The questions often ask either for the final distance or for the order of finalisation; they are not the same thing, so read which one is wanted.
-
-    **Topological order.** For a valid order, check every edge against positions. For Kahn's order with a tie rule, apply the rule at every step. Remember that most DAGs have many valid orders, so a question that asks for "the" order is always attaching a rule.
-
-    **Formulas.** n(n-1)/2 for an undirected complete graph, n(n-1) for a directed one, sum of degrees 2E, V - 1 for a spanning tree and V - c for a forest. Read the question for words like "directed", "simple" and "connected".
-
-    **Complexity and applicability.** Dijkstra fails with negative edges; Bellman-Ford handles them; topological order needs a DAG; BFS finds fewest-edge paths only in unweighted graphs.
-- heading: If you remember only five things
-  body_md: |
-    First, store a graph as a matrix (O(1) edge test, O(V^2) space) or as lists (O(V + E) space), and remember the handshake identity sum of degrees = 2E and the counts n(n-1)/2, n(n-1) and V - 1. Second, BFS uses a queue and gives levels and fewest-edge paths, DFS uses a stack or recursion and dives, and both cost O(V + E); always apply the question's neighbour order. Third, an MST has V - 1 edges; Kruskal sorts edges and rejects those that close a cycle, Prim grows from a start vertex by the cheapest leaving edge, and both give the same total weight. Fourth, Dijkstra repeatedly finalises the closest unfinished vertex and relaxes its edges, needs non-negative weights, and is replaced by Bellman-Ford for negative edges and by Floyd-Warshall for all pairs. Fifth, a topological order exists only for a DAG and is found by repeatedly removing a vertex of in-degree 0, and many valid orders usually exist.
+    One line each on the two MST algorithms: **Kruskal's** takes edges in increasing order of weight and skips any edge that would form a cycle; **Prim's** grows one tree outwards from a start vertex. Bellman-Ford and Floyd-Warshall are also shortest-path algorithms and appear only as wrong options in MST questions.
 formulas:
-- name: Edges in a complete graph
-  formula: n(n-1)/2
-  note: 'Undirected; a directed graph without loops can have n(n-1).'
-- name: Handshaking lemma
-  formula: sum of degrees = 2E
-  note: The number of odd-degree vertices is always even.
-- name: Spanning tree and forest edges
-  formula: V - 1 for a spanning tree; V - c for a forest of c components
-  note: Ten vertices in three trees give seven edges.
-- name: Cayley's formula
-  formula: n^(n-2)
-  note: Labelled spanning trees of K_n; K_4 has 16.
-- name: Traversal cost
-  formula: O(V + E) with lists, O(V^2) with a matrix
-  note: Applies to both BFS and DFS.
-- name: Shortest-path algorithms
-  formula: Dijkstra O((V+E) log V); Bellman-Ford O(VE); Floyd-Warshall O(V^3)
-  note: Dijkstra needs non-negative weights.
+- name: Sum of degrees
+  formula: sum of degrees of all vertices = 2 x E
+  note: E is the number of edges of an undirected graph. A self-loop adds 2 to one vertex.
+- name: Edges of a tree or spanning tree
+  formula: edges = n - 1
+  note: n is the number of vertices.
 shortcuts:
-- Write the adjacency list in the stated order before doing BFS or DFS.
-- For MST questions list the sorted edges first; mark each as accepted or rejected, and stop at V - 1 accepted.
-- 'Dijkstra: keep a table of tentative distances and cross out finalised vertices; read whether the question wants distances or the finalisation order.'
-- 'Kahn: write the in-degree of every vertex first; repeatedly take a zero and decrease its targets.'
-- A degree sum is always twice the edge count; use it to check counts quickly.
+- B comes before D and Q comes before S - BFS goes with Queue, DFS goes with Stack.
+- Dijkstra means distance (shortest path). Prim and Kruskal mean minimum spanning tree.
+- Level order of a tree is BFS, so it also uses a queue.
 worked_examples:
-- problem: 'An undirected graph has adjacency lists (alphabetical) M: N, O; N: M, P, Q; O: M, Q, R; P: N; Q: N, O, S; R: O, S; S: Q, R. Give the BFS and DFS orders from M.'
-  solution_md: |
-    BFS. Queue [M]. Take M, add N, O. Take N, add P, Q. Take O, add R (Q is already queued). Take P (nothing new). Take Q, add S. Take R and S, nothing new. BFS order **M N O P Q R S**. DFS. M, then the first neighbour N; from N the first unvisited neighbour P, a dead end; back to N and its next neighbour Q; from Q the first unvisited neighbour is O; from O the unvisited neighbour is R; from R the unvisited neighbour is S. DFS order **M N P Q O R S**. The two orders differ at the third position, which is exactly the contrast the question wants.
-- problem: 'Weighted undirected graph: P-Q 4, P-R 3, Q-R 2, Q-S 6, R-S 5, R-T 9, S-T 1, S-U 7, T-U 3. Find the weight of the minimum spanning tree, and the order in which Prim starting at P adds vertices.'
-  solution_md: |
-    Kruskal: sorted S-T 1, Q-R 2, P-R 3, T-U 3, P-Q 4, R-S 5, Q-S 6, S-U 7, R-T 9. Accept S-T, Q-R, P-R, T-U; reject P-Q because P and Q are already connected through R; accept R-S, which joins the two groups. That is five edges for six vertices, weight 1 + 2 + 3 + 3 + 5 = **14**. Prim from P: add R (3), then Q (2), then S (5), then T (1), then U (3). Order **P, R, Q, S, T, U**, total 14. The weight is the same by both methods.
-- problem: 'On the same weighted graph, run Dijkstra from P. Give the order of finalisation and the final distances.'
-  solution_md: |
-    P is final at 0 and sets Q = 4, R = 3. R is next (3): S = 8, T = 12, Q stays 4. Q (4): S would be 10, no improvement. S (8): T = 9, U = 15. T (9): U = 12. Then U. Order **P, R, Q, S, T, U**; distances Q 4, R 3, S 8, T 9, U 12. The route to U is P-R-S-T-U with cost 3 + 5 + 1 + 3 = 12.
-- problem: 'Directed edges: shirt->tie, tie->jacket, trousers->belt, belt->jacket, trousers->shoes, socks->shoes. Produce the order given by Kahn''s algorithm when the alphabetically smallest available vertex is taken each time.'
-  solution_md: |
-    In-degrees: shirt 0, socks 0, trousers 0, tie 1, belt 1, jacket 2, shoes 2. Available with in-degree 0: shirt, socks, trousers; smallest is shirt, which lowers tie to 0. Available: socks, tie, trousers; take socks (shoes drops to 1). Available: tie, trousers; take tie (jacket drops to 1). Available: trousers; take trousers (belt drops to 0, shoes to 0). Available: belt, shoes; take belt (jacket drops to 0). Available: jacket, shoes; take jacket, then shoes. The order is **shirt, socks, tie, trousers, belt, jacket, shoes**. Other valid orders exist, for example one that puts trousers first.
-- problem: 'Answer: (a) edges in a complete undirected graph on 8 vertices, (b) maximum edges of a simple directed graph on 6 vertices, (c) edges in a forest of 10 vertices and 3 trees, (d) degree sum of a graph with 10 edges, (e) number of labelled spanning trees of K4.'
-  solution_md: |
-    (a) 8 * 7 / 2 = **28**. (b) Each ordered pair of distinct vertices can carry an edge, 6 * 5 = **30**. (c) V - c = 10 - 3 = **7**. (d) Twice the number of edges, **20**. (e) 4^(4-2) = **16**.
+- problem: "Which data structure is used in breadth-first search? (A) Stack (B) Array (C) Queue (D) None"
+  solution_md: BFS visits vertices in the order they were discovered, first in first out, so it uses a **queue**. A stack would give DFS.
+- problem: "Pick the wrong statement about the degree of a node. (A) Every regular edge on the vertex counts 1. (B) A self-loop counts 2. (C) It is the sum of the edges on that vertex. (D) It is the sum of all the edges in the graph."
+  solution_md: Degree belongs to one vertex. **(D)** describes the whole graph, so it is the wrong statement.
+- problem: An undirected graph has 7 edges. What is the sum of the degrees of its vertices?
+  solution_md: Each edge contributes to two vertices, so the sum is 2 x 7 = **14**.
+- problem: "Which algorithm finds a minimum spanning tree? (A) Dijkstra (B) Kruskal (C) Bellman-Ford (D) DFS"
+  solution_md: "**Kruskal's** (Prim's is the other MST algorithm). Dijkstra and Bellman-Ford find shortest paths; DFS is a traversal."
 traps:
-- Using the wrong neighbour order for BFS or DFS ties; the question's rule applies at every vertex, not just the first.
-- Calling an edge set a minimum spanning tree without checking for cycles or for V - 1 edges.
-- Using Dijkstra with negative edges, where an already finalised vertex can later get a shorter path.
-- Forgetting isolated vertices when counting connected components.
-- Mixing n(n-1)/2 for undirected graphs with n(n-1) for directed graphs.
-- Confusing the order in which Dijkstra finalises vertices with the final distances, which are different answers.
-- Reporting a path found by DFS as shortest; only BFS in an unweighted graph guarantees the fewest edges.
-- Trying to topologically sort a graph with a cycle; no order exists.
-- Assuming a single topological order exists, when most DAGs have many.
+- Swapping the pair. BFS uses a queue and DFS uses a stack.
+- Choosing Dijkstra for a minimum spanning tree, or Prim/Kruskal for a shortest path.
+- Counting a self-loop as 1 in the degree. It counts 2.
+- Taking the total number of edges in the graph as the degree of a vertex.
+- Saying a spanning tree of n vertices has n edges. It has n - 1.
 high_yield:
-- BFS and DFS visit order from an adjacency list, with the neighbour rule applied.
-- MST weight by Kruskal or Prim, including recognising rejected cycle edges.
-- Dijkstra shortest distance and finalisation order.
-- Topological ordering validity and Kahn's order with a tie rule.
-- Edges in a complete graph, handshaking lemma, V - 1 spanning tree edges, forest edges.
-- Complexities of BFS, Dijkstra, Prim, Bellman-Ford and Floyd-Warshall.
-quiz_ids:
-- B-ds_graph-001
-- B-ds_graph-002
-- B-ds_graph-003
-- B-ds_graph-004
-- B-ds_graph-005
-- B-ds_graph-006
-- B-ds_graph-007
-- B-ds_graph-008
-- B-ds_graph-011
-- B-ds_graph-013
-- B-ds_graph-016
-- B-ds_graph-018
+- BFS uses a queue; DFS uses a stack.
+- BFS and DFS are the graph traversal algorithms.
+- Degree of a vertex, self-loop counted as 2, wrong statement about degree.
+- Dijkstra's algorithm finds shortest paths from a single source.
+- Prim's and Kruskal's algorithms find a minimum spanning tree.
+- DFS is used to detect cycles; an extra edge between already connected vertices creates a cycle.
+quiz_ids: [B-ds_graph-028, B-ds_graph-032, B-ds_graph-033, B-ds_graph-034, B-ds_graph-035, B-ds_graph-036, B-ds_graph-037,
+  B-ds_graph-038, B-ds_graph-040, B-ds_graph-005]

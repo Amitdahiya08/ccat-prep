@@ -1,0 +1,122 @@
+id: q_mixture
+title: Mixtures & Alligation
+section: A
+group: Quantitative Aptitude
+summary: "About one question per paper (in the 2017 and 2019 papers and the 2025 recall). Three patterns cover almost everything: the alligation rule for a mean price, adding water or milk to change a ratio, and repeated replacement."
+est_minutes: 34
+concepts:
+  - heading: "What the paper asks"
+    body_md: |
+      | Pattern | Reported example |
+      |---|---|
+      | Alligation, ratio asked | In what ratio must rice at Rs 7.20 a kg be mixed with rice at Rs 5.70 a kg to give a mixture worth Rs 6.30 a kg? |
+      | Alligation, quantity asked | How many kg of sugar at Rs 9 per kg must be mixed with 27 kg at Rs 7 per kg so that the mixture costs Rs 8.40 per kg? |
+      | Adding water | A 60-litre mixture has milk and water 2 : 1. How much water must be added to make it 1 : 2? |
+      | Replacement (coaching decks) | 5 litres drawn from 50 litres of juice and replaced by water, three times in all |
+
+      Level: one or two steps, whole-number or simple-ratio answers.
+  - heading: "Mean price and the alligation rule"
+    body_md: |
+      **Mean price** of a mixture = total cost / total quantity. 10 kg at Rs 40 and 15 kg at Rs 50 cost Rs 1150 for 25 kg, i.e. Rs 46 per kg (not the plain mean 45).
+
+      **Alligation** works backwards: given the two prices and the mean price, it gives the ratio of quantities.
+
+      ```
+      Cheaper (c)         Dearer (d)
+              \           /
+               Mean (m)
+              /           \
+        (d - m)     :     (m - c)
+      ```
+
+      **Cheaper quantity : Dearer quantity = (d - m) : (m - c).** Each quantity is the *other* price's distance from the mean, so the price nearer the mean gets the larger quantity.
+
+      Uses of the same rule:
+      - **Quantity asked.** Find the ratio, then scale it to the given quantity.
+      - **Water with milk.** Water costs Rs 0: water : milk = (milk price - mean) : (mean - 0).
+      - **Sold at a gain.** First find the cost price of the mixture: CP = SP x 100/(100 + gain%). Use that as the mean.
+      - **Percentage strength.** Use the percentages as the prices: 25% and 50% to give 40% is (50 - 40) : (40 - 25) = 2 : 3.
+      - **Two profit rates.** Part sold at 10%, the rest at 25%, overall 16%: quantities are (25 - 16) : (16 - 10) = 3 : 2.
+      - **Two vessels.** Use the fraction of one ingredient (say milk) in each vessel and in the final mixture as the three values.
+  - heading: "Adding water or milk to change a ratio"
+    body_md: |
+      1. Split the mixture into its two quantities.
+      2. **The ingredient that is not added stays fixed.** Use it to fix the value of one part in the new ratio.
+      3. Find the new quantity of the added ingredient and subtract the old quantity.
+
+      60 litres, milk : water = 7 : 3, new ratio 7 : 5. Milk = 42, water = 18. Milk fixed: 7 parts = 42, one part = 6, water needed = 30. Add 12 litres.
+
+      With percentages: 40 litres with 10% water, to be made 20% water. Milk = 36 litres = 80% of the new mixture, so the new total is 45 litres. Add 5 litres.
+  - heading: "Repeated replacement"
+    body_md: |
+      A vessel holds x litres of pure liquid. Each time, y litres of the contents are taken out and replaced by water (the first lot removed is pure, later lots are mixture). After n operations:
+
+      **Pure liquid left = x (1 - y/x)^n**
+
+      50 litres, 10 litres replaced twice: 50 x (4/5)^2 = 32 litres. Water is then 50 - 32 = 18 litres, ratio 16 : 9.
+
+      Count the operations carefully: "repeated two more times" means three in all.
+formulas:
+  - name: Mean price
+    formula: "Mean price = (q1 p1 + q2 p2)/(q1 + q2)"
+    note: "Weight by quantity; the plain mean of the prices is right only for equal quantities."
+  - name: Alligation
+    formula: "Cheaper : Dearer = (d - m) : (m - c)"
+    note: "c = cheaper price, d = dearer price, m = mean price. Works with prices, percentages or fractions."
+  - name: Water mixed with milk
+    formula: "Water : Milk = (p - m) : m"
+    note: "p = price of pure milk, m = price of the mixture; water is free."
+  - name: Mean cost from selling price
+    formula: "CP of mixture = SP x 100/(100 + gain%)"
+    note: "Do this before applying alligation when a gain is mentioned."
+  - name: Adding one ingredient
+    formula: "Fixed ingredient / its new ratio term = one part"
+    note: "Amount to add = new quantity of the added ingredient - old quantity."
+  - name: Repeated replacement
+    formula: "Left = x (1 - y/x)^n"
+    note: "x = capacity, y = amount replaced each time, n = number of operations."
+shortcuts:
+  - "Write the alligation cross and subtract diagonally; then check that the larger quantity belongs to the price nearer the mean."
+  - "For 'make 2 : 1 into 1 : 2 by adding water', the fixed milk is 2 parts of the old mixture and 1 part of the new, so the water needed is 4 old parts: add 3 old parts."
+  - "Replacement of one-tenth each time: multiply by 0.9 per operation (0.81 after two, 0.729 after three)."
+  - "Verify an alligation ratio in ten seconds by recomputing the mean price with that ratio."
+worked_examples:
+  - problem: "In what ratio must tea at Rs 90 per kg be mixed with tea at Rs 120 per kg so that the mixture is worth Rs 100 per kg?"
+    solution_md: |
+      Cheaper : dearer = (120 - 100) : (100 - 90) = 20 : 10 = **2 : 1**.
+
+      Check: (2 x 90 + 1 x 120)/3 = 300/3 = 100.
+  - problem: "How many kg of rice at Rs 45 per kg must be mixed with 20 kg of rice at Rs 30 per kg so that the mixture costs Rs 40 per kg?"
+    solution_md: |
+      (Rs 45 rice) : (Rs 30 rice) = (40 - 30) : (45 - 40) = 2 : 1.
+
+      Rs 45 rice = 2 x 20 = **40 kg**.
+  - problem: "A 75-litre mixture has milk and water in the ratio 2 : 1. How much water must be added to make the ratio 1 : 2?"
+    solution_md: |
+      Milk = 50 litres, water = 25 litres. Milk is fixed, and in the new mixture it is 1 part, so water must be 100 litres.
+
+      Add 100 - 25 = **75 litres**.
+  - problem: "A vessel has 60 litres of pure milk. 6 litres is drawn off and replaced by water, and this is done twice more (each time 6 litres of the mixture is drawn). How much milk is left?"
+    solution_md: |
+      Three operations, each leaving 9/10: 60 x (9/10)^3 = 60 x 0.729 = **43.74 litres**.
+  - problem: "In what ratio must a grocer mix sugar at Rs 36 per kg and Rs 44 per kg so that selling the mixture at Rs 46.20 per kg gives a gain of 10%?"
+    solution_md: |
+      CP of the mixture = 46.20 x 100/110 = Rs 42.
+
+      (44 - 42) : (42 - 36) = 2 : 6 = **1 : 3**.
+traps:
+  - "Reversing the alligation ratio. The quantity of the cheaper kind is (dearer - mean), not (mean - cheaper)."
+  - "Giving milk : water when water : milk is asked, or the reverse. Both orders are usually in the options."
+  - "Using the selling price as the mean when a gain percent is given."
+  - "Taking the plain mean of the two prices when the quantities are unequal."
+  - "Answering with the final quantity of water instead of the amount added."
+  - "Adding 10% of the old mixture to raise water from 10% to 20%; the total also grows, so the fixed milk must be used."
+  - "In replacement, subtracting the same amount each time (50 - 10 - 10); after the first operation the liquid removed is no longer pure."
+  - "Miscounting operations: 'repeated two more times' means three operations."
+high_yield:
+  - "Ratio in which two varieties at given prices are mixed for a given mean price (alligation)."
+  - "Quantity of one variety to be mixed with a known quantity of the other."
+  - "Water to be added to a milk-water mixture to change the ratio (for example 2 : 1 to 1 : 2)."
+  - "Water mixed with milk so that the mixture is worth a given price."
+  - "Repeated replacement: amount of pure liquid left after two or three operations."
+quiz_ids: [A-q_mixture-001, A-q_mixture-002, A-q_mixture-003, A-q_mixture-004, A-q_mixture-005, A-q_mixture-006, A-q_mixture-007, A-q_mixture-009, A-q_mixture-011, A-q_mixture-014]

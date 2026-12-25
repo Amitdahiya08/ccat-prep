@@ -13,16 +13,17 @@
     ],
     "answer": 1,
     "explanation": "A number is divisible by 8 if its last three digits are. 816 ÷ 8 = 102, while 812, 814 and 818 leave remainders 4, 6 and 2. Checking only the last two digits is not enough for 8.",
-    "high_yield": false,
+    "high_yield": true,
     "tags": [
       "divisibility-8"
-    ]
+    ],
+    "source_pattern": "divisibility by 8"
   },
   {
     "id": "A-q_numsys-002",
     "section": "A",
     "topic": "q_numsys",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "question": "Two numbers have HCF 5 and LCM 60, and their sum is 35. What is the sum of their reciprocals?",
     "options": [
       "7/12",
@@ -32,89 +33,11 @@
     ],
     "answer": 2,
     "explanation": "Product of the numbers = HCF × LCM = 5 × 60 = 300. 1/a + 1/b = (a + b)/ab = 35/300 = 7/60 (the numbers are 15 and 20).",
-    "high_yield": true,
+    "high_yield": false,
     "tags": [
       "hcf-lcm-product"
     ],
     "source_pattern": "HCF x LCM = product of numbers"
-  },
-  {
-    "id": "A-q_numsys-003",
-    "section": "A",
-    "topic": "q_numsys",
-    "difficulty": "medium",
-    "question": "How many numbers from 1 to 100 are divisible by neither 2 nor 3?",
-    "options": [
-      "34",
-      "17",
-      "31",
-      "33"
-    ],
-    "answer": 3,
-    "explanation": "Divisible by 2: 50; by 3: 33; by both (6): 16. Divisible by 2 or 3 = 50 + 33 − 16 = 67, so neither = 100 − 67 = 33. Forgetting to add back the overlap gives 17.",
-    "high_yield": false,
-    "tags": [
-      "inclusion-exclusion"
-    ]
-  },
-  {
-    "id": "A-q_numsys-004",
-    "section": "A",
-    "topic": "q_numsys",
-    "difficulty": "medium",
-    "question": "What is the sum of the digits of the smallest four-digit number divisible by 12?",
-    "options": [
-      "9",
-      "85",
-      "10",
-      "12"
-    ],
-    "answer": 0,
-    "explanation": "1000 ÷ 12 leaves remainder 4, so the next multiple is 1000 + 8 = 1008. Digit sum = 1 + 0 + 0 + 8 = 9.",
-    "high_yield": false,
-    "tags": [
-      "divisibility",
-      "multiples"
-    ]
-  },
-  {
-    "id": "A-q_numsys-005",
-    "section": "A",
-    "topic": "q_numsys",
-    "difficulty": "hard",
-    "question": "For every integer n, the expression n³ − n is always divisible by:",
-    "options": [
-      "4",
-      "6",
-      "8",
-      "9"
-    ],
-    "answer": 1,
-    "explanation": "n³ − n = (n−1)·n·(n+1) is a product of three consecutive integers, so it is divisible by 2 and by 3, i.e. by 6. n = 2 gives 6, which is not a multiple of 4, 8 or 9.",
-    "high_yield": false,
-    "tags": [
-      "divisibility",
-      "consecutive-integers"
-    ]
-  },
-  {
-    "id": "A-q_numsys-006",
-    "section": "A",
-    "topic": "q_numsys",
-    "difficulty": "hard",
-    "question": "What are the last two digits of 35^20?",
-    "options": [
-      "75",
-      "35",
-      "25",
-      "05"
-    ],
-    "answer": 2,
-    "explanation": "35² = 1225 ends in 25, and any number ending in 25 multiplied by 35 alternates between 75 and 25: 35^1 → 35, 35^2 → 25, 35^3 → 75, 35^4 → 25. Even powers end in 25, so 35^20 ends in 25.",
-    "high_yield": false,
-    "tags": [
-      "last-two-digits"
-    ]
   },
   {
     "id": "A-q_numsys-007",
@@ -133,7 +56,8 @@
     "high_yield": false,
     "tags": [
       "hcf-fractions"
-    ]
+    ],
+    "source_pattern": "HCF of fractions"
   },
   {
     "id": "A-q_numsys-008",
@@ -153,7 +77,8 @@
     "tags": [
       "divisibility",
       "largest-number"
-    ]
+    ],
+    "source_pattern": "largest 4-digit number divisible by n"
   },
   {
     "id": "A-q_numsys-009",
@@ -169,29 +94,11 @@
     ],
     "answer": 1,
     "explanation": "Test odd numbers against 3, 5 and 7: the primes are 41, 43, 47, 53 and 59, which is 5. 49 = 7² and 57 = 3 × 19 are the usual false primes.",
-    "high_yield": false,
+    "high_yield": true,
     "tags": [
       "primes"
-    ]
-  },
-  {
-    "id": "A-q_numsys-010",
-    "section": "A",
-    "topic": "q_numsys",
-    "difficulty": "medium",
-    "question": "What is the sum of all positive factors of 36?",
-    "options": [
-      "81",
-      "90",
-      "91",
-      "96"
     ],
-    "answer": 2,
-    "explanation": "36 = 2² × 3². Sum of factors = (1 + 2 + 4)(1 + 3 + 9) = 7 × 13 = 91. Listing: 1, 2, 3, 4, 6, 9, 12, 18, 36 also totals 91 (90 forgets the factor 1).",
-    "high_yield": false,
-    "tags": [
-      "factors"
-    ]
+    "source_pattern": "counting primes in a range"
   },
   {
     "id": "A-q_numsys-011",
@@ -206,7 +113,7 @@
       "9:36 a.m."
     ],
     "answer": 3,
-    "explanation": "They coincide after LCM(12, 18) = 36 minutes, i.e. at 9:36 a.m. The sum 30 or the product 216 are not common multiples of both gaps in the smallest sense.",
+    "explanation": "They ring together again after LCM(12, 18) = 36 minutes, that is at 9:36 a.m. 9:30 uses the sum 12 + 18, which is not a multiple of either interval.",
     "high_yield": true,
     "tags": [
       "lcm",
@@ -215,65 +122,539 @@
     "source_pattern": "bells ringing together"
   },
   {
-    "id": "A-q_numsys-012",
+    "id": "A-q_numsys-015",
     "section": "A",
     "topic": "q_numsys",
-    "difficulty": "medium",
-    "question": "Add the binary numbers 1011 and 1101.",
-    "options": [
-      "11000",
-      "10110",
-      "11001",
-      "10100"
-    ],
-    "answer": 0,
-    "explanation": "Convert: 1011 = 11 and 1101 = 13, sum 24 = 16 + 8 = 11000 in binary. Column addition: 1+1 = 10 carries ripple through to a fifth digit.",
-    "high_yield": true,
-    "tags": [
-      "binary",
-      "addition"
-    ],
-    "source_pattern": "binary arithmetic"
-  },
-  {
-    "id": "A-q_numsys-013",
-    "section": "A",
-    "topic": "q_numsys",
-    "difficulty": "medium",
-    "question": "The decimal number 83 is written in octal as:",
-    "options": [
-      "132",
-      "123",
-      "321",
-      "143"
-    ],
-    "answer": 1,
-    "explanation": "83 ÷ 8 = 10 remainder 3; 10 ÷ 8 = 1 remainder 2; 1 ÷ 8 = 0 remainder 1. Read bottom-up: 123. Check: 64 + 16 + 3 = 83.",
-    "high_yield": true,
-    "tags": [
-      "octal",
-      "base-conversion"
-    ],
-    "source_pattern": "decimal to octal"
-  },
-  {
-    "id": "A-q_numsys-014",
-    "section": "A",
-    "topic": "q_numsys",
-    "difficulty": "medium",
-    "question": "How many two-digit numbers leave remainder 3 when divided by 7?",
+    "difficulty": "easy",
+    "question": "The highest common factor of 48 and 108 is:",
     "options": [
       "12",
-      "14",
-      "13",
-      "15"
+      "6",
+      "18",
+      "24"
+    ],
+    "answer": 0,
+    "explanation": "48 = 2^4 × 3 and 108 = 2^2 × 3^3, so HCF = 2^2 × 3 = 12. 24 divides 48 but not 108; 6 is a common factor but not the highest.",
+    "high_yield": true,
+    "tags": [
+      "hcf"
+    ],
+    "source_pattern": "HCF of two numbers"
+  },
+  {
+    "id": "A-q_numsys-016",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "easy",
+    "question": "Find the LCM of 12, 18 and 30.",
+    "options": [
+      "90",
+      "360",
+      "180",
+      "540"
     ],
     "answer": 2,
-    "explanation": "Such numbers are 7k + 3. For 10 ≤ 7k + 3 ≤ 99 we need k from 1 to 13 (10, 17, …, 94), which is 13 numbers.",
+    "explanation": "12 = 2^2 × 3, 18 = 2 × 3^2, 30 = 2 × 3 × 5. LCM = 2^2 × 3^2 × 5 = 180. 90 is not a multiple of 12; 360 is a common multiple but not the least.",
+    "high_yield": true,
+    "tags": [
+      "lcm"
+    ],
+    "source_pattern": "LCM of three numbers"
+  },
+  {
+    "id": "A-q_numsys-017",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "medium",
+    "question": "The HCF of two numbers is 8 and their LCM is 240. If one of the numbers is 48, the other number is:",
+    "options": [
+      "30",
+      "56",
+      "40",
+      "80"
+    ],
+    "answer": 2,
+    "explanation": "Product of two numbers = HCF × LCM, so the other number = (8 × 240) / 48 = 40. 80 has HCF 16 with 48, not 8.",
+    "high_yield": true,
+    "tags": [
+      "hcf",
+      "lcm",
+      "product-rule"
+    ],
+    "source_pattern": "HCF × LCM = product of two numbers"
+  },
+  {
+    "id": "A-q_numsys-018",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "medium",
+    "question": "Two numbers are in the ratio 4 : 5 and their LCM is 180. The smaller of the two numbers is:",
+    "options": [
+      "45",
+      "36",
+      "27",
+      "20"
+    ],
+    "answer": 1,
+    "explanation": "Let the numbers be 4x and 5x. Their LCM is 20x = 180, so x = 9 and the numbers are 36 and 45. 45 is the larger number, not the smaller.",
     "high_yield": false,
     "tags": [
-      "remainder",
-      "counting"
-    ]
+      "lcm",
+      "ratio"
+    ],
+    "source_pattern": "numbers in a ratio with given LCM"
+  },
+  {
+    "id": "A-q_numsys-019",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "medium",
+    "question": "Find the least number which leaves a remainder of 4 when divided by each of 6, 9, 15 and 18.",
+    "options": [
+      "94",
+      "90",
+      "86",
+      "184"
+    ],
+    "answer": 0,
+    "explanation": "LCM of 6, 9, 15 and 18 is 90. The required number is 90 + 4 = 94. 90 itself leaves remainder 0, and 184 works but is not the least.",
+    "high_yield": true,
+    "tags": [
+      "lcm",
+      "remainder"
+    ],
+    "source_pattern": "least number leaving the same remainder"
+  },
+  {
+    "id": "A-q_numsys-020",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "hard",
+    "question": "Find the greatest number that will divide 47, 83 and 155 so as to leave the same remainder in each case.",
+    "options": [
+      "12",
+      "36",
+      "18",
+      "24"
+    ],
+    "answer": 1,
+    "explanation": "Take the differences: 83 − 47 = 36, 155 − 83 = 72, 155 − 47 = 108. Their HCF is 36 (each number leaves remainder 11). 12 and 18 also give equal remainders but are not the greatest.",
+    "high_yield": false,
+    "tags": [
+      "hcf",
+      "remainder"
+    ],
+    "source_pattern": "greatest number leaving the same remainder"
+  },
+  {
+    "id": "A-q_numsys-021",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "medium",
+    "question": "The HCF of 1.75, 5.6 and 7 is:",
+    "options": [
+      "0.35",
+      "0.7",
+      "0.07",
+      "3.5"
+    ],
+    "answer": 0,
+    "explanation": "Write them with two decimal places: 1.75, 5.60, 7.00, that is 175, 560 and 700 hundredths. HCF of 175, 560 and 700 is 35, so the HCF is 0.35. 0.7 does not divide 1.75 exactly.",
+    "high_yield": true,
+    "tags": [
+      "hcf",
+      "decimals"
+    ],
+    "source_pattern": "HCF of decimals"
+  },
+  {
+    "id": "A-q_numsys-022",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "medium",
+    "question": "The greatest number which divides 65 and 117 leaving remainders 5 and 9 respectively is:",
+    "options": [
+      "6",
+      "13",
+      "18",
+      "12"
+    ],
+    "answer": 3,
+    "explanation": "The number must divide 65 − 5 = 60 and 117 − 9 = 108 exactly. HCF of 60 and 108 is 12. 13 divides 65 and 117 exactly, so it leaves remainder 0, not 5 and 9.",
+    "high_yield": false,
+    "tags": [
+      "hcf",
+      "remainder"
+    ],
+    "source_pattern": "greatest number leaving given remainders"
+  },
+  {
+    "id": "A-q_numsys-023",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "medium",
+    "question": "The product of two numbers is 2028 and their HCF is 13. Their LCM is:",
+    "options": [
+      "169",
+      "1014",
+      "156",
+      "144"
+    ],
+    "answer": 2,
+    "explanation": "LCM = product / HCF = 2028 / 13 = 156. The two numbers are 39 and 52.",
+    "high_yield": false,
+    "tags": [
+      "hcf",
+      "lcm",
+      "product-rule"
+    ],
+    "source_pattern": "HCF × LCM = product of two numbers"
+  },
+  {
+    "id": "A-q_numsys-024",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "medium",
+    "question": "Three ropes of lengths 42 m, 49 m and 63 m are to be cut into pieces of equal length without any wastage. What is the greatest possible length of each piece?",
+    "options": [
+      "3 m",
+      "9 m",
+      "7 m",
+      "21 m"
+    ],
+    "answer": 2,
+    "explanation": "The greatest length that divides all three exactly is the HCF of 42, 49 and 63, which is 7 m. 21 divides 42 and 63 but not 49.",
+    "high_yield": false,
+    "tags": [
+      "hcf",
+      "word-problem"
+    ],
+    "source_pattern": "HCF word problem"
+  },
+  {
+    "id": "A-q_numsys-025",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "easy",
+    "question": "What least number must be added to 2500 so that the sum is exactly divisible by 19?",
+    "options": [
+      "11",
+      "9",
+      "7",
+      "8"
+    ],
+    "answer": 3,
+    "explanation": "2500 = 19 × 131 + 11. To reach the next multiple of 19 add 19 − 11 = 8. The remainder 11 is the number to subtract, not to add.",
+    "high_yield": true,
+    "tags": [
+      "divisibility",
+      "least-number"
+    ],
+    "source_pattern": "least number to be added"
+  },
+  {
+    "id": "A-q_numsys-026",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "medium",
+    "question": "What least number must be subtracted from 1936 so that the remainder is exactly divisible by 17?",
+    "options": [
+      "2",
+      "13",
+      "14",
+      "None of these"
+    ],
+    "answer": 3,
+    "explanation": "1936 = 17 × 113 + 15, so 15 must be subtracted. 15 is not among the first three options (2 is the number that would have to be added), so the answer is 'None of these'.",
+    "high_yield": true,
+    "tags": [
+      "divisibility",
+      "least-number"
+    ],
+    "source_pattern": "least number to be subtracted"
+  },
+  {
+    "id": "A-q_numsys-027",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "medium",
+    "question": "Which of the following numbers is divisible by each one of 4, 9 and 11?",
+    "options": [
+      "2394",
+      "2376",
+      "2332",
+      "2484"
+    ],
+    "answer": 1,
+    "explanation": "2376: last two digits 76 are divisible by 4, digit sum 18 is divisible by 9, and (2 + 7) − (3 + 6) = 0 so it is divisible by 11. 2394 fails for 4, 2332 fails for 9 and 2484 fails for 11.",
+    "high_yield": true,
+    "tags": [
+      "divisibility"
+    ],
+    "source_pattern": "number divisible by each of several numbers"
+  },
+  {
+    "id": "A-q_numsys-028",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "easy",
+    "question": "Which digit should replace the blank in 63_41 so that the number is divisible by 9?",
+    "options": [
+      "4",
+      "2",
+      "3",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "A number is divisible by 9 when its digit sum is. 6 + 3 + 4 + 1 = 14, and the next multiple of 9 is 18, so the missing digit is 4.",
+    "high_yield": false,
+    "tags": [
+      "divisibility"
+    ],
+    "source_pattern": "missing digit for divisibility by 9"
+  },
+  {
+    "id": "A-q_numsys-029",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "medium",
+    "question": "Which of the following numbers is exactly divisible by 11?",
+    "options": [
+      "72919",
+      "72909",
+      "72929",
+      "72939"
+    ],
+    "answer": 0,
+    "explanation": "For 72919: sum of digits in odd places = 7 + 9 + 9 = 25, in even places = 2 + 1 = 3; the difference 22 is a multiple of 11. For 72909, 72929 and 72939 the difference is 23, 21 and 20.",
+    "high_yield": false,
+    "tags": [
+      "divisibility"
+    ],
+    "source_pattern": "divisibility by 11"
+  },
+  {
+    "id": "A-q_numsys-030",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "easy",
+    "question": "How many prime numbers are there less than 50?",
+    "options": [
+      "14",
+      "16",
+      "17",
+      "15"
+    ],
+    "answer": 3,
+    "explanation": "They are 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43 and 47: 15 primes. Counting 1 as a prime gives the wrong answer 16.",
+    "high_yield": true,
+    "tags": [
+      "primes"
+    ],
+    "source_pattern": "counting primes in a range"
+  },
+  {
+    "id": "A-q_numsys-031",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "medium",
+    "question": "The number of prime numbers between 60 and 100 is:",
+    "options": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "answer": 1,
+    "explanation": "61, 67, 71, 73, 79, 83, 89 and 97: 8 primes. 91 = 7 × 13 and 87 = 3 × 29 are not prime.",
+    "high_yield": false,
+    "tags": [
+      "primes"
+    ],
+    "source_pattern": "counting primes in a range"
+  },
+  {
+    "id": "A-q_numsys-032",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "easy",
+    "question": "6 + 66 + 666 + 6666 = ?",
+    "options": [
+      "7304",
+      "7440",
+      "7404",
+      "6404"
+    ],
+    "answer": 2,
+    "explanation": "6 + 66 = 72; 72 + 666 = 738; 738 + 6666 = 7404.",
+    "high_yield": true,
+    "tags": [
+      "simplification"
+    ],
+    "source_pattern": "stock sum of repeated digits"
+  },
+  {
+    "id": "A-q_numsys-033",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "easy",
+    "question": "If 1250 × A = 750, then A = ?",
+    "options": [
+      "2/3",
+      "3/5",
+      "3/4",
+      "5/3"
+    ],
+    "answer": 1,
+    "explanation": "A = 750 / 1250 = 3/5. 5/3 is the reciprocal (1250 / 750).",
+    "high_yield": true,
+    "tags": [
+      "simple-equation"
+    ],
+    "source_pattern": "one-variable equation"
+  },
+  {
+    "id": "A-q_numsys-034",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "easy",
+    "question": "0.5 × 0.5 + 0.5 ÷ 5 = ?",
+    "options": [
+      "0.15",
+      "0.25",
+      "0.35",
+      "0.45"
+    ],
+    "answer": 2,
+    "explanation": "Do multiplication and division before addition: 0.25 + 0.1 = 0.35. Working strictly left to right gives the wrong value 0.15.",
+    "high_yield": false,
+    "tags": [
+      "simplification",
+      "decimals"
+    ],
+    "source_pattern": "decimal simplification (BODMAS)"
+  },
+  {
+    "id": "A-q_numsys-035",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "medium",
+    "question": "Three-fifths of a number exceeds half of the same number by 30. The number is:",
+    "options": [
+      "300",
+      "150",
+      "200",
+      "600"
+    ],
+    "answer": 0,
+    "explanation": "3x/5 − x/2 = x/10 = 30, so x = 300. Check: 180 − 150 = 30.",
+    "high_yield": false,
+    "tags": [
+      "number-problem",
+      "fractions"
+    ],
+    "source_pattern": "problems on numbers"
+  },
+  {
+    "id": "A-q_numsys-036",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "medium",
+    "question": "The sum of three consecutive odd numbers is 87. The largest of the three numbers is:",
+    "options": [
+      "29",
+      "27",
+      "33",
+      "31"
+    ],
+    "answer": 3,
+    "explanation": "The middle number is 87 / 3 = 29, so the numbers are 27, 29 and 31. 29 is the middle number, not the largest.",
+    "high_yield": false,
+    "tags": [
+      "number-problem"
+    ],
+    "source_pattern": "consecutive numbers"
+  },
+  {
+    "id": "A-q_numsys-037",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "medium",
+    "question": "What is the unit digit of 7^95?",
+    "options": [
+      "1",
+      "7",
+      "9",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "Unit digits of powers of 7 repeat in a cycle of 4: 7, 9, 3, 1. 95 leaves remainder 3 when divided by 4, so the unit digit is the third in the cycle, 3.",
+    "high_yield": true,
+    "tags": [
+      "unit-digit"
+    ],
+    "source_pattern": "unit digit of a power"
+  },
+  {
+    "id": "A-q_numsys-038",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "medium",
+    "question": "A number when divided by 56 leaves a remainder of 29. If the same number is divided by 8, the remainder will be:",
+    "options": [
+      "5",
+      "3",
+      "4",
+      "7"
+    ],
+    "answer": 0,
+    "explanation": "The number is 56k + 29. Since 56 is a multiple of 8, the remainder on dividing by 8 is the remainder of 29, which is 5.",
+    "high_yield": true,
+    "tags": [
+      "remainder"
+    ],
+    "source_pattern": "remainder with a factor of the divisor"
+  },
+  {
+    "id": "A-q_numsys-039",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "hard",
+    "question": "What is the remainder when 2^31 is divided by 5?",
+    "options": [
+      "1",
+      "3",
+      "2",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "Remainders of powers of 2 on division by 5 repeat as 2, 4, 3, 1. 31 leaves remainder 3 when divided by 4, so the remainder is the third in the cycle, 3.",
+    "high_yield": false,
+    "tags": [
+      "remainder"
+    ],
+    "source_pattern": "remainder of a power"
+  },
+  {
+    "id": "A-q_numsys-040",
+    "section": "A",
+    "topic": "q_numsys",
+    "difficulty": "medium",
+    "question": "Which of the following statements is NOT correct?",
+    "options": [
+      "Every number divisible by 9 is also divisible by 3",
+      "A number is divisible by 4 if its last two digits form a number divisible by 4",
+      "Every number divisible by 3 is also divisible by 9",
+      "1 is neither a prime number nor a composite number"
+    ],
+    "answer": 2,
+    "explanation": "6 is divisible by 3 but not by 9, so that statement is false. The reverse (divisible by 9 implies divisible by 3) is true, and the other two are standard facts.",
+    "high_yield": false,
+    "tags": [
+      "divisibility",
+      "primes",
+      "statement"
+    ],
+    "source_pattern": "which statement is not correct"
   }
 ]

@@ -1,0 +1,88 @@
+id: ai_ml
+title: "Machine Learning, Neural Networks & NLP Basics"
+section: B
+group: "Big Data & AI"
+summary: >-
+  The three types of machine learning with their standard examples and algorithms, classification vs regression vs
+  clustering, training and test data, neural-network and deep-learning terms, and NLP and computer-vision basics.
+  Questions are one-line theory: "which is an example of...", "... is based on", "which is NOT...".
+est_minutes: 43
+concepts:
+  - heading: What machine learning is
+    body_md: |
+      **Machine Learning (ML)** = a part of AI in which systems **learn from data and improve with experience without being explicitly programmed**.
+
+      Three types: **supervised, unsupervised, reinforcement**. Any other name in a "which is NOT a type" question is fake.
+  - heading: The three types of learning
+    body_md: |
+      | | Supervised | Unsupervised | Reinforcement |
+      |---|---|---|---|
+      | Data | **Labelled** (input + correct output) | **Unlabelled** | No dataset; an agent interacts with an environment |
+      | Learns by | Mapping inputs to known outputs | Finding hidden patterns / groups | **Rewards and penalties** (trial and error) |
+      | Tasks | **Classification, regression** | **Clustering**, association, dimensionality reduction | Choosing actions that maximise total reward |
+      | Algorithms | Linear regression, logistic regression, decision tree | **K-means**, hierarchical clustering, association rule mining | (names not asked) |
+      | Examples | Spam detection, price prediction, image classification, fraud detection from labelled records | Grouping customers by buying behaviour, grouping similar news articles | Game-playing programs, robots learning to walk |
+
+      A **labelled dataset** contains data together with its target value (the correct answer) for every example.
+  - heading: Classification vs regression vs clustering
+    body_md: |
+      | Task | Output | Learning type | Example |
+      |---|---|---|---|
+      | **Classification** | A category (spam / not spam, benign / malignant) | Supervised | Loan "repaid" or "defaulted" |
+      | **Regression** | A continuous number | Supervised | House price, temperature |
+      | **Clustering** | Groups of similar items, no predefined categories | Unsupervised | Customer segments |
+
+      Note: **logistic regression is a classification algorithm** despite its name, and it is supervised.
+  - heading: Training, testing and data preparation
+    body_md: |
+      - **Training data:** the data the model learns from. **Test data:** separate, unseen data used to check the trained model.
+      - **Data cleaning / preprocessing:** removing errors, duplicates and missing values before analysis or training.
+  - heading: Neural networks and deep learning
+    body_md: |
+      - An **artificial neural network** is inspired by the **human brain**: connected artificial neurons arranged in layers.
+      - Layers: **input layer → hidden layer(s) → output layer**. Hidden layers sit between input and output.
+      - **Activation function:** decides the output a neuron passes on to the next layer (transforms the input signal into an output).
+      - **Deep learning** = machine learning with neural networks that have **many layers**. Tool: **TensorFlow** (Kafka, MongoDB, Hadoop and Tableau are not deep-learning tools).
+  - heading: NLP and computer vision
+    body_md: |
+      - **Natural Language Processing (NLP):** enables computers to understand, interpret and process **human language** (text or speech).
+      - NLP applications: language translation, chatbots, voice assistants, sentiment analysis, text summarisation.
+      - **Text classification** = assigning predefined categories to text. **Sentiment analysis** = finding the opinion or emotion in text.
+      - **Question Answering (QA) system:** gives a direct answer to a question asked in natural language (not just a list of documents).
+      - **Computer vision:** enables machines to interpret images and video (face recognition, object detection).
+formulas: []
+shortcuts:
+  - "Labelled = supervised. Unlabelled = unsupervised. Rewards = reinforcement."
+  - "Category answer = classification. Number answer = regression. No categories given = clustering."
+  - "K-means, or anything with \"clustering\" or \"association\" in its name, is unsupervised."
+  - "Language (text, speech, translation, chatbot) = NLP. Images and video = computer vision."
+  - "Brain = neural network. Many layers = deep learning."
+worked_examples:
+  - problem: "Which of the following is an unsupervised learning algorithm? (a) Decision tree (b) K-means clustering (c) Linear regression (d) Logistic regression"
+    solution_md: "**K-means clustering.** It groups unlabelled data. The other three need labelled data, so they are supervised."
+  - problem: "Reinforcement learning is based on: (a) supervised learning (b) labelled data (c) a feedback system with rewards (d) clustering"
+    solution_md: "**A feedback system with rewards.** The agent tries actions and learns from rewards and penalties. Labelled data is the mark of supervised learning."
+  - problem: "Which is an example of unsupervised learning? (a) Spam detection (b) Image classification (c) Clustering customer behaviour (d) Stock price prediction"
+    solution_md: "**Clustering customer behaviour.** No labels are given. (a) and (b) are classification and (d) is regression: all supervised."
+  - problem: "A model predicts whether a customer will leave (yes / no) from past labelled records. Which task is it?"
+    solution_md: "**Classification** (supervised). The output is one of two categories. If it predicted the amount the customer will spend, it would be regression."
+  - problem: "What does a chatbot primarily rely on? (a) Computer vision (b) Reinforcement learning (c) NLP (d) Genetic algorithms"
+    solution_md: "**NLP.** A chatbot has to understand and produce human language."
+traps:
+  - "Classification is supervised; clustering is unsupervised. They are the most swapped pair in the options."
+  - "Logistic regression and decision trees are supervised. Only K-means (clustering) is the unsupervised one in the usual option list."
+  - "Regression predicts a number, not a category."
+  - "Reinforcement learning has no labelled dataset, but it is not unsupervised learning: its mark is the reward signal."
+  - "\"Speech recognition only\" is too narrow a definition of NLP; NLP is understanding and processing human language in general."
+  - "Recognising objects or faces in images is computer vision, not NLP."
+  - "A QA system answers the question directly; retrieving documents by keyword is ordinary search."
+  - "Test data is not used for training; it is kept aside to check the model."
+high_yield:
+  - "Supervised learning = trained on labelled data; examples are classification and regression (spam detection, price prediction)."
+  - "Unsupervised learning = unlabelled data; clustering; K-means; grouping customers."
+  - "Reinforcement learning = rewards and penalties."
+  - "\"Which of the following is an example of supervised / unsupervised learning?\" in both task and algorithm form."
+  - "Classification vs regression vs clustering."
+  - "NLP definition and applications (translation, chatbots)."
+  - "Neural networks are inspired by the human brain; input, hidden and output layers; deep learning uses many-layered neural networks."
+quiz_ids: [B-ai_ml-001, B-ai_ml-003, B-ai_ml-004, B-ai_ml-005, B-ai_ml-010, B-ai_ml-011, B-ai_ml-012, B-ai_ml-014, B-ai_ml-017, B-ai_ml-018, B-ai_ml-022, B-ai_ml-029, B-ai_ml-033, B-ai_ml-035, B-ai_ml-036]

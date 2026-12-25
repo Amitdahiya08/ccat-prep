@@ -1,0 +1,328 @@
+[
+  {
+    "id": "A-r_misc-001",
+    "section": "A",
+    "topic": "r_misc",
+    "difficulty": "medium",
+    "question": "In the given number sequence, how many 5's are immediately preceded by 3 and immediately followed by 8?\n\n3 5 8 2 5 8 3 5 7 3 5 8 9 3 5 8 4 5 3 8 5 3 5 6",
+    "options": [
+      "3",
+      "2",
+      "4",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "Look at every 5 and check both neighbours. The groups 3 5 8 occur three times (1st-3rd, 10th-12th and 14th-16th numbers). 2 5 8 fails on the left side, and 3 5 7 and 3 5 6 fail on the right side.",
+    "high_yield": true,
+    "tags": [
+      "digit-counting"
+    ],
+    "source_pattern": "count digits preceded by X and followed by Y"
+  },
+  {
+    "id": "A-r_misc-002",
+    "section": "A",
+    "topic": "r_misc",
+    "difficulty": "medium",
+    "question": "How many 6's in the following sequence are immediately preceded by 4 but not immediately followed by 9?\n\n4 6 9 2 4 6 3 6 4 6 9 1 4 6 5 9 6 4 6 2 7 4 6 9",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": "The pair 4 6 occurs six times. In three of them the next number is 9 (4 6 9), which must be left out. The other three are 4 6 3, 4 6 5 and 4 6 2, so the answer is 3. Six counts every 4 6 and ignores the second condition.",
+    "high_yield": false,
+    "tags": [
+      "digit-counting"
+    ],
+    "source_pattern": "count digits preceded by X but not followed by Y"
+  },
+  {
+    "id": "A-r_misc-003",
+    "section": "A",
+    "topic": "r_misc",
+    "difficulty": "easy",
+    "question": "In the letter sequence given below, how many R's are immediately followed by a vowel?\n\nB A T R E K A L U R I T R O M R D A R S",
+    "options": [
+      "2",
+      "4",
+      "3",
+      "5"
+    ],
+    "answer": 2,
+    "explanation": "There are five R's. They are followed by E, I, O, D and S in turn. Only E, I and O are vowels, so three R's qualify. A vowel standing before an R (as in U R) does not count.",
+    "high_yield": false,
+    "tags": [
+      "letter-counting"
+    ],
+    "source_pattern": "count letters followed by a vowel"
+  },
+  {
+    "id": "A-r_misc-004",
+    "section": "A",
+    "topic": "r_misc",
+    "difficulty": "medium",
+    "question": "Which letter in the word 'EXAMINATION' does not change its position when the letters of the word are written in reverse order?",
+    "options": [
+      "M",
+      "I",
+      "A",
+      "N"
+    ],
+    "answer": 3,
+    "explanation": "The word has 11 letters. When a word with an odd number of letters is reversed, only the middle letter, here the 6th, stays where it was. The 6th letter of EXAMINATION is N.",
+    "high_yield": true,
+    "tags": [
+      "word-reversal",
+      "letter-position"
+    ],
+    "source_pattern": "letter that keeps its position when the word is reversed"
+  },
+  {
+    "id": "A-r_misc-005",
+    "section": "A",
+    "topic": "r_misc",
+    "difficulty": "easy",
+    "question": "If the letters of the word 'DEVELOPMENT' are written in reverse order, which letter will be fourth from the left?",
+    "options": [
+      "M",
+      "P",
+      "E",
+      "O"
+    ],
+    "answer": 0,
+    "explanation": "Fourth from the left after reversing is the same as fourth from the right in the original word. Counting from the right end of DEVELOPMENT: T, N, E, M. The letter is M. (E is the fourth letter of the original word.)",
+    "high_yield": false,
+    "tags": [
+      "word-reversal",
+      "letter-position"
+    ],
+    "source_pattern": "letter position after reversing a word"
+  },
+  {
+    "id": "A-r_misc-006",
+    "section": "A",
+    "topic": "r_misc",
+    "difficulty": "medium",
+    "question": "A monkey climbs a 26 m high greased pole. In the first minute it climbs 6 m and in the next minute it slips down 2 m, and it goes on in this way. In how many minutes will the monkey first reach the top of the pole?",
+    "options": [
+      "13 minutes",
+      "11 minutes",
+      "12 minutes",
+      "10 minutes"
+    ],
+    "answer": 1,
+    "explanation": "Every 2 minutes the monkey gains 6 - 2 = 4 m, so after 10 minutes it is at 20 m. In the 11th minute it climbs 6 m and reaches 26 m, the top, before any further slip. Dividing 26 by 4 and doubling (13 minutes) forgets that the last climb is not followed by a slip.",
+    "high_yield": true,
+    "tags": [
+      "monkey-pole"
+    ],
+    "source_pattern": "monkey climbs a pole and slips back"
+  },
+  {
+    "id": "A-r_misc-007",
+    "section": "A",
+    "topic": "r_misc",
+    "difficulty": "medium",
+    "question": "A frog is at the bottom of a well 30 m deep. Every day it climbs up 5 m and every night it slips back 3 m. On which day will the frog reach the top of the well?",
+    "options": [
+      "15th day",
+      "13th day",
+      "14th day",
+      "10th day"
+    ],
+    "answer": 2,
+    "explanation": "The net gain is 2 m per full day, so after 13 days and nights the frog is at 26 m. On the 14th day it climbs 5 m, which takes it past 30 m, so it is out on the 14th day. 30 / 2 = 15 ignores that the last climb needs no slip.",
+    "high_yield": false,
+    "tags": [
+      "monkey-pole"
+    ],
+    "source_pattern": "climb and slip (well) puzzle"
+  },
+  {
+    "id": "A-r_misc-008",
+    "section": "A",
+    "topic": "r_misc",
+    "difficulty": "easy",
+    "question": "A school peon told a visitor, \"The bell is rung at regular intervals of 40 minutes. The last bell was rung 15 minutes ago and the next bell is due at 11:20 a.m.\" At what time did the peon give this information?",
+    "options": [
+      "10:40 a.m.",
+      "11:05 a.m.",
+      "10:45 a.m.",
+      "10:55 a.m."
+    ],
+    "answer": 3,
+    "explanation": "The last bell rang 40 minutes before 11:20, that is at 10:40 a.m. The peon spoke 15 minutes after it, at 10:55 a.m. 10:40 is the time of the last bell, not the time of speaking.",
+    "high_yield": true,
+    "tags": [
+      "bell-interval"
+    ],
+    "source_pattern": "bell rung at regular intervals, find the time of speaking"
+  },
+  {
+    "id": "A-r_misc-009",
+    "section": "A",
+    "topic": "r_misc",
+    "difficulty": "medium",
+    "question": "A clock takes 6 seconds to strike 4 o'clock. How long will it take to strike 10 o'clock?",
+    "options": [
+      "18 seconds",
+      "15 seconds",
+      "20 seconds",
+      "12 seconds"
+    ],
+    "answer": 0,
+    "explanation": "Four strokes have 3 gaps between them, so each gap is 6 / 3 = 2 seconds. Ten strokes have 9 gaps, which take 9 x 2 = 18 seconds. Taking 1.5 seconds per stroke (15 seconds) counts strokes instead of gaps.",
+    "high_yield": false,
+    "tags": [
+      "bell-interval",
+      "gaps"
+    ],
+    "source_pattern": "strokes of a clock: count the intervals"
+  },
+  {
+    "id": "A-r_misc-010",
+    "section": "A",
+    "topic": "r_misc",
+    "difficulty": "easy",
+    "question": "What is always present in a competition?",
+    "options": [
+      "Prize",
+      "Participants",
+      "Spectators",
+      "Referee"
+    ],
+    "answer": 1,
+    "explanation": "A competition cannot exist without participants. It can be held without a prize, without spectators and without a referee, so those are not essential.",
+    "high_yield": true,
+    "tags": [
+      "essential-part"
+    ],
+    "source_pattern": "what is always present in X"
+  },
+  {
+    "id": "A-r_misc-011",
+    "section": "A",
+    "topic": "r_misc",
+    "difficulty": "easy",
+    "question": "Which of the following does a river always have?",
+    "options": [
+      "Boats",
+      "Bridge",
+      "Banks",
+      "Delta"
+    ],
+    "answer": 2,
+    "explanation": "Every river flows between two banks. Boats and bridges are added by people, and only some rivers form a delta where they meet the sea.",
+    "high_yield": false,
+    "tags": [
+      "essential-part"
+    ],
+    "source_pattern": "what is always present in X"
+  },
+  {
+    "id": "A-r_misc-012",
+    "section": "A",
+    "topic": "r_misc",
+    "difficulty": "easy",
+    "question": "A number is greater than 4 but less than 9. Also, it is greater than 7 but less than 12. The number is:",
+    "options": [
+      "6",
+      "7",
+      "10",
+      "8"
+    ],
+    "answer": 3,
+    "explanation": "The first condition allows 5, 6, 7, 8 and the second allows 8, 9, 10, 11. Only 8 satisfies both. 7 fails because the number must be greater than 7.",
+    "high_yield": true,
+    "tags": [
+      "number-range"
+    ],
+    "source_pattern": "number that fits two ranges"
+  },
+  {
+    "id": "A-r_misc-013",
+    "section": "A",
+    "topic": "r_misc",
+    "difficulty": "hard",
+    "question": "Three friends bought a gift together. Aman paid half as much as Bela, and Bela paid 3/4 as much as Chirag. What fraction of the total cost did Bela pay?",
+    "options": [
+      "6/17",
+      "3/17",
+      "8/17",
+      "3/8"
+    ],
+    "answer": 0,
+    "explanation": "Take Chirag's share as 8 parts. Bela paid 3/4 of 8 = 6 parts and Aman paid half of 6 = 3 parts. The total is 17 parts, so Bela paid 6/17. (3/17 is Aman's share and 8/17 is Chirag's.)",
+    "high_yield": true,
+    "tags": [
+      "fraction-puzzle"
+    ],
+    "source_pattern": "fraction word puzzle: who paid what share"
+  },
+  {
+    "id": "A-r_misc-014",
+    "section": "A",
+    "topic": "r_misc",
+    "difficulty": "easy",
+    "question": "Which set of mathematical signs, put in place of the question marks in the given order, makes the expression correct?\n\n48 ? 6 ? 4 ? 32",
+    "options": [
+      "+, −, =",
+      "÷, ×, =",
+      "×, ÷, =",
+      "−, ×, ="
+    ],
+    "answer": 1,
+    "explanation": "48 ÷ 6 × 4 = 8 × 4 = 32, which is correct. The others give 48 + 6 − 4 = 50, 48 × 6 ÷ 4 = 72 and 48 − 6 × 4 = 24.",
+    "high_yield": false,
+    "tags": [
+      "math-operations",
+      "insert-signs"
+    ],
+    "source_pattern": "choose the signs that make the expression correct"
+  },
+  {
+    "id": "A-r_misc-015",
+    "section": "A",
+    "topic": "r_misc",
+    "difficulty": "medium",
+    "question": "If '+' means '÷', '−' means '×', '×' means '+' and '÷' means '−', then what is the value of 18 + 6 − 4 × 5 ÷ 3?",
+    "options": [
+      "12",
+      "17",
+      "14",
+      "20"
+    ],
+    "answer": 2,
+    "explanation": "Replace the signs first: 18 ÷ 6 × 4 + 5 − 3. Then apply BODMAS: 18 ÷ 6 = 3, 3 × 4 = 12, 12 + 5 − 3 = 14.",
+    "high_yield": false,
+    "tags": [
+      "math-operations",
+      "sign-substitution"
+    ],
+    "source_pattern": "sign substitution, then BODMAS"
+  },
+  {
+    "id": "A-r_misc-016",
+    "section": "A",
+    "topic": "r_misc",
+    "difficulty": "hard",
+    "question": "Which two signs should be interchanged to make the following equation correct?\n\n18 ÷ 3 + 4 × 2 − 5 = 21",
+    "options": [
+      "÷ and −",
+      "+ and −",
+      "÷ and ×",
+      "+ and ×"
+    ],
+    "answer": 3,
+    "explanation": "Interchanging + and × gives 18 ÷ 3 × 4 + 2 − 5 = 24 + 2 − 5 = 21, which is correct. As written the left side is 6 + 8 − 5 = 9, and interchanging + and − gives 6 − 8 + 5 = 3.",
+    "high_yield": false,
+    "tags": [
+      "math-operations",
+      "interchange-signs"
+    ],
+    "source_pattern": "interchange two signs to balance the equation"
+  }
+]

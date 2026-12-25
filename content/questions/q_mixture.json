@@ -1,0 +1,297 @@
+[
+  {
+    "id": "A-q_mixture-001",
+    "section": "A",
+    "topic": "q_mixture",
+    "difficulty": "easy",
+    "question": "In what ratio must rice at Rs 48 per kg be mixed with rice at Rs 60 per kg so that the mixture is worth Rs 52 per kg?",
+    "options": [
+      "1:2",
+      "2:1",
+      "2:3",
+      "3:2"
+    ],
+    "answer": 1,
+    "explanation": "Alligation: cheaper : dearer = (60 - 52) : (52 - 48) = 8 : 4 = 2 : 1. The mean is nearer 48, so more of the cheaper rice is needed; 1:2 is the reversed ratio.",
+    "high_yield": true,
+    "tags": [
+      "alligation",
+      "price"
+    ],
+    "source_pattern": "ratio of two varieties for a given mean price"
+  },
+  {
+    "id": "A-q_mixture-002",
+    "section": "A",
+    "topic": "q_mixture",
+    "difficulty": "medium",
+    "question": "How many kilograms of wheat costing Rs 32 per kg must be mixed with 30 kg of wheat costing Rs 24 per kg so that the mixture costs Rs 30 per kg?",
+    "options": [
+      "10 kg",
+      "60 kg",
+      "90 kg",
+      "45 kg"
+    ],
+    "answer": 2,
+    "explanation": "Alligation: (Rs 32 wheat) : (Rs 24 wheat) = (30 - 24) : (32 - 30) = 3 : 1. So the Rs 32 wheat = 3 x 30 = 90 kg. Reversing the ratio gives the wrong 10 kg.",
+    "high_yield": true,
+    "tags": [
+      "alligation",
+      "quantity"
+    ],
+    "source_pattern": "quantity to mix with a given quantity"
+  },
+  {
+    "id": "A-q_mixture-003",
+    "section": "A",
+    "topic": "q_mixture",
+    "difficulty": "medium",
+    "question": "In what ratio must water be mixed with milk costing Rs 60 per litre so that the mixture is worth Rs 48 per litre? (Give the ratio as water : milk.)",
+    "options": [
+      "4:1",
+      "1:5",
+      "5:4",
+      "1:4"
+    ],
+    "answer": 3,
+    "explanation": "Water costs Rs 0. Alligation: water : milk = (60 - 48) : (48 - 0) = 12 : 48 = 1 : 4. 4:1 is milk : water.",
+    "high_yield": true,
+    "tags": [
+      "alligation",
+      "water"
+    ],
+    "source_pattern": "water mixed with milk for a given price"
+  },
+  {
+    "id": "A-q_mixture-004",
+    "section": "A",
+    "topic": "q_mixture",
+    "difficulty": "easy",
+    "question": "A 60-litre mixture contains milk and water in the ratio 7 : 3. How many litres of water must be added to make the ratio 7 : 5?",
+    "options": [
+      "12 litres",
+      "10 litres",
+      "18 litres",
+      "15 litres"
+    ],
+    "answer": 0,
+    "explanation": "Milk = 42 L, water = 18 L. Milk does not change, so 7 parts = 42 and one part = 6. Water must be 5 x 6 = 30 L, so add 30 - 18 = 12 L.",
+    "high_yield": true,
+    "tags": [
+      "mixture",
+      "adding-water"
+    ],
+    "source_pattern": "water added to change the ratio"
+  },
+  {
+    "id": "A-q_mixture-005",
+    "section": "A",
+    "topic": "q_mixture",
+    "difficulty": "easy",
+    "question": "10 kg of sugar costing Rs 40 per kg is mixed with 15 kg of sugar costing Rs 50 per kg. What is the cost price of the mixture per kg?",
+    "options": [
+      "Rs 45",
+      "Rs 46",
+      "Rs 44",
+      "Rs 47"
+    ],
+    "answer": 1,
+    "explanation": "Total cost = 400 + 750 = Rs 1150 for 25 kg, i.e. Rs 46 per kg. The simple mean Rs 45 ignores the unequal quantities.",
+    "high_yield": false,
+    "tags": [
+      "mixture",
+      "mean-price"
+    ],
+    "source_pattern": "mean price of a mixture"
+  },
+  {
+    "id": "A-q_mixture-006",
+    "section": "A",
+    "topic": "q_mixture",
+    "difficulty": "medium",
+    "question": "A container holds 50 litres of pure milk. 10 litres is drawn off and replaced by water. Then 10 litres of the mixture is drawn off and again replaced by water. How much milk is now in the container?",
+    "options": [
+      "30 litres",
+      "40 litres",
+      "32 litres",
+      "36 litres"
+    ],
+    "answer": 2,
+    "explanation": "Each operation leaves (1 - 10/50) = 4/5 of the milk. After two operations: 50 x 4/5 x 4/5 = 32 litres. Subtracting 10 litres twice (30) is wrong because the second lot removed is not pure milk.",
+    "high_yield": true,
+    "tags": [
+      "mixture",
+      "replacement"
+    ],
+    "source_pattern": "repeated replacement"
+  },
+  {
+    "id": "A-q_mixture-007",
+    "section": "A",
+    "topic": "q_mixture",
+    "difficulty": "hard",
+    "question": "A tank contains 80 litres of pure juice. 8 litres is taken out and replaced by water. This process of taking out 8 litres of the mixture and replacing it by water is repeated two more times. How much juice does the tank now contain?",
+    "options": [
+      "58.32 litres",
+      "56 litres",
+      "64.8 litres",
+      "52.49 litres"
+    ],
+    "answer": 0,
+    "explanation": "Three operations in all, each leaving 9/10 of the juice: 80 x (9/10)^3 = 80 x 0.729 = 58.32 litres. 64.8 is after two operations and 56 comes from subtracting 8 three times.",
+    "high_yield": true,
+    "tags": [
+      "mixture",
+      "replacement"
+    ],
+    "source_pattern": "repeated replacement, three times"
+  },
+  {
+    "id": "A-q_mixture-008",
+    "section": "A",
+    "topic": "q_mixture",
+    "difficulty": "hard",
+    "question": "In what ratio must a grocer mix two varieties of pulses costing Rs 50 per kg and Rs 65 per kg respectively so that by selling the mixture at Rs 66 per kg he gains 10%?",
+    "options": [
+      "2:1",
+      "1:3",
+      "3:2",
+      "1:2"
+    ],
+    "answer": 3,
+    "explanation": "Cost price of the mixture = 66 x 100/110 = Rs 60 per kg. Alligation: (65 - 60) : (60 - 50) = 5 : 10 = 1 : 2. Use the cost price, not the selling price, as the mean.",
+    "high_yield": false,
+    "tags": [
+      "alligation",
+      "profit"
+    ],
+    "source_pattern": "mixing ratio for a given gain percent"
+  },
+  {
+    "id": "A-q_mixture-009",
+    "section": "A",
+    "topic": "q_mixture",
+    "difficulty": "medium",
+    "question": "In what ratio must a solution of 25% alcohol strength be mixed with a solution of 50% alcohol strength to get a mixture of 40% alcohol strength?",
+    "options": [
+      "3:2",
+      "2:3",
+      "1:2",
+      "3:5"
+    ],
+    "answer": 1,
+    "explanation": "Alligation: (50 - 40) : (40 - 25) = 10 : 15 = 2 : 3. The mean is nearer 50%, so more of the stronger solution is needed.",
+    "high_yield": false,
+    "tags": [
+      "alligation",
+      "percentage-strength"
+    ],
+    "source_pattern": "mixing two strengths"
+  },
+  {
+    "id": "A-q_mixture-010",
+    "section": "A",
+    "topic": "q_mixture",
+    "difficulty": "medium",
+    "question": "A merchant has 50 kg of sugar, part of which he sells at 10% profit and the rest at 25% profit. He gains 16% on the whole. What quantity is sold at 25% profit?",
+    "options": [
+      "30 kg",
+      "25 kg",
+      "20 kg",
+      "15 kg"
+    ],
+    "answer": 2,
+    "explanation": "Alligation on profit %: (at 10%) : (at 25%) = (25 - 16) : (16 - 10) = 9 : 6 = 3 : 2. Quantity at 25% = 2/5 x 50 = 20 kg; 30 kg is sold at 10%.",
+    "high_yield": false,
+    "tags": [
+      "alligation",
+      "profit"
+    ],
+    "source_pattern": "two parts sold at different profits"
+  },
+  {
+    "id": "A-q_mixture-011",
+    "section": "A",
+    "topic": "q_mixture",
+    "difficulty": "medium",
+    "question": "A mixture of 40 litres of milk and water contains 10% water. How much water must be added to make the water 20% of the new mixture?",
+    "options": [
+      "5 litres",
+      "4 litres",
+      "8 litres",
+      "10 litres"
+    ],
+    "answer": 0,
+    "explanation": "Milk = 36 L and it does not change. In the new mixture milk is 80%, so the total = 36/0.8 = 45 L. Water to add = 45 - 40 = 5 L. Adding 4 L (10% of 40) gives only 8/44, about 18%.",
+    "high_yield": false,
+    "tags": [
+      "mixture",
+      "adding-water",
+      "percentage-strength"
+    ],
+    "source_pattern": "water added to change its percentage"
+  },
+  {
+    "id": "A-q_mixture-012",
+    "section": "A",
+    "topic": "q_mixture",
+    "difficulty": "medium",
+    "question": "The ratio of milk to water in 30 litres of a mixture is 7 : 3. How much milk must be added to make the ratio 4 : 1?",
+    "options": [
+      "6 litres",
+      "12 litres",
+      "9 litres",
+      "15 litres"
+    ],
+    "answer": 3,
+    "explanation": "Milk = 21 L, water = 9 L. Water does not change, so 1 part = 9 L and milk must be 4 x 9 = 36 L. Add 36 - 21 = 15 L.",
+    "high_yield": false,
+    "tags": [
+      "mixture",
+      "adding-milk"
+    ],
+    "source_pattern": "milk added to change the ratio"
+  },
+  {
+    "id": "A-q_mixture-013",
+    "section": "A",
+    "topic": "q_mixture",
+    "difficulty": "hard",
+    "question": "Vessel A contains milk and water in the ratio 3 : 1 and vessel B contains milk and water in the ratio 1 : 1. In what ratio should the mixtures from A and B be mixed to get a new mixture with milk and water in the ratio 2 : 1?",
+    "options": [
+      "1:2",
+      "2:1",
+      "3:2",
+      "1:1"
+    ],
+    "answer": 1,
+    "explanation": "Milk fraction: A = 3/4, B = 1/2, required = 2/3. Alligation: A : B = (2/3 - 1/2) : (3/4 - 2/3) = 1/6 : 1/12 = 2 : 1.",
+    "high_yield": false,
+    "tags": [
+      "alligation",
+      "two-vessels"
+    ],
+    "source_pattern": "two mixtures combined for a given ratio"
+  },
+  {
+    "id": "A-q_mixture-014",
+    "section": "A",
+    "topic": "q_mixture",
+    "difficulty": "easy",
+    "question": "A 45-litre mixture contains milk and water in the ratio 2 : 1. How much water must be added to make the ratio of milk to water 1 : 2?",
+    "options": [
+      "30 litres",
+      "15 litres",
+      "45 litres",
+      "60 litres"
+    ],
+    "answer": 2,
+    "explanation": "Milk = 30 L, water = 15 L. For 1 : 2 the water must be 2 x 30 = 60 L, so add 60 - 15 = 45 L. 60 litres is the final water, not the amount added.",
+    "high_yield": true,
+    "tags": [
+      "mixture",
+      "adding-water"
+    ],
+    "source_pattern": "water added to change the ratio"
+  }
+]

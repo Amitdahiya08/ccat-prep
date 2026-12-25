@@ -1,0 +1,844 @@
+[
+  {
+    "id": "B-oop_adv-001",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "medium",
+    "question": "Which of the following operators cannot be overloaded in C++?",
+    "options": [
+      "`[]`",
+      "`->`",
+      "`()`",
+      "`::`"
+    ],
+    "answer": 3,
+    "explanation": "The scope resolution operator `::` can never be overloaded (the list is `.`, `.*`, `::`, `?:`, `sizeof`, `typeid`). `[]`, `->` and `()` can be overloaded, though only as member functions.",
+    "high_yield": true,
+    "tags": [
+      "operator-overloading",
+      "cannot-overload"
+    ],
+    "source_pattern": "operator that cannot be overloaded"
+  },
+  {
+    "id": "B-oop_adv-002",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "medium",
+    "question": "Which one of these C++ operators can NOT be overloaded?",
+    "options": [
+      "`new`",
+      "`?:`",
+      "`<<`",
+      "`==`"
+    ],
+    "answer": 1,
+    "explanation": "The conditional (ternary) operator `?:` cannot be overloaded. `new`, `<<` and `==` are all overloadable.",
+    "high_yield": true,
+    "tags": [
+      "operator-overloading",
+      "cannot-overload"
+    ],
+    "source_pattern": "operator that cannot be overloaded"
+  },
+  {
+    "id": "B-oop_adv-003",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "medium",
+    "question": "Identify the operator that cannot be overloaded.",
+    "options": [
+      "`->` (arrow)",
+      "`++` (increment)",
+      "`,` (comma)",
+      "`.` (member access)"
+    ],
+    "answer": 3,
+    "explanation": "The dot operator cannot be overloaded, whereas the arrow operator can (as a member function). Increment and comma are overloadable too.",
+    "high_yield": true,
+    "tags": [
+      "operator-overloading",
+      "cannot-overload"
+    ],
+    "source_pattern": "operator that cannot be overloaded"
+  },
+  {
+    "id": "B-oop_adv-004",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "hard",
+    "question": "Which list contains ONLY operators that cannot be overloaded in C++?",
+    "options": [
+      "`sizeof`, `.*`, `::`, `?:`",
+      "`sizeof`, `new`, `::`, `?:`",
+      "`.`, `->`, `::`, `?:`",
+      "`=`, `()`, `[]`, `->`"
+    ],
+    "answer": 0,
+    "explanation": "The non-overloadable operators are `.`, `.*`, `::`, `?:`, `sizeof` (and `typeid`). `new` and `->` can be overloaded; `=`, `()`, `[]`, `->` are the ones that must be members, not the ones that are forbidden.",
+    "high_yield": true,
+    "tags": [
+      "operator-overloading",
+      "cannot-overload",
+      "list"
+    ],
+    "source_pattern": "list of operators that cannot be overloaded"
+  },
+  {
+    "id": "B-oop_adv-005",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "medium",
+    "question": "Which of the following operators CAN be overloaded in C++?",
+    "options": [
+      "`sizeof`",
+      "`.*`",
+      "`new`",
+      "`::`"
+    ],
+    "answer": 2,
+    "explanation": "`new` (and `delete`) can be overloaded. `sizeof`, `.*` and `::` are on the list of operators that can never be overloaded.",
+    "high_yield": false,
+    "tags": [
+      "operator-overloading",
+      "can-overload"
+    ],
+    "source_pattern": "operator that can be overloaded"
+  },
+  {
+    "id": "B-oop_adv-006",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "medium",
+    "question": "Which operator can be overloaded only as a member function of a class?",
+    "options": [
+      "`=`",
+      "`+`",
+      "`==`",
+      "`<<`"
+    ],
+    "answer": 0,
+    "explanation": "Assignment `=` must be a non-static member function, like `()`, `[]` and `->`. The other three may be members or non-member (friend) functions.",
+    "high_yield": true,
+    "tags": [
+      "operator-overloading",
+      "member-only"
+    ],
+    "source_pattern": "operator overloadable only as a member"
+  },
+  {
+    "id": "B-oop_adv-007",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "medium",
+    "question": "Which of these operators cannot be overloaded using a friend function?",
+    "options": [
+      "`+`",
+      "`()`",
+      "`<`",
+      "`-`"
+    ],
+    "answer": 1,
+    "explanation": "The function call operator `()` must be a member function, so a friend cannot overload it (same for `=`, `[]`, `->`). Arithmetic and relational operators can be friends.",
+    "high_yield": true,
+    "tags": [
+      "operator-overloading",
+      "friend",
+      "member-only"
+    ],
+    "source_pattern": "operator that cannot use a friend function"
+  },
+  {
+    "id": "B-oop_adv-008",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "hard",
+    "question": "Which of the following operators can be overloaded with a friend function?",
+    "options": [
+      "`=`",
+      "`+`",
+      "`[]`",
+      "`->`"
+    ],
+    "answer": 1,
+    "explanation": "`+` can be a member or a friend. `=`, `[]` and `->` (and `()`) are restricted to member functions.",
+    "high_yield": false,
+    "tags": [
+      "operator-overloading",
+      "friend"
+    ],
+    "source_pattern": "operator that can use a friend function"
+  },
+  {
+    "id": "B-oop_adv-009",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "medium",
+    "question": "To make `cout << obj;` work for an object of a user-defined class, `operator<<` is overloaded as:",
+    "options": [
+      "A non-member (usually friend) function",
+      "A member function of the user-defined class",
+      "A static member function of the user-defined class",
+      "A virtual member function of the user-defined class"
+    ],
+    "answer": 0,
+    "explanation": "The left operand of `<<` is cout (an ostream), not an object of the class, so the operator cannot be a member of the class. It is written as a non-member function, usually declared friend.",
+    "high_yield": true,
+    "tags": [
+      "operator-overloading",
+      "stream-insertion",
+      "friend"
+    ],
+    "source_pattern": "<< cannot be overloaded as a member of the class"
+  },
+  {
+    "id": "B-oop_adv-010",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "easy",
+    "question": "Which keyword is used to define an overloaded operator function in C++?",
+    "options": [
+      "overload",
+      "friend",
+      "virtual",
+      "operator"
+    ],
+    "answer": 3,
+    "explanation": "The function is named with the keyword operator followed by the symbol, e.g. `operator+`. There is no keyword called overload in standard C++.",
+    "high_yield": false,
+    "tags": [
+      "operator-overloading",
+      "keyword"
+    ],
+    "source_pattern": "operator keyword"
+  },
+  {
+    "id": "B-oop_adv-011",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "medium",
+    "question": "A binary operator such as `+` is overloaded as a non-static member function of a class. How many explicit arguments does the operator function take?",
+    "options": [
+      "0",
+      "2",
+      "3",
+      "1"
+    ],
+    "answer": 3,
+    "explanation": "The left operand is the object that calls the function (passed through this), so only the right operand is an explicit argument. A friend version would take 2.",
+    "high_yield": false,
+    "tags": [
+      "operator-overloading",
+      "arguments"
+    ],
+    "source_pattern": "number of arguments of an operator function"
+  },
+  {
+    "id": "B-oop_adv-012",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "hard",
+    "question": "A unary operator such as `-` (negation) is overloaded using a friend function. How many arguments does the friend function take?",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "A friend function has no this pointer, so the single operand must be passed explicitly: 1 argument. As a member function it would take 0.",
+    "high_yield": false,
+    "tags": [
+      "operator-overloading",
+      "arguments",
+      "friend"
+    ],
+    "source_pattern": "number of arguments of an operator function"
+  },
+  {
+    "id": "B-oop_adv-013",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "medium",
+    "question": "Which statement about operator overloading is WRONG?",
+    "options": [
+      "It can change the number of operands an operator takes",
+      "It cannot change the precedence of an operator",
+      "It cannot be used to create new operator symbols",
+      "At least one operand must be of a user-defined type"
+    ],
+    "answer": 0,
+    "explanation": "Overloading cannot alter the arity (number of operands), precedence or associativity of an operator, and cannot invent new operators. The other three statements are correct rules.",
+    "high_yield": true,
+    "tags": [
+      "operator-overloading",
+      "rules",
+      "wrong-statement"
+    ],
+    "source_pattern": "rules of operator overloading: which is wrong"
+  },
+  {
+    "id": "B-oop_adv-014",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "medium",
+    "question": "Which is a valid declaration of an overloaded `+` operator as a member function of class Complex?",
+    "options": [
+      "`Complex +operator(const Complex &c);`",
+      "`operator Complex +(const Complex &c);`",
+      "`Complex operator+(const Complex &c);`",
+      "`Complex overload+(const Complex &c);`"
+    ],
+    "answer": 2,
+    "explanation": "The form is: return type, the keyword operator, the symbol, then the parameter list. As a member, binary + takes one parameter.",
+    "high_yield": false,
+    "tags": [
+      "operator-overloading",
+      "syntax"
+    ],
+    "source_pattern": "valid operator function prototype"
+  },
+  {
+    "id": "B-oop_adv-015",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "easy",
+    "question": "Operator overloading is an example of:",
+    "options": [
+      "Run-time polymorphism",
+      "Dynamic binding",
+      "Data abstraction",
+      "Compile-time polymorphism"
+    ],
+    "answer": 3,
+    "explanation": "The compiler selects the operator function from the operand types, so it is compile-time (static) polymorphism, like function overloading.",
+    "high_yield": false,
+    "tags": [
+      "operator-overloading",
+      "compile-time"
+    ],
+    "source_pattern": "operator overloading = compile-time polymorphism"
+  },
+  {
+    "id": "B-oop_adv-016",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "easy",
+    "question": "In C++, an exception is raised using the keyword:",
+    "options": [
+      "try",
+      "catch",
+      "raise",
+      "throw"
+    ],
+    "answer": 3,
+    "explanation": "throw raises (throws) the exception; try marks the guarded code and catch handles it. raise is not a C++ keyword.",
+    "high_yield": true,
+    "tags": [
+      "exception-handling",
+      "throw"
+    ],
+    "source_pattern": "exception is raised using throw"
+  },
+  {
+    "id": "B-oop_adv-017",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "easy",
+    "question": "Which of the following is NOT a keyword used for exception handling in C++?",
+    "options": [
+      "finally",
+      "try",
+      "catch",
+      "throw"
+    ],
+    "answer": 0,
+    "explanation": "C++ exception handling uses only try, catch and throw. finally is not a C++ keyword.",
+    "high_yield": true,
+    "tags": [
+      "exception-handling",
+      "keywords"
+    ],
+    "source_pattern": "keywords of exception handling"
+  },
+  {
+    "id": "B-oop_adv-018",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "easy",
+    "question": "Which of the following most precisely defines an exception?",
+    "options": [
+      "A compile-time error",
+      "A syntax error",
+      "A run-time error",
+      "A linker error"
+    ],
+    "answer": 2,
+    "explanation": "An exception is an abnormal condition that arises while the program is running, such as division by zero. Compile-time, syntax and linker errors are found before the program runs.",
+    "high_yield": true,
+    "tags": [
+      "exception-handling",
+      "definition"
+    ],
+    "source_pattern": "exception = run-time error"
+  },
+  {
+    "id": "B-oop_adv-019",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "medium",
+    "question": "A try block contains code that may throw an exception, but in a particular run no exception is thrown. The program then:",
+    "options": [
+      "Executes the first catch block and then continues",
+      "Terminates as soon as the try block ends",
+      "Skips the catch blocks and continues with the code after them",
+      "Executes the default catch block"
+    ],
+    "answer": 2,
+    "explanation": "If nothing is thrown, the whole try block runs, all its catch handlers are skipped and execution continues after the last catch.",
+    "high_yield": true,
+    "tags": [
+      "exception-handling",
+      "flow"
+    ],
+    "source_pattern": "flow when no exception is thrown"
+  },
+  {
+    "id": "B-oop_adv-020",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "medium",
+    "question": "The handler `catch(...)` in C++:",
+    "options": [
+      "Catches an exception of any type",
+      "Catches only exceptions of type int",
+      "Catches only exceptions thrown by library functions",
+      "Rethrows every exception to the caller"
+    ],
+    "answer": 0,
+    "explanation": "The ellipsis form is the catch-all handler: it matches any exception type, which is why it must be placed last.",
+    "high_yield": false,
+    "tags": [
+      "exception-handling",
+      "catch-all"
+    ],
+    "source_pattern": "catch-all handler"
+  },
+  {
+    "id": "B-oop_adv-021",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "medium",
+    "question": "An exception is thrown but no matching catch handler is found anywhere in the program. What happens?",
+    "options": [
+      "The exception is ignored and execution continues",
+      "Control goes back to the start of the try block",
+      "The function terminate() is called and the program ends abnormally",
+      "The compiler reports an error for the missing handler"
+    ],
+    "answer": 2,
+    "explanation": "An uncaught exception leads to a call of terminate(), which by default aborts the program. This happens at run time, so the compiler does not complain.",
+    "high_yield": false,
+    "tags": [
+      "exception-handling",
+      "uncaught"
+    ],
+    "source_pattern": "uncaught exception"
+  },
+  {
+    "id": "B-oop_adv-022",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "easy",
+    "question": "Statements that may cause an exception are placed inside the ______ block.",
+    "options": [
+      "try",
+      "catch",
+      "throw",
+      "exception"
+    ],
+    "answer": 0,
+    "explanation": "The guarded code goes in the try block; the handlers that follow are catch blocks.",
+    "high_yield": false,
+    "tags": [
+      "exception-handling",
+      "try"
+    ],
+    "source_pattern": "try block"
+  },
+  {
+    "id": "B-oop_adv-023",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "hard",
+    "question": "Which statement about exception handling in C++ is WRONG?",
+    "options": [
+      "One try block can be followed by several catch blocks",
+      "A value of a built-in type such as int can be thrown",
+      "If `catch(...)` is used, it must be the last handler",
+      "A catch block can be written without any try block before it"
+    ],
+    "answer": 3,
+    "explanation": "A catch handler must immediately follow a try block (or another catch of the same try); on its own it is a syntax error. The other three statements are true.",
+    "high_yield": false,
+    "tags": [
+      "exception-handling",
+      "wrong-statement"
+    ],
+    "source_pattern": "exception handling: which is wrong"
+  },
+  {
+    "id": "B-oop_adv-024",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "medium",
+    "question": "What is the output of this code?\n\n```cpp\n#include <iostream>\nusing namespace std;\nint main() {\n    try {\n        throw 5;\n        cout << \"A\";\n    }\n    catch (int x) {\n        cout << \"B\" << x;\n    }\n    cout << \"C\";\n    return 0;\n}\n```",
+    "options": [
+      "AB5C",
+      "B5C",
+      "B5",
+      "A5C"
+    ],
+    "answer": 1,
+    "explanation": "throw leaves the try block at once, so A is never printed. The int handler prints B5, and execution then continues after the catch, printing C.",
+    "high_yield": false,
+    "tags": [
+      "exception-handling",
+      "output"
+    ],
+    "source_pattern": "try/catch flow output"
+  },
+  {
+    "id": "B-oop_adv-025",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "easy",
+    "question": "Generic programming (genericity) is supported in C++ through:",
+    "options": [
+      "Inheritance",
+      "Virtual functions",
+      "Templates",
+      "Friend functions"
+    ],
+    "answer": 2,
+    "explanation": "Function templates and class templates let one piece of code work for many data types, which is genericity.",
+    "high_yield": true,
+    "tags": [
+      "templates",
+      "genericity"
+    ],
+    "source_pattern": "genericity is supported by templates"
+  },
+  {
+    "id": "B-oop_adv-026",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "easy",
+    "question": "Which of the following correctly begins the definition of a function template?",
+    "options": [
+      "`template <class T>`",
+      "`generic <class T>`",
+      "`template class T;`",
+      "`class template <T>`"
+    ],
+    "answer": 0,
+    "explanation": "A template starts with the keyword template followed by the parameter list in angle brackets, using class or typename for a type parameter.",
+    "high_yield": false,
+    "tags": [
+      "templates",
+      "syntax"
+    ],
+    "source_pattern": "template declaration syntax"
+  },
+  {
+    "id": "B-oop_adv-027",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "medium",
+    "question": "A function template `big(T a, T b)` is called once with two int values and once with two double values. The different versions of the function are generated:",
+    "options": [
+      "By the compiler, at compile time",
+      "By the linker, when the program is loaded",
+      "By the operating system, at run time",
+      "By the programmer, who must write each version"
+    ],
+    "answer": 0,
+    "explanation": "The compiler instantiates a separate function for each type used; this happens at compile time, so templates add no run-time cost.",
+    "high_yield": false,
+    "tags": [
+      "templates",
+      "instantiation"
+    ],
+    "source_pattern": "templates are resolved at compile time"
+  },
+  {
+    "id": "B-oop_adv-028",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "medium",
+    "question": "RTTI (Run-Time Type Information) can be applied to which type of class?",
+    "options": [
+      "Polymorphic class",
+      "Template class",
+      "Friend class",
+      "Static class"
+    ],
+    "answer": 0,
+    "explanation": "RTTI works only for polymorphic classes, that is classes with at least one virtual function, because the type information is reached through the vtable.",
+    "high_yield": true,
+    "tags": [
+      "rtti",
+      "polymorphic"
+    ],
+    "source_pattern": "RTTI needs a polymorphic class"
+  },
+  {
+    "id": "B-oop_adv-029",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "medium",
+    "question": "Which operator is used to obtain the actual type of an object at run time in C++?",
+    "options": [
+      "`sizeof`",
+      "`typedef`",
+      "`new`",
+      "`typeid`"
+    ],
+    "answer": 3,
+    "explanation": "typeid (together with dynamic_cast) is the RTTI mechanism. sizeof gives a size at compile time and typedef only creates an alias for a type.",
+    "high_yield": false,
+    "tags": [
+      "rtti",
+      "typeid"
+    ],
+    "source_pattern": "RTTI operators"
+  },
+  {
+    "id": "B-oop_adv-030",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "easy",
+    "question": "What is the purpose of the namespace feature in C++?",
+    "options": [
+      "To reserve memory for the names used in a program",
+      "To group names so that name collisions are avoided",
+      "To hide the data members of a class",
+      "To pack the members of a structure tightly"
+    ],
+    "answer": 1,
+    "explanation": "A namespace is a named scope; identical names in different namespaces do not clash. It has nothing to do with memory allocation or access control.",
+    "high_yield": false,
+    "tags": [
+      "namespace"
+    ],
+    "source_pattern": "use of namespace"
+  },
+  {
+    "id": "B-oop_adv-031",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "easy",
+    "question": "Which of the following is FALSE about `cin`?",
+    "options": [
+      "It is an object of the input stream class",
+      "It represents the standard input device",
+      "It is a predefined function",
+      "It is used with the `>>` operator"
+    ],
+    "answer": 2,
+    "explanation": "cin is a predefined object of class istream, not a function. It stands for the standard input device and is used with the extraction operator `>>`.",
+    "high_yield": false,
+    "tags": [
+      "streams",
+      "cin"
+    ],
+    "source_pattern": "cin is an object, not a function"
+  },
+  {
+    "id": "B-oop_adv-032",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "easy",
+    "question": "Which stream class can be used to both read from and write to a file?",
+    "options": [
+      "ifstream",
+      "fstream",
+      "ofstream",
+      "iostream"
+    ],
+    "answer": 1,
+    "explanation": "fstream supports input and output on files. ifstream is for reading only, ofstream for writing only, and iostream is not a file stream.",
+    "high_yield": false,
+    "tags": [
+      "streams",
+      "file-streams"
+    ],
+    "source_pattern": "file stream classes"
+  },
+  {
+    "id": "B-oop_adv-033",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "easy",
+    "question": "The `<<` operator used with `cout` is called the:",
+    "options": [
+      "Extraction operator",
+      "Insertion operator",
+      "Scope resolution operator",
+      "Indirection operator"
+    ],
+    "answer": 1,
+    "explanation": "`<<` inserts data into the output stream (insertion or put-to operator). `>>`, used with cin, is the extraction operator.",
+    "high_yield": false,
+    "tags": [
+      "streams",
+      "cout"
+    ],
+    "source_pattern": "insertion and extraction operators"
+  },
+  {
+    "id": "B-oop_adv-034",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "easy",
+    "question": "Which operator is used to allocate memory dynamically in C++?",
+    "options": [
+      "malloc",
+      "new",
+      "alloc",
+      "create"
+    ],
+    "answer": 1,
+    "explanation": "new is the C++ operator for dynamic allocation (and it also calls the constructor). malloc is a library function inherited from C, not an operator.",
+    "high_yield": false,
+    "tags": [
+      "new-delete"
+    ],
+    "source_pattern": "new allocates memory dynamically"
+  },
+  {
+    "id": "B-oop_adv-036",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "medium",
+    "question": "An array is created with `int *p = new int[10];`. Which statement correctly releases it?",
+    "options": [
+      "`delete p[10];`",
+      "`delete [] p;`",
+      "`free [] p;`",
+      "`remove p;`"
+    ],
+    "answer": 1,
+    "explanation": "Memory obtained with `new []` is released with `delete []`. free() belongs to malloc and takes no brackets, and remove is not a C++ operator.",
+    "high_yield": false,
+    "tags": [
+      "new-delete",
+      "syntax"
+    ],
+    "source_pattern": "delete [] for arrays"
+  },
+  {
+    "id": "B-oop_adv-037",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "easy",
+    "question": "Which qualifier tells the compiler that a function must not modify the argument passed to it?",
+    "options": [
+      "static",
+      "inline",
+      "volatile",
+      "const"
+    ],
+    "answer": 3,
+    "explanation": "Declaring a parameter const makes any attempt to change it a compile-time error. static and inline have nothing to do with modification.",
+    "high_yield": false,
+    "tags": [
+      "const"
+    ],
+    "source_pattern": "const qualifier on arguments"
+  },
+  {
+    "id": "B-oop_adv-039",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "medium",
+    "question": "Which of the following cannot be overloaded by a C++ programmer?",
+    "options": [
+      "`%`",
+      "`&&`",
+      "`.*`",
+      "`[]`"
+    ],
+    "answer": 2,
+    "explanation": "The pointer-to-member operator `.*` is on the list of operators that can never be overloaded. `%` and `&&` are overloadable, and `[]` is overloadable as a member function.",
+    "high_yield": true,
+    "tags": [
+      "operator-overloading",
+      "cannot-overload"
+    ],
+    "source_pattern": "operator that cannot be overloaded"
+  },
+  {
+    "id": "B-oop_adv-040",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "medium",
+    "question": "The operator that C++ does not allow to be overloaded is:",
+    "options": [
+      "`sizeof`",
+      "`delete`",
+      "`>>`",
+      "`!`"
+    ],
+    "answer": 0,
+    "explanation": "sizeof cannot be overloaded. delete, the extraction operator >> and logical NOT can all be given a meaning for a class.",
+    "high_yield": true,
+    "tags": [
+      "operator-overloading",
+      "cannot-overload"
+    ],
+    "source_pattern": "operator that cannot be overloaded"
+  },
+  {
+    "id": "B-oop_adv-041",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "medium",
+    "question": "Which operator must be overloaded as a member function and can never be overloaded as a non-member function?",
+    "options": [
+      "`%`",
+      "`>`",
+      "`-=`",
+      "`[]`"
+    ],
+    "answer": 3,
+    "explanation": "The subscript operator `[]` is one of the four member-only operators (`=`, `()`, `[]`, `->`). `%`, `>` and `-=` may be written as members or as non-member (friend) functions.",
+    "high_yield": true,
+    "tags": [
+      "operator-overloading",
+      "member-only"
+    ],
+    "source_pattern": "operator overloaded only as member"
+  },
+  {
+    "id": "B-oop_adv-042",
+    "section": "B",
+    "topic": "oop_adv",
+    "difficulty": "medium",
+    "question": "A friend function can NOT be used to overload which of the following operators?",
+    "options": [
+      "`*=`",
+      "`->`",
+      "`>`",
+      "`/`"
+    ],
+    "answer": 1,
+    "explanation": "The arrow operator `->` must be a non-static member function, like `=`, `()` and `[]`. The other three can be overloaded with friend functions.",
+    "high_yield": true,
+    "tags": [
+      "operator-overloading",
+      "friend"
+    ],
+    "source_pattern": "operator that cannot use friend function"
+  }
+]

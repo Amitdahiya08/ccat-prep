@@ -1,187 +1,148 @@
 id: eng_grammar
-title: Grammar & Sentence Usage
+title: "Grammar: Fill in the Blanks & Usage"
 section: A
 group: English
-summary: A reading chapter on the grammar rules that C-CAT-style papers keep testing - subject-verb agreement, tenses and time words, articles, prepositions, modals, voice, narration and conditionals. Each rule is explained with its reason, a contrast pair and the exact trap an examiner sets.
-est_minutes: 62
+summary: "One-line grammar blanks at school level: subject-verb agreement, tense, prepositions, articles, word form and homophones, plus a few grammar-term one-liners. The June 2019 paper had nine such blanks; recent papers have two to four. Each is decided by one rule, so these are 20-second marks."
+est_minutes: 48
 concepts:
-  - heading: What the grammar questions test and how to approach them
+  - heading: "What the paper asks"
     body_md: |
-      Grammar questions in the English block look like small, separate puzzles, but they draw on a short list of rules that repeat in many disguises. A sentence with a blank, a sentence with an underlined part, or a "change the voice" instruction all test the same handful of ideas: does the verb agree with its subject, is the tense logical, is the article or preposition the usual one, and has the structure (passive, reported speech, conditional) been built correctly. This chapter treats each idea in turn, and explains the reason for each rule so that you can rebuild it from understanding, not only memory.
+      A short sentence with one blank (sometimes two or three) and four short options, for example `Neither C++ nor Java ____ as complicated as Python.` with *are / is / have / has*. No instruction beyond "fill in the blank". The level is school grammar (Wren and Martin is the official reference).
 
-      Your approach to any grammar item should be mechanical. First find the **subject** and the **verb**, and say whether the subject is singular or plural. Second, look for **time words** (*since, for, yesterday, by the time*) and for **structure words** (*if, had, hardly, no sooner*). Third, decide which rule applies and apply it. A calm routine of this kind is quicker and more accurate than relying on "it sounds right", though your ear will help you in the end as a final check.
+      | Type | How often | Typical blank |
+      |---|---|---|
+      | Subject-verb agreement | often | is / are / has / have |
+      | Tense and verb form | often | has been / had been / have been; learn / learnt |
+      | Preposition, phrasal verb | often | in / at / into / up |
+      | Article | often | a / an / the |
+      | Word form | sometimes | risk / risky / risked; sure / surely |
+      | Homophone | sometimes | right / rite / write / wright |
+      | Grammar terms | rare | interjection, transitive, portmanteau |
 
-      By the end of the chapter you should be able to deal with agreement in tricky sentences, choose tenses in sequences of events, pick articles by sound, pair verbs and adjectives with their prepositions, convert between active and passive and between direct and indirect speech, and handle the three conditionals and their inversions.
-  - heading: Subject-verb agreement
+      Voice-change and direct/indirect speech drills are not reported in real papers. Know only the theory line: **only transitive verbs can be put into the passive**.
+  - heading: "Subject-verb agreement"
     body_md: |
-      The basic rule is that a singular subject takes a singular verb and a plural subject takes a plural verb. The difficulty comes from sentences in which something sits between the subject and the verb and tempts you to agree with the wrong noun. In *The list of items ____ on the table*, the subject is *list*, not *items*, so the verb is *is*. A practical technique is to cross out the phrase between the subject and the verb (*of items*, *along with his team*, *of the candidates*) and read the bare sentence.
+      Find the real subject first; ignore the noun next to the blank.
 
-      Several words that look plural are treated as singular, and the examiner knows candidates are tripped by them. **Each, every, either, neither, one of** and **many a** take a singular verb: *Each of the candidates was given a separate seat*; *Either of the two roads leads to the lake*; *One of my friends is studying abroad*; *Many a student has failed the test*. Subjects that end in *-s* but name a single thing are singular too: *news, mathematics, physics, economics, the furniture, information*. *The news is not true*; *Mathematics is my favourite subject*; *The furniture in the room is old*. (Furniture and information are uncountable and never take a plural form.)
-
-      Two phrases are easy to confuse and are tested constantly. **A number of** means *several* and takes a plural verb (*A number of students are absent today*), whereas **the number of** means the count itself and takes a singular verb (*The number of applicants has increased this year*). A memory picture: *a number of* is like *a few*, a crowd of people, while *the number* is one figure, a single total.
-
-      Phrases such as **as well as, along with, together with, in addition to** do not change the number of the subject; the verb agrees with the first subject: *The captain, along with his players, is leaving.* By contrast, **neither ... nor, either ... or, not only ... but also** make the verb agree with the **nearer** subject: *Neither the manager nor the employees were present*, since *employees* is closer and plural. If the order is reversed, so is the verb: *Neither the employees nor the manager was present.*
-  - heading: Tenses and time words
+      | Subject | Verb | Example |
+      |---|---|---|
+      | each, every, either, neither, one of + plural noun | singular | Each of the candidates **was** given a seat. One of my friends **is** abroad. |
+      | neither A nor B / either A or B | agrees with the **nearer** subject | Neither Rohit nor Virat **was** selected. Neither the manager nor the employees **were** present. |
+      | the number of + plural noun | singular | The number of applicants **has** increased. |
+      | a number of + plural noun | plural | A number of students **are** absent. |
+      | news, mathematics, physics, furniture, advice, information | singular | The news **is** not true. Mathematics **is** easy. |
+      | plain plural subject | base form, no -s | Farmers **grow** rice. Muslims **fast** during Ramadan. |
+      | A as well as / along with / together with B | agrees with A | The captain, along with his players, **is** here. |
+  - heading: "Tense and verb form"
     body_md: |
-      A tense is not merely a form; it carries a relationship in time. The simple tenses place an event in the present, past or future. The perfect tenses connect two points in time. The continuous tenses show an action in progress.
-
-      The pair **since** and **for** is tested on its own. *Since* names the **starting point** (*since 2019, since Monday, since morning*), and *for* names the **length** (*for five years, for two hours*). Both belong with the present perfect or the present perfect continuous: *She has been living in Pune since 2019.* Never use the simple past with *since* when the situation continues: *She lives in Pune since 2019* is wrong.
-
-      When two past events are mentioned and one happened before the other, the **earlier one goes in the past perfect** and the later one in the simple past: *By the time we reached the station, the train had left.* The train's departure came first, so it takes *had left*. The past perfect continuous (*had been walking*) emphasises that an action had been going on for a while before another event: *They had been walking for two hours when the rain stopped.*
-
-      Two paired structures follow this pattern. **Hardly/scarcely ... when** and **no sooner ... than** describe an event that followed another almost immediately, and the first clause is in the past perfect with the auxiliary before the subject: *Hardly had he reached the station when the train started*; *No sooner did he arrive than it began to rain* (a form with *did* and the simple past is also accepted). Remember the pairing: *hardly* goes with *when*, *no sooner* goes with *than*.
-
-      A last rule: a fact that is always true stays in the simple present even in a past-tense sentence. *The teacher said that the earth revolves round the sun.* Likewise, after *if, unless, when, as soon as* the present simple stands for the future: *If it rains tomorrow, we will cancel the picnic.*
-  - heading: Articles
+      - **for / since + still going on** → present perfect (continuous): *Man **has been** meddling with nature for a long time now.* Plural subject: *Scientists **have been** studying it for decades.*
+      - **since** + starting point (since 2019, since Monday); **for** + length of time (for five years).
+      - **has / have / had + past participle**: has **written**, have **learnt**, had **left**. Never *has wrote*.
+      - **Earlier of two past actions** → past perfect: *By the time we reached the station, the train **had left**.*
+      - **Time clauses** (when, as soon as, before, until, after) use the simple present for the future: *I will call you as soon as I **reach** home.*
+      - **Conditionals**: If it rains, we **will cancel** (real future). If I **knew**, I would tell you (unreal present).
+      - **Modals**: must = obligation, could = past ability, may = permission or possibility.
+      - **No sooner ... than**; so + adjective + **that**.
+  - heading: "Prepositions"
     body_md: |
-      There are two articles, **a/an** (indefinite) and **the** (definite). **A/an** is used with a singular countable noun mentioned for the first time, and the choice between *a* and *an* depends on **sound**, not spelling. Words that begin with a vowel *sound* take *an*: *an hour* (silent h), *an honest man*, *an MBA* (the letter M is pronounced *em*), *an umbrella*. Words that begin with a consonant *sound* take *a*, even if they start with a vowel letter: *a university* (the first sound is *yu*), *a European*, *a one-rupee coin*.
+      **Time and place**: **at** 10 a.m., at night, at the station; **on** Monday, on 5 May, on the fifth floor; **in** July, in 2027, in the morning, in a building, in Pune.
 
-      **The** is used for something unique (*the sun, the moon, the sky*), for something already mentioned or clear from the context (*I bought a book; the book is excellent*), for musical instruments (*She plays the violin; he plays the guitar very well*), and for superlatives (*the tallest boy*). A sentence such as ____ *sun rises in the east* needs *the* because the sun is unique and the east is a direction.
+      **Fixed pairings** (the paper picks from this stock):
 
-      The article is **omitted** before plural or uncountable nouns used in a general sense (*Honesty is the best policy; Books are my friends*), before names of languages, meals, games and most countries and cities (*He speaks Hindi; we had lunch; she plays cricket*). Candidates sometimes drop an article that is required (*She holds an M.B.A. degree*) or add one that is not wanted. If you find yourself unsure, say the next word aloud and listen to its first sound.
-  - heading: Prepositions
+      | Word | Preposition | Word | Preposition |
+      |---|---|---|---|
+      | good, bad, clever, quick | at | fond, afraid, proud, tired, accused | of |
+      | angry, pleased, agree (person) | with | insist, depend, rely | on |
+      | prefer A | to B | senior, junior, superior, inferior | to |
+      | look forward | to + -ing | married | to |
+      | interested, succeed | in | refrain, prevent, different | from |
+
+      **Phrasal verbs with look**: look **up** (search in a dictionary), look **after** (take care of), look **for** (search), look **into** (investigate), look **at** (see).
+  - heading: "Articles"
     body_md: |
-      Prepositions after adjectives, nouns and verbs follow custom, not logic. You should learn the pairs and then trust the sound. Some pairs are worth drilling because they appear again and again: *good at, weak in, fond of, afraid of, proud of, accused of, suspected of, insist on, depend on, prefer ... to, senior/junior/superior/inferior to, different from, look forward to, angry with (a person), angry at or about (a thing)*.
-
-      Two rules save time. First, adjectives of **comparison with Latin roots** (*senior, junior, superior, inferior, prior, preferable*) take **to**, never *than*: *Rohan is senior to me by two years*; *I prefer tea to coffee*. Second, **look forward to** and similar verbs such as *object to* and *be used to* have **to** as a preposition, so the next verb takes -ing: *I look forward to meeting you.* A candidate who writes *look forward to meet* has confused the preposition with the infinitive marker.
-
-      The preposition **despite** takes a noun or -ing form with no *of*: *Despite working hard, he failed the test.* (*In spite of* is the other form, but never *despite of*.) A good test is to read the sentence aloud; a wrong preposition typically sounds foreign. Elimination is also strong because exam setters rarely offer two valid prepositions in one question.
-  - heading: Modals and common structures
+      - **a / an follows the sound, not the letter**: an honest man, an hour, an M.B.A., an umbrella; a university, a useful animal, a European, a utopian world, a one-rupee coin.
+      - **a / an** for the first mention of one countable thing; **the** when it is mentioned again or is the only one: *She bought a pen. The pen did not write.* The sun, the east, the Ganga, the 25th of December.
+      - **the** with musical instruments after *play* (play the guitar) and with superlatives (the best).
+      - No article before plural or uncountable nouns used in general: *Honesty is the best policy. Lions are wild animals.*
+  - heading: "Word form and homophones"
     body_md: |
-      Modal verbs (*can, could, may, might, must, should, would*) express ability, permission, possibility and obligation, and they are always followed by the bare verb. **Must** expresses strong obligation or a rule: *You must wear a seat belt; it is the law.* **Could** is the past of *can* when it refers to ability in the past: *I could swim when I was five.* **Should** gives advice; **may** gives permission or possibility.
+      **Word form**: look at the job of the blank.
+      - after *is / was / too / very* describing a noun → **adjective**: It is too **risky**.
+      - describing a verb → **adverb** (usually -ly): She will **surely** do it. He speaks **fluently**.
+      - after *his / the / a* as subject or object → **noun**: His **success** made them proud.
 
-      A few structures are also tested. **So ... that** shows a result (*The film was so boring that I left early*), **too ... to** shows excess (*too tired to walk*), and **the more ..., the better** pairs comparatives. *Wish* is followed by a past form to express an unreal present: *I wish I were a bird*, with *were* for every person. After verbs of suggestion and demand such as *suggest, insist, recommend, demand*, the subjunctive (base form) is used in the *that*-clause: *The manager suggested that she see a doctor.*
+      **Homophones** (same sound, different spelling and meaning):
 
-      Always check that a modal is followed by a bare verb and that the tense of the whole sentence is consistent. *She can sings* and *he must to go* are standard errors. The two rules together cover most modal items.
-  - heading: Active and passive voice
+      | Pair | Meaning |
+      |---|---|
+      | right / write / rite / wright | correct / put on paper / ceremony / maker |
+      | principal / principle | head of a college / rule |
+      | their / there / they're | belonging to them / place / they are |
+      | whether / weather | if / climate |
+      | stationery / stationary | writing material / not moving |
+      | accept / except | receive / leaving out |
+      | affect / effect | to influence (verb) / result (noun) |
+      | lose / loose | fail to keep / not tight |
+  - heading: "Grammar terms (thin layer, from the 2019 paper)"
     body_md: |
-      In an active sentence the subject performs the action (*The chef is preparing a special dish*). In the passive the object of the active becomes the subject, and the doer, if kept, appears after *by* (*A special dish is being prepared by the chef*). The verb in the passive is always **a form of *be* in the same tense as the active verb, followed by the past participle**.
-
-      Build the passive by a two-column method. Write the active verb's tense, then write the matching form of *be* and add the past participle. The simple present *writes* becomes *is/are written*; the present continuous *is writing* becomes *is/are being written*; the present perfect *has written* becomes *has/have been written*; the simple past *wrote* becomes *was/were written*; the simple future *will write* becomes *will be written*. So *The committee will announce the results tomorrow* becomes *The results will be announced by the committee tomorrow*, and *She is writing a letter* becomes *A letter is being written by her.*
-
-      Two points need care. The new subject must have the right number, so the verb of the passive agrees with it (*Two letters are being written*). And only verbs that take an object can become passive; *the train arrived* has no object, so it has no passive. A common exam trap is the omission of *being* in the continuous passive: *is prepared* is a simple present passive, while *is being prepared* is the continuous passive that matches *is preparing*.
-  - heading: Direct and indirect speech
-    body_md: |
-      When we report someone's words, we usually shift them one step into the past, which is called **backshift**, and we change the pronouns and time words to suit the reporter's position. If the reporting verb is in the past (*said, told, asked*) the tense of the reported words moves back: *am/is* becomes *was*, *are* becomes *were*, *will* becomes *would*, *can* becomes *could*, *has/have done* becomes *had done*, and the simple past becomes the past perfect.
-
-      Time and place words change with them: *now* becomes *then*, *today* becomes *that day*, *tomorrow* becomes *the next day* or *the following day*, *yesterday* becomes *the previous day* or *the day before*, *here* becomes *there*, and *this* becomes *that*. Pronouns change by the sense: in *He said, "I will come tomorrow"*, the speaker's *I* is *he*, so the report is *He said that he would come the next day.*
-
-      Questions are reported with *asked* (or *enquired*) and are given **statement word order with no do/does/did and no question mark**. *She said to him, "Where do you live?"* becomes *She asked him where he lived.* A yes/no question uses *if* or *whether*: *He asked if I was ready.* Commands use *told* or *ordered* with an infinitive. Remember that *said to* becomes *told* (statements) or *asked* (questions). Finally, if the reporting verb is in the present, or if the reported words are a universal truth, there is no backshift: *He says that he is tired.*
-  - heading: Conditionals and wishes
-    body_md: |
-      A conditional sentence has an *if* clause and a main clause, and the **pair of tenses must match**. There are three standard types, and a good habit is to decode the type from whichever clause you can see.
-
-      ```
-      Type   If-clause            Main clause              Meaning
-      1      present simple       will + verb              real or likely future
-      2      past simple          would + verb             unreal or unlikely present
-      3      past perfect         would have + pp          unreal past (too late)
-      ```
-
-      Examples: *If it rains tomorrow, we will cancel the picnic* (type 1). *If I knew the answer, I would tell you* (type 2; I do not know it). *If she had studied harder, she would have passed* (type 3; she did not study and did not pass). In type 2 the verb *be* is *were* for all persons (*If I were you*), and *would* is never placed in the *if* clause of any type.
-
-      **Inversion** is a formal way of writing type 3, and sometimes type 2, without the word *if*: *Had I known about the delay, I would have left earlier* means *If I had known about the delay, I would have left earlier.* The verb *had* moves in front of the subject and *if* is dropped. The same kind of inversion with *were* gives *Were I you, I would accept.*
-
-      **Wish** behaves like a type 2 or type 3 conditional: *I wish I were a bird* (the present is unreal), *I wish I had studied* (the past is regretted).
-
-      Quick decoding for the exam: look at the main clause. *Would* alone points to a past if-clause; *would have* points to a past perfect if-clause; *will* points to a present if-clause.
-  - heading: Attack plan for grammar items
-    body_md: |
-      For **agreement** items, cross out the phrase between the subject and the verb, identify the head noun, and apply the lists of tricky words; check *neither ... nor* and *a number of / the number of* specially. For **tense** items, look for time words and pairs such as *since/for*, *had ... when* and *by the time*. For **article and preposition** items, rely on sound and on the pair lists. For **voice** items, copy the tense through the *be* column and finish with the past participle. For **narration** items, backshift the verb and change the time words and the pronouns. For **conditional** items, read the main clause first.
-
-      Be careful in each case to check whether the question wants the correct form or the incorrect one, and read all four options before choosing, since two options are often almost identical and differ only in the small word you are testing.
-  - heading: If you remember only five things
-    body_md: |
-      First, strip out the phrase between subject and verb, and remember that each, every, either, neither, one of, many a and the number of are singular while a number of is plural. Second, since is a point in time and for is a length, the earlier of two past events takes the past perfect, and hardly goes with when while no sooner goes with than. Third, choose a/an by sound and the by uniqueness or mention. Fourth, to build a passive, take the same tense of *be* and add the past participle, and to report speech, backshift the verb and change the time words and pronouns. Fifth, never put *would* in the if-clause: type 1 is present with will, type 2 is past with would, type 3 is past perfect with would have.
+      - **Interjection** (Oh! Alas! Hurrah!): expresses sudden feeling; the only part of speech with no grammatical link to the rest of the sentence.
+      - **Transitive verb**: needs an object (She wrote *a letter*). **Intransitive**: no object (He sleeps). Only transitive verbs allow the change from active to passive.
+      - **Passive voice**: the subject receives the action: *The bridge was built by the army.*
+      - **Adverb** modifies a verb, adjective or adverb. In "Better late than never", *late* and *never* are adverbs. **Adjective** describes a noun. **Conjunction** joins (and, but, or). **Preposition** shows relation (in, on, at).
+      - **Portmanteau**: a blend of two words: brunch, smog, motel, modem (modulator-demodulator).
+      - **Acronym**: initial letters read as a word: LASER, NASA, RADAR. **Abbreviation**: any shortened form (Dr., kg). **Contraction**: letters dropped with an apostrophe (can't).
 formulas:
-  - name: Type 1 conditional
-    formula: if + present simple, will + verb
-    note: Real or likely future.
-  - name: Type 2 conditional
-    formula: if + past simple, would + verb
-    note: "Unreal present; use 'were' for all persons."
-  - name: Type 3 conditional
-    formula: if + had + pp, would have + pp
-    note: "Unreal past; can be inverted: Had I known..."
-  - name: Passive voice
-    formula: be (in the tense of the active verb) + past participle
-    note: is doing -> is being done; has done -> has been done; will do -> will be done.
-  - name: Backshift in reported speech
-    formula: "am/is -> was; are -> were; will -> would; can -> could; has/have done -> had done; did -> had done"
-    note: Also now -> then, today -> that day, tomorrow -> the next day, yesterday -> the previous day.
-  - name: Since and for
-    formula: since + point in time; for + length of time
-    note: Both usually go with a perfect tense.
+  - name: Neither-nor / either-or
+    formula: verb agrees with the subject nearer to it
+    note: Neither A nor B (both singular) takes a singular verb.
+  - name: Each / every / either / neither / one of
+    formula: singular verb
+    note: The plural noun after "of" is not the subject.
+  - name: The number of / a number of
+    formula: the number of = singular; a number of = plural
+    note: "'The number' is one figure; 'a number of' means 'many'."
+  - name: Since / for
+    formula: since + point of time; for + period of time
+    note: Both go with has/have (been), not with is/are.
+  - name: A / an
+    formula: a before a consonant sound; an before a vowel sound
+    note: an hour, an M.B.A., a university, a useful, a European.
+  - name: Time prepositions
+    formula: at + clock time; on + day or date; in + month, year, part of day
+    note: at night is the exception to "in the morning".
 shortcuts:
-  - Cross out the phrase between subject and verb ('of the candidates', 'along with his team') before checking agreement.
-  - "Look at the main clause: 'would' pins the if-clause to the past tense, 'would have' pins it to the past perfect, 'will' pins it to the present."
-  - If the sentence has 'hardly' pick 'when'; if it has 'no sooner' pick 'than'.
-  - "Prepositions: use elimination; the exam rarely offers two valid collocations."
-  - For a passive, copy the tense of the active verb onto 'be' and add the past participle; do not forget 'being' for continuous tenses.
-  - For reported speech, change the verb, then the time word, then the pronoun, in that order.
+  - Cross out the phrase between the subject and the blank ("of the candidates", "along with his team") and read the sentence again.
+  - For an article blank, say the next word aloud; only the first sound matters.
+  - For a word-form blank, decide noun, adjective or adverb before reading the options.
+  - In a time clause with when, as soon as, before or until, never pick "will".
 worked_examples:
-  - problem: "Neither the teacher nor the students ____ ready. (is / are / was / has been)"
-    solution_md: |
-      **Step 1, rule:** with *neither ... nor*, the verb agrees with the nearer subject.
-
-      **Step 2, apply:** the noun nearest to the verb is *students*, which is plural, so the verb is plural: **are**. (If the sentence had been *Neither the students nor the teacher ____ ready*, the answer would be *is*.)
-  - problem: "Change to passive: She is writing a letter."
-    solution_md: |
-      **Step 1, tense:** *is writing* is present continuous.
-
-      **Step 2, build:** the passive of the present continuous is *is/are + being + past participle*. The object *a letter* becomes the subject, so the verb is singular.
-
-      **Answer: A letter is being written by her.**
-  - problem: "Report: He said, \"I will come tomorrow.\""
-    solution_md: |
-      **Step 1, verb:** the reporting verb *said* is past, so backshift *will* to **would**.
-
-      **Step 2, pronoun and time word:** *I* refers to the speaker, so it becomes *he*; *tomorrow* becomes *the next day*.
-
-      **Answer: He said that he would come the next day.**
-  - problem: "If she ____ harder, she would have passed. (studies / studied / had studied / would study)"
-    solution_md: |
-      **Step 1, read the main clause:** *would have passed* is the type 3 pattern.
-
-      **Step 2, if-clause:** type 3 takes the past perfect in the if-clause, so the answer is **had studied**. *Would study* is wrong because would never belongs in an if-clause.
-  - problem: "Choose the correct sentence: (a) A number of students is absent. (b) The number of applicants have increased. (c) A number of students are absent. (d) The number of applicants are increasing."
-    solution_md: |
-      **Step 1, distinguish:** *a number of* means several, a plural idea, and takes a plural verb; *the number of* is a single total and takes a singular verb.
-
-      **Step 2, check options:** (a) uses a singular verb after *a number of*, which is wrong; (b) uses a plural verb after *the number of*, which is wrong; (d) also uses a plural verb after *the number of*. Only **(c)** is correct.
-  - problem: "Report: She said to him, \"Where do you live?\""
-    solution_md: |
-      **Step 1, type:** it is a question, so the reporting verb *said to* becomes **asked**.
-
-      **Step 2, word order:** use statement order and drop *do*: *where you live*. Backshift the present *live* to *lived*, and change *you* to *he* (the person addressed).
-
-      **Answer: She asked him where he lived.**
+  - problem: "Neither the coach nor the players ____ happy with the result. (was / were / is / has been)"
+    solution_md: "With neither-nor the verb follows the nearer subject, *players* (plural). Answer: **were**."
+  - problem: "Man ____ polluting the rivers for a long time now. (is / had been / has been / have been)"
+    solution_md: "*For a long time now* = began in the past and still going on, so present perfect continuous. *Man* is singular. Answer: **has been**."
+  - problem: "Most people like to live in ____ utopian world. (an / the / that / a)"
+    solution_md: "*Utopian* starts with the sound *yoo*, a consonant sound. Answer: **a**."
+  - problem: "Don't try that. It is too ____. (risk / much risk / risky / risked)"
+    solution_md: "After *is too* an adjective is needed. Answer: **risky**."
+  - problem: "Modem is a/an ____ for modulator-demodulator. (abbreviation / portmanteau / acronym / contraction)"
+    solution_md: "It blends parts of two words, so it is a **portmanteau**. An acronym uses only initial letters."
 traps:
-  - Matching the verb to the nearest noun, as in 'The list of items are...', when the head noun list is singular and the phrase of items is only a modifier.
-  - "'A number of' versus 'the number of': one takes a plural verb and the other takes a singular verb, and the examiner offers both forms in the options."
-  - Using than after prefer, senior or junior, when these words take to.
-  - Writing would in the if-clause of a conditional, which is wrong in every type of conditional.
-  - Choosing an article by letter instead of sound (an MBA, a university), because the first sound, not the first letter, decides.
-  - Forgetting being in a continuous passive, so that is prepared is chosen for is preparing.
-  - Keeping the question word order and do/did in reported questions, when indirect speech needs statement order with no auxiliary.
-  - Using the base verb after look forward to, when to is a preposition and needs the -ing form.
-  - Adding of after despite, when despite is complete on its own (in spite of is the longer form).
+  - Picking a plural verb because a plural noun stands next to the blank (Each of the boys ... was).
+  - "'The number of' (singular) confused with 'a number of' (plural)."
+  - "'Since' with a period of time: since two years is wrong; for two years is right."
+  - "'An' before every vowel letter: a university, a useful, a European take 'a'."
+  - "'Prefer ... than' and 'senior than': both take 'to'."
+  - "'Will' after as soon as / when / before."
+  - "'Has wrote', 'have went': after has/have use the third form (written, gone)."
+  - "An adjective where an adverb is needed: she will sure do it (wrong); surely (right)."
+  - Calling modem an acronym; it is a portmanteau.
 high_yield:
-  - Subject-verb agreement with each, every, either, neither, neither-nor and a number of versus the number of.
-  - Prepositions with adjectives and verbs (good at, angry with, insist on, prefer to, senior to, accused of).
-  - Hardly ... when and no sooner ... than.
-  - Active-passive and direct-indirect conversion.
-  - Type 2 and type 3 conditionals, including inversion with had.
-  - Articles chosen by sound (an honest man, a university, an MBA, the violin).
-  - The subjunctive after suggest/insist, and wish + were.
-quiz_ids:
-  - A-eng_grammar-001
-  - A-eng_grammar-005
-  - A-eng_grammar-009
-  - A-eng_grammar-013
-  - A-eng_grammar-017
-  - A-eng_grammar-021
-  - A-eng_grammar-025
-  - A-eng_grammar-029
-  - A-eng_grammar-033
-  - A-eng_grammar-037
+  - Neither-nor and either-or with the nearer-subject rule.
+  - Each of / one of / the number of + singular verb; a number of + plural verb.
+  - Has been / have been with for and since.
+  - Fixed prepositions (good at, fond of, angry with, insist on, accused of, prefer to, senior to).
+  - At / on / in for time and place; look up a word.
+  - A / an by sound (an honest man, an M.B.A., a university, a utopian world).
+  - Adjective or adverb in the blank (risky, surely).
+  - Homophone sets (right / write / rite, principal / principle).
+quiz_ids: [A-eng_grammar-001, A-eng_grammar-018, A-eng_grammar-019, A-eng_grammar-041, A-eng_grammar-043, A-eng_grammar-003, A-eng_grammar-046, A-eng_grammar-047, A-eng_grammar-027, A-eng_grammar-050, A-eng_grammar-052, A-eng_grammar-053, A-eng_grammar-060, A-eng_grammar-061, A-eng_grammar-064]

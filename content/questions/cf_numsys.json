@@ -1,308 +1,787 @@
 [
   {
-    "id": "B-cf_numsys-001",
-    "section": "B",
+    "id": "A-cf_numsys-001",
+    "section": "A",
     "topic": "cf_numsys",
     "difficulty": "easy",
-    "question": "What is the 8-bit 2's complement representation of -1?",
+    "question": "What is the decimal equivalent of the binary number 1011?",
     "options": [
-      "10000001",
-      "11111111",
-      "11111110",
-      "00000001"
+      "11",
+      "9",
+      "13",
+      "7"
+    ],
+    "answer": 0,
+    "explanation": "1011 = 8 + 0 + 2 + 1 = 11. 13 is 1101 (the bits read in reverse), the usual slip.",
+    "high_yield": true,
+    "tags": [
+      "binary-to-decimal"
+    ],
+    "source_pattern": "binary to decimal conversion"
+  },
+  {
+    "id": "A-cf_numsys-002",
+    "section": "A",
+    "topic": "cf_numsys",
+    "difficulty": "easy",
+    "question": "The binary number 11010 is equal to which decimal number?",
+    "options": [
+      "22",
+      "26",
+      "24",
+      "28"
     ],
     "answer": 1,
-    "explanation": "Invert 00000001 to get 11111110, then add 1: 11111111. 10000001 is sign-magnitude; 11111110 is the 1's complement.",
+    "explanation": "11010 = 16 + 8 + 0 + 2 + 0 = 26. 22 is 10110 and 24 is 11000.",
     "high_yield": true,
     "tags": [
-      "twos-complement"
-    ]
+      "binary-to-decimal"
+    ],
+    "source_pattern": "binary to decimal conversion"
   },
   {
-    "id": "B-cf_numsys-002",
-    "section": "B",
+    "id": "A-cf_numsys-003",
+    "section": "A",
     "topic": "cf_numsys",
     "difficulty": "medium",
-    "question": "Which statement about the 2's complement of 0 in 8 bits is correct?",
+    "question": "Convert the binary number 101101 to decimal.",
     "options": [
-      "It is 10000000",
-      "It is 11111111",
-      "It does not exist",
-      "It is 00000000 because the carry out is discarded"
+      "43",
+      "47",
+      "45",
+      "53"
+    ],
+    "answer": 2,
+    "explanation": "101101 = 32 + 8 + 4 + 1 = 45. 43 is 101011 and 53 is 110101, so check each place value carefully.",
+    "high_yield": true,
+    "tags": [
+      "binary-to-decimal"
+    ],
+    "source_pattern": "binary to decimal conversion"
+  },
+  {
+    "id": "A-cf_numsys-004",
+    "section": "A",
+    "topic": "cf_numsys",
+    "difficulty": "medium",
+    "question": "What is the decimal value of the binary number 111111?",
+    "options": [
+      "64",
+      "31",
+      "127",
+      "63"
     ],
     "answer": 3,
-    "explanation": "Invert 00000000 to 11111111, add 1 to get 1 00000000; the 9th bit (carry) is dropped, leaving 00000000. Unlike sign-magnitude, 2's complement has a single zero.",
+    "explanation": "Six 1s give 32 + 16 + 8 + 4 + 2 + 1 = 63, that is 2^6 - 1. 64 is 1000000 (one more), and 31 is only five 1s.",
     "high_yield": true,
     "tags": [
-      "twos-complement"
-    ]
-  },
-  {
-    "id": "B-cf_numsys-003",
-    "section": "B",
-    "topic": "cf_numsys",
-    "difficulty": "easy",
-    "question": "The 1's complement of 10110 is:",
-    "options": [
-      "01001",
-      "01010",
-      "10111",
-      "11001"
+      "binary-to-decimal"
     ],
-    "answer": 0,
-    "explanation": "Flip every bit: 1->0, 0->1 gives 01001. 01010 would be the 2's complement.",
-    "high_yield": false,
-    "tags": [
-      "ones-complement"
-    ]
+    "source_pattern": "binary to decimal conversion"
   },
   {
-    "id": "B-cf_numsys-004",
-    "section": "B",
+    "id": "A-cf_numsys-005",
+    "section": "A",
     "topic": "cf_numsys",
     "difficulty": "medium",
-    "question": "Adding 0111 and 0011 in 4-bit 2's complement arithmetic gives:",
+    "question": "Which of the following binary numbers has the largest value?",
     "options": [
-      "1010, with no overflow",
-      "0100, with carry",
-      "1010, with signed overflow",
-      "0000, with overflow"
+      "1011",
+      "1100",
+      "0111",
+      "1001"
     ],
-    "answer": 2,
-    "explanation": "7 + 3 = 10 exceeds the 4-bit signed maximum 7, so the result 1010 reads as -6. Two positives gave a negative, which is signed overflow.",
-    "high_yield": true,
-    "tags": [
-      "overflow",
-      "twos-complement"
-    ]
-  },
-  {
-    "id": "B-cf_numsys-005",
-    "section": "B",
-    "topic": "cf_numsys",
-    "difficulty": "easy",
-    "question": "Which of the following codes is a self-complementing code?",
-    "options": [
-      "Gray",
-      "ASCII",
-      "Excess-3",
-      "Straight BCD (8421)"
-    ],
-    "answer": 2,
-    "explanation": "In excess-3, the 9's complement of a digit is found by inverting its four bits. Plain 8421 BCD lacks this property.",
+    "answer": 1,
+    "explanation": "1100 = 12, 1011 = 11, 1001 = 9 and 0111 = 7, so 1100 is the largest. Having more 1s (0111, 1011) does not make a number larger; the position of the bits does.",
     "high_yield": false,
     "tags": [
-      "codes"
-    ]
+      "binary-to-decimal",
+      "comparison"
+    ],
+    "source_pattern": "binary to decimal conversion"
   },
   {
-    "id": "B-cf_numsys-006",
-    "section": "B",
+    "id": "A-cf_numsys-006",
+    "section": "A",
     "topic": "cf_numsys",
     "difficulty": "easy",
-    "question": "The key property of Gray code is that:",
+    "question": "What is the binary equivalent of the decimal number 13?",
     "options": [
-      "Successive values differ in exactly one bit",
-      "It uses 7 bits only",
-      "It is a weighted code",
-      "Every code has even parity"
+      "1101",
+      "1011",
+      "1110",
+      "1001"
     ],
     "answer": 0,
-    "explanation": "Adjacent Gray codes change only one bit, which prevents glitches in encoders. Gray is non-weighted.",
+    "explanation": "13 = 8 + 4 + 1, so the bits for 8, 4, 2, 1 are 1, 1, 0, 1: 1101. 1011 is 11 and 1110 is 14.",
     "high_yield": true,
     "tags": [
-      "gray-code"
-    ]
+      "decimal-to-binary"
+    ],
+    "source_pattern": "decimal to binary conversion"
   },
   {
-    "id": "B-cf_numsys-007",
-    "section": "B",
+    "id": "A-cf_numsys-007",
+    "section": "A",
+    "topic": "cf_numsys",
+    "difficulty": "medium",
+    "question": "The decimal number 37 is written in binary as:",
+    "options": [
+      "100011",
+      "101001",
+      "100101",
+      "110101"
+    ],
+    "answer": 2,
+    "explanation": "37 = 32 + 4 + 1, giving 100101. 100011 is 35 and 101001 is 41.",
+    "high_yield": true,
+    "tags": [
+      "decimal-to-binary"
+    ],
+    "source_pattern": "decimal to binary conversion"
+  },
+  {
+    "id": "A-cf_numsys-008",
+    "section": "A",
+    "topic": "cf_numsys",
+    "difficulty": "medium",
+    "question": "Which of the following binary numbers is equal to decimal 20?",
+    "options": [
+      "10010",
+      "11000",
+      "10110",
+      "10100"
+    ],
+    "answer": 3,
+    "explanation": "20 = 16 + 4, so 10100. 10010 is 18, 11000 is 24 and 10110 is 22.",
+    "high_yield": true,
+    "tags": [
+      "decimal-to-binary"
+    ],
+    "source_pattern": "decimal to binary conversion"
+  },
+  {
+    "id": "A-cf_numsys-009",
+    "section": "A",
+    "topic": "cf_numsys",
+    "difficulty": "medium",
+    "question": "A decimal number is converted to binary by dividing it repeatedly by 2. In which order are the remainders written to get the answer?",
+    "options": [
+      "From the last remainder to the first",
+      "From the first remainder to the last",
+      "Only the last remainder is used",
+      "In increasing order of value"
+    ],
+    "answer": 0,
+    "explanation": "The first remainder is the least significant bit, so the remainders are read from the last one back to the first (bottom to top). Reading them top to bottom gives the reversed, wrong number.",
+    "high_yield": false,
+    "tags": [
+      "decimal-to-binary",
+      "method"
+    ],
+    "source_pattern": "decimal to binary conversion"
+  },
+  {
+    "id": "A-cf_numsys-010",
+    "section": "A",
     "topic": "cf_numsys",
     "difficulty": "easy",
-    "question": "Standard ASCII uses how many bits per character?",
+    "question": "In the hexadecimal number system, the digit F stands for which decimal value?",
+    "options": [
+      "16",
+      "14",
+      "10",
+      "15"
+    ],
+    "answer": 3,
+    "explanation": "Hexadecimal digits run 0-9 and then A = 10, B = 11, C = 12, D = 13, E = 14, F = 15. 16 is the base, not a digit value.",
+    "high_yield": false,
+    "tags": [
+      "hexadecimal"
+    ],
+    "source_pattern": "hexadecimal digit values"
+  },
+  {
+    "id": "A-cf_numsys-011",
+    "section": "A",
+    "topic": "cf_numsys",
+    "difficulty": "medium",
+    "question": "What is the decimal equivalent of the hexadecimal number 2A?",
+    "options": [
+      "32",
+      "52",
+      "42",
+      "210"
+    ],
+    "answer": 2,
+    "explanation": "2A = 2 x 16 + 10 = 42. 210 comes from wrongly writing the digits 2 and 10 side by side.",
+    "high_yield": true,
+    "tags": [
+      "hexadecimal",
+      "hex-to-decimal"
+    ],
+    "source_pattern": "hexadecimal to decimal conversion"
+  },
+  {
+    "id": "A-cf_numsys-012",
+    "section": "A",
+    "topic": "cf_numsys",
+    "difficulty": "medium",
+    "question": "The octal number 17 is equal to which decimal number?",
+    "options": [
+      "17",
+      "15",
+      "14",
+      "71"
+    ],
+    "answer": 1,
+    "explanation": "Octal 17 = 1 x 8 + 7 = 15. It is not 17: the same digits have a different value in base 8.",
+    "high_yield": false,
+    "tags": [
+      "octal",
+      "octal-to-decimal"
+    ],
+    "source_pattern": "octal to decimal conversion"
+  },
+  {
+    "id": "A-cf_numsys-013",
+    "section": "A",
+    "topic": "cf_numsys",
+    "difficulty": "medium",
+    "question": "What is the hexadecimal equivalent of the binary number 10111100?",
+    "options": [
+      "CB",
+      "B4",
+      "BC",
+      "5E"
+    ],
+    "answer": 2,
+    "explanation": "Group the bits in fours from the right: 1011 = B and 1100 = C, so BC. CB swaps the two groups.",
+    "high_yield": false,
+    "tags": [
+      "hexadecimal",
+      "binary-to-hex"
+    ],
+    "source_pattern": "binary to hexadecimal conversion"
+  },
+  {
+    "id": "A-cf_numsys-014",
+    "section": "A",
+    "topic": "cf_numsys",
+    "difficulty": "hard",
+    "question": "The decimal number 255 is written in hexadecimal as:",
+    "options": [
+      "EF",
+      "F0",
+      "100",
+      "FF"
+    ],
+    "answer": 3,
+    "explanation": "255 = 15 x 16 + 15, and 15 is F, so FF. Hex 100 is 256, one more than 255.",
+    "high_yield": false,
+    "tags": [
+      "hexadecimal",
+      "decimal-to-hex"
+    ],
+    "source_pattern": "decimal to hexadecimal conversion"
+  },
+  {
+    "id": "A-cf_numsys-015",
+    "section": "A",
+    "topic": "cf_numsys",
+    "difficulty": "hard",
+    "question": "What is the octal equivalent of the binary number 101110?",
+    "options": [
+      "56",
+      "65",
+      "46",
+      "2E"
+    ],
+    "answer": 0,
+    "explanation": "Group the bits in threes from the right: 101 = 5 and 110 = 6, so 56. 2E is the hexadecimal form, not the octal form.",
+    "high_yield": false,
+    "tags": [
+      "octal",
+      "binary-to-octal"
+    ],
+    "source_pattern": "binary to octal conversion"
+  },
+  {
+    "id": "A-cf_numsys-016",
+    "section": "A",
+    "topic": "cf_numsys",
+    "difficulty": "easy",
+    "question": "Which number system does a computer use internally to store and process data?",
+    "options": [
+      "Decimal",
+      "Binary",
+      "Octal",
+      "Hexadecimal"
+    ],
+    "answer": 1,
+    "explanation": "Computer circuits have two states (on/off), so all data is held as binary 0s and 1s. Octal and hexadecimal are only short ways for people to write binary.",
+    "high_yield": true,
+    "tags": [
+      "number-system-basics"
+    ],
+    "source_pattern": "number system used by computers"
+  },
+  {
+    "id": "A-cf_numsys-017",
+    "section": "A",
+    "topic": "cf_numsys",
+    "difficulty": "easy",
+    "question": "What is the base (radix) of the hexadecimal number system?",
     "options": [
       "8",
       "16",
-      "5",
+      "10",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": "Hexadecimal has 16 symbols (0-9 and A-F), so its base is 16. Base 8 is octal and base 10 is decimal.",
+    "high_yield": false,
+    "tags": [
+      "number-system-basics",
+      "hexadecimal"
+    ],
+    "source_pattern": "base of a number system"
+  },
+  {
+    "id": "A-cf_numsys-018",
+    "section": "A",
+    "topic": "cf_numsys",
+    "difficulty": "medium",
+    "question": "Which of the following is NOT a valid octal number?",
+    "options": [
+      "127",
+      "706",
+      "345",
+      "128"
+    ],
+    "answer": 3,
+    "explanation": "Octal uses only the digits 0 to 7, so 128 (which contains the digit 8) is not valid. The other three use only digits 0-7.",
+    "high_yield": false,
+    "tags": [
+      "number-system-basics",
+      "octal"
+    ],
+    "source_pattern": "valid digits of a number system"
+  },
+  {
+    "id": "A-cf_numsys-019",
+    "section": "A",
+    "topic": "cf_numsys",
+    "difficulty": "medium",
+    "question": "One hexadecimal digit represents how many binary digits (bits)?",
+    "options": [
+      "4",
+      "2",
+      "3",
+      "8"
+    ],
+    "answer": 0,
+    "explanation": "16 = 2^4, so each hexadecimal digit stands for exactly 4 bits. 3 bits is the group size for one octal digit.",
+    "high_yield": false,
+    "tags": [
+      "number-system-basics",
+      "hexadecimal"
+    ],
+    "source_pattern": "bits per hexadecimal digit"
+  },
+  {
+    "id": "A-cf_numsys-020",
+    "section": "A",
+    "topic": "cf_numsys",
+    "difficulty": "easy",
+    "question": "In binary addition, 1 + 1 equals:",
+    "options": [
+      "2",
+      "11",
+      "10",
+      "0"
+    ],
+    "answer": 2,
+    "explanation": "1 + 1 = decimal 2, which is written 10 in binary (sum 0, carry 1). The digit 2 does not exist in binary.",
+    "high_yield": false,
+    "tags": [
+      "binary-addition"
+    ],
+    "source_pattern": "binary addition"
+  },
+  {
+    "id": "A-cf_numsys-021",
+    "section": "A",
+    "topic": "cf_numsys",
+    "difficulty": "medium",
+    "question": "What is the result of the binary addition 1010 + 0110?",
+    "options": [
+      "1110",
+      "10010",
+      "1100",
+      "10000"
+    ],
+    "answer": 3,
+    "explanation": "1010 is 10 and 0110 is 6; 10 + 6 = 16 = 10000. 1100 is what you get if the carries are ignored.",
+    "high_yield": true,
+    "tags": [
+      "binary-addition"
+    ],
+    "source_pattern": "binary addition"
+  },
+  {
+    "id": "A-cf_numsys-022",
+    "section": "A",
+    "topic": "cf_numsys",
+    "difficulty": "medium",
+    "question": "Add the binary numbers 1001 and 0101.",
+    "options": [
+      "1100",
+      "1110",
+      "1111",
+      "10110"
+    ],
+    "answer": 1,
+    "explanation": "1001 is 9 and 0101 is 5; 9 + 5 = 14 = 1110. 1100 results from dropping the carry out of the lowest bit.",
+    "high_yield": true,
+    "tags": [
+      "binary-addition"
+    ],
+    "source_pattern": "binary addition"
+  },
+  {
+    "id": "A-cf_numsys-023",
+    "section": "A",
+    "topic": "cf_numsys",
+    "difficulty": "hard",
+    "question": "What is the result of the binary subtraction 1100 - 0101?",
+    "options": [
+      "1001",
+      "0101",
+      "0111",
+      "0110"
+    ],
+    "answer": 2,
+    "explanation": "1100 is 12 and 0101 is 5; 12 - 5 = 7 = 0111. 1001 (9) is the result of subtracting bit by bit without borrowing.",
+    "high_yield": false,
+    "tags": [
+      "binary-subtraction"
+    ],
+    "source_pattern": "binary subtraction"
+  },
+  {
+    "id": "A-cf_numsys-024",
+    "section": "A",
+    "topic": "cf_numsys",
+    "difficulty": "easy",
+    "question": "How many bits make one byte?",
+    "options": [
+      "8",
+      "4",
+      "10",
+      "16"
+    ],
+    "answer": 0,
+    "explanation": "1 byte = 8 bits. 4 bits is a nibble (half a byte).",
+    "high_yield": true,
+    "tags": [
+      "units",
+      "byte"
+    ],
+    "source_pattern": "bits in a byte"
+  },
+  {
+    "id": "A-cf_numsys-025",
+    "section": "A",
+    "topic": "cf_numsys",
+    "difficulty": "easy",
+    "question": "Which of the following is the smallest unit of data in a computer?",
+    "options": [
+      "Byte",
+      "Bit",
+      "Nibble",
+      "Kilobyte"
+    ],
+    "answer": 1,
+    "explanation": "A bit (binary digit, 0 or 1) is the smallest unit. A nibble is 4 bits and a byte is 8 bits, so both are larger.",
+    "high_yield": true,
+    "tags": [
+      "units",
+      "bit"
+    ],
+    "source_pattern": "smallest unit of data"
+  },
+  {
+    "id": "A-cf_numsys-026",
+    "section": "A",
+    "topic": "cf_numsys",
+    "difficulty": "easy",
+    "question": "A group of 4 bits is called a:",
+    "options": [
+      "Nibble",
+      "Byte",
+      "Word",
+      "Kilobit"
+    ],
+    "answer": 0,
+    "explanation": "4 bits = 1 nibble, which is half a byte. A byte is 8 bits.",
+    "high_yield": false,
+    "tags": [
+      "units",
+      "nibble"
+    ],
+    "source_pattern": "nibble"
+  },
+  {
+    "id": "A-cf_numsys-027",
+    "section": "A",
+    "topic": "cf_numsys",
+    "difficulty": "easy",
+    "question": "1 kilobyte (KB) is equal to:",
+    "options": [
+      "1000 bytes",
+      "1024 bits",
+      "1024 bytes",
+      "8 bytes"
+    ],
+    "answer": 2,
+    "explanation": "In computer memory 1 KB = 2^10 = 1024 bytes. 1000 is the everyday meaning of 'kilo', which is the trap here.",
+    "high_yield": true,
+    "tags": [
+      "units",
+      "kilobyte"
+    ],
+    "source_pattern": "bytes in a kilobyte"
+  },
+  {
+    "id": "A-cf_numsys-028",
+    "section": "A",
+    "topic": "cf_numsys",
+    "difficulty": "medium",
+    "question": "1 megabyte (MB) is equal to:",
+    "options": [
+      "1024 bytes",
+      "1000 bytes",
+      "1024 GB",
+      "1024 KB"
+    ],
+    "answer": 3,
+    "explanation": "1 MB = 1024 KB (and 1 GB = 1024 MB). 1024 bytes is only 1 KB.",
+    "high_yield": false,
+    "tags": [
+      "units",
+      "megabyte"
+    ],
+    "source_pattern": "memory unit conversion"
+  },
+  {
+    "id": "A-cf_numsys-029",
+    "section": "A",
+    "topic": "cf_numsys",
+    "difficulty": "medium",
+    "question": "Which of the following lists the memory units in increasing order of size?",
+    "options": [
+      "MB, KB, GB, TB",
+      "KB, MB, GB, TB",
+      "KB, GB, MB, TB",
+      "TB, GB, MB, KB"
+    ],
+    "answer": 1,
+    "explanation": "Each unit is 1024 times the previous one: KB < MB < GB < TB. The last option is the same list in decreasing order.",
+    "high_yield": false,
+    "tags": [
+      "units",
+      "order"
+    ],
+    "source_pattern": "order of memory units"
+  },
+  {
+    "id": "A-cf_numsys-030",
+    "section": "A",
+    "topic": "cf_numsys",
+    "difficulty": "hard",
+    "question": "What is the largest decimal number that can be stored in 8 bits (unsigned)?",
+    "options": [
+      "256",
+      "128",
+      "127",
+      "255"
+    ],
+    "answer": 3,
+    "explanation": "8 bits give 2^8 = 256 different values, 0 to 255, so the largest is 11111111 = 255. 256 is the count of values, not the largest value.",
+    "high_yield": false,
+    "tags": [
+      "units",
+      "range"
+    ],
+    "source_pattern": "largest value in n bits"
+  },
+  {
+    "id": "A-cf_numsys-031",
+    "section": "A",
+    "topic": "cf_numsys",
+    "difficulty": "easy",
+    "question": "What does ASCII stand for?",
+    "options": [
+      "American Standard Code for Internet Interchange",
+      "American Scientific Code for Information Interchange",
+      "American Standard Code for Information Interchange",
+      "Automatic Standard Code for Information Interface"
+    ],
+    "answer": 2,
+    "explanation": "ASCII = American Standard Code for Information Interchange. The wrong options change one word each (Internet, Scientific, Automatic/Interface).",
+    "high_yield": true,
+    "tags": [
+      "ascii",
+      "full-form"
+    ],
+    "source_pattern": "ASCII full form"
+  },
+  {
+    "id": "A-cf_numsys-032",
+    "section": "A",
+    "topic": "cf_numsys",
+    "difficulty": "easy",
+    "question": "What is the ASCII value of the capital letter 'A'?",
+    "options": [
+      "65",
+      "97",
+      "64",
+      "66"
+    ],
+    "answer": 0,
+    "explanation": "'A' is 65 in ASCII. 97 is the small letter 'a', and 66 is 'B'.",
+    "high_yield": true,
+    "tags": [
+      "ascii",
+      "ascii-value"
+    ],
+    "source_pattern": "ASCII value of A"
+  },
+  {
+    "id": "A-cf_numsys-033",
+    "section": "A",
+    "topic": "cf_numsys",
+    "difficulty": "medium",
+    "question": "What is the ASCII value of the small letter 'a'?",
+    "options": [
+      "65",
+      "97",
+      "96",
+      "122"
+    ],
+    "answer": 1,
+    "explanation": "'a' is 97, which is 32 more than 'A' (65). 122 is 'z'.",
+    "high_yield": false,
+    "tags": [
+      "ascii",
+      "ascii-value"
+    ],
+    "source_pattern": "ASCII value of a"
+  },
+  {
+    "id": "A-cf_numsys-034",
+    "section": "A",
+    "topic": "cf_numsys",
+    "difficulty": "medium",
+    "question": "If the ASCII value of 'A' is 65, what is the ASCII value of 'D'?",
+    "options": [
+      "67",
+      "69",
+      "68",
+      "97"
+    ],
+    "answer": 2,
+    "explanation": "Letters are numbered in order: A = 65, B = 66, C = 67, D = 68. 67 is the off-by-one slip (that is 'C').",
+    "high_yield": false,
+    "tags": [
+      "ascii",
+      "ascii-value"
+    ],
+    "source_pattern": "ASCII value of a letter"
+  },
+  {
+    "id": "A-cf_numsys-035",
+    "section": "A",
+    "topic": "cf_numsys",
+    "difficulty": "medium",
+    "question": "Standard (original) ASCII uses how many bits to represent one character?",
+    "options": [
+      "8",
+      "16",
+      "32",
       "7"
     ],
     "answer": 3,
-    "explanation": "ASCII defines 128 characters using 7 bits; the extended versions use 8. Unicode forms use 16 or more.",
-    "high_yield": true,
+    "explanation": "Standard ASCII is a 7-bit code with 2^7 = 128 characters. The 8-bit version with 256 characters is called extended ASCII.",
+    "high_yield": false,
     "tags": [
-      "ascii"
-    ]
-  },
-  {
-    "id": "B-cf_numsys-008",
-    "section": "B",
-    "topic": "cf_numsys",
-    "difficulty": "easy",
-    "question": "Which logic gate is called a universal gate?",
-    "options": [
-      "XOR",
-      "NAND",
-      "AND",
-      "OR"
+      "ascii",
+      "bits"
     ],
-    "answer": 1,
-    "explanation": "Every other gate can be built from NAND alone (also from NOR). AND, OR, XOR cannot build NOT alone.",
-    "high_yield": true,
-    "tags": [
-      "logic-gates"
-    ]
+    "source_pattern": "bits in standard ASCII"
   },
   {
-    "id": "B-cf_numsys-009",
-    "section": "B",
-    "topic": "cf_numsys",
-    "difficulty": "easy",
-    "question": "The output of a 2-input XOR gate is 1 when:",
-    "options": [
-      "Both inputs are 1",
-      "The inputs are different",
-      "Both inputs are 0",
-      "Either input is 1, including both"
-    ],
-    "answer": 1,
-    "explanation": "XOR is 1 for 01 and 10 only. Option 'either, including both' describes OR.",
-    "high_yield": true,
-    "tags": [
-      "logic-gates"
-    ]
-  },
-  {
-    "id": "B-cf_numsys-010",
-    "section": "B",
+    "id": "A-cf_numsys-036",
+    "section": "A",
     "topic": "cf_numsys",
     "difficulty": "medium",
-    "question": "By De Morgan's theorem, (A + B)' equals:",
+    "question": "Which character code can represent the characters of almost all the written languages of the world?",
     "options": [
-      "A'+B'",
-      "A.B",
-      "(A.B)'",
-      "A'.B'"
-    ],
-    "answer": 3,
-    "explanation": "The complement of a sum is the product of complements: (A+B)' = A'B'. (AB)' = A'+B' is the dual form.",
-    "high_yield": true,
-    "tags": [
-      "boolean"
-    ]
-  },
-  {
-    "id": "B-cf_numsys-011",
-    "section": "B",
-    "topic": "cf_numsys",
-    "difficulty": "medium",
-    "question": "Simplify A + A.B:",
-    "options": [
-      "A",
-      "B",
-      "A.B",
-      "A + B"
+      "Unicode",
+      "ASCII",
+      "BCD",
+      "EBCDIC"
     ],
     "answer": 0,
-    "explanation": "A + AB = A(1 + B) = A.1 = A, by the absorption law.",
-    "high_yield": true,
+    "explanation": "Unicode was designed to give a code to every character of every language. ASCII covers only English letters, digits and symbols (128 characters).",
+    "high_yield": false,
     "tags": [
-      "boolean"
-    ]
+      "unicode",
+      "character-codes"
+    ],
+    "source_pattern": "Unicode vs ASCII"
   },
   {
-    "id": "B-cf_numsys-012",
-    "section": "B",
+    "id": "A-cf_numsys-038",
+    "section": "A",
     "topic": "cf_numsys",
     "difficulty": "medium",
-    "question": "Reduce the expression A + (NOT A).B to its simplest form.",
+    "question": "Which of the following logic gates is known as a universal gate?",
     "options": [
-      "A.B",
-      "A'",
-      "A + B",
-      "A"
-    ],
-    "answer": 2,
-    "explanation": "A + A'B = (A + A')(A + B) = 1.(A + B) = A + B. Verify: A=0,B=1 gives 1 for both.",
-    "high_yield": true,
-    "tags": [
-      "boolean"
-    ]
-  },
-  {
-    "id": "B-cf_numsys-013",
-    "section": "B",
-    "topic": "cf_numsys",
-    "difficulty": "easy",
-    "question": "In a half adder, the carry output is produced by which gate?",
-    "options": [
-      "XOR",
-      "OR",
       "AND",
-      "NOR"
+      "OR",
+      "NOT",
+      "NAND"
     ],
-    "answer": 2,
-    "explanation": "Carry = A.B (1 only if both bits are 1); Sum = A XOR B.",
+    "answer": 3,
+    "explanation": "NAND (and also NOR) is a universal gate: any other gate can be built using only NAND gates. AND, OR and NOT are the basic gates, not universal ones.",
     "high_yield": false,
     "tags": [
       "logic-gates",
-      "adders"
-    ]
+      "low-priority"
+    ],
+    "source_pattern": "universal gate"
   },
   {
-    "id": "B-cf_numsys-014",
-    "section": "B",
+    "id": "A-cf_numsys-039",
+    "section": "A",
     "topic": "cf_numsys",
     "difficulty": "medium",
-    "question": "Even parity is used on the 7-bit data 1011001. The parity bit is:",
+    "question": "The output of a two-input AND gate is 1 only when:",
     "options": [
-      "0",
-      "1",
-      "Either, as it does not matter",
-      "It cannot be determined"
-    ],
-    "answer": 0,
-    "explanation": "The data has four 1s (1,0,1,1,0,0,1), already even, so the parity bit is 0 to keep the total even.",
-    "high_yield": false,
-    "tags": [
-      "parity"
-    ]
-  },
-  {
-    "id": "B-cf_numsys-015",
-    "section": "B",
-    "topic": "cf_numsys",
-    "difficulty": "medium",
-    "question": "In which base is the decimal number 29 written as 41?",
-    "options": [
-      "6",
-      "8",
-      "9",
-      "7"
-    ],
-    "answer": 3,
-    "explanation": "4 x b + 1 = 29 gives b = 7. Check: 4x7+1 = 29.",
-    "high_yield": false,
-    "tags": [
-      "bases"
-    ]
-  },
-  {
-    "id": "B-cf_numsys-016",
-    "section": "B",
-    "topic": "cf_numsys",
-    "difficulty": "easy",
-    "question": "What is the largest 3-digit hexadecimal number in decimal?",
-    "options": [
-      "4096",
-      "4095",
-      "4000",
-      "3839"
+      "Both inputs are 0",
+      "Both inputs are 1",
+      "At least one input is 1",
+      "The two inputs are different"
     ],
     "answer": 1,
-    "explanation": "FFF = 16^3 - 1 = 4096 - 1 = 4095. 4096 is 1000 in hex.",
+    "explanation": "AND gives 1 only if every input is 1. 'At least one input is 1' describes the OR gate.",
     "high_yield": false,
     "tags": [
-      "hex"
-    ]
+      "logic-gates",
+      "low-priority"
+    ],
+    "source_pattern": "basic gate truth table"
   }
 ]

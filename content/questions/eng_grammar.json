@@ -18,7 +18,7 @@
       "subject-verb agreement",
       "neither-nor"
     ],
-    "source_pattern": "neither-nor verb agreement"
+    "source_pattern": "fill in the blank: subject-verb agreement"
   },
   {
     "id": "A-eng_grammar-002",
@@ -39,13 +39,13 @@
       "subject-verb agreement",
       "each"
     ],
-    "source_pattern": "each of + plural noun"
+    "source_pattern": "fill in the blank: subject-verb agreement"
   },
   {
     "id": "A-eng_grammar-003",
     "section": "A",
     "topic": "eng_grammar",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "question": "She has been living in Pune ____ 2019.",
     "options": [
       "for",
@@ -60,13 +60,13 @@
       "prepositions",
       "since-for"
     ],
-    "source_pattern": "since vs for"
+    "source_pattern": "fill in the blank: preposition"
   },
   {
     "id": "A-eng_grammar-004",
     "section": "A",
     "topic": "eng_grammar",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "question": "He is ____ honest man.",
     "options": [
       "a",
@@ -76,12 +76,12 @@
     ],
     "answer": 3,
     "explanation": "'Honest' begins with a silent h, so it starts with a vowel sound; the article is 'an'.",
-    "high_yield": false,
+    "high_yield": true,
     "tags": [
       "articles",
       "vowel sound"
     ],
-    "source_pattern": "a/an by sound"
+    "source_pattern": "fill in the blank: article"
   },
   {
     "id": "A-eng_grammar-005",
@@ -97,18 +97,18 @@
     ],
     "answer": 0,
     "explanation": "In 'look forward to' the 'to' is a preposition, so the verb takes -ing: 'meeting'.",
-    "high_yield": true,
+    "high_yield": false,
     "tags": [
       "gerund",
       "prepositions"
     ],
-    "source_pattern": "look forward to + -ing"
+    "source_pattern": "fill in the blank: preposition"
   },
   {
     "id": "A-eng_grammar-006",
     "section": "A",
     "topic": "eng_grammar",
-    "difficulty": "easy",
+    "difficulty": "medium",
     "question": "If I ____ the answer, I would tell you.",
     "options": [
       "know",
@@ -118,11 +118,11 @@
     ],
     "answer": 1,
     "explanation": "'Would tell' in the main clause signals a type-2 (unreal present) conditional, so the if-clause takes simple past: 'knew'.",
-    "high_yield": false,
+    "high_yield": true,
     "tags": [
       "conditionals"
     ],
-    "source_pattern": "type 2 conditional"
+    "source_pattern": "fill in the blank: tense"
   },
   {
     "id": "A-eng_grammar-007",
@@ -138,11 +138,12 @@
     ],
     "answer": 2,
     "explanation": "'News' looks plural but is an uncountable singular noun, so it takes 'is'.",
-    "high_yield": false,
+    "high_yield": true,
     "tags": [
       "subject-verb agreement",
       "uncountable"
-    ]
+    ],
+    "source_pattern": "fill in the blank: subject-verb agreement"
   },
   {
     "id": "A-eng_grammar-008",
@@ -158,38 +159,18 @@
     ],
     "answer": 3,
     "explanation": "Two past actions: the train leaving came first, so it takes past perfect 'had left'; the reaching is simple past.",
-    "high_yield": false,
+    "high_yield": true,
     "tags": [
       "tenses",
       "past perfect"
-    ]
-  },
-  {
-    "id": "A-eng_grammar-009",
-    "section": "A",
-    "topic": "eng_grammar",
-    "difficulty": "medium",
-    "question": "Choose the correct passive form: The committee will announce the results tomorrow.",
-    "options": [
-      "The results will be announced by the committee tomorrow.",
-      "The results will announced by the committee tomorrow.",
-      "The results would be announced by the committee tomorrow.",
-      "The results are announced by the committee tomorrow."
     ],
-    "answer": 0,
-    "explanation": "Future active 'will announce' becomes 'will be announced' (will + be + past participle). The other options drop 'be', change the modal or change the tense.",
-    "high_yield": true,
-    "tags": [
-      "voice",
-      "future passive"
-    ],
-    "source_pattern": "active to passive conversion"
+    "source_pattern": "fill in the blank: tense"
   },
   {
     "id": "A-eng_grammar-010",
     "section": "A",
     "topic": "eng_grammar",
-    "difficulty": "hard",
+    "difficulty": "medium",
     "question": "Choose the correct passive form: The chef is preparing a special dish.",
     "options": [
       "A special dish is prepared by the chef.",
@@ -204,56 +185,14 @@
       "voice",
       "continuous passive"
     ],
-    "source_pattern": "active to passive conversion"
-  },
-  {
-    "id": "A-eng_grammar-011",
-    "section": "A",
-    "topic": "eng_grammar",
-    "difficulty": "medium",
-    "question": "Change into indirect speech: He said, \"I am tired.\"",
-    "options": [
-      "He said that he is tired.",
-      "He said that I was tired.",
-      "He said that he was tired.",
-      "He said that he has been tired."
-    ],
-    "answer": 2,
-    "explanation": "Reporting verb 'said' is past, so present 'am' backshifts to 'was', and the pronoun 'I' becomes 'he'.",
-    "high_yield": true,
-    "tags": [
-      "narration",
-      "backshift"
-    ],
-    "source_pattern": "direct to indirect speech"
-  },
-  {
-    "id": "A-eng_grammar-012",
-    "section": "A",
-    "topic": "eng_grammar",
-    "difficulty": "hard",
-    "question": "Change into indirect speech: She said to him, \"Where do you live?\"",
-    "options": [
-      "She asked him where did he live.",
-      "She asked him where he lives.",
-      "She told him that where he lived.",
-      "She asked him where he lived."
-    ],
-    "answer": 3,
-    "explanation": "A wh-question is reported with 'asked', in statement word order (no 'did'), and the verb backshifts: 'where he lived'. 'Told' is for statements.",
-    "high_yield": false,
-    "tags": [
-      "narration",
-      "interrogative"
-    ],
-    "source_pattern": "direct to indirect speech"
+    "source_pattern": "active to passive (token item)"
   },
   {
     "id": "A-eng_grammar-013",
     "section": "A",
     "topic": "eng_grammar",
-    "difficulty": "medium",
-    "question": "She is good ____ mathematics.",
+    "difficulty": "easy",
+    "question": "She is good ____ solving puzzles.",
     "options": [
       "at",
       "in",
@@ -261,13 +200,13 @@
       "with"
     ],
     "answer": 0,
-    "explanation": "The fixed collocation is 'good at' a subject or skill.",
+    "explanation": "The fixed collocation is 'good at' a skill or activity: good at solving puzzles, good at chess. 'Good in' and 'good with' do not take an -ing form here.",
     "high_yield": true,
     "tags": [
       "prepositions",
       "adjective+preposition"
     ],
-    "source_pattern": "fixed prepositions"
+    "source_pattern": "fill in the blank: preposition"
   },
   {
     "id": "A-eng_grammar-014",
@@ -283,12 +222,12 @@
     ],
     "answer": 1,
     "explanation": "With a person, 'angry with'; with the thing that caused it, 'angry at/about'. Here the object is people, so 'with'.",
-    "high_yield": false,
+    "high_yield": true,
     "tags": [
       "prepositions",
       "adjective+preposition"
     ],
-    "source_pattern": "fixed prepositions"
+    "source_pattern": "fill in the blank: preposition"
   },
   {
     "id": "A-eng_grammar-015",
@@ -304,12 +243,12 @@
     ],
     "answer": 2,
     "explanation": "'Insist on' is followed by a gerund; the other prepositions do not collocate with 'insist'.",
-    "high_yield": false,
+    "high_yield": true,
     "tags": [
       "prepositions",
       "verb+preposition"
     ],
-    "source_pattern": "fixed prepositions"
+    "source_pattern": "fill in the blank: preposition"
   },
   {
     "id": "A-eng_grammar-016",
@@ -325,11 +264,12 @@
     ],
     "answer": 3,
     "explanation": "The fixed pattern is 'accuse someone of' an act; 'for' is not used.",
-    "high_yield": false,
+    "high_yield": true,
     "tags": [
       "prepositions",
       "verb+preposition"
-    ]
+    ],
+    "source_pattern": "fill in the blank: preposition"
   },
   {
     "id": "A-eng_grammar-017",
@@ -350,7 +290,7 @@
       "subject-verb agreement",
       "singular nouns in -s"
     ],
-    "source_pattern": "singular nouns ending in -s"
+    "source_pattern": "fill in the blank: subject-verb agreement"
   },
   {
     "id": "A-eng_grammar-018",
@@ -371,7 +311,7 @@
       "subject-verb agreement",
       "the number of"
     ],
-    "source_pattern": "the number of vs a number of"
+    "source_pattern": "fill in the blank: subject-verb agreement"
   },
   {
     "id": "A-eng_grammar-019",
@@ -387,101 +327,18 @@
     ],
     "answer": 2,
     "explanation": "'A number of' means 'several' and takes a plural verb; with 'today' the tense is present, so 'are'.",
-    "high_yield": false,
+    "high_yield": true,
     "tags": [
       "subject-verb agreement",
       "a number of"
     ],
-    "source_pattern": "the number of vs a number of"
-  },
-  {
-    "id": "A-eng_grammar-020",
-    "section": "A",
-    "topic": "eng_grammar",
-    "difficulty": "hard",
-    "question": "Either of the two roads ____ to the lake.",
-    "options": [
-      "lead",
-      "are leading",
-      "have led",
-      "leads"
-    ],
-    "answer": 3,
-    "explanation": "'Either' (one of two) is singular, so the verb takes -s: 'leads'.",
-    "high_yield": true,
-    "tags": [
-      "subject-verb agreement",
-      "either"
-    ],
-    "source_pattern": "either/neither take singular verbs"
-  },
-  {
-    "id": "A-eng_grammar-021",
-    "section": "A",
-    "topic": "eng_grammar",
-    "difficulty": "medium",
-    "question": "I wish I ____ a bird.",
-    "options": [
-      "were",
-      "am",
-      "will be",
-      "have been"
-    ],
-    "answer": 0,
-    "explanation": "After 'wish' for an unreal present, use the subjunctive past 'were' for all persons.",
-    "high_yield": false,
-    "tags": [
-      "subjunctive",
-      "wish"
-    ],
-    "source_pattern": "wish + were"
-  },
-  {
-    "id": "A-eng_grammar-022",
-    "section": "A",
-    "topic": "eng_grammar",
-    "difficulty": "medium",
-    "question": "She told me that she ____ the report the previous day.",
-    "options": [
-      "has finished",
-      "had finished",
-      "finishes",
-      "will finish"
-    ],
-    "answer": 1,
-    "explanation": "'The previous day' with a past reporting verb signals backshift: the direct speech 'I finished' or 'I have finished' becomes past perfect.",
-    "high_yield": false,
-    "tags": [
-      "narration",
-      "past perfect"
-    ]
-  },
-  {
-    "id": "A-eng_grammar-023",
-    "section": "A",
-    "topic": "eng_grammar",
-    "difficulty": "hard",
-    "question": "Hardly had he reached the station ____ the train started.",
-    "options": [
-      "than",
-      "then",
-      "when",
-      "as soon"
-    ],
-    "answer": 2,
-    "explanation": "'Hardly' and 'scarcely' pair with 'when'; 'no sooner' pairs with 'than'. Both begin with the past perfect.",
-    "high_yield": true,
-    "tags": [
-      "correlatives",
-      "hardly-when"
-    ],
-    "source_pattern": "hardly...when / no sooner...than"
+    "source_pattern": "fill in the blank: subject-verb agreement"
   },
   {
     "id": "A-eng_grammar-024",
     "section": "A",
     "topic": "eng_grammar",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "question": "No sooner did he arrive ____ it began to rain.",
     "options": [
       "when",
@@ -491,18 +348,18 @@
     ],
     "answer": 3,
     "explanation": "'No sooner' takes 'than'; the auxiliary 'did' comes before the subject after the negative adverb.",
-    "high_yield": true,
+    "high_yield": false,
     "tags": [
       "correlatives",
       "no-sooner-than"
     ],
-    "source_pattern": "hardly...when / no sooner...than"
+    "source_pattern": "fill in the blank: conjunction"
   },
   {
     "id": "A-eng_grammar-025",
     "section": "A",
     "topic": "eng_grammar",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "question": "____ sun rises in the east.",
     "options": [
       "The",
@@ -512,12 +369,12 @@
     ],
     "answer": 0,
     "explanation": "The sun is unique, so it takes the definite article 'the'.",
-    "high_yield": false,
+    "high_yield": true,
     "tags": [
       "articles",
       "definite article"
     ],
-    "source_pattern": "the with unique things"
+    "source_pattern": "fill in the blank: article"
   },
   {
     "id": "A-eng_grammar-026",
@@ -526,25 +383,26 @@
     "difficulty": "easy",
     "question": "He plays ____ guitar very well.",
     "options": [
-      "a",
+      "those",
       "the",
       "an",
-      "no article"
+      "these"
     ],
     "answer": 1,
-    "explanation": "Musical instruments take 'the' when we speak of playing them: 'play the guitar'.",
-    "high_yield": false,
+    "explanation": "Musical instruments take 'the' after 'play': play the guitar, play the piano. 'An' fails the sound rule, and 'these' and 'those' need a plural noun.",
+    "high_yield": true,
     "tags": [
       "articles",
       "musical instruments"
-    ]
+    ],
+    "source_pattern": "fill in the blank: article"
   },
   {
     "id": "A-eng_grammar-027",
     "section": "A",
     "topic": "eng_grammar",
     "difficulty": "medium",
-    "question": "She holds ____ M.B.A. degree from a reputed institute.",
+    "question": "Her brother is ____ M.B.A. from a reputed institute.",
     "options": [
       "a",
       "the",
@@ -552,13 +410,13 @@
       "one"
     ],
     "answer": 2,
-    "explanation": "The pronunciation of 'MBA' begins with the vowel sound 'em', so the article is 'an' even though M is a consonant letter.",
-    "high_yield": false,
+    "explanation": "The pronunciation of 'M.B.A.' begins with the vowel sound 'em', so the article is 'an' even though M is a consonant letter. 'The' and 'one' do not fit a first mention of what a person is.",
+    "high_yield": true,
     "tags": [
       "articles",
       "sound rule"
     ],
-    "source_pattern": "a/an by sound"
+    "source_pattern": "fill in the blank: article"
   },
   {
     "id": "A-eng_grammar-028",
@@ -578,7 +436,8 @@
     "tags": [
       "modals",
       "obligation"
-    ]
+    ],
+    "source_pattern": "fill in the blank: modal"
   },
   {
     "id": "A-eng_grammar-029",
@@ -598,28 +457,8 @@
     "tags": [
       "modals",
       "ability"
-    ]
-  },
-  {
-    "id": "A-eng_grammar-030",
-    "section": "A",
-    "topic": "eng_grammar",
-    "difficulty": "medium",
-    "question": "Despite ____ hard, he failed the test.",
-    "options": [
-      "he worked",
-      "working",
-      "to work",
-      "of working"
     ],
-    "answer": 1,
-    "explanation": "'Despite' is a preposition and takes a noun or gerund: 'despite working'. 'Despite of' is wrong, and a full clause needs 'although'.",
-    "high_yield": false,
-    "tags": [
-      "gerund",
-      "despite"
-    ],
-    "source_pattern": "despite vs although"
+    "source_pattern": "fill in the blank: modal"
   },
   {
     "id": "A-eng_grammar-031",
@@ -639,34 +478,35 @@
     "tags": [
       "conjunctions",
       "so-that"
-    ]
+    ],
+    "source_pattern": "fill in the blank: conjunction"
   },
   {
     "id": "A-eng_grammar-032",
     "section": "A",
     "topic": "eng_grammar",
-    "difficulty": "easy",
+    "difficulty": "medium",
     "question": "I prefer tea ____ coffee.",
     "options": [
       "than",
-      "over",
+      "for",
       "from",
       "to"
     ],
     "answer": 3,
-    "explanation": "The verb 'prefer' takes 'to', not 'than'.",
+    "explanation": "'Prefer' is followed by 'to', never 'than': prefer tea to coffee. 'Than' is the trap because the sentence feels like a comparison.",
     "high_yield": true,
     "tags": [
       "prepositions",
       "prefer"
     ],
-    "source_pattern": "prefer takes to"
+    "source_pattern": "fill in the blank: preposition"
   },
   {
     "id": "A-eng_grammar-033",
     "section": "A",
     "topic": "eng_grammar",
-    "difficulty": "easy",
+    "difficulty": "medium",
     "question": "Rohan is senior ____ me by two years.",
     "options": [
       "to",
@@ -681,28 +521,7 @@
       "prepositions",
       "comparatives"
     ],
-    "source_pattern": "senior/junior/superior take to"
-  },
-  {
-    "id": "A-eng_grammar-034",
-    "section": "A",
-    "topic": "eng_grammar",
-    "difficulty": "hard",
-    "question": "Many a student ____ failed the test last year.",
-    "options": [
-      "have",
-      "has",
-      "are",
-      "were"
-    ],
-    "answer": 1,
-    "explanation": "'Many a' is followed by a singular noun and a singular verb. 'Has' also suits the singular subject, unlike the plural 'have'.",
-    "high_yield": true,
-    "tags": [
-      "subject-verb agreement",
-      "many a"
-    ],
-    "source_pattern": "many a takes singular verb"
+    "source_pattern": "fill in the blank: preposition"
   },
   {
     "id": "A-eng_grammar-035",
@@ -723,13 +542,13 @@
       "subject-verb agreement",
       "one of"
     ],
-    "source_pattern": "one of + plural takes singular verb"
+    "source_pattern": "fill in the blank: subject-verb agreement"
   },
   {
     "id": "A-eng_grammar-036",
     "section": "A",
     "topic": "eng_grammar",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "question": "If it rains tomorrow, we ____ the picnic.",
     "options": [
       "would cancel",
@@ -739,92 +558,594 @@
     ],
     "answer": 3,
     "explanation": "Type-1 (real future) conditional: if + present, main clause with will.",
-    "high_yield": false,
+    "high_yield": true,
     "tags": [
       "conditionals"
     ],
-    "source_pattern": "type 1 conditional"
+    "source_pattern": "fill in the blank: tense"
   },
   {
-    "id": "A-eng_grammar-037",
-    "section": "A",
-    "topic": "eng_grammar",
-    "difficulty": "hard",
-    "question": "Had I known about the delay, I ____ earlier.",
-    "options": [
-      "would have left",
-      "will leave",
-      "would leave",
-      "left"
-    ],
-    "answer": 0,
-    "explanation": "'Had I known' is an inverted type-3 conditional (if I had known), so the result clause is 'would have + past participle'.",
-    "high_yield": true,
-    "tags": [
-      "conditionals",
-      "inversion"
-    ],
-    "source_pattern": "type 3 conditional"
-  },
-  {
-    "id": "A-eng_grammar-038",
-    "section": "A",
-    "topic": "eng_grammar",
-    "difficulty": "hard",
-    "question": "The manager suggested that she ____ a doctor.",
-    "options": [
-      "sees",
-      "see",
-      "saw",
-      "will see"
-    ],
-    "answer": 1,
-    "explanation": "After suggest/recommend/insist in the sense of a proposal, English uses the bare verb (subjunctive) with no -s: 'she see'.",
-    "high_yield": false,
-    "tags": [
-      "subjunctive",
-      "suggest"
-    ]
-  },
-  {
-    "id": "A-eng_grammar-039",
+    "id": "A-eng_grammar-041",
     "section": "A",
     "topic": "eng_grammar",
     "difficulty": "medium",
-    "question": "The furniture in the room ____ old.",
+    "question": "Neither Rohit nor Virat ____ selected for the tour.",
     "options": [
-      "are",
       "were",
-      "is",
+      "was",
+      "are",
       "have been"
     ],
-    "answer": 2,
-    "explanation": "'Furniture' is an uncountable noun, so it takes a singular verb; the present tense matches the description.",
-    "high_yield": false,
+    "answer": 1,
+    "explanation": "With 'neither ... nor' the verb agrees with the nearer subject. 'Virat' is singular, so 'was'. 'Were' is tempting because two people are named.",
+    "high_yield": true,
     "tags": [
       "subject-verb agreement",
-      "uncountable"
+      "neither-nor"
     ],
-    "source_pattern": "uncountable nouns are singular"
+    "source_pattern": "fill in the blank: subject-verb agreement"
   },
   {
-    "id": "A-eng_grammar-040",
+    "id": "A-eng_grammar-042",
     "section": "A",
     "topic": "eng_grammar",
-    "difficulty": "hard",
-    "question": "They ____ for two hours when the rain stopped.",
+    "difficulty": "easy",
+    "question": "Farmers in this region ____ rice twice a year.",
     "options": [
-      "have been walking",
-      "were walk",
-      "walked",
-      "had been walking"
+      "grow",
+      "grows",
+      "has grown",
+      "is growing"
     ],
-    "answer": 3,
-    "explanation": "A past action in progress up to another past event (the rain stopping) needs past perfect continuous. Present perfect continuous does not fit a past event.",
+    "answer": 0,
+    "explanation": "The subject 'Farmers' is plural, so the plain form 'grow' is needed. 'Grows', 'has grown' and 'is growing' are all singular forms.",
+    "high_yield": true,
+    "tags": [
+      "subject-verb agreement",
+      "plural subject"
+    ],
+    "source_pattern": "fill in the blank: subject-verb agreement"
+  },
+  {
+    "id": "A-eng_grammar-043",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "medium",
+    "question": "Scientists ____ this disease for several decades now.",
+    "options": [
+      "has been studying",
+      "have been studying",
+      "had been studying",
+      "is studying"
+    ],
+    "answer": 1,
+    "explanation": "'For several decades now' shows an action that began in the past and still continues: present perfect continuous. The subject is plural, so 'have been', not 'has been'.",
+    "high_yield": true,
+    "tags": [
+      "tenses",
+      "present perfect continuous"
+    ],
+    "source_pattern": "fill in the blank: tense"
+  },
+  {
+    "id": "A-eng_grammar-044",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "easy",
+    "question": "She has ____ three letters since morning.",
+    "options": [
+      "write",
+      "wrote",
+      "written",
+      "writing"
+    ],
+    "answer": 2,
+    "explanation": "After 'has/have/had' the verb takes the past participle: 'written'. 'Wrote' is the simple past and cannot follow 'has'.",
     "high_yield": false,
     "tags": [
       "tenses",
-      "past perfect continuous"
-    ]
+      "past participle"
+    ],
+    "source_pattern": "fill in the blank: verb form"
+  },
+  {
+    "id": "A-eng_grammar-045",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "medium",
+    "question": "I will call you as soon as I ____ home.",
+    "options": [
+      "will reach",
+      "shall reach",
+      "reached",
+      "reach"
+    ],
+    "answer": 3,
+    "explanation": "In a time clause beginning with 'as soon as', 'when' or 'before', the simple present is used for a future action. 'Will reach' is the common wrong pick.",
+    "high_yield": true,
+    "tags": [
+      "tenses",
+      "time clause"
+    ],
+    "source_pattern": "fill in the blank: tense"
+  },
+  {
+    "id": "A-eng_grammar-046",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "easy",
+    "question": "Look ____ the word in a dictionary if you do not know its meaning.",
+    "options": [
+      "up",
+      "after",
+      "out",
+      "over"
+    ],
+    "answer": 0,
+    "explanation": "'Look up' means to search for information in a reference book. 'Look after' means to take care of, and 'look over' means to examine quickly.",
+    "high_yield": true,
+    "tags": [
+      "prepositions",
+      "phrasal verb"
+    ],
+    "source_pattern": "fill in the blank: phrasal verb"
+  },
+  {
+    "id": "A-eng_grammar-047",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "easy",
+    "question": "The meeting will begin ____ 10 a.m. ____ Monday.",
+    "options": [
+      "in, on",
+      "at, on",
+      "on, at",
+      "at, in"
+    ],
+    "answer": 1,
+    "explanation": "Clock times take 'at' and days take 'on': at 10 a.m. on Monday. 'In' is used for months, years and parts of the day.",
+    "high_yield": true,
+    "tags": [
+      "prepositions",
+      "time"
+    ],
+    "source_pattern": "fill in the blank: preposition"
+  },
+  {
+    "id": "A-eng_grammar-048",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "easy",
+    "question": "She is very fond ____ classical music.",
+    "options": [
+      "in",
+      "at",
+      "of",
+      "with"
+    ],
+    "answer": 2,
+    "explanation": "The fixed pairing is 'fond of'. 'With' is the usual wrong pick because of 'pleased with' and 'happy with'.",
+    "high_yield": true,
+    "tags": [
+      "prepositions",
+      "adjective+preposition"
+    ],
+    "source_pattern": "fill in the blank: preposition"
+  },
+  {
+    "id": "A-eng_grammar-049",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "medium",
+    "question": "My office is ____ a tall building ____ the fifth floor.",
+    "options": [
+      "on, on",
+      "in, in",
+      "at, in",
+      "in, on"
+    ],
+    "answer": 3,
+    "explanation": "'In' is used for an enclosed space (in a building) and 'on' for a floor or surface (on the fifth floor).",
+    "high_yield": false,
+    "tags": [
+      "prepositions",
+      "place"
+    ],
+    "source_pattern": "fill in the blank: preposition"
+  },
+  {
+    "id": "A-eng_grammar-050",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "medium",
+    "question": "A cow is ____ useful animal.",
+    "options": [
+      "a",
+      "an",
+      "these",
+      "those"
+    ],
+    "answer": 0,
+    "explanation": "'Useful' begins with the consonant sound 'yoo', so it takes 'a' even though the first letter is a vowel. The same holds for a university, a European and a one-rupee note.",
+    "high_yield": true,
+    "tags": [
+      "articles",
+      "vowel sound"
+    ],
+    "source_pattern": "fill in the blank: article"
+  },
+  {
+    "id": "A-eng_grammar-051",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "medium",
+    "question": "Meera bought ____ pen and ____ eraser. ____ pen did not write well.",
+    "options": [
+      "an, a, The",
+      "a, an, The",
+      "the, an, A",
+      "a, the, An"
+    ],
+    "answer": 1,
+    "explanation": "First mention of a singular countable noun takes a/an ('a pen', 'an eraser' because of the vowel sound). When the pen is mentioned again it is a particular pen, so 'The'.",
+    "high_yield": true,
+    "tags": [
+      "articles",
+      "first and second mention"
+    ],
+    "source_pattern": "correct sequence of articles"
+  },
+  {
+    "id": "A-eng_grammar-052",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "easy",
+    "question": "Do not swim in that river. It is too ____.",
+    "options": [
+      "danger",
+      "dangerously",
+      "dangerous",
+      "endanger"
+    ],
+    "answer": 2,
+    "explanation": "After 'is too' an adjective is needed to describe 'it': dangerous. 'Danger' is a noun and 'dangerously' is an adverb.",
+    "high_yield": false,
+    "tags": [
+      "word form",
+      "adjective"
+    ],
+    "source_pattern": "fill in the blank: word form"
+  },
+  {
+    "id": "A-eng_grammar-053",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "easy",
+    "question": "Do not worry. He will ____ come on time.",
+    "options": [
+      "certain",
+      "certainty",
+      "ascertain",
+      "certainly"
+    ],
+    "answer": 3,
+    "explanation": "The blank modifies the verb 'come', so an adverb is needed: certainly. 'Certain' is an adjective and 'certainty' is a noun.",
+    "high_yield": false,
+    "tags": [
+      "word form",
+      "adverb"
+    ],
+    "source_pattern": "fill in the blank: word form"
+  },
+  {
+    "id": "A-eng_grammar-054",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "easy",
+    "question": "She speaks English very ____.",
+    "options": [
+      "fluently",
+      "fluent",
+      "fluency",
+      "more fluent"
+    ],
+    "answer": 0,
+    "explanation": "The word describes how she speaks, so it must be an adverb: fluently. 'Fluent' is an adjective (she is fluent) and 'fluency' is a noun.",
+    "high_yield": false,
+    "tags": [
+      "word form",
+      "adverb"
+    ],
+    "source_pattern": "fill in the blank: word form"
+  },
+  {
+    "id": "A-eng_grammar-055",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "medium",
+    "question": "His ____ in the examination made his parents proud.",
+    "options": [
+      "succeed",
+      "success",
+      "successful",
+      "successfully"
+    ],
+    "answer": 1,
+    "explanation": "After the possessive 'his' a noun is needed as the subject of 'made': success. 'Succeed' is a verb, 'successful' an adjective and 'successfully' an adverb.",
+    "high_yield": false,
+    "tags": [
+      "word form",
+      "noun"
+    ],
+    "source_pattern": "fill in the blank: word form"
+  },
+  {
+    "id": "A-eng_grammar-056",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "easy",
+    "question": "The ____ of our college addressed the new students.",
+    "options": [
+      "principle",
+      "principled",
+      "principal",
+      "prince"
+    ],
+    "answer": 2,
+    "explanation": "'Principal' is the head of a school or college; 'principle' is a rule or belief. The two sound the same.",
+    "high_yield": false,
+    "tags": [
+      "homophones"
+    ],
+    "source_pattern": "fill in the blank: homophone"
+  },
+  {
+    "id": "A-eng_grammar-057",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "easy",
+    "question": "Please check ____ the train is on time.",
+    "options": [
+      "weather",
+      "wether",
+      "whither",
+      "whether"
+    ],
+    "answer": 3,
+    "explanation": "'Whether' introduces a choice or doubt (whether or not). 'Weather' is the state of the atmosphere.",
+    "high_yield": false,
+    "tags": [
+      "homophones"
+    ],
+    "source_pattern": "fill in the blank: homophone"
+  },
+  {
+    "id": "A-eng_grammar-058",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "easy",
+    "question": "The students left ____ bags in the classroom.",
+    "options": [
+      "their",
+      "there",
+      "they're",
+      "theirs"
+    ],
+    "answer": 0,
+    "explanation": "'Their' is the possessive form used before a noun (their bags). 'There' shows place, 'they're' means 'they are', and 'theirs' is never followed by a noun.",
+    "high_yield": false,
+    "tags": [
+      "homophones",
+      "possessive"
+    ],
+    "source_pattern": "fill in the blank: homophone"
+  },
+  {
+    "id": "A-eng_grammar-059",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "medium",
+    "question": "You can buy pens and notebooks at a ____ shop.",
+    "options": [
+      "stationary",
+      "stationery",
+      "statutory",
+      "sanitary"
+    ],
+    "answer": 1,
+    "explanation": "'Stationery' (with e) means writing materials; 'stationary' (with a) means not moving. Hook: e for envelope.",
+    "high_yield": false,
+    "tags": [
+      "homophones"
+    ],
+    "source_pattern": "fill in the blank: homophone"
+  },
+  {
+    "id": "A-eng_grammar-060",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "easy",
+    "question": "Please ____ your name at the top of the page.",
+    "options": [
+      "right",
+      "rite",
+      "write",
+      "wright"
+    ],
+    "answer": 2,
+    "explanation": "'Write' means to put words on paper. 'Right' means correct or a direction, 'rite' is a ceremony and 'wright' is a maker (as in playwright).",
+    "high_yield": false,
+    "tags": [
+      "homophones"
+    ],
+    "source_pattern": "fill in the blank: homophone"
+  },
+  {
+    "id": "A-eng_grammar-061",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "medium",
+    "question": "Which part of speech expresses a sudden feeling and has no grammatical connection with the rest of the sentence?",
+    "options": [
+      "Conjunction",
+      "Preposition",
+      "Adverb",
+      "Interjection"
+    ],
+    "answer": 3,
+    "explanation": "An interjection (Alas! Hurrah! Oh!) stands apart from the sentence. A conjunction and a preposition both link words, and an adverb modifies a verb, adjective or another adverb.",
+    "high_yield": false,
+    "tags": [
+      "grammar terms",
+      "parts of speech"
+    ],
+    "source_pattern": "grammar terminology: parts of speech"
+  },
+  {
+    "id": "A-eng_grammar-062",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "medium",
+    "question": "A verb that needs an object to complete its meaning is called a/an ____ verb.",
+    "options": [
+      "transitive",
+      "intransitive",
+      "auxiliary",
+      "irregular"
+    ],
+    "answer": 0,
+    "explanation": "A transitive verb passes its action to an object (She wrote a letter). An intransitive verb takes no object (He sleeps).",
+    "high_yield": false,
+    "tags": [
+      "grammar terms",
+      "transitive verb"
+    ],
+    "source_pattern": "grammar terminology: transitive verb"
+  },
+  {
+    "id": "A-eng_grammar-063",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "hard",
+    "question": "Only sentences with ____ verbs can be changed from the active voice to the passive voice.",
+    "options": [
+      "intransitive",
+      "transitive",
+      "linking",
+      "modal"
+    ],
+    "answer": 1,
+    "explanation": "In the passive the object becomes the subject, so the verb must have an object, which means it must be transitive. 'He sleeps' (intransitive) has no passive form.",
+    "high_yield": false,
+    "tags": [
+      "grammar terms",
+      "voice"
+    ],
+    "source_pattern": "grammar terminology: voice"
+  },
+  {
+    "id": "A-eng_grammar-064",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "hard",
+    "question": "'Brunch' (breakfast + lunch) and 'modem' (modulator + demodulator) are examples of ____.",
+    "options": [
+      "acronyms",
+      "homophones",
+      "portmanteau words",
+      "palindromes"
+    ],
+    "answer": 2,
+    "explanation": "A portmanteau blends parts of two words into one. An acronym is made only from initial letters (LASER, NASA), so 'modem' is not an acronym.",
+    "high_yield": false,
+    "tags": [
+      "grammar terms",
+      "portmanteau"
+    ],
+    "source_pattern": "grammar terminology: portmanteau"
+  },
+  {
+    "id": "A-eng_grammar-065",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "medium",
+    "question": "'LASER' is formed from the first letters of 'Light Amplification by Stimulated Emission of Radiation' and is read as one word. Such a word is called a/an ____.",
+    "options": [
+      "portmanteau",
+      "contraction",
+      "synonym",
+      "acronym"
+    ],
+    "answer": 3,
+    "explanation": "A word made from initial letters and pronounced as a word is an acronym. A portmanteau blends parts of words (smog), and a contraction drops letters with an apostrophe (can't).",
+    "high_yield": false,
+    "tags": [
+      "grammar terms",
+      "acronym"
+    ],
+    "source_pattern": "grammar terminology: acronym"
+  },
+  {
+    "id": "A-eng_grammar-066",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "easy",
+    "question": "In the sentence \"She sings sweetly\", the word \"sweetly\" is a/an ____.",
+    "options": [
+      "adverb",
+      "adjective",
+      "noun",
+      "verb"
+    ],
+    "answer": 0,
+    "explanation": "'Sweetly' tells how she sings, so it modifies the verb and is an adverb. The adjective form is 'sweet'.",
+    "high_yield": false,
+    "tags": [
+      "grammar terms",
+      "parts of speech"
+    ],
+    "source_pattern": "grammar terminology: identify the part of speech"
+  },
+  {
+    "id": "A-eng_grammar-067",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "easy",
+    "question": "In the proverb \"Slow and steady wins the race\", the word \"and\" is a ____.",
+    "options": [
+      "preposition",
+      "conjunction",
+      "pronoun",
+      "interjection"
+    ],
+    "answer": 1,
+    "explanation": "A conjunction joins words or clauses; here 'and' joins 'slow' and 'steady'. A preposition shows the relation of a noun to another word (in, on, at).",
+    "high_yield": false,
+    "tags": [
+      "grammar terms",
+      "parts of speech"
+    ],
+    "source_pattern": "grammar terminology: identify the part of speech"
+  },
+  {
+    "id": "A-eng_grammar-068",
+    "section": "A",
+    "topic": "eng_grammar",
+    "difficulty": "medium",
+    "question": "In the sentence \"The bridge was built by the army\", the verb is in the ____.",
+    "options": [
+      "active voice",
+      "imperative mood",
+      "passive voice",
+      "future tense"
+    ],
+    "answer": 2,
+    "explanation": "The subject 'the bridge' receives the action and the doer comes after 'by', so the verb 'was built' is passive. The active form is 'The army built the bridge'.",
+    "high_yield": false,
+    "tags": [
+      "grammar terms",
+      "voice"
+    ],
+    "source_pattern": "grammar terminology: voice"
   }
 ]

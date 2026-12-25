@@ -17,7 +17,7 @@
     "tags": [
       "letter-shift"
     ],
-    "source_pattern": "letter shift code"
+    "source_pattern": "letter-shift code (+1)"
   },
   {
     "id": "A-r_coding-002",
@@ -33,11 +33,11 @@
     ],
     "answer": 0,
     "explanation": "TABLE uses alphabet positions (T=20, A=1, B=2, L=12, E=5). C=3, H=8, A=1, I=9, R=18 gives 3-8-1-9-18.",
-    "high_yield": true,
+    "high_yield": false,
     "tags": [
       "number-code"
     ],
-    "source_pattern": "alphabet position code"
+    "source_pattern": "letter-position number code"
   },
   {
     "id": "A-r_coding-003",
@@ -56,7 +56,8 @@
     "high_yield": false,
     "tags": [
       "reverse-word"
-    ]
+    ],
+    "source_pattern": "word reversed code"
   },
   {
     "id": "A-r_coding-004",
@@ -72,18 +73,18 @@
     ],
     "answer": 1,
     "explanation": "Opposite letter has position 27 - p: C(3)->X, O(15)->L, D(4)->W, E(5)->V. Result XLWV.",
-    "high_yield": true,
+    "high_yield": false,
     "tags": [
       "opposite-letter"
     ],
-    "source_pattern": "opposite letter code"
+    "source_pattern": "opposite-letter code"
   },
   {
     "id": "A-r_coding-005",
     "section": "A",
     "topic": "r_coding",
     "difficulty": "medium",
-    "question": "In a code, red means green, green means blue and blue means yellow. What colour is the sky called in that code?",
+    "question": "In a certain code, red is called green, green is called blue and blue is called yellow. What is the colour of a clear sky called in that code?",
     "options": [
       "Red",
       "Green",
@@ -91,7 +92,7 @@
       "Blue"
     ],
     "answer": 2,
-    "explanation": "The sky is really blue, and blue is called yellow in this code. Always translate the real object first, then its code name.",
+    "explanation": "A clear sky is blue, and blue is called yellow in this code. Find the real colour first, then give its code name. Green is wrong: green is what red is called.",
     "high_yield": true,
     "tags": [
       "word-substitution"
@@ -116,26 +117,7 @@
     "tags": [
       "message-code"
     ],
-    "source_pattern": "common-word message code"
-  },
-  {
-    "id": "A-r_coding-007",
-    "section": "A",
-    "topic": "r_coding",
-    "difficulty": "hard",
-    "question": "In a code, 5 + 3 is written 28, 6 + 2 is written 48. Using the same rule, how is 9 + 4 written?",
-    "options": [
-      "135",
-      "413",
-      "1313",
-      "513"
-    ],
-    "answer": 3,
-    "explanation": "The code writes (first - second) then (first + second): 5,3 -> 2 and 8 -> 28; 6,2 -> 4 and 8 -> 48. For 9,4 -> 5 and 13 -> 513.",
-    "high_yield": false,
-    "tags": [
-      "number-rule-code"
-    ]
+    "source_pattern": "sentence code, find the code of a word"
   },
   {
     "id": "A-r_coding-008",
@@ -155,45 +137,275 @@
     "tags": [
       "letter-shift"
     ],
-    "source_pattern": "letter shift code (backward)"
+    "source_pattern": "letter-shift code (-1)"
   },
   {
-    "id": "A-r_coding-009",
-    "section": "A",
-    "topic": "r_coding",
-    "difficulty": "hard",
-    "question": "If + means x, - means /, x means - and / means +, what is the value of 12 + 3 - 4 x 5 / 2?",
-    "options": [
-      "8",
-      "10",
-      "6",
-      "-4"
-    ],
-    "answer": 2,
-    "explanation": "Replace the symbols with the real operations: 12 x 3 / 4 - 5 + 2. That is 36/4 = 9, then 9 - 5 + 2 = 6.",
-    "high_yield": true,
-    "tags": [
-      "symbol-substitution"
-    ],
-    "source_pattern": "operator swap"
-  },
-  {
-    "id": "A-r_coding-010",
+    "id": "A-r_coding-011",
     "section": "A",
     "topic": "r_coding",
     "difficulty": "easy",
-    "question": "In a code, the first and last letters of a word are swapped and the others stay put. How is PLANET written?",
+    "question": "If BAT = 23, then PEN = ?",
     "options": [
-      "TLANEP",
-      "TENALP",
-      "PLANET",
-      "QLANEU"
+      "33",
+      "36",
+      "53",
+      "35"
+    ],
+    "answer": 3,
+    "explanation": "With A = 1, B = 2, ... Z = 26 the code is the sum of the letter positions: B + A + T = 2 + 1 + 20 = 23. So PEN = 16 + 5 + 14 = 35.",
+    "high_yield": true,
+    "tags": [
+      "letter-sum",
+      "number-code"
+    ],
+    "source_pattern": "letter-sum code"
+  },
+  {
+    "id": "A-r_coding-012",
+    "section": "A",
+    "topic": "r_coding",
+    "difficulty": "medium",
+    "question": "In a certain code, HEN = 27 and COW = 41. What is DUCK in that code?",
+    "options": [
+      "39",
+      "37",
+      "43",
+      "49"
     ],
     "answer": 0,
-    "explanation": "Swap P and T and leave L, A, N, E in place: T L A N E P.",
+    "explanation": "Each word is coded as the sum of the alphabet positions of its letters: H + E + N = 8 + 5 + 14 = 27 and C + O + W = 3 + 15 + 23 = 41. DUCK = 4 + 21 + 3 + 11 = 39.",
     "high_yield": false,
     "tags": [
-      "letter-rearrange"
-    ]
+      "letter-sum",
+      "number-code"
+    ],
+    "source_pattern": "letter-sum code with two examples"
+  },
+  {
+    "id": "A-r_coding-013",
+    "section": "A",
+    "topic": "r_coding",
+    "difficulty": "easy",
+    "question": "If in a certain language FLOWER is coded as HNQYGT, how is GARDEN coded in that language?",
+    "options": [
+      "HBSEFO",
+      "ICTFGP",
+      "ICTFGO",
+      "IDTFGP"
+    ],
+    "answer": 1,
+    "explanation": "Every letter is moved 2 places forward (F to H, L to N, O to Q ...). Applying +2 to GARDEN gives ICTFGP. HBSEFO uses a shift of only 1.",
+    "high_yield": true,
+    "tags": [
+      "letter-shift"
+    ],
+    "source_pattern": "letter-shift code (+2)"
+  },
+  {
+    "id": "A-r_coding-014",
+    "section": "A",
+    "topic": "r_coding",
+    "difficulty": "hard",
+    "question": "In a certain code, ROSE is written as SQVI. How is LILY written in that code?",
+    "options": [
+      "MJMZ",
+      "MKOB",
+      "MKOC",
+      "NKOC"
+    ],
+    "answer": 2,
+    "explanation": "The shift grows by one for each letter: R+1 = S, O+2 = Q, S+3 = V, E+4 = I. So L+1 = M, I+2 = K, L+3 = O, Y+4 = C (after Z the count continues from A), giving MKOC. MJMZ applies +1 to every letter.",
+    "high_yield": false,
+    "tags": [
+      "letter-shift",
+      "increasing-shift"
+    ],
+    "source_pattern": "letter-shift code with increasing shift (+1, +2, +3, ...)"
+  },
+  {
+    "id": "A-r_coding-015",
+    "section": "A",
+    "topic": "r_coding",
+    "difficulty": "medium",
+    "question": "In a certain language, MANGO is coded as NZOFP. How is PEACH coded in the same language?",
+    "options": [
+      "QFBDI",
+      "OFZDG",
+      "QDBCI",
+      "QDBBI"
+    ],
+    "answer": 3,
+    "explanation": "Letters are moved alternately one place forward and one place back: M+1 = N, A-1 = Z, N+1 = O, G-1 = F, O+1 = P. So PEACH becomes P+1, E-1, A+1, C-1, H+1 = QDBBI. QFBDI moves every letter forward.",
+    "high_yield": true,
+    "tags": [
+      "letter-shift",
+      "alternating-shift"
+    ],
+    "source_pattern": "letter-shift code, alternate +1 and -1"
+  },
+  {
+    "id": "A-r_coding-016",
+    "section": "A",
+    "topic": "r_coding",
+    "difficulty": "medium",
+    "question": "If GARDEN is coded as AGDRNE, then how is FLOWER coded?",
+    "options": [
+      "LFWORE",
+      "REWOLF",
+      "LFOWRE",
+      "FLWORE"
+    ],
+    "answer": 0,
+    "explanation": "The letters are swapped in pairs: GA becomes AG, RD becomes DR, EN becomes NE. So FL-OW-ER becomes LF-WO-RE = LFWORE. REWOLF is the whole word reversed, which is a different rule.",
+    "high_yield": true,
+    "tags": [
+      "rearrangement"
+    ],
+    "source_pattern": "letters rearranged in pairs"
+  },
+  {
+    "id": "A-r_coding-017",
+    "section": "A",
+    "topic": "r_coding",
+    "difficulty": "medium",
+    "question": "In a certain code, TEACHER is written as VGCEJGT. Which word is written as UVWFGPV in that code?",
+    "options": [
+      "STUDIES",
+      "STUDENT",
+      "STADIUM",
+      "SERVANT"
+    ],
+    "answer": 1,
+    "explanation": "Coding moves each letter 2 places forward, so decoding moves each letter 2 places back: U to S, V to T, W to U, F to D, G to E, P to N, V to T, which spells STUDENT.",
+    "high_yield": true,
+    "tags": [
+      "letter-shift",
+      "decoding"
+    ],
+    "source_pattern": "letter-shift code, decode a word"
+  },
+  {
+    "id": "A-r_coding-018",
+    "section": "A",
+    "topic": "r_coding",
+    "difficulty": "easy",
+    "question": "If PALE is coded as 2134 and EARTH is coded as 41590, how is PEARL coded?",
+    "options": [
+      "24135",
+      "21453",
+      "24153",
+      "24513"
+    ],
+    "answer": 2,
+    "explanation": "Each letter has its own digit: P = 2, A = 1, L = 3, E = 4, R = 5, T = 9, H = 0. PEARL = 2, 4, 1, 5, 3 = 24153.",
+    "high_yield": false,
+    "tags": [
+      "number-code",
+      "direct-substitution"
+    ],
+    "source_pattern": "letters coded as digits, two example words"
+  },
+  {
+    "id": "A-r_coding-019",
+    "section": "A",
+    "topic": "r_coding",
+    "difficulty": "easy",
+    "question": "If pen is called book, book is called bag, bag is called chair and chair is called table, in what does a student carry books to school?",
+    "options": [
+      "Bag",
+      "Book",
+      "Table",
+      "Chair"
+    ],
+    "answer": 3,
+    "explanation": "A student carries books in a bag, and in this language a bag is called chair. Choosing Bag ignores the substitution.",
+    "high_yield": false,
+    "tags": [
+      "word-substitution"
+    ],
+    "source_pattern": "'is called' substitution code"
+  },
+  {
+    "id": "A-r_coding-020",
+    "section": "A",
+    "topic": "r_coding",
+    "difficulty": "medium",
+    "question": "In a certain code language, 'tik mu lo' means 'birds fly high', 'lo sa' means 'fly away' and 'mu ne ka' means 'birds are small'. Which word stands for 'high' in that language?",
+    "options": [
+      "tik",
+      "mu",
+      "lo",
+      "sa"
+    ],
+    "answer": 0,
+    "explanation": "'fly' is common to the first two sentences, so fly = lo. 'birds' is common to the first and third, so birds = mu. The remaining word of the first sentence, tik, means high.",
+    "high_yield": true,
+    "tags": [
+      "sentence-code",
+      "word-substitution"
+    ],
+    "source_pattern": "sentence code, find the code of a word"
+  },
+  {
+    "id": "A-r_coding-021",
+    "section": "A",
+    "topic": "r_coding",
+    "difficulty": "medium",
+    "question": "In a certain code language, 'zo ke ra' means 'sweet red apple' and 'ke mi' means 'red rose'. What is the code for 'apple'?",
+    "options": [
+      "zo",
+      "ra",
+      "ke",
+      "Cannot be determined"
+    ],
+    "answer": 3,
+    "explanation": "Only 'red' is common to both sentences, so red = ke. 'sweet' and 'apple' share the codes zo and ra, but nothing tells which is which, so the code for apple cannot be determined.",
+    "high_yield": false,
+    "tags": [
+      "sentence-code",
+      "cannot-be-determined"
+    ],
+    "source_pattern": "sentence code with insufficient data"
+  },
+  {
+    "id": "A-r_coding-022",
+    "section": "A",
+    "topic": "r_coding",
+    "difficulty": "hard",
+    "question": "If BIRD is coded as YRIW, how is FISH coded in that code?",
+    "options": [
+      "URHT",
+      "GJTI",
+      "URHS",
+      "VRHS"
+    ],
+    "answer": 2,
+    "explanation": "Each letter is replaced by its opposite letter in the alphabet (A-Z, B-Y, C-X ...; the two positions add up to 27): B to Y, I to R, R to I, D to W. So F to U, I to R, S to H, H to S, giving URHS.",
+    "high_yield": false,
+    "tags": [
+      "opposite-letters"
+    ],
+    "source_pattern": "opposite-letter code shown by an example"
+  },
+  {
+    "id": "A-r_coding-023",
+    "section": "A",
+    "topic": "r_coding",
+    "difficulty": "medium",
+    "question": "If CHAIR is written as AFYGP in a certain code, how will TABLE be written in that code?",
+    "options": [
+      "VCDNG",
+      "RYZJC",
+      "RYZJD",
+      "SZAKD"
+    ],
+    "answer": 1,
+    "explanation": "Every letter is moved 2 places back (C to A, H to F, A to Y, wrapping round from A to Z). TABLE becomes R, Y, Z, J, C = RYZJC. VCDNG moves the letters forward instead of back.",
+    "high_yield": false,
+    "tags": [
+      "letter-shift",
+      "wrap-around"
+    ],
+    "source_pattern": "letter-shift code (-2) with wrap-around"
   }
 ]

@@ -1,153 +1,97 @@
 id: os_intro_proc
-title: OS Introduction & Processes
+title: OS Introduction, Processes & Threads
 section: B
 group: Operating Systems
-summary: A teaching chapter on what an operating system is for, how user programs safely enter the kernel, and how a process is represented, scheduled, created with fork, split into threads and connected to other processes. It builds the process state diagram and the fork-counting method that exam questions rely on.
-est_minutes: 62
+summary: Definition-level revision of what an operating system is and does, the kernel, booting, system calls, process states, the PCB, context switch, threads and fork(). Real C-CAT items here are one-line recall, with at most one small fork-count program.
+est_minutes: 38
 concepts:
-  - heading: Why this chapter matters and how C-CAT tests it
-    body_md: |
-      Operating systems carry a good share of Section B, and this first chapter supplies the vocabulary that every later one uses: process, thread, kernel, system call, state, scheduler. The questions in it fall into two groups. About two thirds are definition-style, asking for the name of a mechanism from its description: what separates user mode from kernel mode, what a system call does, which state a process is in while it waits for the disk, which scheduler controls the degree of multiprogramming. The remaining third are small `fork()` puzzles, where you must count processes or printed characters.
+- heading: How C-CAT asks this topic
+  body_md: |
+    Almost every real item is a one-line definition or a "which is NOT / which statement is false" question answerable in 15 seconds. Typical stems: "Process is ___", "One program running all the time is ___", "PCB does not contain ___", "What is not shared by threads?", "When an interrupt occurs, the state of the running process changes to ___". The only code seen is a short C program with two or three `fork()` calls asking how many times a word is printed. Learn the definitions below word for word; the options are sibling terms from the same chapter.
+- heading: 'Operating system: meaning, goals, kernel, booting'
+  body_md: |
+    - **Operating system**: a set of programs that manages the hardware and acts as an **interface between the user and the hardware**. It is also called the resource manager or the supervisor of computer activity.
+    - **Goals**: execute user programs and make solving user problems easier; make the computer convenient to use; use the hardware efficiently.
+    - **Functions**: process management, memory management, file management, I/O device management, protection. **Not** OS functions: compiling a program (compiler), converting high-level language to machine language, word processing.
+    - **Examples of operating systems**: Windows, Linux (Ubuntu, Red Hat), UNIX, macOS, Android, iOS, MS-DOS. **Not operating systems**: Oracle, MySQL (databases), MS Office, a compiler, a browser.
+    - **Kernel**: the core of the OS; the **one program running at all times** on the computer. Everything else is a system program or an application program.
+    - **Booting**: power on → **POST (Power-On Self-Test)** by the firmware (BIOS) → bootstrap loader loads the kernel → kernel loads drivers and starts services → login. The first step is POST, not loading the OS.
+    - **System call**: the interface through which a user program requests a service from the kernel (for example `fork()`, `open()`, `read()`, `write()`, `wait()`, `exit()`). `malloc()` and `printf()` are library functions, not system calls.
+- heading: Types of systems (the four 'multi' words)
+  body_md: |
+    | Term | Meaning |
+    |---|---|
+    | Multiprogramming | More than one process kept in main memory; when one waits for I/O the CPU runs another. Aim: keep the CPU busy (maximum CPU utilisation). |
+    | Multitasking / time sharing | CPU switches between processes so quickly that every user gets a fast response. |
+    | Multiprocessing | More than one CPU in the system. |
+    | Multithreading | Several concurrent paths of execution (threads) **inside one process**. |
 
-      Both groups reward a clear mental picture rather than memorised sentences. If you can picture the operating system as a manager standing between programs and hardware, the first group becomes obvious. If you can picture a process as a tree that doubles at each fork, the second group becomes arithmetic. The chapter therefore builds the pictures first, in the order: what the OS is, how it protects itself, what a process is, how processes move between states, how they are created, what threads add, and how processes talk to each other.
-
-      After reading you should be able to do the following without hesitation. Name the four functions of an OS and the main types of OS with their goals. Distinguish an interrupt, a trap and a system call. Draw the five-state diagram and say which arrows exist. Compute the number of processes after any combination of fork calls, including those protected by `&&` and `||`. List what threads share and what they keep private.
-
-  - heading: What an operating system is, and the kinds of OS
-    body_md: |
-      A bare computer is a pile of hardware: a processor, memory, disks and devices, each with its own awkward way of being driven. If every program had to drive them directly, programmers would write the same low-level code again and again, two programs could overwrite each other's memory, and one runaway loop could freeze the machine. The **operating system** is the software that solves these problems. It plays two roles. As a *resource manager* it decides which program gets the CPU, how memory is divided, who may use which file or device, and keeps the books so the sharing is fair and safe. As an *extended machine* or interface it hides the ugly hardware behind clean abstractions, so that a program asks to "read this file" rather than issuing commands to a disk controller.
-
-      The central part of the OS that is always in memory and runs with full privilege is called the **kernel**. Programs that sit around it, such as the shell, compilers or editors, are not part of the OS even though they ship with it; a compiler translating source code is therefore the classic example of something that is *not* an OS function, a frequent trick option.
-
-      The types of operating system are distinguished by their goal. A **batch** system collects jobs and runs them one after another with no user interaction; its goal is throughput, the number of jobs completed. A **multiprogramming** system keeps several jobs in memory so that when one waits for input or output, another uses the CPU, which raises CPU utilisation. A **time-sharing** (multitasking) system switches the CPU rapidly among users or programs so each gets a short slice, and its goal is a short response time for interactive users. A **real-time** system must respond within a deadline: in a *hard* real-time system, missing a deadline is a failure (an airbag controller), while in a *soft* one it is merely undesirable (video playback). A **distributed** system spreads work over many networked machines that appear as one, and a *network* OS lets machines share files and printers but still keep distinct identities.
-
-      One more word, **spooling** (Simultaneous Peripheral Operations On-Line): a slow device, such as a printer, is fed from a disk file, so the program hands its output to the spool and carries on computing while the device prints at its own pace. The exam definition is "overlapping the I/O of one job with the computation of others".
-
-  - heading: Protecting the kernel - dual mode, privileged instructions and interrupts
-    body_md: |
-      If every program could execute every instruction, a faulty program could turn off interrupts, rewrite the page tables or overwrite another process. Hardware therefore supports two modes, selected by a **mode bit** in the CPU status register. In **user mode** only ordinary instructions run. In **kernel mode** (also called supervisor or privileged mode) every instruction is allowed. The instructions that can do damage, the *privileged instructions*, trap if tried in user mode. Typical privileged instructions are: setting the hardware timer, disabling interrupts, direct I/O to devices, changing memory-management registers and halting the CPU. Ordinary arithmetic and loading data from the program's own memory are not privileged.
-
-      Since a user program must still read files and print, there has to be a controlled gate into the kernel. That gate is the **system call**. The program loads the number of the service it wants (open, read, write, fork, exit) and arguments into registers, then executes a special instruction, a software trap. The hardware switches the mode bit to kernel mode and jumps to a fixed entry point in the kernel; the kernel checks the request, performs it, and returns to user mode with a result. It follows that a system call is *deliberate* and *synchronous*: the program asks for it at a known point.
-
-      Contrast this with an **interrupt**, which is *asynchronous*: it is raised by hardware, such as a keyboard press, a disk finishing or the timer expiring, at an arbitrary moment unrelated to the instruction being run. The CPU stops what it is doing, saves its state, runs a handler and resumes. An **exception** (also called a *trap* in some books) is *synchronous* and caused by the running instruction itself: division by zero, an illegal instruction or a page fault. So the quick test is "who causes it, and when?": a system call is requested by the program on purpose; an exception is caused by the program by accident; an interrupt comes from outside. When a user program divides an integer by zero, the event that transfers control to the OS is therefore a synchronous exception, not an interrupt.
-
-      The hardware timer is how the OS keeps control. It is set before a process starts and raises an interrupt when it expires, giving the kernel a chance to take the CPU away from a process that would not give it up. That is why setting the timer is privileged: a user program must not be able to turn off the thing that limits it.
-
-  - heading: Kernel structure - monolithic, layered and microkernel
-    body_md: |
-      Designers must decide how much of the OS goes inside the privileged kernel. A **monolithic** kernel puts everything, the scheduler, memory manager, file systems and device drivers, into one big program running in kernel mode. Calls between components are cheap function calls, so it is fast, but a bug in any driver can crash the whole system. A **layered** design organises the OS in levels where each layer uses only the layer beneath, which makes it easy to debug but costly in overhead.
-
-      A **microkernel** keeps only the bare minimum in kernel mode: low-level scheduling, basic memory management and interprocess communication. Services such as file systems and device drivers run as ordinary **user-space server processes** and communicate with applications by message passing. The advantages are reliability (a crashed driver is only a crashed process) and ease of extension; the disadvantage is speed, since every service request becomes messages and mode switches. Questions often ask where file systems and drivers run in a microkernel, and the answer is "as user-space servers".
-
-  - heading: What a process is and what the OS remembers about it
-    body_md: |
-      A **program** is a file of instructions sitting on disk: passive, like a recipe in a cookbook. A **process** is a program in execution: active, like a cook who is following the recipe right now, with a certain page open, ingredients half mixed. If two users run the same program, there is one program but two processes. A process has a memory image made of four areas. The **text** section holds the instructions, the **data** section holds global and static variables, the **heap** holds memory obtained at run time (by `malloc` or `new`) and grows upward, and the **stack** holds function call frames, local variables and return addresses and grows downward.
-
-      The OS has to be able to stop a process and later continue it exactly where it left off, and for that it keeps one record per process, the **Process Control Block (PCB)**, also called the task control block. The PCB holds the process identifier (PID), the current state, the program counter, the saved CPU registers, scheduling information (priority, queue pointers), memory-management information (page tables or base and limit), accounting information and the list of open files. Think of the PCB as the bookmark and the notes the cook leaves when interrupted. A question that lists "state, program counter, registers, scheduling information" and asks for the structure's name is asking for the PCB.
-
-      The act of the CPU leaving one process and starting another is a **context switch**: the kernel saves the PCB-relevant state of the old process and loads that of the new one. During the switch the system does no useful user work, so a context switch is **pure overhead**. Its length depends on hardware and the amount of state, and it is one reason why switching too often (for example with a tiny time slice) wastes capacity.
-
-  - heading: The life of a process - states, transitions and schedulers
-    body_md: |
-      At any moment a process is in one of five states. **New**: it is being created. **Ready**: it is loaded and has everything except the CPU, and is waiting in the ready queue. **Running**: its instructions are being executed on the CPU. **Waiting** (or blocked): it cannot proceed until some event, such as the completion of an I/O request or the arrival of a signal. **Terminated**: it has finished and is being cleaned up. On a single CPU only one process is Running at a time, but any number can be Ready or Waiting.
-
-      ```
-                       admitted                dispatch
-               New ----------> Ready --------------------> Running ---> Terminated
-                                  ^  ^                        |   |         (exit)
-                                  |  |   time slice expires / |   |
-                                  |  +------ preempted ------+   | I/O request
-                                  |                              | or event wait
-                                  |  I/O or event completes      v
-                                  +--------------------------- Waiting
-      ```
-
-      The arrows are the valid transitions: New to Ready (admitted), Ready to Running (dispatched), Running to Ready (preempted when the time slice ends or a higher-priority process arrives), Running to Waiting (requests I/O or waits for an event), Waiting to Ready (the event happens), and Running to Terminated (finishes). There is **no** arrow from Waiting directly to Running and none from Ready to Waiting. The reasoning is simple: a process whose I/O has finished has not been given the CPU, so it must go back into the ready queue and compete; and a process that is not running cannot issue an I/O request, so it cannot start waiting. The statement "a running process whose time slice expired goes to Ready" and "a process waiting for disk is in the Waiting state" are exam staples, as is "which transition is impossible" with the answer Waiting to Running.
-
-      Three kinds of **scheduler** act on these queues. The **long-term** scheduler (job scheduler) chooses which jobs from the pool on disk are brought into memory, and so controls the **degree of multiprogramming**, the number of processes in memory. It runs rarely. The **short-term** scheduler (CPU scheduler, with the dispatcher that carries out its decision) picks which Ready process runs next, and it runs very often, perhaps every few milliseconds, so it must be fast. The **medium-term** scheduler swaps processes out of memory and back in later, reducing the degree of multiprogramming temporarily when memory is crowded. A mnemonic: Long admits, Short dispatches, Medium swaps.
-
-  - heading: Creating processes - fork, wait, zombies and orphans
-    body_md: |
-      A process creates another with the system call `fork()`. The kernel makes a near-exact copy of the caller, the **child**, and both continue from the instruction after `fork()`. The only difference visible to the program is the return value: `fork()` returns **0 in the child**, returns the **child's PID in the parent**, and returns -1 if it fails. That difference is what lets one piece of code do two jobs: `if (fork() == 0) { /* child */ } else { /* parent */ }`. Usually the child then calls an `exec` function to replace its memory image with a different program, and the parent calls `wait()` to pause until the child ends and to collect its exit status.
-
-      The counting rule follows from the copy. Every process that executes an unconditional `fork()` turns into two processes, both going on to the next line. So after n sequential, unconditional forks the number of processes is 2 to the power n, of which 2^n - 1 are children of the original. The code `fork(); fork(); fork(); printf("X");` therefore prints X eight times. A loop `for (i = 0; i < 4; i++) fork();` is the same thing as four forks in a row, so it creates 2^4 = 16 processes in total, 15 of them new. To test your counting, the author compiled and ran these examples and counted the output characters: three forks give 8, and the loop with three iterations gives 8 as well.
-
-      Short-circuit operators make the count smaller, because the second `fork()` is run only by some of the processes. Take `if (fork() && fork()) printf("A"); printf("B");`. The original process P calls the first fork and gets a nonzero value in the parent, so it must evaluate the second fork, creating C2; P then prints A. The first child C1 got 0, so `&&` short-circuits: it never calls the second fork and prints no A. The new C2 inherits the situation after the second fork, where it holds 0, so the whole condition is false and it prints no A either. Everyone, three processes in all, prints B. The total is 1 A and 3 B, which is **4** characters. With `||` the roles swap: the parent, which got a nonzero value, short-circuits and prints A; the child, which got 0, goes on to fork again. The result is 2 A and 3 B, so **5** characters. A third pattern, `fork(); if (fork()) fork(); printf("Y");`, starts with two processes after the first fork, each of which forks again, giving four; the two that received a nonzero value, the parents, fork once more, giving **6** processes in all, which print six Y.
-
-      The method is always the same: draw the tree, and at each fork write which side receives 0 and which receives a nonzero PID.
-
-      Two states arise from poor housekeeping. A **zombie** is a process that has finished but whose PCB remains in the process table because its parent has not yet called `wait()` to read its exit status; the zombie consumes no CPU but holds a table entry. An **orphan** is a process that is still running whose parent has terminated; it is adopted by the `init` (or `systemd`) process, which will later call `wait` on it. Remember: a zombie is dead but not yet reaped; an orphan is alive but parentless.
-
-  - heading: Threads - sharing and not sharing
-    body_md: |
-      A process is a heavy unit: it owns an address space and many resources, and switching between processes is costly. A **thread** is a lighter unit of execution inside a process. Several threads in one process run independently, so a web server can handle many requests at once, a word processor can check spelling while you type, and a program can make use of several cores. Threads are cheap to create and cheap to switch between precisely because they share so much.
-
-      The sharing rule is the most tested point. All threads of a process share the **code (text), the global data, the heap and the open files** (and other resources such as signal handlers). Each thread has its own **stack**, its own **register set** and its own **program counter** (and thread id). A thread needs its own stack because it has its own sequence of function calls and local variables; it needs its own registers and program counter because it is at its own place in the code. So the answer to "which resource is not shared between threads of the same process" is the stack, along with registers and program counter.
-
-      Threads come in two flavours. **User-level threads** are managed by a library in user space, so the kernel does not know they exist; they are fast to create and switch, but in the *many-to-one* model, where many user threads map to one kernel thread, a blocking system call by any one thread blocks the whole process. **Kernel-level threads** are managed by the OS, so when one blocks, the kernel can schedule another thread of the same process, and threads can run in parallel on several CPUs. Models connecting the two include many-to-one, one-to-one and many-to-many.
-
-  - heading: Interprocess communication
-    body_md: |
-      Processes are isolated on purpose, yet cooperating processes need to exchange data. The OS offers two basic models. In **shared memory**, the kernel sets up a region that both processes map into their address spaces; after that setup, reads and writes are ordinary memory accesses with no kernel involvement, which makes it the fastest method once established. The price is that the processes must coordinate themselves to avoid conflicts, which leads to the synchronisation problems in a later chapter. In **message passing**, processes exchange data through the kernel using operations such as send and receive; it is simpler to use and works across machines, but every message costs a system call and a copy. Pipes, message queues and sockets belong here.
-
-      An ordinary (anonymous) **pipe** is a kernel buffer with a write end and a read end. It is **unidirectional** and normally connects related processes, such as a parent and its child, because the descriptors are inherited through `fork()`. For two-way traffic you use two pipes, or a socket. A *named pipe* (FIFO) has a name in the file system and can connect unrelated processes.
-
-  - heading: Exam patterns, the one-minute method, and five things to remember
-    body_md: |
-      The questions of this chapter follow a few patterns. For *vocabulary* ones, translate the description into a keyword: "enter the kernel on purpose" is a system call, "asynchronous from a device" is an interrupt, "caused by the running instruction" is an exception, "holds state, PC, registers" is the PCB, "controls the degree of multiprogramming" is the long-term scheduler. For *state diagram* ones, decide which arrows exist; the impossible ones are Waiting to Running and Ready to Waiting. For *fork* ones, draw the binary tree, double at every unconditional fork, and apply short-circuit rules by tracking which side gets 0. For *thread* ones, split the list into shared (code, data, heap, files) and private (stack, registers, program counter). For *IPC* ones, shared memory is fastest after setup and a pipe is one-way.
-
-      A time-saving trick for fork counting is to ignore the printed characters until you have the number of processes at each print statement; then count the print statements executed by each process. Another is the formula check: if there are n unconditional forks in a row, the answer must be a power of two, so a choice like 6 or 10 can be eliminated at once.
-
-      If you remember only five things: the OS is the resource manager and its kernel runs in privileged mode, entered deliberately by a system call; an interrupt is asynchronous and from hardware while an exception is synchronous and from the instruction; a process goes Waiting to Ready, never Waiting to Running; fork returns 0 to the child and doubles the process count unless a short-circuit operator or an `if` limits it; and threads share code, data, heap and files but own their stacks and registers.
+    CPU scheduling is the basis of a multiprogrammed operating system.
+- heading: Process, states and PCB
+  body_md: |
+    - **Process = a program in execution.** A program is passive (a file on disk); a process is active.
+    - **Five states**: **new** (being created), **ready** (waiting to be assigned to a processor), **running** (instructions being executed; only the process that has the CPU), **waiting / blocked** (waiting for I/O or an event), **terminated**.
+    - **Transitions**: new → ready (admitted); ready → running (scheduler dispatch); running → ready (**interrupt** / time slice over); running → waiting (I/O or event wait); waiting → ready (I/O done); running → terminated (exit). There is no waiting → running transition.
+    - **Process Control Block (PCB)**: the kernel data structure for one process. Contains process state, process number (PID), program counter, CPU registers, CPU-scheduling information, memory-management information, accounting and I/O status information. It does **not** contain the program name or the program's code.
+    - **Context switch**: saving the state of the old process (in its PCB) and loading the saved state of the new process. It is pure overhead.
+- heading: Threads
+  body_md: |
+    - A thread is a **lightweight process**, the basic unit of CPU utilisation. Every process has at least one thread.
+    - **Shared by all threads of a process**: code section, data section (global variables), open files, heap, address space.
+    - **Private to each thread**: thread ID, **program counter, register set, stack**.
+    - Benefits: responsiveness, resource sharing, economy (cheaper to create and switch than a process), use of multiprocessors.
+- heading: fork(), pipes, blocking calls
+  body_md: |
+    - **`fork()`** creates a new (child) process, a copy of the caller. It returns **0 to the child** and the **child's PID to the parent** (negative on failure).
+    - **Counting rule**: each `fork()` doubles the number of processes. After n forks in a row there are **2^n** processes and 2^n - 1 children. A `printf` placed after k forks runs 2^k times.
+    - **Pipe**: an IPC channel that behaves like a **queue (FIFO)**: data is read in the order it was written.
+    - **Blocking system call**: the caller is suspended until the call completes (a normal `read()` is blocking). **Non-blocking** call: returns immediately. An asynchronous call is also non-blocking for the caller.
 formulas:
-  - name: Processes after n forks
-    formula: total = 2^n (children = 2^n - 1)
-    note: Applies when every process executes each fork with no conditions.
-  - name: fork() return value
-    formula: child gets 0, parent gets child PID, failure gives -1
-    note: Used to branch with if (fork() == 0).
-  - name: Short-circuit with fork
-    formula: "fork() && fork(): only the parent runs the second fork; fork() || fork(): only the child runs the second fork"
-    note: Each side that receives the non-evaluating value skips the second fork.
+- name: Processes after n fork() calls
+  formula: 2^n processes in total; 2^n - 1 children
+  note: Valid when the forks are executed one after another by every process (no if/else around them).
+- name: Prints after k forks
+  formula: A print statement placed after k fork() calls executes 2^k times
+  note: 'Count each print separately: before any fork 1, after one fork 2, after two forks 4.'
 shortcuts:
-  - For fork puzzles, draw a binary tree and double the count at each unconditional fork.
-  - With && or ||, first work out which processes reach the second fork() because of short-circuiting.
-  - The answer to an unconditional n-fork question must be a power of two; eliminate other options immediately.
-  - Remember the mnemonic LST - Long-term admits, Short-term dispatches, medium-term swaps.
-  - For the state diagram, the only way into Running is from Ready.
+- '"Waiting for the CPU" = ready. "Waiting for I/O or an event" = waiting. Read which one the stem says.'
+- 'Threads keep their own SRP: Stack, Registers, Program counter. Everything else is shared.'
+- '"Running all the time" = kernel. "First step of booting" = POST.'
 worked_examples:
-  - problem: "main() { fork(); fork(); fork(); printf(\"X\"); } - how many X?"
-    solution_md: |
-      Each fork doubles the number of processes: 1, then 2, then 4, then 8. Every process continues past the last fork to the printf, so all 8 print. The answer is **8**. Equivalent code `for (i=0;i<3;i++) fork();` also gives 8.
-  - problem: "`if (fork() && fork()) printf(\"A\"); printf(\"B\");` - total characters printed?"
-    solution_md: |
-      Call the original P. P forks C1, and since P is the parent it receives a nonzero value and evaluates the second fork, creating C2; the condition is true for P, so P prints A. C1 received 0, so `&&` short-circuits and the condition is false: no second fork, no A. C2 received 0 from the second fork, so the condition is false for it too. All three processes then print B. So A appears once and B three times: **4** characters.
-  - problem: "`if (fork() || fork()) printf(\"A\"); printf(\"B\");` - total characters?"
-    solution_md: |
-      P forks C1. P holds a nonzero value, so `||` is already true and it short-circuits: prints A. C1 holds 0, so it must evaluate the second fork, creating C2. C1 (the parent of C2) receives a nonzero value, so it prints A; C2 receives 0, the condition is false, it prints no A. Three processes print B. A appears twice and B three times: **5** characters.
-  - problem: "`fork(); if (fork()) fork(); printf(\"Y\");` - how many Y are printed?"
-    solution_md: |
-      After the first fork there are 2 processes. Each executes `if (fork())`, so each splits again, giving 4 processes. In each pair, the parent holds a nonzero value, so the two parents execute the third fork and each creates one more process. The total is 4 + 2 = **6** processes, and all 6 reach the printf, so 6 Y are printed.
-  - problem: A process has issued a read request for the disk. It finishes the read. Which state does it move to, and from which to which?
-    solution_md: |
-      While waiting for the disk it is in the Waiting (blocked) state. When the read completes, the process does not get the CPU immediately; it moves from **Waiting to Ready** and queues up for the short-term scheduler to dispatch it. The transition Waiting to Running does not exist.
-  - problem: A child process finishes but the parent never calls wait(). Which state is the child in, and what does the OS keep?
-    solution_md: |
-      It is a **zombie**. It has terminated and consumes no CPU, but its PCB entry, which stores the exit status, stays in the process table until the parent reads it with wait(). If the parent exits without calling wait, init adopts and reaps the zombie.
+- problem: "How many times is \"Bye\" printed?\n```c\nint main() {\n    printf(\"Hi\\n\");\n    fork();\n    printf(\"Ok\\n\");\n    fork();\n    printf(\"Bye\\n\");\n}\n```"
+  solution_md: 'Hi is printed before any fork: 1 time. Ok comes after one fork: 2 processes, 2 times. Bye comes after two forks: 4 processes, **4 times**.'
+- problem: When an interrupt occurs, to which state does the running process go?
+  solution_md: '**Ready.** The process did not ask to wait for anything; it only lost the CPU. It goes to waiting only if it requests I/O or waits for an event.'
+- problem: 'Which is not shared by threads: code, data, files, registers?'
+  solution_md: '**Registers.** Each thread has its own registers, program counter and stack; code, data and files are shared.'
 traps:
-  - Counting the number of fork() calls instead of doubling the number of processes at each call, so that three forks become 3 instead of 8.
-  - Believing a blocked process goes straight to Running when its I/O ends, when it first returns to Ready and must be dispatched.
-  - Confusing a zombie (finished, not reaped) with an orphan (parent gone, still running).
-  - Treating a system call as an interrupt, when it is a deliberate software trap and interrupts come asynchronously from devices and the timer.
-  - Thinking threads share the stack, when each thread needs its own stack, registers and program counter.
-  - Forgetting that a blocking call in a many-to-one user thread model blocks every thread of the process.
-  - Assuming that both sides of `fork() && fork()` run the second fork, when only the process that got the nonzero value does.
-  - Listing a compiler as a function of the operating system, when translating source code is done by a separate program.
+- Interrupt → the running process goes to **ready**, not waiting.
+- The PCB has the program counter and process number but not the program name.
+- '"All threads of a process share one stack" is false: each thread has its own stack.'
+- Multithreading (many threads in one process) is not multiprocessing (many CPUs).
+- fork() returns 0 to the child, not to the parent.
+- Oracle and MySQL are databases, not operating systems; compiling is not an OS function.
+- read() is normally a blocking call.
 high_yield:
-  - Number of processes or printed lines after consecutive or looped fork() calls, with && and || variants.
-  - Valid and invalid transitions in the process state diagram.
-  - What threads share and what each thread owns.
-  - Which instructions are privileged and what a system call does; system call versus interrupt versus exception.
-  - Roles of long-, short- and medium-term schedulers.
-  - Zombie versus orphan; PCB contents; microkernel versus monolithic; shared memory versus message passing.
-quiz_ids: [B-os_intro_proc-002, B-os_intro_proc-003, B-os_intro_proc-004, B-os_intro_proc-006, B-os_intro_proc-007, B-os_intro_proc-009, B-os_intro_proc-010, B-os_intro_proc-017, B-os_intro_proc-019, B-os_intro_proc-022, B-os_intro_proc-023, B-os_intro_proc-008]
+- Process = program in execution; ready = waiting to be assigned to a processor.
+- State after an interrupt = ready; state while waiting for I/O = waiting.
+- PCB contents, and the item that is NOT in it.
+- Context switch definition.
+- Kernel = the program running all the time; POST = first step of booting.
+- Which is NOT an operating system / NOT a function of an OS.
+- 'Threads: lightweight process; own stack, registers, program counter; share code, data, files.'
+- fork() creates a process; n forks give 2^n processes.
+quiz_ids:
+- B-os_intro_proc-031
+- B-os_intro_proc-032
+- B-os_intro_proc-005
+- B-os_intro_proc-034
+- B-os_intro_proc-035
+- B-os_intro_proc-029
+- B-os_intro_proc-030
+- B-os_intro_proc-028
+- B-os_intro_proc-010
+- B-os_intro_proc-038
+- B-os_intro_proc-041
+- B-os_intro_proc-042
+- B-os_intro_proc-037

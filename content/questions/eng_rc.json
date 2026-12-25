@@ -1,737 +1,1608 @@
 [
-  {
-    "id": "A-eng_rc-001",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "medium",
-    "question": "Read the passage and answer the question.\n\nUrban beekeeping has grown quickly in many cities over the past decade. Hives on rooftops and balconies take advantage of parks, gardens and tree-lined streets, where flowers bloom across most of the year. City honey is often more varied in flavour than honey from a single crop farm, because the bees visit many different plants. Beekeepers also point out that cities use fewer pesticides than large farms. However, experts warn that too many hives in a small area can leave wild pollinators short of food, so careful planning is needed.\n\nQuestion (main idea, number 1 on this passage): What is the main idea of the passage? Choose the statement that sums up the whole passage.",
-    "options": [
-      "Urban beekeeping is growing, with benefits that need to be balanced against some risks.",
-      "Honey from cities is always better than farm honey.",
-      "Wild pollinators are disappearing because of rooftop hives.",
-      "Farms use more pesticides than any other industry."
-    ],
-    "answer": 0,
-    "explanation": "The passage reports growth, lists advantages and ends with a warning, so the idea is the balanced one. The others overstate: 'always better' and 'disappearing' are not claimed.",
-    "high_yield": true,
-    "tags": [
-      "reading comprehension",
-      "main idea"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-002",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "easy",
-    "question": "Read the passage and answer the question.\n\nUrban beekeeping has grown quickly in many cities over the past decade. Hives on rooftops and balconies take advantage of parks, gardens and tree-lined streets, where flowers bloom across most of the year. City honey is often more varied in flavour than honey from a single crop farm, because the bees visit many different plants. Beekeepers also point out that cities use fewer pesticides than large farms. However, experts warn that too many hives in a small area can leave wild pollinators short of food, so careful planning is needed.\n\nQuestion (detail, number 2 on this passage): According to the passage, why is city honey often more varied in flavour? Match the keywords of the question to a sentence in the text.",
-    "options": [
-      "Cities use special flavouring.",
-      "Bees visit many different kinds of plants.",
-      "Hives are kept on rooftops only.",
-      "Bees avoid parks and gardens."
-    ],
-    "answer": 1,
-    "explanation": "The text says the honey is varied 'because the bees visit many different plants'.",
-    "high_yield": false,
-    "tags": [
-      "reading comprehension",
-      "detail"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-003",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "medium",
-    "question": "Read the passage and answer the question.\n\nTeenagers need more sleep than most adults realise, usually between eight and ten hours a night. Yet many of them sleep far less, partly because their body clocks shift later during adolescence and partly because of screens and late homework. Schools that moved their start time by an hour have reported fewer cases of late arrival and better attention in the first lessons. Doctors add that a regular bedtime, even at weekends, helps the body settle into a stable rhythm. They caution, however, that sleeping in for a few hours on Sunday cannot fully repay a week of lost sleep.\n\nQuestion (inference, number 1 on this passage): Which of the following can be inferred from the passage? The answer follows logically from the text without being stated.",
-    "options": [
-      "Teenagers should avoid homework altogether.",
-      "Sleeping in on Sunday fully repairs lost sleep.",
-      "A late school start can help students stay more alert in the morning.",
-      "Adults need more sleep than teenagers."
-    ],
-    "answer": 2,
-    "explanation": "Fewer late arrivals and better attention in early lessons follow a later start. Option 2 contradicts the last sentence and option 3 contradicts the first.",
-    "high_yield": true,
-    "tags": [
-      "reading comprehension",
-      "inference"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-004",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "hard",
-    "question": "Read the passage and answer the question.\n\nTeenagers need more sleep than most adults realise, usually between eight and ten hours a night. Yet many of them sleep far less, partly because their body clocks shift later during adolescence and partly because of screens and late homework. Schools that moved their start time by an hour have reported fewer cases of late arrival and better attention in the first lessons. Doctors add that a regular bedtime, even at weekends, helps the body settle into a stable rhythm. They caution, however, that sleeping in for a few hours on Sunday cannot fully repay a week of lost sleep.\n\nQuestion (vocabulary in context, number 2 on this passage): The word 'repay' as used in the last sentence is closest in meaning to Test every meaning against the sentence in which the word appears.",
-    "options": [
-      "pay back in money",
-      "reward",
-      "punish",
-      "make up for"
-    ],
-    "answer": 3,
-    "explanation": "In context sleep is a 'debt' that cannot be 'made up for' by one lie-in; the other meanings do not fit.",
-    "high_yield": false,
-    "tags": [
-      "reading comprehension",
-      "vocabulary in context"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-005",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "medium",
-    "question": "Read the passage and answer the question.\n\nFor over a century, lighthouse keepers lived on rocky islands, trimming lamps and warning ships of hidden dangers. Today, nearly every lighthouse runs automatically, with sensors that switch on the light and report faults to a shore office. The change saved money and removed a dangerous and lonely job. Still, many sailors feel something has been lost. A keeper could notice a drifting boat or a change in the weather and radio for help, something a sensor cannot do. Some countries therefore keep a small number of lighthouses staffed during the stormy season.\n\nQuestion (tone, number 1 on this passage): The author's attitude toward automation of lighthouses is best described as Judge the writer's attitude from the choice of words.",
-    "options": [
-      "balanced, noting both gains and losses",
-      "strongly hostile",
-      "wholly enthusiastic",
-      "indifferent"
-    ],
-    "answer": 0,
-    "explanation": "The author lists savings and safety as gains, and the loss of human watchfulness as a drawback.",
-    "high_yield": true,
-    "tags": [
-      "reading comprehension",
-      "tone"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-006",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "easy",
-    "question": "Read the passage and answer the question.\n\nFor over a century, lighthouse keepers lived on rocky islands, trimming lamps and warning ships of hidden dangers. Today, nearly every lighthouse runs automatically, with sensors that switch on the light and report faults to a shore office. The change saved money and removed a dangerous and lonely job. Still, many sailors feel something has been lost. A keeper could notice a drifting boat or a change in the weather and radio for help, something a sensor cannot do. Some countries therefore keep a small number of lighthouses staffed during the stormy season.\n\nQuestion (detail, number 2 on this passage): Why do some countries keep a few lighthouses staffed? Match the keywords of the question to a sentence in the text.",
-    "options": [
-      "Automatic lights are too expensive.",
-      "Keepers can notice and respond to things sensors cannot.",
-      "Ships no longer need warning in storms.",
-      "Sailors dislike modern technology."
-    ],
-    "answer": 1,
-    "explanation": "The passage says a keeper could notice a drifting boat or weather change and call for help.",
-    "high_yield": false,
-    "tags": [
-      "reading comprehension",
-      "detail"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-007",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "medium",
-    "question": "Read the passage and answer the question.\n\nMangrove forests grow where rivers meet the sea, their roots standing in salty mud. These trees protect coastlines by slowing waves and holding soil in place, so villages behind them suffer less damage during storms. Their roots also shelter young fish and crabs, which later move into open waters. Despite these benefits, large areas have been cleared for shrimp ponds and building land. Studies in several countries show that restoring even a narrow belt of mangroves can reduce flood damage at a cost far below that of concrete sea walls.\n\nQuestion (inference, number 1 on this passage): What does the passage suggest about restoring mangroves? The answer follows logically from the text without being stated.",
-    "options": [
-      "It is more costly than building sea walls.",
-      "It harms the fish population.",
-      "It can be an economical way to protect coasts.",
-      "It is possible only in cold regions."
-    ],
-    "answer": 2,
-    "explanation": "The last sentence says restoration costs far less than concrete walls.",
-    "high_yield": true,
-    "tags": [
-      "reading comprehension",
-      "inference"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-008",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "medium",
-    "question": "Read the passage and answer the question.\n\nPublic libraries are changing. Alongside books, many now lend laptops, seeds and even musical instruments. Some host job-search clinics and quiet rooms for students who have no space at home. Critics ask why a library should spend money on such things when e-books are cheap. Librarians reply that a library's purpose has never been limited to paper; it is to give everyone equal access to knowledge and opportunity. In that sense, a borrowed laptop serves the same mission as a borrowed novel.\n\nQuestion (main idea, number 1 on this passage): The librarians' main argument is that",
-    "options": [
-      "e-books should replace all paper books",
-      "libraries should stop lending books",
-      "students do not need quiet rooms",
-      "a library's mission is access to knowledge in whatever form it takes"
-    ],
-    "answer": 3,
-    "explanation": "The reply defines the purpose as equal access to knowledge, not paper; hence new items fit the mission.",
-    "high_yield": true,
-    "tags": [
-      "reading comprehension",
-      "main idea"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-009",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "easy",
-    "question": "Read the passage and answer the question.\n\nPublic libraries are changing. Alongside books, many now lend laptops, seeds and even musical instruments. Some host job-search clinics and quiet rooms for students who have no space at home. Critics ask why a library should spend money on such things when e-books are cheap. Librarians reply that a library's purpose has never been limited to paper; it is to give everyone equal access to knowledge and opportunity. In that sense, a borrowed laptop serves the same mission as a borrowed novel.\n\nQuestion (detail, number 2 on this passage): Which of the following is NOT mentioned as something libraries now lend? Match the keywords of the question to a sentence in the text.",
-    "options": [
-      "Bicycles",
-      "Laptops",
-      "Seeds",
-      "Musical instruments"
-    ],
-    "answer": 0,
-    "explanation": "Laptops, seeds and instruments are listed; bicycles are not.",
-    "high_yield": false,
-    "tags": [
-      "reading comprehension",
-      "detail"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-010",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "hard",
-    "question": "Read the passage and answer the question.\n\nTiny pieces of plastic, smaller than a grain of rice, are now found in oceans, rivers and even in drinking water. Many come from larger items that break down slowly, while others are washed off synthetic clothes in the laundry. Scientists are still studying how these particles affect human health, and the evidence so far is limited. This uncertainty, they say, is no reason for complacency. Reducing single-use plastics and fitting filters to washing machines are steps that cost little and cut the amount of plastic that reaches the water.\n\nQuestion (inference, number 1 on this passage): The phrase 'no reason for complacency' implies that The answer follows logically from the text without being stated.",
-    "options": [
-      "the harm has been fully proven",
-      "people should take action even though the harm is not fully proven",
-      "no action is possible",
-      "scientists have stopped studying the problem"
-    ],
-    "answer": 1,
-    "explanation": "Complacency means being satisfied and doing nothing; the author argues that limited evidence is not an excuse for that.",
-    "high_yield": true,
-    "tags": [
-      "reading comprehension",
-      "inference"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-011",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "medium",
-    "question": "Read the passage and answer the question.\n\nIn the early days of railways, every town kept its own local time, set by the sun at noon. A traveller going from one city to another could find the station clocks several minutes apart, which made timetables confusing and sometimes dangerous. Railway companies solved the problem by adopting a single standard time along their lines. Over the following decades, countries divided the globe into time zones, so that clocks within a region agreed. Few people today realise that the tidy system on their phones began as an answer to a very practical railway problem.\n\nQuestion (detail, number 1 on this passage): According to the passage, standard time was first adopted by",
-    "options": [
-      "the national governments",
-      "astronomers",
-      "railway companies",
-      "local mayors"
-    ],
-    "answer": 2,
-    "explanation": "The railway companies adopted one time along their lines, and countries followed later.",
-    "high_yield": false,
-    "tags": [
-      "reading comprehension",
-      "detail"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-012",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "hard",
-    "question": "Read the passage and answer the question.\n\nIn the early days of railways, every town kept its own local time, set by the sun at noon. A traveller going from one city to another could find the station clocks several minutes apart, which made timetables confusing and sometimes dangerous. Railway companies solved the problem by adopting a single standard time along their lines. Over the following decades, countries divided the globe into time zones, so that clocks within a region agreed. Few people today realise that the tidy system on their phones began as an answer to a very practical railway problem.\n\nQuestion (inference, number 2 on this passage): The author's final sentence suggests that Pick the conclusion the writer would accept, avoiding anything extreme.",
-    "options": [
-      "phones were invented by railway engineers",
-      "time zones are no longer needed",
-      "local time was more accurate",
-      "a familiar system has a practical origin that is easily forgotten"
-    ],
-    "answer": 3,
-    "explanation": "The sentence contrasts our everyday phones with the railway problem that began it all.",
-    "high_yield": true,
-    "tags": [
-      "reading comprehension",
-      "inference"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-013",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "easy",
-    "question": "Read the passage and answer the question.\n\nIn a dry district of Rajasthan, a village once depended on tankers for water in summer. The villagers dug shallow ponds and lined the roofs of their houses with channels that carry rain into storage tanks. After two monsoons, wells that had been dry for years began to fill again. The work was cheap and done by the villagers themselves. Water officials who visited the village later suggested that the idea be copied in neighbouring districts, adding that its success depended mostly on community effort rather than money.\n\nQuestion (detail, number 1 on this passage): What was the effect of the villagers' work? Look for the line that states the answer directly.",
-    "options": [
-      "Dry wells began to fill again.",
-      "Tankers arrived more often.",
-      "Monsoons became heavier.",
-      "Officials built new roads."
-    ],
-    "answer": 0,
-    "explanation": "The passage says wells dry for years began to fill after two monsoons.",
-    "high_yield": true,
-    "tags": [
-      "reading comprehension",
-      "detail"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-014",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "medium",
-    "question": "Read the passage and answer the question.\n\nIn a dry district of Rajasthan, a village once depended on tankers for water in summer. The villagers dug shallow ponds and lined the roofs of their houses with channels that carry rain into storage tanks. After two monsoons, wells that had been dry for years began to fill again. The work was cheap and done by the villagers themselves. Water officials who visited the village later suggested that the idea be copied in neighbouring districts, adding that its success depended mostly on community effort rather than money.\n\nQuestion (detail, number 2 on this passage): According to the officials, the success of the project depended mainly on",
-    "options": [
-      "government money",
-      "community effort",
-      "larger ponds",
-      "tanker supply"
-    ],
-    "answer": 1,
-    "explanation": "They said it depended 'mostly on community effort rather than money'.",
-    "high_yield": true,
-    "tags": [
-      "reading comprehension",
-      "detail"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-015",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "medium",
-    "question": "Read the passage and answer the question.\n\nRemote work has changed how many people think about offices. Employees save time on commuting and often report greater focus at home. Yet some managers observe that new colleagues learn more slowly when they cannot watch experienced people at work. Casual chats that once happened at the coffee machine now need to be planned. Several companies have therefore chosen a middle path in which staff come to the office on two or three fixed days, using that time for meetings and training and the remaining days for quiet work.\n\nQuestion (detail, number 1 on this passage): Which of the following best describes the 'middle path' mentioned in the passage? Look for the line that states the answer directly.",
-    "options": [
-      "Working only from home",
-      "Working only in the office",
-      "A mix of office days and home days",
-      "Reducing working hours"
-    ],
-    "answer": 2,
-    "explanation": "Staff attend on two or three fixed days and work remotely on others.",
-    "high_yield": false,
-    "tags": [
-      "reading comprehension",
-      "detail"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-016",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "medium",
-    "question": "Read the passage and answer the question.\n\nCycling can cut city traffic dramatically, but it flourishes only where people feel safe. Cities that painted lanes on busy roads saw little change, because riders still shared space with fast cars. By contrast, those that built separate tracks, with their own signals, watched cycling numbers double within a few years. Planners learnt that the key factor was not the weather or the hills but the sense of safety. A road that a ten-year-old child can use confidently, they say, is a road that suits everyone.\n\nQuestion (main idea, number 1 on this passage): What did planners conclude about encouraging cycling? Choose the statement that sums up the whole passage.",
-    "options": [
-      "Painted lanes are the best solution.",
-      "Only young children should ride.",
-      "Cars should be banned from all roads.",
-      "Safe, separate tracks matter more than weather or hills."
-    ],
-    "answer": 3,
-    "explanation": "Separate tracks doubled cycling, while painted lanes changed little; safety was the key factor.",
-    "high_yield": false,
-    "tags": [
-      "reading comprehension",
-      "main idea"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-017",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "hard",
-    "question": "Read the passage and answer the question.\n\nCycling can cut city traffic dramatically, but it flourishes only where people feel safe. Cities that painted lanes on busy roads saw little change, because riders still shared space with fast cars. By contrast, those that built separate tracks, with their own signals, watched cycling numbers double within a few years. Planners learnt that the key factor was not the weather or the hills but the sense of safety. A road that a ten-year-old child can use confidently, they say, is a road that suits everyone.\n\nQuestion (inference, number 2 on this passage): The author uses the example of a ten-year-old child to show that Pick the conclusion the writer would accept, avoiding anything extreme.",
-    "options": [
-      "a good cycling road should feel safe to the least confident rider",
-      "children cycle faster than adults",
-      "schools need more cycle lanes",
-      "adults dislike cycling"
-    ],
-    "answer": 0,
-    "explanation": "If a child can use the road confidently, then it is safe for everyone, which is the point of the final sentence.",
-    "high_yield": false,
-    "tags": [
-      "reading comprehension",
-      "inference"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-018",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "medium",
-    "question": "Read the passage and answer the question.\n\nA recent classroom study compared students who took notes by hand with those who typed them. The typists wrote more words, often copying the lecturer almost word for word. The handwriting group wrote less, because they could not keep up, and so had to decide what was important. When tested a week later, the second group understood the ideas better. The researchers do not claim that keyboards are harmful; rather, they suggest that the effort of choosing and summarising is what helps memory, and typists can gain the same benefit if they resist copying.\n\nQuestion (detail, number 1 on this passage): According to the researchers, what helps students remember better? Look for the line that states the answer directly.",
-    "options": [
-      "Writing more words",
-      "Choosing and summarising the main points",
-      "Using a keyboard",
-      "Copying the lecture exactly"
-    ],
-    "answer": 1,
-    "explanation": "They say the effort of choosing and summarising helps memory; copying word for word does not.",
-    "high_yield": false,
-    "tags": [
-      "reading comprehension",
-      "detail"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-019",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "hard",
-    "question": "Read the passage and answer the question.\n\nA recent classroom study compared students who took notes by hand with those who typed them. The typists wrote more words, often copying the lecturer almost word for word. The handwriting group wrote less, because they could not keep up, and so had to decide what was important. When tested a week later, the second group understood the ideas better. The researchers do not claim that keyboards are harmful; rather, they suggest that the effort of choosing and summarising is what helps memory, and typists can gain the same benefit if they resist copying.\n\nQuestion (inference, number 2 on this passage): Which statement would the researchers most likely agree with? Pick the conclusion the writer would accept, avoiding anything extreme.",
-    "options": [
-      "Typing should be banned in class.",
-      "Handwritten notes are always worse.",
-      "Typing can be as useful as handwriting if the student summarises.",
-      "Students should never take notes."
-    ],
-    "answer": 2,
-    "explanation": "The last sentence says typists can gain the same benefit if they resist copying.",
-    "high_yield": true,
-    "tags": [
-      "reading comprehension",
-      "inference"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-020",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "medium",
-    "question": "Read the passage and answer the question.\n\nGlass can be recycled again and again without losing quality, which makes it one of the most useful materials to collect. Used bottles are crushed, melted and moulded into new ones, saving both sand and energy. Yet in many places a large share of glass still ends up in landfill, partly because it is mixed with other waste and partly because collection points are few. Where deposit schemes have been introduced, returning a bottle earns the customer a small refund, and return rates have risen sharply.\n\nQuestion (detail, number 1 on this passage): What does the passage say about deposit schemes? Look for the line that states the answer directly.",
-    "options": [
-      "They reduce the quality of glass.",
-      "They are cheaper than landfill.",
-      "They are used only for plastic.",
-      "They raise the number of bottles returned."
-    ],
-    "answer": 3,
-    "explanation": "The passage reports that return rates have risen sharply where deposits exist.",
-    "high_yield": false,
-    "tags": [
-      "reading comprehension",
-      "detail"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-021",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "medium",
-    "question": "Read the passage and answer the question.\n\nA seed bank stores seeds from thousands of plant varieties in cold, dry rooms. If a drought, flood or disease wipes out a crop, scientists can use these stored seeds to restore it. The seeds of many traditional varieties are valuable because they carry traits, such as resistance to heat or pests, that modern crops lack. Seeds stored for decades must be tested and replanted from time to time to make sure they are still alive. Without such care, a seed bank would simply become a museum of dead seeds.\n\nQuestion (detail, number 1 on this passage): Why are traditional varieties stored in seed banks? Look for the line that states the answer directly.",
-    "options": [
-      "They may carry useful traits such as resistance to heat or pests.",
-      "They produce more fruit than modern crops.",
-      "They are easier to store.",
-      "They have no need to be replanted."
-    ],
-    "answer": 0,
-    "explanation": "The passage says traditional varieties have traits modern crops lack, like resistance.",
-    "high_yield": false,
-    "tags": [
-      "reading comprehension",
-      "detail"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-022",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "hard",
-    "question": "Read the passage and answer the question.\n\nA seed bank stores seeds from thousands of plant varieties in cold, dry rooms. If a drought, flood or disease wipes out a crop, scientists can use these stored seeds to restore it. The seeds of many traditional varieties are valuable because they carry traits, such as resistance to heat or pests, that modern crops lack. Seeds stored for decades must be tested and replanted from time to time to make sure they are still alive. Without such care, a seed bank would simply become a museum of dead seeds.\n\nQuestion (purpose, number 2 on this passage): The final sentence is meant to",
-    "options": [
-      "show that seeds never die",
-      "stress the need for regular testing and replanting",
-      "praise museums",
-      "argue against seed banks"
-    ],
-    "answer": 1,
-    "explanation": "The 'museum of dead seeds' image warns that without testing, stored seeds may not survive.",
-    "high_yield": false,
-    "tags": [
-      "reading comprehension",
-      "purpose"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-023",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "medium",
-    "question": "Read the passage and answer the question.\n\nStreet food is more than a cheap meal. In many cities, a single lane of stalls carries decades of local history: recipes handed down through families, and ingredients that reflect the surrounding farmland. Vendors also provide work for people with little formal education. At the same time, concerns about hygiene and crowded footpaths lead some authorities to restrict stalls. Successful cities have tried a different approach, training vendors in food safety and giving them fixed, marked spaces. This keeps the food and the livelihoods while meeting the legitimate needs of the public.\n\nQuestion (main idea, number 1 on this passage): What approach does the author favour for street food vendors? Choose the statement that sums up the whole passage.",
-    "options": [
-      "Complete bans",
-      "Allowing stalls anywhere",
-      "Training and fixed spaces rather than bans",
-      "Replacing them with restaurants"
-    ],
-    "answer": 2,
-    "explanation": "The author calls the training-and-spaces approach successful, as it protects both food culture and public needs.",
-    "high_yield": false,
-    "tags": [
-      "reading comprehension",
-      "main idea"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-024",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "easy",
-    "question": "Read the passage and answer the question.\n\nThousands of discarded rocket parts and dead satellites now circle the Earth. Travelling at several kilometres per second, even a fleck of paint can damage a working spacecraft. As more satellites are launched, the risk of collisions grows, and each collision creates still more fragments. Space agencies track the larger pieces and move their satellites out of harm's way when needed. Engineers are also designing satellites that return to the atmosphere and burn up at the end of their lives, so that tomorrow's orbits will be cleaner than today's.\n\nQuestion (detail, number 1 on this passage): Why is even a small fleck of paint dangerous in space? Look for the line that states the answer directly.",
-    "options": [
-      "It is poisonous.",
-      "It is very heavy.",
-      "It blocks radio signals.",
-      "It travels at very high speed."
-    ],
-    "answer": 3,
-    "explanation": "The passage says debris travels at several kilometres per second, so even a fleck can cause damage.",
-    "high_yield": false,
-    "tags": [
-      "reading comprehension",
-      "detail"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-025",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "medium",
-    "question": "Read the passage and answer the question.\n\nThousands of discarded rocket parts and dead satellites now circle the Earth. Travelling at several kilometres per second, even a fleck of paint can damage a working spacecraft. As more satellites are launched, the risk of collisions grows, and each collision creates still more fragments. Space agencies track the larger pieces and move their satellites out of harm's way when needed. Engineers are also designing satellites that return to the atmosphere and burn up at the end of their lives, so that tomorrow's orbits will be cleaner than today's.\n\nQuestion (detail, number 2 on this passage): What is the purpose of designing satellites that burn up at the end of their lives? Match the keywords of the question to a sentence in the text.",
-    "options": [
-      "To keep future orbits cleaner",
-      "To track larger pieces",
-      "To launch more satellites",
-      "To reduce launch costs"
-    ],
-    "answer": 0,
-    "explanation": "The final sentence gives the aim: cleaner orbits tomorrow.",
-    "high_yield": true,
-    "tags": [
-      "reading comprehension",
-      "detail"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-026",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "easy",
-    "question": "Read the passage and answer the question.\n\nFolk songs were rarely written down. They passed from grandparents to grandchildren, changing slightly with each singer. Today, as villages empty and elders pass away, many of these songs are in danger of vanishing. Researchers now travel with simple recorders to capture them, noting the singer's name and the village, along with the story behind each song. They hope the recordings will be played in schools. Their belief is that a song once heard by young people is far less likely to be forgotten.\n\nQuestion (detail, number 1 on this passage): Why are folk songs in danger of vanishing? Look for the line that states the answer directly.",
-    "options": [
-      "They have been banned.",
-      "Villages are emptying and elders are passing away.",
-      "They were always written down.",
-      "Young people compose better songs."
-    ],
-    "answer": 1,
-    "explanation": "The passage says songs vanish as villages empty and elders pass away.",
-    "high_yield": true,
-    "tags": [
-      "reading comprehension",
-      "detail"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-027",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "medium",
-    "question": "Read the passage and answer the question.\n\nOnline shopping has made life easier for customers, but small neighbourhood shops are finding it hard to compete on price. Some have closed. Others have found a niche by offering what a website cannot: advice, quick repairs and goods that can be tried on the spot. A few have started their own websites and offer delivery within the neighbourhood the same day. These shopkeepers argue that survival depends not on matching the giants but on being more personal and more nearby.\n\nQuestion (main idea, number 1 on this passage): According to the passage, how have some small shops survived? Choose the statement that sums up the whole passage.",
-    "options": [
-      "By lowering prices below online sellers",
-      "By closing their stores",
-      "By offering personal service and local convenience",
-      "By moving to other countries"
-    ],
-    "answer": 2,
-    "explanation": "They offer advice, repairs and same-day local delivery, not lower prices.",
-    "high_yield": true,
-    "tags": [
-      "reading comprehension",
-      "main idea"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-028",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "medium",
-    "question": "Read the passage and answer the question.\n\nVolunteering benefits the helper as much as those who are helped. People who give time to a cause often report a stronger sense of purpose, and studies link regular volunteering with lower stress. It also builds skills, from organising events to speaking with strangers. However, volunteers sometimes give up because their work feels unimportant or poorly planned. Organisations that give clear tasks, thank their helpers and show the results of their work tend to keep volunteers for years, since people stay where they feel useful.\n\nQuestion (detail, number 1 on this passage): Which of the following best explains why volunteers sometimes leave? Look for the line that states the answer directly.",
-    "options": [
-      "They earn too little money.",
-      "They find the cause unworthy.",
-      "They dislike strangers.",
-      "They feel their work is unimportant or badly organised."
-    ],
-    "answer": 3,
-    "explanation": "The passage says volunteers give up when work feels unimportant or poorly planned.",
-    "high_yield": false,
-    "tags": [
-      "reading comprehension",
-      "detail"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-029",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "easy",
-    "question": "Read the passage and answer the question.\n\nVolunteering benefits the helper as much as those who are helped. People who give time to a cause often report a stronger sense of purpose, and studies link regular volunteering with lower stress. It also builds skills, from organising events to speaking with strangers. However, volunteers sometimes give up because their work feels unimportant or poorly planned. Organisations that give clear tasks, thank their helpers and show the results of their work tend to keep volunteers for years, since people stay where they feel useful.\n\nQuestion (detail, number 2 on this passage): The passage states that regular volunteering is linked with",
-    "options": [
-      "lower stress",
-      "higher income",
-      "longer holidays",
-      "faster promotions"
-    ],
-    "answer": 0,
-    "explanation": "Studies link it with lower stress.",
-    "high_yield": true,
-    "tags": [
-      "reading comprehension",
-      "detail"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-030",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "hard",
-    "question": "Read the passage and answer the question.\n\nBuildings in earthquake zones are designed not to resist shaking completely, but to move with it. Engineers place flexible joints and heavy bases that absorb energy, so a tall tower may sway gently rather than crack. Many old buildings, constructed with brittle materials and without such features, are the most at risk. Retrofitting them with steel braces is costly but far cheaper than rebuilding after a disaster. Citizens living in such regions are advised to check how their homes were built and to ask local engineers about simple strengthening measures.\n\nQuestion (inference, number 1 on this passage): Which statement is best supported by the passage? The answer follows logically from the text without being stated.",
-    "options": [
-      "A strong building must never move.",
-      "Allowing a building to sway can keep it from breaking.",
-      "Old buildings are safest in earthquakes.",
-      "Retrofitting costs more than rebuilding."
-    ],
-    "answer": 1,
-    "explanation": "Flexible joints let towers sway rather than crack; the other options contradict the text.",
-    "high_yield": false,
-    "tags": [
-      "reading comprehension",
-      "inference"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-031",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "medium",
-    "question": "Read the passage and answer the question.\n\nMany people say they can focus better with music, and for some tasks this is true. Simple, familiar tracks without lyrics may help repetitive work such as sorting or data entry by masking distracting noise. Reading or writing, however, uses the same part of the brain that processes words, so songs with lyrics can interfere. Researchers therefore recommend instrumental music for demanding tasks, or silence when the work requires careful thought. The best choice, they add, depends on both the task and the person.\n\nQuestion (detail, number 1 on this passage): Why can songs with lyrics interfere with reading or writing? Look for the line that states the answer directly.",
-    "options": [
-      "They are louder than other music.",
-      "They make people tired.",
-      "Both use the part of the brain that processes words.",
-      "They only suit repetitive work."
-    ],
-    "answer": 2,
-    "explanation": "The passage says reading, writing and lyrics use the same brain area for words.",
-    "high_yield": false,
-    "tags": [
-      "reading comprehension",
-      "detail"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-032",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "hard",
-    "question": "Read the passage and answer the question.\n\nMany people say they can focus better with music, and for some tasks this is true. Simple, familiar tracks without lyrics may help repetitive work such as sorting or data entry by masking distracting noise. Reading or writing, however, uses the same part of the brain that processes words, so songs with lyrics can interfere. Researchers therefore recommend instrumental music for demanding tasks, or silence when the work requires careful thought. The best choice, they add, depends on both the task and the person.\n\nQuestion (inference, number 2 on this passage): The researchers' final remark suggests that Pick the conclusion the writer would accept, avoiding anything extreme.",
-    "options": [
-      "silence is always best",
-      "lyrics are always helpful",
-      "instrumental music is harmful",
-      "no single type of music suits every person and task"
-    ],
-    "answer": 3,
-    "explanation": "They say the best choice depends on both the task and the person.",
-    "high_yield": false,
-    "tags": [
-      "reading comprehension",
-      "inference"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-033",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "medium",
-    "question": "Read the passage and answer the question.\n\nA lighthouse is only useful if it can be seen. For centuries, builders therefore placed the lamp as high as the rock would allow. A more recent invention, a glass lens with concentric rings, made it possible to throw a narrow, powerful beam over many kilometres without huge mirrors. The new lenses were so effective that one lamp could now do the work of dozens. Within a few decades, coastal nations had replaced older lamps with ringed lenses, and ships could be warned from much farther away.\n\nQuestion (detail, number 1 on this passage): What was the effect of the ringed lens? Look for the line that states the answer directly.",
-    "options": [
-      "One lamp could do the work of many older ones.",
-      "Lamps had to be placed lower.",
-      "Lighthouses became unnecessary.",
-      "Ships could see the light from a shorter distance."
-    ],
-    "answer": 0,
-    "explanation": "The text states one lamp could now do the work of dozens of the older lamps.",
-    "high_yield": false,
-    "tags": [
-      "reading comprehension",
-      "detail"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-034",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "medium",
-    "question": "Read the passage and answer the question.\n\nCooking shows have changed what many people expect from their kitchens. Viewers now try ingredients and methods from cuisines they had never tasted. Sales of spices, pans and special knives have risen, and amateur cooks share their results online. However, some chefs worry that the programmes make cooking look too fast and glamorous, hiding the hours of preparation and cleaning involved. A beginner who expects a restaurant dish in twenty minutes can quickly feel discouraged. Teachers therefore advise starting with simple recipes and treating early failures as part of learning.\n\nQuestion (detail, number 1 on this passage): What concern do some chefs have about cooking shows? Look for the line that states the answer directly.",
-    "options": [
-      "They make food too expensive.",
-      "They make cooking appear easier than it is.",
-      "They discourage the use of spices.",
-      "They teach only simple recipes."
-    ],
-    "answer": 1,
-    "explanation": "The chefs worry the shows hide the long preparation and cleaning.",
-    "high_yield": false,
-    "tags": [
-      "reading comprehension",
-      "detail"
-    ],
-    "source_pattern": "short passage questions"
-  },
-  {
-    "id": "A-eng_rc-035",
-    "section": "A",
-    "topic": "eng_rc",
-    "difficulty": "hard",
-    "question": "Read the passage and answer the question.\n\nCooking shows have changed what many people expect from their kitchens. Viewers now try ingredients and methods from cuisines they had never tasted. Sales of spices, pans and special knives have risen, and amateur cooks share their results online. However, some chefs worry that the programmes make cooking look too fast and glamorous, hiding the hours of preparation and cleaning involved. A beginner who expects a restaurant dish in twenty minutes can quickly feel discouraged. Teachers therefore advise starting with simple recipes and treating early failures as part of learning.\n\nQuestion (tone, number 2 on this passage): The tone of the passage can best be described as Judge the writer's attitude from the choice of words.",
-    "options": [
-      "angry and critical",
-      "humorous",
-      "informative and cautious",
-      "dismissive"
-    ],
-    "answer": 2,
-    "explanation": "The passage lists both effects without anger and ends with gentle advice.",
-    "high_yield": true,
-    "tags": [
-      "reading comprehension",
-      "tone"
-    ],
-    "source_pattern": "short passage questions"
-  }
+ {
+  "id": "A-eng_rc-036",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "easy",
+  "question": "Urban beekeeping has grown quickly in many cities over the past decade. Hives placed on rooftops and balconies take advantage of parks, gardens and tree-lined streets, where one plant or another is in flower for most of the year. City honey is often more varied in flavour than honey from a farm that grows a single crop, because the bees visit many different plants. Beekeepers also point out that less pesticide is sprayed in cities than on large farms, so their colonies tend to stay healthy.\nThe trend, however, has a cost. Honeybees are not the only insects that depend on nectar and pollen. Wild bees, butterflies and hoverflies feed on the same flowers, and they cannot be moved elsewhere when food runs short. Researchers in several European cities have found that where hives are crowded together, the number of wild pollinators falls. They do not ask for a ban on rooftop hives. Instead, they suggest that cities should limit the number of hives in each district and plant more flowering trees before allowing new ones.\n\nAccording to the passage, city honey is often more varied in flavour because",
+  "options": [
+   "the bees gather from many different plants",
+   "city beekeepers add natural flavours to it",
+   "the hives are kept high up on rooftops",
+   "city bees are healthier than farm bees"
+  ],
+  "answer": 0,
+  "explanation": "The passage says the honey is more varied 'because the bees visit many different plants'. Healthier colonies are linked to less pesticide, not to flavour.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "fact lookup"
+  ],
+  "source_pattern": "RC: direct fact lookup",
+  "set_id": "rc01"
+ },
+ {
+  "id": "A-eng_rc-037",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "Urban beekeeping has grown quickly in many cities over the past decade. Hives placed on rooftops and balconies take advantage of parks, gardens and tree-lined streets, where one plant or another is in flower for most of the year. City honey is often more varied in flavour than honey from a farm that grows a single crop, because the bees visit many different plants. Beekeepers also point out that less pesticide is sprayed in cities than on large farms, so their colonies tend to stay healthy.\nThe trend, however, has a cost. Honeybees are not the only insects that depend on nectar and pollen. Wild bees, butterflies and hoverflies feed on the same flowers, and they cannot be moved elsewhere when food runs short. Researchers in several European cities have found that where hives are crowded together, the number of wild pollinators falls. They do not ask for a ban on rooftop hives. Instead, they suggest that cities should limit the number of hives in each district and plant more flowering trees before allowing new ones.\n\nAll of the following are mentioned as advantages of keeping bees in a city EXCEPT",
+  "options": [
+   "flowers are available for most of the year",
+   "less pesticide is sprayed than on farms",
+   "honey from the city fetches a higher price",
+   "the honey has a greater variety of flavour"
+  ],
+  "answer": 2,
+  "explanation": "Year-round flowers, less pesticide and varied flavour are all in the first paragraph. The price of honey is never mentioned.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "EXCEPT / not stated"
+  ],
+  "source_pattern": "RC: EXCEPT / not mentioned",
+  "set_id": "rc01"
+ },
+ {
+  "id": "A-eng_rc-038",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "Urban beekeeping has grown quickly in many cities over the past decade. Hives placed on rooftops and balconies take advantage of parks, gardens and tree-lined streets, where one plant or another is in flower for most of the year. City honey is often more varied in flavour than honey from a farm that grows a single crop, because the bees visit many different plants. Beekeepers also point out that less pesticide is sprayed in cities than on large farms, so their colonies tend to stay healthy.\nThe trend, however, has a cost. Honeybees are not the only insects that depend on nectar and pollen. Wild bees, butterflies and hoverflies feed on the same flowers, and they cannot be moved elsewhere when food runs short. Researchers in several European cities have found that where hives are crowded together, the number of wild pollinators falls. They do not ask for a ban on rooftop hives. Instead, they suggest that cities should limit the number of hives in each district and plant more flowering trees before allowing new ones.\n\nIt can be inferred from the passage that the researchers consider the real problem to be",
+  "options": [
+   "the keeping of honeybees in any city",
+   "too many hives placed close together",
+   "the poor quality of honey made in cities",
+   "the use of pesticides in public parks"
+  ],
+  "answer": 1,
+  "explanation": "They found harm 'where hives are crowded together' and 'do not ask for a ban', so the problem is overcrowding and not beekeeping itself.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "inference"
+  ],
+  "source_pattern": "RC: inference",
+  "set_id": "rc01"
+ },
+ {
+  "id": "A-eng_rc-039",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "Urban beekeeping has grown quickly in many cities over the past decade. Hives placed on rooftops and balconies take advantage of parks, gardens and tree-lined streets, where one plant or another is in flower for most of the year. City honey is often more varied in flavour than honey from a farm that grows a single crop, because the bees visit many different plants. Beekeepers also point out that less pesticide is sprayed in cities than on large farms, so their colonies tend to stay healthy.\nThe trend, however, has a cost. Honeybees are not the only insects that depend on nectar and pollen. Wild bees, butterflies and hoverflies feed on the same flowers, and they cannot be moved elsewhere when food runs short. Researchers in several European cities have found that where hives are crowded together, the number of wild pollinators falls. They do not ask for a ban on rooftop hives. Instead, they suggest that cities should limit the number of hives in each district and plant more flowering trees before allowing new ones.\n\nWhich of the following is the most suitable title for the passage?",
+  "options": [
+   "How Honey Gets Its Flavour",
+   "The Disappearance of Wild Bees",
+   "Pesticides and the Modern Farm",
+   "City Beekeeping: Gains and Limits"
+  ],
+  "answer": 3,
+  "explanation": "The first paragraph gives the benefits and the second the cost and the suggested limit, so the title must cover both. The other titles fit only one detail.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "title and main idea"
+  ],
+  "source_pattern": "RC: best title or summary",
+  "set_id": "rc01"
+ },
+ {
+  "id": "A-eng_rc-040",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "easy",
+  "question": "In the early days of railways, every town in Britain kept its own local time, set by the position of the sun at noon. A clock in Bristol ran about ten minutes behind a clock in London, and nobody minded, because no one travelled fast enough for the difference to matter. The railways changed that. A timetable was useless if each station on the line followed a different clock, and two trains sharing a single track could collide if their drivers disagreed about the hour.\nIn 1840 one railway company began to run all its stations on London time, and others soon followed. Many towns resented the change, and for years some public clocks carried two minute hands, one for local time and one for 'railway time'. The telegraph, which could send a time signal along the line in an instant, made the new system practical. By 1880 the law recognised a single standard time for the whole country, and the old local times quietly disappeared.\n\nBefore the railways came, the difference between the local times of two towns caused no trouble because",
+  "options": [
+   "all the clocks were set by the telegraph",
+   "the difference was only a few seconds",
+   "the law did not allow public clocks",
+   "nobody travelled fast enough to notice it"
+  ],
+  "answer": 3,
+  "explanation": "The passage says nobody minded 'because no one travelled fast enough for the difference to matter'. The telegraph came later and the difference was about ten minutes.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "fact lookup"
+  ],
+  "source_pattern": "RC: direct fact lookup",
+  "set_id": "rc02"
+ },
+ {
+  "id": "A-eng_rc-041",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "In the early days of railways, every town in Britain kept its own local time, set by the position of the sun at noon. A clock in Bristol ran about ten minutes behind a clock in London, and nobody minded, because no one travelled fast enough for the difference to matter. The railways changed that. A timetable was useless if each station on the line followed a different clock, and two trains sharing a single track could collide if their drivers disagreed about the hour.\nIn 1840 one railway company began to run all its stations on London time, and others soon followed. Many towns resented the change, and for years some public clocks carried two minute hands, one for local time and one for 'railway time'. The telegraph, which could send a time signal along the line in an instant, made the new system practical. By 1880 the law recognised a single standard time for the whole country, and the old local times quietly disappeared.\n\nThe word 'resented' as used in the passage most nearly means",
+  "options": [
+   "quickly adopted",
+   "felt bitter about",
+   "failed to notice",
+   "tried to explain"
+  ],
+  "answer": 1,
+  "explanation": "Towns that resented the change kept a second hand for local time, which shows they disliked it. 'Quickly adopted' is the opposite.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "word meaning in context"
+  ],
+  "source_pattern": "RC: word or phrase meaning in context",
+  "set_id": "rc02"
+ },
+ {
+  "id": "A-eng_rc-042",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "In the early days of railways, every town in Britain kept its own local time, set by the position of the sun at noon. A clock in Bristol ran about ten minutes behind a clock in London, and nobody minded, because no one travelled fast enough for the difference to matter. The railways changed that. A timetable was useless if each station on the line followed a different clock, and two trains sharing a single track could collide if their drivers disagreed about the hour.\nIn 1840 one railway company began to run all its stations on London time, and others soon followed. Many towns resented the change, and for years some public clocks carried two minute hands, one for local time and one for 'railway time'. The telegraph, which could send a time signal along the line in an instant, made the new system practical. By 1880 the law recognised a single standard time for the whole country, and the old local times quietly disappeared.\n\nThe public clocks with two minute hands suggest that",
+  "options": [
+   "some towns were unwilling to give up their local time",
+   "railway time was less accurate than local time",
+   "clockmakers of the period lacked the necessary skill",
+   "trains at the time ran on two different timetables"
+  ],
+  "answer": 0,
+  "explanation": "The sentence follows 'Many towns resented the change', so the second hand shows reluctance to drop local time. Nothing is said about accuracy or skill.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "inference"
+  ],
+  "source_pattern": "RC: inference",
+  "set_id": "rc02"
+ },
+ {
+  "id": "A-eng_rc-043",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "easy",
+  "question": "Plastic was welcomed in the last century as a cheap, light and almost unbreakable material. The very quality that made it useful has now made it a menace. A plastic bottle does not rot as paper or wood does. Under sunlight and waves it merely breaks into smaller and smaller fragments, and pieces smaller than a grain of rice, known as microplastics, are now found in oceans, rivers and even in mountain snow.\nSmall fish and shellfish swallow these particles, mistaking them for food, and the plastic travels up the food chain to larger fish, to seabirds and finally to the human dinner plate. Scientists have detected microplastics in table salt, in drinking water and in human blood. What they do inside the body is not yet fully understood. Removing the particles already in the sea is practically impossible, since nets fine enough to catch them would also trap the tiny living things on which marine life depends. The only workable remedy, most experts agree, is to reduce the amount of plastic that is thrown away in the first place.\n\nAccording to the passage, microplastics reach the human dinner plate",
+  "options": [
+   "because food is packed and sold in plastic bags",
+   "when plastic bottles are burnt in the open air",
+   "by passing up the food chain from small sea creatures",
+   "through snow that melts on high mountains"
+  ],
+  "answer": 2,
+  "explanation": "The second paragraph traces the route: small fish and shellfish, larger fish, seabirds and 'finally the human dinner plate'. Packaging and burning are not mentioned.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "fact lookup"
+  ],
+  "source_pattern": "RC: direct fact lookup",
+  "set_id": "rc03"
+ },
+ {
+  "id": "A-eng_rc-044",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "Plastic was welcomed in the last century as a cheap, light and almost unbreakable material. The very quality that made it useful has now made it a menace. A plastic bottle does not rot as paper or wood does. Under sunlight and waves it merely breaks into smaller and smaller fragments, and pieces smaller than a grain of rice, known as microplastics, are now found in oceans, rivers and even in mountain snow.\nSmall fish and shellfish swallow these particles, mistaking them for food, and the plastic travels up the food chain to larger fish, to seabirds and finally to the human dinner plate. Scientists have detected microplastics in table salt, in drinking water and in human blood. What they do inside the body is not yet fully understood. Removing the particles already in the sea is practically impossible, since nets fine enough to catch them would also trap the tiny living things on which marine life depends. The only workable remedy, most experts agree, is to reduce the amount of plastic that is thrown away in the first place.\n\nWhy is it practically impossible to remove microplastics from the sea?",
+  "options": [
+   "The particles sink at once to the ocean floor",
+   "Governments refuse to pay for the equipment",
+   "Nets fine enough would also catch tiny living things",
+   "The particles dissolve completely in salt water"
+  ],
+  "answer": 2,
+  "explanation": "The passage says nets fine enough to catch the particles 'would also trap the tiny living things on which marine life depends'. It says plastic breaks up, not that it dissolves.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "fact lookup"
+  ],
+  "source_pattern": "RC: direct fact lookup",
+  "set_id": "rc03"
+ },
+ {
+  "id": "A-eng_rc-045",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "easy",
+  "question": "Plastic was welcomed in the last century as a cheap, light and almost unbreakable material. The very quality that made it useful has now made it a menace. A plastic bottle does not rot as paper or wood does. Under sunlight and waves it merely breaks into smaller and smaller fragments, and pieces smaller than a grain of rice, known as microplastics, are now found in oceans, rivers and even in mountain snow.\nSmall fish and shellfish swallow these particles, mistaking them for food, and the plastic travels up the food chain to larger fish, to seabirds and finally to the human dinner plate. Scientists have detected microplastics in table salt, in drinking water and in human blood. What they do inside the body is not yet fully understood. Removing the particles already in the sea is practically impossible, since nets fine enough to catch them would also trap the tiny living things on which marine life depends. The only workable remedy, most experts agree, is to reduce the amount of plastic that is thrown away in the first place.\n\nThe word 'menace' in the first paragraph is closest in meaning to",
+  "options": [
+   "threat",
+   "bargain",
+   "mystery",
+   "luxury"
+  ],
+  "answer": 0,
+  "explanation": "The passage contrasts 'useful' with 'a menace' and goes on to describe harm, so the word means a danger or threat.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "word meaning in context"
+  ],
+  "source_pattern": "RC: word or phrase meaning in context",
+  "set_id": "rc03"
+ },
+ {
+  "id": "A-eng_rc-046",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "Plastic was welcomed in the last century as a cheap, light and almost unbreakable material. The very quality that made it useful has now made it a menace. A plastic bottle does not rot as paper or wood does. Under sunlight and waves it merely breaks into smaller and smaller fragments, and pieces smaller than a grain of rice, known as microplastics, are now found in oceans, rivers and even in mountain snow.\nSmall fish and shellfish swallow these particles, mistaking them for food, and the plastic travels up the food chain to larger fish, to seabirds and finally to the human dinner plate. Scientists have detected microplastics in table salt, in drinking water and in human blood. What they do inside the body is not yet fully understood. Removing the particles already in the sea is practically impossible, since nets fine enough to catch them would also trap the tiny living things on which marine life depends. The only workable remedy, most experts agree, is to reduce the amount of plastic that is thrown away in the first place.\n\nThe passage emphasises that plastic",
+  "options": [
+   "is harmless as long as it stays in the sea",
+   "should be replaced with paper and wood",
+   "is no longer cheap or easy to produce",
+   "has become a hazard because it does not decay"
+  ],
+  "answer": 3,
+  "explanation": "The central point is that the durability which made plastic useful 'has now made it a menace'. Paper and wood are mentioned only to show that they rot.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "title and main idea"
+  ],
+  "source_pattern": "RC: best title or summary",
+  "set_id": "rc03"
+ },
+ {
+  "id": "A-eng_rc-047",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "The argument over working from home is often presented as a contest between lazy employees and suspicious managers. This picture is unfair to both sides. Employees who prefer to work from home are not avoiding work; most of them point to the hours saved on travel and to the quiet they need for tasks that demand concentration. Managers who want staff back in the office are not simply fond of control; they have noticed that new recruits learn more slowly when they cannot watch experienced colleagues, and that casual conversations in corridors often solve problems that formal meetings miss.\nNeither side, then, is wholly right. Surveys suggest that output on routine individual tasks stays the same or even rises at home, while work that depends on teamwork and fresh ideas tends to suffer. The sensible course is not to choose one arrangement for everybody but to match the place of work to the kind of work. Companies that have adopted such mixed schedules report fewer resignations and no fall in output.\n\nThe author's treatment of the debate over working from home can best be described as",
+  "options": [
+   "strongly on the side of employees",
+   "balanced between the two sides",
+   "strongly on the side of managers",
+   "indifferent to the whole question"
+  ],
+  "answer": 1,
+  "explanation": "The author calls the usual picture 'unfair to both sides' and says 'Neither side is wholly right', then recommends a mixed arrangement. That is even-handed, not indifferent, because a clear recommendation is made.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "tone and attitude"
+  ],
+  "source_pattern": "RC: author's tone or attitude",
+  "set_id": "rc04"
+ },
+ {
+  "id": "A-eng_rc-048",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "easy",
+  "question": "The argument over working from home is often presented as a contest between lazy employees and suspicious managers. This picture is unfair to both sides. Employees who prefer to work from home are not avoiding work; most of them point to the hours saved on travel and to the quiet they need for tasks that demand concentration. Managers who want staff back in the office are not simply fond of control; they have noticed that new recruits learn more slowly when they cannot watch experienced colleagues, and that casual conversations in corridors often solve problems that formal meetings miss.\nNeither side, then, is wholly right. Surveys suggest that output on routine individual tasks stays the same or even rises at home, while work that depends on teamwork and fresh ideas tends to suffer. The sensible course is not to choose one arrangement for everybody but to match the place of work to the kind of work. Companies that have adopted such mixed schedules report fewer resignations and no fall in output.\n\nAccording to the passage, one reason managers want staff to return to the office is that",
+  "options": [
+   "employees at home refuse to attend formal meetings",
+   "new recruits learn faster beside experienced colleagues",
+   "office buildings are expensive to keep empty",
+   "routine individual tasks are done badly at home"
+  ],
+  "answer": 1,
+  "explanation": "Managers 'have noticed that new recruits learn more slowly when they cannot watch experienced colleagues'. Routine tasks are said to go as well or better at home.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "fact lookup"
+  ],
+  "source_pattern": "RC: direct fact lookup",
+  "set_id": "rc04"
+ },
+ {
+  "id": "A-eng_rc-049",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "hard",
+  "question": "The argument over working from home is often presented as a contest between lazy employees and suspicious managers. This picture is unfair to both sides. Employees who prefer to work from home are not avoiding work; most of them point to the hours saved on travel and to the quiet they need for tasks that demand concentration. Managers who want staff back in the office are not simply fond of control; they have noticed that new recruits learn more slowly when they cannot watch experienced colleagues, and that casual conversations in corridors often solve problems that formal meetings miss.\nNeither side, then, is wholly right. Surveys suggest that output on routine individual tasks stays the same or even rises at home, while work that depends on teamwork and fresh ideas tends to suffer. The sensible course is not to choose one arrangement for everybody but to match the place of work to the kind of work. Companies that have adopted such mixed schedules report fewer resignations and no fall in output.\n\nWith which of the following statements would the author most probably agree?",
+  "options": [
+   "All employees should work from home on every day.",
+   "Managers ask for office work only to keep control.",
+   "Surveys of employee output cannot be trusted.",
+   "A team designing a new product should meet in person."
+  ],
+  "answer": 3,
+  "explanation": "The author says work that depends on teamwork and fresh ideas suffers at home and that place should match the kind of work, so a design team should meet. The other statements contradict the passage.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "inference"
+  ],
+  "source_pattern": "RC: inference",
+  "set_id": "rc04"
+ },
+ {
+  "id": "A-eng_rc-050",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "The argument over working from home is often presented as a contest between lazy employees and suspicious managers. This picture is unfair to both sides. Employees who prefer to work from home are not avoiding work; most of them point to the hours saved on travel and to the quiet they need for tasks that demand concentration. Managers who want staff back in the office are not simply fond of control; they have noticed that new recruits learn more slowly when they cannot watch experienced colleagues, and that casual conversations in corridors often solve problems that formal meetings miss.\nNeither side, then, is wholly right. Surveys suggest that output on routine individual tasks stays the same or even rises at home, while work that depends on teamwork and fresh ideas tends to suffer. The sensible course is not to choose one arrangement for everybody but to match the place of work to the kind of work. Companies that have adopted such mixed schedules report fewer resignations and no fall in output.\n\nThe passage mentions all of the following in favour of working from home EXCEPT",
+  "options": [
+   "the hours saved on daily travel",
+   "quiet for tasks needing concentration",
+   "lower spending on food and clothes",
+   "steady or higher output on routine tasks"
+  ],
+  "answer": 2,
+  "explanation": "Travel time, quiet and output on routine tasks are all stated. Savings on food and clothes do not appear anywhere in the passage.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "EXCEPT / not stated"
+  ],
+  "source_pattern": "RC: EXCEPT / not mentioned",
+  "set_id": "rc04"
+ },
+ {
+  "id": "A-eng_rc-051",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "easy",
+  "question": "The Vijayanagara Empire was founded in 1336 by two brothers, Harihara and Bukka, on the southern bank of the river Tungabhadra. For more than two centuries it was the dominant power of southern India. Its rulers built tanks and canals to bring water to dry land, and they encouraged trade with distant lands in spices, cotton and precious stones. The empire reached its zenith under Krishnadevaraya, who ruled from 1509 to 1529 and was himself a poet and a patron of scholars. Foreign travellers who saw the capital in those years wrote of markets crowded with goods and compared the city to Rome in size.\nThe decline was sudden. In 1565 the armies of the neighbouring Deccan sultanates, which had long fought one another, joined hands and defeated the imperial forces at the battle of Talikota. The capital was plundered for months and left in ruins. Later rulers governed a much smaller kingdom from other towns until the line ended in the seventeenth century. The ruins of the capital, at Hampi in Karnataka, are today a World Heritage Site.\n\nAccording to the passage, what happened at the battle of Talikota?",
+  "options": [
+   "The united Deccan sultanates defeated the empire.",
+   "Krishnadevaraya defeated the Deccan sultanates.",
+   "Harihara and Bukka founded the capital city.",
+   "Foreign travellers plundered the royal markets."
+  ],
+  "answer": 0,
+  "explanation": "In 1565 the sultanates 'joined hands and defeated the imperial forces at the battle of Talikota'. Krishnadevaraya's reign had ended in 1529.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "fact lookup"
+  ],
+  "source_pattern": "RC: direct fact lookup",
+  "set_id": "rc05"
+ },
+ {
+  "id": "A-eng_rc-052",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "The Vijayanagara Empire was founded in 1336 by two brothers, Harihara and Bukka, on the southern bank of the river Tungabhadra. For more than two centuries it was the dominant power of southern India. Its rulers built tanks and canals to bring water to dry land, and they encouraged trade with distant lands in spices, cotton and precious stones. The empire reached its zenith under Krishnadevaraya, who ruled from 1509 to 1529 and was himself a poet and a patron of scholars. Foreign travellers who saw the capital in those years wrote of markets crowded with goods and compared the city to Rome in size.\nThe decline was sudden. In 1565 the armies of the neighbouring Deccan sultanates, which had long fought one another, joined hands and defeated the imperial forces at the battle of Talikota. The capital was plundered for months and left in ruins. Later rulers governed a much smaller kingdom from other towns until the line ended in the seventeenth century. The ruins of the capital, at Hampi in Karnataka, are today a World Heritage Site.\n\nWhat is the meaning of the word 'zenith' as used in the passage?",
+  "options": [
+   "The highest point",
+   "The earliest stage",
+   "A sudden collapse",
+   "A distant border"
+  ],
+  "answer": 0,
+  "explanation": "The empire 'reached its zenith' under its greatest ruler, when travellers compared the capital to Rome, so the word means the peak. The collapse came later, in 1565.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "word meaning in context"
+  ],
+  "source_pattern": "RC: word or phrase meaning in context",
+  "set_id": "rc05"
+ },
+ {
+  "id": "A-eng_rc-053",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "The Vijayanagara Empire was founded in 1336 by two brothers, Harihara and Bukka, on the southern bank of the river Tungabhadra. For more than two centuries it was the dominant power of southern India. Its rulers built tanks and canals to bring water to dry land, and they encouraged trade with distant lands in spices, cotton and precious stones. The empire reached its zenith under Krishnadevaraya, who ruled from 1509 to 1529 and was himself a poet and a patron of scholars. Foreign travellers who saw the capital in those years wrote of markets crowded with goods and compared the city to Rome in size.\nThe decline was sudden. In 1565 the armies of the neighbouring Deccan sultanates, which had long fought one another, joined hands and defeated the imperial forces at the battle of Talikota. The capital was plundered for months and left in ruins. Later rulers governed a much smaller kingdom from other towns until the line ended in the seventeenth century. The ruins of the capital, at Hampi in Karnataka, are today a World Heritage Site.\n\nWhich of the following best summarises the passage?",
+  "options": [
+   "The Reign of Krishnadevaraya",
+   "The Battle of Talikota",
+   "The Rise and Fall of Vijayanagara",
+   "Trade Routes of Southern India"
+  ],
+  "answer": 2,
+  "explanation": "The passage runs from the founding in 1336 through the peak to the defeat and ruins. The other titles cover only one part of it.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "title and main idea"
+  ],
+  "source_pattern": "RC: best title or summary",
+  "set_id": "rc05"
+ },
+ {
+  "id": "A-eng_rc-054",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "hard",
+  "question": "The Vijayanagara Empire was founded in 1336 by two brothers, Harihara and Bukka, on the southern bank of the river Tungabhadra. For more than two centuries it was the dominant power of southern India. Its rulers built tanks and canals to bring water to dry land, and they encouraged trade with distant lands in spices, cotton and precious stones. The empire reached its zenith under Krishnadevaraya, who ruled from 1509 to 1529 and was himself a poet and a patron of scholars. Foreign travellers who saw the capital in those years wrote of markets crowded with goods and compared the city to Rome in size.\nThe decline was sudden. In 1565 the armies of the neighbouring Deccan sultanates, which had long fought one another, joined hands and defeated the imperial forces at the battle of Talikota. The capital was plundered for months and left in ruins. Later rulers governed a much smaller kingdom from other towns until the line ended in the seventeenth century. The ruins of the capital, at Hampi in Karnataka, are today a World Heritage Site.\n\nWhich of the following statements is true according to the passage?",
+  "options": [
+   "The empire lasted for less than a hundred years.",
+   "The capital was left in ruins after the defeat of 1565.",
+   "The Deccan sultanates had always been close allies.",
+   "Krishnadevaraya founded the empire in 1509."
+  ],
+  "answer": 1,
+  "explanation": "After the defeat of 1565 the capital 'was plundered for months and left in ruins'. The empire lasted over two centuries, the sultanates 'had long fought one another', and the founders were Harihara and Bukka.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "fact lookup"
+  ],
+  "source_pattern": "RC: direct fact lookup",
+  "set_id": "rc05"
+ },
+ {
+  "id": "A-eng_rc-055",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "For a long time, translation was treated as the poor relation of literature. A translator was expected to be invisible, and a translated novel was praised most when readers forgot that it was a translation at all. Reviewers discussed the plot and the characters and mentioned the translator, if at all, in a single line at the end.\nThis attitude is changing, and rightly so. Publishers now print the translator's name on the cover, and several major literary prizes divide their award equally between the author and the translator. The reason is simple. A translator does not merely exchange the words of one language for those of another; he or she must decide how a joke, a proverb or a village dialect can be made to live in a language that has no equivalent for it. Each such decision is a creative act. Readers in India, where a Tamil novel may reach a Punjabi reader only through English or Hindi, have special cause to be grateful. Without translators, most of the country's literature would remain closed to most of its people.\n\nThe author's attitude towards the growing recognition of translators can best be described as one of",
+  "options": [
+   "suspicion",
+   "indifference",
+   "amusement",
+   "approval"
+  ],
+  "answer": 3,
+  "explanation": "The author says the attitude is changing 'and rightly so' and calls each translation decision 'a creative act'. That is clear approval.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "tone and attitude"
+  ],
+  "source_pattern": "RC: author's tone or attitude",
+  "set_id": "rc06"
+ },
+ {
+  "id": "A-eng_rc-056",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "easy",
+  "question": "For a long time, translation was treated as the poor relation of literature. A translator was expected to be invisible, and a translated novel was praised most when readers forgot that it was a translation at all. Reviewers discussed the plot and the characters and mentioned the translator, if at all, in a single line at the end.\nThis attitude is changing, and rightly so. Publishers now print the translator's name on the cover, and several major literary prizes divide their award equally between the author and the translator. The reason is simple. A translator does not merely exchange the words of one language for those of another; he or she must decide how a joke, a proverb or a village dialect can be made to live in a language that has no equivalent for it. Each such decision is a creative act. Readers in India, where a Tamil novel may reach a Punjabi reader only through English or Hindi, have special cause to be grateful. Without translators, most of the country's literature would remain closed to most of its people.\n\nAccording to the passage, in the past a translated novel was praised most when",
+  "options": [
+   "the translator's name was on the cover",
+   "it won a major literary prize",
+   "reviewers discussed the translator at length",
+   "readers forgot that it was a translation"
+  ],
+  "answer": 3,
+  "explanation": "The first paragraph says it 'was praised most when readers forgot that it was a translation at all'. Names on covers and shared prizes belong to the present.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "fact lookup"
+  ],
+  "source_pattern": "RC: direct fact lookup",
+  "set_id": "rc06"
+ },
+ {
+  "id": "A-eng_rc-057",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "hard",
+  "question": "For a long time, translation was treated as the poor relation of literature. A translator was expected to be invisible, and a translated novel was praised most when readers forgot that it was a translation at all. Reviewers discussed the plot and the characters and mentioned the translator, if at all, in a single line at the end.\nThis attitude is changing, and rightly so. Publishers now print the translator's name on the cover, and several major literary prizes divide their award equally between the author and the translator. The reason is simple. A translator does not merely exchange the words of one language for those of another; he or she must decide how a joke, a proverb or a village dialect can be made to live in a language that has no equivalent for it. Each such decision is a creative act. Readers in India, where a Tamil novel may reach a Punjabi reader only through English or Hindi, have special cause to be grateful. Without translators, most of the country's literature would remain closed to most of its people.\n\nThe author mentions 'a joke, a proverb or a village dialect' primarily in order to show that",
+  "options": [
+   "Indian novels are difficult to read",
+   "translation calls for creative decisions",
+   "translators often make serious mistakes",
+   "some books should never be translated"
+  ],
+  "answer": 1,
+  "explanation": "These are examples of things with 'no equivalent' in the other language, leading to 'Each such decision is a creative act'. The author is praising translators, not criticising them.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "author's purpose"
+  ],
+  "source_pattern": "RC: why the author mentions something",
+  "set_id": "rc06"
+ },
+ {
+  "id": "A-eng_rc-058",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "hard",
+  "question": "For a long time, translation was treated as the poor relation of literature. A translator was expected to be invisible, and a translated novel was praised most when readers forgot that it was a translation at all. Reviewers discussed the plot and the characters and mentioned the translator, if at all, in a single line at the end.\nThis attitude is changing, and rightly so. Publishers now print the translator's name on the cover, and several major literary prizes divide their award equally between the author and the translator. The reason is simple. A translator does not merely exchange the words of one language for those of another; he or she must decide how a joke, a proverb or a village dialect can be made to live in a language that has no equivalent for it. Each such decision is a creative act. Readers in India, where a Tamil novel may reach a Punjabi reader only through English or Hindi, have special cause to be grateful. Without translators, most of the country's literature would remain closed to most of its people.\n\nThe phrase 'the poor relation of literature' suggests that translation was regarded as",
+  "options": [
+   "less important than original writing",
+   "a badly paid branch of publishing",
+   "closely related to writing poetry",
+   "a subject fit only for poor students"
+  ],
+  "answer": 0,
+  "explanation": "A 'poor relation' is a member of a group treated as inferior; the next sentences show translators being ignored. The phrase is about status, not about wages.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "word meaning in context"
+  ],
+  "source_pattern": "RC: word or phrase meaning in context",
+  "set_id": "rc06"
+ },
+ {
+  "id": "A-eng_rc-059",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "easy",
+  "question": "Mangrove forests grow where rivers meet the sea, their tangled roots standing in salty mud that would kill most other trees. For a long time they were regarded as wasteland, fit only to be cleared for shrimp farms, salt pans and seaside hotels. By some estimates, about a third of the world's mangroves were lost in the last decades of the twentieth century.\nTheir value became clear only when they were gone. The roots of a mangrove forest break the force of waves and storm surges, and villages sheltered behind thick mangrove belts have suffered far less damage in cyclones than villages on bare coasts. The same roots trap the mud carried down by rivers, so that the shoreline is not washed away. Young fish, crabs and prawns grow up among them, safe from larger hunters, before moving out to sea; where mangroves are cut, fishermen's catches fall within a few years. Many coastal states are therefore replanting mangroves, though a planted forest takes decades to protect a coast as well as a natural one.\n\nAccording to the passage, mangroves were cleared for a long time because they were",
+  "options": [
+   "a danger to coastal villages",
+   "harmful to young fish",
+   "thought to be wasteland",
+   "unable to grow in salty mud"
+  ],
+  "answer": 2,
+  "explanation": "The passage says they 'were regarded as wasteland, fit only to be cleared'. They actually protect villages and shelter young fish.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "fact lookup"
+  ],
+  "source_pattern": "RC: direct fact lookup",
+  "set_id": "rc07"
+ },
+ {
+  "id": "A-eng_rc-060",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "Mangrove forests grow where rivers meet the sea, their tangled roots standing in salty mud that would kill most other trees. For a long time they were regarded as wasteland, fit only to be cleared for shrimp farms, salt pans and seaside hotels. By some estimates, about a third of the world's mangroves were lost in the last decades of the twentieth century.\nTheir value became clear only when they were gone. The roots of a mangrove forest break the force of waves and storm surges, and villages sheltered behind thick mangrove belts have suffered far less damage in cyclones than villages on bare coasts. The same roots trap the mud carried down by rivers, so that the shoreline is not washed away. Young fish, crabs and prawns grow up among them, safe from larger hunters, before moving out to sea; where mangroves are cut, fishermen's catches fall within a few years. Many coastal states are therefore replanting mangroves, though a planted forest takes decades to protect a coast as well as a natural one.\n\nThe passage mentions all of the following as benefits of mangrove forests EXCEPT that they",
+  "options": [
+   "weaken waves and storm surges",
+   "keep the shoreline from washing away",
+   "supply timber for building houses",
+   "shelter young fish, crabs and prawns"
+  ],
+  "answer": 2,
+  "explanation": "Breaking waves, trapping mud and sheltering young sea creatures are all listed. Timber is not mentioned at all.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "EXCEPT / not stated"
+  ],
+  "source_pattern": "RC: EXCEPT / not mentioned",
+  "set_id": "rc07"
+ },
+ {
+  "id": "A-eng_rc-061",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "hard",
+  "question": "Mangrove forests grow where rivers meet the sea, their tangled roots standing in salty mud that would kill most other trees. For a long time they were regarded as wasteland, fit only to be cleared for shrimp farms, salt pans and seaside hotels. By some estimates, about a third of the world's mangroves were lost in the last decades of the twentieth century.\nTheir value became clear only when they were gone. The roots of a mangrove forest break the force of waves and storm surges, and villages sheltered behind thick mangrove belts have suffered far less damage in cyclones than villages on bare coasts. The same roots trap the mud carried down by rivers, so that the shoreline is not washed away. Young fish, crabs and prawns grow up among them, safe from larger hunters, before moving out to sea; where mangroves are cut, fishermen's catches fall within a few years. Many coastal states are therefore replanting mangroves, though a planted forest takes decades to protect a coast as well as a natural one.\n\nIt can be inferred from the last sentence of the passage that",
+  "options": [
+   "saving existing mangroves is better than replanting later",
+   "planted mangroves never grow as tall as natural ones",
+   "coastal states have stopped clearing mangroves",
+   "replanting mangroves is a waste of public money"
+  ],
+  "answer": 0,
+  "explanation": "A planted forest 'takes decades' to match a natural one, so losing a natural forest cannot be made good quickly. The passage does not say replanting is useless or that clearing has stopped.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "inference"
+  ],
+  "source_pattern": "RC: inference",
+  "set_id": "rc07"
+ },
+ {
+  "id": "A-eng_rc-062",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "Mangrove forests grow where rivers meet the sea, their tangled roots standing in salty mud that would kill most other trees. For a long time they were regarded as wasteland, fit only to be cleared for shrimp farms, salt pans and seaside hotels. By some estimates, about a third of the world's mangroves were lost in the last decades of the twentieth century.\nTheir value became clear only when they were gone. The roots of a mangrove forest break the force of waves and storm surges, and villages sheltered behind thick mangrove belts have suffered far less damage in cyclones than villages on bare coasts. The same roots trap the mud carried down by rivers, so that the shoreline is not washed away. Young fish, crabs and prawns grow up among them, safe from larger hunters, before moving out to sea; where mangroves are cut, fishermen's catches fall within a few years. Many coastal states are therefore replanting mangroves, though a planted forest takes decades to protect a coast as well as a natural one.\n\nFishermen's catches fall where mangroves are cut because",
+  "options": [
+   "the sea water there becomes far too salty",
+   "shrimp farms use up all the fishing nets",
+   "storm surges carry the fishing boats away",
+   "young fish lose the shelter in which they grow up"
+  ],
+  "answer": 3,
+  "explanation": "Young fish, crabs and prawns 'grow up among' the roots 'safe from larger hunters', so cutting the forest removes their nursery.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "fact lookup"
+  ],
+  "source_pattern": "RC: direct fact lookup",
+  "set_id": "rc07"
+ },
+ {
+  "id": "A-eng_rc-063",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "easy",
+  "question": "Students today often carry laptops into the lecture hall, and many can type much faster than they can write. One might expect them to learn more than classmates who still use pen and paper. Several classroom studies point the other way. In one of them, two groups of students listened to the same lecture, one group typing and the other writing by hand. When tested on plain facts soon afterwards, both groups did equally well. On questions that required them to apply an idea to a new case, however, those who had written by hand scored clearly higher.\nThe researchers found the explanation in the notes themselves. The typists had recorded the lecture almost word for word, with little thought. The writers, unable to keep pace with the speaker, had been forced to select the main points and put them in their own words, and this effort of summarising fixed the ideas in memory. Speed, in other words, was the typists' weakness. The lesson is not that laptops must be banned but that notes should be a summary and not a transcript.\n\nWhen the two groups were tested on plain facts soon after the lecture,",
+  "options": [
+   "the typists scored clearly higher",
+   "both groups did equally well",
+   "the hand-writers scored clearly higher",
+   "neither group could answer"
+  ],
+  "answer": 1,
+  "explanation": "The passage says 'both groups did equally well' on plain facts. The hand-writers were ahead only on questions that needed an idea to be applied.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "fact lookup"
+  ],
+  "source_pattern": "RC: direct fact lookup",
+  "set_id": "rc08"
+ },
+ {
+  "id": "A-eng_rc-064",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "Students today often carry laptops into the lecture hall, and many can type much faster than they can write. One might expect them to learn more than classmates who still use pen and paper. Several classroom studies point the other way. In one of them, two groups of students listened to the same lecture, one group typing and the other writing by hand. When tested on plain facts soon afterwards, both groups did equally well. On questions that required them to apply an idea to a new case, however, those who had written by hand scored clearly higher.\nThe researchers found the explanation in the notes themselves. The typists had recorded the lecture almost word for word, with little thought. The writers, unable to keep pace with the speaker, had been forced to select the main points and put them in their own words, and this effort of summarising fixed the ideas in memory. Speed, in other words, was the typists' weakness. The lesson is not that laptops must be banned but that notes should be a summary and not a transcript.\n\nThe students who wrote by hand did better on the application questions because they",
+  "options": [
+   "recorded every word that the lecturer spoke",
+   "had to summarise the lecture in their own words",
+   "were more intelligent than the other group",
+   "were given extra time to finish the test"
+  ],
+  "answer": 1,
+  "explanation": "Unable to keep pace, they 'had been forced to select the main points and put them in their own words', which fixed the ideas in memory. Recording every word describes the typists.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "inference"
+  ],
+  "source_pattern": "RC: inference",
+  "set_id": "rc08"
+ },
+ {
+  "id": "A-eng_rc-065",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "easy",
+  "question": "Students today often carry laptops into the lecture hall, and many can type much faster than they can write. One might expect them to learn more than classmates who still use pen and paper. Several classroom studies point the other way. In one of them, two groups of students listened to the same lecture, one group typing and the other writing by hand. When tested on plain facts soon afterwards, both groups did equally well. On questions that required them to apply an idea to a new case, however, those who had written by hand scored clearly higher.\nThe researchers found the explanation in the notes themselves. The typists had recorded the lecture almost word for word, with little thought. The writers, unable to keep pace with the speaker, had been forced to select the main points and put them in their own words, and this effort of summarising fixed the ideas in memory. Speed, in other words, was the typists' weakness. The lesson is not that laptops must be banned but that notes should be a summary and not a transcript.\n\nThe word 'transcript' in the last sentence means",
+  "options": [
+   "a short summary of main points",
+   "a set of printed test questions",
+   "a notebook used in a lecture",
+   "a word-for-word written record"
+  ],
+  "answer": 3,
+  "explanation": "It is contrasted with 'a summary' and matches the typists who recorded the lecture 'almost word for word'.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "word meaning in context"
+  ],
+  "source_pattern": "RC: word or phrase meaning in context",
+  "set_id": "rc08"
+ },
+ {
+  "id": "A-eng_rc-066",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "Students today often carry laptops into the lecture hall, and many can type much faster than they can write. One might expect them to learn more than classmates who still use pen and paper. Several classroom studies point the other way. In one of them, two groups of students listened to the same lecture, one group typing and the other writing by hand. When tested on plain facts soon afterwards, both groups did equally well. On questions that required them to apply an idea to a new case, however, those who had written by hand scored clearly higher.\nThe researchers found the explanation in the notes themselves. The typists had recorded the lecture almost word for word, with little thought. The writers, unable to keep pace with the speaker, had been forced to select the main points and put them in their own words, and this effort of summarising fixed the ideas in memory. Speed, in other words, was the typists' weakness. The lesson is not that laptops must be banned but that notes should be a summary and not a transcript.\n\nWhich of the following best states the conclusion of the passage?",
+  "options": [
+   "Laptops should not be allowed in lecture halls.",
+   "Typing is a skill every student should learn.",
+   "Good notes condense a lecture instead of copying it.",
+   "Tests of plain facts are of little use."
+  ],
+  "answer": 2,
+  "explanation": "The last sentence says the lesson is 'not that laptops must be banned but that notes should be a summary and not a transcript'. The ban is expressly rejected.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "title and main idea"
+  ],
+  "source_pattern": "RC: best title or summary",
+  "set_id": "rc08"
+ },
+ {
+  "id": "A-eng_rc-067",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "easy",
+  "question": "More than sixty years of space flight have left the region around the Earth littered with rubbish. Dead satellites, used rocket stages and fragments from old explosions circle the planet, and engineers track tens of thousands of pieces larger than a cricket ball. Millions of smaller bits cannot be tracked at all. At orbital speeds of about twenty-eight thousand kilometres an hour, even a fleck of paint can chip the window of a spacecraft, and a piece the size of a marble can destroy a working satellite.\nThe greater fear is a chain reaction. Every collision produces a cloud of new fragments, each of which may strike something else and produce more. If this continued unchecked, some orbits could become too dangerous to use, and the satellites on which weather forecasts, navigation and television depend would be at risk. Space agencies now require that a new satellite be designed to fall back and burn up in the atmosphere at the end of its working life. Several companies are also testing craft that would capture large dead objects with nets or robotic arms, though none is yet in regular service.\n\nAccording to the passage, even a fleck of paint can damage a spacecraft because",
+  "options": [
+   "objects in orbit move at very high speed",
+   "paint contains metals that eat into glass",
+   "spacecraft windows are made of thin plastic",
+   "it cannot be tracked from the ground"
+  ],
+  "answer": 0,
+  "explanation": "The passage gives the reason in the same sentence: 'At orbital speeds of about twenty-eight thousand kilometres an hour'. Not being trackable is a separate point.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "fact lookup"
+  ],
+  "source_pattern": "RC: direct fact lookup",
+  "set_id": "rc09"
+ },
+ {
+  "id": "A-eng_rc-068",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "More than sixty years of space flight have left the region around the Earth littered with rubbish. Dead satellites, used rocket stages and fragments from old explosions circle the planet, and engineers track tens of thousands of pieces larger than a cricket ball. Millions of smaller bits cannot be tracked at all. At orbital speeds of about twenty-eight thousand kilometres an hour, even a fleck of paint can chip the window of a spacecraft, and a piece the size of a marble can destroy a working satellite.\nThe greater fear is a chain reaction. Every collision produces a cloud of new fragments, each of which may strike something else and produce more. If this continued unchecked, some orbits could become too dangerous to use, and the satellites on which weather forecasts, navigation and television depend would be at risk. Space agencies now require that a new satellite be designed to fall back and burn up in the atmosphere at the end of its working life. Several companies are also testing craft that would capture large dead objects with nets or robotic arms, though none is yet in regular service.\n\nThe 'chain reaction' that the passage speaks of is a process in which",
+  "options": [
+   "each collision creates fragments that cause more collisions",
+   "satellites are joined to one another by long chains",
+   "dead satellites fall to the Earth one after another",
+   "space agencies copy the rules made by each other"
+  ],
+  "answer": 0,
+  "explanation": "The next sentence explains it: every collision produces new fragments, 'each of which may strike something else and produce more'.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "word meaning in context"
+  ],
+  "source_pattern": "RC: word or phrase meaning in context",
+  "set_id": "rc09"
+ },
+ {
+  "id": "A-eng_rc-069",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "More than sixty years of space flight have left the region around the Earth littered with rubbish. Dead satellites, used rocket stages and fragments from old explosions circle the planet, and engineers track tens of thousands of pieces larger than a cricket ball. Millions of smaller bits cannot be tracked at all. At orbital speeds of about twenty-eight thousand kilometres an hour, even a fleck of paint can chip the window of a spacecraft, and a piece the size of a marble can destroy a working satellite.\nThe greater fear is a chain reaction. Every collision produces a cloud of new fragments, each of which may strike something else and produce more. If this continued unchecked, some orbits could become too dangerous to use, and the satellites on which weather forecasts, navigation and television depend would be at risk. Space agencies now require that a new satellite be designed to fall back and burn up in the atmosphere at the end of its working life. Several companies are also testing craft that would capture large dead objects with nets or robotic arms, though none is yet in regular service.\n\nWhat can be inferred about the craft designed to capture dead objects in orbit?",
+  "options": [
+   "They have already cleared most of the debris.",
+   "They are operated by every space agency.",
+   "They are still at the experimental stage.",
+   "They have been given up as a failure."
+  ],
+  "answer": 2,
+  "explanation": "Companies are 'testing' them and 'none is yet in regular service', so they are experimental. Nothing says they have failed or succeeded.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "inference"
+  ],
+  "source_pattern": "RC: inference",
+  "set_id": "rc09"
+ },
+ {
+  "id": "A-eng_rc-070",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "easy",
+  "question": "A seed bank is a store in which seeds of thousands of plant varieties are kept in cold, dry rooms, where they can remain alive for decades. Its purpose is insurance. Modern farming relies on a handful of high-yielding varieties, and when every field in a region grows the same wheat or rice, a single new disease can ruin the entire harvest. Older local varieties may give less grain, but some of them carry natural resistance to a particular pest, to drought or to salty soil. If such a variety is lost, that quality is lost with it for ever.\nPlant breeders therefore turn to seed banks when a fresh threat appears, and cross a hardy old variety with a productive modern one. The largest store of all lies inside a frozen mountain on a Norwegian island in the Arctic, where duplicate samples from national collections across the world are held. It was opened in 2008, and the first withdrawal was made in 2015 by scientists whose own seed bank in Syria had been cut off by war.\n\nAccording to the passage, growing the same variety of a crop in every field is risky because",
+  "options": [
+   "such a variety always gives a very low yield",
+   "a single new disease can destroy the whole harvest",
+   "its seeds cannot be stored for more than a year",
+   "it needs far more water than the older varieties"
+  ],
+  "answer": 1,
+  "explanation": "The passage says that when every field grows the same wheat or rice, 'a single new disease can ruin the entire harvest'. Modern varieties are in fact high-yielding.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "fact lookup"
+  ],
+  "source_pattern": "RC: direct fact lookup",
+  "set_id": "rc10"
+ },
+ {
+  "id": "A-eng_rc-071",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "A seed bank is a store in which seeds of thousands of plant varieties are kept in cold, dry rooms, where they can remain alive for decades. Its purpose is insurance. Modern farming relies on a handful of high-yielding varieties, and when every field in a region grows the same wheat or rice, a single new disease can ruin the entire harvest. Older local varieties may give less grain, but some of them carry natural resistance to a particular pest, to drought or to salty soil. If such a variety is lost, that quality is lost with it for ever.\nPlant breeders therefore turn to seed banks when a fresh threat appears, and cross a hardy old variety with a productive modern one. The largest store of all lies inside a frozen mountain on a Norwegian island in the Arctic, where duplicate samples from national collections across the world are held. It was opened in 2008, and the first withdrawal was made in 2015 by scientists whose own seed bank in Syria had been cut off by war.\n\nBy saying that the purpose of a seed bank is 'insurance', the author means that it",
+  "options": [
+   "pays money to farmers whose crops have failed",
+   "is run by companies that insure farmland",
+   "guarantees a larger harvest every year",
+   "protects against a possible loss in the future"
+  ],
+  "answer": 3,
+  "explanation": "The word is used as a figure of speech: the seeds are kept so that useful qualities are not 'lost for ever' if a threat appears. No money or payment is involved.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "word meaning in context"
+  ],
+  "source_pattern": "RC: word or phrase meaning in context",
+  "set_id": "rc10"
+ },
+ {
+  "id": "A-eng_rc-072",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "A seed bank is a store in which seeds of thousands of plant varieties are kept in cold, dry rooms, where they can remain alive for decades. Its purpose is insurance. Modern farming relies on a handful of high-yielding varieties, and when every field in a region grows the same wheat or rice, a single new disease can ruin the entire harvest. Older local varieties may give less grain, but some of them carry natural resistance to a particular pest, to drought or to salty soil. If such a variety is lost, that quality is lost with it for ever.\nPlant breeders therefore turn to seed banks when a fresh threat appears, and cross a hardy old variety with a productive modern one. The largest store of all lies inside a frozen mountain on a Norwegian island in the Arctic, where duplicate samples from national collections across the world are held. It was opened in 2008, and the first withdrawal was made in 2015 by scientists whose own seed bank in Syria had been cut off by war.\n\nOlder local varieties of crops are valuable to plant breeders chiefly because some of them",
+  "options": [
+   "give more grain than the modern varieties",
+   "can be grown without any soil or water",
+   "are cheaper to buy than the modern seeds",
+   "resist a particular pest, drought or salty soil"
+  ],
+  "answer": 3,
+  "explanation": "They 'may give less grain' but 'carry natural resistance to a particular pest, to drought or to salty soil', which breeders cross into modern varieties.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "fact lookup"
+  ],
+  "source_pattern": "RC: direct fact lookup",
+  "set_id": "rc10"
+ },
+ {
+  "id": "A-eng_rc-073",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "easy",
+  "question": "A village in a dry district of Rajasthan once depended on water tankers for four months of every year. Its wells had failed, its young men had left to find work in cities, and the women walked several kilometres each day to fetch water. The change began when an elderly farmer persuaded his neighbours to repair a johad, a crescent-shaped earthen dam of a kind their grandparents had built and their parents had neglected. The work took one summer and cost the villagers nothing but their own labour.\nWhen the monsoon came, the johad held back the rainwater that had earlier rushed away down the slope. The water sank slowly into the ground, and within two years the level in the nearby wells had risen. Encouraged, the villagers built more dams along the same stream and agreed on rules of their own: no one would grow thirsty crops such as sugarcane, and no one would sink a deep borewell. Today the village grows two crops a year, and several families who had migrated have come back.\n\nAccording to the passage, the johad raised the water level in the wells by",
+  "options": [
+   "bringing water from a river through a canal",
+   "holding rainwater so that it sank into the ground",
+   "storing the water supplied by the tankers",
+   "pumping water up from a deep borewell"
+  ],
+  "answer": 1,
+  "explanation": "The johad 'held back the rainwater' and 'the water sank slowly into the ground', after which the level in the wells rose. Deep borewells were banned by the villagers.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "fact lookup"
+  ],
+  "source_pattern": "RC: direct fact lookup",
+  "set_id": "rc11"
+ },
+ {
+  "id": "A-eng_rc-074",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "A village in a dry district of Rajasthan once depended on water tankers for four months of every year. Its wells had failed, its young men had left to find work in cities, and the women walked several kilometres each day to fetch water. The change began when an elderly farmer persuaded his neighbours to repair a johad, a crescent-shaped earthen dam of a kind their grandparents had built and their parents had neglected. The work took one summer and cost the villagers nothing but their own labour.\nWhen the monsoon came, the johad held back the rainwater that had earlier rushed away down the slope. The water sank slowly into the ground, and within two years the level in the nearby wells had risen. Encouraged, the villagers built more dams along the same stream and agreed on rules of their own: no one would grow thirsty crops such as sugarcane, and no one would sink a deep borewell. Today the village grows two crops a year, and several families who had migrated have come back.\n\nBefore the johad was repaired, the village suffered from all of the following EXCEPT",
+  "options": [
+   "floods during the monsoon months",
+   "wells that had gone dry",
+   "young men leaving for the cities",
+   "long daily walks to fetch water"
+  ],
+  "answer": 0,
+  "explanation": "Failed wells, migration of young men and the women's daily walk are all in the first paragraph. Floods are not mentioned; rainwater simply ran off down the slope.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "EXCEPT / not stated"
+  ],
+  "source_pattern": "RC: EXCEPT / not mentioned",
+  "set_id": "rc11"
+ },
+ {
+  "id": "A-eng_rc-075",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "hard",
+  "question": "A village in a dry district of Rajasthan once depended on water tankers for four months of every year. Its wells had failed, its young men had left to find work in cities, and the women walked several kilometres each day to fetch water. The change began when an elderly farmer persuaded his neighbours to repair a johad, a crescent-shaped earthen dam of a kind their grandparents had built and their parents had neglected. The work took one summer and cost the villagers nothing but their own labour.\nWhen the monsoon came, the johad held back the rainwater that had earlier rushed away down the slope. The water sank slowly into the ground, and within two years the level in the nearby wells had risen. Encouraged, the villagers built more dams along the same stream and agreed on rules of their own: no one would grow thirsty crops such as sugarcane, and no one would sink a deep borewell. Today the village grows two crops a year, and several families who had migrated have come back.\n\nThe rules that the villagers made for themselves suggest that they understood that",
+  "options": [
+   "sugarcane does not sell well in the market",
+   "the government would not permit new borewells",
+   "the stored water would run out if it was overused",
+   "earthen dams break if the crops are watered"
+  ],
+  "answer": 2,
+  "explanation": "Banning 'thirsty crops' and deep borewells are both limits on how much water is drawn, so the villagers saw that the recharged water was limited. The rules were 'their own', not the government's.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "inference"
+  ],
+  "source_pattern": "RC: inference",
+  "set_id": "rc11"
+ },
+ {
+  "id": "A-eng_rc-076",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "easy",
+  "question": "It is often said that earthquakes do not kill people; buildings do. Most deaths in an earthquake are caused by walls and roofs that collapse on those inside. Engineers who design for earthquake zones do not try to make a building so rigid that it cannot shake. A stiff structure cracks when the ground moves under it. They aim instead at a building that can sway and return to its shape, much as a tree bends in a storm and stands upright again.\nSteel is favoured for this reason, since it can bend a long way before it breaks, whereas brick and plain concrete are strong under weight but brittle. Tall towers in Japan rest on thick pads of rubber and steel that let the ground slide beneath them, and some carry a heavy weight near the top that swings against the motion and steadies the tower. Such devices are expensive. For ordinary houses, simple measures matter more: a regular shape, walls tied firmly to one another at the corners, and a light roof.\n\nEngineers in earthquake zones do not try to make buildings completely rigid because",
+  "options": [
+   "rigid buildings cost far too much to build",
+   "steel is not available in most countries",
+   "a stiff structure cracks when the ground moves",
+   "a rigid building sways too much in a storm"
+  ],
+  "answer": 2,
+  "explanation": "The passage states that 'A stiff structure cracks when the ground moves under it', so engineers prefer a building that can sway and recover.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "fact lookup"
+  ],
+  "source_pattern": "RC: direct fact lookup",
+  "set_id": "rc12"
+ },
+ {
+  "id": "A-eng_rc-077",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "It is often said that earthquakes do not kill people; buildings do. Most deaths in an earthquake are caused by walls and roofs that collapse on those inside. Engineers who design for earthquake zones do not try to make a building so rigid that it cannot shake. A stiff structure cracks when the ground moves under it. They aim instead at a building that can sway and return to its shape, much as a tree bends in a storm and stands upright again.\nSteel is favoured for this reason, since it can bend a long way before it breaks, whereas brick and plain concrete are strong under weight but brittle. Tall towers in Japan rest on thick pads of rubber and steel that let the ground slide beneath them, and some carry a heavy weight near the top that swings against the motion and steadies the tower. Such devices are expensive. For ordinary houses, simple measures matter more: a regular shape, walls tied firmly to one another at the corners, and a light roof.\n\nThe word 'brittle' as used in the passage means",
+  "options": [
+   "likely to break instead of bending",
+   "too heavy to be lifted easily",
+   "able to bend without breaking",
+   "expensive and difficult to obtain"
+  ],
+  "answer": 0,
+  "explanation": "Brick and concrete are contrasted with steel, which 'can bend a long way before it breaks'; brittle is the opposite quality. 'Able to bend' describes steel.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "word meaning in context"
+  ],
+  "source_pattern": "RC: word or phrase meaning in context",
+  "set_id": "rc12"
+ },
+ {
+  "id": "A-eng_rc-078",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "It is often said that earthquakes do not kill people; buildings do. Most deaths in an earthquake are caused by walls and roofs that collapse on those inside. Engineers who design for earthquake zones do not try to make a building so rigid that it cannot shake. A stiff structure cracks when the ground moves under it. They aim instead at a building that can sway and return to its shape, much as a tree bends in a storm and stands upright again.\nSteel is favoured for this reason, since it can bend a long way before it breaks, whereas brick and plain concrete are strong under weight but brittle. Tall towers in Japan rest on thick pads of rubber and steel that let the ground slide beneath them, and some carry a heavy weight near the top that swings against the motion and steadies the tower. Such devices are expensive. For ordinary houses, simple measures matter more: a regular shape, walls tied firmly to one another at the corners, and a light roof.\n\nFor ordinary houses in earthquake zones, the passage recommends",
+  "options": [
+   "thick pads of rubber and steel under the walls",
+   "a heavy weight fixed near the top of the house",
+   "walls of brick and plain concrete without steel",
+   "a regular shape, well-tied walls and a light roof"
+  ],
+  "answer": 3,
+  "explanation": "The last sentence lists 'a regular shape, walls tied firmly to one another at the corners, and a light roof'. Pads and swinging weights are the expensive devices used in tall towers.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "fact lookup"
+  ],
+  "source_pattern": "RC: direct fact lookup",
+  "set_id": "rc12"
+ },
+ {
+  "id": "A-eng_rc-079",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "easy",
+  "question": "Teenagers are often scolded for staying up late and then refusing to leave their beds in the morning. Doctors who study sleep say that the fault lies less with the child than with the body. During adolescence the internal clock that tells us when to feel sleepy shifts later by an hour or two, so a fifteen-year-old who is sent to bed at ten may lie awake until midnight. Yet the same teenager still needs eight to ten hours of sleep, more than most adults.\nSchools that begin at seven or eight in the morning therefore cut this sleep short day after day. The results are familiar to every teacher: poor attention in the first lessons, irritable behaviour and falling marks. Several schools that moved their opening bell to half past eight or later have reported better attendance and fewer students dozing at their desks. Late starts do not solve everything, of course. Phones and bright screens used in bed delay sleep still further, and doctors advise that they be put away an hour before bedtime.\n\nAccording to the passage, teenagers tend to fall asleep late mainly because",
+  "options": [
+   "they are given too much homework by schools",
+   "their internal clock shifts later during adolescence",
+   "they need less sleep than most adults do",
+   "their parents send them to bed too early"
+  ],
+  "answer": 1,
+  "explanation": "The passage says that during adolescence the internal clock 'shifts later by an hour or two'. Teenagers need more sleep than adults, not less.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "fact lookup"
+  ],
+  "source_pattern": "RC: direct fact lookup",
+  "set_id": "rc13"
+ },
+ {
+  "id": "A-eng_rc-080",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "Teenagers are often scolded for staying up late and then refusing to leave their beds in the morning. Doctors who study sleep say that the fault lies less with the child than with the body. During adolescence the internal clock that tells us when to feel sleepy shifts later by an hour or two, so a fifteen-year-old who is sent to bed at ten may lie awake until midnight. Yet the same teenager still needs eight to ten hours of sleep, more than most adults.\nSchools that begin at seven or eight in the morning therefore cut this sleep short day after day. The results are familiar to every teacher: poor attention in the first lessons, irritable behaviour and falling marks. Several schools that moved their opening bell to half past eight or later have reported better attendance and fewer students dozing at their desks. Late starts do not solve everything, of course. Phones and bright screens used in bed delay sleep still further, and doctors advise that they be put away an hour before bedtime.\n\nWhich of the following would the author most probably support?",
+  "options": [
+   "Punishing students who doze in class",
+   "Starting the school day somewhat later",
+   "Shortening the school day by two hours",
+   "Banning phones for everyone under eighteen"
+  ],
+  "answer": 1,
+  "explanation": "The author reports better attendance and alertness in schools that moved the opening bell later. Phones are to be put away an hour before bed, not banned, and punishment contradicts 'the fault lies less with the child'.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "inference"
+  ],
+  "source_pattern": "RC: inference",
+  "set_id": "rc13"
+ },
+ {
+  "id": "A-eng_rc-081",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "easy",
+  "question": "Teenagers are often scolded for staying up late and then refusing to leave their beds in the morning. Doctors who study sleep say that the fault lies less with the child than with the body. During adolescence the internal clock that tells us when to feel sleepy shifts later by an hour or two, so a fifteen-year-old who is sent to bed at ten may lie awake until midnight. Yet the same teenager still needs eight to ten hours of sleep, more than most adults.\nSchools that begin at seven or eight in the morning therefore cut this sleep short day after day. The results are familiar to every teacher: poor attention in the first lessons, irritable behaviour and falling marks. Several schools that moved their opening bell to half past eight or later have reported better attendance and fewer students dozing at their desks. Late starts do not solve everything, of course. Phones and bright screens used in bed delay sleep still further, and doctors advise that they be put away an hour before bedtime.\n\nThe passage lists all of the following as results of too little sleep among students EXCEPT",
+  "options": [
+   "poor attention",
+   "irritable behaviour",
+   "falling marks",
+   "frequent illness"
+  ],
+  "answer": 3,
+  "explanation": "The results named are 'poor attention in the first lessons, irritable behaviour and falling marks'. Illness is not mentioned.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "EXCEPT / not stated"
+  ],
+  "source_pattern": "RC: EXCEPT / not mentioned",
+  "set_id": "rc13"
+ },
+ {
+  "id": "A-eng_rc-082",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "City planners have traditionally looked upon street vendors as a nuisance. Hawkers crowd the pavements, the argument runs, they slow the traffic and they pay no rent or tax. Clearance drives are therefore ordered from time to time, and the carts vanish for a week, only to return.\nThe planners overlook what the vendors provide. A vegetable seller at the corner saves a hundred households a trip to a distant market. A row of food stalls feeds office workers and labourers at prices no restaurant can match. Pavements with stalls on them are busy until late in the evening, and busy streets are safer than empty ones. Nor is it true that vendors contribute nothing, for most of them hand over regular sums, unofficially, to whoever controls the pavement.\nA wiser policy would be to accept that vendors are a permanent part of the city and to make room for them: marked zones, fixed hours and a modest licence fee paid to the municipality. Cities that have tried this have gained cleaner pavements and a new source of income.\n\nThe author's attitude towards the clearance drives ordered by city planners is best described as",
+  "options": [
+   "admiring",
+   "neutral",
+   "critical",
+   "fearful"
+  ],
+  "answer": 2,
+  "explanation": "The author says the planners 'overlook' the vendors' value and proposes 'a wiser policy', which implies the present one is unwise. That is criticism, not neutrality.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "tone and attitude"
+  ],
+  "source_pattern": "RC: author's tone or attitude",
+  "set_id": "rc14"
+ },
+ {
+  "id": "A-eng_rc-083",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "City planners have traditionally looked upon street vendors as a nuisance. Hawkers crowd the pavements, the argument runs, they slow the traffic and they pay no rent or tax. Clearance drives are therefore ordered from time to time, and the carts vanish for a week, only to return.\nThe planners overlook what the vendors provide. A vegetable seller at the corner saves a hundred households a trip to a distant market. A row of food stalls feeds office workers and labourers at prices no restaurant can match. Pavements with stalls on them are busy until late in the evening, and busy streets are safer than empty ones. Nor is it true that vendors contribute nothing, for most of them hand over regular sums, unofficially, to whoever controls the pavement.\nA wiser policy would be to accept that vendors are a permanent part of the city and to make room for them: marked zones, fixed hours and a modest licence fee paid to the municipality. Cities that have tried this have gained cleaner pavements and a new source of income.\n\nAccording to the author, street vendors do all of the following EXCEPT",
+  "options": [
+   "reduce the traffic on main roads",
+   "save households a trip to the market",
+   "provide meals at very low prices",
+   "make streets safer in the evening"
+  ],
+  "answer": 0,
+  "explanation": "Saving trips, cheap food and safer streets are the author's three points. Slowing traffic is the planners' complaint, and nowhere does the author claim vendors reduce it.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "EXCEPT / not stated"
+  ],
+  "source_pattern": "RC: EXCEPT / not mentioned",
+  "set_id": "rc14"
+ },
+ {
+  "id": "A-eng_rc-084",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "easy",
+  "question": "City planners have traditionally looked upon street vendors as a nuisance. Hawkers crowd the pavements, the argument runs, they slow the traffic and they pay no rent or tax. Clearance drives are therefore ordered from time to time, and the carts vanish for a week, only to return.\nThe planners overlook what the vendors provide. A vegetable seller at the corner saves a hundred households a trip to a distant market. A row of food stalls feeds office workers and labourers at prices no restaurant can match. Pavements with stalls on them are busy until late in the evening, and busy streets are safer than empty ones. Nor is it true that vendors contribute nothing, for most of them hand over regular sums, unofficially, to whoever controls the pavement.\nA wiser policy would be to accept that vendors are a permanent part of the city and to make room for them: marked zones, fixed hours and a modest licence fee paid to the municipality. Cities that have tried this have gained cleaner pavements and a new source of income.\n\nThe policy that the author recommends for street vendors includes",
+  "options": [
+   "marked zones, fixed hours and a licence fee",
+   "weekly clearance drives on every pavement",
+   "moving all vendors to a distant market",
+   "free stalls with no rules on timing"
+  ],
+  "answer": 0,
+  "explanation": "The last paragraph proposes 'marked zones, fixed hours and a modest licence fee paid to the municipality'.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "fact lookup"
+  ],
+  "source_pattern": "RC: direct fact lookup",
+  "set_id": "rc14"
+ },
+ {
+  "id": "A-eng_rc-085",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "hard",
+  "question": "City planners have traditionally looked upon street vendors as a nuisance. Hawkers crowd the pavements, the argument runs, they slow the traffic and they pay no rent or tax. Clearance drives are therefore ordered from time to time, and the carts vanish for a week, only to return.\nThe planners overlook what the vendors provide. A vegetable seller at the corner saves a hundred households a trip to a distant market. A row of food stalls feeds office workers and labourers at prices no restaurant can match. Pavements with stalls on them are busy until late in the evening, and busy streets are safer than empty ones. Nor is it true that vendors contribute nothing, for most of them hand over regular sums, unofficially, to whoever controls the pavement.\nA wiser policy would be to accept that vendors are a permanent part of the city and to make room for them: marked zones, fixed hours and a modest licence fee paid to the municipality. Cities that have tried this have gained cleaner pavements and a new source of income.\n\nThe remark that the carts 'vanish for a week, only to return' implies that clearance drives",
+  "options": [
+   "are carried out too rarely",
+   "are welcomed by the vendors",
+   "bring no lasting result",
+   "have made pavements cleaner"
+  ],
+  "answer": 2,
+  "explanation": "If the carts are back within a week, the drives achieve nothing permanent. The author does not ask for more drives; cleaner pavements are credited to licensing.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "inference"
+  ],
+  "source_pattern": "RC: inference",
+  "set_id": "rc14"
+ },
+ {
+  "id": "A-eng_rc-086",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "easy",
+  "question": "The Suez Canal, which joins the Mediterranean Sea to the Red Sea, was opened in 1869 after ten years of digging. It was built by a French company led by Ferdinand de Lesseps, a former diplomat, with labour supplied by Egypt. Before the canal existed, a ship sailing from London to Bombay had to go round the whole of Africa. The new route shortened that voyage by several thousand kilometres and by many days.\nBritain had at first opposed the project, fearing that it would give France control over the road to India. Once the canal was working, British ships became its chief users, and in 1875 the British government bought the shares held by the ruler of Egypt, who was deep in debt. For the next eighty years the canal was managed largely by foreigners. In 1956 Egypt took it over, an act that led to a brief war. The canal was shut from 1967 to 1975 because of conflict in the region, and ships once more had to take the long route round Africa.\n\nAccording to the passage, Britain at first opposed the building of the canal because it feared that",
+  "options": [
+   "Egypt would fall deeply into debt",
+   "France would control the route to India",
+   "the digging would take too many years",
+   "ships would stop sailing round Africa"
+  ],
+  "answer": 1,
+  "explanation": "The passage says Britain opposed it 'fearing that it would give France control over the road to India'. Egypt's debt explains the later sale of shares.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "fact lookup"
+  ],
+  "source_pattern": "RC: direct fact lookup",
+  "set_id": "rc15"
+ },
+ {
+  "id": "A-eng_rc-087",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "easy",
+  "question": "The Suez Canal, which joins the Mediterranean Sea to the Red Sea, was opened in 1869 after ten years of digging. It was built by a French company led by Ferdinand de Lesseps, a former diplomat, with labour supplied by Egypt. Before the canal existed, a ship sailing from London to Bombay had to go round the whole of Africa. The new route shortened that voyage by several thousand kilometres and by many days.\nBritain had at first opposed the project, fearing that it would give France control over the road to India. Once the canal was working, British ships became its chief users, and in 1875 the British government bought the shares held by the ruler of Egypt, who was deep in debt. For the next eighty years the canal was managed largely by foreigners. In 1956 Egypt took it over, an act that led to a brief war. The canal was shut from 1967 to 1975 because of conflict in the region, and ships once more had to take the long route round Africa.\n\nHow did the British government come to own shares in the canal?",
+  "options": [
+   "It seized them after a brief war in 1956.",
+   "It received them as a gift from de Lesseps.",
+   "It took them over from the French company.",
+   "It bought them from Egypt's indebted ruler."
+  ],
+  "answer": 3,
+  "explanation": "In 1875 it 'bought the shares held by the ruler of Egypt, who was deep in debt'. The 1956 war followed Egypt's takeover, not Britain's.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "fact lookup"
+  ],
+  "source_pattern": "RC: direct fact lookup",
+  "set_id": "rc15"
+ },
+ {
+  "id": "A-eng_rc-088",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "The Suez Canal, which joins the Mediterranean Sea to the Red Sea, was opened in 1869 after ten years of digging. It was built by a French company led by Ferdinand de Lesseps, a former diplomat, with labour supplied by Egypt. Before the canal existed, a ship sailing from London to Bombay had to go round the whole of Africa. The new route shortened that voyage by several thousand kilometres and by many days.\nBritain had at first opposed the project, fearing that it would give France control over the road to India. Once the canal was working, British ships became its chief users, and in 1875 the British government bought the shares held by the ruler of Egypt, who was deep in debt. For the next eighty years the canal was managed largely by foreigners. In 1956 Egypt took it over, an act that led to a brief war. The canal was shut from 1967 to 1975 because of conflict in the region, and ships once more had to take the long route round Africa.\n\nWhich of the following is the most appropriate title for the passage?",
+  "options": [
+   "Ferdinand de Lesseps: Diplomat and Builder",
+   "The Sea Route Round Africa",
+   "Britain and France in the Nineteenth Century",
+   "A Short History of the Suez Canal"
+  ],
+  "answer": 3,
+  "explanation": "The passage follows the canal from its opening in 1869 to its closure from 1967 to 1975. De Lesseps and the African route are only details.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "title and main idea"
+  ],
+  "source_pattern": "RC: best title or summary",
+  "set_id": "rc15"
+ },
+ {
+  "id": "A-eng_rc-089",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "easy",
+  "question": "The public library was once a quiet hall where books were lent and silence was enforced. Many people assumed that the internet would make it unnecessary, since almost any fact can now be found on a phone. The opposite has happened in a number of towns: libraries that changed with the times have more visitors than before.\nWhat draws people is no longer books alone. A modern branch offers free computers and internet to those who have neither at home, and its staff help visitors to fill in online forms for jobs, pensions and school admissions. Students who share a crowded house come for a silent desk. Some libraries lend tools, seeds and musical instruments, and run evening classes in languages or coding. Elderly members often say that they come mainly for the company.\nAll this costs money, and library budgets are usually the first to be cut when a town council is short of funds. Supporters reply that few public services reach so many kinds of people at so small a cost per head.\n\nAccording to the passage, many people expected that the internet would",
+  "options": [
+   "bring more visitors to libraries",
+   "make public libraries unnecessary",
+   "increase the budgets of libraries",
+   "replace schools and colleges"
+  ],
+  "answer": 1,
+  "explanation": "The first paragraph says many 'assumed that the internet would make it unnecessary'. More visitors is what actually happened in libraries that changed.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "fact lookup"
+  ],
+  "source_pattern": "RC: direct fact lookup",
+  "set_id": "rc16"
+ },
+ {
+  "id": "A-eng_rc-090",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "The public library was once a quiet hall where books were lent and silence was enforced. Many people assumed that the internet would make it unnecessary, since almost any fact can now be found on a phone. The opposite has happened in a number of towns: libraries that changed with the times have more visitors than before.\nWhat draws people is no longer books alone. A modern branch offers free computers and internet to those who have neither at home, and its staff help visitors to fill in online forms for jobs, pensions and school admissions. Students who share a crowded house come for a silent desk. Some libraries lend tools, seeds and musical instruments, and run evening classes in languages or coding. Elderly members often say that they come mainly for the company.\nAll this costs money, and library budgets are usually the first to be cut when a town council is short of funds. Supporters reply that few public services reach so many kinds of people at so small a cost per head.\n\nWhich of the following is NOT mentioned in the passage as a service offered by modern libraries?",
+  "options": [
+   "Delivery of books to members' homes",
+   "Help with filling in online forms",
+   "Lending of tools and instruments",
+   "Free use of computers and internet"
+  ],
+  "answer": 0,
+  "explanation": "Free computers, help with forms and the lending of tools and instruments are all listed. Home delivery is not mentioned.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "EXCEPT / not stated"
+  ],
+  "source_pattern": "RC: EXCEPT / not mentioned",
+  "set_id": "rc16"
+ },
+ {
+  "id": "A-eng_rc-091",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "hard",
+  "question": "The public library was once a quiet hall where books were lent and silence was enforced. Many people assumed that the internet would make it unnecessary, since almost any fact can now be found on a phone. The opposite has happened in a number of towns: libraries that changed with the times have more visitors than before.\nWhat draws people is no longer books alone. A modern branch offers free computers and internet to those who have neither at home, and its staff help visitors to fill in online forms for jobs, pensions and school admissions. Students who share a crowded house come for a silent desk. Some libraries lend tools, seeds and musical instruments, and run evening classes in languages or coding. Elderly members often say that they come mainly for the company.\nAll this costs money, and library budgets are usually the first to be cut when a town council is short of funds. Supporters reply that few public services reach so many kinds of people at so small a cost per head.\n\nThe reply of the supporters in the last sentence implies that libraries",
+  "options": [
+   "should charge visitors a small fee",
+   "cost more than other public services",
+   "give good value for public money",
+   "serve only students and the elderly"
+  ],
+  "answer": 2,
+  "explanation": "Reaching 'so many kinds of people at so small a cost per head' is an argument that the spending is well justified. It contradicts the ideas of high cost and narrow use.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "inference"
+  ],
+  "source_pattern": "RC: inference",
+  "set_id": "rc16"
+ },
+ {
+  "id": "A-eng_rc-092",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "easy",
+  "question": "Until the 1980s vultures were among the commonest large birds in India. Flocks of them gathered wherever a dead cow or buffalo lay, and stripped the carcass to the bone within an hour. Then, in the 1990s, the birds began to die in huge numbers, and within about fifteen years more than nine out of ten had vanished. The cause puzzled scientists until it was traced to diclofenac, a cheap painkiller that farmers gave to sick cattle. The drug remained in the body of an animal that died soon after treatment, and it destroyed the kidneys of any vulture that fed on the carcass.\nThe loss of the birds was felt quickly. Carcasses that vultures had once cleared were left to rot, polluting water and spreading disease. Stray dogs, which fed on the remains, multiplied, and with them the danger of rabies. India banned the use of diclofenac for animals in 2006, and breeding centres have been set up for the surviving birds. Since vultures lay only one egg a year, however, recovery will be slow.\n\nAccording to the passage, diclofenac killed vultures by",
+  "options": [
+   "poisoning the water from which the birds drank",
+   "making cattle too sick for the birds to eat",
+   "destroying their kidneys when they ate treated cattle",
+   "spreading rabies among the flocks of birds"
+  ],
+  "answer": 2,
+  "explanation": "The drug stayed in the dead animal and 'destroyed the kidneys of any vulture that fed on the carcass'. Rabies is linked to stray dogs, not to the drug.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "fact lookup"
+  ],
+  "source_pattern": "RC: direct fact lookup",
+  "set_id": "rc17"
+ },
+ {
+  "id": "A-eng_rc-093",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "easy",
+  "question": "Until the 1980s vultures were among the commonest large birds in India. Flocks of them gathered wherever a dead cow or buffalo lay, and stripped the carcass to the bone within an hour. Then, in the 1990s, the birds began to die in huge numbers, and within about fifteen years more than nine out of ten had vanished. The cause puzzled scientists until it was traced to diclofenac, a cheap painkiller that farmers gave to sick cattle. The drug remained in the body of an animal that died soon after treatment, and it destroyed the kidneys of any vulture that fed on the carcass.\nThe loss of the birds was felt quickly. Carcasses that vultures had once cleared were left to rot, polluting water and spreading disease. Stray dogs, which fed on the remains, multiplied, and with them the danger of rabies. India banned the use of diclofenac for animals in 2006, and breeding centres have been set up for the surviving birds. Since vultures lay only one egg a year, however, recovery will be slow.\n\nWhy does the author expect the recovery of vultures to be slow?",
+  "options": [
+   "Vultures lay only one egg in a year.",
+   "Diclofenac is still given to sick cattle.",
+   "Breeding centres have all been closed.",
+   "Stray dogs now attack the young birds."
+  ],
+  "answer": 0,
+  "explanation": "The last sentence gives the reason: 'Since vultures lay only one egg a year'. The drug was banned for animals in 2006 and breeding centres have been set up.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "fact lookup"
+  ],
+  "source_pattern": "RC: direct fact lookup",
+  "set_id": "rc17"
+ },
+ {
+  "id": "A-eng_rc-094",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "Until the 1980s vultures were among the commonest large birds in India. Flocks of them gathered wherever a dead cow or buffalo lay, and stripped the carcass to the bone within an hour. Then, in the 1990s, the birds began to die in huge numbers, and within about fifteen years more than nine out of ten had vanished. The cause puzzled scientists until it was traced to diclofenac, a cheap painkiller that farmers gave to sick cattle. The drug remained in the body of an animal that died soon after treatment, and it destroyed the kidneys of any vulture that fed on the carcass.\nThe loss of the birds was felt quickly. Carcasses that vultures had once cleared were left to rot, polluting water and spreading disease. Stray dogs, which fed on the remains, multiplied, and with them the danger of rabies. India banned the use of diclofenac for animals in 2006, and breeding centres have been set up for the surviving birds. Since vultures lay only one egg a year, however, recovery will be slow.\n\nAll of the following are mentioned as consequences of the decline of vultures EXCEPT",
+  "options": [
+   "carcasses left to rot in the open",
+   "an increase in stray dogs",
+   "a greater danger of rabies",
+   "a sharp fall in the number of cattle"
+  ],
+  "answer": 3,
+  "explanation": "Rotting carcasses, more stray dogs and the danger of rabies are in the second paragraph. Nothing is said about cattle numbers falling.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "EXCEPT / not stated"
+  ],
+  "source_pattern": "RC: EXCEPT / not mentioned",
+  "set_id": "rc17"
+ },
+ {
+  "id": "A-eng_rc-095",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "Until the 1980s vultures were among the commonest large birds in India. Flocks of them gathered wherever a dead cow or buffalo lay, and stripped the carcass to the bone within an hour. Then, in the 1990s, the birds began to die in huge numbers, and within about fifteen years more than nine out of ten had vanished. The cause puzzled scientists until it was traced to diclofenac, a cheap painkiller that farmers gave to sick cattle. The drug remained in the body of an animal that died soon after treatment, and it destroyed the kidneys of any vulture that fed on the carcass.\nThe loss of the birds was felt quickly. Carcasses that vultures had once cleared were left to rot, polluting water and spreading disease. Stray dogs, which fed on the remains, multiplied, and with them the danger of rabies. India banned the use of diclofenac for animals in 2006, and breeding centres have been set up for the surviving birds. Since vultures lay only one egg a year, however, recovery will be slow.\n\nWhich of the following would be the best title for the passage?",
+  "options": [
+   "Painkillers Used in Farming",
+   "The Vanishing Vultures of India",
+   "The Stray Dog Problem",
+   "Breeding Rare Birds in Captivity"
+  ],
+  "answer": 1,
+  "explanation": "The whole passage is about the collapse of India's vultures, its cause, its effects and the response. The other titles name single details.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "title and main idea"
+  ],
+  "source_pattern": "RC: best title or summary",
+  "set_id": "rc17"
+ },
+ {
+  "id": "A-eng_rc-096",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "easy",
+  "question": "Folk songs were seldom written down. They passed from grandmother to grandchild in the fields, at weddings and beside the cradle, and each singer felt free to alter a line or add a verse. A song collected in one village may therefore be found in the next with a different ending. Scholars of the nineteenth century treated these variations as errors and tried to discover the single 'correct' version from which all the others had strayed.\nLater scholars took a different view. They argued that a folk song has no original in the sense that a printed poem has one, and that it stays alive precisely because it changes. A verse that no longer means anything to the singers is dropped, and a new one about a railway or a famine takes its place. To fix such a song on paper is useful, since it preserves what might otherwise be forgotten, but it also freezes a single moment of something that was always in motion. Recordings and radio have had the same effect: millions now know one version, and the others fade.\n\nAccording to the passage, scholars of the nineteenth century regarded the different versions of a folk song as",
+  "options": [
+   "improvements",
+   "mistakes",
+   "new songs",
+   "translations"
+  ],
+  "answer": 1,
+  "explanation": "They 'treated these variations as errors' and looked for a single correct version.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "fact lookup"
+  ],
+  "source_pattern": "RC: direct fact lookup",
+  "set_id": "rc18"
+ },
+ {
+  "id": "A-eng_rc-097",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "hard",
+  "question": "Folk songs were seldom written down. They passed from grandmother to grandchild in the fields, at weddings and beside the cradle, and each singer felt free to alter a line or add a verse. A song collected in one village may therefore be found in the next with a different ending. Scholars of the nineteenth century treated these variations as errors and tried to discover the single 'correct' version from which all the others had strayed.\nLater scholars took a different view. They argued that a folk song has no original in the sense that a printed poem has one, and that it stays alive precisely because it changes. A verse that no longer means anything to the singers is dropped, and a new one about a railway or a famine takes its place. To fix such a song on paper is useful, since it preserves what might otherwise be forgotten, but it also freezes a single moment of something that was always in motion. Recordings and radio have had the same effect: millions now know one version, and the others fade.\n\nIt can be inferred that the later scholars believed that a folk song",
+  "options": [
+   "must be sung exactly as first composed",
+   "loses its value once it is altered",
+   "is always inferior to a printed poem",
+   "owes its life to constant change"
+  ],
+  "answer": 3,
+  "explanation": "They argued that a song 'stays alive precisely because it changes'. Looking for an exact original was the earlier scholars' approach.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "inference"
+  ],
+  "source_pattern": "RC: inference",
+  "set_id": "rc18"
+ },
+ {
+  "id": "A-eng_rc-098",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "Folk songs were seldom written down. They passed from grandmother to grandchild in the fields, at weddings and beside the cradle, and each singer felt free to alter a line or add a verse. A song collected in one village may therefore be found in the next with a different ending. Scholars of the nineteenth century treated these variations as errors and tried to discover the single 'correct' version from which all the others had strayed.\nLater scholars took a different view. They argued that a folk song has no original in the sense that a printed poem has one, and that it stays alive precisely because it changes. A verse that no longer means anything to the singers is dropped, and a new one about a railway or a famine takes its place. To fix such a song on paper is useful, since it preserves what might otherwise be forgotten, but it also freezes a single moment of something that was always in motion. Recordings and radio have had the same effect: millions now know one version, and the others fade.\n\nThe word 'strayed' at the end of the first paragraph most nearly means",
+  "options": [
+   "been copied",
+   "grown longer",
+   "wandered away",
+   "been praised"
+  ],
+  "answer": 2,
+  "explanation": "The scholars imagined one correct version from which the others had departed, so 'strayed' means moved away from it.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "word meaning in context"
+  ],
+  "source_pattern": "RC: word or phrase meaning in context",
+  "set_id": "rc18"
+ },
+ {
+  "id": "A-eng_rc-099",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "easy",
+  "question": "Every year the world throws away more than fifty million tonnes of electronic goods: phones, computers, televisions and the chargers and cables that go with them. This electronic waste, or e-waste, is growing faster than any other kind of household rubbish, largely because devices are replaced long before they stop working. A phone that could serve for six or seven years is commonly discarded after two or three.\nE-waste is both a danger and a resource. Old circuit boards and batteries contain lead, mercury and other poisons that leak into soil and water when they are dumped or burnt in the open. Yet the same boards hold gold, silver and copper, and a tonne of discarded phones contains far more gold than a tonne of ore from a gold mine. Less than a quarter of the world's e-waste is collected and recycled properly. Much of the rest is taken apart by hand in backyard workshops, where workers, some of them children, breathe the fumes without any protection. Makers could help by designing devices that are easy to repair, and buyers by keeping them longer.\n\nAccording to the passage, e-waste is growing fast largely because",
+  "options": [
+   "devices are replaced while they still work",
+   "electronic goods have become much heavier",
+   "gold mines are producing far less ore",
+   "recycling plants have been shut down"
+  ],
+  "answer": 0,
+  "explanation": "The passage says it is growing 'largely because devices are replaced long before they stop working'.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "fact lookup"
+  ],
+  "source_pattern": "RC: direct fact lookup",
+  "set_id": "rc19"
+ },
+ {
+  "id": "A-eng_rc-100",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "Every year the world throws away more than fifty million tonnes of electronic goods: phones, computers, televisions and the chargers and cables that go with them. This electronic waste, or e-waste, is growing faster than any other kind of household rubbish, largely because devices are replaced long before they stop working. A phone that could serve for six or seven years is commonly discarded after two or three.\nE-waste is both a danger and a resource. Old circuit boards and batteries contain lead, mercury and other poisons that leak into soil and water when they are dumped or burnt in the open. Yet the same boards hold gold, silver and copper, and a tonne of discarded phones contains far more gold than a tonne of ore from a gold mine. Less than a quarter of the world's e-waste is collected and recycled properly. Much of the rest is taken apart by hand in backyard workshops, where workers, some of them children, breathe the fumes without any protection. Makers could help by designing devices that are easy to repair, and buyers by keeping them longer.\n\nE-waste is described as 'both a danger and a resource' because it contains",
+  "options": [
+   "poisons as well as valuable metals",
+   "more gold than any gold mine",
+   "chargers as well as cables",
+   "old phones as well as new ones"
+  ],
+  "answer": 0,
+  "explanation": "The danger is lead, mercury and other poisons; the resource is gold, silver and copper. The comparison with ore is tonne for tonne, not with a whole mine.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "fact lookup"
+  ],
+  "source_pattern": "RC: direct fact lookup",
+  "set_id": "rc19"
+ },
+ {
+  "id": "A-eng_rc-101",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "Every year the world throws away more than fifty million tonnes of electronic goods: phones, computers, televisions and the chargers and cables that go with them. This electronic waste, or e-waste, is growing faster than any other kind of household rubbish, largely because devices are replaced long before they stop working. A phone that could serve for six or seven years is commonly discarded after two or three.\nE-waste is both a danger and a resource. Old circuit boards and batteries contain lead, mercury and other poisons that leak into soil and water when they are dumped or burnt in the open. Yet the same boards hold gold, silver and copper, and a tonne of discarded phones contains far more gold than a tonne of ore from a gold mine. Less than a quarter of the world's e-waste is collected and recycled properly. Much of the rest is taken apart by hand in backyard workshops, where workers, some of them children, breathe the fumes without any protection. Makers could help by designing devices that are easy to repair, and buyers by keeping them longer.\n\nWhich of the following is the most suitable title for the passage?",
+  "options": [
+   "How Gold Is Taken from Old Phones",
+   "Child Labour in Backyard Workshops",
+   "E-waste: A Hazard and a Wasted Resource",
+   "Why Phones Last Only Two Years"
+  ],
+  "answer": 2,
+  "explanation": "The passage covers the growth of e-waste, its dangers, its value and what can be done. The other titles each pick one detail.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "title and main idea"
+  ],
+  "source_pattern": "RC: best title or summary",
+  "set_id": "rc19"
+ },
+ {
+  "id": "A-eng_rc-102",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "easy",
+  "question": "Until 1972 a letter posted in India could easily go astray. Many towns and villages share the same name, addresses are written in more than a dozen languages and scripts, and a sorter in a distant city often could not tell where an envelope was meant to go. The Postal Index Number, or PIN, was introduced on 15 August 1972 to remove this confusion. The system was devised by Shriram Bhikaji Velankar, a senior official of the communications ministry who also wrote poetry in Sanskrit.\nA PIN has six digits, and each has a job. The first digit shows one of nine zones; eight of them are regions of the country and the ninth is reserved for the army postal service. The second digit narrows the zone down to a sub-zone, and the third to a sorting district. The last three digits identify the individual post office that delivers the letter. A sorter therefore needs to read only the number, not the address. Half a century later, courier firms and online shops rely on the same six digits to route their parcels.\n\nAccording to the passage, the PIN was introduced mainly because",
+  "options": [
+   "the army needed a separate postal service of its own",
+   "similar place names and many languages confused the sorters",
+   "courier firms had begun to compete with the post office",
+   "letters had become too many to be sorted by hand"
+  ],
+  "answer": 1,
+  "explanation": "The first paragraph lists towns with the same name, many languages and scripts, and sorters who could not tell where an envelope should go; the PIN came 'to remove this confusion'. Courier firms are mentioned only as later users.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "fact lookup"
+  ],
+  "source_pattern": "RC: direct fact lookup",
+  "set_id": "rc20"
+ },
+ {
+  "id": "A-eng_rc-103",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "Until 1972 a letter posted in India could easily go astray. Many towns and villages share the same name, addresses are written in more than a dozen languages and scripts, and a sorter in a distant city often could not tell where an envelope was meant to go. The Postal Index Number, or PIN, was introduced on 15 August 1972 to remove this confusion. The system was devised by Shriram Bhikaji Velankar, a senior official of the communications ministry who also wrote poetry in Sanskrit.\nA PIN has six digits, and each has a job. The first digit shows one of nine zones; eight of them are regions of the country and the ninth is reserved for the army postal service. The second digit narrows the zone down to a sub-zone, and the third to a sorting district. The last three digits identify the individual post office that delivers the letter. A sorter therefore needs to read only the number, not the address. Half a century later, courier firms and online shops rely on the same six digits to route their parcels.\n\nIt can be inferred from the passage that two letters whose PINs begin with the same digit",
+  "options": [
+   "will be delivered by the same post office",
+   "were both posted in the same town",
+   "are both meant for the army postal service",
+   "are both addressed to places in the same zone"
+  ],
+  "answer": 3,
+  "explanation": "The first digit shows the zone, so the same first digit means the same zone. The delivering post office is fixed by the last three digits, and only one of the nine zones belongs to the army.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "inference"
+  ],
+  "source_pattern": "RC: inference",
+  "set_id": "rc20"
+ },
+ {
+  "id": "A-eng_rc-104",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "easy",
+  "question": "Until 1972 a letter posted in India could easily go astray. Many towns and villages share the same name, addresses are written in more than a dozen languages and scripts, and a sorter in a distant city often could not tell where an envelope was meant to go. The Postal Index Number, or PIN, was introduced on 15 August 1972 to remove this confusion. The system was devised by Shriram Bhikaji Velankar, a senior official of the communications ministry who also wrote poetry in Sanskrit.\nA PIN has six digits, and each has a job. The first digit shows one of nine zones; eight of them are regions of the country and the ninth is reserved for the army postal service. The second digit narrows the zone down to a sub-zone, and the third to a sorting district. The last three digits identify the individual post office that delivers the letter. A sorter therefore needs to read only the number, not the address. Half a century later, courier firms and online shops rely on the same six digits to route their parcels.\n\nThe phrase 'go astray' as used in the first sentence most nearly means",
+  "options": [
+   "fail to reach the right place",
+   "be opened and read on the way",
+   "be sent back to the writer",
+   "be charged extra postage"
+  ],
+  "answer": 0,
+  "explanation": "The next sentence explains it: a sorter 'could not tell where an envelope was meant to go', so the letter went to the wrong place or was lost. Nothing is said about opening or returning letters.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "word meaning in context"
+  ],
+  "source_pattern": "RC: word or phrase meaning in context",
+  "set_id": "rc20"
+ },
+ {
+  "id": "A-eng_rc-105",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "Until 1972 a letter posted in India could easily go astray. Many towns and villages share the same name, addresses are written in more than a dozen languages and scripts, and a sorter in a distant city often could not tell where an envelope was meant to go. The Postal Index Number, or PIN, was introduced on 15 August 1972 to remove this confusion. The system was devised by Shriram Bhikaji Velankar, a senior official of the communications ministry who also wrote poetry in Sanskrit.\nA PIN has six digits, and each has a job. The first digit shows one of nine zones; eight of them are regions of the country and the ninth is reserved for the army postal service. The second digit narrows the zone down to a sub-zone, and the third to a sorting district. The last three digits identify the individual post office that delivers the letter. A sorter therefore needs to read only the number, not the address. Half a century later, courier firms and online shops rely on the same six digits to route their parcels.\n\nWhich of the following is the most suitable title for the passage?",
+  "options": [
+   "The Life of Shriram Bhikaji Velankar",
+   "The Army Postal Service of India",
+   "The PIN: Six Digits That Guide India's Mail",
+   "Why Courier Firms Replaced the Post Office"
+  ],
+  "answer": 2,
+  "explanation": "The first paragraph says why the PIN was needed and the second explains its six digits, so the title must be about the PIN itself. Velankar, the army zone and courier firms are single details, and the passage never says couriers replaced the post office.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "title and main idea"
+  ],
+  "source_pattern": "RC: best title or summary",
+  "set_id": "rc20"
+ },
+ {
+  "id": "A-eng_rc-106",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "easy",
+  "question": "Every summer the hill towns of the Himalayas fill with visitors escaping the heat of the plains. Hotel owners, taxi drivers and shopkeepers welcome them, for a few crowded weeks provide most of the year's income. Yet the towns themselves were laid out for a few thousand residents, and they now receive many times that number in a single weekend. Cars stand for hours on narrow roads, springs that supplied drinking water run dry, and rubbish is tipped down the slopes because there is no room to bury it.\nSome people call for visitors to be turned away. That would be neither fair nor practical, since the hills have few other sources of employment. A better answer is to spread the load. Towns could fix the number of vehicles allowed in each day, as a few already do, and encourage visitors to stay in the surrounding villages, where families are glad to let out a room. The traveller would see more than a crowded market, and the money would reach people whom the present trade passes by.\n\nAccording to the passage, hotel owners and shopkeepers in the hill towns welcome the summer visitors because",
+  "options": [
+   "the visitors help to keep the towns clean",
+   "the towns were laid out to hold large crowds",
+   "they have no work to do in the winter",
+   "a few weeks bring most of their yearly income"
+  ],
+  "answer": 3,
+  "explanation": "The passage says they welcome them 'for a few crowded weeks provide most of the year's income'. The towns were in fact laid out for only a few thousand residents.",
+  "high_yield": true,
+  "tags": [
+   "reading comprehension",
+   "fact lookup"
+  ],
+  "source_pattern": "RC: direct fact lookup",
+  "set_id": "rc21"
+ },
+ {
+  "id": "A-eng_rc-107",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "Every summer the hill towns of the Himalayas fill with visitors escaping the heat of the plains. Hotel owners, taxi drivers and shopkeepers welcome them, for a few crowded weeks provide most of the year's income. Yet the towns themselves were laid out for a few thousand residents, and they now receive many times that number in a single weekend. Cars stand for hours on narrow roads, springs that supplied drinking water run dry, and rubbish is tipped down the slopes because there is no room to bury it.\nSome people call for visitors to be turned away. That would be neither fair nor practical, since the hills have few other sources of employment. A better answer is to spread the load. Towns could fix the number of vehicles allowed in each day, as a few already do, and encourage visitors to stay in the surrounding villages, where families are glad to let out a room. The traveller would see more than a crowded market, and the money would reach people whom the present trade passes by.\n\nThe passage mentions all of the following as results of overcrowding in the hill towns EXCEPT",
+  "options": [
+   "cars held up for hours on narrow roads",
+   "landslides caused by building new hotels",
+   "springs of drinking water running dry",
+   "rubbish thrown down the hillsides"
+  ],
+  "answer": 1,
+  "explanation": "Traffic, dry springs and rubbish tipped down the slopes are all in the last sentence of the first paragraph. Landslides and new hotels are not mentioned anywhere.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "EXCEPT / not stated"
+  ],
+  "source_pattern": "RC: EXCEPT / not mentioned",
+  "set_id": "rc21"
+ },
+ {
+  "id": "A-eng_rc-108",
+  "section": "A",
+  "topic": "eng_rc",
+  "difficulty": "medium",
+  "question": "Every summer the hill towns of the Himalayas fill with visitors escaping the heat of the plains. Hotel owners, taxi drivers and shopkeepers welcome them, for a few crowded weeks provide most of the year's income. Yet the towns themselves were laid out for a few thousand residents, and they now receive many times that number in a single weekend. Cars stand for hours on narrow roads, springs that supplied drinking water run dry, and rubbish is tipped down the slopes because there is no room to bury it.\nSome people call for visitors to be turned away. That would be neither fair nor practical, since the hills have few other sources of employment. A better answer is to spread the load. Towns could fix the number of vehicles allowed in each day, as a few already do, and encourage visitors to stay in the surrounding villages, where families are glad to let out a room. The traveller would see more than a crowded market, and the money would reach people whom the present trade passes by.\n\nThe author's attitude towards the proposal that visitors should be turned away is one of",
+  "options": [
+   "disapproval",
+   "enthusiasm",
+   "indifference",
+   "amusement"
+  ],
+  "answer": 0,
+  "explanation": "The author says that turning visitors away 'would be neither fair nor practical' and then offers 'a better answer'. That is disapproval; an indifferent writer would not judge the proposal at all.",
+  "high_yield": false,
+  "tags": [
+   "reading comprehension",
+   "tone and attitude"
+  ],
+  "source_pattern": "RC: author's tone or attitude",
+  "set_id": "rc21"
+ }
 ]

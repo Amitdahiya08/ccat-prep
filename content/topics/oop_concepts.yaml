@@ -1,218 +1,99 @@
 id: oop_concepts
-title: OOP Concepts
+title: "OOP Concepts & Pillars"
 section: B
-group: Object-Oriented Programming
-summary: A chapter-style walk through classes and objects, the four pillars, inheritance and its access rules, overloading versus overriding, constructors, destructors and copying, and abstract classes. Every idea is tied to the exact distinctions that C-CAT multiple-choice questions probe.
-est_minutes: 62
+group: "OOP using C++"
+summary: The definitions C-CAT asks in every paper - the four pillars, class versus object, the two kinds of polymorphism, inheritance as reuse, and how C++ (OOP) differs from C (procedural). Almost every question is a one-line definition; the marks come from telling sibling terms apart.
+est_minutes: 45
 concepts:
-  - heading: Why this chapter matters and how C-CAT tests it
+  - heading: How this topic is asked
     body_md: |
-      Object-oriented programming is the part of Section B where the questions are shortest to read and quickest to answer, provided your vocabulary is exact. A typical paper contains a handful of OOP items, and they fall into three families. The first family asks you to name an idea from its description: "wrapping data and functions into one unit" is encapsulation, "showing only essentials" is abstraction, "one name, many forms" is polymorphism. The second family asks you to tell two close ideas apart: overloading against overriding, abstract class against interface, composition against aggregation. The third family gives you a few lines of C++ and asks what is printed, usually around constructor and destructor order, virtual and non-virtual calls, or the number of times a copy constructor runs.
-
-      After reading this chapter you should be able to do four things without hesitation. You should be able to give the textbook definition of each pillar in one sentence and recognise it from a disguised description. You should be able to state, for any pair of look-alike terms, the single property that separates them. You should be able to predict the order of construction and destruction in a class hierarchy. And you should be able to decide, for a call made through a base pointer, whether it is resolved at compile time or at run time.
-
-      The notes that follow use C++ for code because that is what the exam uses most, and they mark every place where Java behaves differently. The Java language itself, with its strings, exceptions and initialisation order, is taught in the separate Java chapter; the C++ object lifetime and virtual-dispatch details are taught further in the C++ chapter. Here we build the common conceptual layer that both rest on.
-
-  - heading: Objects and classes from first principles
+      C-CAT has about 9-10 OOP questions and 1-2 of them are pure definitions from this chapter. The stems are one line: "___ is called", "which is NOT a feature of", "which statement is wrong", or a pair of statements to mark true/false. Options are single words taken from the same chapter (encapsulation / abstraction / inheritance / polymorphism), so you must know the exact trigger phrase for each term. There is no long code here, and C++ is the only language used.
+  - heading: The four pillars - trigger phrases
     body_md: |
-      Think of an architect's drawing of a house. The drawing is not a house; you cannot live in it. But from one drawing a builder can raise a hundred houses, each with its own paint colour and its own family inside. A **class** is the drawing: it declares what data every house will carry (the *data members* or *attributes*) and what every house can do (the *member functions* or *methods*). An **object** is one house built from the drawing: it occupies memory, holds actual values, and can be asked to perform the methods. The relationship is "class is a blueprint, object is an instance". Creating an object is called *instantiation*.
-
-      Why bother? Before object orientation, programs were written as a pile of functions that shared data lying around in global variables. Any function could change any variable, so a bug in one corner could be caused from anywhere. Object orientation attacks this by keeping each piece of data together with the only functions that are supposed to touch it, and by letting new kinds of things be described as small modifications of existing kinds instead of being rewritten.
-
-      Invoking a method on an object is sometimes described as *sending a message* to that object: the caller does not reach in and manipulate the data, it asks the object to do something and the object decides how. This phrase appears in exam questions as a way of describing a method call, and you should treat it as simply that. Inside a non-static member function, the keyword `this` is a pointer (in C++) or reference (in Java) to the very object on which the function was called; it is how the function knows which object's data it is working on.
-
-      One small fact that is asked more often than it deserves: an empty C++ class, with no members and no virtual functions, still has size 1 byte on a typical compiler. The language insists that two distinct objects have distinct addresses, so even an empty object must occupy at least one byte.
-
-  - heading: Encapsulation and abstraction
-    body_md: |
-      These two words are the most commonly confused pair in the whole topic, so fix their meanings with a concrete picture. Imagine a bank account object. Inside it is a balance. If the balance were a public variable, any part of the program could set it to a negative number or to a million. Encapsulation means that the balance is bundled with the functions that operate on it, and that access from outside is controlled: the field is private, and the only door in is a method that checks the request first.
-
-      ```cpp
-      class Account {
-          double balance;                       // private by default in a class
-      public:
-          Account(double b) : balance(b) {}
-          void deposit(double x) { if (x > 0) balance += x; }
-          double get() const { return balance; }
-      };
-      // Account a(100); a.deposit(50); a.deposit(-20);  get() gives 150
-      ```
-
-      Running this with `a.deposit(50)` and then `a.deposit(-20)` leaves the balance at 150, because the negative deposit is silently rejected by the guard. That guard is only possible because outsiders cannot write to `balance` directly. So the exact definition is: **encapsulation is bundling data and methods into one unit and restricting direct access to the data**. The tool that implements the restriction is the access specifier, and the technique is called *data hiding*. A getter and setter pair around a private field is the standard small example.
-
-      **Abstraction** is a different idea: showing only what an object does and hiding how it does it. When you press the accelerator in a car you think "go faster", not "increase the fuel injection rate". A class that offers `sort()` hides whether it uses quicksort or merge sort. Abstraction is a design-level idea about the *interface*, and in the languages it is realised with abstract classes and interfaces. A useful one-line separation: encapsulation is about *protecting* data (how it is packaged and guarded), abstraction is about *simplifying* the view (what is exposed). Exam options often swap the two definitions, so check which verb you are reading: "hiding implementation details, showing essentials" is abstraction; "binding data and code together, with access control" is encapsulation.
-
-  - heading: Inheritance and the is-a relationship
-    body_md: |
-      Inheritance lets a new class, the *derived* or *child* class, take over the members of an existing *base* or *parent* class and then add or change things. The purpose is code reuse and extension: a `Dog` is an `Animal`, so it need not redeclare breathing and eating. The test for whether inheritance is the right tool is the phrase **is-a**: a dog is an animal, a car is a vehicle. The alternative relationship is **has-a**: a car has an engine. Has-a is modelled by giving the class a member object of another class. When the part cannot outlive the whole (the engine is built for this car and destroyed with it) the has-a is called **composition**; when the part can exist independently and merely be referred to (a team has players, but the players exist without the team) it is called **aggregation**.
-
-      The forms of inheritance have fixed names. *Single*: one base, one derived. *Multilevel*: a chain, A to B to C. *Multiple*: one derived class with two or more direct bases, supported by C++ directly; Java does not allow multiple inheritance of classes and offers multiple interfaces instead. *Hierarchical*: several classes derived from the same base. *Hybrid*: any mixture, for example a diamond.
-
-      The diamond is where multiple inheritance causes trouble. If B and C both derive from A, and D derives from both B and C, then a D object contains two separate copies of A, one through B and one through C, and a reference to a member of A becomes ambiguous. C++ solves it with a **virtual base class**: declaring `struct L : virtual V` and `struct R : virtual V` makes L and R share one V. The following program shows both situations; the second pair of lines is the non-virtual diamond, where setting the member through one path leaves the other copy untouched.
-
-      ```cpp
-      struct V { int v=1; };
-      struct L : virtual V {};   struct R : virtual V {};   struct D : L, R {};
-      struct L2 : V {};          struct R2 : V {};          struct D2 : L2, R2 {};
-      // D d;  d.v = 9;       cout << d.L::v << d.R::v;      -> 99  (one shared V)
-      // D2 e; e.L2::v = 5;   cout << e.L2::v << e.R2::v;    -> 51  (two copies)
-      ```
-
-      The virtual base makes both paths see the same 9, while in the plain diamond the two copies are independent, giving 5 and 1. Note where the `virtual` keyword goes: it is on the *middle* classes (L and R), not on the bottom class D.
-
-  - heading: Access specifiers and the three kinds of inheritance
-    body_md: |
-      Access control has three levels. A **private** member can be used only by the members (and friends) of its own class. A **protected** member can be used by its own class and by classes derived from it. A **public** member can be used by anyone. In C++ the default level inside a `class` is private, and inside a `struct` it is public; that is the only difference between the two keywords, and the question "default access of class and struct" is a regular. Java's default, with no modifier, is *package-private*: visible within the same package only.
-
-      When a class derives from another, the *mode of inheritance* decides how the base members appear in the derived class. The rule is that the mode can only tighten access, never loosen it, and that private members of the base are never directly accessible in the derived class whatever the mode.
-
-      | Base member | public inheritance | protected inheritance | private inheritance |
-      |---|---|---|---|
-      | public | public | protected | private |
-      | protected | protected | protected | private |
-      | private | not accessible | not accessible | not accessible |
-
-      Read the table by columns. With public inheritance everything keeps its level, which is why "which base members are directly usable inside a publicly derived class" is answered by "public and protected". With private inheritance everything usable becomes private in the derived class, so `class D : private B` makes the public members of B private members of D, and code outside D cannot call them on a D object. `class D : B` with no keyword means private inheritance, because `class` defaults to private; `struct D : B` means public.
-
-      A **friend** function or class is outside the class yet is granted permission to read its private members. It is declared inside the class with the keyword `friend`, it is not a member, and it has no `this`. Friendship is not inherited and is not mutual.
-
-  - heading: Polymorphism, overloading and overriding
-    body_md: |
-      The word means "many forms": one name that behaves differently depending on context. The classification examiners use is based on *when* the decision is made. **Compile-time (static) polymorphism** is when the compiler chooses the code from the declared types: function overloading, operator overloading and templates. **Run-time (dynamic) polymorphism** is when the program chooses at the moment of the call from the actual object, and in C++ it needs virtual functions called through a base pointer or reference. In Java every instance method behaves this way unless it is `static`, `final` or `private`.
-
-      **Overloading** means several functions with the same name in the same scope, distinguished by their *parameter lists* (number, types or order of parameters). The return type does not count: `int f(int a)` and `double f(int a)` in one class is a compile error, because a call `f(3)` would not tell the compiler which one you want. Overloaded calls are resolved by looking for an exact match, then a promotion (such as char or short to int, float to double), then a standard conversion. If two candidates need a conversion in different arguments and neither is better, the call is **ambiguous** and does not compile; for example `void f(int,double)` and `void f(double,int)` with the call `f(1,2)`.
-
-      **Overriding** means a derived class supplies its own body for a function it inherited, with the same name, same parameters and a compatible return type; the base function is declared `virtual` in C++. It is resolved at run time. The comparison table is the one to memorise:
-
-      | | Overloading | Overriding |
+      | Pillar | Definition to memorise | Trigger words in the stem |
       |---|---|---|
-      | Where | same class (or same scope) | base class and derived class |
-      | Signature | same name, parameters differ | same name and same parameters |
-      | Return type | cannot be the only difference | same, or a covariant type |
-      | Decided | compile time | run time (virtual) |
+      | **Encapsulation** | Binding (wrapping) data and the functions that work on it into a single unit, the class | "single unit", "wrapping", "binding", "data hiding" |
+      | **Abstraction** | Showing only the essential features and hiding the background / implementation details | "essential features", "hides implementation", "what, not how" |
+      | **Inheritance** | Creating a new class from an existing class so that its code is reused | "reusability", "derive", "is-a", "base/derived" |
+      | **Polymorphism** | One name, many forms: the same function or operator behaves differently in different situations | "many forms", "same name, different behaviour" |
 
-      A close relative is **hiding**. If a base class has `void show(int)` and the derived class defines `void show()`, the derived name hides *all* base functions called `show`; calling `d.show(5)` on a derived object is then a compile error, and you can reach the base one with `d.A::show(5)`. Similarly, a `static` method cannot be overridden: a same-signature static method in the subclass merely hides the parent's.
-
-  - heading: Static binding versus dynamic binding, with a program
+      Not OOP features (they appear as the odd one out): multitasking, parallelism, recursion, compilation, multiprogramming.
+  - heading: Encapsulation, data hiding and abstraction - telling them apart
     body_md: |
-      Binding is the act of connecting a function call to the function body. **Early (static) binding** happens at compile time and uses the type of the pointer or reference as written. **Late (dynamic) binding** happens at run time and uses the type of the object actually pointed to. The following program contains one non-virtual and one virtual function, and calls both through a base pointer.
-
-      ```cpp
-      struct Animal {
-          void intro()  { cout << "animal "; }
-          virtual void speak() { cout << "generic "; }
-      };
-      struct Dog : Animal {
-          void intro()  { cout << "dog "; }
-          void speak()  { cout << "woof "; }
-      };
-      int main() {
-          Dog d; Animal* p = &d; Animal& r = d;
-          p->intro(); p->speak(); r.speak(); d.intro();
-      }
-      ```
-
-      Line by line: `p` has the type `Animal*`, so `p->intro()` is bound at compile time to `Animal::intro` and prints `animal`. `p->speak()` goes through the virtual mechanism, finds that the object is really a Dog, and prints `woof`. The reference `r` behaves the same as the pointer, giving `woof`. Finally `d.intro()` is called on a Dog directly and prints `dog`. The program output is `animal woof woof dog`. The memory picture to keep: without `virtual`, the *declared type* decides; with `virtual`, the *real object* decides. The exam almost always builds its question as "base pointer, derived object, non-virtual function" and expects the base version, or the same with `virtual` and expects the derived one.
-
-      Two further rules belong here. A constructor cannot be virtual, because at the time it runs the object does not yet exist to look up a table in. A destructor can and, in a class meant for inheritance, should be virtual. Both facts appear as single-line questions: "which of the following cannot be declared virtual" has constructor as its answer.
-
-  - heading: Constructors, destructors and the order of events
+      - **Data hiding** = keeping data members in the `private` section so that only the member functions (and friends) of the class can touch them. Stem: "placing data in the private section provides ___" -> data hiding.
+      - **Encapsulation** = data + functions in one unit. Because the unit protects its data, the paper also treats "data hiding is otherwise known as ___" -> encapsulation (when data hiding itself is not an option).
+      - **Abstraction** = the user sees what an object does, not how. Using `cout` or a library function without knowing its internals is abstraction. An **abstract class** is a class meant only as a base: no object of it can be created.
+      - A class with private data and public `deposit()` / `withdraw()` functions is the standard example of encapsulation.
+  - heading: Class and object
     body_md: |
-      A **constructor** is a special member function that runs automatically when an object is created. It has the same name as the class and *no return type*, not even void, and it can be overloaded: a default constructor (no arguments), parameterised constructors, and a **copy constructor** that takes a reference to an object of the same class. If you write no constructor at all, the compiler supplies a default one. If you write any constructor, the compiler stops supplying the default one. A **destructor**, written `~Name()`, runs when the object's life ends. It takes no parameters and has no return type, so it cannot be overloaded: a class has any number of constructors but exactly one destructor.
-
-      With inheritance there is a fixed order. When a derived object is created, the base part is built first and then the derived part, so constructors run base to derived; when it is destroyed the order is reversed, derived to base. The logic is that a derived part may rely on the base part being ready, and must be dismantled before it. For a three-level chain the program below prints the following line.
-
-      ```cpp
-      struct Base { Base(){cout<<"Base+ ";} ~Base(){cout<<"Base- ";} };
-      struct Mid : Base { Mid(){cout<<"Mid+ ";} ~Mid(){cout<<"Mid- ";} };
-      struct Leaf : Mid { Leaf(){cout<<"Leaf+ ";} ~Leaf(){cout<<"Leaf- ";} };
-      int main(){ Leaf x; cout << "| "; }
-      // output:  Base+ Mid+ Leaf+ | Leaf- Mid- Base-
-      ```
-
-      Notice that the bar is printed after all three constructors and before any destructor, because `x` lives until the closing brace of `main`. With multiple inheritance, base constructors run in the order the bases are *listed* in the class header. With member objects, the members are constructed after the bases and before the body of the derived constructor, in the order the members are *declared* (the C++ chapter works that out in detail).
-
-  - heading: Copying, shallow versus deep, and static members
+      - A **class** is a user-defined data type, a blueprint. It is a logical description and reserves no memory for its (non-static) data members.
+      - An **object** is an instance of a class, a variable of the class type. Memory for data members is allocated when an object is created; each object gets its own copy of the non-static data members.
+      - Creating an object is **instantiation**. Any number of objects can be made from one class.
+      - Variables inside a class are **data members**; functions inside it are **member functions** (methods).
+      - Calling a member function on an object is called **sending a message** to the object (message passing).
+  - heading: Inheritance at concept level
     body_md: |
-      The copy constructor is called whenever a new object is created as a copy of an existing one: when you write `T b = a;` or `T b(a);`, when an object is passed to a function by value, and when it is returned by value (a compiler may skip this copy). Assigning to an object that already exists, `b = a;`, is not a copy construction; it calls the copy assignment operator. If you do not write them, the compiler generates member-wise versions that copy every field.
-
-      That default is exactly right for plain numbers and exactly wrong for a class that owns memory through a raw pointer. Copying the pointer gives two objects that point at the same block: this is a **shallow copy**. Changing the data through one object changes it in the other, and when both are destroyed the same block is freed twice. A **deep copy** allocates a new block and copies the contents, which needs a user-written copy constructor.
-
-      ```cpp
-      struct Name {
-          char* s;
-          Name(const char* t){ s = new char[strlen(t)+1]; strcpy(s,t); }
-      };
-      Name a("amit");  Name b = a;  b.s[0] = 'X';
-      // cout << a.s << " " << b.s << " " << (a.s == b.s);   ->   Xmit Xmit 1
-      ```
-
-      The edit made through `b` shows up in `a`, and the pointer comparison is true, which is the signature of a shallow copy.
-
-      A **static data member** belongs to the class, not to any object: there is exactly one copy shared by all objects, and it exists even before any object is created. It is defined once outside the class (`int Id::n = 0;`). A **static member function** has no `this`, so it can directly use only static members. A classic example is an automatic id counter, `id = ++n;` in the constructor, which after three objects gives `n == 3` with ids 1, 2 and 3. The same idea counts live objects: increment in each constructor, including the copy constructor, and decrement in the destructor. Passing a counted object by value to a function therefore raises the count inside the function (it printed 2) and restores it afterwards (1). A private constructor combined with a static function that returns one stored instance is the **singleton** design: at most one object can ever exist.
-
-  - heading: Abstract classes, interfaces and exam patterns
+      - Existing class = **base** (parent, super) class. New class = **derived** (child, sub) class.
+      - Main advantage: **reusability** of code. The derived class gets the base members and can add its own; the base class gets nothing from the derived class.
+      - Inheritance models the **is-a** relationship (a Manager is an Employee). Containing an object of another class is **has-a** (a Car has an Engine).
+      - Has-a comes in two strengths: **composition** (the part cannot exist without the whole) and **aggregation** (the part can exist independently).
+      - Names of the forms: single (one base, one derived), **multilevel** (A -> B -> C chain), **multiple** (one class, two or more base classes), **hierarchical** (one base, several derived classes), hybrid (a mix).
+  - heading: Polymorphism at concept level
     body_md: |
-      An **abstract class** is one that is incomplete on purpose: it declares at least one function with no body that derived classes must supply. In C++ this is a *pure virtual function*, written `virtual void draw() = 0;`; in Java the method is marked `abstract`. You cannot create an object of an abstract class, but you can have pointers or references of its type, and that is precisely how run-time polymorphism is normally used: a `Shape*` that may point at any concrete shape. A derived class that does not override every pure function stays abstract itself.
+      | | Compile-time polymorphism | Run-time polymorphism |
+      |---|---|---|
+      | Other names | static binding, early binding | dynamic binding, late binding |
+      | Achieved by | function overloading, operator overloading | virtual functions (function overriding) |
+      | Decided by | the compiler, from the argument list | the actual object, while the program runs |
 
-      An **interface** in Java is a pure contract. Its methods are public and abstract by default, its fields are public static final, and since Java 8 it may also carry `default` and `static` methods with bodies. The comparison that matters in the exam is that a Java class can *extend only one* class, abstract or not, but can *implement any number* of interfaces; that is how Java gets multiple inheritance of type without the diamond trouble. An abstract class, unlike an interface, can hold ordinary instance fields and constructors.
+      - **Function overloading**: same function name, different parameter lists (number or types of arguments) in the same scope. The return type alone cannot distinguish two overloads: `int area(int);` and `float area(int);` together are a compile-time error.
+      - **Function overriding**: a derived class redefines a base class function with the same signature. It needs inheritance.
+  - heading: Procedural (C) versus object-oriented (C++)
+    body_md: |
+      | Procedural (C) | Object-oriented (C++) |
+      |---|---|
+      | Importance to functions (procedures) | Importance to data (objects) |
+      | Top-down design | Bottom-up design |
+      | Global data can be changed by any function | Data is hidden inside classes |
+      | No classes, overloading, inheritance | Classes, overloading, inheritance, polymorphism |
 
-      Now the question patterns and a one-minute attack for each. For "name the concept" items, find the key verb in the description (bind, hide, reuse, many forms) and map it to the pillar. For "difference" items, reduce each pair to one property: overloading is same scope and different parameters, overriding is inheritance and same signature; composition is lifetime-bound, aggregation is not. For output items, write the timeline of constructors and destructors on paper and mark each base-pointer call as "declared type" or "real object". For "count the constructor calls" items, list every copy: by-value arguments, by-value returns, and initialisations like `T b = a;`. For "does this compile" items, check three things in order: is a return type the only difference between two functions, is a call ambiguous between two conversions, and is a private or hidden name being used.
-
-      If you remember only five things: encapsulation is packaging plus access control, abstraction is hiding the how; inheritance models is-a and has-a models a member object; overloading is compile time with different parameters, overriding is run time with the same signature; constructors run base first and destructors derived first; and a non-virtual call through a base pointer uses the pointer's type, a virtual one uses the object's type.
-formulas:
-  - name: Constructor and destructor order
-    formula: "construct: base -> member objects -> derived body; destruct: exact reverse"
-    note: Multiple bases construct in the order listed in the class header; members in declaration order.
-  - name: Inheritance access rule
-    formula: "derived access = the more restrictive of (mode, base level); private base members stay inaccessible"
-    note: "class defaults to private inheritance, struct to public."
-  - name: Resolution of a call through a base pointer
-    formula: "non-virtual -> declared (pointer) type; virtual -> actual object type"
-    note: Default arguments are always taken from the declared type, even for virtual functions.
-  - name: Constructors and destructors per class
-    formula: "constructors: any number (overloaded); destructor: exactly 1"
-    note: A destructor has no parameters and no return type; constructors have no return type.
+      - C is **not** an object-oriented language. C++ supports both styles: it keeps ordinary non-member functions such as `main()` and adds classes.
+      - Benefits of OOP: reuse through inheritance, security of data through hiding, easier maintenance. "Programs always run faster" is not a benefit.
+      - OOAD term: in a state diagram a **guard** is a condition that must be true for a transition to take place.
+      - Tokens: **keywords** are the reserved words of the language (`class`, `public`, `virtual`); **identifiers** are the names the programmer gives to variables, functions, arrays and classes.
+formulas: []
 shortcuts:
-  - Is-a means inheritance; has-a means a member object (composition if the part dies with the whole, aggregation if not).
-  - Compile-time = decided from the declared types; run-time = decided from the actual object, and only through virtual calls.
-  - To count constructor calls, list every copy (pass by value, return by value, initialisation) as well as the obvious ones.
-  - For any look-alike pair, reduce it to one separating property before reading the options; then eliminate options that contradict it.
-  - A return-type-only difference is never valid overloading; spot it first in "does this compile" questions.
+  - "'Single unit / wrapping / binding' -> encapsulation. 'Essential features / hides implementation' -> abstraction. 'Private section' -> data hiding."
+  - "'Reuse' -> inheritance. 'Many forms' -> polymorphism."
+  - "Overloading = compile time = early = static. Virtual / overriding = run time = late = dynamic."
+  - "Is-a -> inheritance. Has-a -> containment (composition if the part dies with the whole, else aggregation)."
+  - "In a 'which is NOT' stem, look for the option that belongs to another pillar or to operating systems."
 worked_examples:
-  - problem: A class has `int f(int a)` and `double f(int a)`. Does it compile?
-    solution_md: |
-      The two declarations have the same name and the same parameter list; only the return type differs. The compiler chooses an overload from the arguments, and a call `f(3)` would match both equally well, so the language does not allow the pair at all. This is a **compile-time error**. The correct way to make them distinct is to change the parameters, for example `f(int)` and `f(double)`.
-  - problem: Can the call f(1,2) compile if both `void f(int,double)` and `void f(double,int)` exist?
-    solution_md: |
-      The call passes two ints. The first candidate matches the first argument exactly but needs a conversion int to double for the second. The second candidate needs a conversion for the first argument and matches the second exactly. Each is better in one argument and worse in the other, so neither wins and the call is **ambiguous**: a compile error. It would compile if one function had an exact match for both, such as `f(int,int)`.
-  - problem: "A base pointer points to a derived object and calls a function `show()` that both classes define. What runs if `show` is not virtual, and what if it is?"
-    solution_md: |
-      Without `virtual`, the call is bound at compile time using the pointer's type, so the **base** version runs. With `virtual` in the base, the call is resolved at run time from the object that is really there, so the **derived** version runs. A reference behaves exactly like the pointer. Calling through the derived object directly always runs the derived one.
-  - problem: "Class C derives from B, B derives from A, and each prints its name in its constructor and its destructor. What is printed for a local `C obj;` in a function?"
-    solution_md: |
-      Construction goes base first: A, B, C. When the function ends, destruction runs in reverse: C, B, A. So the sequence is `A B C` then, at the closing brace, `C B A`. If a member object of class M were declared inside B, it would be constructed after A and before B's body, and destroyed after B's body and before A.
-  - problem: "A class `Cnt` has a static `live` counter incremented in its default and copy constructors and decremented in its destructor. `Cnt x;` is created and then `f(x)` is called with `void f(Cnt c)`. What does `live` show inside f and after f returns?"
-    solution_md: |
-      After `Cnt x;` the count is 1. Passing x by value builds the parameter with the copy constructor, so inside f the count is **2**. When f returns, the parameter is destroyed and the destructor brings the count back to **1**. If f had taken the parameter by reference no copy would be made and the count would stay at 1 inside f.
-  - problem: "Class A has public a, protected b and private c. `class B : private A` has a method `int sum(){ return a+b; }`. Does it compile, and what is the status of a in B?"
-    solution_md: |
-      Inside B's own member functions the public and protected members of A are accessible even with private inheritance, so `a+b` compiles. Private inheritance only changes how they look from the outside: both a and b become private members of B, so code in `main` could not write `x.a`. The member c is private to A and cannot be used in B at all.
+  - problem: "Which of the following is NOT a feature of object-oriented programming? (a) Inheritance (b) Polymorphism (c) Multitasking (d) Encapsulation"
+    solution_md: "Three options are pillars. **Multitasking** is an operating system feature, so (c)."
+  - problem: "Placing the data members of a class in the private section and reaching them only through public member functions provides ___."
+    solution_md: "Private data that outside functions cannot touch = **data hiding**. If data hiding is not among the options, choose **encapsulation**."
+  - problem: "Statement (i): Overloaded functions must differ in their parameter lists. Statement (ii): Function overloading is run-time polymorphism. Which is true?"
+    solution_md: "(i) is true. (ii) is false, because the compiler resolves overloading: it is **compile-time** polymorphism. Answer: (i) true, (ii) false."
+  - problem: "Class C is derived from B and B is derived from A. Name the inheritance."
+    solution_md: "A chain of three levels is **multilevel** inheritance. (Two base classes for one class would be multiple inheritance.)"
 traps:
-  - Treating a return-type-only difference as valid overloading, when the compiler cannot choose between such functions from the call.
-  - Confusing encapsulation (bundling plus access control) with abstraction (hiding how it works, showing what it does); the two definitions are often swapped in the options.
-  - Thinking constructors can be virtual or that a class can have several destructors, when a constructor needs a finished object to dispatch from and a destructor takes no parameters to distinguish versions.
-  - Assuming a static method is overridden, when a same-signature static method in a subclass only hides the parent's and is chosen by the reference type.
-  - Believing private members of a base are inherited as usable; they exist in the object but are never directly accessible in the derived class.
-  - Forgetting that a derived function with the same name hides all base overloads of that name, so a call with the base signature fails to compile.
-  - 'Reading `class D : B` as public inheritance, when the default for `class` is private and only `struct` defaults to public.'
-  - Counting only the visible object creations and ignoring the copy constructor calls made by by-value parameters and returns.
+  - Mixing up abstraction and encapsulation. "Hides implementation, shows essential features" is abstraction; "binds data and functions into a single unit" is encapsulation.
+  - Calling function overloading run-time polymorphism. All overloading (function and operator) is compile-time.
+  - Thinking a different return type is enough to overload a function. The parameter lists must differ.
+  - Confusing multiple inheritance (several base classes) with multilevel inheritance (a chain).
+  - Believing memory is allocated when a class is defined. It is allocated when an object is created.
+  - Believing the base class can use members added by the derived class. Inheritance works in one direction only.
+  - Choosing "has-a" for inheritance. Inheritance is is-a.
+  - Saying C++ is purely object-oriented. It allows functions outside classes, so it supports both procedural and OOP styles.
 high_yield:
-  - Compile-time versus run-time polymorphism and which mechanism gives each (overloading and templates versus virtual functions).
-  - Overloading versus overriding differences, including the return-type rule.
-  - Constructor and destructor call order in inheritance, including member objects.
-  - Default access of class versus struct, and the effect of private inheritance.
-  - Abstract class versus interface; multiple inheritance and the diamond problem with virtual base classes.
-  - Copy constructor invocation and shallow versus deep copy.
-  - Non-virtual versus virtual call through a base pointer.
-quiz_ids: [B-oop_concepts-001, B-oop_concepts-003, B-oop_concepts-005, B-oop_concepts-007, B-oop_concepts-010, B-oop_concepts-013, B-oop_concepts-020, B-oop_concepts-023, B-oop_concepts-027, B-oop_concepts-031, B-oop_concepts-037, B-oop_concepts-039]
+  - "Encapsulation = binding data and functions into a single unit (asked in almost every paper)."
+  - "Data hiding = private section; data hiding is otherwise known as encapsulation."
+  - "Abstraction = essential features shown, implementation hidden."
+  - "Polymorphism = many forms; overloading is compile-time, virtual functions are run-time."
+  - "Inheritance gives code reusability."
+  - "Each object is an instance of a class."
+  - "'Which is NOT a feature of OOP' with one non-OOP term as the answer."
+  - "Function overloading = same name, different parameters."
+  - "Keywords are reserved words; identifiers are names of variables, functions, arrays and classes."
+quiz_ids: [B-oop_concepts-001, B-oop_concepts-002, B-oop_concepts-044, B-oop_concepts-049, B-oop_concepts-024, B-oop_concepts-021, B-oop_concepts-028, B-oop_concepts-047, B-oop_concepts-005, B-oop_concepts-006, B-oop_concepts-057, B-oop_concepts-050, B-oop_concepts-061, B-oop_concepts-065]

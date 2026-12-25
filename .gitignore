@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 content/research/.cache/
 .DS_Store
+research_raw/

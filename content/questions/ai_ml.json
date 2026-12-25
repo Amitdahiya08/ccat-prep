@@ -1,0 +1,851 @@
+[
+  {
+    "id": "B-ai_ml-001",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "easy",
+    "question": "Machine Learning is best described as:",
+    "options": [
+      "Writing a separate if-else rule by hand for every possible input",
+      "Storing very large amounts of data across a cluster of machines",
+      "Enabling computers to learn from data without being explicitly programmed",
+      "Converting a high-level language program into machine language"
+    ],
+    "answer": 2,
+    "explanation": "In machine learning the system learns patterns from data and improves with experience instead of following hand-written rules.",
+    "high_yield": true,
+    "tags": [
+      "ml-definition"
+    ],
+    "source_pattern": "what machine learning is"
+  },
+  {
+    "id": "B-ai_ml-002",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "easy",
+    "question": "Which of the following is NOT a type of machine learning?",
+    "options": [
+      "Compiled Learning",
+      "Supervised Learning",
+      "Unsupervised Learning",
+      "Reinforcement Learning"
+    ],
+    "answer": 0,
+    "explanation": "The three main types are supervised, unsupervised and reinforcement learning. 'Compiled learning' does not exist.",
+    "high_yield": true,
+    "tags": [
+      "ml-types"
+    ],
+    "source_pattern": "which is NOT a type of ML"
+  },
+  {
+    "id": "B-ai_ml-003",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "easy",
+    "question": "In supervised learning, the model is trained using:",
+    "options": [
+      "Unlabelled data",
+      "Only image data",
+      "Encrypted data",
+      "Labelled data"
+    ],
+    "answer": 3,
+    "explanation": "Supervised learning needs labelled data, where every example carries its correct answer. Unlabelled data is used in unsupervised learning.",
+    "high_yield": true,
+    "tags": [
+      "supervised",
+      "labelled-data"
+    ],
+    "source_pattern": "supervised learning uses labelled data"
+  },
+  {
+    "id": "B-ai_ml-004",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "medium",
+    "question": "Which of the following is an example of supervised learning?",
+    "options": [
+      "Grouping customers when no categories are given in advance",
+      "Classifying emails as spam or not spam from labelled examples",
+      "A robot learning to walk by earning rewards for each good step",
+      "Reducing the number of columns in a table of unlabelled data"
+    ],
+    "answer": 1,
+    "explanation": "Spam classification learns from emails already marked spam or not spam, so it is supervised. Grouping without categories is unsupervised and learning from rewards is reinforcement learning.",
+    "high_yield": true,
+    "tags": [
+      "supervised",
+      "examples"
+    ],
+    "source_pattern": "example of supervised learning"
+  },
+  {
+    "id": "B-ai_ml-005",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "medium",
+    "question": "Which of the following pairs contains only supervised learning tasks?",
+    "options": [
+      "Clustering and Association",
+      "Classification and Regression",
+      "Clustering and Regression",
+      "Classification and Clustering"
+    ],
+    "answer": 1,
+    "explanation": "Classification and regression both learn from labelled data. Clustering and association are unsupervised tasks.",
+    "high_yield": true,
+    "tags": [
+      "supervised",
+      "classification",
+      "regression"
+    ],
+    "source_pattern": "classification and regression are supervised"
+  },
+  {
+    "id": "B-ai_ml-006",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "medium",
+    "question": "A labelled dataset contains:",
+    "options": [
+      "Only numeric values, with no text or image data in it",
+      "Input data together with the correct output for each example",
+      "Data that has been encrypted with a secret key",
+      "Data that has no column headers or field names"
+    ],
+    "answer": 1,
+    "explanation": "A label is the known correct answer (target) attached to each input. Labelled data can be numbers, text or images.",
+    "high_yield": true,
+    "tags": [
+      "supervised",
+      "labelled-data"
+    ],
+    "source_pattern": "what a labelled dataset contains"
+  },
+  {
+    "id": "B-ai_ml-007",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "medium",
+    "question": "Which of the following is a supervised learning algorithm?",
+    "options": [
+      "Decision Tree",
+      "K-Means Clustering",
+      "Hierarchical Clustering",
+      "Association Rule Mining"
+    ],
+    "answer": 0,
+    "explanation": "A decision tree is trained on labelled data, so it is supervised. K-means, hierarchical clustering and association rule mining work on unlabelled data.",
+    "high_yield": false,
+    "tags": [
+      "supervised",
+      "algorithms"
+    ],
+    "source_pattern": "supervised vs unsupervised algorithms"
+  },
+  {
+    "id": "B-ai_ml-008",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "hard",
+    "question": "Which of the following statements about supervised learning is NOT correct?",
+    "options": [
+      "It finds hidden groups in data that has no labels",
+      "It is trained on data that has known outputs",
+      "Classification is one of its common tasks",
+      "Email spam detection is one of its examples"
+    ],
+    "answer": 0,
+    "explanation": "Finding groups in unlabelled data is unsupervised learning (clustering). The other three statements correctly describe supervised learning.",
+    "high_yield": false,
+    "tags": [
+      "supervised",
+      "statement"
+    ],
+    "source_pattern": "which statement is wrong (supervised)"
+  },
+  {
+    "id": "B-ai_ml-009",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "hard",
+    "question": "A bank trains a model on past loan records, each marked \"repaid\" or \"defaulted\", to predict which of the two a new applicant will be. Which task is this?",
+    "options": [
+      "Clustering",
+      "Regression",
+      "Classification",
+      "Reinforcement learning"
+    ],
+    "answer": 2,
+    "explanation": "The output is one of two fixed categories and the training records are labelled, so it is classification. Regression would predict a number, such as the loan amount.",
+    "high_yield": false,
+    "tags": [
+      "supervised",
+      "classification",
+      "examples"
+    ],
+    "source_pattern": "classification applied"
+  },
+  {
+    "id": "B-ai_ml-010",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "easy",
+    "question": "Unsupervised learning works with:",
+    "options": [
+      "Labelled data",
+      "Unlabelled data",
+      "Rewards and penalties",
+      "Data with target values"
+    ],
+    "answer": 1,
+    "explanation": "Unsupervised learning finds patterns in data that has no labels. Labelled data is for supervised learning; rewards are for reinforcement learning.",
+    "high_yield": true,
+    "tags": [
+      "unsupervised"
+    ],
+    "source_pattern": "unsupervised learning uses unlabelled data"
+  },
+  {
+    "id": "B-ai_ml-011",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "easy",
+    "question": "Which of the following is an unsupervised learning algorithm?",
+    "options": [
+      "Linear Regression",
+      "Decision Tree",
+      "K-Means Clustering",
+      "Logistic Regression"
+    ],
+    "answer": 2,
+    "explanation": "K-means groups unlabelled data into clusters, so it is unsupervised. Linear regression, decision trees and logistic regression are supervised.",
+    "high_yield": true,
+    "tags": [
+      "unsupervised",
+      "k-means"
+    ],
+    "source_pattern": "K-means is unsupervised"
+  },
+  {
+    "id": "B-ai_ml-012",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "medium",
+    "question": "Which of the following is an example of unsupervised learning?",
+    "options": [
+      "Predicting share prices from past prices",
+      "Grouping customers by their buying behaviour",
+      "Marking emails as spam or not spam",
+      "Recognising handwritten digits from labelled images"
+    ],
+    "answer": 1,
+    "explanation": "Grouping customers with no predefined categories is clustering, an unsupervised task. The other three learn from data that has known answers.",
+    "high_yield": true,
+    "tags": [
+      "unsupervised",
+      "clustering",
+      "examples"
+    ],
+    "source_pattern": "example of unsupervised learning"
+  },
+  {
+    "id": "B-ai_ml-013",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "medium",
+    "question": "In machine learning, clustering means:",
+    "options": [
+      "Predicting a continuous numeric value from the input data",
+      "Grouping similar data items together without predefined labels",
+      "Assigning each data item to one of the known categories",
+      "Learning the best action through rewards and penalties"
+    ],
+    "answer": 1,
+    "explanation": "Clustering puts similar items into groups when no labels are given. Predicting a number is regression and assigning known categories is classification.",
+    "high_yield": true,
+    "tags": [
+      "unsupervised",
+      "clustering"
+    ],
+    "source_pattern": "what clustering is"
+  },
+  {
+    "id": "B-ai_ml-014",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "medium",
+    "question": "What is the main difference between supervised and unsupervised learning?",
+    "options": [
+      "Supervised learning uses labelled data; unsupervised learning uses unlabelled data",
+      "Supervised learning uses unlabelled data; unsupervised learning uses labelled data",
+      "Supervised learning is used only for images; unsupervised learning only for text",
+      "Supervised learning needs no data at all; unsupervised learning needs big data"
+    ],
+    "answer": 0,
+    "explanation": "The difference is the presence of labels: supervised learning has the correct answers during training, unsupervised learning does not.",
+    "high_yield": true,
+    "tags": [
+      "supervised",
+      "unsupervised"
+    ],
+    "source_pattern": "supervised vs unsupervised"
+  },
+  {
+    "id": "B-ai_ml-015",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "medium",
+    "question": "K-Means is an algorithm used for:",
+    "options": [
+      "Regression",
+      "Classification",
+      "Clustering",
+      "Reinforcement learning"
+    ],
+    "answer": 2,
+    "explanation": "K-means divides unlabelled data into K groups (clusters). It is not used for regression or classification, which need labels.",
+    "high_yield": false,
+    "tags": [
+      "unsupervised",
+      "k-means"
+    ],
+    "source_pattern": "K-means is unsupervised"
+  },
+  {
+    "id": "B-ai_ml-016",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "hard",
+    "question": "A news website automatically groups thousands of articles into sets of similar stories, with no categories given in advance. Which technique is being used?",
+    "options": [
+      "Classification",
+      "Regression",
+      "Reinforcement learning",
+      "Clustering"
+    ],
+    "answer": 3,
+    "explanation": "With no predefined categories the system can only group similar items: clustering. Classification would need categories fixed in advance and labelled examples.",
+    "high_yield": false,
+    "tags": [
+      "unsupervised",
+      "clustering",
+      "examples"
+    ],
+    "source_pattern": "clustering applied"
+  },
+  {
+    "id": "B-ai_ml-017",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "easy",
+    "question": "Reinforcement learning is based on:",
+    "options": [
+      "Feedback in the form of rewards and penalties",
+      "A training dataset with labelled outputs",
+      "Grouping similar data items into clusters",
+      "Manually written rules for every situation"
+    ],
+    "answer": 0,
+    "explanation": "In reinforcement learning an agent tries actions and learns from the rewards or penalties it gets. Labelled outputs belong to supervised learning.",
+    "high_yield": true,
+    "tags": [
+      "reinforcement"
+    ],
+    "source_pattern": "reinforcement learning = rewards"
+  },
+  {
+    "id": "B-ai_ml-018",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "medium",
+    "question": "Which of the following is an example of reinforcement learning?",
+    "options": [
+      "A program learning to play a game by earning points for good moves",
+      "A program sorting customers into groups with similar shopping habits",
+      "A program predicting tomorrow's temperature from past weather data",
+      "A program marking photos as 'cat' or 'dog' from labelled examples"
+    ],
+    "answer": 0,
+    "explanation": "Learning by trial and error with points as reward is reinforcement learning. The other options are clustering, regression and classification.",
+    "high_yield": true,
+    "tags": [
+      "reinforcement",
+      "examples"
+    ],
+    "source_pattern": "example of reinforcement learning"
+  },
+  {
+    "id": "B-ai_ml-019",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "medium",
+    "question": "In which type of machine learning does an agent learn by interacting with an environment and receiving a reward signal?",
+    "options": [
+      "Supervised Learning",
+      "Reinforcement Learning",
+      "Unsupervised Learning",
+      "Deep Clustering"
+    ],
+    "answer": 1,
+    "explanation": "Agent, environment, action and reward are the terms of reinforcement learning. Supervised and unsupervised learning train on a fixed dataset.",
+    "high_yield": true,
+    "tags": [
+      "reinforcement"
+    ],
+    "source_pattern": "reinforcement learning = rewards"
+  },
+  {
+    "id": "B-ai_ml-020",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "medium",
+    "question": "In reinforcement learning, the positive feedback given to the agent for a good action is called a:",
+    "options": [
+      "Label",
+      "Cluster",
+      "Feature",
+      "Reward"
+    ],
+    "answer": 3,
+    "explanation": "A reward is the positive signal for a good action; a penalty is the negative one. A label is the known answer used in supervised learning.",
+    "high_yield": false,
+    "tags": [
+      "reinforcement"
+    ],
+    "source_pattern": "reinforcement learning terms"
+  },
+  {
+    "id": "B-ai_ml-021",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "hard",
+    "question": "Which of the following statements about reinforcement learning is correct?",
+    "options": [
+      "Every input must be labelled with its correct output",
+      "Its only purpose is to group similar data items",
+      "The agent tries to maximise the total reward it receives",
+      "It cannot be used for games or for robots"
+    ],
+    "answer": 2,
+    "explanation": "A reinforcement-learning agent learns the actions that bring the most reward over time. Labelled outputs are a feature of supervised learning, and games and robots are its typical uses.",
+    "high_yield": false,
+    "tags": [
+      "reinforcement",
+      "statement"
+    ],
+    "source_pattern": "which statement is true (reinforcement)"
+  },
+  {
+    "id": "B-ai_ml-022",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "medium",
+    "question": "Predicting a continuous numeric value, such as tomorrow's temperature, is called:",
+    "options": [
+      "Classification",
+      "Clustering",
+      "Association",
+      "Regression"
+    ],
+    "answer": 3,
+    "explanation": "Regression predicts a number. Classification predicts a category and clustering forms groups.",
+    "high_yield": true,
+    "tags": [
+      "regression"
+    ],
+    "source_pattern": "regression vs classification"
+  },
+  {
+    "id": "B-ai_ml-023",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "medium",
+    "question": "Deciding whether a tumour is \"benign\" or \"malignant\" from labelled medical records is an example of:",
+    "options": [
+      "Regression",
+      "Clustering",
+      "Classification",
+      "Reinforcement learning"
+    ],
+    "answer": 2,
+    "explanation": "The answer is one of a fixed set of categories, so the task is classification. Regression would predict a numeric value.",
+    "high_yield": true,
+    "tags": [
+      "classification"
+    ],
+    "source_pattern": "regression vs classification"
+  },
+  {
+    "id": "B-ai_ml-024",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "easy",
+    "question": "Which of the following is NOT a typical task of machine learning?",
+    "options": [
+      "Classification",
+      "Regression",
+      "Clustering",
+      "Compilation"
+    ],
+    "answer": 3,
+    "explanation": "Classification, regression and clustering are standard machine-learning tasks. Compilation is the translation of source code by a compiler.",
+    "high_yield": false,
+    "tags": [
+      "ml-tasks"
+    ],
+    "source_pattern": "which is NOT an ML task"
+  },
+  {
+    "id": "B-ai_ml-025",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "medium",
+    "question": "The part of a dataset used to check how well a trained model performs on unseen data is called:",
+    "options": [
+      "Test data",
+      "Training data",
+      "Raw data",
+      "Metadata"
+    ],
+    "answer": 0,
+    "explanation": "The model learns from the training data and is then checked on separate test data that it has not seen before.",
+    "high_yield": false,
+    "tags": [
+      "training-testing"
+    ],
+    "source_pattern": "training vs testing data"
+  },
+  {
+    "id": "B-ai_ml-026",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "easy",
+    "question": "The data from which a machine learning model learns its patterns is called:",
+    "options": [
+      "Test data",
+      "Output data",
+      "Backup data",
+      "Training data"
+    ],
+    "answer": 3,
+    "explanation": "A model is fitted on training data. Test data is kept aside and used only to evaluate the trained model.",
+    "high_yield": false,
+    "tags": [
+      "training-testing"
+    ],
+    "source_pattern": "training vs testing data"
+  },
+  {
+    "id": "B-ai_ml-028",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "easy",
+    "question": "Removing errors, duplicates and missing values from data before it is used to train a model is known as:",
+    "options": [
+      "Data mining",
+      "Data encryption",
+      "Data cleaning",
+      "Data visualisation"
+    ],
+    "answer": 2,
+    "explanation": "Data cleaning (a part of preprocessing) fixes or removes bad records before analysis. Data mining finds patterns; it does not clean the data.",
+    "high_yield": false,
+    "tags": [
+      "preprocessing"
+    ],
+    "source_pattern": "data cleaning before analysis"
+  },
+  {
+    "id": "B-ai_ml-029",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "easy",
+    "question": "Artificial neural networks are inspired by the structure of:",
+    "options": [
+      "A computer network",
+      "A relational database",
+      "The solar system",
+      "The human brain"
+    ],
+    "answer": 3,
+    "explanation": "A neural network is made of connected artificial neurons, modelled loosely on the neurons of the brain.",
+    "high_yield": true,
+    "tags": [
+      "neural-network"
+    ],
+    "source_pattern": "neural networks mimic the brain"
+  },
+  {
+    "id": "B-ai_ml-030",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "easy",
+    "question": "Which of the following is NOT a layer of a neural network?",
+    "options": [
+      "Input layer",
+      "Hidden layer",
+      "Transport layer",
+      "Output layer"
+    ],
+    "answer": 2,
+    "explanation": "A neural network has an input layer, one or more hidden layers and an output layer. The transport layer belongs to networking models.",
+    "high_yield": true,
+    "tags": [
+      "neural-network",
+      "layers"
+    ],
+    "source_pattern": "layers of a neural network"
+  },
+  {
+    "id": "B-ai_ml-031",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "medium",
+    "question": "In a neural network, the layers that lie between the input layer and the output layer are called:",
+    "options": [
+      "Middle-ware layers",
+      "Session layers",
+      "Kernel layers",
+      "Hidden layers"
+    ],
+    "answer": 3,
+    "explanation": "The layers between input and output are hidden layers; this is where most of the processing happens.",
+    "high_yield": false,
+    "tags": [
+      "neural-network",
+      "layers"
+    ],
+    "source_pattern": "layers of a neural network"
+  },
+  {
+    "id": "B-ai_ml-032",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "hard",
+    "question": "What is the role of an activation function in a neural network?",
+    "options": [
+      "It decides the output a neuron passes on to the next layer",
+      "It sets the starting values of all the weights",
+      "It stores the training data inside the network",
+      "It splits the dataset into training and test parts"
+    ],
+    "answer": 0,
+    "explanation": "The activation function turns a neuron's weighted input into the output sent to the next layer. It does not initialise weights or store data.",
+    "high_yield": false,
+    "tags": [
+      "neural-network",
+      "activation"
+    ],
+    "source_pattern": "role of the activation function"
+  },
+  {
+    "id": "B-ai_ml-033",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "medium",
+    "question": "Deep learning mainly relies on:",
+    "options": [
+      "Rules written by human experts",
+      "SQL queries on large tables",
+      "Neural networks with many layers",
+      "Clusters of low-cost hard disks"
+    ],
+    "answer": 2,
+    "explanation": "'Deep' refers to the many hidden layers of the neural network. Deep learning is a part of machine learning.",
+    "high_yield": true,
+    "tags": [
+      "deep-learning"
+    ],
+    "source_pattern": "what deep learning relies on"
+  },
+  {
+    "id": "B-ai_ml-034",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "easy",
+    "question": "Which of the following tools is used for deep learning?",
+    "options": [
+      "Apache Kafka",
+      "TensorFlow",
+      "MongoDB",
+      "Tableau"
+    ],
+    "answer": 1,
+    "explanation": "TensorFlow is a library for building neural networks. Kafka is for data streams, MongoDB is a NoSQL database and Tableau is a visualisation tool.",
+    "high_yield": false,
+    "tags": [
+      "deep-learning",
+      "tools"
+    ],
+    "source_pattern": "deep learning tool"
+  },
+  {
+    "id": "B-ai_ml-035",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "easy",
+    "question": "What is Natural Language Processing (NLP)?",
+    "options": [
+      "Enabling computers to understand and process human language",
+      "Enabling two computer networks to communicate with each other",
+      "Enabling computers to recognise objects in images and videos",
+      "Enabling programs written in any language to be compiled faster"
+    ],
+    "answer": 0,
+    "explanation": "NLP deals with human (natural) languages such as English or Hindi, in text or speech. Recognising objects in images is computer vision.",
+    "high_yield": true,
+    "tags": [
+      "nlp"
+    ],
+    "source_pattern": "what NLP is"
+  },
+  {
+    "id": "B-ai_ml-036",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "medium",
+    "question": "Which of the following is a real-life application of NLP?",
+    "options": [
+      "Detecting the objects present in a photograph",
+      "Predicting next month's sales from past figures",
+      "Controlling the speed of a robot's motor",
+      "Translating a sentence from English to Hindi"
+    ],
+    "answer": 3,
+    "explanation": "Language translation works on human language, so it is an NLP application. Detecting objects in a photo is computer vision.",
+    "high_yield": true,
+    "tags": [
+      "nlp",
+      "applications"
+    ],
+    "source_pattern": "application of NLP"
+  },
+  {
+    "id": "B-ai_ml-037",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "medium",
+    "question": "A chatbot that replies to customers' typed questions relies mainly on:",
+    "options": [
+      "Computer Vision",
+      "Genetic Algorithms",
+      "K-Means Clustering",
+      "Natural Language Processing"
+    ],
+    "answer": 3,
+    "explanation": "A chatbot must understand and produce human language, which is the job of NLP. Computer vision deals with images.",
+    "high_yield": true,
+    "tags": [
+      "nlp",
+      "chatbot"
+    ],
+    "source_pattern": "chatbots rely on NLP"
+  },
+  {
+    "id": "B-ai_ml-038",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "medium",
+    "question": "Which NLP task involves assigning predefined categories to pieces of text?",
+    "options": [
+      "Machine translation",
+      "Text classification",
+      "Text summarisation",
+      "Speech synthesis"
+    ],
+    "answer": 1,
+    "explanation": "Text classification puts each text into one of the given categories, for example sports, politics or business. Summarisation shortens a text and translation changes its language.",
+    "high_yield": false,
+    "tags": [
+      "nlp",
+      "text-classification"
+    ],
+    "source_pattern": "NLP task names"
+  },
+  {
+    "id": "B-ai_ml-039",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "medium",
+    "question": "What is the primary goal of a Question Answering (QA) system in AI?",
+    "options": [
+      "To translate a question from one human language into another",
+      "To give a direct answer to a question asked in natural language",
+      "To list every document that contains the words of the question",
+      "To shorten a long document into a brief summary of key points"
+    ],
+    "answer": 1,
+    "explanation": "A QA system returns the answer itself, not a list of documents. Listing documents by keyword is plain search (information retrieval).",
+    "high_yield": false,
+    "tags": [
+      "nlp",
+      "qa-system"
+    ],
+    "source_pattern": "goal of a QA system"
+  },
+  {
+    "id": "B-ai_ml-040",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "easy",
+    "question": "Unlocking a phone by recognising the owner's face is an application of:",
+    "options": [
+      "Natural Language Processing",
+      "Fuzzy Clustering",
+      "Computer Vision",
+      "Speech Recognition"
+    ],
+    "answer": 2,
+    "explanation": "Computer vision lets machines interpret images and video, which is what face recognition needs. NLP deals with language.",
+    "high_yield": false,
+    "tags": [
+      "computer-vision",
+      "applications"
+    ],
+    "source_pattern": "computer vision application"
+  },
+  {
+    "id": "B-ai_ml-041",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "medium",
+    "question": "Finding out whether a customer review expresses a positive or a negative opinion is called:",
+    "options": [
+      "Sentiment analysis",
+      "Machine translation",
+      "Speech synthesis",
+      "Image segmentation"
+    ],
+    "answer": 0,
+    "explanation": "Sentiment analysis is the NLP task of detecting the opinion or emotion in text. Machine translation changes the language of the text; it does not judge its tone.",
+    "high_yield": false,
+    "tags": [
+      "nlp",
+      "sentiment-analysis"
+    ],
+    "source_pattern": "what sentiment analysis is used for"
+  },
+  {
+    "id": "B-ai_ml-042",
+    "section": "B",
+    "topic": "ai_ml",
+    "difficulty": "easy",
+    "question": "Which of the following enables a system to learn from data and improve over time without being explicitly programmed?",
+    "options": [
+      "Machine Learning",
+      "Batch Processing",
+      "Cloud Storage",
+      "Data Encryption"
+    ],
+    "answer": 0,
+    "explanation": "Learning from data and improving with experience, without hand-written rules for every case, is the definition of machine learning. The other options store, process or protect data but do not learn from it.",
+    "high_yield": true,
+    "tags": [
+      "ml-definition"
+    ],
+    "source_pattern": "learning without being explicitly programmed"
+  }
+]

@@ -4,7 +4,7 @@
     "section": "A",
     "topic": "q_tsd",
     "difficulty": "easy",
-    "question": "Convert a speed of 72 km/h into metres per second.",
+    "question": "A car is moving at 72 km/hr. What is its speed in metres per second?",
     "options": [
       "15 m/s",
       "20 m/s",
@@ -13,133 +13,103 @@
     ],
     "answer": 1,
     "explanation": "Multiply by 5/18: 72 x 5/18 = 20 m/s.",
-    "high_yield": true,
+    "high_yield": false,
     "tags": [
+      "speed-distance",
       "conversion"
-    ]
-  },
-  {
-    "id": "A-q_tsd-002",
-    "section": "A",
-    "topic": "q_tsd",
-    "difficulty": "easy",
-    "question": "A car covers 150 km in 2.5 hours. What is its average speed?",
-    "options": [
-      "55 km/h",
-      "65 km/h",
-      "60 km/h",
-      "75 km/h"
     ],
-    "answer": 2,
-    "explanation": "Speed = distance/time = 150/2.5 = 60 km/h.",
-    "high_yield": false,
-    "tags": [
-      "basic"
-    ]
-  },
-  {
-    "id": "A-q_tsd-003",
-    "section": "A",
-    "topic": "q_tsd",
-    "difficulty": "easy",
-    "question": "A bus runs at 45 km/h. How far does it travel in 40 minutes?",
-    "options": [
-      "18 km",
-      "36 km",
-      "25 km",
-      "30 km"
-    ],
-    "answer": 3,
-    "explanation": "40 minutes = 2/3 h, so distance = 45 x 2/3 = 30 km. Using 40 as hours is the slip.",
-    "high_yield": false,
-    "tags": [
-      "basic"
-    ]
+    "source_pattern": "km/h to m/s conversion"
   },
   {
     "id": "A-q_tsd-004",
     "section": "A",
     "topic": "q_tsd",
     "difficulty": "medium",
-    "question": "A person walks 20 km at 5 km/h and then another 20 km at 10 km/h. What is the average speed for the whole 40 km?",
+    "question": "A man walks 20 km at 5 km/hr and the next 20 km at 10 km/hr. What is his average speed for the whole 40 km?",
     "options": [
-      "6.67 km/h",
-      "7.5 km/h",
-      "8 km/h",
-      "6 km/h"
+      "6 2/3 km/hr",
+      "7 1/2 km/hr",
+      "8 km/hr",
+      "6 km/hr"
     ],
     "answer": 0,
     "explanation": "Time = 4 + 2 = 6 h, so average = 40/6 = 6.67 km/h. The mean 7.5 is wrong because the slower leg takes longer.",
     "high_yield": true,
     "tags": [
+      "speed-distance",
       "average-speed"
-    ]
+    ],
+    "source_pattern": "average speed over two equal distances"
   },
   {
     "id": "A-q_tsd-005",
     "section": "A",
     "topic": "q_tsd",
     "difficulty": "easy",
-    "question": "A train 150 m long passes a pole in 10 seconds. What is its speed in km/h?",
+    "question": "A train 150 m long passes a telegraph pole in 10 seconds. What is its speed in km/hr?",
     "options": [
-      "15 km/h",
-      "54 km/h",
-      "45 km/h",
-      "60 km/h"
+      "15 km/hr",
+      "54 km/hr",
+      "45 km/hr",
+      "60 km/hr"
     ],
     "answer": 1,
-    "explanation": "Speed = 150/10 = 15 m/s = 15 x 18/5 = 54 km/h. The length alone is covered when passing a pole.",
+    "explanation": "Passing a pole, the train covers its own length: 150/10 = 15 m/s = 15 x 18/5 = 54 km/hr. 15 is the speed in m/s, not km/hr.",
     "high_yield": true,
     "tags": [
-      "train"
-    ]
+      "trains",
+      "pole"
+    ],
+    "source_pattern": "train crossing a pole"
   },
   {
     "id": "A-q_tsd-006",
     "section": "A",
     "topic": "q_tsd",
-    "difficulty": "hard",
-    "question": "Two trains, each 100 m long, run in the same direction at 60 km/h and 42 km/h. How many seconds does the faster train take to pass the slower one completely?",
+    "difficulty": "medium",
+    "question": "Two trains, each 100 m long, are running in the same direction on parallel tracks at 60 km/hr and 42 km/hr. In how many seconds will the faster train pass the slower one completely?",
     "options": [
-      "20 s",
-      "30 s",
-      "40 s",
-      "50 s"
+      "20 seconds",
+      "30 seconds",
+      "40 seconds",
+      "50 seconds"
     ],
     "answer": 2,
-    "explanation": "Relative speed = 18 km/h = 5 m/s. Distance = 100 + 100 = 200 m. Time = 200/5 = 40 s.",
+    "explanation": "Same direction: relative speed = 60 - 42 = 18 km/hr = 5 m/s. Distance = 100 + 100 = 200 m, so time = 200/5 = 40 seconds. Using only one train's length gives 20.",
     "high_yield": true,
     "tags": [
-      "train",
-      "relative-speed"
-    ]
+      "trains",
+      "same-direction"
+    ],
+    "source_pattern": "two trains, same direction"
   },
   {
     "id": "A-q_tsd-007",
     "section": "A",
     "topic": "q_tsd",
-    "difficulty": "hard",
-    "question": "A 180 m long train crosses a man walking at 6 km/h in the same direction in 12 seconds. What is the speed of the train?",
+    "difficulty": "medium",
+    "question": "A train 180 m long passes a man, walking at 6 km/hr in the same direction as the train, in 12 seconds. What is the speed of the train?",
     "options": [
-      "54 km/h",
-      "48 km/h",
-      "66 km/h",
-      "60 km/h"
+      "54 km/hr",
+      "48 km/hr",
+      "66 km/hr",
+      "60 km/hr"
     ],
     "answer": 3,
-    "explanation": "Relative speed = 180/12 = 15 m/s = 54 km/h. Train speed = 54 + 6 = 60 km/h. The man walks the same way so his speed is added back.",
+    "explanation": "Relative speed = 180/12 = 15 m/s = 54 km/hr. Same direction, so train speed - 6 = 54 and the train runs at 60 km/hr. 54 is only the relative speed.",
     "high_yield": true,
     "tags": [
-      "train",
-      "relative-speed"
-    ]
+      "trains",
+      "man-same-direction"
+    ],
+    "source_pattern": "train passes a man moving in the same direction"
   },
   {
     "id": "A-q_tsd-008",
     "section": "A",
     "topic": "q_tsd",
     "difficulty": "easy",
-    "question": "A boat's speed in still water is 12 km/h and the stream flows at 4 km/h. How long does it take to go 48 km downstream?",
+    "question": "A boat's speed in still water is 12 km/hr and the stream flows at 4 km/hr. How long will the boat take to go 48 km downstream?",
     "options": [
       "3 hours",
       "4 hours",
@@ -150,53 +120,59 @@
     "explanation": "Downstream speed = 12 + 4 = 16 km/h. Time = 48/16 = 3 hours.",
     "high_yield": true,
     "tags": [
-      "boat-stream"
-    ]
+      "boats",
+      "downstream"
+    ],
+    "source_pattern": "time to go downstream"
   },
   {
     "id": "A-q_tsd-009",
     "section": "A",
     "topic": "q_tsd",
     "difficulty": "easy",
-    "question": "A boat goes downstream at 20 km/h and upstream at 12 km/h. What is the speed of the stream?",
+    "question": "A man rows downstream at 20 km/hr and upstream at 12 km/hr. What is the speed of the stream?",
     "options": [
-      "8 km/h",
-      "4 km/h",
-      "16 km/h",
-      "2 km/h"
+      "8 km/hr",
+      "4 km/hr",
+      "16 km/hr",
+      "2 km/hr"
     ],
     "answer": 1,
-    "explanation": "Stream = (downstream - upstream)/2 = 8/2 = 4 km/h. Boat in still water = 16 km/h.",
+    "explanation": "Speed of stream = (downstream - upstream)/2 = (20 - 12)/2 = 4 km/hr. 16 km/hr is the man's speed in still water; 8 is the difference before halving.",
     "high_yield": true,
     "tags": [
-      "boat-stream"
-    ]
+      "boats",
+      "stream-speed"
+    ],
+    "source_pattern": "speed of stream from downstream and upstream speeds"
   },
   {
     "id": "A-q_tsd-010",
     "section": "A",
     "topic": "q_tsd",
     "difficulty": "hard",
-    "question": "A rower can row 5 km/h in still water. Going upstream takes three times as long as going downstream over the same distance. What is the speed of the stream?",
+    "question": "A man can row at 5 km/hr in still water. It takes him three times as long to row upstream as to row downstream over the same distance. What is the speed of the stream?",
     "options": [
-      "1.5 km/h",
-      "2 km/h",
-      "2.5 km/h",
-      "3 km/h"
+      "1.5 km/hr",
+      "2 km/hr",
+      "2.5 km/hr",
+      "3 km/hr"
     ],
     "answer": 2,
-    "explanation": "Equal distance, so downstream speed = 3 x upstream speed: 5 + s = 3(5 - s), 4s = 10, s = 2.5 km/h.",
-    "high_yield": true,
+    "explanation": "Same distance, so downstream speed = 3 x upstream speed: 5 + s = 3(5 - s), 4s = 10, s = 2.5 km/hr.",
+    "high_yield": false,
     "tags": [
-      "boat-stream"
-    ]
+      "boats",
+      "time-ratio"
+    ],
+    "source_pattern": "upstream takes k times as long as downstream"
   },
   {
     "id": "A-q_tsd-011",
     "section": "A",
     "topic": "q_tsd",
-    "difficulty": "medium",
-    "question": "Two towns are 330 km apart. Two cars leave them at the same time towards each other at 50 km/h and 60 km/h. After how many hours do they meet?",
+    "difficulty": "easy",
+    "question": "Two towns are 330 km apart. Two cars leave them at the same time and travel towards each other at 50 km/hr and 60 km/hr. After how many hours will they meet?",
     "options": [
       "5.5 hours",
       "6.6 hours",
@@ -207,8 +183,10 @@
     "explanation": "They close the gap at 50 + 60 = 110 km/h, so time = 330/110 = 3 hours.",
     "high_yield": false,
     "tags": [
+      "speed-distance",
       "meeting"
-    ]
+    ],
+    "source_pattern": "two bodies moving towards each other"
   },
   {
     "id": "A-q_tsd-012",
@@ -224,9 +202,516 @@
     ],
     "answer": 0,
     "explanation": "New speed = 0.8 of old, so time = 1/0.8 = 1.25 of old, a 25% increase. The percent change is not symmetric.",
+    "high_yield": false,
+    "tags": [
+      "speed-distance",
+      "speed-time-ratio"
+    ],
+    "source_pattern": "speed and time inversely proportional"
+  },
+  {
+    "id": "A-q_tsd-013",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "easy",
+    "question": "A person crosses a 750 m long street in 5 minutes. What is his speed in km per hour?",
+    "options": [
+      "2.5 km/hr",
+      "7.5 km/hr",
+      "9 km/hr",
+      "15 km/hr"
+    ],
+    "answer": 2,
+    "explanation": "Speed = 750/300 = 2.5 m/s = 2.5 x 18/5 = 9 km/hr. 2.5 is the value in m/s, the trap option.",
     "high_yield": true,
     "tags": [
-      "speed-time"
-    ]
+      "speed-distance",
+      "conversion"
+    ],
+    "source_pattern": "distance in metres, time in minutes, speed in km/hr"
+  },
+  {
+    "id": "A-q_tsd-014",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "medium",
+    "question": "A truck covers a distance of 600 metres in 1 minute, whereas a bus covers 27 km in 30 minutes. What is the ratio of their speeds?",
+    "options": [
+      "3 : 2",
+      "3 : 4",
+      "4 : 5",
+      "2 : 3"
+    ],
+    "answer": 3,
+    "explanation": "Truck: 600 m a minute = 36 km/hr. Bus: 27 km in half an hour = 54 km/hr. Ratio = 36 : 54 = 2 : 3. Put both in the same unit before comparing.",
+    "high_yield": true,
+    "tags": [
+      "speed-distance",
+      "ratio"
+    ],
+    "source_pattern": "ratio of speeds in mixed units"
+  },
+  {
+    "id": "A-q_tsd-015",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "medium",
+    "question": "Walking at 3 km/hr, a boy reaches his school 10 minutes late. Walking at 4 km/hr, he reaches 5 minutes early. How far is the school from his house?",
+    "options": [
+      "3 km",
+      "2 km",
+      "4 km",
+      "5 km"
+    ],
+    "answer": 0,
+    "explanation": "Difference in time = 10 + 5 = 15 minutes = 1/4 hour. d/3 - d/4 = 1/4, so d/12 = 1/4 and d = 3 km.",
+    "high_yield": true,
+    "tags": [
+      "speed-distance",
+      "late-early"
+    ],
+    "source_pattern": "late at one speed, early at another"
+  },
+  {
+    "id": "A-q_tsd-016",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "medium",
+    "question": "Walking at 3/4 of his usual speed, a man reaches his office 15 minutes late. What is his usual time to reach the office?",
+    "options": [
+      "40 minutes",
+      "45 minutes",
+      "60 minutes",
+      "Data inadequate"
+    ],
+    "answer": 1,
+    "explanation": "At 3/4 of the speed the time becomes 4/3 of the usual time. The extra 1/3 of the usual time is 15 minutes, so the usual time is 45 minutes. 60 minutes is the time taken on the slow day.",
+    "high_yield": false,
+    "tags": [
+      "speed-distance",
+      "speed-time-ratio"
+    ],
+    "source_pattern": "fraction of usual speed, minutes late"
+  },
+  {
+    "id": "A-q_tsd-017",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "easy",
+    "question": "While travelling from city P to city Q, a car runs at 40 km/hr, and while returning by the same road it runs at 60 km/hr. What is the average speed of the car for the whole journey?",
+    "options": [
+      "45 km/hr",
+      "50 km/hr",
+      "48 km/hr",
+      "52 km/hr"
+    ],
+    "answer": 2,
+    "explanation": "Equal distances: average speed = 2ab/(a + b) = 2 x 40 x 60/100 = 48 km/hr. 50 is the plain average of the two speeds, which is wrong because more time is spent at the slower speed.",
+    "high_yield": true,
+    "tags": [
+      "speed-distance",
+      "average-speed"
+    ],
+    "source_pattern": "average speed for a round trip"
+  },
+  {
+    "id": "A-q_tsd-018",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "hard",
+    "question": "A farmer travelled a distance of 47 km in 8 hours. He travelled partly on foot at 4 km/hr and partly on bicycle at 9 km/hr. What distance did he travel on foot?",
+    "options": [
+      "16 km",
+      "18 km",
+      "27 km",
+      "20 km"
+    ],
+    "answer": 3,
+    "explanation": "Let him walk for t hours: 4t + 9(8 - t) = 47, so 72 - 5t = 47 and t = 5 hours. Distance on foot = 4 x 5 = 20 km. 27 km is the distance on bicycle.",
+    "high_yield": false,
+    "tags": [
+      "speed-distance",
+      "two-modes"
+    ],
+    "source_pattern": "partly on foot, partly on bicycle"
+  },
+  {
+    "id": "A-q_tsd-019",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "medium",
+    "question": "If a person walks at 12 km/hr instead of 9 km/hr, he would have walked 15 km more in the same time. What is the actual distance travelled by him?",
+    "options": [
+      "36 km",
+      "54 km",
+      "60 km",
+      "None of these"
+    ],
+    "answer": 3,
+    "explanation": "Same time t: 12t - 9t = 15, so t = 5 hours. Actual distance = 9 x 5 = 45 km, which is not listed, so 'None of these'. 60 km is what he would have covered at the higher speed.",
+    "high_yield": false,
+    "tags": [
+      "speed-distance",
+      "same-time"
+    ],
+    "source_pattern": "faster speed covers d km more in the same time"
+  },
+  {
+    "id": "A-q_tsd-020",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "hard",
+    "question": "Two trains leave station A for station B at 7:00 a.m. and 7:40 a.m. and travel at 60 km/hr and 80 km/hr respectively. How many kilometres from A will the two trains be together?",
+    "options": [
+      "160 km",
+      "120 km",
+      "140 km",
+      "240 km"
+    ],
+    "answer": 0,
+    "explanation": "In 40 minutes the first train is 40 km ahead. The second gains 20 km every hour, so it catches up in 2 hours, having run 80 x 2 = 160 km. 120 km is how far the first train runs in those 2 hours only.",
+    "high_yield": true,
+    "tags": [
+      "trains",
+      "overtaking"
+    ],
+    "source_pattern": "two trains leaving at different times, meeting distance"
+  },
+  {
+    "id": "A-q_tsd-021",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "medium",
+    "question": "A goods train leaves a station at 8 a.m. An express train leaves the same station at 11 a.m., runs at 80 km/hr on the same track and catches up with the goods train in 5 hours. What is the speed of the goods train?",
+    "options": [
+      "40 km/hr",
+      "50 km/hr",
+      "48 km/hr",
+      "64 km/hr"
+    ],
+    "answer": 1,
+    "explanation": "The express covers 80 x 5 = 400 km. The goods train covers the same 400 km in 3 + 5 = 8 hours, so its speed is 50 km/hr.",
+    "high_yield": false,
+    "tags": [
+      "trains",
+      "overtaking"
+    ],
+    "source_pattern": "express catches a goods train"
+  },
+  {
+    "id": "A-q_tsd-022",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "easy",
+    "question": "A train running at 72 km/hr passes a man standing on a platform in 9 seconds. What is the length of the train?",
+    "options": [
+      "160 m",
+      "200 m",
+      "180 m",
+      "648 m"
+    ],
+    "answer": 2,
+    "explanation": "72 km/hr = 20 m/s. Passing a standing man the train covers its own length: 20 x 9 = 180 m. 648 comes from multiplying without converting to m/s.",
+    "high_yield": true,
+    "tags": [
+      "trains",
+      "pole"
+    ],
+    "source_pattern": "length of train from speed and time to pass a man"
+  },
+  {
+    "id": "A-q_tsd-023",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "medium",
+    "question": "A train 150 m long is running at 54 km/hr. It crosses a platform completely in 30 seconds. What is the length of the platform?",
+    "options": [
+      "300 m",
+      "250 m",
+      "450 m",
+      "600 m"
+    ],
+    "answer": 0,
+    "explanation": "54 km/hr = 15 m/s, so in 30 s the train covers 450 m = train + platform. Platform = 450 - 150 = 300 m. 450 m forgets to take off the train's own length.",
+    "high_yield": true,
+    "tags": [
+      "trains",
+      "platform"
+    ],
+    "source_pattern": "length of platform"
+  },
+  {
+    "id": "A-q_tsd-024",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "easy",
+    "question": "A train 160 m long is running at 72 km/hr. In how many seconds will it cross a bridge 240 m long?",
+    "options": [
+      "8 seconds",
+      "20 seconds",
+      "12 seconds",
+      "24 seconds"
+    ],
+    "answer": 1,
+    "explanation": "Distance = 160 + 240 = 400 m and speed = 20 m/s, so time = 20 seconds. 12 seconds uses the bridge alone and 8 seconds the train alone.",
+    "high_yield": true,
+    "tags": [
+      "trains",
+      "bridge"
+    ],
+    "source_pattern": "time to cross a bridge"
+  },
+  {
+    "id": "A-q_tsd-025",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "medium",
+    "question": "Two trains 140 m and 160 m long run at 60 km/hr and 48 km/hr respectively in opposite directions on parallel tracks. How long do they take to cross each other?",
+    "options": [
+      "9 seconds",
+      "12 seconds",
+      "10 seconds",
+      "90 seconds"
+    ],
+    "answer": 2,
+    "explanation": "Opposite directions: relative speed = 60 + 48 = 108 km/hr = 30 m/s. Distance = 140 + 160 = 300 m, so time = 10 seconds. Subtracting the speeds (12 km/hr) gives 90 seconds, the same-direction answer.",
+    "high_yield": true,
+    "tags": [
+      "trains",
+      "opposite-direction"
+    ],
+    "source_pattern": "two trains, opposite directions"
+  },
+  {
+    "id": "A-q_tsd-026",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "medium",
+    "question": "A train 220 m long is running at 59 km/hr. In what time will it pass a man who is running at 7 km/hr in the direction opposite to that of the train?",
+    "options": [
+      "12 seconds",
+      "10 seconds",
+      "15 seconds",
+      "None of these"
+    ],
+    "answer": 0,
+    "explanation": "Opposite directions: relative speed = 59 + 7 = 66 km/hr = 55/3 m/s. Time = 220 x 3/55 = 12 seconds.",
+    "high_yield": false,
+    "tags": [
+      "trains",
+      "man-opposite-direction"
+    ],
+    "source_pattern": "train passes a man running the opposite way"
+  },
+  {
+    "id": "A-q_tsd-027",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "hard",
+    "question": "Two trains, each 120 m long, moving in opposite directions, cross each other in 6 seconds. If one is moving twice as fast as the other, what is the speed of the faster train?",
+    "options": [
+      "48 km/hr",
+      "72 km/hr",
+      "144 km/hr",
+      "96 km/hr"
+    ],
+    "answer": 3,
+    "explanation": "Relative speed = (120 + 120)/6 = 40 m/s = sum of the speeds = 3 x slower speed. Slower = 40/3 m/s, faster = 80/3 m/s = 80/3 x 18/5 = 96 km/hr. 48 is the slower train and 144 is the relative speed.",
+    "high_yield": true,
+    "tags": [
+      "trains",
+      "opposite-direction"
+    ],
+    "source_pattern": "equal trains, one twice as fast"
+  },
+  {
+    "id": "A-q_tsd-028",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "medium",
+    "question": "A train passes a telegraph pole in 10 seconds and a platform 90 m long in 16 seconds. What is the length of the train?",
+    "options": [
+      "100 m",
+      "150 m",
+      "160 m",
+      "240 m"
+    ],
+    "answer": 1,
+    "explanation": "The extra 6 seconds are spent covering the 90 m platform, so speed = 90/6 = 15 m/s. Length of train = 15 x 10 = 150 m. 240 m is train plus platform.",
+    "high_yield": false,
+    "tags": [
+      "trains",
+      "pole",
+      "platform"
+    ],
+    "source_pattern": "pole time and platform time"
+  },
+  {
+    "id": "A-q_tsd-029",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "hard",
+    "question": "A train running at 90 km/hr passes a station platform in 28 seconds and a man standing on the platform in 16 seconds. What is the length of the platform?",
+    "options": [
+      "400 m",
+      "700 m",
+      "300 m",
+      "Cannot be determined"
+    ],
+    "answer": 2,
+    "explanation": "90 km/hr = 25 m/s. Train length = 25 x 16 = 400 m; train + platform = 25 x 28 = 700 m. Platform = 700 - 400 = 300 m (or directly 25 x 12).",
+    "high_yield": false,
+    "tags": [
+      "trains",
+      "platform"
+    ],
+    "source_pattern": "platform time and standing-man time"
+  },
+  {
+    "id": "A-q_tsd-030",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "easy",
+    "question": "The speed of a boat in still water is 13 km/hr and the rate of the current is 5 km/hr. What distance does the boat travel downstream in 20 minutes?",
+    "options": [
+      "4.5 km",
+      "5.4 km",
+      "8 km",
+      "6 km"
+    ],
+    "answer": 3,
+    "explanation": "Downstream speed = 13 + 5 = 18 km/hr. In 20 minutes (1/3 hour) it covers 18/3 = 6 km.",
+    "high_yield": true,
+    "tags": [
+      "boats",
+      "downstream"
+    ],
+    "source_pattern": "distance downstream in given minutes"
+  },
+  {
+    "id": "A-q_tsd-031",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "easy",
+    "question": "A boat running downstream covers 24 km in 2 hours, while it takes 4 hours to cover the same distance upstream. What is the speed of the boat in still water?",
+    "options": [
+      "9 km/hr",
+      "3 km/hr",
+      "6 km/hr",
+      "Data inadequate"
+    ],
+    "answer": 0,
+    "explanation": "Downstream speed = 12 km/hr, upstream speed = 6 km/hr. Speed in still water = (12 + 6)/2 = 9 km/hr. 3 km/hr is the speed of the stream.",
+    "high_yield": true,
+    "tags": [
+      "boats",
+      "still-water-speed"
+    ],
+    "source_pattern": "still-water speed from downstream and upstream trips"
+  },
+  {
+    "id": "A-q_tsd-032",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "medium",
+    "question": "A boat whose speed in still water is 10 km/hr goes 48 km downstream and comes back to the starting point. If the stream flows at 2 km/hr, what is the total time taken?",
+    "options": [
+      "8 hours",
+      "10 hours",
+      "9 hours 36 minutes",
+      "12 hours"
+    ],
+    "answer": 1,
+    "explanation": "Downstream at 12 km/hr takes 4 hours; upstream at 8 km/hr takes 6 hours; total 10 hours. 9 hours 36 minutes comes from using 10 km/hr both ways.",
+    "high_yield": true,
+    "tags": [
+      "boats",
+      "round-trip"
+    ],
+    "source_pattern": "round-trip time"
+  },
+  {
+    "id": "A-q_tsd-033",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "hard",
+    "question": "A motorboat whose speed in still water is 12 km/hr goes 35 km downstream and comes back in a total of 6 hours. What is the speed of the stream?",
+    "options": [
+      "1.5 km/hr",
+      "3 km/hr",
+      "2 km/hr",
+      "4 km/hr"
+    ],
+    "answer": 2,
+    "explanation": "35/(12 + s) + 35/(12 - s) = 6 gives 35 x 24 = 6(144 - s x s), so 144 - s x s = 140 and s = 2 km/hr. Check: 35/14 + 35/10 = 2.5 + 3.5 = 6 hours.",
+    "high_yield": true,
+    "tags": [
+      "boats",
+      "round-trip"
+    ],
+    "source_pattern": "stream speed from total round-trip time"
+  },
+  {
+    "id": "A-q_tsd-034",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "easy",
+    "question": "A man can row at 9 km/hr in still water. If the river is flowing at 3 km/hr, how long will he take to row 30 km upstream?",
+    "options": [
+      "2 hours 30 minutes",
+      "3 hours 20 minutes",
+      "10 hours",
+      "5 hours"
+    ],
+    "answer": 3,
+    "explanation": "Upstream speed = 9 - 3 = 6 km/hr, so time = 30/6 = 5 hours. Adding the stream (12 km/hr) gives 2 hours 30 minutes, which is the downstream time.",
+    "high_yield": false,
+    "tags": [
+      "boats",
+      "upstream"
+    ],
+    "source_pattern": "time to go upstream"
+  },
+  {
+    "id": "A-q_tsd-035",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "medium",
+    "question": "A man can row at 6 km/hr in still water. When the river is running at 2 km/hr, it takes him 3 hours to row to a place and come back. How far is the place?",
+    "options": [
+      "8 km",
+      "6 km",
+      "9 km",
+      "12 km"
+    ],
+    "answer": 0,
+    "explanation": "Downstream 8 km/hr, upstream 4 km/hr: d/8 + d/4 = 3, so 3d/8 = 3 and d = 8 km. 9 km comes from using 6 km/hr both ways.",
+    "high_yield": false,
+    "tags": [
+      "boats",
+      "round-trip"
+    ],
+    "source_pattern": "distance of a place from round-trip time"
+  },
+  {
+    "id": "A-q_tsd-036",
+    "section": "A",
+    "topic": "q_tsd",
+    "difficulty": "medium",
+    "question": "A man rows 16 km upstream in 4 hours and 28 km downstream in 4 hours. What is the speed of the current?",
+    "options": [
+      "3 km/hr",
+      "1.5 km/hr",
+      "5.5 km/hr",
+      "None of these"
+    ],
+    "answer": 1,
+    "explanation": "Upstream speed = 4 km/hr, downstream speed = 7 km/hr. Speed of current = (7 - 4)/2 = 1.5 km/hr. 5.5 km/hr is his speed in still water; 3 is the difference before halving.",
+    "high_yield": false,
+    "tags": [
+      "boats",
+      "stream-speed"
+    ],
+    "source_pattern": "current from upstream and downstream trips"
   }
 ]

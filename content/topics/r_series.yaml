@@ -1,178 +1,91 @@
 id: r_series
-title: "Series: Letter, Number & Alphanumeric"
+title: 'Series: Number & Letter'
 section: A
 group: Reasoning
-summary: "A series question is a small detective story: one hidden rule generates every term, and your job is to find it quickly and extend it. This chapter builds a fixed hunting order (positions, differences, second differences, products, squares, interleaving) so that you stop guessing and start testing."
-est_minutes: 45
+summary: Find the next or missing term of a number series or a letter series. One or two easy questions per paper;
+  the rules come from a short list that can be tested in a fixed order.
+est_minutes: 36
 concepts:
-  - heading: Why series matter and how C-CAT tests them
-    body_md: |
-      In the reasoning part of Section A you will usually meet a handful of series questions, and they are among the most mechanical items in the paper. Nothing about the content needs to be learned from a textbook; what is tested is whether you can take a short run of letters, numbers or letter-number pairs, discover the single rule that produced it, and apply that rule one more time. Because the rule is always simple once you see it, the real contest is against the clock: a candidate who has a fixed order of checks finishes such a question in about twenty seconds, while a candidate who stares and guesses can burn two minutes and still be wrong.
+- heading: What the paper asks
+  body_md: |
+    Reported patterns: a letter-group series with one blank such as "QAB, RCD, SEF, ____, UIJ" (answer TGH), a dividing series that runs on into a fraction such as "64, 16, 4, 1, ____" (answer 1/4), a decimal-ratio series such as "4, 6, 9, 13.5, ?" (x 1.5, answer 20.25), and multiply-and-add series such as "2, 5, 16, 65, ?" (answer 326). The stem is "fill in the blank to complete the series" or "find the next / missing term". Figure series are never asked.
+- heading: 'Number series: test the rules in this order'
+  body_md: |
+    1. **Differences.** Write the gaps between neighbours.
+       - constant gap: arithmetic series (7, 12, 17, 22)
+       - gaps rising by a fixed amount (3, 5, 7, 9 or 4, 6, 8, 10): terms are n^2 + c or n(n + 1), e.g. 3, 6, 11, 18, 27 and 2, 6, 12, 20, 30
+       - gaps doubling (3, 6, 12, 24): e.g. 5, 8, 14, 26, 50
+    2. **Ratios.** Divide each term by the one before.
+       - constant ratio: geometric series; it may be a fraction or a decimal (64, 16, 4, 1 is x 1/4; 4, 6, 9, 13.5 is x 1.5)
+    3. **Multiply and add.** x2 + 1 (3, 7, 15, 31, 63); multiplier growing by one each step: x2+1, x3+1, x4+1 (2, 5, 16, 65) or x2+1, x3+2, x4+3 (2, 5, 17, 71).
+    4. **Known families.** Squares 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144; cubes 1, 8, 27, 64, 125, 216, 343, 512; primes 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37; Fibonacci 1, 1, 2, 3, 5, 8, 13, 21.
+    5. **Two series mixed.** If the terms go up and down (8, 12, 9, 13, 10, 14), read alternate terms separately.
 
-      The question usually appears in one of three costumes. The first is "find the next term" for a run such as B, E, H, K. The second is "find the missing term", where a blank sits inside the run, for example B, D, G, __, P. The third is a group series, where each term is a cluster such as ACE or AZ and you must produce the next cluster. A fourth, less common costume is the counting question about a long string, such as "how many K's are immediately followed by a vowel". All four are solved by the same habit: convert letters to numbers, look at the gaps, and test the next rule on your list.
+    For a **wrong term** question, find the rule from the terms that agree and look for the one term that breaks it. For a **missing middle term**, the rule must hold on both sides of the blank.
+- heading: Letter series
+  body_md: |
+    Write positions: A1 B2 C3 D4 E5 F6 G7 H8 I9 J10 K11 L12 M13 N14 O15 P16 Q17 R18 S19 T20 U21 V22 W23 X24 Y25 Z26. Memory aid **EJOTY** = 5, 10, 15, 20, 25.
 
-      After reading this chapter you should be able to write the alphabet positions from memory in a few seconds, recognise the dozen or so rules that account for nearly every exam series, deal with wrap-around past Z, split a stubborn series into two interleaved ones, and finish a standard question within about 30 seconds. The marking scheme (+3 for a correct answer, -1 for a wrong one) makes this worthwhile: these are questions where careful method gives you near-certain marks.
-  - heading: Positions are the common language
-    body_md: |
-      A letter series is really a number series wearing a disguise. The moment you write A = 1, B = 2 and so on up to Z = 26, every "+3 letters" or "skip one letter" statement becomes plain arithmetic, and the whole toolkit for number series becomes available. This is why the first move on any letter series is to write the position of each letter just above it in your rough work.
-
-      ```
-      A  B  C  D  E  F  G  H  I  J  K  L  M
-      1  2  3  4  5  6  7  8  9  10 11 12 13
-      N  O  P  Q  R  S  T  U  V  W  X  Y  Z
-      14 15 16 17 18 19 20 21 22 23 24 25 26
-      ```
-
-      You do not need to recite the whole table; you need a few anchors that let you reach any letter in at most two steps. The word **EJOTY** gives five anchors: E = 5, J = 10, O = 15, T = 20, Y = 25. The letter L, for instance, is two after J, so it is 12; the letter R is two before T, so it is 18. With a little practice you will also remember that M = 13 is the exact middle of the first half and N = 14 starts the second half, which is what makes the mirror trick of a later section work.
-
-      A second skill is going the other way: turning a number back into a letter. If the answer to your arithmetic is 17, you count from the nearest anchor, which is T at 20 less three, giving Q. If you ever get a number above 26, you wrap around by subtracting 26, because after Z the alphabet starts again at A. Position 28 is therefore B and position 31 is E. Many candidates lose marks only because they ran off the end of the alphabet without noticing.
-  - heading: The hunting order for a number rule
-    body_md: |
-      Once you have numbers, resist the urge to guess and instead run a fixed order of tests. The first test is the **first differences**: subtract each term from the next and read the results. If the differences are all equal, you have a constant-step (arithmetic) series and you are done. In B, E, H, K the positions are 2, 5, 8, 11 and every difference is 3, so the next term is 14, which is N.
-
-      If the differences themselves are not constant, take the **second differences**, that is, the differences of the differences. Consider 8, 11, 15, 20, 26. The first differences are 3, 4, 5, 6, which rise steadily by one, so the next difference is 7 and the next term is 26 + 7 = 33. A letter version of the same idea is A, C, F, J, O: the gaps are 2, 3, 4, 5, so the next gap is 6 and the next letter is position 15 + 6 = 21, which is U. Notice that those positions 1, 3, 6, 10, 15, 21 are the triangular numbers, a family worth recognising on sight.
-
-      If differences do not reveal a pattern, test **ratios**: dividing each term by the previous one. In 5, 15, 45, 135 every ratio is 3, so the next term is 405. If the ratios are not constant but the series grows fast, test **squares and cubes** (1, 4, 9, 16 or 1, 8, 27, 64) and their neighbours, n squared minus 1 or plus 1. And if all of this fails, suspect that the series is really **two series interleaved**, a case treated in its own section below. Following this order costs a few seconds and prevents the common mistake of seeing a pattern in the first two terms and forcing it onto the rest.
-  - heading: The standard letter rules
-    body_md: |
-      Almost every letter series in an exam belongs to a short list of types, and recognising the type is half the work. The simplest is the **constant step**: B, E, H, K has +3 each time. Closely related is the **step with wrap-around**: starting at S and adding 3 each time gives S, V, Y, B, E, because Y is 25 and the next position 28 wraps to 2.
-
-      The **growing gap** series has gaps that increase by one each time (or by some other fixed amount). A, C, F, J, O, U is the classic case with gaps 2, 3, 4, 5, 6, and J, K, M, P, T, Y has gaps 1, 2, 3, 4, 5. When you see letters that seem to creep further apart, write the gaps and check whether they climb.
-
-      The **shrinking gap** series is the same idea in reverse. Z, X, U, Q has positions 26, 24, 21, 17 with gaps of minus 2, minus 3, minus 4, so the next gap is minus 5 and the term is 12, which is L. The direction of travel is easy to miss: if the letters get earlier in the alphabet, your gaps are negative.
-
-      The **forward-backward pair** series combines two moves in one term. AZ, BY, CX, DW has its first letter moving up by one while its second letter moves down by one, so the next term is EV. Notice that in each pair the two positions add to 27 (1 + 26, 2 + 25, 3 + 24), which is the mirror property: the opposite of a letter at position p is the letter at position 27 minus p.
-
-      Finally there are series where the **positions are special numbers**. A, D, I, P has positions 1, 4, 9, 16, the squares, so the next is 5 squared, 25, which is Y. A series with positions 2, 3, 5, 7, 11 is the primes, and the next letter would be position 13, which is M. If the plain differences look irregular, ask whether the positions are squares, triangular numbers or primes.
-  - heading: Number series, from simple to tricky
-    body_md: |
-      Pure number series follow the same hunting order but with a richer set of rules, and it helps to know the usual suspects by sight. The **arithmetic** type adds a constant. The **geometric** type multiplies by a constant. The **polynomial** type has differences that follow their own pattern, as in 2, 6, 12, 20, 30, whose differences 4, 6, 8, 10 rise by 2, so the next difference is 12 and the next term is 42. You can also see that the terms are n times (n + 1) for n = 1, 2, 3, ..., that is, 1x2, 2x3, 3x4, 4x5, 5x6, so the next is 6x7 = 42. Having two views of the same series is a good cross-check.
-
-      A frequent exam construction is the **mixed operation** series, where the rule alternates between two operations. Take 2, 6, 8, 24, 26: from 2 to 6 the term is multiplied by 3, from 6 to 8 two is added, from 8 to 24 it is multiplied by 3 again, and from 24 to 26 two is added. The pattern is therefore times 3, plus 2, times 3, plus 2, so the next step is times 3 and the answer is 26 x 3 = 78. The tell-tale sign of a mixed operation is that the differences do not settle down but the series zigzags between small and large jumps.
-
-      Another construction is the **difference of differences that is itself a rule**. In 4, 8, 15, 25, 38 the gaps are 4, 7, 10, 13, which go up by 3 each time, so the next gap is 16 and the next term is 38 + 16 = 54. In 2, 3, 6, 11, 18 the gaps are 1, 3, 5, 7, the odd numbers, so the next gap is 9 and the term is 27. Both are really "add an arithmetic series of gaps", and they are solved by second differences.
-
-      Lastly, watch for **square-based** series such as 3, 8, 15, 24, 35, which is n squared minus 1 starting from n = 2 (4 - 1, 9 - 1, 16 - 1, 25 - 1, 36 - 1); the next is 48. If a series grows slowly and the differences are 5, 7, 9, 11, the odd numbers are your clue that squares are hiding inside.
-  - heading: Interleaved and group series
-    body_md: |
-      Sometimes a series refuses every rule until you realise that it is two series woven together: the terms in the odd places follow one rule and the terms in the even places follow another. To test this, rewrite the series as two rows by picking the first, third, fifth terms for one row and the second, fourth, sixth for the other, and look at each row separately. For example, in the series 3, 10, 6, 20, 9, 30 the odd places give 3, 6, 9 (add 3) and the even places give 10, 20, 30 (add 10), so the next term, in an odd place, is 12. You should suspect interleaving when the terms seem to jump up and down in an irregular way, or when the question asks about a position far from the start.
-
-      Group series work the same way at a larger scale. In ACE, FHJ, KMO the rule has two layers: inside each group every second letter is taken (A, C, E), and between groups the next group starts at the letter right after the previous group ended (E then F, J then K, O then P). Applying both layers gives the next group as P, R, T. Always determine the inside rule and the between rule separately. A similar pair is CE, FH, IK, LN, where the letters inside a pair are two apart, and each pair starts three after the previous pair started, giving OQ.
-
-      A related type uses **pairs of consecutive letters**, such as EF, HI, KL, NO. Each pair is a block of two adjacent letters, and the blocks start three apart. The next block starts at position 14 + 3 = 17, which is Q, so the pair is QR. In all group problems, reduce each group to its starting position and its internal gap, then continue both.
-  - heading: Alphanumeric series
-    body_md: |
-      An alphanumeric series pairs a number with a letter in each term, for instance 1A, 3C, 5E, 7G. The method is to split every term into its number part and its letter part and treat them as two independent series, then glue the results back together. Here the numbers go 1, 3, 5, 7, so the next is 9; the letters are positions 1, 3, 5, 7, so the next letter is position 9, which is I. The answer is 9I.
-
-      A common twist is that the two parts follow different kinds of rule. In 2E, 4H, 6K, 8N the numbers rise by 2 (next 10) while the letters are positions 5, 8, 11, 14, rising by 3, so the next position is 17, which is Q; the answer is 10Q. In 4G, 6J, 8M, 10P the numbers rise by 2 and the letters by 3, so the next term is 12S. Occasionally the letter part runs in reverse or the number part is a square or a product. Do not assume that a similar-looking pair has similar rules; test each part on its own.
-
-      Check the answer by plugging both parts into the options. In many alphanumeric questions the wrong options are built by getting only one half right, so an option that matches your number but not your letter is a deliberate distractor.
-  - heading: Counting-type letter questions
-    body_md: |
-      A small family of questions gives a long jumble of letters and asks you to count something that satisfies a condition: how many letters are followed by a vowel, how many pairs have a given gap, how many times a letter appears between two others. Take the sequence K E T K O L K A P K R K U and ask how many K's are immediately followed by a vowel. The sensible method is to mark each K, look at the letter that follows it, and tick if it is a vowel. The K at the start is followed by E (vowel), the next K by O (vowel), the next by A (vowel), the next by R (consonant), and the last by U (vowel), so the count is 4.
-
-      The commonly made mistakes here are about reading the condition. "Followed by" means the very next letter, not somewhere later; "preceded by" means the letter just before; "immediately" makes it strict. Also be careful to treat the same letter appearing twice as two separate candidates, and to remember that the vowels are exactly A, E, I, O and U. Underline the key letters on your rough sheet instead of counting in your head; a long string punishes memory and rewards ticks.
-
-      A related question type asks for the n-th letter to the left or right of a given letter in the alphabet, or for the number of letters between two letters. Here the positions and the mirror idea help: the n-th letter from the right end of the alphabet is at position 27 minus n, and the number of letters strictly between positions a and b is b minus a minus 1.
-  - heading: How to attack a series in under a minute
-    body_md: |
-      Think of your approach as a routine you can run without thinking. First, if the terms are letters, write their positions underneath; if they are groups, write the positions for each letter in the group. Second, write the differences between neighbouring terms. If these are constant, you have the answer. If they climb or fall by a constant, you have a growing-gap series; take the next gap and continue. If they zigzag, split the series into odd and even places or test the mixed-operation idea.
-
-      Third, if differences show nothing, test ratios and then squares, cubes and primes. Fourth, once you have a candidate rule, **verify it on at least one extra term**, and in a missing-term question check it on both sides of the blank. A rule that explains the first three terms but fails on the fourth is a false friend, and the exam setters love to build such series. Fifth, convert the number back into a letter, and remember to wrap above 26 by subtracting 26.
-
-      When time is short, elimination helps. Wrong options are often built by applying the right rule with a small slip: one step too few, forgetting the growing gap, or a wrong-direction move. If your rule gives a number, compute it first and then match it to the options rather than looking at the options first and being influenced by them. A final defensive trick for letter series: if the options contain letters that are impossible under any simple rule, for example a letter earlier in the alphabet in a series that is clearly rising, you can discard them immediately.
-  - heading: If you remember only five things
-    body_md: |
-      First, write alphabet positions under every letter and treat the question as a number series; remember EJOTY (5, 10, 15, 20, 25) as anchors and wrap past 26 by subtracting 26. Second, hunt in a fixed order: first differences, second differences, ratios, squares and cubes, then the idea of two interleaved series. Third, know the standard families by sight: constant step, growing gap such as A, C, F, J, O, forward-backward pairs such as AZ, BY, CX with the sum 27, squares such as A, D, I, P and mixed operations such as times 3 then plus 2.
-
-      Fourth, for group and alphanumeric series, break each term into parts, find the inside rule and the between rule separately, and solve each part as its own small series. Fifth, always verify your rule on an extra term before answering, and in a counting question tick the letters on paper instead of counting in your head. A candidate who follows these five habits will rarely be fooled by an exam series, and will have saved the time to spend on the harder reasoning topics.
+    - Single letters: constant skip (B, E, H, K is +3) or growing gaps (J, K, M, P, T is +1, +2, +3, +4).
+    - Letter groups: treat each position as its own series. In QAB, RCD, SEF the first letters run Q, R, S, T and the last two run AB, CD, EF, GH. In AZ, BY, CX the first letter goes forward and the second goes backward.
+    - Letter with number (A2, D5, G8): two independent series.
 formulas:
-  - name: Mirror (opposite) letter
-    formula: "position of opposite = 27 - position"
-    note: "A<->Z, B<->Y, M<->N. The two letters of an opposite pair always add to 27. Used in forward-backward pairs such as AZ, BY, CX."
-  - name: Wrap-around
-    formula: "position after 26 returns to 1 (Z + 1 = A)"
-    note: "Subtract 26 whenever a position goes past 26. Example: 28 -> 2 = B."
-  - name: Letters strictly between two letters
-    formula: "n = b - a - 1  (b > a)"
-    note: "a and b are alphabet positions. Letters from the right end: position = 27 - n."
-  - name: Triangular numbers
-    formula: "T(n) = n(n + 1) / 2 -> 1, 3, 6, 10, 15, 21, 28"
-    note: "A letter series with gaps 2, 3, 4, 5 has triangular-number positions (A, C, F, J, O, U)."
-  - name: Pronic (n times n+1) numbers
-    formula: "n(n + 1) -> 2, 6, 12, 20, 30, 42, 56"
-    note: "A series whose differences rise by 2 (4, 6, 8, 10) is n(n + 1); the next term is 42."
-  - name: Squares minus one
-    formula: "n^2 - 1 -> 3, 8, 15, 24, 35, 48"
-    note: "Differences are the odd numbers 5, 7, 9, 11."
+- name: Arithmetic series
+  formula: next = last + d
+  note: d is the constant difference.
+- name: Geometric series
+  formula: next = last x r
+  note: 'r may be a fraction: 64, 16, 4, 1, 1/4.'
+- name: Square and product families
+  formula: n^2 + c has gaps 3, 5, 7, ...;  n(n + 1) has gaps 4, 6, 8, ...
+  note: Gaps rising by 2 are the sign.
+- name: Multiply and add
+  formula: next = last x k + c  (k fixed, or k = 2, 3, 4, ...)
+  note: Check the rule on every step, not only the first.
+- name: Letter position
+  formula: opposite letter = 27 - position;  EJOTY = 5, 10, 15, 20, 25
+  note: Used for backward-moving letters such as Z, Y, X.
 shortcuts:
-  - "Write positions under the letters before looking for a rule; keep EJOTY (5, 10, 15, 20, 25) as anchors."
-  - "Check first differences, then second differences, then ratios, then squares and cubes, in that order."
-  - "If a plain rule fails or the terms zigzag, split the series into odd places and even places."
-  - "In a missing-term question, test your rule on the terms on both sides of the gap before answering."
-  - "For group series, find the rule inside a group and the rule between groups separately."
-  - "In alphanumeric series, solve the number part and the letter part as two separate series."
-  - "In counting questions, tick or underline on paper; never count a long string in your head."
+- Differences first, ratios second, multiply-and-add third.
+- If the last term is more than double the one before, think multiplication, not addition.
+- In letter groups, solve one position at a time and eliminate options after each position.
+- A series that has reached 1 by division goes on to a fraction; it does not stop or become 0.
 worked_examples:
-  - problem: "Find the next term: Z, X, U, Q, ?"
-    solution_md: |
-      Convert to positions: Z = 26, X = 24, U = 21, Q = 17.
-
-      First differences: 24 - 26 = -2, 21 - 24 = -3, 17 - 21 = -4. The gaps are growing in size by one each time while moving backward, so the next gap is -5.
-
-      Next position: 17 - 5 = 12, and position 12 is **L**.
-
-      Check: the gap pattern -2, -3, -4, -5 explains all four known terms and gives one natural next step, so the rule is secure.
-  - problem: "Find the next group: ACE, FHJ, KMO, ?"
-    solution_md: |
-      Inside the first group the letters are positions 1, 3, 5: every second letter, a gap of 2. The same is true of FHJ (6, 8, 10) and KMO (11, 13, 15).
-
-      Between groups, the first letters are positions 1, 6, 11, which rise by 5. Equivalently, each group starts at the letter right after the last letter of the previous group (E = 5 then F = 6, J = 10 then K = 11, O = 15 then P = 16).
-
-      The next group starts at 16 (P), and with gap 2 inside, the group is P, R, T (16, 18, 20). Answer: **PRT**.
-  - problem: "Find the next term: 4, 8, 15, 25, 38, ?"
-    solution_md: |
-      First differences: 8 - 4 = 4, 15 - 8 = 7, 25 - 15 = 10, 38 - 25 = 13. These are not constant, so take the second differences: 7 - 4 = 3, 10 - 7 = 3, 13 - 10 = 3. The second difference is a constant 3, so the first differences grow by 3 each time.
-
-      The next first difference is 13 + 3 = 16, and the next term is 38 + 16 = **54**.
-
-      A quick sanity check: every step so far added more than the previous one, so a term larger than 38 + 13 = 51 is expected, and 54 fits.
-  - problem: "Find the next term: 2, 6, 8, 24, 26, ?"
-    solution_md: |
-      The differences are 4, 2, 16, 2, which look irregular, so test ratios and operations. From 2 to 6 is times 3; from 6 to 8 is plus 2; from 8 to 24 is times 3; from 24 to 26 is plus 2.
-
-      The rule alternates: times 3, plus 2, times 3, plus 2, so the next operation is times 3. The next term is 26 x 3 = **78**.
-
-      The clue was the zigzag of the differences, a typical sign of alternating operations.
-  - problem: "Find the next term: 2E, 4H, 6K, 8N, ?"
-    solution_md: |
-      Split each term. Numbers: 2, 4, 6, 8, rising by 2, so the next is 10.
-
-      Letters: E = 5, H = 8, K = 11, N = 14, rising by 3, so the next position is 17, which is Q.
-
-      Glue the parts: **10Q**. An option such as 10P or 12Q is a distractor in which only one half is right.
-  - problem: "In the sequence K E T K O L K A P K R K U, how many K's are immediately followed by a vowel?"
-    solution_md: |
-      Mark each K and the letter right after it.
-
-      K is followed by E (vowel); K is followed by O (vowel); K is followed by A (vowel); K is followed by R (consonant); K is followed by U (vowel).
-
-      Vowels: E, O, A, U give 4. The answer is **4**.
-
-      The ticking method matters here: scanning for K and checking only the next letter avoids the confusion of vowels that appear later but not directly after a K.
+- problem: 'Fill in the blank: QAB, RCD, SEF, ____, UIJ'
+  solution_md: |
+    First letters Q, R, S, T, U. Remaining letters AB, CD, EF, GH, IJ. The blank is **TGH**.
+- problem: 64, 16, 4, 1, ?
+  solution_md: |
+    Each term is the previous one divided by 4. 1 / 4 = **1/4**.
+- problem: 2, 5, 16, 65, ?
+  solution_md: |
+    2 x 2 + 1 = 5, 5 x 3 + 1 = 16, 16 x 4 + 1 = 65, so 65 x 5 + 1 = **326**.
+- problem: 'Find the wrong term: 5, 10, 20, 40, 82, 160, 320'
+  solution_md: |
+    The rule is x 2: 5, 10, 20, 40, 80, 160, 320. **82** should be 80.
 traps:
-  - "Counting from the wrong anchor letter, for example treating T as 19 instead of 20, makes the whole series wrong, so verify two or three positions against EJOTY."
-  - "Forgetting that the gap changes in a growing-gap series gives you a constant-step answer that fits the first two terms but not the rest."
-  - "Going past Z without wrapping around produces impossible positions; subtract 26 whenever a position exceeds 26."
-  - "Applying one rule to a series that is really two interleaved series fails because the odd and even places have different rules; split into two rows if the terms zigzag."
-  - "Getting the direction wrong, using plus gaps where the letters are moving backward, yields a letter on the wrong side of the alphabet."
-  - "In group series, finding only the inside rule or only the between rule is a half answer, and the distractor options are built from exactly that half."
-  - "In alphanumeric series, assuming the letter part has the same step as the number part is a common slip; the two parts are independent."
-  - "Reading 'followed by' loosely in a counting question and counting a vowel that appears later, not immediately after, inflates your count."
+- Adding the last gap again when the gaps themselves are growing or doubling.
+- Plain doubling when the rule is x2 + 1 (answering 126 for 3, 7, 15, 31, 63).
+- Stopping a geometric series at 1 or 0 instead of going to a fraction.
+- Continuing the wrong half of a mixed series.
+- 'Counting letters on fingers and slipping by one: write the positions.'
 high_yield:
-  - "Letter series with growing gaps (+1, +2, +3 ... or +2, +3, +4 ...)."
-  - "Forward-backward letter pairs such as AZ, BY, CX, DW."
-  - "Alphanumeric series pairing a number rule with a letter rule."
-  - "Number series with second differences, squares and alternating operations."
-  - "Counting letters that follow or precede a given letter in a long string."
-quiz_ids: [A-r_series-001, A-r_series-002, A-r_series-003, A-r_series-006, A-r_series-007, A-r_series-009, A-r_series-011, A-r_series-012, A-r_series-500, A-r_series-503]
+- Letter-group series with one blank (QAB, RCD, SEF, ?, UIJ).
+- Geometric series ending in a fraction or decimal (64, 16, 4, 1, ? and x 2.5 or x 1.5 series).
+- 'Gaps in arithmetic progression: n^2 + c and n(n + 1).'
+- x2 + 1 and gaps that double.
+- Letter pairs moving in opposite directions (AZ, BY, CX, DW).
+quiz_ids:
+- A-r_series-024
+- A-r_series-013
+- A-r_series-014
+- A-r_series-016
+- A-r_series-017
+- A-r_series-018
+- A-r_series-015
+- A-r_series-001
+- A-r_series-003
+- A-r_series-005
+- A-r_series-020
+- A-r_series-022
+- A-r_series-025

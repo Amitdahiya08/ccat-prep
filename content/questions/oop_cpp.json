@@ -1,728 +1,830 @@
 [
- {
-  "id": "B-oop_cpp-001",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "medium",
-  "question": "What is the output?\n```cpp\nstruct M{ M(){cout<<\"M \";} ~M(){cout<<\"~M \";} };\nstruct A{ A(){cout<<\"A \";} ~A(){cout<<\"~A \";} };\nstruct B:A{ M m; B(){cout<<\"B \";} ~B(){cout<<\"~B \";} };\nint main(){ B b; cout<<\"| \"; }\n```",
-  "options": [
-   "A M B | ~B ~M ~A",
-   "M A B | ~B ~A ~M",
-   "A B M | ~M ~B ~A",
-   "A M B | ~A ~M ~B"
-  ],
-  "answer": 0,
-  "explanation": "Construction: base A first, then the member m, then the body of B. Destruction is the exact reverse: ~B body, member m, then base A.",
-  "high_yield": true,
-  "tags": [
-   "constructor-order",
-   "destructor-order"
-  ],
-  "source_pattern": "constructor order"
- },
- {
-  "id": "B-oop_cpp-002",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "medium",
-  "question": "What is the output?\n```cpp\nstruct A{ void f(){cout<<\"A::f \";} virtual void g(){cout<<\"A::g \";} };\nstruct B:A{ void f(){cout<<\"B::f \";} void g(){cout<<\"B::g \";} };\nint main(){ B b; A* p=&b; p->f(); p->g(); }\n```",
-  "options": [
-   "B::f B::g",
-   "A::f B::g",
-   "A::f A::g",
-   "B::f A::g"
-  ],
-  "answer": 1,
-  "explanation": "f is not virtual, so p->f() is bound to the pointer type A. g is virtual, so the call uses the dynamic type B. Result: A::f B::g.",
-  "high_yield": true,
-  "tags": [
-   "virtual",
-   "binding"
-  ],
-  "source_pattern": "virtual"
- },
- {
-  "id": "B-oop_cpp-003",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "medium",
-  "question": "What is the output?\n```cpp\nstruct A{ virtual ~A(){cout<<\"~A \";} };\nstruct B:A{ ~B(){cout<<\"~B \";} };\nint main(){ A* p=new B; delete p; }\n```",
-  "options": [
-   "~B ~A",
-   "~A",
-   "~A ~B",
-   "~B"
-  ],
-  "answer": 0,
-  "explanation": "The virtual destructor makes delete through a base pointer run the derived destructor first, then the base one. If ~A were not virtual, only ~A would run and the behaviour is undefined.",
-  "high_yield": true,
-  "tags": [
-   "virtual-destructor"
-  ],
-  "source_pattern": "virtual destructor"
- },
- {
-  "id": "B-oop_cpp-004",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "hard",
-  "question": "What does this program print?\n```cpp\nstruct T{ static int c; T(){c++;} T(const T&){c+=10;} };\nint T::c=0;\nvoid f(T t){}\nint main(){ T a; f(a); T b=a; cout<<T::c; }\n```",
-  "options": [
-   "21",
-   "1",
-   "11",
-   "12"
-  ],
-  "answer": 0,
-  "explanation": "`T a` calls the default constructor: c=1. `f(a)` copies a into the parameter: c=11. `T b=a` is initialisation, so it also uses the copy constructor: c=21. Neither copy touches the default constructor.",
-  "high_yield": true,
-  "tags": [
-   "copy-constructor"
-  ],
-  "source_pattern": "copy constructor"
- },
- {
-  "id": "B-oop_cpp-005",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "medium",
-  "question": "What is the output?\n```cpp\nstruct C{ int x; C(int v):x(v){}\n  C operator++(int){ C t=*this; x++; return t; }\n  C& operator++(){ ++x; return *this; } };\nint main(){ C c(5); C d=c++; C e=++c; cout<<c.x<<\" \"<<d.x<<\" \"<<e.x; }\n```",
-  "options": [
-   "7 6 7",
-   "7 5 7",
-   "6 5 7",
-   "7 5 6"
-  ],
-  "answer": 1,
-  "explanation": "The int-parameter version is postfix: d gets the old value 5 and c becomes 6. Prefix increments c to 7 and returns it, so e is 7. Final: c=7, d=5, e=7.",
-  "high_yield": true,
-  "tags": [
-   "operator-overloading",
-   "increment"
-  ],
-  "source_pattern": "operator overloading"
- },
- {
-  "id": "B-oop_cpp-006",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "medium",
-  "question": "What is the output?\n```cpp\nstruct P{ P(const char*n){cout<<n<<\" \";} };\nstruct A{ P y; P x; A():x(\"x\"),y(\"y\"){} };\nint main(){ A a; }\n```",
-  "options": [
-   "x y",
-   "x",
-   "The order is unspecified",
-   "y x"
-  ],
-  "answer": 3,
-  "explanation": "Members are initialised in the order they are declared in the class (y then x), not in the order written in the initializer list.",
-  "high_yield": false,
-  "tags": [
-   "initializer-list"
-  ]
- },
- {
-  "id": "B-oop_cpp-007",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "hard",
-  "question": "What is the output?\n```cpp\nstruct A{ A(){ init(); } virtual void init(){cout<<\"A \";} };\nstruct B:A{ B(){} void init(){cout<<\"B \";} };\nint main(){ B b; b.init(); }\n```",
-  "options": [
-   "B B",
-   "A A",
-   "A B",
-   "B A"
-  ],
-  "answer": 2,
-  "explanation": "While A's constructor runs, the object is only an A, so the virtual call inside it resolves to A::init. After construction, b.init() calls B::init.",
-  "high_yield": true,
-  "tags": [
-   "virtual",
-   "constructor"
-  ],
-  "source_pattern": "virtual"
- },
- {
-  "id": "B-oop_cpp-008",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "hard",
-  "question": "What is the output?\n```cpp\nstruct A{ virtual void f(int x=1){cout<<\"A\"<<x<<\" \";} };\nstruct B:A{ void f(int x=2){cout<<\"B\"<<x<<\" \";} };\nint main(){ B b; A* p=&b; p->f(); b.f(); }\n```",
-  "options": [
-   "B2 B2",
-   "A1 B2",
-   "B1 B2",
-   "A1 A2"
-  ],
-  "answer": 2,
-  "explanation": "The function body is chosen dynamically (B::f), but default arguments are bound statically from the pointer's type. p->f() uses A's default 1 with B's body: B1. b.f() uses B's default: B2.",
-  "high_yield": false,
-  "tags": [
-   "virtual",
-   "default-arguments"
-  ]
- },
- {
-  "id": "B-oop_cpp-009",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "hard",
-  "question": "What is the output?\n```cpp\nstruct A{ int v; A(int x):v(x){} virtual int get(){return v;} };\nstruct B:A{ B(int x):A(x*2){} int get(){return v+1;} };\nint main(){ B b(4); A a=b; A& r=b; cout<<a.get()<<\" \"<<r.get(); }\n```",
-  "options": [
-   "9 9",
-   "8 9",
-   "8 8",
-   "9 8"
-  ],
-  "answer": 1,
-  "explanation": "B(4) stores v=8. `A a=b` slices: a is a pure A with v=8, so a.get()=8. The reference r still refers to the B object, so the virtual call gives 8+1=9.",
-  "high_yield": false,
-  "tags": [
-   "slicing"
-  ]
- },
- {
-  "id": "B-oop_cpp-010",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "easy",
-  "question": "What is the output?\n```cpp\nint a=5; int& r=a; int b=10; r=b; r++;\ncout<<a<<\" \"<<b;\n```",
-  "options": [
-   "11 10",
-   "5 11",
-   "11 11",
-   "10 11"
-  ],
-  "answer": 0,
-  "explanation": "A reference is bound once to a. `r=b` assigns 10 into a (it does not rebind), and r++ makes a=11. b is unchanged at 10.",
-  "high_yield": true,
-  "tags": [
-   "references"
-  ],
-  "source_pattern": "references"
- },
- {
-  "id": "B-oop_cpp-011",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "medium",
-  "question": "What is the output?\n```cpp\ntemplate<class T> T mx(T a,T b){ return a>b?a:b; }\ncout<<mx(3,7)<<\" \"<<mx(2.5,1.5)<<\" \"<<mx<double>(3,4.5)<<\" \"<<mx('a','b');\n```",
-  "options": [
-   "7 2.5 4 b",
-   "7 1.5 4.5 98",
-   "3 2.5 4.5 a",
-   "7 2.5 4.5 b"
-  ],
-  "answer": 3,
-  "explanation": "T is deduced as int, double and char; the explicit mx<double> converts 3 to 3.0, so the larger is 4.5. The char version returns 'b' and prints the character.",
-  "high_yield": false,
-  "tags": [
-   "templates"
-  ]
- },
- {
-  "id": "B-oop_cpp-012",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "hard",
-  "question": "Which versions are selected, in order?\n```cpp\nvoid f(int){cout<<\"int \";} void f(double){cout<<\"double \";} void f(char){cout<<\"char \";}\nf(1); f(1.5); f('a'); f(1.5f); f(true);\n```",
-  "options": [
-   "int double char float int",
-   "int double int double bool",
-   "int double char double char",
-   "int double char double int"
-  ],
-  "answer": 3,
-  "explanation": "Exact matches pick int, double and char for the first three. A float is promoted to double, and bool is promoted to int, which beats any conversion.",
-  "high_yield": true,
-  "tags": [
-   "overloading",
-   "promotion"
-  ],
-  "source_pattern": "overloading"
- },
- {
-  "id": "B-oop_cpp-013",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "medium",
-  "question": "What is printed?\n```cpp\nclass B{ int s=7; friend int peek(B&); };\nint peek(B& b){ return b.s*2; }\nint main(){ B b; cout<<peek(b); }\n```",
-  "options": [
-   "7",
-   "Compile error: s is private",
-   "14",
-   "0"
-  ],
-  "answer": 2,
-  "explanation": "peek is declared a friend, so it may read the private member s=7 and returns 14.",
-  "high_yield": false,
-  "tags": [
-   "friend"
-  ]
- },
- {
-  "id": "B-oop_cpp-014",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "easy",
-  "question": "What is the output?\n```cpp\nvector<int> v; for(int i=1;i<=5;i++) v.push_back(i*i);\nv.pop_back(); int s=0; for(int x:v) s+=x;\ncout<<v.size()<<\" \"<<s<<\" \"<<v.back();\n```",
-  "options": [
-   "5 55 25",
-   "4 30 16",
-   "4 30 9",
-   "4 29 16"
-  ],
-  "answer": 1,
-  "explanation": "The vector becomes 1 4 9 16 25, pop_back removes 25 leaving 1 4 9 16. Size 4, sum 30, back 16.",
-  "high_yield": false,
-  "tags": [
-   "stl",
-   "vector"
-  ]
- },
- {
-  "id": "B-oop_cpp-015",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "hard",
-  "question": "What is the output?\n```cpp\nstruct S{ S(){cout<<\"c \";} S(const S&){cout<<\"cc \";} S& operator=(const S&){cout<<\"as \";return *this;} };\nint main(){ S a; S b=a; S c; c=a; S d(a); }\n```",
-  "options": [
-   "c cc c as cc",
-   "c cc c cc cc",
-   "c as c as cc",
-   "c cc c as as"
-  ],
-  "answer": 0,
-  "explanation": "`S a` is the default constructor. `S b=a` is initialisation, so the copy constructor. `S c` default again. `c=a` assigns to an existing object: copy assignment. `S d(a)` is the copy constructor.",
-  "high_yield": true,
-  "tags": [
-   "copy-constructor",
-   "assignment"
-  ],
-  "source_pattern": "copy constructor"
- },
- {
-  "id": "B-oop_cpp-016",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "medium",
-  "question": "What is printed?\n```cpp\nstruct P{ int x=1; };\nP* p=new P[3]; p[1].x=5; int s=0;\nfor(int i=0;i<3;i++) s+=p[i].x;\ncout<<s; delete[] p;\n```",
-  "options": [
-   "5",
-   "7",
-   "3",
-   "8"
-  ],
-  "answer": 1,
-  "explanation": "Each of the three elements starts with x=1, then p[1].x becomes 5, so the sum is 1+5+1=7. An array allocated with new[] is released with delete[].",
-  "high_yield": true,
-  "tags": [
-   "new-delete",
-   "pointers"
-  ],
-  "source_pattern": "new delete"
- },
- {
-  "id": "B-oop_cpp-017",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "medium",
-  "question": "What is the output?\n```cpp\nstruct A{ static int n; int id; A(){ id=++n; } };\nint A::n=0;\nint main(){ A a,b,c; cout<<A::n<<\" \"<<b.id<<\" \"<<c.n; }\n```",
-  "options": [
-   "1 2 3",
-   "3 2 3",
-   "3 3 3",
-   "0 2 0"
-  ],
-  "answer": 1,
-  "explanation": "There is one shared n. Each constructor increments it and stores the new value as id: a=1, b=2, c=3. A::n and c.n are the same variable, so both read 3.",
-  "high_yield": true,
-  "tags": [
-   "static"
-  ],
-  "source_pattern": "static"
- },
- {
-  "id": "B-oop_cpp-018",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "medium",
-  "question": "What is the output?\n```cpp\nstruct A{ A(){cout<<\"A \";} };\nstruct B{ B(){cout<<\"B \";} };\nstruct C:B,A{ C(){cout<<\"C \";} };\nint main(){ C c; }\n```",
-  "options": [
-   "A B C",
-   "C B A",
-   "C A B",
-   "B A C"
-  ],
-  "answer": 3,
-  "explanation": "Bases are constructed in the order they appear in the base list (B, then A), not alphabetically, and the derived constructor body comes last.",
-  "high_yield": true,
-  "tags": [
-   "multiple-inheritance",
-   "constructor-order"
-  ],
-  "source_pattern": "multiple inheritance"
- },
- {
-  "id": "B-oop_cpp-019",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "hard",
-  "question": "What is printed?\n```cpp\nstruct A{ ~A(){cout<<\"a \";} };\nvoid f(){ A x; cout<<\"f \"; throw 1; }\nint main(){ try{ f(); }catch(int){ cout<<\"caught \"; } }\n```",
-  "options": [
-   "f caught a",
-   "f a caught",
-   "f caught",
-   "a f caught"
-  ],
-  "answer": 1,
-  "explanation": "Stack unwinding destroys local objects of f before control reaches the handler. So x is destroyed (prints a) and only then the catch block prints caught.",
-  "high_yield": false,
-  "tags": [
-   "exceptions",
-   "destructor"
-  ]
- },
- {
-  "id": "B-oop_cpp-020",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "easy",
-  "question": "What is the output?\n```cpp\nstruct Sh{ virtual double area()=0; };\nstruct Sq:Sh{ double s; Sq(double x):s(x){} double area(){return s*s;} };\nint main(){ Sh* p=new Sq(3); cout<<p->area(); }\n```",
-  "options": [
-   "6",
-   "3",
-   "Compile error, Sh is abstract",
-   "9"
-  ],
-  "answer": 3,
-  "explanation": "Sh is abstract but only used as a pointer type, which is allowed. The call dispatches to Sq::area giving 3*3=9. Instantiating Sh directly would be the error.",
-  "high_yield": true,
-  "tags": [
-   "abstract-class",
-   "pure-virtual"
-  ],
-  "source_pattern": "abstract class"
- },
- {
-  "id": "B-oop_cpp-021",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "medium",
-  "question": "What is the output?\n```cpp\nstring s=\"hello\"; s+=\" world\";\ncout<<s.size()<<\" \"<<s.substr(6,3)<<\" \"<<s.find('o');\n```",
-  "options": [
-   "11 wor 4",
-   "10 wor 4",
-   "11 orl 5",
-   "11 wor 5"
-  ],
-  "answer": 0,
-  "explanation": "\"hello world\" has 11 characters. substr(6,3) starts at index 6 ('w') and takes 3: wor. The first 'o' is at index 4.",
-  "high_yield": false,
-  "tags": [
-   "string"
-  ]
- },
- {
-  "id": "B-oop_cpp-022",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "medium",
-  "question": "What is the output?\n```cpp\nmap<string,int> m; m[\"b\"]=2; m[\"a\"]=1; m[\"b\"]+=5;\nfor(auto&p:m) cout<<p.first<<p.second<<\" \"; cout<<m.size();\n```",
-  "options": [
-   "a1 b7 2",
-   "b7 a1 2",
-   "a1 b2 3",
-   "b2 a1 3"
-  ],
-  "answer": 0,
-  "explanation": "std::map keeps keys sorted, so a comes before b. m[\"b\"] is updated to 7 rather than inserted again, so the size is 2.",
-  "high_yield": false,
-  "tags": [
-   "stl",
-   "map"
-  ]
- },
- {
-  "id": "B-oop_cpp-023",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "easy",
-  "question": "What is the output?\n```cpp\nstruct A{ int x; A(int v=3):x(v){} };\nint main(){ A a; A b(8); A* p=new A; cout<<a.x<<b.x<<p->x; }\n```",
-  "options": [
-   "338",
-   "388",
-   "383",
-   "3 8 3"
-  ],
-  "answer": 2,
-  "explanation": "A default argument turns the constructor into a default constructor: a and *p get 3, b gets 8. Digits are printed with no separator.",
-  "high_yield": false,
-  "tags": [
-   "constructor",
-   "default-arguments"
-  ]
- },
- {
-  "id": "B-oop_cpp-024",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "medium",
-  "question": "What is the output?\n```cpp\nclass A{ public: int a=1; protected: int b=2; private: int c=3; };\nclass B:private A{ public: int sum(){ return a+b; } };\nint main(){ B x; cout<<x.sum(); }\n```",
-  "options": [
-   "6",
-   "Compile error, private inheritance blocks access",
-   "1",
-   "3"
-  ],
-  "answer": 3,
-  "explanation": "Inside B, the public and protected members of A are accessible even with private inheritance, so sum returns 1+2=3. Private inheritance only affects outside code, which could no longer call x.a. Member c is never accessible.",
-  "high_yield": true,
-  "tags": [
-   "inheritance",
-   "access-specifier"
-  ],
-  "source_pattern": "inheritance"
- },
- {
-  "id": "B-oop_cpp-025",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "hard",
-  "question": "With `struct V{int v=1;}; struct L:virtual V{}; struct R:virtual V{}; struct D:L,R{};`, what does `D d; d.v=9; cout<<d.L::v<<d.R::v;` print?",
-  "options": [
-   "91",
-   "19",
-   "99",
-   "Compile error, d.v is ambiguous"
-  ],
-  "answer": 2,
-  "explanation": "Virtual inheritance gives D a single V subobject shared by L and R. So d.v is unambiguous, and both qualified accesses read the same variable, 9.",
-  "high_yield": false,
-  "tags": [
-   "virtual-inheritance"
-  ]
- },
- {
-  "id": "B-oop_cpp-026",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "easy",
-  "question": "What is the output?\n```cpp\nvoid inc(int& x){ x++; } void incp(int* x){ (*x)++; } void incv(int x){ x++; }\nint main(){ int a=3; inc(a); incp(&a); incv(a); cout<<a; }\n```",
-  "options": [
-   "3",
-   "4",
-   "6",
-   "5"
-  ],
-  "answer": 3,
-  "explanation": "The reference and pointer versions modify a (3 to 4 to 5). The by-value version changes only its own copy.",
-  "high_yield": true,
-  "tags": [
-   "call-by-reference",
-   "pointers"
-  ],
-  "source_pattern": "call by reference"
- },
- {
-  "id": "B-oop_cpp-027",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "easy",
-  "question": "What is the output?\n```cpp\nstruct A{ A(){cout<<\"A \";} A(int){cout<<\"Ai \";} };\nstruct B:A{ B(){cout<<\"B \";} B(int):A(1){cout<<\"Bi \";} };\nint main(){ B x(5); B y; }\n```",
-  "options": [
-   "Ai Bi A B",
-   "A Bi A B",
-   "Ai Bi Ai B",
-   "Bi Ai A B"
-  ],
-  "answer": 0,
-  "explanation": "`B(int)` explicitly calls A(int) in its initializer list, so Ai then Bi. `B y` has no explicit call, so the default A() runs: A B.",
-  "high_yield": true,
-  "tags": [
-   "inheritance",
-   "constructor-order"
-  ],
-  "source_pattern": "inheritance"
- },
- {
-  "id": "B-oop_cpp-028",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "medium",
-  "question": "Given `A operator+(const A& o) const { return A(x*10+o.x); }` and `A a(1),b(2),c(3);`, what does `(a+b+c).x` equal?",
-  "options": [
-   "6",
-   "33",
-   "123",
-   "15"
-  ],
-  "answer": 2,
-  "explanation": "+ associates left to right: a+b gives x=1*10+2=12, then that plus c gives 12*10+3=123.",
-  "high_yield": false,
-  "tags": [
-   "operator-overloading"
-  ]
- },
- {
-  "id": "B-oop_cpp-029",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "medium",
-  "question": "What is the output?\n```cpp\nset<int> s{5,1,3,1,5};\nfor(int x:s) cout<<x<<\" \"; cout<<s.size();\n```",
-  "options": [
-   "5 1 3 1 5 5",
-   "1 3 5 3",
-   "5 3 1 3",
-   "1 1 3 5 5 5"
-  ],
-  "answer": 1,
-  "explanation": "A set stores unique elements in sorted order. The five values reduce to 1, 3, 5, so size is 3.",
-  "high_yield": false,
-  "tags": [
-   "stl",
-   "set"
-  ]
- },
- {
-  "id": "B-oop_cpp-030",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "easy",
-  "question": "In C++, how does a virtual function call reach the right function at run time?",
-  "options": [
-   "By the compiler copying the function into each object",
-   "By searching the class names at run time",
-   "Through a hidden vptr in the object that points to the class's vtable",
-   "By storing the function name as a string in the object"
-  ],
-  "answer": 2,
-  "explanation": "Each polymorphic class has a vtable of function pointers; every object carries a hidden vptr to its class's table. The call indexes the table, so the dynamic type decides.",
-  "high_yield": false,
-  "tags": [
-   "vtable",
-   "virtual"
-  ]
- },
- {
-  "id": "B-oop_cpp-031",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "easy",
-  "question": "Which statement about new and delete in C++ is correct?",
-  "options": [
-   "new only allocates and never calls a constructor",
-   "new allocates memory and calls the constructor; delete calls the destructor and frees memory",
-   "delete[] must be used for every object created with new",
-   "malloc and new always behave identically"
-  ],
-  "answer": 1,
-  "explanation": "Unlike malloc and free, new and delete also run constructors and destructors. Objects allocated with new T are released with delete, arrays from new T[n] with delete[].",
-  "high_yield": true,
-  "tags": [
-   "new-delete"
-  ],
-  "source_pattern": "new delete"
- },
- {
-  "id": "B-oop_cpp-032",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "medium",
-  "question": "Which statement correctly compares a C++ reference with a pointer?",
-  "options": [
-   "A reference can be null and can be reassigned",
-   "A reference occupies no storage and has no address",
-   "A pointer must be initialised at its declaration",
-   "A reference must be initialised and cannot be reseated to another object"
-  ],
-  "answer": 3,
-  "explanation": "A reference is an alias fixed at initialisation, and there is no null reference. A pointer may be left uninitialised, set to null and reassigned.",
-  "high_yield": false,
-  "tags": [
-   "references",
-   "pointers"
-  ]
- },
- {
-  "id": "B-oop_cpp-033",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "easy",
-  "question": "What does the `explicit` keyword on a single-argument constructor do?",
-  "options": [
-   "Makes the constructor run faster",
-   "Makes the constructor private",
-   "Allows the constructor to be virtual",
-   "Prevents implicit conversions that would use that constructor"
-  ],
-  "answer": 3,
-  "explanation": "With `explicit A(int)`, a call `g(5)` where g takes an A does not compile, because the int will not be converted silently. A must be created explicitly as A(5).",
-  "high_yield": false,
-  "tags": [
-   "explicit",
-   "constructor"
-  ]
- },
- {
-  "id": "B-oop_cpp-034",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "hard",
-  "question": "On a typical 64-bit compiler, which of these is correct for `struct E{};` and `struct V{ virtual void f(){} };`?",
-  "options": [
-   "sizeof(E) is 0 and sizeof(V) is 1",
-   "Both have size 1",
-   "sizeof(E) is 1 and V holds a hidden vptr, so sizeof(V) is at least 8",
-   "sizeof(E) is 1 and sizeof(V) is 1"
-  ],
-  "answer": 2,
-  "explanation": "An empty class takes 1 byte so objects have distinct addresses. A class with a virtual function adds a vptr, which is pointer-sized (8 bytes on 64-bit).",
-  "high_yield": false,
-  "tags": [
-   "empty-class",
-   "sizeof",
-   "virtual"
-  ]
- },
- {
-  "id": "B-oop_cpp-035",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "medium",
-  "question": "Templates in C++ are resolved:",
-  "options": [
-   "At run time through the vtable",
-   "At link time only if the type is a class",
-   "At compile time, by generating code for each type used",
-   "Never, they are interpreted"
-  ],
-  "answer": 2,
-  "explanation": "The compiler instantiates a separate version of the template for each type argument, so templates give compile-time (static) polymorphism with no run-time dispatch cost.",
-  "high_yield": false,
-  "tags": [
-   "templates"
-  ]
- },
- {
-  "id": "B-oop_cpp-036",
-  "section": "B",
-  "topic": "oop_cpp",
-  "difficulty": "medium",
-  "question": "In C++, which declaration makes `p` a constant pointer, so p cannot point elsewhere but the int it points to can be changed?",
-  "options": [
-   "int* const p = &a;",
-   "const int* p = &a;",
-   "int const* p = &a;",
-   "const int* const p = &a;"
-  ],
-  "answer": 0,
-  "explanation": "Read right to left: `int* const p` is a constant pointer to int. `const int*` and `int const*` are pointers to constant int (data fixed, pointer movable). The last form fixes both.",
-  "high_yield": true,
-  "tags": [
-   "pointers",
-   "const"
-  ],
-  "source_pattern": "pointers"
- }
+  {
+    "id": "B-oop_cpp-031",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "medium",
+    "question": "Which statement about `new` and `delete` in C++ is correct?",
+    "options": [
+      "new allocates memory and calls the constructor; delete calls the destructor and frees the memory",
+      "new allocates memory but never calls a constructor",
+      "delete frees the memory without calling the destructor",
+      "new and delete are library functions declared in <stdlib.h>"
+    ],
+    "answer": 0,
+    "explanation": "new = allocate + construct; delete = destroy + free. Both are operators of the language; malloc() and free() are the library functions.",
+    "high_yield": false,
+    "tags": [
+      "new-delete"
+    ],
+    "source_pattern": "new and delete"
+  },
+  {
+    "id": "B-oop_cpp-037",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "easy",
+    "question": "Which of the following is a valid constructor prototype for a class named `Stack`?",
+    "options": [
+      "void Stack();",
+      "Stack();",
+      "int Stack(int);",
+      "Stack* ~Stack();"
+    ],
+    "answer": 1,
+    "explanation": "A constructor has the name of the class and no return type, not even void. The form with ~ is a (wrongly written) destructor.",
+    "high_yield": true,
+    "tags": [
+      "constructor",
+      "syntax"
+    ],
+    "source_pattern": "valid constructor prototype"
+  },
+  {
+    "id": "B-oop_cpp-038",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "medium",
+    "question": "Which of the following is NOT a property of a constructor?",
+    "options": [
+      "It has the same name as the class",
+      "It has no return type",
+      "It can be overloaded",
+      "It can be declared virtual"
+    ],
+    "answer": 3,
+    "explanation": "A constructor cannot be virtual, because the object (and its virtual mechanism) does not exist until the constructor has run. The other three are true.",
+    "high_yield": true,
+    "tags": [
+      "constructor",
+      "properties"
+    ],
+    "source_pattern": "not a property of a constructor"
+  },
+  {
+    "id": "B-oop_cpp-039",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "easy",
+    "question": "A constructor that can be called without any argument is called a:",
+    "options": [
+      "Copy constructor",
+      "Parameterised constructor",
+      "Static constructor",
+      "Default constructor"
+    ],
+    "answer": 3,
+    "explanation": "The default constructor takes no arguments. A parameterised constructor needs arguments and a copy constructor takes an object of the same class.",
+    "high_yield": false,
+    "tags": [
+      "constructor",
+      "default"
+    ],
+    "source_pattern": "default constructor"
+  },
+  {
+    "id": "B-oop_cpp-040",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "easy",
+    "question": "If the programmer writes no constructor at all in a class, objects of the class are created using:",
+    "options": [
+      "A static constructor of the class",
+      "The default constructor supplied by the compiler",
+      "The constructor of main()",
+      "The destructor of the class"
+    ],
+    "answer": 1,
+    "explanation": "The compiler provides an implicit default constructor when the class declares none. C++ has no static constructor.",
+    "high_yield": true,
+    "tags": [
+      "constructor",
+      "default"
+    ],
+    "source_pattern": "class with no constructor uses default constructor"
+  },
+  {
+    "id": "B-oop_cpp-041",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "easy",
+    "question": "A constructor is called automatically:",
+    "options": [
+      "When an object of the class is created",
+      "When the class is declared",
+      "When a member function is called",
+      "When the object goes out of scope"
+    ],
+    "answer": 0,
+    "explanation": "The constructor runs once for each object at the moment of its creation. Going out of scope calls the destructor.",
+    "high_yield": false,
+    "tags": [
+      "constructor"
+    ],
+    "source_pattern": "when a constructor is called"
+  },
+  {
+    "id": "B-oop_cpp-042",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "medium",
+    "question": "The destructor of a local (automatic) object is called:",
+    "options": [
+      "When the object is declared",
+      "Only when the whole program ends",
+      "When the object goes out of scope",
+      "Only when delete is applied to it"
+    ],
+    "answer": 2,
+    "explanation": "A local object is destroyed at the end of the block in which it was declared. delete is used only for objects created with new.",
+    "high_yield": true,
+    "tags": [
+      "destructor"
+    ],
+    "source_pattern": "when a destructor runs"
+  },
+  {
+    "id": "B-oop_cpp-043",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "medium",
+    "question": "An object is created with `Item *p = new Item;`. Its destructor is called when:",
+    "options": [
+      "The pointer p goes out of scope",
+      "The function that created it returns",
+      "delete p; is executed",
+      "The pointer p is set to NULL"
+    ],
+    "answer": 2,
+    "explanation": "An object created with new lives until delete is applied to its address. Losing or resetting the pointer does not destroy the object; it causes a memory leak.",
+    "high_yield": false,
+    "tags": [
+      "destructor",
+      "new-delete"
+    ],
+    "source_pattern": "when a destructor runs"
+  },
+  {
+    "id": "B-oop_cpp-044",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "medium",
+    "question": "Which statement about destructors is wrong?",
+    "options": [
+      "A class can have several overloaded destructors",
+      "Its name is the class name preceded by ~",
+      "It takes no arguments",
+      "It has no return type"
+    ],
+    "answer": 0,
+    "explanation": "A destructor has no parameters, so it cannot be overloaded; a class has exactly one. The other statements are true.",
+    "high_yield": true,
+    "tags": [
+      "destructor",
+      "properties"
+    ],
+    "source_pattern": "properties of a destructor"
+  },
+  {
+    "id": "B-oop_cpp-045",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "medium",
+    "question": "Class C is derived from class B, and class B is derived from class A. How many constructors are called when one object of class C is created?",
+    "options": [
+      "1",
+      "2",
+      "0",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "The constructors of A, B and C all run, one for each class in the chain.",
+    "high_yield": true,
+    "tags": [
+      "constructor",
+      "inheritance"
+    ],
+    "source_pattern": "number of constructors called for a derived object"
+  },
+  {
+    "id": "B-oop_cpp-046",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "medium",
+    "question": "When an object of a derived class is created, the constructors are executed in which order?",
+    "options": [
+      "Derived class constructor first, then base class constructor",
+      "Base class constructor first, then derived class constructor",
+      "Only the derived class constructor is executed",
+      "The order depends on the compiler"
+    ],
+    "answer": 1,
+    "explanation": "The base part of the object must exist before the derived part is built, so the base constructor runs first.",
+    "high_yield": true,
+    "tags": [
+      "constructor",
+      "order"
+    ],
+    "source_pattern": "constructor call order"
+  },
+  {
+    "id": "B-oop_cpp-048",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "medium",
+    "question": "Class `Circle` is publicly derived from class `Shape`, and Shape has the constructor `Shape(int c)`. Which is the correct way to define the constructor of Circle?",
+    "options": [
+      "Shape(int r, int c) : Circle(c) { }",
+      "Circle(int r), Shape(int c) { }",
+      "Shape(int c), Circle(int r) { }",
+      "Circle(int r, int c) : Shape(c) { }"
+    ],
+    "answer": 3,
+    "explanation": "The derived constructor carries the class's own name and passes arguments to the base constructor in the initialiser list after a colon.",
+    "high_yield": true,
+    "tags": [
+      "constructor",
+      "inheritance",
+      "syntax"
+    ],
+    "source_pattern": "base class initialiser syntax"
+  },
+  {
+    "id": "B-oop_cpp-049",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "hard",
+    "question": "In which case is it most necessary for the programmer to write a destructor?",
+    "options": [
+      "The class has more than one constructor",
+      "The class has only public data members",
+      "The constructor of the class allocates memory using new",
+      "More than one object of the class is created"
+    ],
+    "answer": 2,
+    "explanation": "Memory taken with new is not released automatically; the destructor must delete it. In the other cases the compiler's own destructor is enough.",
+    "high_yield": true,
+    "tags": [
+      "destructor",
+      "dynamic-memory"
+    ],
+    "source_pattern": "when a destructor is mandatory"
+  },
+  {
+    "id": "B-oop_cpp-050",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "easy",
+    "question": "What is the return type of a constructor?",
+    "options": [
+      "It has no return type",
+      "void",
+      "int",
+      "A pointer to the class"
+    ],
+    "answer": 0,
+    "explanation": "A constructor is declared without any return type; writing void in front of it is an error.",
+    "high_yield": false,
+    "tags": [
+      "constructor",
+      "properties"
+    ],
+    "source_pattern": "properties of a constructor"
+  },
+  {
+    "id": "B-oop_cpp-051",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "medium",
+    "question": "What is the output of the following program?\n\n```cpp\n#include <iostream>\nusing namespace std;\nclass A {\npublic:\n    A()  { cout << \"A \"; }\n    ~A() { cout << \"~A \"; }\n};\nclass B : public A {\npublic:\n    B()  { cout << \"B \"; }\n    ~B() { cout << \"~B \"; }\n};\nint main() {\n    B b;\n    return 0;\n}\n```",
+    "options": [
+      "A B ~B ~A",
+      "B A ~A ~B",
+      "A B ~A ~B",
+      "B ~B"
+    ],
+    "answer": 0,
+    "explanation": "Construction goes base then derived (A B); destruction is the reverse (~B ~A).",
+    "high_yield": true,
+    "tags": [
+      "constructor",
+      "destructor",
+      "order",
+      "output"
+    ],
+    "source_pattern": "constructor and destructor call order"
+  },
+  {
+    "id": "B-oop_cpp-052",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "easy",
+    "question": "A static data member of a class is:",
+    "options": [
+      "Created separately for every object",
+      "Accessible only inside the constructor",
+      "Shared by all objects of the class",
+      "Destroyed when the first object is destroyed"
+    ],
+    "answer": 2,
+    "explanation": "There is exactly one copy of a static data member, and it belongs to the class, not to any single object.",
+    "high_yield": true,
+    "tags": [
+      "static"
+    ],
+    "source_pattern": "static members belong to the class"
+  },
+  {
+    "id": "B-oop_cpp-053",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "medium",
+    "question": "A static member function of a class can directly access:",
+    "options": [
+      "Only the private non-static members",
+      "Only the static members of the class",
+      "All members of the class",
+      "Only the members of the base class"
+    ],
+    "answer": 1,
+    "explanation": "A static function is not called on an object and has no this pointer, so it can use only static data and other static functions directly.",
+    "high_yield": true,
+    "tags": [
+      "static"
+    ],
+    "source_pattern": "static function accesses only static members"
+  },
+  {
+    "id": "B-oop_cpp-054",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "hard",
+    "question": "Class `Counter` has a public static data member `total`, and `c1` is an object of Counter. Which of the following is NOT a valid way to access total?",
+    "options": [
+      "Counter::total",
+      "c1.total",
+      "(&c1)->total",
+      "Counter.total"
+    ],
+    "answer": 3,
+    "explanation": "A static member is reached with the class name and the scope resolution operator, or through any object or object pointer. The dot operator needs an object on its left, not a class name.",
+    "high_yield": true,
+    "tags": [
+      "static",
+      "syntax"
+    ],
+    "source_pattern": "accessing a static data member"
+  },
+  {
+    "id": "B-oop_cpp-055",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "medium",
+    "question": "Which statement about a static member function is true?",
+    "options": [
+      "It receives the this pointer of the calling object",
+      "It can directly use the non-static data members of the class",
+      "It must be declared as a friend of the class",
+      "It can be called using the class name, without creating any object"
+    ],
+    "answer": 3,
+    "explanation": "A static function belongs to the class and is called as ClassName::function(). It has no this pointer, so it cannot touch non-static members directly.",
+    "high_yield": false,
+    "tags": [
+      "static"
+    ],
+    "source_pattern": "static members belong to the class"
+  },
+  {
+    "id": "B-oop_cpp-056",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "medium",
+    "question": "The `this` pointer is passed as a hidden argument to:",
+    "options": [
+      "All static member functions",
+      "All non-static member functions",
+      "All friend functions",
+      "All functions in the program"
+    ],
+    "answer": 1,
+    "explanation": "Only non-static member functions are called on an object, so only they receive this. Static and friend functions have no this pointer.",
+    "high_yield": true,
+    "tags": [
+      "this"
+    ],
+    "source_pattern": "this pointer is implicit in non-static member functions"
+  },
+  {
+    "id": "B-oop_cpp-057",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "medium",
+    "question": "What is the output of the following program?\n\n```cpp\n#include <iostream>\nusing namespace std;\nclass T {\npublic:\n    static int n;\n    T() { n++; }\n};\nint T::n = 0;\nint main() {\n    T a, b, c;\n    cout << T::n;\n    return 0;\n}\n```",
+    "options": [
+      "3",
+      "1",
+      "0",
+      "Compile-time error"
+    ],
+    "answer": 0,
+    "explanation": "n is static, so all three objects share one copy. Each constructor call adds 1, giving 3.",
+    "high_yield": false,
+    "tags": [
+      "static",
+      "output"
+    ],
+    "source_pattern": "static counter output"
+  },
+  {
+    "id": "B-oop_cpp-058",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "easy",
+    "question": "If no access specifier is written, the members of a C++ class are:",
+    "options": [
+      "public",
+      "protected",
+      "private",
+      "static"
+    ],
+    "answer": 2,
+    "explanation": "Members of a class are private by default. (Members of a struct are public by default.)",
+    "high_yield": true,
+    "tags": [
+      "access-specifiers"
+    ],
+    "source_pattern": "default access of class members"
+  },
+  {
+    "id": "B-oop_cpp-059",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "medium",
+    "question": "In C++, a `struct` differs from a `class` in that:",
+    "options": [
+      "A struct cannot have member functions",
+      "A struct cannot have constructors",
+      "Members of a struct are public by default, members of a class are private by default",
+      "Objects of a struct cannot be created with new"
+    ],
+    "answer": 2,
+    "explanation": "A C++ struct can have functions, constructors and inheritance just like a class. What differs is the default access: public for a struct, private for a class.",
+    "high_yield": false,
+    "tags": [
+      "access-specifiers",
+      "struct"
+    ],
+    "source_pattern": "default access of class members"
+  },
+  {
+    "id": "B-oop_cpp-060",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "easy",
+    "question": "A protected member of a class can be accessed from:",
+    "options": [
+      "Member functions of the class and of its derived classes",
+      "Any function in the program",
+      "Only member functions of the same class",
+      "Only the main() function"
+    ],
+    "answer": 0,
+    "explanation": "Protected is private plus access for derived classes. 'Only the same class' describes private and 'any function' describes public.",
+    "high_yield": true,
+    "tags": [
+      "access-specifiers",
+      "protected"
+    ],
+    "source_pattern": "protected access specifier"
+  },
+  {
+    "id": "B-oop_cpp-061",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "hard",
+    "question": "Which of the following CANNOT directly access a private data member of class X?",
+    "options": [
+      "A member function of X",
+      "A friend function of X",
+      "A member function of a friend class of X",
+      "A member function of a class derived from X"
+    ],
+    "answer": 3,
+    "explanation": "Private members are open only to the class's own members and its friends. A derived class inherits them but cannot access them directly.",
+    "high_yield": false,
+    "tags": [
+      "access-specifiers",
+      "private"
+    ],
+    "source_pattern": "who can access private members"
+  },
+  {
+    "id": "B-oop_cpp-062",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "easy",
+    "question": "The members of an object are accessed through the object's name using the:",
+    "options": [
+      "Arrow operator (->)",
+      "Dot operator (.)",
+      "Scope resolution operator (::)",
+      "Insertion operator (<<)"
+    ],
+    "answer": 1,
+    "explanation": "object.member uses the dot operator. The arrow is used with a pointer to an object and :: with a class name.",
+    "high_yield": true,
+    "tags": [
+      "member-access"
+    ],
+    "source_pattern": "dot operator accesses members"
+  },
+  {
+    "id": "B-oop_cpp-063",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "medium",
+    "question": "Class `Box` has a public non-static member function `void show()`. Given `Box b; Box *p = &b;`, which statement correctly calls show()?",
+    "options": [
+      "p.show();",
+      "p->show();",
+      "*p.show();",
+      "p::show();"
+    ],
+    "answer": 1,
+    "explanation": "A pointer to an object uses the arrow operator. `*p.show()` fails because the dot binds before the *; it would have to be `(*p).show()`.",
+    "high_yield": true,
+    "tags": [
+      "member-access",
+      "syntax"
+    ],
+    "source_pattern": "calling a member through object and pointer"
+  },
+  {
+    "id": "B-oop_cpp-064",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "medium",
+    "question": "Class `Rect` has a public non-static member function `int area()`. Given `Rect r, *q = &r;`, which of the following is NOT a valid call?",
+    "options": [
+      "r.area();",
+      "q->area();",
+      "(*q).area();",
+      "r->area();"
+    ],
+    "answer": 3,
+    "explanation": "r is an object, not a pointer, so the arrow operator cannot be applied to it. The other three are the standard object and pointer forms.",
+    "high_yield": true,
+    "tags": [
+      "member-access",
+      "syntax"
+    ],
+    "source_pattern": "calling a member through object and pointer"
+  },
+  {
+    "id": "B-oop_cpp-065",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "medium",
+    "question": "Which statement about a friend function of a class is correct?",
+    "options": [
+      "It is a member of the class that can access only public members",
+      "It is a static member function that can access only private members",
+      "It is not a member of the class but can access its private and protected members",
+      "It is a member of the class that is called through the this pointer"
+    ],
+    "answer": 2,
+    "explanation": "A friend is an ordinary non-member function to which the class grants access to all its members, private and protected included.",
+    "high_yield": true,
+    "tags": [
+      "friend"
+    ],
+    "source_pattern": "friend function definition"
+  },
+  {
+    "id": "B-oop_cpp-066",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "hard",
+    "question": "Which statement about a friend function is NOT true?",
+    "options": [
+      "It is called with an object and the dot operator, like a member function",
+      "It is declared inside the class with the keyword friend",
+      "It can access the private members of the class",
+      "It does not have a this pointer"
+    ],
+    "answer": 0,
+    "explanation": "A friend is not a member, so it is called like a normal function, `f(obj)`, and receives the object as an argument.",
+    "high_yield": false,
+    "tags": [
+      "friend"
+    ],
+    "source_pattern": "friend function properties"
+  },
+  {
+    "id": "B-oop_cpp-067",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "easy",
+    "question": "Inside a non-static member function, the `this` pointer holds:",
+    "options": [
+      "The address of the object that called the function",
+      "The address of the class definition",
+      "The address of the function itself",
+      "The address of the base class constructor"
+    ],
+    "answer": 0,
+    "explanation": "this points to the invoking object, so `this->x` and `x` mean the same member.",
+    "high_yield": false,
+    "tags": [
+      "this"
+    ],
+    "source_pattern": "this pointer"
+  },
+  {
+    "id": "B-oop_cpp-068",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "easy",
+    "question": "Declaring a function inline gives the most benefit when the function is:",
+    "options": [
+      "Large with many nested loops",
+      "Recursive",
+      "Small and called frequently",
+      "Full of static variables"
+    ],
+    "answer": 2,
+    "explanation": "Inline expansion removes the call overhead, which pays off only for short, frequently called functions. Compilers normally ignore inline for large or recursive functions.",
+    "high_yield": true,
+    "tags": [
+      "inline"
+    ],
+    "source_pattern": "when inline functions are preferred"
+  },
+  {
+    "id": "B-oop_cpp-069",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "medium",
+    "question": "Which statement about inline functions is false?",
+    "options": [
+      "The function body is substituted at the place of the call",
+      "Making a function inline always reduces the size of the executable",
+      "inline is a request that the compiler may ignore",
+      "It avoids the overhead of a function call"
+    ],
+    "answer": 1,
+    "explanation": "Every call is replaced by a copy of the body, so the program usually becomes larger, not smaller. The other three statements are true.",
+    "high_yield": false,
+    "tags": [
+      "inline"
+    ],
+    "source_pattern": "which statement is false: inline"
+  },
+  {
+    "id": "B-oop_cpp-070",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "medium",
+    "question": "A member function whose body is written inside the class definition is treated by default as:",
+    "options": [
+      "A static function",
+      "A friend function",
+      "A virtual function",
+      "An inline function"
+    ],
+    "answer": 3,
+    "explanation": "Functions defined inside the class body are implicitly inline. Static, friend and virtual need their own keywords.",
+    "high_yield": false,
+    "tags": [
+      "inline"
+    ],
+    "source_pattern": "member functions defined in class are inline"
+  },
+  {
+    "id": "B-oop_cpp-072",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "easy",
+    "question": "Memory is allocated with new, and the program then loses the only pointer to it without calling delete. This situation is called a:",
+    "options": [
+      "Dangling pointer",
+      "Memory leak",
+      "Stack overflow",
+      "Segmentation fault"
+    ],
+    "answer": 1,
+    "explanation": "Allocated memory that can no longer be reached or freed is a memory leak. A dangling pointer is the opposite case: the pointer remains but the memory has been freed.",
+    "high_yield": true,
+    "tags": [
+      "new-delete",
+      "memory-leak"
+    ],
+    "source_pattern": "memory leak definition"
+  },
+  {
+    "id": "B-oop_cpp-075",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "easy",
+    "question": "Memory obtained with `new` for a single object is released using the operator:",
+    "options": [
+      "remove",
+      "delete",
+      "release",
+      "dispose"
+    ],
+    "answer": 1,
+    "explanation": "delete calls the destructor and returns the memory that new allocated. remove, release and dispose are not C++ operators.",
+    "high_yield": false,
+    "tags": [
+      "new-delete"
+    ],
+    "source_pattern": "new / delete operators"
+  },
+  {
+    "id": "B-oop_cpp-076",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "medium",
+    "question": "Which of the following is a valid destructor prototype for a class named `Queue`?",
+    "options": [
+      "void ~Queue();",
+      "~Queue(int);",
+      "~Queue();",
+      "Queue~();"
+    ],
+    "answer": 2,
+    "explanation": "A destructor is the class name preceded by ~, with no return type and no parameters. Writing void or a parameter is a compile-time error.",
+    "high_yield": true,
+    "tags": [
+      "destructor",
+      "prototype"
+    ],
+    "source_pattern": "valid constructor/destructor prototype"
+  },
+  {
+    "id": "B-oop_cpp-077",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "medium",
+    "question": "A class has one static data member and one non-static data member. If 5 objects of the class are created, how many copies of the static data member exist?",
+    "options": [
+      "5",
+      "0",
+      "6",
+      "1"
+    ],
+    "answer": 3,
+    "explanation": "A static data member belongs to the class, so there is a single copy shared by all objects. Only the non-static member is repeated in each of the 5 objects.",
+    "high_yield": true,
+    "tags": [
+      "static",
+      "data-member"
+    ],
+    "source_pattern": "static members belong to the class"
+  },
+  {
+    "id": "B-oop_cpp-078",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "medium",
+    "question": "Which statement about the constructors and destructors of a class is correct?",
+    "options": [
+      "A class can have many constructors but only one destructor",
+      "A class can have only one constructor and only one destructor",
+      "A class can have only one constructor but many destructors",
+      "A class can have many constructors and many destructors"
+    ],
+    "answer": 0,
+    "explanation": "Constructors can be overloaded with different parameter lists. A destructor takes no arguments, so it cannot be overloaded and a class has exactly one.",
+    "high_yield": true,
+    "tags": [
+      "constructor",
+      "destructor",
+      "overloading"
+    ],
+    "source_pattern": "constructor / destructor properties"
+  },
+  {
+    "id": "B-oop_cpp-079",
+    "section": "B",
+    "topic": "oop_cpp",
+    "difficulty": "medium",
+    "question": "Which of the following member functions does NOT receive the `this` pointer?",
+    "options": [
+      "A constructor",
+      "A destructor",
+      "A static member function",
+      "A const member function"
+    ],
+    "answer": 2,
+    "explanation": "A static member function belongs to the class and is not called on an object, so it has no this pointer. Constructors, destructors and const member functions all work on a particular object.",
+    "high_yield": false,
+    "tags": [
+      "this",
+      "static"
+    ],
+    "source_pattern": "this pointer"
+  }
 ]

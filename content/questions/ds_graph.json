@@ -1,90 +1,10 @@
 [
   {
-    "id": "B-ds_graph-001",
-    "section": "B",
-    "topic": "ds_graph",
-    "difficulty": "easy",
-    "question": "An undirected graph has adjacency lists (neighbours in alphabetical order) A: B, C; B: A, D, E; C: A, F; D: B; E: B, F; F: C, E. What is the BFS visit order starting at A?",
-    "options": [
-      "A B D E F C",
-      "A B D C E F",
-      "A B C D E F",
-      "A C B F E D"
-    ],
-    "answer": 2,
-    "explanation": "Queue-based. A -> enqueue B, C. B -> D, E. C -> F. Then D, E, F add nothing new. Order A B C D E F. The depth-first order of the same graph is A B D E F C.",
-    "high_yield": true,
-    "tags": [
-      "bfs"
-    ],
-    "source_pattern": "BFS order on adjacency list"
-  },
-  {
-    "id": "B-ds_graph-002",
-    "section": "B",
-    "topic": "ds_graph",
-    "difficulty": "medium",
-    "question": "For the same graph (A: B, C; B: A, D, E; C: A, F; D: B; E: B, F; F: C, E), what is the recursive DFS order starting at A, visiting neighbours alphabetically?",
-    "options": [
-      "A B C D E F",
-      "A B D E F C",
-      "A C F E B D",
-      "A B E F C D"
-    ],
-    "answer": 1,
-    "explanation": "A, then B (first neighbour), D (dead end), back to B, then E, then F, then C. Order A B D E F C. Stopping early at D and returning to A would miss E, F.",
-    "high_yield": true,
-    "tags": [
-      "dfs"
-    ],
-    "source_pattern": "DFS order on adjacency list"
-  },
-  {
-    "id": "B-ds_graph-003",
-    "section": "B",
-    "topic": "ds_graph",
-    "difficulty": "medium",
-    "question": "Edges of an undirected graph: A-B, A-D, B-C, B-E, C-F, D-E, E-F, E-G. BFS starts at D and visits neighbours alphabetically. What is the order?",
-    "options": [
-      "D A E B F G C",
-      "D A B C F E G",
-      "D A B E C F G",
-      "D E A B G F C"
-    ],
-    "answer": 0,
-    "explanation": "D's neighbours: A, E. A adds B; E adds F, G (B already seen); B adds C. Order D A E B F G C; DFS would give D A B C F E G.",
-    "high_yield": true,
-    "tags": [
-      "bfs"
-    ]
-  },
-  {
-    "id": "B-ds_graph-004",
-    "section": "B",
-    "topic": "ds_graph",
-    "difficulty": "easy",
-    "question": "How many edges does a complete undirected graph on 8 vertices have?",
-    "options": [
-      "56",
-      "64",
-      "36",
-      "28"
-    ],
-    "answer": 3,
-    "explanation": "Every pair is joined: n(n-1)/2 = 8*7/2 = 28. 56 = n(n-1) counts each edge twice (directed graph).",
-    "high_yield": true,
-    "tags": [
-      "graph",
-      "formula"
-    ],
-    "source_pattern": "edges in complete graph"
-  },
-  {
     "id": "B-ds_graph-005",
     "section": "B",
     "topic": "ds_graph",
-    "difficulty": "easy",
-    "question": "An undirected simple graph has 10 edges. What is the sum of the degrees of all its vertices?",
+    "difficulty": "medium",
+    "question": "An undirected graph has 10 edges. What is the sum of the degrees of all its vertices?",
     "options": [
       "10",
       "5",
@@ -92,529 +12,304 @@
       "100"
     ],
     "answer": 2,
-    "explanation": "Handshaking lemma: each edge adds 1 to the degree of both endpoints, so sum of degrees = 2E = 20.",
-    "high_yield": true,
+    "explanation": "Every edge adds 1 to the degree of each of its two end vertices, so the sum of all degrees is twice the number of edges: 2 x 10 = 20.",
+    "high_yield": false,
     "tags": [
-      "graph",
       "degree"
     ],
-    "source_pattern": "handshaking lemma"
-  },
-  {
-    "id": "B-ds_graph-006",
-    "section": "B",
-    "topic": "ds_graph",
-    "difficulty": "medium",
-    "question": "Which statement about a graph with V vertices and E edges is correct?",
-    "options": [
-      "An adjacency matrix needs O(V^2) space regardless of E",
-      "An adjacency list needs O(V^2) space",
-      "An adjacency matrix needs O(V + E) space",
-      "Checking whether edge (u, v) exists takes O(V) in a matrix"
-    ],
-    "answer": 0,
-    "explanation": "The matrix is always V x V. An adjacency list takes O(V + E). Edge lookup is O(1) in a matrix, O(degree) in a list.",
-    "high_yield": true,
-    "tags": [
-      "representation"
-    ],
-    "source_pattern": "adjacency matrix vs list"
+    "source_pattern": "degree of a node"
   },
   {
     "id": "B-ds_graph-007",
     "section": "B",
     "topic": "ds_graph",
-    "difficulty": "easy",
+    "difficulty": "medium",
     "question": "A connected undirected graph has 12 vertices. How many edges does any spanning tree of it have?",
     "options": [
       "12",
+      "11",
       "13",
-      "6",
-      "11"
+      "6"
     ],
-    "answer": 3,
-    "explanation": "A tree on V vertices has V - 1 edges: more would create a cycle, fewer would leave it disconnected.",
-    "high_yield": true,
+    "answer": 1,
+    "explanation": "A spanning tree is a tree that contains all the vertices, and a tree on n vertices has n - 1 edges: 12 - 1 = 11.",
+    "high_yield": false,
     "tags": [
       "spanning-tree"
     ],
-    "source_pattern": "spanning tree edge count"
-  },
-  {
-    "id": "B-ds_graph-008",
-    "section": "B",
-    "topic": "ds_graph",
-    "difficulty": "medium",
-    "question": "Weighted undirected graph edges: A-B(4), A-C(2), B-C(1), B-D(5), C-D(8), C-E(10), D-E(2), D-F(6), E-F(3). What is the total weight of its minimum spanning tree?",
-    "options": [
-      "12",
-      "13",
-      "15",
-      "18"
-    ],
-    "answer": 1,
-    "explanation": "Kruskal (sort edges, skip cycles): B-C(1), A-C(2), D-E(2), E-F(3), B-D(5) = 13. A-B(4) is rejected because A and B are already connected through C.",
-    "high_yield": true,
-    "tags": [
-      "mst",
-      "kruskal"
-    ],
-    "source_pattern": "MST total weight"
-  },
-  {
-    "id": "B-ds_graph-009",
-    "section": "B",
-    "topic": "ds_graph",
-    "difficulty": "medium",
-    "question": "Kruskal's algorithm is run on the graph with edges A-B(4), A-C(2), B-C(1), B-D(5), C-D(8), C-E(10), D-E(2), D-F(6), E-F(3) (ties broken by listing order). Which edge is the FIFTH one accepted into the MST?",
-    "options": [
-      "A-B(4)",
-      "B-D(5)",
-      "C-D(8)",
-      "D-F(6)"
-    ],
-    "answer": 1,
-    "explanation": "Sorted: B-C(1), A-C(2), D-E(2), E-F(3), A-B(4), B-D(5), ... Accepted in order: B-C, A-C, D-E, E-F, B-D. A-B(4) forms a cycle with A-C, B-C and is rejected, so the fifth accepted edge is B-D.",
-    "high_yield": false,
-    "tags": [
-      "mst",
-      "kruskal"
-    ]
-  },
-  {
-    "id": "B-ds_graph-010",
-    "section": "B",
-    "topic": "ds_graph",
-    "difficulty": "medium",
-    "question": "Prim's algorithm starts at vertex A on the graph A-B(4), A-C(2), B-C(1), B-D(5), C-D(8), C-E(10), D-E(2), D-F(6), E-F(3). In what order are vertices added to the tree?",
-    "options": [
-      "A C B D F E",
-      "A B C D E F",
-      "A C B D E F",
-      "A C D B E F"
-    ],
-    "answer": 2,
-    "explanation": "Cheapest crossing edge each time: A-C(2), C-B(1), B-D(5) (D-E(2) is not yet crossing), D-E(2), E-F(3). Order A C B D E F, total weight 13.",
-    "high_yield": false,
-    "tags": [
-      "mst",
-      "prim"
-    ]
-  },
-  {
-    "id": "B-ds_graph-011",
-    "section": "B",
-    "topic": "ds_graph",
-    "difficulty": "medium",
-    "question": "Using Dijkstra from A on the graph A-B(4), A-C(2), B-C(1), B-D(5), C-D(8), C-E(10), D-E(2), D-F(6), E-F(3), what is the shortest distance from A to F?",
-    "options": [
-      "13",
-      "14",
-      "10",
-      "16"
-    ],
-    "answer": 0,
-    "explanation": "Distances: C = 2, B = 3 (via C), D = 8 (via B, 3+5), E = 10 (via D, 8+2), F = 13 (via E, 10+3). Going through D directly gives 8+6 = 14, which is worse.",
-    "high_yield": true,
-    "tags": [
-      "dijkstra",
-      "shortest-path"
-    ],
-    "source_pattern": "Dijkstra shortest distance"
-  },
-  {
-    "id": "B-ds_graph-012",
-    "section": "B",
-    "topic": "ds_graph",
-    "difficulty": "medium",
-    "question": "For Dijkstra from A on the same graph, in what order are vertices finalised (extracted from the priority queue)?",
-    "options": [
-      "A B C D E F",
-      "A C B E D F",
-      "A C B D F E",
-      "A C B D E F"
-    ],
-    "answer": 3,
-    "explanation": "Smallest tentative distance is extracted each time: A(0), C(2), B(3), D(8), E(10), F(13). Order A C B D E F.",
-    "high_yield": false,
-    "tags": [
-      "dijkstra"
-    ]
-  },
-  {
-    "id": "B-ds_graph-013",
-    "section": "B",
-    "topic": "ds_graph",
-    "difficulty": "medium",
-    "question": "A DAG has directed edges A->C, B->C, B->D, C->E, D->F, E->F. Which is a valid topological order?",
-    "options": [
-      "A C B D E F",
-      "B A D C E F",
-      "B D A C F E",
-      "A D B C E F"
-    ],
-    "answer": 1,
-    "explanation": "Every edge must point forward. 'A C B ...' puts C before B although B->C; 'B D A C F E' puts F before E although E->F; 'A D B ...' puts D before B although B->D.",
-    "high_yield": true,
-    "tags": [
-      "topological-sort"
-    ],
-    "source_pattern": "valid topological order"
-  },
-  {
-    "id": "B-ds_graph-014",
-    "section": "B",
-    "topic": "ds_graph",
-    "difficulty": "hard",
-    "question": "How many different topological orderings does the DAG with edges A->C, B->C, B->D, C->E, D->F, E->F have?",
-    "options": [
-      "5",
-      "6",
-      "7",
-      "12"
-    ],
-    "answer": 2,
-    "explanation": "Enumerating all 720 permutations and keeping those consistent with every edge leaves 7: ABCDEF, ABCEDF, ABDCEF, BACDEF, BACEDF, BADCEF, BDACEF.",
-    "high_yield": false,
-    "tags": [
-      "topological-sort",
-      "counting"
-    ]
-  },
-  {
-    "id": "B-ds_graph-015",
-    "section": "B",
-    "topic": "ds_graph",
-    "difficulty": "medium",
-    "question": "Kahn's algorithm (repeatedly remove a vertex of in-degree 0, picking the alphabetically smallest) runs on edges P->S, P->T, Q->T, R->U, S->U, T->U. What order is produced?",
-    "options": [
-      "P S T Q R U",
-      "Q P R S T U",
-      "P Q S T R U",
-      "P Q R S T U"
-    ],
-    "answer": 3,
-    "explanation": "Initial in-degree-0 vertices: P, Q, R. Take P (frees S), then Q (frees T), then R, S, T, finally U (needs R, S, T). Order P Q R S T U.",
-    "high_yield": false,
-    "tags": [
-      "topological-sort",
-      "kahn"
-    ]
-  },
-  {
-    "id": "B-ds_graph-016",
-    "section": "B",
-    "topic": "ds_graph",
-    "difficulty": "easy",
-    "question": "Topological sorting is possible only for",
-    "options": [
-      "directed acyclic graphs",
-      "any undirected graph",
-      "any directed graph",
-      "complete graphs only"
-    ],
-    "answer": 0,
-    "explanation": "A directed cycle makes it impossible to place every vertex before the vertices it points to. Undirected edges have no direction to respect.",
-    "high_yield": true,
-    "tags": [
-      "topological-sort"
-    ],
-    "source_pattern": "topological sort precondition"
-  },
-  {
-    "id": "B-ds_graph-017",
-    "section": "B",
-    "topic": "ds_graph",
-    "difficulty": "easy",
-    "question": "A graph has vertices 1..9 and edges 1-2, 2-3, 4-5, 6-7, 7-8, 8-6. How many connected components does it have?",
-    "options": [
-      "3",
-      "4",
-      "5",
-      "9"
-    ],
-    "answer": 1,
-    "explanation": "Components: {1,2,3}, {4,5}, {6,7,8} and the isolated vertex {9} = 4. Forgetting isolated vertices is the usual slip.",
-    "high_yield": false,
-    "tags": [
-      "components"
-    ]
-  },
-  {
-    "id": "B-ds_graph-018",
-    "section": "B",
-    "topic": "ds_graph",
-    "difficulty": "medium",
-    "question": "Dijkstra's algorithm may give wrong shortest paths when the graph has",
-    "options": [
-      "more than one component",
-      "parallel edges of equal weight",
-      "a vertex with degree 1",
-      "negative edge weights"
-    ],
-    "answer": 3,
-    "explanation": "Once a vertex is finalised Dijkstra never revisits it, which is only safe when no later path can be cheaper; negative edges break that. Use Bellman-Ford (O(VE)) instead.",
-    "high_yield": true,
-    "tags": [
-      "dijkstra",
-      "bellman-ford"
-    ],
-    "source_pattern": "Dijkstra limitation"
-  },
-  {
-    "id": "B-ds_graph-019",
-    "section": "B",
-    "topic": "ds_graph",
-    "difficulty": "medium",
-    "question": "Which gives the time complexity of BFS on a graph stored as adjacency lists?",
-    "options": [
-      "O(V * E)",
-      "O(V^2) always",
-      "O(V + E)",
-      "O(E log V)"
-    ],
-    "answer": 2,
-    "explanation": "Each vertex is enqueued once and each adjacency list is scanned once. With an adjacency matrix BFS costs O(V^2).",
-    "high_yield": true,
-    "tags": [
-      "bfs",
-      "complexity"
-    ],
-    "source_pattern": "BFS/DFS complexity"
-  },
-  {
-    "id": "B-ds_graph-020",
-    "section": "B",
-    "topic": "ds_graph",
-    "difficulty": "easy",
-    "question": "The Floyd-Warshall all-pairs shortest path algorithm runs in",
-    "options": [
-      "O(V^3)",
-      "O(V^2)",
-      "O(V E)",
-      "O(V log V)"
-    ],
-    "answer": 0,
-    "explanation": "Three nested loops over k, i, j, each running V times.",
-    "high_yield": false,
-    "tags": [
-      "floyd-warshall"
-    ]
-  },
-  {
-    "id": "B-ds_graph-021",
-    "section": "B",
-    "topic": "ds_graph",
-    "difficulty": "medium",
-    "question": "Prim's algorithm on a graph stored as an adjacency matrix, with a simple array to find the minimum key, takes",
-    "options": [
-      "O(V^2)",
-      "O(E log E)",
-      "O(V + E)",
-      "O(V^3)"
-    ],
-    "answer": 0,
-    "explanation": "V rounds, each scanning an array of V keys and relaxing a row of V entries. Kruskal's is O(E log E) because of the sort.",
-    "high_yield": false,
-    "tags": [
-      "prim",
-      "complexity"
-    ]
-  },
-  {
-    "id": "B-ds_graph-022",
-    "section": "B",
-    "topic": "ds_graph",
-    "difficulty": "medium",
-    "question": "A graph can be 2-coloured (is bipartite) if and only if it",
-    "options": [
-      "contains no cycle at all",
-      "is a tree",
-      "has an even number of vertices",
-      "contains no odd-length cycle"
-    ],
-    "answer": 3,
-    "explanation": "Alternate colours along every cycle: an odd cycle forces two adjacent vertices to share a colour. Even cycles are fine, so not only trees are bipartite.",
-    "high_yield": false,
-    "tags": [
-      "bipartite"
-    ]
-  },
-  {
-    "id": "B-ds_graph-023",
-    "section": "B",
-    "topic": "ds_graph",
-    "difficulty": "hard",
-    "question": "A connected undirected graph has exactly two vertices of odd degree and all others of even degree. Which statement holds?",
-    "options": [
-      "It has an Euler circuit but no Euler path",
-      "It has both an Euler circuit and an Euler path",
-      "It has an Euler path but no Euler circuit",
-      "It has neither"
-    ],
-    "answer": 2,
-    "explanation": "An Euler path exists iff 0 or 2 vertices have odd degree; a circuit needs 0 odd vertices. With exactly 2, the path must start at one and end at the other.",
-    "high_yield": false,
-    "tags": [
-      "euler"
-    ]
-  },
-  {
-    "id": "B-ds_graph-024",
-    "section": "B",
-    "topic": "ds_graph",
-    "difficulty": "hard",
-    "question": "By Cayley's formula, how many distinct labelled spanning trees does the complete graph K4 have?",
-    "options": [
-      "8",
-      "16",
-      "12",
-      "24"
-    ],
-    "answer": 1,
-    "explanation": "n^(n-2) = 4^2 = 16. (K3 has 3 and K5 has 125.)",
-    "high_yield": false,
-    "tags": [
-      "spanning-tree",
-      "counting"
-    ]
-  },
-  {
-    "id": "B-ds_graph-025",
-    "section": "B",
-    "topic": "ds_graph",
-    "difficulty": "easy",
-    "question": "What is the maximum number of edges in a simple directed graph (no self-loops, no parallel edges) on 6 vertices?",
-    "options": [
-      "15",
-      "30",
-      "36",
-      "21"
-    ],
-    "answer": 1,
-    "explanation": "Each ordered pair (u, v) with u != v can be an edge: 6*5 = 30. 15 is the undirected count; 36 would allow self-loops.",
-    "high_yield": false,
-    "tags": [
-      "graph",
-      "formula"
-    ]
+    "source_pattern": "spanning tree edges"
   },
   {
     "id": "B-ds_graph-026",
     "section": "B",
     "topic": "ds_graph",
-    "difficulty": "easy",
-    "question": "In an unweighted graph, which traversal finds the minimum number of edges from a source to every reachable vertex?",
-    "options": [
-      "Breadth-first search",
-      "Depth-first search",
-      "Preorder traversal",
-      "Topological sort"
-    ],
-    "answer": 0,
-    "explanation": "BFS discovers vertices level by level, so the level at which a vertex is first reached is its shortest hop distance. DFS can reach a vertex by a long path first.",
-    "high_yield": true,
-    "tags": [
-      "bfs",
-      "shortest-path"
-    ],
-    "source_pattern": "BFS shortest path in unweighted graph"
-  },
-  {
-    "id": "B-ds_graph-027",
-    "section": "B",
-    "topic": "ds_graph",
     "difficulty": "medium",
-    "question": "A forest has 10 vertices and 3 trees (components). How many edges does it have?",
+    "question": "In an unweighted graph, which traversal reaches every vertex from the source using the minimum number of edges?",
     "options": [
-      "9",
-      "6",
-      "7",
-      "13"
+      "Depth-first search",
+      "Breadth-first search",
+      "Preorder traversal",
+      "Postorder traversal"
     ],
-    "answer": 2,
-    "explanation": "Each tree on k vertices has k - 1 edges, so edges = V - components = 10 - 3 = 7.",
+    "answer": 1,
+    "explanation": "BFS explores the graph level by level, so a vertex is first reached along a path with the fewest edges. DFS may reach the same vertex along a much longer path.",
     "high_yield": false,
     "tags": [
-      "forest",
-      "formula"
-    ]
+      "bfs"
+    ],
+    "source_pattern": "BFS property"
   },
   {
     "id": "B-ds_graph-028",
     "section": "B",
     "topic": "ds_graph",
     "difficulty": "easy",
-    "question": "Which data structure does an iterative depth-first search use to remember where to go back to?",
+    "question": "Which data structure is used to implement depth-first search of a graph?",
     "options": [
       "Queue",
-      "Min-heap",
-      "Hash set only",
-      "Stack"
-    ],
-    "answer": 3,
-    "explanation": "LIFO order explores the most recently discovered vertex first (recursion uses the call stack). BFS replaces the stack by a queue.",
-    "high_yield": false,
-    "tags": [
-      "dfs"
-    ]
-  },
-  {
-    "id": "B-ds_graph-029",
-    "section": "B",
-    "topic": "ds_graph",
-    "difficulty": "medium",
-    "question": "If all edge weights of a connected graph are distinct, then its minimum spanning tree is",
-    "options": [
-      "not necessarily unique",
-      "always a path",
-      "unique",
-      "always a star"
-    ],
-    "answer": 2,
-    "explanation": "With distinct weights every cut has a single lightest edge, so Kruskal and Prim cannot make a different choice. Ties in weight are what create multiple MSTs.",
-    "high_yield": false,
-    "tags": [
-      "mst"
-    ]
-  },
-  {
-    "id": "B-ds_graph-030",
-    "section": "B",
-    "topic": "ds_graph",
-    "difficulty": "medium",
-    "question": "Bellman-Ford single-source shortest paths takes",
-    "options": [
-      "O(V + E)",
-      "O(V * E)",
-      "O(E log V)",
-      "O(V^2 log V)"
+      "Stack",
+      "Heap",
+      "Hash table"
     ],
     "answer": 1,
-    "explanation": "V - 1 rounds, each relaxing all E edges; an extra round detects negative cycles.",
-    "high_yield": false,
+    "explanation": "DFS goes as deep as possible and then backtracks to the most recently visited vertex, which is last-in first-out: a stack (or the recursion stack). A queue gives BFS.",
+    "high_yield": true,
     "tags": [
-      "bellman-ford",
-      "complexity"
-    ]
+      "dfs",
+      "stack"
+    ],
+    "source_pattern": "DFS uses a stack"
   },
   {
-    "id": "B-ds_graph-031",
+    "id": "B-ds_graph-032",
+    "section": "B",
+    "topic": "ds_graph",
+    "difficulty": "easy",
+    "question": "Which data structure is used for breadth-first traversal of a graph?",
+    "options": [
+      "Stack",
+      "Tree",
+      "Array of pointers",
+      "Queue"
+    ],
+    "answer": 3,
+    "explanation": "BFS visits vertices in the order in which they were discovered, first-in first-out, so it keeps them in a queue. A stack is used by DFS.",
+    "high_yield": true,
+    "tags": [
+      "bfs",
+      "queue"
+    ],
+    "source_pattern": "BFS uses a queue"
+  },
+  {
+    "id": "B-ds_graph-033",
     "section": "B",
     "topic": "ds_graph",
     "difficulty": "medium",
-    "question": "In the adjacency matrix of a directed graph, the number of 1s in row i gives",
+    "question": "Which of the following pairs is correctly matched?",
     "options": [
-      "the out-degree of vertex i",
-      "the in-degree of vertex i",
-      "the total degree of vertex i",
-      "the number of paths from i"
+      "BFS - Stack, DFS - Queue",
+      "BFS - Queue, DFS - Queue",
+      "BFS - Stack, DFS - Stack",
+      "BFS - Queue, DFS - Stack"
+    ],
+    "answer": 3,
+    "explanation": "Breadth-first search needs FIFO order (queue); depth-first search needs LIFO order (stack or recursion). Swapping the two is the standard trap.",
+    "high_yield": true,
+    "tags": [
+      "bfs",
+      "dfs"
+    ],
+    "source_pattern": "BFS queue / DFS stack"
+  },
+  {
+    "id": "B-ds_graph-034",
+    "section": "B",
+    "topic": "ds_graph",
+    "difficulty": "easy",
+    "question": "Which of the following are the two standard graph traversal algorithms?",
+    "options": [
+      "BFS and DFS",
+      "Prim's and Kruskal's",
+      "Dijkstra's and Floyd-Warshall",
+      "Merge sort and Quick sort"
     ],
     "answer": 0,
-    "explanation": "Entry (i, j) = 1 means edge i -> j, so row i lists outgoing edges; column i lists incoming edges. In an undirected graph both equal the degree.",
+    "explanation": "Graphs are traversed breadth-first (BFS) or depth-first (DFS). Prim's and Kruskal's build minimum spanning trees; Dijkstra's and Floyd-Warshall find shortest paths.",
+    "high_yield": true,
+    "tags": [
+      "bfs",
+      "dfs",
+      "traversal"
+    ],
+    "source_pattern": "graph traversals are BFS and DFS"
+  },
+  {
+    "id": "B-ds_graph-035",
+    "section": "B",
+    "topic": "ds_graph",
+    "difficulty": "easy",
+    "question": "The degree of a vertex in an undirected graph is",
+    "options": [
+      "the total number of edges in the graph",
+      "the total number of vertices in the graph",
+      "the number of edges incident on that vertex",
+      "the length of the longest path starting from that vertex"
+    ],
+    "answer": 2,
+    "explanation": "Degree counts the edges that meet at the vertex. The total number of edges in the graph is a property of the whole graph, not of one vertex.",
+    "high_yield": true,
+    "tags": [
+      "degree"
+    ],
+    "source_pattern": "degree of a node"
+  },
+  {
+    "id": "B-ds_graph-036",
+    "section": "B",
+    "topic": "ds_graph",
+    "difficulty": "hard",
+    "question": "Pick the WRONG statement about calculating the degree of a vertex in an undirected graph.",
+    "options": [
+      "Each ordinary edge at the vertex is counted as 1",
+      "A self-loop at the vertex is counted as 2",
+      "It is the sum of all the edges in the graph",
+      "It is the count of edge ends that meet at the vertex"
+    ],
+    "answer": 2,
+    "explanation": "Degree is local to one vertex: every ordinary edge at it counts 1 and a self-loop counts 2 because both of its ends meet there. The number of edges in the whole graph is not the degree of any vertex.",
+    "high_yield": true,
+    "tags": [
+      "degree",
+      "wrong-statement"
+    ],
+    "source_pattern": "wrong statement about degree"
+  },
+  {
+    "id": "B-ds_graph-037",
+    "section": "B",
+    "topic": "ds_graph",
+    "difficulty": "easy",
+    "question": "Which algorithm is used to find the shortest path from a single source vertex in a weighted graph?",
+    "options": [
+      "Prim's algorithm",
+      "Dijkstra's algorithm",
+      "Kruskal's algorithm",
+      "Depth-first search"
+    ],
+    "answer": 1,
+    "explanation": "Dijkstra's algorithm gives the shortest paths from one source to all other vertices when weights are non-negative. Prim's and Kruskal's build a minimum spanning tree, which is a different problem.",
+    "high_yield": true,
+    "tags": [
+      "dijkstra",
+      "algorithm-by-name"
+    ],
+    "source_pattern": "Dijkstra is shortest path"
+  },
+  {
+    "id": "B-ds_graph-038",
+    "section": "B",
+    "topic": "ds_graph",
+    "difficulty": "easy",
+    "question": "Which algorithm is used to find a minimum spanning tree of a weighted graph?",
+    "options": [
+      "Prim's algorithm",
+      "Dijkstra's algorithm",
+      "Floyd-Warshall algorithm",
+      "Bellman-Ford algorithm"
+    ],
+    "answer": 0,
+    "explanation": "Prim's (and Kruskal's) algorithm finds a minimum spanning tree. Dijkstra's, Bellman-Ford and Floyd-Warshall are all shortest-path algorithms.",
+    "high_yield": true,
+    "tags": [
+      "mst",
+      "prim",
+      "algorithm-by-name"
+    ],
+    "source_pattern": "Prim/Kruskal are MST"
+  },
+  {
+    "id": "B-ds_graph-039",
+    "section": "B",
+    "topic": "ds_graph",
+    "difficulty": "hard",
+    "question": "Which algorithm builds a minimum spanning tree by taking the edges in increasing order of weight and skipping any edge that would form a cycle?",
+    "options": [
+      "Kruskal's algorithm",
+      "Prim's algorithm",
+      "Dijkstra's algorithm",
+      "Breadth-first search"
+    ],
+    "answer": 0,
+    "explanation": "Kruskal's algorithm sorts all edges and adds them one by one, rejecting an edge if it closes a cycle. Prim's grows a single tree outwards from a start vertex instead.",
     "high_yield": false,
     "tags": [
-      "representation"
-    ]
+      "mst",
+      "kruskal",
+      "algorithm-by-name"
+    ],
+    "source_pattern": "Kruskal and cycles"
+  },
+  {
+    "id": "B-ds_graph-040",
+    "section": "B",
+    "topic": "ds_graph",
+    "difficulty": "medium",
+    "question": "Which of the following algorithms is commonly used to detect a cycle in a graph?",
+    "options": [
+      "Dijkstra's algorithm",
+      "Prim's algorithm",
+      "Depth-first search",
+      "Floyd-Warshall algorithm"
+    ],
+    "answer": 2,
+    "explanation": "During DFS, meeting a vertex that is already on the current path (a back edge) shows a cycle. The other three are shortest-path or spanning-tree algorithms, not cycle detectors.",
+    "high_yield": false,
+    "tags": [
+      "dfs",
+      "cycle"
+    ],
+    "source_pattern": "DFS detects cycles"
+  },
+  {
+    "id": "B-ds_graph-041",
+    "section": "B",
+    "topic": "ds_graph",
+    "difficulty": "medium",
+    "question": "Which of the following operations can create a cycle in an undirected graph?",
+    "options": [
+      "Adding an edge between two vertices that are already connected by a path",
+      "Removing an edge from the graph",
+      "Removing a vertex from the graph",
+      "Running BFS from any vertex"
+    ],
+    "answer": 0,
+    "explanation": "If two vertices are already joined by a path, a new edge between them closes that path into a cycle. Removing edges or vertices can only break cycles, and a traversal does not change the graph.",
+    "high_yield": false,
+    "tags": [
+      "cycle"
+    ],
+    "source_pattern": "what creates a cycle"
+  },
+  {
+    "id": "B-ds_graph-042",
+    "section": "B",
+    "topic": "ds_graph",
+    "difficulty": "easy",
+    "question": "A connected graph that has no cycles is called a",
+    "options": [
+      "complete graph",
+      "directed graph",
+      "weighted graph",
+      "tree"
+    ],
+    "answer": 3,
+    "explanation": "A tree is a connected acyclic graph, which is why a tree with n vertices has exactly n - 1 edges. A complete graph has an edge between every pair of vertices and is full of cycles.",
+    "high_yield": false,
+    "tags": [
+      "terminology",
+      "tree"
+    ],
+    "source_pattern": "graph terminology"
   }
 ]

@@ -1,0 +1,83 @@
+id: q_mensuration
+title: "Mensuration: Areas & Volumes"
+section: A
+group: "Quantitative Aptitude"
+summary: "A short formula sheet for the rare mensuration question in C-CAT: areas of rectangle, square, triangle and circle, and the volume and wall area of a room."
+est_minutes: 32
+concepts:
+  - heading: "What the paper asks"
+    body_md: |
+      Mensuration is **rare**: one item in the June 2019 paper and none in the other papers and reports. That item: "A hall is 15 m long and 12 m broad. If the sum of the areas of the floor and the ceiling is equal to the sum of the areas of the four walls, the volume of the hall is" (1200 m³). Prepare the basic formulas below and stop there. Geometry theorems, trigonometry, heights and distances, cones, spheres and frustums are not reported.
+  - heading: "Plane figures"
+    body_md: |
+      | Figure | Area | Perimeter |
+      |---|---|---|
+      | Rectangle (l, b) | l × b | 2(l + b) |
+      | Square (side a) | a² | 4a |
+      | Triangle (base b, height h) | ½ × b × h | sum of sides |
+      | Right triangle (legs p, q) | ½ × p × q | |
+      | Circle (radius r) | πr² | 2πr |
+
+      Take π = 22/7 unless told otherwise; radii are then multiples of 7. Common right triangles: 3-4-5, 6-8-10, 5-12-13, 8-15-17.
+  - heading: "Room, hall and box (cuboid) and cube"
+    body_md: |
+      For a room of length l, breadth b, height h:
+      - Volume = l × b × h
+      - Floor = ceiling = l × b
+      - **Area of four walls = 2(l + b) × h**
+      - Total surface area = 2(lb + bh + lh)
+
+      Cube of edge a: volume a³, total surface area 6a².
+
+      "Floor + ceiling = four walls" means 2lb = 2(l + b)h, so h = lb / (l + b).
+  - heading: "Typical one-liners"
+    body_md: |
+      - Sides in a ratio with a given perimeter: find the multiplier first, then the area.
+      - Circumference given, area asked: get r from 2πr.
+      - Cost of painting walls = area of four walls × rate.
+      - Number of tiles = floor area / area of one tile, in the same unit.
+      - Each side changed by x%: area changes by 2x + x²/100 percent (10% gives 21%).
+formulas:
+  - name: "Rectangle"
+    formula: "Area = l × b; Perimeter = 2(l + b)"
+    note: "Square: a² and 4a."
+  - name: "Triangle"
+    formula: "Area = ½ × base × height"
+    note: "Check for a right triangle first (6-8-10, 5-12-13)."
+  - name: "Circle"
+    formula: "Area = πr²; Circumference = 2πr"
+    note: "π = 22/7."
+  - name: "Room volume"
+    formula: "V = l × b × h"
+    note: "Cube: a³."
+  - name: "Four walls"
+    formula: "A = 2(l + b) × h"
+    note: "Floor and ceiling are not included."
+  - name: "Height when floor + ceiling = four walls"
+    formula: "h = l × b / (l + b)"
+    note: "15 × 12 / 27 = 20/3 m, volume 1200 m³ in the 2019 item."
+  - name: "Cube surface area"
+    formula: "6a²"
+    note: "Four side faces alone: 4a²."
+shortcuts:
+  - "Convert everything to one unit before dividing (tiles in cm, floors in m)."
+  - "A 10% increase in each side gives a 21% increase in area; 20% gives 44%."
+worked_examples:
+  - problem: "A hall is 24 m long and 12 m broad. The sum of the areas of the floor and the ceiling equals the sum of the areas of the four walls. Find the volume."
+    solution_md: "2 × 24 × 12 = 2 × (24 + 12) × h → 576 = 72h → h = 8 m. Volume = 24 × 12 × 8 = **2304 m³**."
+  - problem: "The circumference of a circle is 44 cm. Find its area."
+    solution_md: "2 × 22/7 × r = 44 → r = 7. Area = 22/7 × 49 = **154 cm²**."
+  - problem: "A room is 8 m × 6 m × 4 m. Cost of painting the four walls at Rs. 15 per m²?"
+    solution_md: "Walls = 2 × (8 + 6) × 4 = 112 m². Cost = 112 × 15 = **Rs. 1680**."
+traps:
+  - "Using the volume where the wall area is needed, or including floor and ceiling in 'four walls'."
+  - "Using the diameter as the radius."
+  - "Forgetting the ½ in the area of a triangle."
+  - "Dividing metres by centimetres in tile questions."
+  - "Doubling the percentage for an area change (10% per side is 21%, not 20%)."
+high_yield:
+  - "Hall with floor + ceiling area equal to the area of the four walls: find the volume."
+  - "Area of four walls = 2(l + b)h and painting cost."
+  - "Rectangle from ratio of sides and perimeter."
+  - "Circle area from circumference with π = 22/7."
+quiz_ids: [A-q_mensuration-001, A-q_mensuration-002, A-q_mensuration-003, A-q_mensuration-004, A-q_mensuration-005, A-q_mensuration-006, A-q_mensuration-007, A-q_mensuration-008]

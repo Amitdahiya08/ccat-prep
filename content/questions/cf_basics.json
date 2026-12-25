@@ -1,675 +1,1137 @@
 [
   {
-    "id": "B-cf_basics-001",
-    "section": "B",
+    "id": "A-cf_basics-001",
+    "section": "A",
     "topic": "cf_basics",
     "difficulty": "easy",
-    "question": "Which technology marked the first generation of computers?",
+    "question": "Which of the following is a volatile memory?",
     "options": [
-      "Transistors",
-      "Vacuum tubes",
-      "Integrated circuits",
-      "Microprocessors"
+      "Pen drive",
+      "RAM",
+      "Hard disk",
+      "ROM"
     ],
     "answer": 1,
-    "explanation": "First-generation machines (1940s-50s) switched with vacuum tubes. Transistors began the second generation, ICs the third, microprocessors the fourth.",
-    "high_yield": false,
-    "tags": [
-      "generations"
-    ]
-  },
-  {
-    "id": "B-cf_basics-002",
-    "section": "B",
-    "topic": "cf_basics",
-    "difficulty": "easy",
-    "question": "Transistors replaced vacuum tubes in which generation of computers?",
-    "options": [
-      "First",
-      "Third",
-      "Fourth",
-      "Second"
-    ],
-    "answer": 3,
-    "explanation": "Transistors made second-generation machines smaller, cooler and more reliable. Integrated circuits (many transistors on a chip) only arrive in the third generation.",
+    "explanation": "RAM loses its contents when the power goes off, so it is volatile. ROM, hard disks and pen drives keep their data without power.",
     "high_yield": true,
     "tags": [
-      "generations"
-    ]
-  },
-  {
-    "id": "B-cf_basics-003",
-    "section": "B",
-    "topic": "cf_basics",
-    "difficulty": "easy",
-    "question": "Integrated circuits (SSI/MSI) are the defining technology of which computer generation?",
-    "options": [
-      "Third",
-      "Second",
-      "Fourth",
-      "Fifth"
+      "memory",
+      "volatile"
     ],
-    "answer": 0,
-    "explanation": "Generation map: 1 vacuum tube, 2 transistor, 3 IC, 4 microprocessor/VLSI, 5 AI-oriented. SSI/MSI chips belong to the third.",
-    "high_yield": true,
-    "tags": [
-      "generations"
-    ]
+    "source_pattern": "which is a volatile memory"
   },
   {
-    "id": "B-cf_basics-004",
-    "section": "B",
+    "id": "A-cf_basics-002",
+    "section": "A",
     "topic": "cf_basics",
     "difficulty": "easy",
-    "question": "The microprocessor (a whole CPU on one chip) belongs to which generation?",
+    "question": "Which memory keeps its contents even after the computer is switched off?",
     "options": [
-      "Second",
-      "Third",
-      "Fourth",
-      "Fifth"
+      "RAM",
+      "Cache",
+      "ROM",
+      "Register"
     ],
     "answer": 2,
-    "explanation": "VLSI let a complete CPU sit on one chip (e.g. Intel 4004), which is the mark of the fourth generation, not the third (small-scale ICs).",
+    "explanation": "ROM is non-volatile. RAM, cache and registers are all volatile and are cleared when power is removed.",
     "high_yield": true,
     "tags": [
-      "generations"
-    ]
+      "memory",
+      "non-volatile"
+    ],
+    "source_pattern": "which memory is non-volatile"
   },
   {
-    "id": "B-cf_basics-005",
-    "section": "B",
+    "id": "A-cf_basics-003",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "Which of the following is NOT a volatile memory?",
+    "options": [
+      "CPU register",
+      "ROM",
+      "Cache memory",
+      "RAM"
+    ],
+    "answer": 1,
+    "explanation": "ROM retains its contents without power. RAM, cache and registers need power to hold data; cache is the tempting wrong pick because it is fast, but it is still volatile.",
+    "high_yield": true,
+    "tags": [
+      "memory",
+      "volatile"
+    ],
+    "source_pattern": "which is NOT volatile"
+  },
+  {
+    "id": "A-cf_basics-004",
+    "section": "A",
     "topic": "cf_basics",
     "difficulty": "easy",
-    "question": "Which of the following is the fastest storage in a computer?",
+    "question": "What is the full form of RAM?",
+    "options": [
+      "Random Access Memory",
+      "Read Access Memory",
+      "Rapid Access Memory",
+      "Random Application Memory"
+    ],
+    "answer": 0,
+    "explanation": "RAM = Random Access Memory: any location can be reached directly in the same time.",
+    "high_yield": true,
+    "tags": [
+      "memory",
+      "full-form"
+    ],
+    "source_pattern": "full form of RAM"
+  },
+  {
+    "id": "A-cf_basics-005",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "ROM stands for:",
+    "options": [
+      "Run Only Memory",
+      "Read Once Memory",
+      "Random Only Memory",
+      "Read Only Memory"
+    ],
+    "answer": 3,
+    "explanation": "ROM = Read Only Memory. In normal use its contents are read, not rewritten.",
+    "high_yield": true,
+    "tags": [
+      "memory",
+      "full-form"
+    ],
+    "source_pattern": "full form of ROM"
+  },
+  {
+    "id": "A-cf_basics-006",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "Access speed is the highest for which of the following?",
     "options": [
       "Cache memory",
       "Main memory (RAM)",
       "CPU registers",
-      "Hard disk"
+      "Solid-state drive"
     ],
     "answer": 2,
-    "explanation": "Registers sit inside the CPU and are accessed in one clock cycle, faster than cache, which is faster than RAM, which is far faster than disk.",
+    "explanation": "Registers sit inside the CPU and are the fastest storage. Cache is next, then RAM, then secondary storage such as an SSD.",
     "high_yield": true,
     "tags": [
-      "memory-hierarchy"
-    ]
-  },
-  {
-    "id": "B-cf_basics-006",
-    "section": "B",
-    "topic": "cf_basics",
-    "difficulty": "medium",
-    "question": "Arrange in decreasing order of access speed: RAM, registers, hard disk, cache.",
-    "options": [
-      "Registers, cache, RAM, hard disk",
-      "Cache, registers, RAM, hard disk",
-      "Registers, RAM, cache, hard disk",
-      "Registers, cache, hard disk, RAM"
+      "memory",
+      "hierarchy"
     ],
-    "answer": 0,
-    "explanation": "The memory hierarchy runs registers > cache > main memory > secondary storage. Speed falls and capacity rises as you go down.",
-    "high_yield": true,
-    "tags": [
-      "memory-hierarchy"
-    ]
+    "source_pattern": "fastest memory in the hierarchy"
   },
   {
-    "id": "B-cf_basics-007",
-    "section": "B",
-    "topic": "cf_basics",
-    "difficulty": "easy",
-    "question": "Cache memory is usually built from which type of memory cell?",
-    "options": [
-      "DRAM",
-      "EEPROM",
-      "Magnetic tape",
-      "SRAM"
-    ],
-    "answer": 3,
-    "explanation": "SRAM holds a bit in a flip-flop, needs no refresh and is fast but costly, which suits cache. DRAM (capacitor based) is used for main memory.",
-    "high_yield": true,
-    "tags": [
-      "cache",
-      "ram"
-    ]
-  },
-  {
-    "id": "B-cf_basics-008",
-    "section": "B",
-    "topic": "cf_basics",
-    "difficulty": "medium",
-    "question": "Why does DRAM need to be refreshed periodically?",
-    "options": [
-      "Its flip-flops lose power",
-      "Its capacitors leak charge",
-      "Its data is destroyed by reads only",
-      "The CPU clock drifts"
-    ],
-    "answer": 1,
-    "explanation": "A DRAM bit is a charge on a tiny capacitor that leaks away, so every row is rewritten every few milliseconds. SRAM uses flip-flops and needs no refresh.",
-    "high_yield": false,
-    "tags": [
-      "ram"
-    ]
-  },
-  {
-    "id": "B-cf_basics-009",
-    "section": "B",
-    "topic": "cf_basics",
-    "difficulty": "easy",
-    "question": "Which of the following memories is volatile?",
-    "options": [
-      "ROM",
-      "RAM",
-      "Flash memory",
-      "Hard disk"
-    ],
-    "answer": 1,
-    "explanation": "RAM loses contents when power is removed. ROM, flash and disks are non-volatile.",
-    "high_yield": true,
-    "tags": [
-      "ram",
-      "volatile"
-    ]
-  },
-  {
-    "id": "B-cf_basics-010",
-    "section": "B",
-    "topic": "cf_basics",
-    "difficulty": "easy",
-    "question": "The start-up firmware (BIOS) of a PC is stored in:",
-    "options": [
-      "Volatile DRAM",
-      "The CPU cache",
-      "Registers",
-      "Non-volatile ROM/flash"
-    ],
-    "answer": 3,
-    "explanation": "The BIOS must survive power-off, so it lives in non-volatile ROM or flash memory. DRAM, cache and registers are all volatile.",
-    "high_yield": false,
-    "tags": [
-      "rom",
-      "bios"
-    ]
-  },
-  {
-    "id": "B-cf_basics-011",
-    "section": "B",
-    "topic": "cf_basics",
-    "difficulty": "easy",
-    "question": "Which software translates a high-level program into machine code as a whole before execution?",
-    "options": [
-      "Compiler",
-      "Interpreter",
-      "Assembler",
-      "Loader"
-    ],
-    "answer": 0,
-    "explanation": "A compiler converts the whole source to object code first. An interpreter translates and runs line by line; an assembler handles assembly language only.",
-    "high_yield": true,
-    "tags": [
-      "translators"
-    ]
-  },
-  {
-    "id": "B-cf_basics-012",
-    "section": "B",
-    "topic": "cf_basics",
-    "difficulty": "easy",
-    "question": "An assembler converts:",
-    "options": [
-      "High-level code into assembly",
-      "Machine code into high-level code",
-      "Assembly language into machine code",
-      "Source code into bytecode only"
-    ],
-    "answer": 2,
-    "explanation": "Assembly uses mnemonics such as ADD and MOV; the assembler maps them one-to-one to machine instructions.",
-    "high_yield": true,
-    "tags": [
-      "translators"
-    ]
-  },
-  {
-    "id": "B-cf_basics-013",
-    "section": "B",
-    "topic": "cf_basics",
-    "difficulty": "medium",
-    "question": "Which system program combines several object modules and library routines into one executable?",
-    "options": [
-      "Loader",
-      "Compiler",
-      "Linker",
-      "Debugger"
-    ],
-    "answer": 2,
-    "explanation": "The linker resolves external references and joins object modules. The loader then places the executable in memory to run. Compiler only produces object code.",
-    "high_yield": false,
-    "tags": [
-      "translators"
-    ]
-  },
-  {
-    "id": "B-cf_basics-014",
-    "section": "B",
-    "topic": "cf_basics",
-    "difficulty": "medium",
-    "question": "Which of these is NOT system software?",
-    "options": [
-      "Spreadsheet program",
-      "Operating system",
-      "Device driver",
-      "Language translator"
-    ],
-    "answer": 0,
-    "explanation": "Spreadsheets are application software used for user tasks. OS, drivers and translators manage or support the hardware and programs.",
-    "high_yield": false,
-    "tags": [
-      "software"
-    ]
-  },
-  {
-    "id": "B-cf_basics-015",
-    "section": "B",
-    "topic": "cf_basics",
-    "difficulty": "easy",
-    "question": "An antivirus program and a disk defragmenter are examples of:",
-    "options": [
-      "Application software",
-      "Firmware",
-      "Assembly language",
-      "Utility software"
-    ],
-    "answer": 3,
-    "explanation": "Utilities perform maintenance tasks for the system. They are system-support programs rather than user applications such as word processors.",
-    "high_yield": false,
-    "tags": [
-      "software"
-    ]
-  },
-  {
-    "id": "B-cf_basics-016",
-    "section": "B",
-    "topic": "cf_basics",
-    "difficulty": "easy",
-    "question": "Which programming language level can the CPU execute directly without translation?",
-    "options": [
-      "Assembly language",
-      "Machine language",
-      "C language",
-      "Python"
-    ],
-    "answer": 1,
-    "explanation": "Only binary machine code is directly executable. Assembly needs an assembler; C needs a compiler; Python needs an interpreter or bytecode compiler.",
-    "high_yield": true,
-    "tags": [
-      "languages"
-    ]
-  },
-  {
-    "id": "B-cf_basics-017",
-    "section": "B",
-    "topic": "cf_basics",
-    "difficulty": "easy",
-    "question": "Which of the following is an output device?",
-    "options": [
-      "Scanner",
-      "Plotter",
-      "Light pen",
-      "Barcode reader"
-    ],
-    "answer": 1,
-    "explanation": "A plotter draws on paper (output). Scanners, light pens and barcode readers feed data into the computer.",
-    "high_yield": true,
-    "tags": [
-      "io-devices"
-    ]
-  },
-  {
-    "id": "B-cf_basics-018",
-    "section": "B",
-    "topic": "cf_basics",
-    "difficulty": "medium",
-    "question": "MICR technology is mainly used for reading:",
-    "options": [
-      "Answer sheets with pencil marks",
-      "Product barcodes",
-      "Handwritten letters",
-      "Cheques in banks"
-    ],
-    "answer": 3,
-    "explanation": "Magnetic Ink Character Recognition reads magnetic-ink numbers on cheques. Pencil marks on answer sheets are read by OMR and barcodes by a barcode reader.",
-    "high_yield": false,
-    "tags": [
-      "io-devices"
-    ]
-  },
-  {
-    "id": "B-cf_basics-019",
-    "section": "B",
-    "topic": "cf_basics",
-    "difficulty": "easy",
-    "question": "How many bits make one nibble?",
-    "options": [
-      "4",
-      "2",
-      "8",
-      "16"
-    ],
-    "answer": 0,
-    "explanation": "A nibble is half a byte, i.e. 4 bits. 8 bits form a byte.",
-    "high_yield": true,
-    "tags": [
-      "units"
-    ]
-  },
-  {
-    "id": "B-cf_basics-020",
-    "section": "B",
-    "topic": "cf_basics",
-    "difficulty": "easy",
-    "question": "In computer storage, 1 KB is conventionally taken as:",
-    "options": [
-      "1000 bytes",
-      "1024 bits",
-      "1024 bytes",
-      "2048 bytes"
-    ],
-    "answer": 2,
-    "explanation": "Binary-based memory uses powers of two: 1 KB = 2^10 = 1024 bytes. Marketing sometimes uses 1000, but exam convention is 1024.",
-    "high_yield": true,
-    "tags": [
-      "units"
-    ]
-  },
-  {
-    "id": "B-cf_basics-021",
-    "section": "B",
-    "topic": "cf_basics",
-    "difficulty": "easy",
-    "question": "1 TB equals how many GB (binary convention)?",
-    "options": [
-      "1000000",
-      "512",
-      "1024",
-      "1048576"
-    ],
-    "answer": 2,
-    "explanation": "Each step (KB, MB, GB, TB) is a factor of 1024, so 1 TB = 1024 GB. 1048576 would be 1 TB in MB.",
-    "high_yield": false,
-    "tags": [
-      "units"
-    ]
-  },
-  {
-    "id": "B-cf_basics-022",
-    "section": "B",
-    "topic": "cf_basics",
-    "difficulty": "easy",
-    "question": "Which register holds the address of the next instruction to be fetched?",
-    "options": [
-      "Program Counter",
-      "Instruction Register",
-      "Memory Data Register",
-      "Accumulator"
-    ],
-    "answer": 0,
-    "explanation": "The PC points to the next instruction; the IR holds the instruction currently being decoded; MDR holds data just read or to be written.",
-    "high_yield": true,
-    "tags": [
-      "cpu",
-      "registers"
-    ]
-  },
-  {
-    "id": "B-cf_basics-023",
-    "section": "B",
-    "topic": "cf_basics",
-    "difficulty": "medium",
-    "question": "Which register holds the address of the memory location being accessed?",
-    "options": [
-      "MDR",
-      "IR",
-      "SP",
-      "MAR"
-    ],
-    "answer": 3,
-    "explanation": "Memory Address Register supplies the address, Memory Data Register carries the content. IR holds the fetched instruction.",
-    "high_yield": true,
-    "tags": [
-      "cpu",
-      "registers"
-    ]
-  },
-  {
-    "id": "B-cf_basics-024",
-    "section": "B",
-    "topic": "cf_basics",
-    "difficulty": "easy",
-    "question": "The stored-program concept is credited to:",
-    "options": [
-      "Charles Babbage",
-      "John von Neumann",
-      "Alan Kay",
-      "Dennis Ritchie"
-    ],
-    "answer": 1,
-    "explanation": "Von Neumann's architecture keeps instructions and data in the same memory. Babbage designed the Analytical Engine; Ritchie created C.",
-    "high_yield": false,
-    "tags": [
-      "history"
-    ]
-  },
-  {
-    "id": "B-cf_basics-025",
-    "section": "B",
-    "topic": "cf_basics",
-    "difficulty": "medium",
-    "question": "The correct order of the basic instruction cycle is:",
-    "options": [
-      "Decode, fetch, execute",
-      "Fetch, decode, execute",
-      "Fetch, execute, decode",
-      "Execute, fetch, decode"
-    ],
-    "answer": 1,
-    "explanation": "The CPU must first fetch the instruction, then decode what it means, then execute it.",
-    "high_yield": true,
-    "tags": [
-      "cpu"
-    ]
-  },
-  {
-    "id": "B-cf_basics-026",
-    "section": "B",
-    "topic": "cf_basics",
-    "difficulty": "medium",
-    "question": "Which bus is unidirectional in a typical computer?",
-    "options": [
-      "Data bus",
-      "Both address and data bus",
-      "Neither bus",
-      "Address bus"
-    ],
-    "answer": 3,
-    "explanation": "The CPU sends addresses out; memory never drives them, so the address bus is one-way. The data bus carries data in both directions.",
-    "high_yield": false,
-    "tags": [
-      "bus"
-    ]
-  },
-  {
-    "id": "B-cf_basics-027",
-    "section": "B",
-    "topic": "cf_basics",
-    "difficulty": "medium",
-    "question": "A cache has access time 10 ns and main memory 100 ns. With a cache hit ratio of 90%, the average access time is (taking miss time as the memory time only):",
-    "options": [
-      "19 ns",
-      "10 ns",
-      "14 ns",
-      "91 ns"
-    ],
-    "answer": 0,
-    "explanation": "Average = 0.9 x 10 + 0.1 x 100 = 9 + 10 = 19 ns. 14 would wrongly add the cache time on misses; 10 ignores misses.",
-    "high_yield": true,
-    "tags": [
-      "cache",
-      "calculation"
-    ]
-  },
-  {
-    "id": "B-cf_basics-028",
-    "section": "B",
+    "id": "A-cf_basics-007",
+    "section": "A",
     "topic": "cf_basics",
     "difficulty": "hard",
-    "question": "A cache has hit time 5 ns; on a miss the cache is checked first and then memory (100 ns) is read, so a miss costs 105 ns. With a 95% hit ratio, the average access time is:",
+    "question": "Which of the following lists memories in order from fastest to slowest?",
     "options": [
-      "5 ns",
-      "9.75 ns",
-      "10 ns",
-      "14.75 ns"
+      "Register, RAM, Cache, Hard disk",
+      "Register, Cache, RAM, Hard disk",
+      "RAM, Cache, Register, Hard disk",
+      "Cache, Register, RAM, Hard disk"
     ],
-    "answer": 2,
-    "explanation": "Average = 0.95 x 5 + 0.05 x 105 = 4.75 + 5.25 = 10 ns. Using 100 for the miss gives 9.75 (the other model), and 14.75 adds both times to every access.",
+    "answer": 1,
+    "explanation": "The hierarchy from fastest (and costliest per bit) to slowest is register, cache, main memory, secondary storage. Cache is slower than registers but faster than RAM.",
     "high_yield": true,
     "tags": [
-      "cache",
-      "calculation"
-    ]
+      "memory",
+      "hierarchy"
+    ],
+    "source_pattern": "memory speed order"
   },
   {
-    "id": "B-cf_basics-029",
-    "section": "B",
+    "id": "A-cf_basics-008",
+    "section": "A",
     "topic": "cf_basics",
     "difficulty": "medium",
-    "question": "MIPS is a measure of:",
+    "question": "The main purpose of cache memory is to:",
     "options": [
-      "Memory bandwidth",
-      "Mega interrupts per second",
-      "Millions of instructions executed per second",
-      "Machine input pins"
+      "Speed up access to frequently used data and instructions",
+      "Store files permanently when power is off",
+      "Increase the capacity of the hard disk",
+      "Hold the start-up program of the computer"
+    ],
+    "answer": 0,
+    "explanation": "Cache is a small, fast memory between the CPU and RAM that keeps frequently used items close to the CPU. It is volatile, so it stores nothing permanently.",
+    "high_yield": false,
+    "tags": [
+      "memory",
+      "cache"
+    ],
+    "source_pattern": "purpose of cache"
+  },
+  {
+    "id": "A-cf_basics-009",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "Which of the following is a secondary storage device?",
+    "options": [
+      "Register",
+      "Cache",
+      "RAM",
+      "Hard disk"
+    ],
+    "answer": 3,
+    "explanation": "A hard disk is secondary (auxiliary) storage: large and non-volatile. RAM, cache and registers are internal, volatile memories.",
+    "high_yield": true,
+    "tags": [
+      "memory",
+      "secondary"
+    ],
+    "source_pattern": "primary vs secondary memory"
+  },
+  {
+    "id": "A-cf_basics-010",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "Which of the following is a primary (main) memory of a computer?",
+    "options": [
+      "Hard disk",
+      "DVD",
+      "RAM",
+      "Magnetic tape"
     ],
     "answer": 2,
-    "explanation": "MIPS = Million Instructions Per Second, a rough speed measure. Clock speed is measured in Hz separately.",
-    "high_yield": false,
+    "explanation": "RAM is the main memory the CPU works with directly. Hard disk, DVD and magnetic tape are secondary storage.",
+    "high_yield": true,
     "tags": [
-      "performance"
-    ]
-  },
-  {
-    "id": "B-cf_basics-030",
-    "section": "B",
-    "topic": "cf_basics",
-    "difficulty": "easy",
-    "question": "Processor clock speed is measured in:",
-    "options": [
-      "Gigahertz",
-      "Gigabytes",
-      "Gigabits per second",
-      "Megapixels"
+      "memory",
+      "primary"
     ],
-    "answer": 0,
-    "explanation": "Clock frequency is cycles per second (Hz, GHz). Gigabytes measure storage size.",
-    "high_yield": false,
-    "tags": [
-      "performance"
-    ]
+    "source_pattern": "primary vs secondary memory"
   },
   {
-    "id": "B-cf_basics-031",
-    "section": "B",
+    "id": "A-cf_basics-011",
+    "section": "A",
     "topic": "cf_basics",
     "difficulty": "medium",
-    "question": "Which of the following is NOT an operating system?",
+    "question": "Which statement correctly compares an SSD with an HDD?",
     "options": [
-      "Linux",
-      "Android",
-      "Windows",
-      "MySQL"
-    ],
-    "answer": 3,
-    "explanation": "MySQL is a database management system. The other three are operating systems.",
-    "high_yield": false,
-    "tags": [
-      "software"
-    ]
-  },
-  {
-    "id": "B-cf_basics-032",
-    "section": "B",
-    "topic": "cf_basics",
-    "difficulty": "medium",
-    "question": "Virtual memory extends main memory by using:",
-    "options": [
-      "Extra cache lines",
-      "A part of secondary storage",
-      "ROM chips",
-      "CPU registers"
+      "An SSD is volatile, while an HDD is non-volatile",
+      "An SSD has no moving parts and is faster than an HDD",
+      "An HDD has no moving parts and is faster than an SSD",
+      "An SSD has spinning platters and is slower than an HDD"
     ],
     "answer": 1,
-    "explanation": "Pages not currently needed are kept on disk, so a program can address more memory than the installed RAM.",
-    "high_yield": false,
+    "explanation": "An SSD uses flash memory chips, so it has no moving parts and gives faster access. The HDD has spinning magnetic platters. Both are non-volatile.",
+    "high_yield": true,
     "tags": [
-      "virtual-memory"
-    ]
-  },
-  {
-    "id": "B-cf_basics-033",
-    "section": "B",
-    "topic": "cf_basics",
-    "difficulty": "medium",
-    "question": "Firmware is best described as:",
-    "options": [
-      "Software loaded from the internet",
-      "Software permanently stored in hardware such as ROM",
-      "A type of virus",
-      "Application software with a GUI"
+      "memory",
+      "ssd-hdd"
     ],
-    "answer": 1,
-    "explanation": "Firmware is low-level code stored in non-volatile hardware, e.g. BIOS or a router's embedded program.",
-    "high_yield": false,
-    "tags": [
-      "software",
-      "rom"
-    ]
+    "source_pattern": "HDD vs SSD"
   },
   {
-    "id": "B-cf_basics-034",
-    "section": "B",
+    "id": "A-cf_basics-012",
+    "section": "A",
     "topic": "cf_basics",
     "difficulty": "easy",
-    "question": "Which part of the CPU performs arithmetic and logical operations?",
+    "question": "Which of the following is NOT a type of computer memory?",
     "options": [
-      "Control unit",
-      "Cache",
-      "MAR",
-      "ALU"
-    ],
-    "answer": 3,
-    "explanation": "The Arithmetic Logic Unit does the computation; the control unit sequences operations.",
-    "high_yield": false,
-    "tags": [
-      "cpu"
-    ]
-  },
-  {
-    "id": "B-cf_basics-035",
-    "section": "B",
-    "topic": "cf_basics",
-    "difficulty": "easy",
-    "question": "Which of the following is a primary (main) memory?",
-    "options": [
+      "Monitor",
       "RAM",
-      "Hard disk",
-      "Optical disc",
-      "Pen drive"
+      "ROM",
+      "Cache"
     ],
     "answer": 0,
-    "explanation": "Primary memory is directly accessible by the CPU, e.g. RAM and ROM. Disks, discs and pen drives are secondary storage.",
+    "explanation": "A monitor is an output device. RAM, ROM and cache are all memories.",
     "high_yield": false,
     "tags": [
       "memory"
-    ]
+    ],
+    "source_pattern": "which is not a memory"
+  },
+  {
+    "id": "A-cf_basics-013",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "hard",
+    "question": "The contents of an EPROM chip are erased by exposing it to:",
+    "options": [
+      "Infrared light",
+      "A magnetic field",
+      "An electric signal",
+      "Ultraviolet light"
+    ],
+    "answer": 3,
+    "explanation": "EPROM (Erasable Programmable ROM) is erased with ultraviolet light. Erasing with an electric signal describes EEPROM.",
+    "high_yield": false,
+    "tags": [
+      "memory",
+      "rom-types"
+    ],
+    "source_pattern": "types of ROM"
+  },
+  {
+    "id": "A-cf_basics-014",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "hard",
+    "question": "Which type of ROM can be erased and rewritten using electrical signals?",
+    "options": [
+      "PROM",
+      "EPROM",
+      "EEPROM",
+      "Mask ROM"
+    ],
+    "answer": 2,
+    "explanation": "EEPROM = Electrically Erasable Programmable ROM. PROM can be written only once, and EPROM needs ultraviolet light to erase.",
+    "high_yield": false,
+    "tags": [
+      "memory",
+      "rom-types"
+    ],
+    "source_pattern": "types of ROM"
+  },
+  {
+    "id": "A-cf_basics-015",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "hard",
+    "question": "Which type of memory must be refreshed periodically to keep its data?",
+    "options": [
+      "EEPROM",
+      "Dynamic RAM (DRAM)",
+      "PROM",
+      "Static RAM (SRAM)"
+    ],
+    "answer": 1,
+    "explanation": "DRAM stores each bit as a charge that leaks away, so it is refreshed many times a second. SRAM holds data without refresh as long as power is on.",
+    "high_yield": false,
+    "tags": [
+      "memory",
+      "ram-types"
+    ],
+    "source_pattern": "SRAM vs DRAM"
+  },
+  {
+    "id": "A-cf_basics-016",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "A user is typing a letter and the power fails before the letter is saved. The typed text is lost because it was held in:",
+    "options": [
+      "RAM",
+      "ROM",
+      "Hard disk",
+      "CD-ROM"
+    ],
+    "answer": 0,
+    "explanation": "Unsaved work lives in RAM, which is volatile. Saving copies it to non-volatile secondary storage such as the hard disk.",
+    "high_yield": true,
+    "tags": [
+      "memory",
+      "volatile"
+    ],
+    "source_pattern": "volatile memory applied"
+  },
+  {
+    "id": "A-cf_basics-017",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "Which statement about ROM is correct?",
+    "options": [
+      "It is faster to access than the CPU registers",
+      "It is the memory where users normally save their documents",
+      "It loses its contents when the power is switched off",
+      "It is non-volatile and holds the start-up instructions of the computer"
+    ],
+    "answer": 3,
+    "explanation": "ROM is non-volatile and stores firmware such as the start-up (BIOS) program. Losing data on power-off describes RAM.",
+    "high_yield": true,
+    "tags": [
+      "memory",
+      "rom"
+    ],
+    "source_pattern": "statement about ROM"
+  },
+  {
+    "id": "A-cf_basics-018",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "Among the following storage devices, which one gives the fastest access to data?",
+    "options": [
+      "Hard disk drive (HDD)",
+      "CD-ROM",
+      "Solid-state drive (SSD)",
+      "Magnetic tape"
+    ],
+    "answer": 2,
+    "explanation": "An SSD is electronic with no moving parts, so it is the fastest of these. Tape is the slowest because it is read sequentially.",
+    "high_yield": false,
+    "tags": [
+      "memory",
+      "ssd-hdd"
+    ],
+    "source_pattern": "fastest storage device"
+  },
+  {
+    "id": "A-cf_basics-019",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "What is the full form of CPU?",
+    "options": [
+      "Computer Processing Unit",
+      "Central Processing Unit",
+      "Control Processing Unit",
+      "Central Programming Unit"
+    ],
+    "answer": 1,
+    "explanation": "CPU = Central Processing Unit, the part that carries out the instructions of programs.",
+    "high_yield": true,
+    "tags": [
+      "cpu",
+      "full-form"
+    ],
+    "source_pattern": "full form of CPU"
+  },
+  {
+    "id": "A-cf_basics-020",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "Which part of the computer carries out arithmetic and logical operations?",
+    "options": [
+      "ALU",
+      "CU",
+      "RAM",
+      "ROM"
+    ],
+    "answer": 0,
+    "explanation": "The Arithmetic Logic Unit does the calculations and comparisons. The CU only directs the other units; RAM and ROM are memories.",
+    "high_yield": true,
+    "tags": [
+      "cpu",
+      "alu"
+    ],
+    "source_pattern": "which part does arithmetic and logic"
+  },
+  {
+    "id": "A-cf_basics-021",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "Which unit of the CPU directs and coordinates the working of all other units of the computer?",
+    "options": [
+      "Output Unit",
+      "Memory Unit",
+      "Arithmetic Logic Unit",
+      "Control Unit"
+    ],
+    "answer": 3,
+    "explanation": "The Control Unit sends control signals and coordinates all operations. It does not itself calculate; that is the ALU's job.",
+    "high_yield": true,
+    "tags": [
+      "cpu",
+      "cu"
+    ],
+    "source_pattern": "function of the control unit"
+  },
+  {
+    "id": "A-cf_basics-022",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "The two main parts of a CPU are the:",
+    "options": [
+      "Control Unit and hard disk",
+      "Arithmetic Logic Unit and monitor",
+      "Arithmetic Logic Unit and Control Unit",
+      "RAM and ROM"
+    ],
+    "answer": 2,
+    "explanation": "CPU = ALU + CU (with registers inside it). Hard disk, monitor, RAM and ROM are outside the CPU.",
+    "high_yield": true,
+    "tags": [
+      "cpu"
+    ],
+    "source_pattern": "components of the CPU"
+  },
+  {
+    "id": "A-cf_basics-023",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "Which component is commonly called the 'brain' of the computer?",
+    "options": [
+      "Monitor",
+      "CPU",
+      "Hard disk",
+      "RAM"
+    ],
+    "answer": 1,
+    "explanation": "The CPU executes instructions and controls the other parts, so it is called the brain of the computer.",
+    "high_yield": true,
+    "tags": [
+      "cpu"
+    ],
+    "source_pattern": "brain of the computer"
+  },
+  {
+    "id": "A-cf_basics-024",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "ALU stands for:",
+    "options": [
+      "Arithmetic Logic Unit",
+      "Arithmetic Language Unit",
+      "Array Logic Unit",
+      "Arithmetic Local Unit"
+    ],
+    "answer": 0,
+    "explanation": "ALU = Arithmetic Logic Unit: arithmetic (add, subtract...) and logic (compare, AND, OR...) operations.",
+    "high_yield": false,
+    "tags": [
+      "cpu",
+      "full-form"
+    ],
+    "source_pattern": "full form of ALU"
+  },
+  {
+    "id": "A-cf_basics-025",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "Comparing two numbers to decide which one is larger is done by the:",
+    "options": [
+      "Output unit",
+      "Main memory",
+      "Control Unit",
+      "Arithmetic Logic Unit"
+    ],
+    "answer": 3,
+    "explanation": "Comparisons are logical operations, and logical operations are done in the ALU. The Control Unit only issues the signals.",
+    "high_yield": false,
+    "tags": [
+      "cpu",
+      "alu"
+    ],
+    "source_pattern": "which part does arithmetic and logic"
+  },
+  {
+    "id": "A-cf_basics-026",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "hard",
+    "question": "Which of the following is NOT a function of the Control Unit?",
+    "options": [
+      "Sending control signals to other units",
+      "Coordinating the sequence of operations",
+      "Performing addition and subtraction",
+      "Directing the fetching of instructions from memory"
+    ],
+    "answer": 2,
+    "explanation": "Addition and subtraction are done by the ALU. The Control Unit fetches and decodes instructions and directs the other units.",
+    "high_yield": false,
+    "tags": [
+      "cpu",
+      "cu"
+    ],
+    "source_pattern": "function of the control unit"
+  },
+  {
+    "id": "A-cf_basics-027",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "What is the primary function of a computer?",
+    "options": [
+      "To connect to the internet",
+      "To process data according to given instructions",
+      "To store data permanently",
+      "To display pictures on a screen"
+    ],
+    "answer": 1,
+    "explanation": "A computer accepts data, processes it as instructed by a program and gives results. Display, storage and networking are only parts of that job.",
+    "high_yield": false,
+    "tags": [
+      "cpu",
+      "basics"
+    ],
+    "source_pattern": "primary function of a computer"
+  },
+  {
+    "id": "A-cf_basics-028",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "The small, very fast storage locations inside the CPU that hold the data currently being processed are called:",
+    "options": [
+      "Registers",
+      "Buses",
+      "Ports",
+      "Sectors"
+    ],
+    "answer": 0,
+    "explanation": "Registers are the CPU's own high-speed storage locations. Buses carry signals, ports connect devices and sectors are divisions of a disk.",
+    "high_yield": false,
+    "tags": [
+      "cpu",
+      "registers"
+    ],
+    "source_pattern": "registers"
+  },
+  {
+    "id": "A-cf_basics-029",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "Which of the following is NOT a part of the CPU?",
+    "options": [
+      "Registers",
+      "Control Unit",
+      "Arithmetic Logic Unit",
+      "Hard disk"
+    ],
+    "answer": 3,
+    "explanation": "The CPU contains the ALU, the CU and registers. The hard disk is a secondary storage device outside the CPU.",
+    "high_yield": false,
+    "tags": [
+      "cpu"
+    ],
+    "source_pattern": "components of the CPU"
+  },
+  {
+    "id": "A-cf_basics-030",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "Which is the correct sequence of the basic operations of a computer?",
+    "options": [
+      "Process, Input, Output",
+      "Output, Process, Input",
+      "Input, Process, Output",
+      "Input, Output, Process"
+    ],
+    "answer": 2,
+    "explanation": "Data is first entered (input), then worked on (process), and finally the result is given out (output).",
+    "high_yield": false,
+    "tags": [
+      "basics"
+    ],
+    "source_pattern": "input-process-output cycle"
+  },
+  {
+    "id": "A-cf_basics-031",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "Which of the following is NOT an input device?",
+    "options": [
+      "Scanner",
+      "Printer",
+      "Mouse",
+      "Keyboard"
+    ],
+    "answer": 1,
+    "explanation": "A printer gives results out of the computer, so it is an output device. Keyboard, mouse and scanner send data in.",
+    "high_yield": true,
+    "tags": [
+      "io",
+      "input"
+    ],
+    "source_pattern": "which is NOT an input device"
+  },
+  {
+    "id": "A-cf_basics-032",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "Which one of the following is an output device?",
+    "options": [
+      "Monitor",
+      "Keyboard",
+      "Scanner",
+      "Joystick"
+    ],
+    "answer": 0,
+    "explanation": "The monitor displays results (soft copy output). Keyboard, scanner and joystick are input devices.",
+    "high_yield": true,
+    "tags": [
+      "io",
+      "output"
+    ],
+    "source_pattern": "which is an output device"
+  },
+  {
+    "id": "A-cf_basics-033",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "Which of the following is NOT an output device?",
+    "options": [
+      "Projector",
+      "Printer",
+      "Speaker",
+      "Microphone"
+    ],
+    "answer": 3,
+    "explanation": "A microphone sends sound into the computer, so it is an input device. Speaker, printer and projector all present output.",
+    "high_yield": true,
+    "tags": [
+      "io",
+      "output"
+    ],
+    "source_pattern": "which is NOT an output device"
+  },
+  {
+    "id": "A-cf_basics-034",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "Which one is NOT an input device?",
+    "options": [
+      "Joystick",
+      "Light pen",
+      "Speaker",
+      "Microphone"
+    ],
+    "answer": 2,
+    "explanation": "A speaker plays sound coming out of the computer: output. The microphone is the tempting wrong pick, but it takes sound in.",
+    "high_yield": true,
+    "tags": [
+      "io",
+      "input"
+    ],
+    "source_pattern": "which is NOT an input device"
+  },
+  {
+    "id": "A-cf_basics-035",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "Which device can work as both an input and an output device?",
+    "options": [
+      "Scanner",
+      "Touch screen",
+      "Printer",
+      "Keyboard"
+    ],
+    "answer": 1,
+    "explanation": "A touch screen displays output and also accepts touch input. The other three work in one direction only.",
+    "high_yield": false,
+    "tags": [
+      "io"
+    ],
+    "source_pattern": "input and output device"
+  },
+  {
+    "id": "A-cf_basics-036",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "Which device is used to get a hard copy (printed output) of a document?",
+    "options": [
+      "Printer",
+      "Monitor",
+      "Speaker",
+      "Projector"
+    ],
+    "answer": 0,
+    "explanation": "A printer puts the output on paper: hard copy. A monitor or projector shows soft copy.",
+    "high_yield": false,
+    "tags": [
+      "io",
+      "output"
+    ],
+    "source_pattern": "hard copy vs soft copy"
+  },
+  {
+    "id": "A-cf_basics-037",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "Which device converts a printed page or photograph into a digital image inside the computer?",
+    "options": [
+      "Monitor",
+      "Printer",
+      "Plotter",
+      "Scanner"
+    ],
+    "answer": 3,
+    "explanation": "A scanner is an input device that digitises paper documents. A plotter does the opposite: it draws output on paper.",
+    "high_yield": false,
+    "tags": [
+      "io",
+      "input"
+    ],
+    "source_pattern": "identify the input device"
+  },
+  {
+    "id": "A-cf_basics-038",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "Which of the following is an input device?",
+    "options": [
+      "Speaker",
+      "Printer",
+      "Microphone",
+      "Monitor"
+    ],
+    "answer": 2,
+    "explanation": "A microphone feeds sound into the computer. Speaker, printer and monitor are output devices.",
+    "high_yield": true,
+    "tags": [
+      "io",
+      "input"
+    ],
+    "source_pattern": "which is an input device"
+  },
+  {
+    "id": "A-cf_basics-039",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "hard",
+    "question": "Which of the following groups contains only input devices?",
+    "options": [
+      "Mouse, Plotter, Joystick",
+      "Keyboard, Mouse, Scanner",
+      "Monitor, Speaker, Scanner",
+      "Keyboard, Printer, Mouse"
+    ],
+    "answer": 1,
+    "explanation": "Keyboard, mouse and scanner all send data in. Each other group hides an output device: printer, monitor/speaker or plotter.",
+    "high_yield": false,
+    "tags": [
+      "io",
+      "input"
+    ],
+    "source_pattern": "group of input devices"
+  },
+  {
+    "id": "A-cf_basics-040",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "Vacuum tubes were the main electronic component of computers of which generation?",
+    "options": [
+      "First generation",
+      "Second generation",
+      "Third generation",
+      "Fourth generation"
+    ],
+    "answer": 0,
+    "explanation": "First generation = vacuum tubes. Then transistors (second), integrated circuits (third) and microprocessors (fourth).",
+    "high_yield": true,
+    "tags": [
+      "generations"
+    ],
+    "source_pattern": "generation and its technology"
+  },
+  {
+    "id": "A-cf_basics-041",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "Which technology was used in second-generation computers?",
+    "options": [
+      "Microprocessors",
+      "Integrated circuits",
+      "Vacuum tubes",
+      "Transistors"
+    ],
+    "answer": 3,
+    "explanation": "Transistors replaced vacuum tubes in the second generation, making computers smaller, cooler and more reliable.",
+    "high_yield": true,
+    "tags": [
+      "generations"
+    ],
+    "source_pattern": "generation and its technology"
+  },
+  {
+    "id": "A-cf_basics-042",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "In which generation of computers were Integrated Circuits (ICs) first used?",
+    "options": [
+      "First generation",
+      "Second generation",
+      "Third generation",
+      "Fourth generation"
+    ],
+    "answer": 2,
+    "explanation": "Integrated circuits mark the third generation. The second generation used separate transistors.",
+    "high_yield": true,
+    "tags": [
+      "generations"
+    ],
+    "source_pattern": "generation and its technology"
+  },
+  {
+    "id": "A-cf_basics-043",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "The microprocessor, a complete CPU on a single chip, is the key technology of which generation?",
+    "options": [
+      "First generation",
+      "Second generation",
+      "Third generation",
+      "Fourth generation"
+    ],
+    "answer": 3,
+    "explanation": "Microprocessors (LSI/VLSI) define the fourth generation. The third generation used ICs but not a whole CPU on one chip.",
+    "high_yield": true,
+    "tags": [
+      "generations"
+    ],
+    "source_pattern": "generation and its technology"
+  },
+  {
+    "id": "A-cf_basics-044",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "hard",
+    "question": "Artificial intelligence and ULSI technology are associated with which generation of computers?",
+    "options": [
+      "Fifth generation",
+      "Second generation",
+      "Third generation",
+      "Fourth generation"
+    ],
+    "answer": 0,
+    "explanation": "The fifth (present) generation is linked with ULSI chips and artificial intelligence. The fourth is the microprocessor/VLSI generation.",
+    "high_yield": false,
+    "tags": [
+      "generations"
+    ],
+    "source_pattern": "generation and its technology"
+  },
+  {
+    "id": "A-cf_basics-045",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "Who is known as the 'father of the computer'?",
+    "options": [
+      "John von Neumann",
+      "Bill Gates",
+      "Alan Turing",
+      "Charles Babbage"
+    ],
+    "answer": 3,
+    "explanation": "Charles Babbage designed the Analytical Engine, the first design of a general-purpose computer, and is called the father of the computer.",
+    "high_yield": true,
+    "tags": [
+      "history"
+    ],
+    "source_pattern": "father of the computer"
+  },
+  {
+    "id": "A-cf_basics-046",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "hard",
+    "question": "Which is the correct order of main technology from the first to the fourth generation of computers?",
+    "options": [
+      "Transistor, Vacuum tube, Integrated circuit, Microprocessor",
+      "Vacuum tube, Integrated circuit, Transistor, Microprocessor",
+      "Vacuum tube, Transistor, Integrated circuit, Microprocessor",
+      "Vacuum tube, Transistor, Microprocessor, Integrated circuit"
+    ],
+    "answer": 2,
+    "explanation": "Tube, transistor, IC, microprocessor. The IC (third) comes after the transistor and before the microprocessor (fourth).",
+    "high_yield": true,
+    "tags": [
+      "generations"
+    ],
+    "source_pattern": "order of generations"
+  },
+  {
+    "id": "A-cf_basics-047",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "Which statement about first-generation (vacuum tube) computers is correct?",
+    "options": [
+      "They were more reliable than present-day computers",
+      "They were very large and produced a lot of heat",
+      "They were built with microprocessor chips",
+      "They were small enough to carry in a bag"
+    ],
+    "answer": 1,
+    "explanation": "Vacuum-tube machines filled rooms, used much power, ran hot and failed often. Size, heat and cost fell with each later generation.",
+    "high_yield": false,
+    "tags": [
+      "generations"
+    ],
+    "source_pattern": "features of a generation"
+  },
+  {
+    "id": "A-cf_basics-048",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "The Analytical Engine was designed by:",
+    "options": [
+      "Charles Babbage",
+      "Blaise Pascal",
+      "Alan Turing",
+      "Tim Berners-Lee"
+    ],
+    "answer": 0,
+    "explanation": "Babbage designed the Difference Engine and the Analytical Engine. Pascal built a mechanical adding machine; Turing and Berners-Lee came much later.",
+    "high_yield": false,
+    "tags": [
+      "history"
+    ],
+    "source_pattern": "father of the computer"
+  },
+  {
+    "id": "A-cf_basics-049",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "Which of the following is the largest unit of storage?",
+    "options": [
+      "Kilobyte",
+      "Megabyte",
+      "Gigabyte",
+      "Terabyte"
+    ],
+    "answer": 3,
+    "explanation": "Kilobyte < Megabyte < Gigabyte < Terabyte; each step is 1024 times the previous one.",
+    "high_yield": false,
+    "tags": [
+      "units"
+    ],
+    "source_pattern": "order of memory units"
+  },
+  {
+    "id": "A-cf_basics-050",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "One gigabyte (GB) is equal to:",
+    "options": [
+      "1024 KB",
+      "1000 KB",
+      "1024 MB",
+      "1024 TB"
+    ],
+    "answer": 2,
+    "explanation": "1 GB = 1024 MB, and 1 MB = 1024 KB. 1024 GB make 1 TB, not the other way round.",
+    "high_yield": false,
+    "tags": [
+      "units"
+    ],
+    "source_pattern": "memory unit conversion"
+  },
+  {
+    "id": "A-cf_basics-051",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "Which type of computer is the fastest and most powerful?",
+    "options": [
+      "Microcomputer",
+      "Supercomputer",
+      "Minicomputer",
+      "Mainframe computer"
+    ],
+    "answer": 1,
+    "explanation": "Supercomputers are the fastest and are used for weather forecasting, scientific research and similar heavy computing. Mainframes come next.",
+    "high_yield": false,
+    "tags": [
+      "types"
+    ],
+    "source_pattern": "types of computers"
+  },
+  {
+    "id": "A-cf_basics-052",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "A desktop PC or a laptop is an example of a:",
+    "options": [
+      "Microcomputer",
+      "Mainframe computer",
+      "Supercomputer",
+      "Minicomputer"
+    ],
+    "answer": 0,
+    "explanation": "Personal computers are built around a microprocessor and are called microcomputers.",
+    "high_yield": false,
+    "tags": [
+      "types"
+    ],
+    "source_pattern": "types of computers"
+  },
+  {
+    "id": "A-cf_basics-053",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "The PARAM series of supercomputers was developed in India by:",
+    "options": [
+      "BARC",
+      "DRDO",
+      "ISRO",
+      "C-DAC"
+    ],
+    "answer": 3,
+    "explanation": "PARAM supercomputers were developed by the Centre for Development of Advanced Computing (C-DAC), Pune.",
+    "high_yield": false,
+    "tags": [
+      "types",
+      "history"
+    ],
+    "source_pattern": "supercomputer fact"
+  },
+  {
+    "id": "A-cf_basics-054",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "medium",
+    "question": "USB stands for:",
+    "options": [
+      "Unified Serial Bus",
+      "Universal System Bus",
+      "Universal Serial Bus",
+      "Uniform Serial Board"
+    ],
+    "answer": 2,
+    "explanation": "USB = Universal Serial Bus, the common port for pen drives, keyboards, mice and printers.",
+    "high_yield": false,
+    "tags": [
+      "full-form"
+    ],
+    "source_pattern": "full forms"
+  },
+  {
+    "id": "A-cf_basics-055",
+    "section": "A",
+    "topic": "cf_basics",
+    "difficulty": "easy",
+    "question": "Which of the following is a storage device?",
+    "options": [
+      "Keyboard",
+      "Monitor",
+      "Router",
+      "USB flash drive"
+    ],
+    "answer": 3,
+    "explanation": "A USB flash drive (pen drive) stores data. A keyboard is an input device, a monitor is an output device and a router is a network device.",
+    "high_yield": false,
+    "tags": [
+      "storage",
+      "devices"
+    ],
+    "source_pattern": "example of a storage device"
   }
 ]

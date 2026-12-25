@@ -1,707 +1,735 @@
 [
- {
-  "id": "B-c_ptr-001",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "easy",
-  "question": "What is printed?\n\n```c\nint main(void) {\n    int x = 10, *p = &x;\n    *p += 5;\n    printf(\"%d\", x);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "10",
-   "5",
-   "The address of x",
-   "15"
-  ],
-  "answer": 3,
-  "explanation": "p holds the address of x, so `*p += 5` modifies x itself: 10 + 5 = 15.",
-  "high_yield": false,
-  "tags": [
-   "pointers",
-   "dereference"
-  ]
- },
- {
-  "id": "B-c_ptr-002",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "medium",
-  "question": "What does this program print?\n\n```c\nint main(void) {\n    int x = 5;\n    int *p = &x;\n    int **q = &p;\n    **q = 9;\n    printf(\"%d %d\", x, *p);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "5 9",
-   "9 5",
-   "9 9",
-   "5 5"
-  ],
-  "answer": 2,
-  "explanation": "q points to p and p points to x, so `**q` names x. Writing 9 through it changes x, and `*p` also reads x, giving 9 and 9.",
-  "high_yield": true,
-  "tags": [
-   "pointer-to-pointer"
-  ],
-  "source_pattern": "pointer to pointer"
- },
- {
-  "id": "B-c_ptr-003",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "easy",
-  "question": "What is the output?\n\n```c\nint main(void) {\n    int a[] = {10, 20, 30, 40};\n    int *p = a;\n    p += 2;\n    printf(\"%d %d\", *p, *(p - 1));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "20 10",
-   "30 20",
-   "30 40",
-   "40 30"
-  ],
-  "answer": 1,
-  "explanation": "Pointer arithmetic is scaled by the element size, so `p += 2` moves to a[2] = 30. `p - 1` is a[1] = 20.",
-  "high_yield": false,
-  "tags": [
-   "pointer-arithmetic"
-  ]
- },
- {
-  "id": "B-c_ptr-004",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "hard",
-  "question": "What does the following print?\n\n```c\nint main(void) {\n    int a[] = {5, 6, 7};\n    int *p = a;\n    int x = *p++;\n    int y = (*p)++;\n    int z = *++p;\n    printf(\"%d %d %d %d\", x, y, z, a[1]);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "5 7 7 6",
-   "5 6 7 7",
-   "5 6 6 7",
-   "6 7 7 7"
-  ],
-  "answer": 1,
-  "explanation": "`*p++` reads a[0] = 5 and then moves p to a[1]. `(*p)++` reads a[1] = 6 and then increments the element to 7. `*++p` first moves p to a[2] and reads 7. Finally a[1] holds 7.",
-  "high_yield": true,
-  "tags": [
-   "pointers",
-   "increment",
-   "precedence"
-  ],
-  "source_pattern": "*p++ versus (*p)++ versus *++p"
- },
- {
-  "id": "B-c_ptr-005",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "medium",
-  "question": "What is printed?\n\n```c\nint main(void) {\n    int a[5];\n    int *p = &a[1], *q = &a[4];\n    printf(\"%ld\", (long)(q - p));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "3",
-   "12",
-   "4",
-   "-3"
-  ],
-  "answer": 0,
-  "explanation": "Subtracting two pointers into the same array yields the number of elements between them, not bytes: index 4 - index 1 = 3.",
-  "high_yield": true,
-  "tags": [
-   "pointer-arithmetic",
-   "ptrdiff"
-  ],
-  "source_pattern": "pointer subtraction"
- },
- {
-  "id": "B-c_ptr-006",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "easy",
-  "question": "Assuming 64-bit gcc, what is the output?\n\n```c\nint main(void) {\n    int a[10];\n    int *p = a;\n    printf(\"%zu %zu\", sizeof(a), sizeof(p));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "40 40",
-   "8 8",
-   "10 8",
-   "40 8"
-  ],
-  "answer": 3,
-  "explanation": "sizeof(a) is the whole array, 10 * 4 = 40 bytes. p is only a pointer, which is 8 bytes on a 64-bit system.",
-  "high_yield": false,
-  "tags": [
-   "sizeof",
-   "arrays-vs-pointers"
-  ]
- },
- {
-  "id": "B-c_ptr-007",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "medium",
-  "question": "Assuming 64-bit gcc, what does this print?\n\n```c\nint main(void) {\n    double *d;\n    char *c;\n    printf(\"%zu %zu %zu %zu\", sizeof(d), sizeof(*d), sizeof(c), sizeof(*c));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "8 8 1 1",
-   "4 8 4 1",
-   "8 8 8 1",
-   "8 4 8 1"
-  ],
-  "answer": 2,
-  "explanation": "Every object pointer is 8 bytes on LP64, so sizeof(d) and sizeof(c) are 8. The dereferenced types are double (8 bytes) and char (1 byte). The pointers need not be initialised because sizeof does not evaluate its operand.",
-  "high_yield": false,
-  "tags": [
-   "sizeof",
-   "pointers"
-  ]
- },
- {
-  "id": "B-c_ptr-008",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "hard",
-  "question": "On a typical 64-bit gcc system, what is printed?\n\n```c\nint main(void) {\n    int a[5];\n    printf(\"%ld %ld\", (long)((char *)(a + 1) - (char *)a),\n                      (long)((char *)(&a + 1) - (char *)&a));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "4 4",
-   "20 20",
-   "4 20",
-   "1 5"
-  ],
-  "answer": 2,
-  "explanation": "`a + 1` advances one int (4 bytes). `&a` has type pointer-to-array-of-5-int, so `&a + 1` advances the whole array, 5 * 4 = 20 bytes.",
-  "high_yield": true,
-  "tags": [
-   "arrays-vs-pointers",
-   "pointer-arithmetic"
-  ],
-  "source_pattern": "a+1 versus &a+1"
- },
- {
-  "id": "B-c_ptr-009",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "easy",
-  "question": "What typically happens when this code runs?\n\n```c\nint *p = NULL;\n*p = 5;\n```",
-  "options": [
-   "p is silently re-pointed to a valid location",
-   "It compiles, but dereferencing the null pointer crashes the program (segmentation fault)",
-   "The value 5 is stored at address 0 successfully",
-   "It does not compile because NULL cannot be assigned to a pointer"
-  ],
-  "answer": 1,
-  "explanation": "NULL is a valid pointer value, so the code compiles, but dereferencing it is undefined behaviour; on ordinary operating systems page zero is unmapped and the process receives SIGSEGV.",
-  "high_yield": false,
-  "tags": [
-   "null-pointer"
-  ]
- },
- {
-  "id": "B-c_ptr-010",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "easy",
-  "question": "What is printed?\n\n```c\nint main(void) {\n    int *p = malloc(3 * sizeof(int));\n    p[0] = 1; p[1] = 2; p[2] = 3;\n    printf(\"%d\", p[0] + p[1] + p[2]);\n    free(p);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "6",
-   "3",
-   "123",
-   "0"
-  ],
-  "answer": 0,
-  "explanation": "malloc returns a block big enough for three ints, which can be indexed like an array. The elements sum to 1 + 2 + 3 = 6, and free releases the block.",
-  "high_yield": false,
-  "tags": [
-   "malloc"
-  ]
- },
- {
-  "id": "B-c_ptr-011",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "easy",
-  "question": "What does this print?\n\n```c\nint main(void) {\n    int *p = calloc(4, sizeof(int));\n    printf(\"%d %d\", p[0], p[3]);\n    free(p);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "garbage garbage",
-   "0 garbage",
-   "4 4",
-   "0 0"
-  ],
-  "answer": 3,
-  "explanation": "calloc allocates and zero-fills the memory, so all four ints are 0. malloc would leave them indeterminate.",
-  "high_yield": true,
-  "tags": [
-   "calloc"
-  ],
-  "source_pattern": "calloc zero-initialises"
- },
- {
-  "id": "B-c_ptr-012",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "easy",
-  "question": "What is the main difference between `malloc(n * sizeof(int))` and `calloc(n, sizeof(int))`?",
-  "options": [
-   "malloc sets the memory to zero; calloc does not",
-   "calloc allocates on the stack; malloc allocates on the heap",
-   "malloc takes two arguments and calloc takes one",
-   "calloc sets the allocated memory to zero; malloc leaves it uninitialised"
-  ],
-  "answer": 3,
-  "explanation": "Both allocate from the heap and return void* (or NULL on failure). calloc takes a count and an element size and zero-fills the block; malloc takes a total byte count and gives indeterminate contents.",
-  "high_yield": false,
-  "tags": [
-   "malloc",
-   "calloc"
-  ]
- },
- {
-  "id": "B-c_ptr-013",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "medium",
-  "question": "What is printed?\n\n```c\nint main(void) {\n    int *p = malloc(2 * sizeof(int));\n    int i, s = 0;\n    p[0] = 1; p[1] = 2;\n    p = realloc(p, 4 * sizeof(int));\n    p[2] = 3; p[3] = 4;\n    for (i = 0; i < 4; i++) s += p[i];\n    printf(\"%d\", s);\n    free(p);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "7",
-   "9",
-   "10",
-   "6"
-  ],
-  "answer": 2,
-  "explanation": "realloc keeps the existing contents (1 and 2) when it grows the block, and the new elements are then set to 3 and 4. The sum is 1 + 2 + 3 + 4 = 10.",
-  "high_yield": false,
-  "tags": [
-   "realloc"
-  ]
- },
- {
-  "id": "B-c_ptr-014",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "medium",
-  "question": "After `free(p);` what does the pointer variable `p` contain?",
-  "options": [
-   "NULL",
-   "The same address as before, which now dangles; it is not set to NULL automatically",
-   "The address 0xFFFFFFFF",
-   "A new valid address chosen by free"
-  ],
-  "answer": 1,
-  "explanation": "free releases the block but does not modify the caller's pointer. Using p afterwards is undefined behaviour, so it is good practice to set `p = NULL` right after free.",
-  "high_yield": true,
-  "tags": [
-   "free",
-   "dangling-pointer"
-  ],
-  "source_pattern": "pointer after free"
- },
- {
-  "id": "B-c_ptr-015",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "hard",
-  "question": "Given `int x = 1, y = 2; const int *a = &x; int *const b = &x;`, which statement is illegal?",
-  "options": [
-   "*a = 5;",
-   "*b = 5;",
-   "a = &y;",
-   "int z = *a + *b;"
-  ],
-  "answer": 0,
-  "explanation": "`const int *a` is a pointer to a const int: the pointee cannot be modified through a, but a itself can be re-pointed. `int *const b` is a constant pointer: b cannot be re-pointed but *b can be written. So `*a = 5;` is the error.",
-  "high_yield": false,
-  "tags": [
-   "const",
-   "pointers"
-  ]
- },
- {
-  "id": "B-c_ptr-016",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "hard",
-  "question": "Assuming a little-endian machine such as x86-64, what is printed?\n\n```c\nint main(void) {\n    int x = 65;\n    void *v = &x;\n    printf(\"%d %c\", *(int *)v, *(char *)v);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "65 A",
-   "65 65",
-   "A A",
-   "0 A"
-  ],
-  "answer": 0,
-  "explanation": "A void pointer cannot be dereferenced directly, so it is cast first. As an int it reads 65. As a char it reads only the first byte; on a little-endian machine that is the low byte 65, which is 'A'.",
-  "high_yield": false,
-  "tags": [
-   "void-pointer",
-   "endianness"
-  ]
- },
- {
-  "id": "B-c_ptr-017",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "easy",
-  "question": "What is printed?\n\n```c\nint main(void) {\n    char *p = \"abc\";\n    char *q = p;\n    q++;\n    printf(\"%c %ld\", *q, (long)(q - p));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "a 1",
-   "b 0",
-   "c 2",
-   "b 1"
-  ],
-  "answer": 3,
-  "explanation": "q is advanced by one char, so it points to 'b', and q - p = 1 element.",
-  "high_yield": false,
-  "tags": [
-   "pointers",
-   "strings"
-  ]
- },
- {
-  "id": "B-c_ptr-018",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "medium",
-  "question": "Given `int a[3]; int *p = a;`, which of the following statements is invalid?",
-  "options": [
-   "p++;",
-   "*(a + 1) = 5;",
-   "a++;",
-   "p[2] = 5;"
-  ],
-  "answer": 2,
-  "explanation": "An array name is not a modifiable lvalue; it denotes a fixed address, so it cannot be incremented. The pointer p is an ordinary variable and can move, and `*(a + 1)` and `p[2]` are fine.",
-  "high_yield": false,
-  "tags": [
-   "arrays-vs-pointers"
-  ]
- },
- {
-  "id": "B-c_ptr-019",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "hard",
-  "question": "What does this program print?\n\n```c\nint main(void) {\n    char *names[] = {\"Ann\", \"Bob\", \"Cy\"};\n    printf(\"%c %c %s\", **names, *(*(names + 2) + 1), *(names + 1) + 1);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "A C ob",
-   "A y ob",
-   "Ann y Bob",
-   "A y Bob"
-  ],
-  "answer": 1,
-  "explanation": "`**names` is the first char of the first string, 'A'. `*(names + 2)` is \"Cy\", and `+ 1` then dereferencing gives 'y'. `*(names + 1) + 1` is \"Bob\" advanced by one, so %s prints \"ob\".",
-  "high_yield": true,
-  "tags": [
-   "array-of-pointers",
-   "pointer-notation"
-  ],
-  "source_pattern": "array of string pointers"
- },
- {
-  "id": "B-c_ptr-020",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "medium",
-  "question": "What is printed?\n\n```c\nint main(void) {\n    int a[2][3] = {{1, 2, 3}, {4, 5, 6}};\n    int *p = &a[0][0];\n    printf(\"%d\", *(p + 4));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "4",
-   "5",
-   "6",
-   "3"
-  ],
-  "answer": 1,
-  "explanation": "A 2D array is stored contiguously in row-major order: 1 2 3 4 5 6. Offset 4 from the start is the fifth element, 5.",
-  "high_yield": true,
-  "tags": [
-   "2d-arrays",
-   "pointer-arithmetic"
-  ],
-  "source_pattern": "row-major offset"
- },
- {
-  "id": "B-c_ptr-021",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "medium",
-  "question": "What does this program print?\n\n```c\nint main(void) {\n    int a[] = {1, 2, 3, 4};\n    int *p = a + 1;\n    printf(\"%d %d\", p[1], *(p + 2));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "3 4",
-   "2 3",
-   "3 3",
-   "4 4"
-  ],
-  "answer": 0,
-  "explanation": "p points at a[1]. `p[1]` is a[2] = 3 and `*(p + 2)` is a[3] = 4.",
-  "high_yield": false,
-  "tags": [
-   "pointer-arithmetic",
-   "indexing"
-  ]
- },
- {
-  "id": "B-c_ptr-022",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "medium",
-  "question": "What do the negative subscripts give here?\n\n```c\nint main(void) {\n    int v[] = {11, 22, 33, 44, 55};\n    int *ptr = v + 3;\n    printf(\"%d %d\", ptr[-1], *(ptr - 3));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "44 11",
-   "33 22",
-   "22 11",
-   "33 11"
-  ],
-  "answer": 3,
-  "explanation": "ptr points at v[3]. Negative offsets are legal while they stay inside the array: ptr[-1] is v[2] = 33 and ptr - 3 is v[0] = 11.",
-  "high_yield": false,
-  "tags": [
-   "pointer-arithmetic",
-   "negative-index"
-  ]
- },
- {
-  "id": "B-c_ptr-023",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "hard",
-  "question": "What does this program print?\n\n```c\nvoid alloc(int **pp) {\n    *pp = malloc(sizeof(int));\n    **pp = 42;\n}\nint main(void) {\n    int *q;\n    alloc(&q);\n    printf(\"%d\", *q);\n    free(q);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "0",
-   "garbage value",
-   "42",
-   "Segmentation fault"
-  ],
-  "answer": 2,
-  "explanation": "To change the caller's pointer the function needs its address, a pointer to pointer. `*pp = malloc(...)` sets q in main, and `**pp = 42` stores through it. Passing q itself by value would leave q uninitialised.",
-  "high_yield": true,
-  "tags": [
-   "pointer-to-pointer",
-   "malloc",
-   "functions"
-  ],
-  "source_pattern": "allocating through int **"
- },
- {
-  "id": "B-c_ptr-024",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "hard",
-  "question": "What is printed?\n\n```c\nvoid f(int *p) {\n    p++;\n    *p = 100;\n}\nint main(void) {\n    int a[3] = {1, 2, 3};\n    f(a);\n    printf(\"%d %d %d\", a[0], a[1], a[2]);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "100 2 3",
-   "1 2 100",
-   "1 100 3",
-   "1 2 3"
-  ],
-  "answer": 2,
-  "explanation": "The pointer is passed by value, so `p++` only moves the callee's copy to a[1]. The write `*p = 100` then goes through that pointer into the caller's array element a[1].",
-  "high_yield": false,
-  "tags": [
-   "pointers",
-   "functions"
-  ]
- },
- {
-  "id": "B-c_ptr-025",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "easy",
-  "question": "What is the output?\n\n```c\nint len(char *s) {\n    char *p = s;\n    while (*p) p++;\n    return p - s;\n}\nint main(void) {\n    printf(\"%d\", len(\"pointer\"));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "8",
-   "7",
-   "6",
-   "0"
-  ],
-  "answer": 1,
-  "explanation": "p advances until it hits '\\0'. The difference p - s equals the number of characters before the terminator: 7 for \"pointer\".",
-  "high_yield": false,
-  "tags": [
-   "strings",
-   "pointers"
-  ]
- },
- {
-  "id": "B-c_ptr-026",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "hard",
-  "question": "What does this program print?\n\n```c\nint main(void) {\n    char src[] = \"abc\", dst[10];\n    char *s = src, *d = dst;\n    while (*d++ = *s++);\n    printf(\"%s\", dst);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "abc",
-   "ab",
-   "cba",
-   "abc followed by garbage"
-  ],
-  "answer": 0,
-  "explanation": "The condition copies one character and tests the copied value. The loop ends after the terminating '\\0' has itself been copied, so dst is a proper string \"abc\".",
-  "high_yield": true,
-  "tags": [
-   "strings",
-   "pointers",
-   "idioms"
-  ],
-  "source_pattern": "strcpy loop idiom"
- },
- {
-  "id": "B-c_ptr-027",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "medium",
-  "question": "A function returns `&local` where `local` is an automatic variable of that function. What is wrong?",
-  "options": [
-   "Nothing; local variables live until the program ends",
-   "The compiler automatically moves local to the heap",
-   "The pointer is always NULL after the return",
-   "The returned pointer dangles because the variable no longer exists after the function returns"
-  ],
-  "answer": 3,
-  "explanation": "Automatic variables live in the function's stack frame, which is reused after return. Dereferencing the returned pointer is undefined behaviour. Return a static, a heap block, or fill a caller-supplied buffer instead.",
-  "high_yield": false,
-  "tags": [
-   "dangling-pointer",
-   "functions"
-  ]
- },
- {
-  "id": "B-c_ptr-028",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "easy",
-  "question": "Which of the following is true about the return value of `malloc`?",
-  "options": [
-   "It is an int holding the byte count allocated",
-   "It always succeeds and never returns NULL",
-   "It is a char pointer that must be cast before use",
-   "It is a void pointer, which is NULL if the allocation fails"
-  ],
-  "answer": 3,
-  "explanation": "malloc returns `void *`, which converts implicitly to any object pointer type in C, and returns NULL on failure, so the result should be checked before use.",
-  "high_yield": true,
-  "tags": [
-   "malloc"
-  ],
-  "source_pattern": "malloc return type"
- },
- {
-  "id": "B-c_ptr-029",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "hard",
-  "question": "What is printed?\n\n```c\nint main(void) {\n    int **m = malloc(2 * sizeof(int *));\n    int i;\n    for (i = 0; i < 2; i++) m[i] = calloc(3, sizeof(int));\n    m[1][2] = 7;\n    printf(\"%d %d\", m[1][2], m[0][0]);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "7 7",
-   "0 7",
-   "7 0",
-   "7 garbage"
-  ],
-  "answer": 2,
-  "explanation": "m is an array of two row pointers, and each row is a zeroed block of 3 ints from calloc. Setting m[1][2] affects only that element, and m[0][0] is still 0.",
-  "high_yield": false,
-  "tags": [
-   "dynamic-2d-array",
-   "calloc"
-  ]
- },
- {
-  "id": "B-c_ptr-030",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "medium",
-  "question": "What is printed?\n\n```c\nint main(void) {\n    int x = 3, *p = &x, **q = &p;\n    printf(\"%d\", **q * *p + 1);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "7",
-   "10",
-   "4",
-   "9"
-  ],
-  "answer": 1,
-  "explanation": "`**q` and `*p` both denote x = 3. The unary operators bind first, so the expression is 3 * 3 + 1 = 10.",
-  "high_yield": false,
-  "tags": [
-   "pointer-to-pointer",
-   "precedence"
-  ]
- },
- {
-  "id": "B-c_ptr-031",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "hard",
-  "question": "Assuming 64-bit gcc, what is printed?\n\n```c\nint main(void) {\n    printf(\"%zu %zu\", sizeof(int *[5]), sizeof(int (*)[5]));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "40 8",
-   "8 8",
-   "40 40",
-   "20 8"
-  ],
-  "answer": 0,
-  "explanation": "`int *[5]` is an array of five pointers: 5 * 8 = 40 bytes. `int (*)[5]` is a single pointer to an array of five ints: 8 bytes.",
-  "high_yield": false,
-  "tags": [
-   "declarations",
-   "sizeof"
-  ]
- },
- {
-  "id": "B-c_ptr-032",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "medium",
-  "question": "What does this program print?\n\n```c\nint main(void) {\n    char *p = \"abc\";\n    printf(\"%d %c\", *p + 1, *(p + 1));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "98 b",
-   "b b",
-   "98 98",
-   "ab b"
-  ],
-  "answer": 0,
-  "explanation": "`*p + 1` dereferences first, giving 'a' (97), then adds 1, giving the int 98. `*(p + 1)` moves first, giving 'b'.",
-  "high_yield": true,
-  "tags": [
-   "pointers",
-   "precedence"
-  ],
-  "source_pattern": "*p+1 versus *(p+1)"
- },
- {
-  "id": "B-c_ptr-033",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "easy",
-  "question": "What is printed?\n\n```c\nint main(void) {\n    int a[4] = {1, 2, 3, 4}, b[4];\n    memcpy(b, a, sizeof a);\n    b[0] = 9;\n    printf(\"%d %d\", a[0], b[0]);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "9 9",
-   "1 1",
-   "9 1",
-   "1 9"
-  ],
-  "answer": 3,
-  "explanation": "memcpy copies the 16 bytes into b, creating an independent copy. Changing b[0] leaves a[0] at 1.",
-  "high_yield": false,
-  "tags": [
-   "memcpy"
-  ]
- },
- {
-  "id": "B-c_ptr-034",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "easy",
-  "question": "What does the program print?\n\n```c\nint main(void) {\n    int a[3] = {10, 20, 30};\n    int *p = a;\n    printf(\"%d\", *p + *(p + 1) * 2);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "70",
-   "60",
-   "50",
-   "40"
-  ],
-  "answer": 2,
-  "explanation": "Multiplication binds tighter than addition: 10 + (20 * 2) = 50.",
-  "high_yield": false,
-  "tags": [
-   "pointers",
-   "precedence"
-  ]
- },
- {
-  "id": "B-c_ptr-035",
-  "section": "B",
-  "topic": "c_ptr",
-  "difficulty": "easy",
-  "question": "What is printed?\n\n```c\nint main(void) {\n    char s[6];\n    memset(s, 'x', 5);\n    s[5] = '\\0';\n    printf(\"%s %zu\", s, strlen(s));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "xxxxx 6",
-   "xxxxx 5",
-   "xxxx 4",
-   "xxxxx 0"
-  ],
-  "answer": 1,
-  "explanation": "memset fills five bytes with 'x'. The explicit terminator at index 5 makes s a valid string of length 5.",
-  "high_yield": false,
-  "tags": [
-   "memset"
-  ]
- }
+  {
+    "id": "B-c_ptr-002",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "medium",
+    "question": "What is the output of the following C code?\n\n```c\nint x = 5;\nint *p = &x;\nint **q = &p;\n**q = 9;\nprintf(\"%d %d\", x, *p);\n```",
+    "options": [
+      "5 9",
+      "9 5",
+      "9 9",
+      "5 5"
+    ],
+    "answer": 2,
+    "explanation": "q points to p and p points to x, so **q is x itself. Assigning 9 through **q changes x, and *p reads the same x.",
+    "high_yield": false,
+    "tags": [
+      "pointer-to-pointer"
+    ],
+    "source_pattern": "double pointer assignment"
+  },
+  {
+    "id": "B-c_ptr-006",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "medium",
+    "question": "What is the output of the following C code?\n\n```c\nint a[10];\nint *p = a;\nprintf(\"%lu %lu\", sizeof(a), sizeof(p));\n```\n\nAssume the size of int is 4 bytes and the size of a pointer is 8 bytes.",
+    "options": [
+      "40 8",
+      "40 40",
+      "8 8",
+      "10 8"
+    ],
+    "answer": 0,
+    "explanation": "sizeof(a) is the whole array, 10 x 4 = 40 bytes. p is only a pointer, so sizeof(p) is 8 whatever it points to.",
+    "high_yield": true,
+    "tags": [
+      "sizeof",
+      "array-vs-pointer"
+    ],
+    "source_pattern": "sizeof array versus sizeof pointer"
+  },
+  {
+    "id": "B-c_ptr-010",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "easy",
+    "question": "What is the output of the following C code?\n\n```c\nint *p = (int *)malloc(sizeof(int));\n*p = 25;\nprintf(\"%d\", *p + 5);\nfree(p);\n```",
+    "options": [
+      "25",
+      "Garbage value",
+      "Compile time error",
+      "30"
+    ],
+    "answer": 3,
+    "explanation": "malloc gives room for one int, *p = 25 stores a value there and *p + 5 is 30. The memory is garbage only until something is stored in it.",
+    "high_yield": false,
+    "tags": [
+      "malloc",
+      "dynamic-memory"
+    ],
+    "source_pattern": "malloc, store and read"
+  },
+  {
+    "id": "B-c_ptr-012",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "easy",
+    "question": "What is the main difference between `malloc()` and `calloc()`?",
+    "options": [
+      "malloc() sets the allocated memory to zero, calloc() leaves it uninitialised",
+      "calloc() sets the allocated memory to zero, malloc() leaves it uninitialised",
+      "calloc() allocates on the stack, malloc() allocates on the heap",
+      "malloc() takes two arguments, calloc() takes only one"
+    ],
+    "answer": 1,
+    "explanation": "calloc(n, size) takes two arguments and clears the block to zero; malloc(size) takes one argument and the block holds garbage. Both allocate from the heap.",
+    "high_yield": false,
+    "tags": [
+      "malloc",
+      "calloc",
+      "dynamic-memory"
+    ],
+    "source_pattern": "malloc versus calloc"
+  },
+  {
+    "id": "B-c_ptr-014",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "medium",
+    "question": "What is the problem with the following C code?\n\n```c\n#include<stdlib.h>\nint main()\n{\n    int *p = (int *)malloc(sizeof(int));\n    int *q = p;\n    free(p);\n    *q = 50;\n    return 0;\n}\n```",
+    "options": [
+      "It results in a memory leak",
+      "It results in a dangling pointer",
+      "Compile time error",
+      "There is no problem; 50 is stored safely"
+    ],
+    "answer": 1,
+    "explanation": "After free(p) the block no longer belongs to the program, but q still holds its address, so q is a dangling pointer and *q = 50 is invalid. A memory leak is the opposite case: memory that is never freed.",
+    "high_yield": true,
+    "tags": [
+      "dangling-pointer",
+      "free",
+      "dynamic-memory"
+    ],
+    "source_pattern": "dangling pointer after free"
+  },
+  {
+    "id": "B-c_ptr-019",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "hard",
+    "question": "What is the output of the following C code?\n\n```c\nchar *s[] = {\"Pune\", \"Goa\", \"Agra\"};\nprintf(\"%s %c\", s[1], *s[2]);\n```",
+    "options": [
+      "Pune G",
+      "Goa g",
+      "Goa Agra",
+      "Goa A"
+    ],
+    "answer": 3,
+    "explanation": "s is an array of char pointers. s[1] points to \"Goa\", and *s[2] is the first character of \"Agra\", which is 'A'.",
+    "high_yield": false,
+    "tags": [
+      "array-of-pointers",
+      "strings"
+    ],
+    "source_pattern": "array of char pointers"
+  },
+  {
+    "id": "B-c_ptr-024",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "medium",
+    "question": "What is the output of the following C code?\n\n```c\n#include<stdio.h>\nvoid f(int *p)\n{\n    p++;\n    *p = 100;\n}\nint main()\n{\n    int a[3] = {1, 2, 3};\n    f(a);\n    printf(\"%d %d %d\", a[0], a[1], a[2]);\n    return 0;\n}\n```",
+    "options": [
+      "1 100 3",
+      "100 2 3",
+      "1 2 100",
+      "1 2 3"
+    ],
+    "answer": 0,
+    "explanation": "f receives the address of a[0]; p++ moves the local pointer to a[1] and *p = 100 changes that element of the caller's array. a[0] is untouched.",
+    "high_yield": false,
+    "tags": [
+      "pass-by-address",
+      "arrays"
+    ],
+    "source_pattern": "function modifies array through a pointer"
+  },
+  {
+    "id": "B-c_ptr-025",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "medium",
+    "question": "What is the output of the following C code?\n\n```c\n#include<stdio.h>\nint main()\n{\n    char s[] = \"Pointer\";\n    char *p = s;\n    while(*p != '\\0')\n        p++;\n    printf(\"%ld\", p - s);\n    return 0;\n}\n```",
+    "options": [
+      "8",
+      "6",
+      "7",
+      "0"
+    ],
+    "answer": 2,
+    "explanation": "p stops at the terminating '\\0', which is 7 characters after the start, so p - s is 7. The subtraction counts elements between the two addresses.",
+    "high_yield": false,
+    "tags": [
+      "char-pointer",
+      "pointer-subtraction"
+    ],
+    "source_pattern": "string length by pointer walk"
+  },
+  {
+    "id": "B-c_ptr-027",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "medium",
+    "question": "A function returns the address of one of its own local (auto) variables. What is the problem with this?",
+    "options": [
+      "The returned pointer is dangling, because the local variable is destroyed when the function returns",
+      "There is no problem, because local variables stay alive until the program ends",
+      "The program has a memory leak, because the local variable is never freed",
+      "The returned pointer is always NULL, so it cannot be used"
+    ],
+    "answer": 0,
+    "explanation": "A local variable lives on the stack only while its function runs. Its address is meaningless after the return, so the pointer dangles; declaring the variable static would make it safe.",
+    "high_yield": false,
+    "tags": [
+      "dangling-pointer",
+      "scope"
+    ],
+    "source_pattern": "returning the address of a local variable"
+  },
+  {
+    "id": "B-c_ptr-028",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "easy",
+    "question": "The function `malloc()` returns",
+    "options": [
+      "int *",
+      "char *",
+      "void *",
+      "Nothing"
+    ],
+    "answer": 2,
+    "explanation": "malloc returns a generic pointer (void *) to the allocated block, or NULL if the allocation fails. It is converted to the required pointer type on assignment.",
+    "high_yield": true,
+    "tags": [
+      "malloc",
+      "dynamic-memory"
+    ],
+    "source_pattern": "return type of malloc"
+  },
+  {
+    "id": "B-c_ptr-036",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "easy",
+    "question": "Which of the following statements about pointers in C is TRUE?",
+    "options": [
+      "A pointer can point only to int variables",
+      "A pointer stores the memory address of another variable",
+      "A pointer can never be incremented",
+      "A pointer always holds a valid address as soon as it is declared"
+    ],
+    "answer": 1,
+    "explanation": "A pointer is a variable whose value is an address. It can point to any type, can be incremented, and an uninitialised local pointer holds garbage.",
+    "high_yield": true,
+    "tags": [
+      "pointer-basics"
+    ],
+    "source_pattern": "true statement about pointers"
+  },
+  {
+    "id": "B-c_ptr-037",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "easy",
+    "question": "Which of the following correctly declares a pointer to an integer in C?",
+    "options": [
+      "int &p;",
+      "int p*;",
+      "pointer int p;",
+      "int *p;"
+    ],
+    "answer": 3,
+    "explanation": "The * is written before the variable name: int *p;. int &p; is C++ reference syntax and is not valid C.",
+    "high_yield": true,
+    "tags": [
+      "pointer-basics",
+      "declaration"
+    ],
+    "source_pattern": "declaring a pointer to int"
+  },
+  {
+    "id": "B-c_ptr-038",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "easy",
+    "question": "What is the output of the following C code?\n\n```c\nint a = 4, b = 9;\nint *p = &a, *q = &b;\n*p = *q;\nprintf(\"%d %d\", a, b);\n```",
+    "options": [
+      "4 9",
+      "9 4",
+      "4 4",
+      "9 9"
+    ],
+    "answer": 3,
+    "explanation": "*p = *q copies the value of b (9) into a. The pointers themselves do not change, and b keeps its value.",
+    "high_yield": true,
+    "tags": [
+      "pointer-basics",
+      "dereference"
+    ],
+    "source_pattern": "*p = *q copies the value"
+  },
+  {
+    "id": "B-c_ptr-039",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "medium",
+    "question": "Predict the result printed by this C code.\n\n```c\nint m = 4, n = 9;\nint *p = &m, *q = &n;\np = q;\n*p = 7;\nprintf(\"%d %d\", m, n);\n```",
+    "options": [
+      "7 9",
+      "4 7",
+      "7 7",
+      "4 9"
+    ],
+    "answer": 1,
+    "explanation": "p = q makes p point to n, so *p = 7 changes n. m is no longer reachable through p and stays 4.",
+    "high_yield": true,
+    "tags": [
+      "pointer-basics",
+      "dereference"
+    ],
+    "source_pattern": "p = q then *p = value"
+  },
+  {
+    "id": "B-c_ptr-040",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "easy",
+    "question": "What is the output of the following C code?\n\n```c\nint arr[] = {11, 22, 33};\nint *p = arr;\nprintf(\"%d\", *(p + 2));\n```",
+    "options": [
+      "22",
+      "13",
+      "33",
+      "Compile time error"
+    ],
+    "answer": 2,
+    "explanation": "p points to arr[0]; p + 2 points to arr[2], and * reads its value 33. 13 would be *p + 2.",
+    "high_yield": true,
+    "tags": [
+      "pointer-arithmetic",
+      "arrays"
+    ],
+    "source_pattern": "*(p + n) on an int array"
+  },
+  {
+    "id": "B-c_ptr-041",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "easy",
+    "question": "What is the output of the following C code?\n\n```c\nchar str[] = \"WORLD\";\nchar *p = str;\nprintf(\"%c\", *(p + 3));\n```",
+    "options": [
+      "L",
+      "R",
+      "D",
+      "LD"
+    ],
+    "answer": 0,
+    "explanation": "p + 3 points to the fourth character (index 3), which is 'L'. %c prints one character only; %s would print LD.",
+    "high_yield": false,
+    "tags": [
+      "char-pointer",
+      "pointer-arithmetic"
+    ],
+    "source_pattern": "*(p + n) on a char array"
+  },
+  {
+    "id": "B-c_ptr-042",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "medium",
+    "question": "What is the output of the following C code?\n\n```c\nchar *p;\np = \"Good\";\nprintf(\"%c\\n\", *&*p);\n```",
+    "options": [
+      "Good",
+      "Address of p",
+      "G",
+      "Garbage value"
+    ],
+    "answer": 2,
+    "explanation": "& and * cancel each other, so *&*p is simply *p, the first character 'G'. %c prints a single character, not the whole string.",
+    "high_yield": true,
+    "tags": [
+      "char-pointer",
+      "dereference"
+    ],
+    "source_pattern": "*&*p on a char pointer"
+  },
+  {
+    "id": "B-c_ptr-043",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "medium",
+    "question": "What is the output of the following C code?\n\n```c\nint a[5] = {10, 20, 30, 40, 50};\nint *ptr = a;\nprintf(\"%d \", *ptr += 5);\nprintf(\"%d\", *ptr);\n```",
+    "options": [
+      "15 15",
+      "15 20",
+      "10 15",
+      "20 20"
+    ],
+    "answer": 0,
+    "explanation": "*ptr += 5 adds 5 to a[0] itself and yields the new value 15. The pointer has not moved, so the second printf prints the same element: 15.",
+    "high_yield": true,
+    "tags": [
+      "dereference",
+      "compound-assignment"
+    ],
+    "source_pattern": "*ptr += n changes the element, not the pointer"
+  },
+  {
+    "id": "B-c_ptr-044",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "medium",
+    "question": "What is the output of the following C code?\n\n```c\nint a[] = {5, 6, 7};\nint *p = a;\nprintf(\"%d \", *p++);\nprintf(\"%d\", *p);\n```",
+    "options": [
+      "6 6",
+      "5 5",
+      "6 7",
+      "5 6"
+    ],
+    "answer": 3,
+    "explanation": "*p++ is *(p++): it reads the element p points to (5) and then moves the pointer to the next element, which the second printf prints (6). The array values are not changed.",
+    "high_yield": false,
+    "tags": [
+      "pointer-arithmetic",
+      "increment"
+    ],
+    "source_pattern": "*p++ moves the pointer"
+  },
+  {
+    "id": "B-c_ptr-045",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "hard",
+    "question": "What is the output of the following C code?\n\n```c\nint a[] = {5, 6, 7};\nint *p = a;\nint x = (*p)++;\nprintf(\"%d %d %d\", x, a[0], *p);\n```",
+    "options": [
+      "5 5 6",
+      "5 6 6",
+      "6 6 6",
+      "5 6 7"
+    ],
+    "answer": 1,
+    "explanation": "(*p)++ increments the element a[0], not the pointer: x gets the old value 5 and a[0] becomes 6. p still points to a[0], so *p is also 6.",
+    "high_yield": false,
+    "tags": [
+      "increment",
+      "dereference"
+    ],
+    "source_pattern": "(*p)++ changes the element"
+  },
+  {
+    "id": "B-c_ptr-046",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "medium",
+    "question": "What is the output of the following C code?\n\n```c\n#include<stdio.h>\nvoid g(int *x, int *y)\n{\n    y = x;\n    *y = 8;\n}\nint a = 3, b = 5;\nint main()\n{\n    g(&a, &b);\n    printf(\"%d %d\\n\", a, b);\n    return 0;\n}\n```",
+    "options": [
+      "3 8",
+      "8 5",
+      "8 8",
+      "3 5"
+    ],
+    "answer": 1,
+    "explanation": "Inside g, y = x makes the local pointer y point to a, so *y = 8 changes a. b is never written.",
+    "high_yield": true,
+    "tags": [
+      "pass-by-address"
+    ],
+    "source_pattern": "pointer parameters: y = x; *y = value"
+  },
+  {
+    "id": "B-c_ptr-047",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "easy",
+    "question": "What is the output of the following C code?\n\n```c\n#include<stdio.h>\nvoid set(int *p)\n{\n    *p = 30;\n}\nint main()\n{\n    int y = 20;\n    set(&y);\n    printf(\"%d\", y);\n    return 0;\n}\n```",
+    "options": [
+      "20",
+      "Garbage value",
+      "Compile time error",
+      "30"
+    ],
+    "answer": 3,
+    "explanation": "The address of y is passed, so *p = 30 writes directly into y. With a plain int parameter y would have stayed 20.",
+    "high_yield": true,
+    "tags": [
+      "pass-by-address"
+    ],
+    "source_pattern": "pass by address changes the caller variable"
+  },
+  {
+    "id": "B-c_ptr-048",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "hard",
+    "question": "What is the output of the following C code?\n\n```c\n#include<stdio.h>\nvoid swap(int *a, int *b)\n{\n    int *t = a;\n    a = b;\n    b = t;\n}\nint main()\n{\n    int x = 1, y = 2;\n    swap(&x, &y);\n    printf(\"%d %d\", x, y);\n    return 0;\n}\n```",
+    "options": [
+      "1 2",
+      "2 1",
+      "1 1",
+      "2 2"
+    ],
+    "answer": 0,
+    "explanation": "The function swaps only its own local copies of the two addresses; it never writes through them with *. x and y are unchanged.",
+    "high_yield": false,
+    "tags": [
+      "pass-by-address",
+      "swap"
+    ],
+    "source_pattern": "swap that exchanges only local pointers"
+  },
+  {
+    "id": "B-c_ptr-049",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "medium",
+    "question": "What is the output of the following C code?\n\n```c\n#include<stdio.h>\nvoid fun(int n)\n{\n    n++ = 50;\n}\nint main()\n{\n    int y = 10;\n    fun(y);\n    printf(\"%d\", y);\n    return 0;\n}\n```",
+    "options": [
+      "10",
+      "50",
+      "Compile time error",
+      "51"
+    ],
+    "answer": 2,
+    "explanation": "n++ produces a value, not a variable (it is not an lvalue), so nothing can be assigned to it and the program does not compile.",
+    "high_yield": true,
+    "tags": [
+      "lvalue",
+      "compile-error"
+    ],
+    "source_pattern": "ptr++ = value is not an lvalue"
+  },
+  {
+    "id": "B-c_ptr-050",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "hard",
+    "question": "What is the output of the following C code?\n\n```c\nint a[3] = {1, 2, 3};\nint *p = a;\n*p++ = 9;\nprintf(\"%d %d\", a[0], *p);\n```",
+    "options": [
+      "9 2",
+      "1 9",
+      "Compile time error",
+      "9 9"
+    ],
+    "answer": 0,
+    "explanation": "*p++ is *(p++): 9 is stored where p pointed (a[0]) and then p moves to a[1], so the output is 9 2. It compiles because *(p++) is an lvalue, unlike p++ alone.",
+    "high_yield": false,
+    "tags": [
+      "pointer-arithmetic",
+      "increment",
+      "lvalue"
+    ],
+    "source_pattern": "*p++ = value"
+  },
+  {
+    "id": "B-c_ptr-051",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "medium",
+    "question": "What is the output of the following C code?\n\n```c\n#include<stdio.h>\nint *gp;\nint main()\n{\n    int *lp = NULL;\n    if(gp == lp)\n        printf(\"Same\");\n    else\n        printf(\"Different\");\n    return 0;\n}\n```",
+    "options": [
+      "It always prints Different",
+      "It prints Same only sometimes",
+      "It always prints Same",
+      "Compile time error, as pointers cannot be compared"
+    ],
+    "answer": 2,
+    "explanation": "A global pointer that is not initialised is set to NULL automatically, so gp == lp is always true. Garbage is found only in uninitialised local pointers.",
+    "high_yield": true,
+    "tags": [
+      "null-pointer",
+      "global"
+    ],
+    "source_pattern": "uninitialised global pointer is NULL"
+  },
+  {
+    "id": "B-c_ptr-052",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "medium",
+    "question": "What is the meaning of the declaration `int (*p)[5];`?",
+    "options": [
+      "p is an array of 5 integer pointers",
+      "p is a pointer to an array of 5 integers",
+      "p is a pointer to a function returning int",
+      "Compile time error"
+    ],
+    "answer": 1,
+    "explanation": "The parentheses bind * to p first, so p is a pointer, and what it points to is an int array of 5 elements. Without the parentheses, int *p[5] is an array of 5 pointers.",
+    "high_yield": true,
+    "tags": [
+      "declaration",
+      "pointer-to-array"
+    ],
+    "source_pattern": "int (*d)[10] pointer to array"
+  },
+  {
+    "id": "B-c_ptr-053",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "medium",
+    "question": "In C, what does the declaration `int *list[5];` (written without any parentheses) make `list`?",
+    "options": [
+      "A pointer to an array of 5 integers",
+      "A pointer to 5 different functions",
+      "An integer array whose first element is a pointer",
+      "An array of 5 pointers to int"
+    ],
+    "answer": 3,
+    "explanation": "[] binds tighter than *, so list is first an array of 5 elements, and each element is an int pointer. A pointer to an array needs parentheses: int (*list)[5].",
+    "high_yield": true,
+    "tags": [
+      "declaration",
+      "array-of-pointers"
+    ],
+    "source_pattern": "int *d[10] array of pointers"
+  },
+  {
+    "id": "B-c_ptr-054",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "medium",
+    "question": "What is the problem with the following C code?\n\n```c\n#include<stdlib.h>\nint main()\n{\n    char *p = (char *)malloc(20);\n    p = NULL;\n    return 0;\n}\n```",
+    "options": [
+      "It results in a dangling pointer",
+      "Compile time error",
+      "Runtime error, as NULL cannot be assigned to p",
+      "It results in a memory leak"
+    ],
+    "answer": 3,
+    "explanation": "The only pointer to the 20-byte block is overwritten with NULL before free() is called, so the block can never be released: a memory leak. A dangling pointer is one that still points to memory already freed.",
+    "high_yield": false,
+    "tags": [
+      "memory-leak",
+      "dynamic-memory"
+    ],
+    "source_pattern": "memory leak"
+  },
+  {
+    "id": "B-c_ptr-055",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "easy",
+    "question": "Memory allocated with `malloc()` or `calloc()` is taken from which area of a C program's memory?",
+    "options": [
+      "Stack",
+      "Heap",
+      "Data segment",
+      "Code segment"
+    ],
+    "answer": 1,
+    "explanation": "Dynamic allocation uses the heap. The stack holds local variables and function call details, and the data segment holds global and static variables.",
+    "high_yield": true,
+    "tags": [
+      "dynamic-memory",
+      "memory-layout"
+    ],
+    "source_pattern": "heap is used for dynamic memory"
+  },
+  {
+    "id": "B-c_ptr-056",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "easy",
+    "question": "Which library function is used to release memory that was allocated with `malloc()`?",
+    "options": [
+      "delete()",
+      "remove()",
+      "free()",
+      "dealloc()"
+    ],
+    "answer": 2,
+    "explanation": "free(ptr) returns a dynamically allocated block to the heap. delete belongs to C++, and remove() deletes a file.",
+    "high_yield": false,
+    "tags": [
+      "free",
+      "dynamic-memory"
+    ],
+    "source_pattern": "free releases dynamic memory"
+  },
+  {
+    "id": "B-c_ptr-057",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "easy",
+    "question": "In C, who allocates memory dynamically at run time?",
+    "options": [
+      "The programmer, by calling malloc() or calloc()",
+      "The compiler, during compilation",
+      "The preprocessor, during macro expansion",
+      "The linker, while linking object files"
+    ],
+    "answer": 0,
+    "explanation": "Dynamic memory is requested explicitly by the program at run time through malloc/calloc/realloc and must be released with free. The compiler only fixes the storage of static and automatic variables.",
+    "high_yield": true,
+    "tags": [
+      "dynamic-memory"
+    ],
+    "source_pattern": "who allocates dynamic memory"
+  },
+  {
+    "id": "B-c_ptr-058",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "easy",
+    "question": "In the statement `x = *p;` where p is a pointer, the `*` is called the",
+    "options": [
+      "address-of operator",
+      "multiplication operator",
+      "indirection (dereference) operator",
+      "arrow operator"
+    ],
+    "answer": 2,
+    "explanation": "Unary * applied to a pointer fetches the value stored at the address it holds, so it is the indirection or dereference operator. The address-of operator is &.",
+    "high_yield": false,
+    "tags": [
+      "pointer-basics",
+      "operators"
+    ],
+    "source_pattern": "* is the indirection operator"
+  },
+  {
+    "id": "B-c_ptr-059",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "medium",
+    "question": "What is the output of the following C code?\n\n```c\nchar *p = \"CCAT\";\np++;\nprintf(\"%s\", p);\n```",
+    "options": [
+      "CAT",
+      "CCAT",
+      "Compile time error",
+      "C"
+    ],
+    "answer": 0,
+    "explanation": "p is a pointer variable, so p++ is allowed and moves it to the second character; %s prints CAT. The same ++ on an array name would be a compile error.",
+    "high_yield": false,
+    "tags": [
+      "char-pointer",
+      "increment"
+    ],
+    "source_pattern": "incrementing a char pointer"
+  },
+  {
+    "id": "B-c_ptr-060",
+    "section": "B",
+    "topic": "c_ptr",
+    "difficulty": "medium",
+    "question": "Which of the following declares `fp` as a pointer to a function that takes an int and returns an int?",
+    "options": [
+      "int *fp(int);",
+      "int fp*(int);",
+      "(int *)fp(int);",
+      "int (*fp)(int);"
+    ],
+    "answer": 3,
+    "explanation": "The parentheses around *fp make fp a pointer, and the (int) after it says it points to a function taking an int. int *fp(int); declares a function that returns an int pointer.",
+    "high_yield": false,
+    "tags": [
+      "function-pointer",
+      "declaration"
+    ],
+    "source_pattern": "function pointer declaration (syllabus item)"
+  }
 ]

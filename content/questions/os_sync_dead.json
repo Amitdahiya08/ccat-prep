@@ -1,279 +1,414 @@
 [
   {
-    "id": "B-os_sync_dead-001",
-    "section": "B",
-    "topic": "os_sync_dead",
-    "difficulty": "easy",
-    "question": "Which of these is NOT a requirement for a correct solution to the critical-section problem?",
-    "options": [
-      "Mutual exclusion",
-      "Progress",
-      "Strict alternation between the processes",
-      "Bounded waiting"
-    ],
-    "answer": 2,
-    "explanation": "The three requirements are mutual exclusion, progress and bounded waiting. Strict alternation is one flawed way of achieving mutual exclusion that violates progress, because a process outside its critical section can block the other.",
-    "high_yield": true,
-    "tags": [
-      "critical-section"
-    ],
-    "source_pattern": "critical-section requirements"
-  },
-  {
     "id": "B-os_sync_dead-002",
     "section": "B",
     "topic": "os_sync_dead",
     "difficulty": "medium",
-    "question": "Which of the following is NOT one of the four necessary conditions for deadlock?",
+    "question": "Which of the following is NOT a necessary condition for a deadlock to occur?",
     "options": [
+      "Mutual exclusion",
       "Hold and wait",
-      "No preemption",
       "Circular wait",
-      "Bounded waiting"
+      "Preemption"
     ],
     "answer": 3,
-    "explanation": "The Coffman conditions are mutual exclusion, hold and wait, no preemption and circular wait. Bounded waiting is a critical-section requirement that, if violated, causes starvation rather than deadlock.",
+    "explanation": "The four necessary conditions are mutual exclusion, hold and wait, NO preemption and circular wait. If resources can be preempted, deadlock can be broken.",
     "high_yield": true,
     "tags": [
-      "deadlock"
+      "deadlock",
+      "conditions"
     ],
-    "source_pattern": "four conditions for deadlock"
-  },
-  {
-    "id": "B-os_sync_dead-003",
-    "section": "B",
-    "topic": "os_sync_dead",
-    "difficulty": "easy",
-    "question": "A key difference between a mutex and a binary semaphore is that a mutex",
-    "options": [
-      "must be released by the thread that locked it",
-      "can count up to N",
-      "never blocks a thread",
-      "works only between processes"
-    ],
-    "answer": 0,
-    "explanation": "A mutex has an owner and only the owner may unlock; a binary semaphore can be signalled by any process. Counting is a property of counting semaphores.",
-    "high_yield": false,
-    "tags": [
-      "mutex",
-      "semaphore"
-    ]
-  },
-  {
-    "id": "B-os_sync_dead-004",
-    "section": "B",
-    "topic": "os_sync_dead",
-    "difficulty": "medium",
-    "question": "A lock implemented with a loop that repeatedly tests a flag, such as test-and-set, is called a",
-    "options": [
-      "monitor",
-      "spinlock (busy waiting)",
-      "condition variable",
-      "counting semaphore"
-    ],
-    "answer": 1,
-    "explanation": "The waiting process keeps the CPU busy checking the flag. It is efficient only when the critical section is very short or on multiprocessors.",
-    "high_yield": false,
-    "tags": [
-      "spinlock"
-    ]
-  },
-  {
-    "id": "B-os_sync_dead-005",
-    "section": "B",
-    "topic": "os_sync_dead",
-    "difficulty": "medium",
-    "question": "For a bounded buffer of N slots, the usual semaphore initial values are",
-    "options": [
-      "mutex = 0, empty = 0, full = N",
-      "mutex = 1, empty = 0, full = N",
-      "mutex = 1, empty = N, full = 0",
-      "mutex = N, empty = 1, full = 1"
-    ],
-    "answer": 2,
-    "explanation": "empty counts free slots (initially N), full counts filled slots (initially 0), and mutex protects the buffer pointers (binary, initially 1).",
-    "high_yield": true,
-    "tags": [
-      "producer-consumer"
-    ],
-    "source_pattern": "bounded buffer semaphores"
-  },
-  {
-    "id": "B-os_sync_dead-006",
-    "section": "B",
-    "topic": "os_sync_dead",
-    "difficulty": "hard",
-    "question": "In the bounded-buffer solution, a producer by mistake executes wait(mutex) before wait(empty). What can happen when the buffer is full?",
-    "options": [
-      "Nothing, the order is irrelevant",
-      "The consumer overwrites the producer's item",
-      "The producer skips the item",
-      "Deadlock: the producer holds mutex while waiting for empty, so the consumer cannot enter"
-    ],
-    "answer": 3,
-    "explanation": "The full-buffer producer blocks on empty while still holding mutex. The consumer, who would signal empty, now blocks on wait(mutex), so neither can proceed.",
-    "high_yield": true,
-    "tags": [
-      "producer-consumer",
-      "deadlock"
-    ],
-    "source_pattern": "semaphore order bug"
-  },
-  {
-    "id": "B-os_sync_dead-007",
-    "section": "B",
-    "topic": "os_sync_dead",
-    "difficulty": "medium",
-    "question": "Five philosophers each pick up their left fork and then their right fork. What is the risk?",
-    "options": [
-      "Deadlock if all pick up their left fork at once",
-      "Starvation can never occur",
-      "No philosopher can ever eat",
-      "Two neighbours can eat at the same time"
-    ],
-    "answer": 0,
-    "explanation": "If every philosopher holds the left fork, each waits for the right one forever - a circular wait. Seating at most four philosophers or picking both forks atomically breaks it.",
-    "high_yield": true,
-    "tags": [
-      "dining-philosophers"
-    ],
-    "source_pattern": "dining philosophers deadlock"
-  },
-  {
-    "id": "B-os_sync_dead-008",
-    "section": "B",
-    "topic": "os_sync_dead",
-    "difficulty": "medium",
-    "question": "In a resource-allocation graph where every resource type has exactly one instance, a cycle means",
-    "options": [
-      "deadlock is impossible",
-      "deadlock has occurred",
-      "the system is safe",
-      "starvation only"
-    ],
-    "answer": 1,
-    "explanation": "With single-instance resources a cycle is both necessary and sufficient for deadlock. With multiple instances, a cycle is necessary but not sufficient.",
-    "high_yield": true,
-    "tags": [
-      "rag",
-      "deadlock"
-    ],
-    "source_pattern": "RAG cycle and deadlock"
+    "source_pattern": "necessary conditions for deadlock"
   },
   {
     "id": "B-os_sync_dead-009",
     "section": "B",
     "topic": "os_sync_dead",
     "difficulty": "medium",
-    "question": "Imposing a global numbering on resources and requiring requests in increasing order prevents deadlock by breaking",
+    "question": "Numbering all resource types and making every process request resources only in increasing order of number prevents deadlock by denying the ___ condition.",
     "options": [
       "mutual exclusion",
-      "hold and wait",
       "circular wait",
+      "hold and wait",
       "no preemption"
     ],
-    "answer": 2,
-    "explanation": "If every process asks for resources in ascending order, a cycle in the wait-for graph would require some process to wait for a lower-numbered resource, which is impossible.",
-    "high_yield": false,
+    "answer": 1,
+    "explanation": "With a total ordering, a cycle of processes each waiting for the next cannot form, so circular wait is impossible. The other three conditions are untouched.",
+    "high_yield": true,
     "tags": [
-      "deadlock-prevention"
-    ]
-  },
-  {
-    "id": "B-os_sync_dead-010",
-    "section": "B",
-    "topic": "os_sync_dead",
-    "difficulty": "easy",
-    "question": "Which method decides whether to grant a request by checking that the system stays in a safe state?",
-    "options": [
-      "Peterson's algorithm",
-      "Bakery algorithm",
-      "Dekker's algorithm",
-      "Banker's algorithm"
+      "deadlock",
+      "prevention"
     ],
-    "answer": 3,
-    "explanation": "The Banker's algorithm is the standard deadlock-avoidance method. Peterson, Bakery and Dekker are mutual-exclusion algorithms.",
-    "high_yield": false,
-    "tags": [
-      "bankers"
-    ]
-  },
-  {
-    "id": "B-os_sync_dead-011",
-    "section": "B",
-    "topic": "os_sync_dead",
-    "difficulty": "medium",
-    "question": "In the first readers-writers solution (readers have priority), which group can starve?",
-    "options": [
-      "Writers",
-      "Readers",
-      "Both equally",
-      "Neither"
-    ],
-    "answer": 0,
-    "explanation": "As long as new readers keep arriving, the writer never finds zero readers and waits indefinitely.",
-    "high_yield": false,
-    "tags": [
-      "readers-writers"
-    ]
+    "source_pattern": "resource ordering breaks circular wait"
   },
   {
     "id": "B-os_sync_dead-012",
     "section": "B",
     "topic": "os_sync_dead",
     "difficulty": "medium",
-    "question": "A race condition exists when",
+    "question": "A situation in which several processes access shared data concurrently and the result depends on the order in which they run is called",
     "options": [
-      "two processes finish at the same time",
-      "the result depends on the order in which concurrent accesses to shared data are scheduled",
-      "a process runs with the highest priority",
-      "memory is full"
+      "a deadlock",
+      "starvation",
+      "a race condition",
+      "thrashing"
     ],
-    "answer": 1,
-    "explanation": "Unsynchronised read-modify-write sequences on shared data can interleave differently on each run, giving different results.",
+    "answer": 2,
+    "explanation": "When the outcome depends on the timing of the accesses, it is a race condition. It is prevented by letting only one process at a time into the critical section.",
     "high_yield": false,
     "tags": [
       "race-condition"
-    ]
-  },
-  {
-    "id": "B-os_sync_dead-013",
-    "section": "B",
-    "topic": "os_sync_dead",
-    "difficulty": "hard",
-    "question": "Semaphore S starts at 0. P1 executes: print A; signal(S). P2 executes: wait(S); print B. If both start together, the printed output is",
-    "options": [
-      "always BA",
-      "AB or BA, depending on scheduling",
-      "always AB",
-      "nothing, deadlock"
     ],
-    "answer": 2,
-    "explanation": "P2 blocks on wait(S) until P1 has printed A and signalled. B can therefore never appear before A.",
-    "high_yield": true,
-    "tags": [
-      "semaphore",
-      "ordering"
-    ],
-    "source_pattern": "semaphore ordering trace"
+    "source_pattern": "race condition definition"
   },
   {
     "id": "B-os_sync_dead-014",
     "section": "B",
     "topic": "os_sync_dead",
     "difficulty": "medium",
-    "question": "Which of the following is a method of recovering from deadlock?",
+    "question": "Which of the following is a way to recover from a deadlock after it has been detected?",
     "options": [
-      "Increasing the time quantum",
-      "Adding more page frames",
-      "Switching to a smaller disk",
-      "Terminating one or more deadlocked processes"
+      "Increasing the time quantum of the scheduler",
+      "Adding more frames to every process",
+      "Compacting the main memory",
+      "Aborting one or more of the deadlocked processes"
     ],
     "answer": 3,
-    "explanation": "Recovery options are process termination and resource preemption (with rollback). The other options do not touch the circular wait.",
+    "explanation": "Recovery is done by terminating deadlocked processes or by preempting resources from them. The other options concern scheduling and memory, not deadlock.",
     "high_yield": false,
     "tags": [
-      "deadlock-recovery"
-    ]
+      "deadlock",
+      "recovery"
+    ],
+    "source_pattern": "deadlock recovery"
+  },
+  {
+    "id": "B-os_sync_dead-015",
+    "section": "B",
+    "topic": "os_sync_dead",
+    "difficulty": "easy",
+    "question": "A semaphore is used in an operating system mainly to solve the problem of",
+    "options": [
+      "process synchronization",
+      "memory fragmentation",
+      "page replacement",
+      "disk scheduling"
+    ],
+    "answer": 0,
+    "explanation": "A semaphore is a synchronization tool: it controls access of concurrent processes to shared resources. It has nothing to do with memory or disk management.",
+    "high_yield": true,
+    "tags": [
+      "semaphore"
+    ],
+    "source_pattern": "semaphore is used for synchronization"
+  },
+  {
+    "id": "B-os_sync_dead-016",
+    "section": "B",
+    "topic": "os_sync_dead",
+    "difficulty": "easy",
+    "question": "A binary semaphore can take the values",
+    "options": [
+      "0 and 1 only",
+      "-1 and 1 only",
+      "any non-negative integer",
+      "1 and 2 only"
+    ],
+    "answer": 0,
+    "explanation": "A binary semaphore has just two values, 0 and 1. A semaphore that can take any non-negative integer value is a counting semaphore.",
+    "high_yield": true,
+    "tags": [
+      "semaphore"
+    ],
+    "source_pattern": "binary semaphore values"
+  },
+  {
+    "id": "B-os_sync_dead-017",
+    "section": "B",
+    "topic": "os_sync_dead",
+    "difficulty": "easy",
+    "question": "The two atomic operations that can be performed on a semaphore are",
+    "options": [
+      "wait and signal",
+      "read and write",
+      "push and pop",
+      "lock and fork"
+    ],
+    "answer": 0,
+    "explanation": "A semaphore is accessed only through wait() (also written P) and signal() (also written V).",
+    "high_yield": false,
+    "tags": [
+      "semaphore"
+    ],
+    "source_pattern": "semaphore operations"
+  },
+  {
+    "id": "B-os_sync_dead-018",
+    "section": "B",
+    "topic": "os_sync_dead",
+    "difficulty": "easy",
+    "question": "Which of the following is used to make sure that only one process at a time executes in its critical section?",
+    "options": [
+      "Page table",
+      "Mutex lock",
+      "Pipe",
+      "Dispatcher"
+    ],
+    "answer": 1,
+    "explanation": "A mutex (or a binary semaphore) is acquired before entering the critical section and released on leaving, which gives mutual exclusion. A pipe is for communication, not for locking.",
+    "high_yield": true,
+    "tags": [
+      "mutex",
+      "mutual-exclusion"
+    ],
+    "source_pattern": "mutual exclusion tool"
+  },
+  {
+    "id": "B-os_sync_dead-019",
+    "section": "B",
+    "topic": "os_sync_dead",
+    "difficulty": "easy",
+    "question": "The segment of code in which a process accesses shared variables or shared resources is called the",
+    "options": [
+      "remainder section",
+      "text section",
+      "critical section",
+      "bootstrap section"
+    ],
+    "answer": 2,
+    "explanation": "The critical section is the part of the code that touches shared data, so at most one process may execute it at a time.",
+    "high_yield": false,
+    "tags": [
+      "critical-section"
+    ],
+    "source_pattern": "critical section definition"
+  },
+  {
+    "id": "B-os_sync_dead-020",
+    "section": "B",
+    "topic": "os_sync_dead",
+    "difficulty": "medium",
+    "question": "A process waits indefinitely for a resource because other processes keep getting it first. This situation is called",
+    "options": [
+      "deadlock",
+      "thrashing",
+      "starvation",
+      "spooling"
+    ],
+    "answer": 2,
+    "explanation": "In starvation the system keeps working and others make progress, but one process is postponed again and again. In a deadlock none of the processes involved can ever proceed.",
+    "high_yield": true,
+    "tags": [
+      "starvation"
+    ],
+    "source_pattern": "starvation vs deadlock"
+  },
+  {
+    "id": "B-os_sync_dead-021",
+    "section": "B",
+    "topic": "os_sync_dead",
+    "difficulty": "easy",
+    "question": "A set of processes in which each process is waiting for a resource held by another process of the same set is said to be in",
+    "options": [
+      "starvation",
+      "deadlock",
+      "a race condition",
+      "a safe state"
+    ],
+    "answer": 1,
+    "explanation": "Every process in the set waits for an event that only another waiting process of the set can cause, so none can ever proceed: a deadlock.",
+    "high_yield": true,
+    "tags": [
+      "deadlock"
+    ],
+    "source_pattern": "deadlock definition"
+  },
+  {
+    "id": "B-os_sync_dead-022",
+    "section": "B",
+    "topic": "os_sync_dead",
+    "difficulty": "medium",
+    "question": "Banker's algorithm is a deadlock ___ algorithm.",
+    "options": [
+      "prevention",
+      "avoidance",
+      "detection",
+      "recovery"
+    ],
+    "answer": 1,
+    "explanation": "Banker's algorithm grants a request only if the system stays in a safe state, which is deadlock avoidance. Prevention instead removes one of the four necessary conditions for good.",
+    "high_yield": true,
+    "tags": [
+      "deadlock",
+      "bankers"
+    ],
+    "source_pattern": "Banker's algorithm = deadlock avoidance"
+  },
+  {
+    "id": "B-os_sync_dead-023",
+    "section": "B",
+    "topic": "os_sync_dead",
+    "difficulty": "medium",
+    "question": "The wait() operation on a semaphore ___ its value.",
+    "options": [
+      "increments",
+      "decrements",
+      "doubles",
+      "resets to zero"
+    ],
+    "answer": 1,
+    "explanation": "wait() (P) decrements the semaphore and blocks the caller if the resource is not available; signal() (V) increments it.",
+    "high_yield": false,
+    "tags": [
+      "semaphore"
+    ],
+    "source_pattern": "semaphore operations"
+  },
+  {
+    "id": "B-os_sync_dead-024",
+    "section": "B",
+    "topic": "os_sync_dead",
+    "difficulty": "hard",
+    "question": "State true or false: (i) A deadlock can arise only if all four necessary conditions hold at the same time. (ii) Starvation of a process means the system is deadlocked.",
+    "options": [
+      "True, True",
+      "True, False",
+      "False, True",
+      "False, False"
+    ],
+    "answer": 1,
+    "explanation": "(i) is true: all four conditions must hold simultaneously. (ii) is false: a process can starve while the rest of the system keeps running normally.",
+    "high_yield": false,
+    "tags": [
+      "deadlock",
+      "starvation",
+      "true-false"
+    ],
+    "source_pattern": "starvation vs deadlock"
+  },
+  {
+    "id": "B-os_sync_dead-025",
+    "section": "B",
+    "topic": "os_sync_dead",
+    "difficulty": "medium",
+    "question": "A process is holding at least one resource and is waiting to acquire other resources that are held by other processes. Which deadlock condition does this describe?",
+    "options": [
+      "Hold and wait",
+      "Mutual exclusion",
+      "No preemption",
+      "Circular wait"
+    ],
+    "answer": 0,
+    "explanation": "Holding some resources while waiting for more is hold and wait. Circular wait needs a closed chain of such processes.",
+    "high_yield": true,
+    "tags": [
+      "deadlock",
+      "conditions"
+    ],
+    "source_pattern": "necessary conditions for deadlock"
+  },
+  {
+    "id": "B-os_sync_dead-026",
+    "section": "B",
+    "topic": "os_sync_dead",
+    "difficulty": "medium",
+    "question": "The mutual exclusion condition for deadlock means that",
+    "options": [
+      "a resource can be taken away from the process holding it",
+      "every process must request all its resources at once",
+      "at least one resource can be used by only one process at a time",
+      "processes must wait for one another in a circular chain"
+    ],
+    "answer": 2,
+    "explanation": "Mutual exclusion: a resource is non-sharable, so a second process requesting it must wait. The other options describe preemption, a prevention rule for hold and wait, and circular wait.",
+    "high_yield": false,
+    "tags": [
+      "deadlock",
+      "conditions"
+    ],
+    "source_pattern": "necessary conditions for deadlock"
+  },
+  {
+    "id": "B-os_sync_dead-027",
+    "section": "B",
+    "topic": "os_sync_dead",
+    "difficulty": "hard",
+    "question": "If a system is in a safe state, then",
+    "options": [
+      "a deadlock has already occurred",
+      "every process is in the waiting state",
+      "all resources are currently free",
+      "the system is not deadlocked"
+    ],
+    "answer": 3,
+    "explanation": "A safe state means there is an order in which every process can finish, so a safe state is never a deadlocked state. Only an unsafe state may lead to a deadlock.",
+    "high_yield": false,
+    "tags": [
+      "deadlock",
+      "safe-state"
+    ],
+    "source_pattern": "safe state"
+  },
+  {
+    "id": "B-os_sync_dead-028",
+    "section": "B",
+    "topic": "os_sync_dead",
+    "difficulty": "medium",
+    "question": "A semaphore whose integer value is not restricted to 0 and 1 is called a",
+    "options": [
+      "binary semaphore",
+      "mutex lock",
+      "counting semaphore",
+      "spinlock"
+    ],
+    "answer": 2,
+    "explanation": "A counting semaphore can take any non-negative value and is used for a resource with several instances. Binary semaphores and mutex locks have only two states.",
+    "high_yield": false,
+    "tags": [
+      "semaphore"
+    ],
+    "source_pattern": "counting vs binary semaphore"
+  },
+  {
+    "id": "B-os_sync_dead-029",
+    "section": "B",
+    "topic": "os_sync_dead",
+    "difficulty": "medium",
+    "question": "Which of the following is NOT a method of handling deadlocks?",
+    "options": [
+      "Deadlock prevention",
+      "Deadlock avoidance",
+      "Deadlock detection and recovery",
+      "Deadlock scheduling"
+    ],
+    "answer": 3,
+    "explanation": "Deadlocks are handled by prevention, by avoidance, or by detection followed by recovery (or they are simply ignored). There is no method called deadlock scheduling.",
+    "high_yield": false,
+    "tags": [
+      "deadlock",
+      "handling"
+    ],
+    "source_pattern": "deadlock handling methods"
+  },
+  {
+    "id": "B-os_sync_dead-030",
+    "section": "B",
+    "topic": "os_sync_dead",
+    "difficulty": "easy",
+    "question": "Banker's algorithm is used in an operating system to deal with",
+    "options": [
+      "deadlock",
+      "thrashing",
+      "fragmentation",
+      "context switching"
+    ],
+    "answer": 0,
+    "explanation": "Banker's algorithm checks every resource request so that the system never enters an unsafe state; it is a deadlock-handling algorithm.",
+    "high_yield": true,
+    "tags": [
+      "deadlock",
+      "bankers"
+    ],
+    "source_pattern": "Banker's algorithm relates to deadlock"
   }
 ]

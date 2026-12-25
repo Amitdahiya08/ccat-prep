@@ -1,0 +1,922 @@
+[
+  {
+    "id": "A-cf_prog-001",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "easy",
+    "question": "Which of the following best describes an algorithm?",
+    "options": [
+      "A program written in machine language",
+      "A finite sequence of step-by-step instructions to solve a problem",
+      "A diagram showing the hardware parts of a computer",
+      "A software that translates a program into machine code"
+    ],
+    "answer": 1,
+    "explanation": "An algorithm is a finite, ordered set of clear steps that solves a problem; it is independent of any programming language. A translator of programs is a compiler, not an algorithm.",
+    "high_yield": true,
+    "tags": [
+      "algorithm",
+      "definition"
+    ],
+    "source_pattern": "definition of algorithm"
+  },
+  {
+    "id": "A-cf_prog-002",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "hard",
+    "question": "Which of the following is NOT a characteristic of a good algorithm?",
+    "options": [
+      "It must end after a finite number of steps",
+      "Each step must be clear and unambiguous",
+      "It must produce at least one output",
+      "It must be written in one particular programming language"
+    ],
+    "answer": 3,
+    "explanation": "An algorithm is language-independent: it can be written in plain English, pseudocode or a flowchart. Finiteness, definiteness and output are all required properties.",
+    "high_yield": true,
+    "tags": [
+      "algorithm",
+      "properties"
+    ],
+    "source_pattern": "properties of an algorithm"
+  },
+  {
+    "id": "A-cf_prog-003",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "medium",
+    "question": "The property that an algorithm must stop after a limited number of steps is called:",
+    "options": [
+      "Finiteness",
+      "Definiteness",
+      "Effectiveness",
+      "Generality"
+    ],
+    "answer": 0,
+    "explanation": "Finiteness means the algorithm terminates after a finite number of steps. Definiteness is about each step being precise, not about stopping.",
+    "high_yield": false,
+    "tags": [
+      "algorithm",
+      "properties"
+    ],
+    "source_pattern": "properties of an algorithm"
+  },
+  {
+    "id": "A-cf_prog-004",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "easy",
+    "question": "What is the first step in solving a problem using a computer?",
+    "options": [
+      "Writing the program code",
+      "Testing the program",
+      "Understanding and defining the problem",
+      "Compiling the program"
+    ],
+    "answer": 2,
+    "explanation": "You must first understand and define the problem; then design the algorithm, code it, and finally test it. Writing code first is the classic wrong choice.",
+    "high_yield": true,
+    "tags": [
+      "problem-solving",
+      "steps"
+    ],
+    "source_pattern": "first step of problem solving"
+  },
+  {
+    "id": "A-cf_prog-005",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "medium",
+    "question": "Which of the following is the correct order of steps in developing a program?",
+    "options": [
+      "Define the problem, design the algorithm, write the code, test the program",
+      "Write the code, define the problem, design the algorithm, test the program",
+      "Design the algorithm, write the code, define the problem, test the program",
+      "Test the program, write the code, design the algorithm, define the problem"
+    ],
+    "answer": 0,
+    "explanation": "The problem is defined first, then an algorithm (or flowchart) is designed, then it is coded, and testing/debugging comes last.",
+    "high_yield": false,
+    "tags": [
+      "problem-solving",
+      "steps"
+    ],
+    "source_pattern": "order of program development steps"
+  },
+  {
+    "id": "A-cf_prog-006",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "medium",
+    "question": "Pseudocode is:",
+    "options": [
+      "The machine code produced by a compiler",
+      "A pictorial representation of an algorithm using symbols",
+      "A program that contains syntax errors",
+      "An informal, English-like description of the steps of an algorithm"
+    ],
+    "answer": 3,
+    "explanation": "Pseudocode writes the logic in simple English-like statements and follows no language's syntax. The pictorial representation using symbols is a flowchart.",
+    "high_yield": false,
+    "tags": [
+      "pseudocode",
+      "definition"
+    ],
+    "source_pattern": "definition of pseudocode"
+  },
+  {
+    "id": "A-cf_prog-007",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "easy",
+    "question": "A flowchart is:",
+    "options": [
+      "A list of the keywords of a language",
+      "A pictorial representation of an algorithm",
+      "A program written in a high-level language",
+      "A table of memory addresses"
+    ],
+    "answer": 1,
+    "explanation": "A flowchart shows the steps of an algorithm as a diagram of standard symbols joined by arrows. It is not code.",
+    "high_yield": true,
+    "tags": [
+      "flowchart",
+      "definition"
+    ],
+    "source_pattern": "definition of flowchart"
+  },
+  {
+    "id": "A-cf_prog-008",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "easy",
+    "question": "Which flowchart symbol is used to show a decision (a condition being tested)?",
+    "options": [
+      "Rectangle",
+      "Oval",
+      "Diamond",
+      "Parallelogram"
+    ],
+    "answer": 2,
+    "explanation": "The diamond is the decision symbol, with Yes/No branches. The rectangle is for processing and the parallelogram for input/output.",
+    "high_yield": true,
+    "tags": [
+      "flowchart",
+      "symbols"
+    ],
+    "source_pattern": "flowchart decision symbol"
+  },
+  {
+    "id": "A-cf_prog-009",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "medium",
+    "question": "In a flowchart, the Start and Stop of a program are shown using which symbol?",
+    "options": [
+      "Diamond",
+      "Oval",
+      "Rectangle",
+      "Circle"
+    ],
+    "answer": 1,
+    "explanation": "The oval (terminal symbol) marks Start and Stop. A small circle is a connector, which is the tempting wrong option.",
+    "high_yield": true,
+    "tags": [
+      "flowchart",
+      "symbols"
+    ],
+    "source_pattern": "flowchart terminal symbol"
+  },
+  {
+    "id": "A-cf_prog-010",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "medium",
+    "question": "The parallelogram symbol in a flowchart is used for:",
+    "options": [
+      "Calculations and processing",
+      "Testing a condition",
+      "Start and end of the flowchart",
+      "Input and output operations"
+    ],
+    "answer": 3,
+    "explanation": "A parallelogram shows input (read) or output (print). Calculations go in a rectangle and conditions in a diamond.",
+    "high_yield": true,
+    "tags": [
+      "flowchart",
+      "symbols"
+    ],
+    "source_pattern": "flowchart input/output symbol"
+  },
+  {
+    "id": "A-cf_prog-011",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "medium",
+    "question": "Which flowchart symbol is used for a processing step such as a calculation or an assignment?",
+    "options": [
+      "Rectangle",
+      "Parallelogram",
+      "Diamond",
+      "Oval"
+    ],
+    "answer": 0,
+    "explanation": "The rectangle is the process symbol. The parallelogram, often confused with it, is only for input/output.",
+    "high_yield": false,
+    "tags": [
+      "flowchart",
+      "symbols"
+    ],
+    "source_pattern": "flowchart process symbol"
+  },
+  {
+    "id": "A-cf_prog-012",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "medium",
+    "question": "In a flowchart, arrows (flow lines) are used to show:",
+    "options": [
+      "The input given by the user",
+      "The final output of the program",
+      "The direction of flow of control from one step to the next",
+      "The data type of each variable"
+    ],
+    "answer": 2,
+    "explanation": "Flow lines with arrowheads show the order in which the steps are carried out. Input and output are shown by the parallelogram.",
+    "high_yield": false,
+    "tags": [
+      "flowchart",
+      "symbols"
+    ],
+    "source_pattern": "flowchart flow lines"
+  },
+  {
+    "id": "A-cf_prog-013",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "hard",
+    "question": "A small circle in a flowchart is used as a:",
+    "options": [
+      "Symbol for the start of the program",
+      "Symbol for a decision",
+      "Symbol for printing the output",
+      "Connector that joins one part of the flowchart to another"
+    ],
+    "answer": 3,
+    "explanation": "The small circle is the connector symbol, used when a flowchart is broken across places or pages. Start/Stop uses an oval, not a circle.",
+    "high_yield": false,
+    "tags": [
+      "flowchart",
+      "symbols"
+    ],
+    "source_pattern": "flowchart connector symbol"
+  },
+  {
+    "id": "A-cf_prog-014",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "medium",
+    "question": "Which of the following are the three basic control structures (constructs) used to write any program?",
+    "options": [
+      "Sequence, selection and iteration",
+      "Input, process and output",
+      "Compile, link and execute",
+      "Class, object and method"
+    ],
+    "answer": 0,
+    "explanation": "Any program logic can be built from sequence, selection (decision) and iteration (looping). Input-process-output describes what a computer does, not the control structures.",
+    "high_yield": true,
+    "tags": [
+      "constructs",
+      "control-structures"
+    ],
+    "source_pattern": "three basic control structures"
+  },
+  {
+    "id": "A-cf_prog-015",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "easy",
+    "question": "A construct that chooses one of two paths depending on whether a condition is true or false is called:",
+    "options": [
+      "Sequence",
+      "Selection",
+      "Iteration",
+      "Recursion"
+    ],
+    "answer": 1,
+    "explanation": "Selection (decision making, for example if-else) picks a path based on a condition. Iteration repeats statements; it does not choose between paths.",
+    "high_yield": true,
+    "tags": [
+      "constructs",
+      "selection"
+    ],
+    "source_pattern": "selection construct"
+  },
+  {
+    "id": "A-cf_prog-016",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "easy",
+    "question": "Executing the same set of statements again and again until a condition is met is called:",
+    "options": [
+      "Selection",
+      "Sequence",
+      "Iteration",
+      "Compilation"
+    ],
+    "answer": 2,
+    "explanation": "Repetition of statements is iteration (looping). Sequence means running statements once each, one after another.",
+    "high_yield": true,
+    "tags": [
+      "constructs",
+      "iteration"
+    ],
+    "source_pattern": "iteration construct"
+  },
+  {
+    "id": "A-cf_prog-017",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "medium",
+    "question": "Which loop executes its body at least once, even if the condition is false at the start?",
+    "options": [
+      "do-while loop",
+      "while loop",
+      "for loop",
+      "No loop behaves this way"
+    ],
+    "answer": 0,
+    "explanation": "A do-while loop checks its condition after the body (exit-controlled), so the body runs at least once. while and for check the condition first and may run zero times.",
+    "high_yield": true,
+    "tags": [
+      "loops",
+      "do-while"
+    ],
+    "source_pattern": "do-while runs at least once"
+  },
+  {
+    "id": "A-cf_prog-018",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "medium",
+    "question": "Which loop is the most suitable when the number of repetitions is known in advance?",
+    "options": [
+      "do-while loop",
+      "if-else statement",
+      "switch statement",
+      "for loop"
+    ],
+    "answer": 3,
+    "explanation": "A for loop keeps the counter's start, condition and update in one place, so it suits a fixed count. if-else and switch are selection statements, not loops.",
+    "high_yield": false,
+    "tags": [
+      "loops",
+      "for"
+    ],
+    "source_pattern": "choice of loop"
+  },
+  {
+    "id": "A-cf_prog-019",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "easy",
+    "question": "Which statement is used to come out of a loop immediately, before its condition becomes false?",
+    "options": [
+      "continue",
+      "switch",
+      "break",
+      "default"
+    ],
+    "answer": 2,
+    "explanation": "break ends the loop at once and control moves to the statement after the loop. continue does not leave the loop; it only skips to the next iteration.",
+    "high_yield": true,
+    "tags": [
+      "loops",
+      "break"
+    ],
+    "source_pattern": "break statement"
+  },
+  {
+    "id": "A-cf_prog-020",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "medium",
+    "question": "Inside a loop, the continue statement:",
+    "options": [
+      "Ends the loop completely",
+      "Skips the rest of the current iteration and goes to the next iteration",
+      "Ends the whole program",
+      "Runs the loop body twice"
+    ],
+    "answer": 1,
+    "explanation": "continue skips the remaining statements of the current pass and starts the next pass. Ending the loop completely is the job of break.",
+    "high_yield": false,
+    "tags": [
+      "loops",
+      "continue"
+    ],
+    "source_pattern": "continue statement"
+  },
+  {
+    "id": "A-cf_prog-021",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "easy",
+    "question": "A loop placed inside the body of another loop is called:",
+    "options": [
+      "An infinite loop",
+      "A nested loop",
+      "A conditional loop",
+      "A recursive loop"
+    ],
+    "answer": 1,
+    "explanation": "A loop inside a loop is a nested loop. An infinite loop is one whose condition never becomes false.",
+    "high_yield": false,
+    "tags": [
+      "loops",
+      "nested"
+    ],
+    "source_pattern": "nested loop"
+  },
+  {
+    "id": "A-cf_prog-022",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "easy",
+    "question": "In programming, a variable is:",
+    "options": [
+      "A value that can never be changed",
+      "A reserved word of the language",
+      "A named memory location whose value can change during execution",
+      "An error found by the compiler"
+    ],
+    "answer": 2,
+    "explanation": "A variable is a name for a memory location, and the value stored there can change while the program runs. A value that cannot change is a constant.",
+    "high_yield": true,
+    "tags": [
+      "variables",
+      "definition"
+    ],
+    "source_pattern": "definition of variable"
+  },
+  {
+    "id": "A-cf_prog-023",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "easy",
+    "question": "A quantity whose value does not change during the execution of a program is called a:",
+    "options": [
+      "Variable",
+      "Loop",
+      "Function",
+      "Constant"
+    ],
+    "answer": 3,
+    "explanation": "A constant keeps the same value throughout the program. A variable is the opposite: its value can change.",
+    "high_yield": false,
+    "tags": [
+      "constants",
+      "definition"
+    ],
+    "source_pattern": "definition of constant"
+  },
+  {
+    "id": "A-cf_prog-024",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "medium",
+    "question": "Which of the following is NOT a primitive (basic) data type?",
+    "options": [
+      "Array",
+      "int",
+      "char",
+      "float"
+    ],
+    "answer": 0,
+    "explanation": "int, char and float are primitive types built into the language. An array is a non-primitive (derived) type made from a group of values.",
+    "high_yield": true,
+    "tags": [
+      "data-types",
+      "primitive"
+    ],
+    "source_pattern": "primitive vs non-primitive data type"
+  },
+  {
+    "id": "A-cf_prog-025",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "easy",
+    "question": "Which data type is the most suitable for storing a value such as 3.75?",
+    "options": [
+      "int",
+      "char",
+      "float",
+      "boolean"
+    ],
+    "answer": 2,
+    "explanation": "A number with a fractional part needs a floating-point type. An int would drop the .75 and keep only 3.",
+    "high_yield": true,
+    "tags": [
+      "data-types",
+      "choice"
+    ],
+    "source_pattern": "choosing a data type"
+  },
+  {
+    "id": "A-cf_prog-026",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "medium",
+    "question": "Words that have a fixed, predefined meaning in a programming language and cannot be used as variable names are called:",
+    "options": [
+      "Keywords",
+      "Identifiers",
+      "Constants",
+      "Operators"
+    ],
+    "answer": 0,
+    "explanation": "Keywords are the reserved words of a language (for example if, while, return). Identifiers are the names the programmer chooses, so they are the opposite idea.",
+    "high_yield": true,
+    "tags": [
+      "keywords"
+    ],
+    "source_pattern": "keywords are reserved words"
+  },
+  {
+    "id": "A-cf_prog-027",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "medium",
+    "question": "The name given by a programmer to a variable, function or array is called:",
+    "options": [
+      "A keyword",
+      "An identifier",
+      "A literal",
+      "A comment"
+    ],
+    "answer": 1,
+    "explanation": "Programmer-chosen names are identifiers. Keywords are reserved by the language and cannot be chosen as names.",
+    "high_yield": false,
+    "tags": [
+      "identifiers"
+    ],
+    "source_pattern": "identifiers"
+  },
+  {
+    "id": "A-cf_prog-028",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "easy",
+    "question": "If % is the modulus (remainder) operator, what is the value of 17 % 5?",
+    "options": [
+      "3",
+      "3.4",
+      "12",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "17 divided by 5 gives quotient 3 and remainder 2; % gives the remainder, so the answer is 2. 3 is the quotient.",
+    "high_yield": true,
+    "tags": [
+      "operators",
+      "modulus"
+    ],
+    "source_pattern": "modulus operator"
+  },
+  {
+    "id": "A-cf_prog-029",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "hard",
+    "question": "Which of the following is a relational (comparison) operator?",
+    "options": [
+      "&&",
+      "%",
+      "<=",
+      "="
+    ],
+    "answer": 2,
+    "explanation": "<= compares two values and gives true or false. && is a logical operator, % is arithmetic and = is the assignment operator.",
+    "high_yield": false,
+    "tags": [
+      "operators",
+      "relational"
+    ],
+    "source_pattern": "types of operators"
+  },
+  {
+    "id": "A-cf_prog-030",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "medium",
+    "question": "In C-like languages, what is the difference between = and == ?",
+    "options": [
+      "= assigns a value, == compares two values",
+      "= compares two values, == assigns a value",
+      "Both assign a value",
+      "Both compare two values"
+    ],
+    "answer": 0,
+    "explanation": "= is the assignment operator (x = 5 stores 5 in x); == is the equality test (x == 5 asks whether x is 5). Mixing them up is a very common mistake.",
+    "high_yield": false,
+    "tags": [
+      "operators",
+      "assignment-vs-equality"
+    ],
+    "source_pattern": "assignment vs equality operator"
+  },
+  {
+    "id": "A-cf_prog-031",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "hard",
+    "question": "By the usual rules of operator precedence, what is the value of 2 + 3 * 4?",
+    "options": [
+      "20",
+      "14",
+      "24",
+      "9"
+    ],
+    "answer": 1,
+    "explanation": "Multiplication is done before addition: 3 * 4 = 12, then 2 + 12 = 14. 20 comes from wrongly adding first.",
+    "high_yield": false,
+    "tags": [
+      "operators",
+      "precedence"
+    ],
+    "source_pattern": "operator precedence"
+  },
+  {
+    "id": "A-cf_prog-032",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "easy",
+    "question": "A missing semicolon or a wrongly spelt keyword in a program causes which type of error?",
+    "options": [
+      "Logical error",
+      "Runtime error",
+      "Hardware error",
+      "Syntax error"
+    ],
+    "answer": 3,
+    "explanation": "Breaking the grammar rules of the language is a syntax error, reported by the compiler. A logical error has correct grammar but wrong logic.",
+    "high_yield": true,
+    "tags": [
+      "errors",
+      "syntax-error"
+    ],
+    "source_pattern": "syntax error"
+  },
+  {
+    "id": "A-cf_prog-033",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "medium",
+    "question": "A program compiles and runs without any error message but gives a wrong result. This is a:",
+    "options": [
+      "Syntax error",
+      "Compile-time error",
+      "Logical error",
+      "Linker error"
+    ],
+    "answer": 2,
+    "explanation": "Wrong output from a program that runs normally means the logic is wrong: a logical error. A syntax error would have stopped the program from compiling at all.",
+    "high_yield": true,
+    "tags": [
+      "errors",
+      "logical-error"
+    ],
+    "source_pattern": "logical error"
+  },
+  {
+    "id": "A-cf_prog-034",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "medium",
+    "question": "An error that occurs while a program is running, such as an attempt to divide a number by zero, is called a:",
+    "options": [
+      "Syntax error",
+      "Logical error",
+      "Typing error",
+      "Runtime error"
+    ],
+    "answer": 3,
+    "explanation": "Errors that appear only during execution are runtime errors. A syntax error is caught earlier, at compile time, before the program runs.",
+    "high_yield": false,
+    "tags": [
+      "errors",
+      "runtime-error"
+    ],
+    "source_pattern": "runtime error"
+  },
+  {
+    "id": "A-cf_prog-035",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "easy",
+    "question": "The process of finding and removing errors (bugs) from a program is called:",
+    "options": [
+      "Debugging",
+      "Compiling",
+      "Executing",
+      "Formatting"
+    ],
+    "answer": 0,
+    "explanation": "Locating and correcting bugs is debugging. Compiling only translates the program; it does not fix its errors.",
+    "high_yield": true,
+    "tags": [
+      "errors",
+      "debugging"
+    ],
+    "source_pattern": "debugging"
+  },
+  {
+    "id": "A-cf_prog-036",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "hard",
+    "question": "Which of the following statements about program errors is correct?",
+    "options": [
+      "A syntax error is detected only while the program is running",
+      "A logical error gives no error message but produces wrong output",
+      "A runtime error is always detected by the compiler before execution",
+      "Debugging means translating a program into machine code"
+    ],
+    "answer": 1,
+    "explanation": "Logical errors are silent: the program runs but the answer is wrong. Syntax errors are found at compile time, runtime errors during execution, and debugging means removing errors.",
+    "high_yield": false,
+    "tags": [
+      "errors",
+      "comparison"
+    ],
+    "source_pattern": "syntax vs logical vs runtime error"
+  },
+  {
+    "id": "A-cf_prog-037",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "medium",
+    "question": "In programming, a function is:",
+    "options": [
+      "A variable that stores many values",
+      "A statement that repeats a block of code",
+      "A reserved word of the language",
+      "A named block of code that performs a specific task and can be called whenever needed"
+    ],
+    "answer": 3,
+    "explanation": "A function groups statements for one task under a name so that it can be reused by calling it. Repeating a block is a loop, and storing many values is an array.",
+    "high_yield": true,
+    "tags": [
+      "functions",
+      "definition"
+    ],
+    "source_pattern": "definition of function"
+  },
+  {
+    "id": "A-cf_prog-038",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "medium",
+    "question": "An array is:",
+    "options": [
+      "A collection of elements of the same data type stored under one name",
+      "A collection of elements of different data types",
+      "A single variable that stores exactly one value",
+      "A function that calls itself"
+    ],
+    "answer": 0,
+    "explanation": "An array holds several values of the same type under one name, each reached by its index. A group of different types is a structure (record), not an array.",
+    "high_yield": true,
+    "tags": [
+      "arrays",
+      "definition"
+    ],
+    "source_pattern": "definition of array"
+  },
+  {
+    "id": "A-cf_prog-039",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "medium",
+    "question": "A function that calls itself is known as a:",
+    "options": [
+      "Nested function",
+      "Library function",
+      "Recursive function",
+      "Main function"
+    ],
+    "answer": 2,
+    "explanation": "When a function calls itself the technique is recursion, and the function is a recursive function. A library function is simply a ready-made function supplied with the language.",
+    "high_yield": false,
+    "tags": [
+      "functions",
+      "recursion"
+    ],
+    "source_pattern": "recursion"
+  },
+  {
+    "id": "A-cf_prog-040",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "hard",
+    "question": "A loop starts with i = 1 and repeats as long as i <= 5, adding 1 to i after every pass. How many times does the loop body execute?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "Infinitely many times"
+    ],
+    "answer": 1,
+    "explanation": "The body runs for i = 1, 2, 3, 4 and 5, that is 5 times; when i becomes 6 the condition fails. 4 would be right only if the condition were i < 5.",
+    "high_yield": false,
+    "tags": [
+      "loops",
+      "counting"
+    ],
+    "source_pattern": "loop count"
+  },
+  {
+    "id": "A-cf_prog-041",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "medium",
+    "question": "Which of the following is NOT an Integrated Development Environment (IDE)?",
+    "options": [
+      "Git",
+      "Eclipse",
+      "Visual Studio Code",
+      "PyCharm"
+    ],
+    "answer": 0,
+    "explanation": "Git is a version control tool that tracks changes to code. Eclipse, Visual Studio Code and PyCharm are IDEs: an editor, build tools and a debugger in one program.",
+    "high_yield": false,
+    "tags": [
+      "ide",
+      "tools"
+    ],
+    "source_pattern": "which is NOT an IDE"
+  },
+  {
+    "id": "A-cf_prog-042",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "medium",
+    "question": "A programming approach in which a program is organised around objects that combine data and the functions that work on that data is called:",
+    "options": [
+      "Procedural programming",
+      "Functional programming",
+      "Object-oriented programming",
+      "Assembly programming"
+    ],
+    "answer": 2,
+    "explanation": "Object-oriented programming builds a program from objects (data plus functions). Procedural programming organises a program as a set of procedures, and functional programming as a set of functions without changing data.",
+    "high_yield": false,
+    "tags": [
+      "paradigms"
+    ],
+    "source_pattern": "programming paradigms"
+  },
+  {
+    "id": "A-cf_prog-043",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "easy",
+    "question": "Which data type is used to store a single character such as 'A'?",
+    "options": [
+      "int",
+      "float",
+      "boolean",
+      "char"
+    ],
+    "answer": 3,
+    "explanation": "char holds one character. int holds whole numbers and float holds numbers with a fractional part.",
+    "high_yield": true,
+    "tags": [
+      "data-types"
+    ],
+    "source_pattern": "choosing a data type"
+  },
+  {
+    "id": "A-cf_prog-044",
+    "section": "A",
+    "topic": "cf_prog",
+    "difficulty": "easy",
+    "question": "Which of the following is NOT a non-primitive data type?",
+    "options": [
+      "Array",
+      "Stack",
+      "Queue",
+      "int"
+    ],
+    "answer": 3,
+    "explanation": "'Not non-primitive' means primitive (basic), and int is a primitive type. Array, stack and queue are built from groups of values, so they are non-primitive.",
+    "high_yield": true,
+    "tags": [
+      "data-types",
+      "primitive"
+    ],
+    "source_pattern": "primitive vs non-primitive data type"
+  }
+]

@@ -1,0 +1,522 @@
+[
+  {
+    "id": "A-q_interest-001",
+    "section": "A",
+    "topic": "q_interest",
+    "difficulty": "easy",
+    "question": "What is the simple interest on Rs 4500 at 8% per annum for 3 years?",
+    "options": [
+      "Rs 1080",
+      "Rs 1008",
+      "Rs 1240",
+      "Rs 5580"
+    ],
+    "answer": 0,
+    "explanation": "SI = P x R x T / 100 = 4500 x 8 x 3 / 100 = Rs 1080. Rs 5580 is the amount, not the interest.",
+    "high_yield": true,
+    "tags": [
+      "si-basic"
+    ],
+    "source_pattern": "simple interest, direct"
+  },
+  {
+    "id": "A-q_interest-002",
+    "section": "A",
+    "topic": "q_interest",
+    "difficulty": "easy",
+    "question": "The simple interest on Rs 2400 for 5 years is Rs 600. What is the rate of interest per annum?",
+    "options": [
+      "5%",
+      "4%",
+      "6%",
+      "25%"
+    ],
+    "answer": 0,
+    "explanation": "R = 100 x SI / (P x T) = 100 x 600 / (2400 x 5) = 5%. 25% is the total interest as a percent of the sum over all 5 years.",
+    "high_yield": true,
+    "tags": [
+      "si-rate"
+    ],
+    "source_pattern": "rate from simple interest"
+  },
+  {
+    "id": "A-q_interest-003",
+    "section": "A",
+    "topic": "q_interest",
+    "difficulty": "easy",
+    "question": "In how many years will Rs 6000 amount to Rs 7500 at 5% per annum simple interest?",
+    "options": [
+      "5 years",
+      "4 years",
+      "6 years",
+      "25 years"
+    ],
+    "answer": 0,
+    "explanation": "Interest = 7500 - 6000 = 1500. Interest per year = 5% of 6000 = 300, so the time is 1500/300 = 5 years.",
+    "high_yield": false,
+    "tags": [
+      "si-time"
+    ],
+    "source_pattern": "time from simple interest"
+  },
+  {
+    "id": "A-q_interest-004",
+    "section": "A",
+    "topic": "q_interest",
+    "difficulty": "easy",
+    "question": "A sum fetches a total simple interest of Rs 1920 at 8% per annum in 4 years. What is the sum?",
+    "options": [
+      "Rs 4800",
+      "Rs 6000",
+      "Rs 6144",
+      "Rs 7680"
+    ],
+    "answer": 1,
+    "explanation": "P = 100 x SI / (R x T) = 100 x 1920 / (8 x 4) = Rs 6000.",
+    "high_yield": false,
+    "tags": [
+      "si-principal"
+    ],
+    "source_pattern": "principal from simple interest"
+  },
+  {
+    "id": "A-q_interest-005",
+    "section": "A",
+    "topic": "q_interest",
+    "difficulty": "easy",
+    "question": "A sum of money doubles itself in 8 years at simple interest. What is the rate of interest per annum?",
+    "options": [
+      "12.5%",
+      "8%",
+      "10%",
+      "25%"
+    ],
+    "answer": 0,
+    "explanation": "To double, the interest equals the principal: P = P x R x 8 / 100, so R = 100/8 = 12.5%.",
+    "high_yield": true,
+    "tags": [
+      "si-doubling"
+    ],
+    "source_pattern": "sum doubles at simple interest, find rate"
+  },
+  {
+    "id": "A-q_interest-006",
+    "section": "A",
+    "topic": "q_interest",
+    "difficulty": "medium",
+    "question": "A sum of money at simple interest doubles itself in 5 years. In how many years will it become 4 times itself?",
+    "options": [
+      "10 years",
+      "15 years",
+      "20 years",
+      "12 years"
+    ],
+    "answer": 1,
+    "explanation": "Doubling needs interest = P in 5 years. To become 4 times, interest = 3P, which takes 3 x 5 = 15 years. 10 years is the compound-interest answer and 20 years multiplies 4 x 5.",
+    "high_yield": true,
+    "tags": [
+      "si-doubling"
+    ],
+    "source_pattern": "doubles in n years at SI, when k times"
+  },
+  {
+    "id": "A-q_interest-007",
+    "section": "A",
+    "topic": "q_interest",
+    "difficulty": "medium",
+    "question": "A sum of money becomes three times itself in 20 years at simple interest. What is the rate of interest per annum?",
+    "options": [
+      "10%",
+      "5%",
+      "15%",
+      "20%"
+    ],
+    "answer": 0,
+    "explanation": "Interest = 2P in 20 years, so 2P = P x R x 20 / 100 and R = 10%. Using interest = 3P gives 15%, which is wrong.",
+    "high_yield": true,
+    "tags": [
+      "si-doubling"
+    ],
+    "source_pattern": "sum triples at simple interest, find rate"
+  },
+  {
+    "id": "A-q_interest-008",
+    "section": "A",
+    "topic": "q_interest",
+    "difficulty": "medium",
+    "question": "A sum at simple interest amounts to Rs 1200 in 2 years and to Rs 1350 in 5 years. What is the sum?",
+    "options": [
+      "Rs 1000",
+      "Rs 1050",
+      "Rs 1100",
+      "Rs 1150"
+    ],
+    "answer": 2,
+    "explanation": "Interest for 3 years = 1350 - 1200 = 150, so Rs 50 per year. Interest for 2 years = 100, so the sum = 1200 - 100 = Rs 1100.",
+    "high_yield": true,
+    "tags": [
+      "si-two-amounts"
+    ],
+    "source_pattern": "sum from two amounts at simple interest"
+  },
+  {
+    "id": "A-q_interest-009",
+    "section": "A",
+    "topic": "q_interest",
+    "difficulty": "medium",
+    "question": "A sum of money amounts to Rs 6200 after 3 years and to Rs 7400 after 6 years at the same rate of simple interest. What is the rate of interest per annum?",
+    "options": [
+      "8%",
+      "10%",
+      "6%",
+      "Data inadequate"
+    ],
+    "answer": 0,
+    "explanation": "Interest for 3 years = 7400 - 6200 = 1200, so Rs 400 per year. Sum = 6200 - 1200 = Rs 5000 and rate = 400/5000 x 100 = 8%. The data is sufficient.",
+    "high_yield": true,
+    "tags": [
+      "si-two-amounts"
+    ],
+    "source_pattern": "rate from two amounts at simple interest"
+  },
+  {
+    "id": "A-q_interest-010",
+    "section": "A",
+    "topic": "q_interest",
+    "difficulty": "medium",
+    "question": "Seema took a loan of Rs 800 at simple interest for as many years as the rate of interest per annum. If she paid Rs 512 as interest at the end of the loan period, what was the rate of interest?",
+    "options": [
+      "6.4%",
+      "6%",
+      "10%",
+      "8%"
+    ],
+    "answer": 3,
+    "explanation": "Let rate = time = R. Then 800 x R x R / 100 = 512, so R^2 = 64 and R = 8%.",
+    "high_yield": false,
+    "tags": [
+      "si-rate-equals-time"
+    ],
+    "source_pattern": "number of years equal to the rate"
+  },
+  {
+    "id": "A-q_interest-011",
+    "section": "A",
+    "topic": "q_interest",
+    "difficulty": "medium",
+    "question": "Rs 1500 becomes Rs 1800 in 4 years at a certain rate of simple interest. If the rate of interest is increased by 2% per annum, what amount will Rs 1500 become in 4 years?",
+    "options": [
+      "Rs 1830",
+      "Rs 1860",
+      "Rs 1920",
+      "Rs 1950"
+    ],
+    "answer": 2,
+    "explanation": "Extra interest = 2% of 1500 for 4 years = 30 x 4 = Rs 120. New amount = 1800 + 120 = Rs 1920. Rs 1830 adds the extra 2% for only one year.",
+    "high_yield": false,
+    "tags": [
+      "si-rate-change"
+    ],
+    "source_pattern": "amount when the rate is increased"
+  },
+  {
+    "id": "A-q_interest-012",
+    "section": "A",
+    "topic": "q_interest",
+    "difficulty": "easy",
+    "question": "What is the simple interest on Rs 1200 if the rate of interest is 5% per annum for the first 2 years and 8% per annum for the next 3 years?",
+    "options": [
+      "Rs 390",
+      "Rs 288",
+      "Rs 408",
+      "Rs 780"
+    ],
+    "answer": 2,
+    "explanation": "First 2 years: 1200 x 5 x 2 / 100 = 120. Next 3 years: 1200 x 8 x 3 / 100 = 288. Total = Rs 408.",
+    "high_yield": false,
+    "tags": [
+      "si-different-rates"
+    ],
+    "source_pattern": "simple interest with different rates for different periods"
+  },
+  {
+    "id": "A-q_interest-013",
+    "section": "A",
+    "topic": "q_interest",
+    "difficulty": "hard",
+    "question": "A man invests Rs 10000 in two schemes, partly at 8% per annum and the rest at 10% per annum simple interest. If the total interest for one year is Rs 920, how much did he invest at 8%?",
+    "options": [
+      "Rs 6000",
+      "Rs 5000",
+      "Rs 4000",
+      "Rs 4600"
+    ],
+    "answer": 2,
+    "explanation": "Let x be invested at 8%: 0.08x + 0.10(10000 - x) = 920, so 1000 - 0.02x = 920 and x = Rs 4000. Rs 6000 is the part at 10%.",
+    "high_yield": false,
+    "tags": [
+      "si-two-parts"
+    ],
+    "source_pattern": "sum split between two rates"
+  },
+  {
+    "id": "A-q_interest-014",
+    "section": "A",
+    "topic": "q_interest",
+    "difficulty": "medium",
+    "question": "At what rate percent per annum will the simple interest on a sum of money be 2/5 of the sum in 8 years?",
+    "options": [
+      "4%",
+      "3.2%",
+      "20%",
+      "5%"
+    ],
+    "answer": 3,
+    "explanation": "SI = 2P/5 = P x R x 8 / 100, so R = 40/8 = 5%.",
+    "high_yield": false,
+    "tags": [
+      "si-rate"
+    ],
+    "source_pattern": "interest is a fraction of the principal"
+  },
+  {
+    "id": "A-q_interest-015",
+    "section": "A",
+    "topic": "q_interest",
+    "difficulty": "easy",
+    "question": "What is the simple interest on Rs 4000 at 6% per annum for 9 months?",
+    "options": [
+      "Rs 135",
+      "Rs 240",
+      "Rs 2160",
+      "None of these"
+    ],
+    "answer": 3,
+    "explanation": "T = 9/12 = 3/4 year. SI = 4000 x 6 x 3/4 / 100 = Rs 180, which is not listed, so the answer is 'None of these'. Rs 2160 uses 9 as years; Rs 240 is the interest for a full year.",
+    "high_yield": false,
+    "tags": [
+      "si-months"
+    ],
+    "source_pattern": "simple interest for a period in months"
+  },
+  {
+    "id": "A-q_interest-016",
+    "section": "A",
+    "topic": "q_interest",
+    "difficulty": "easy",
+    "question": "Rs 8000 is deposited for 2 years at 5% per annum compound interest, compounded annually. What amount is received on maturity?",
+    "options": [
+      "Rs 8800",
+      "Rs 8820",
+      "Rs 8400",
+      "Rs 8840"
+    ],
+    "answer": 1,
+    "explanation": "Amount = 8000 x 1.05 x 1.05 = 8000 x 1.1025 = Rs 8820. Rs 8800 is the simple-interest amount.",
+    "high_yield": true,
+    "tags": [
+      "ci-amount"
+    ],
+    "source_pattern": "amount at compound interest for 2 years"
+  },
+  {
+    "id": "A-q_interest-017",
+    "section": "A",
+    "topic": "q_interest",
+    "difficulty": "easy",
+    "question": "What is the compound interest on Rs 6000 at 10% per annum for 2 years, compounded annually?",
+    "options": [
+      "Rs 1200",
+      "Rs 1260",
+      "Rs 7260",
+      "Rs 1320"
+    ],
+    "answer": 1,
+    "explanation": "Amount = 6000 x 1.1 x 1.1 = Rs 7260, so CI = 7260 - 6000 = Rs 1260. Rs 1200 is the simple interest and Rs 7260 is the amount.",
+    "high_yield": true,
+    "tags": [
+      "ci-basic"
+    ],
+    "source_pattern": "compound interest for 2 years"
+  },
+  {
+    "id": "A-q_interest-018",
+    "section": "A",
+    "topic": "q_interest",
+    "difficulty": "medium",
+    "question": "What is the compound interest on Rs 4000 for 3 years at 10% per annum, compounded annually?",
+    "options": [
+      "Rs 1200",
+      "Rs 1331",
+      "Rs 5324",
+      "Rs 1324"
+    ],
+    "answer": 3,
+    "explanation": "Amount = 4000 x 1.1^3 = 4000 x 1.331 = Rs 5324, so CI = Rs 1324. Rs 1200 is the simple interest.",
+    "high_yield": true,
+    "tags": [
+      "ci-basic"
+    ],
+    "source_pattern": "compound interest for 3 years"
+  },
+  {
+    "id": "A-q_interest-019",
+    "section": "A",
+    "topic": "q_interest",
+    "difficulty": "medium",
+    "question": "What is the difference between the compound interest and the simple interest on Rs 7500 for 2 years at 4% per annum, the interest being compounded annually?",
+    "options": [
+      "Rs 24",
+      "Rs 6",
+      "Rs 12",
+      "Rs 120"
+    ],
+    "answer": 2,
+    "explanation": "For 2 years, CI - SI = P (R/100)^2 = 7500 x 0.04 x 0.04 = Rs 12. It is the interest on the first year's interest: 4% of 300.",
+    "high_yield": true,
+    "tags": [
+      "ci-si-difference"
+    ],
+    "source_pattern": "CI minus SI for 2 years, find difference"
+  },
+  {
+    "id": "A-q_interest-020",
+    "section": "A",
+    "topic": "q_interest",
+    "difficulty": "medium",
+    "question": "The difference between the compound interest (compounded annually) and the simple interest on a certain sum at 6% per annum for 2 years is Rs 72. What is the sum?",
+    "options": [
+      "Rs 12000",
+      "Rs 2000",
+      "Rs 20000",
+      "Rs 7200"
+    ],
+    "answer": 2,
+    "explanation": "P (R/100)^2 = 72, so P = 72 x 100 x 100 / (6 x 6) = Rs 20000.",
+    "high_yield": true,
+    "tags": [
+      "ci-si-difference"
+    ],
+    "source_pattern": "CI minus SI for 2 years, find sum"
+  },
+  {
+    "id": "A-q_interest-021",
+    "section": "A",
+    "topic": "q_interest",
+    "difficulty": "medium",
+    "question": "The difference between the compound interest (compounded annually) and the simple interest on Rs 5000 for 2 years is Rs 50. What is the rate of interest per annum?",
+    "options": [
+      "10%",
+      "5%",
+      "1%",
+      "Data inadequate"
+    ],
+    "answer": 0,
+    "explanation": "5000 x (R/100)^2 = 50, so (R/100)^2 = 1/100 and R = 10%. One equation with one unknown, so the data is adequate.",
+    "high_yield": true,
+    "tags": [
+      "ci-si-difference"
+    ],
+    "source_pattern": "CI minus SI for 2 years, find rate"
+  },
+  {
+    "id": "A-q_interest-022",
+    "section": "A",
+    "topic": "q_interest",
+    "difficulty": "hard",
+    "question": "A sum of money invested at compound interest, compounded annually, amounts to Rs 5760 in 2 years and to Rs 6912 in 3 years. What is the sum?",
+    "options": [
+      "Rs 4608",
+      "Rs 4000",
+      "Rs 3456",
+      "Rs 4800"
+    ],
+    "answer": 1,
+    "explanation": "The third year's interest is 6912 - 5760 = 1152 on 5760, so the rate is 20%. Sum = 5760 / (1.2 x 1.2) = 5760 / 1.44 = Rs 4000. Rs 3456 treats it as simple interest.",
+    "high_yield": true,
+    "tags": [
+      "ci-consecutive-amounts"
+    ],
+    "source_pattern": "sum from amounts in two consecutive years at CI"
+  },
+  {
+    "id": "A-q_interest-023",
+    "section": "A",
+    "topic": "q_interest",
+    "difficulty": "medium",
+    "question": "A sum of money at compound interest, compounded annually, amounts to Rs 2420 in 2 years and to Rs 2662 in 3 years. What is the rate of interest per annum?",
+    "options": [
+      "9%",
+      "10%",
+      "11%",
+      "12%"
+    ],
+    "answer": 1,
+    "explanation": "Interest for the third year = 2662 - 2420 = 242, earned on 2420. Rate = 242/2420 x 100 = 10%.",
+    "high_yield": false,
+    "tags": [
+      "ci-consecutive-amounts"
+    ],
+    "source_pattern": "rate from amounts in two consecutive years at CI"
+  },
+  {
+    "id": "A-q_interest-024",
+    "section": "A",
+    "topic": "q_interest",
+    "difficulty": "medium",
+    "question": "What will Rs 4000 amount to in 1 year at 10% per annum, if the interest is compounded half-yearly?",
+    "options": [
+      "Rs 4400",
+      "Rs 4420",
+      "Rs 4840",
+      "Rs 4410"
+    ],
+    "answer": 3,
+    "explanation": "Half-yearly: rate 5% per half-year for 2 half-years. Amount = 4000 x 1.05 x 1.05 = Rs 4410. Rs 4400 is yearly compounding and Rs 4840 uses 10% twice.",
+    "high_yield": false,
+    "tags": [
+      "ci-half-yearly"
+    ],
+    "source_pattern": "compound interest compounded half-yearly"
+  },
+  {
+    "id": "A-q_interest-025",
+    "section": "A",
+    "topic": "q_interest",
+    "difficulty": "hard",
+    "question": "A sum of money placed at compound interest, compounded annually, doubles itself in 3 years. In how many years will it become 16 times itself?",
+    "options": [
+      "24 years",
+      "12 years",
+      "48 years",
+      "45 years"
+    ],
+    "answer": 1,
+    "explanation": "It doubles every 3 years: 2 times in 3 years, 4 times in 6, 8 times in 9 and 16 times in 12 years (16 = 2^4, so 4 x 3). 45 years is the simple-interest answer (15 x 3) and 48 years multiplies 16 x 3.",
+    "high_yield": false,
+    "tags": [
+      "ci-doubling"
+    ],
+    "source_pattern": "doubles in n years at CI, when 8 times"
+  },
+  {
+    "id": "A-q_interest-026",
+    "section": "A",
+    "topic": "q_interest",
+    "difficulty": "medium",
+    "question": "The simple interest on a certain sum for 2 years at 10% per annum is Rs 800. What is the compound interest, compounded annually, on the same sum at the same rate for the same time?",
+    "options": [
+      "Rs 880",
+      "Rs 808",
+      "Rs 820",
+      "Rs 840"
+    ],
+    "answer": 3,
+    "explanation": "SI per year = 400, so the sum is Rs 4000. CI = SI + interest on the first year's interest = 800 + 10% of 400 = Rs 840.",
+    "high_yield": false,
+    "tags": [
+      "ci-from-si"
+    ],
+    "source_pattern": "CI from the SI for 2 years"
+  }
+]

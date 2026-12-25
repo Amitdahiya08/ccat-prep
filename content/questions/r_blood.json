@@ -44,7 +44,7 @@
     "section": "A",
     "topic": "r_blood",
     "difficulty": "easy",
-    "question": "Pointing at a girl, Mohan says, \"She is the daughter of my father's only son.\" How is the girl related to Mohan?",
+    "question": "Pointing at a girl, Mohan says to his friend, \"She is the daughter of my father's only son.\" How is the girl related to Mohan?",
     "options": [
       "Sister",
       "Niece",
@@ -52,7 +52,7 @@
       "Daughter"
     ],
     "answer": 3,
-    "explanation": "Mohan's father's only son is Mohan himself, so the girl is Mohan's own daughter.",
+    "explanation": "Mohan is a man ('his friend'), so his father's only son is Mohan himself, so the girl is Mohan's own daughter.",
     "high_yield": true,
     "tags": [
       "only-son"
@@ -111,7 +111,7 @@
     ],
     "answer": 1,
     "explanation": "M # N: M is the father of N. N $ O: N is the sister of O, so O is also M's child and a woman. O @ T: O is the wife of T. M is therefore the father of T's wife: T's father-in-law.",
-    "high_yield": true,
+    "high_yield": false,
     "tags": [
       "coded-relation"
     ],
@@ -131,7 +131,7 @@
     ],
     "answer": 0,
     "explanation": "P x Q: P is Q's son. Q + R: Q is R's mother. R - S: R is S's sister. So Q is the mother of R, S and P. P is a son of the same mother as S, so P is S's brother.",
-    "high_yield": true,
+    "high_yield": false,
     "tags": [
       "coded-relation"
     ],
@@ -180,7 +180,7 @@
     "section": "A",
     "topic": "r_blood",
     "difficulty": "easy",
-    "question": "Introducing a woman, Arun says, \"She is the wife of the only son of my mother.\" How is the woman related to Arun?",
+    "question": "Introducing a woman to his colleagues, Arun says, \"She is the wife of the only son of my mother.\" How is the woman related to Arun?",
     "options": [
       "Sister-in-law",
       "Daughter-in-law",
@@ -188,7 +188,7 @@
       "Sister"
     ],
     "answer": 2,
-    "explanation": "Arun's mother's only son is Arun himself, so the woman is Arun's wife.",
+    "explanation": "Arun is a man ('his colleagues'), so his mother's only son is Arun himself, so the woman is Arun's wife.",
     "high_yield": true,
     "tags": [
       "only-son"
@@ -236,26 +236,6 @@
     "source_pattern": "pointing-at relation"
   },
   {
-    "id": "A-r_blood-013",
-    "section": "A",
-    "topic": "r_blood",
-    "difficulty": "medium",
-    "question": "In a code, \"A & B\" means A is the mother of B, \"A % B\" means A is the brother of B, and \"A * B\" means A is the husband of B. In \"A & B % C * D\", how is A related to D?",
-    "options": [
-      "Mother",
-      "Mother-in-law",
-      "Sister-in-law",
-      "Aunt"
-    ],
-    "answer": 1,
-    "explanation": "A & B: A is B's mother. B % C: B and C are brothers, so A is C's mother too. C * D: D is C's wife. A is the mother of D's husband: her mother-in-law.",
-    "high_yield": true,
-    "tags": [
-      "coded-relation"
-    ],
-    "source_pattern": "coded blood relation"
-  },
-  {
     "id": "A-r_blood-014",
     "section": "A",
     "topic": "r_blood",
@@ -272,45 +252,6 @@
     "high_yield": false,
     "tags": [
       "in-law",
-      "uncle"
-    ]
-  },
-  {
-    "id": "A-r_blood-015",
-    "section": "A",
-    "topic": "r_blood",
-    "difficulty": "easy",
-    "question": "Neha's mother is an only child. Neha's father has one brother and no sister, and that brother has two daughters and one son. How many first cousins does Neha have?",
-    "options": [
-      "2",
-      "1",
-      "3",
-      "4"
-    ],
-    "answer": 2,
-    "explanation": "First cousins are the children of a parent's siblings. Her father's only brother has 2 + 1 = 3 children, and her mother has no siblings who could add more.",
-    "high_yield": false,
-    "tags": [
-      "cousin-count"
-    ]
-  },
-  {
-    "id": "A-r_blood-016",
-    "section": "A",
-    "topic": "r_blood",
-    "difficulty": "hard",
-    "question": "R is the son of S. S is the daughter of T. T is the sister of U. U is the father of V. How is U related to R?",
-    "options": [
-      "Maternal grand-uncle",
-      "Maternal uncle",
-      "Paternal uncle",
-      "Great-grandfather"
-    ],
-    "answer": 0,
-    "explanation": "S is a woman (daughter), so S is R's mother, and T is R's maternal grandmother. U is T's brother, so he is the brother of R's maternal grandmother: a maternal grand-uncle.",
-    "high_yield": false,
-    "tags": [
-      "generation-chain",
       "uncle"
     ]
   },
@@ -353,43 +294,274 @@
     ]
   },
   {
-    "id": "A-r_blood-019",
+    "id": "A-r_blood-021",
+    "section": "A",
+    "topic": "r_blood",
+    "difficulty": "easy",
+    "question": "Kamla is the mother of Leela, and Leela is the sister of Mohan. How is Mohan related to Kamla?",
+    "options": [
+      "Brother",
+      "Son",
+      "Nephew",
+      "Grandson"
+    ],
+    "answer": 1,
+    "explanation": "Leela and Mohan are sister and brother, so they have the same mother, Kamla. Mohan is a brother, so he is male: he is Kamla's son. 'Brother' is his relation to Leela, not to Kamla.",
+    "high_yield": true,
+    "tags": [
+      "family-chain"
+    ],
+    "source_pattern": "two-step family description"
+  },
+  {
+    "id": "A-r_blood-022",
     "section": "A",
     "topic": "r_blood",
     "difficulty": "hard",
-    "question": "In a code, \"A @ B\" means A is the father of B, \"A # B\" means A is the sister of B, and \"A $ B\" means A is the wife of B. Which expression means P is the paternal aunt of Q?",
+    "question": "Pointing to a photograph, Suresh says, \"This woman's daughter's brother is my father-in-law.\" How is Suresh's wife related to the woman in the photograph?",
     "options": [
-      "P $ R @ Q",
-      "R # P @ Q",
-      "P @ R # Q",
-      "P # R @ Q"
+      "Daughter",
+      "Daughter-in-law",
+      "Granddaughter",
+      "Niece"
     ],
-    "answer": 3,
-    "explanation": "A paternal aunt is the sister of the father. P # R @ Q says P is the sister of R and R is the father of Q: that is the one. \"P $ R\" makes P the wife of R (Q's mother). \"R # P @ Q\" makes P the father. \"P @ R # Q\" makes P the father of R and R the sister of Q, so P is Q's father.",
+    "answer": 2,
+    "explanation": "The woman's daughter's brother is the woman's son. He is Suresh's father-in-law, that is, the father of Suresh's wife. So the wife is the daughter of the woman's son: her granddaughter. 'Daughter' misses one generation.",
     "high_yield": true,
     "tags": [
-      "coded-relation"
+      "photograph",
+      "in-law"
     ],
-    "source_pattern": "coded blood relation"
+    "source_pattern": "pointing to a photograph"
   },
   {
-    "id": "A-r_blood-020",
+    "id": "A-r_blood-023",
     "section": "A",
     "topic": "r_blood",
     "difficulty": "medium",
-    "question": "In a group, there are two fathers, two sons and one grandson, counting every person in every role that applies. What is the minimum number of people in the group?",
+    "question": "Anita said to her friend Rekha, \"The girl flying a kite over there is the elder daughter of the only son of my father's wife.\" How is that girl related to Anita?",
     "options": [
-      "4",
-      "3",
-      "5",
-      "6"
+      "Daughter",
+      "Sister",
+      "Cousin",
+      "Niece"
     ],
-    "answer": 1,
-    "explanation": "Take a grandfather, his son and that son's son. The grandfather is a father, the middle man is a father and a son, and the youngest is a son and a grandson. That gives two fathers, two sons and one grandson with only 3 people.",
+    "answer": 3,
+    "explanation": "Anita's father's wife is Anita's mother. Anita is a woman, so the only son of her mother is her brother. The girl is a daughter of Anita's brother, so she is Anita's niece. 'Elder daughter' only tells which daughter; it does not change the relation.",
     "high_yield": true,
     "tags": [
-      "minimum-members"
+      "pointing",
+      "long-description"
     ],
-    "source_pattern": "two fathers two sons"
+    "source_pattern": "pointing with a long description"
+  },
+  {
+    "id": "A-r_blood-024",
+    "section": "A",
+    "topic": "r_blood",
+    "difficulty": "medium",
+    "question": "Pointing to a lady, Manoj said to his friend, \"Her only sister is the mother of my son's father.\" How is the lady related to Manoj?",
+    "options": [
+      "Aunt",
+      "Mother",
+      "Sister",
+      "Grandmother"
+    ],
+    "answer": 0,
+    "explanation": "Manoj's son's father is Manoj himself. So the lady's only sister is Manoj's mother, and the lady is the sister of his mother: his (maternal) aunt. 'Mother' is the sister, not the lady who is pointed at.",
+    "high_yield": true,
+    "tags": [
+      "pointing",
+      "self-loop"
+    ],
+    "source_pattern": "pointing: only brother / only sister of a parent"
+  },
+  {
+    "id": "A-r_blood-025",
+    "section": "A",
+    "topic": "r_blood",
+    "difficulty": "easy",
+    "question": "Pointing to a man in a photograph, Seema said, \"His mother's only daughter is my mother.\" How is Seema related to the man?",
+    "options": [
+      "Daughter",
+      "Niece",
+      "Sister",
+      "Cousin"
+    ],
+    "answer": 1,
+    "explanation": "The only daughter of the man's mother is the man's sister. She is Seema's mother, so Seema is the daughter of the man's sister: his niece. The man is her maternal uncle.",
+    "high_yield": true,
+    "tags": [
+      "photograph"
+    ],
+    "source_pattern": "pointing to a photograph"
+  },
+  {
+    "id": "A-r_blood-026",
+    "section": "A",
+    "topic": "r_blood",
+    "difficulty": "hard",
+    "question": "Looking at a portrait, Arjun said, \"I have no brother or sister, but the father of the man in this portrait is my father's son.\" Whose portrait is Arjun looking at?",
+    "options": [
+      "His own",
+      "His father's",
+      "His son's",
+      "His nephew's"
+    ],
+    "answer": 2,
+    "explanation": "Arjun has no brother, so 'my father's son' is Arjun himself. The father of the man in the portrait is Arjun, so the portrait shows Arjun's son. 'His own' is the usual wrong pick: it forgets the words 'the father of'.",
+    "high_yield": true,
+    "tags": [
+      "photograph",
+      "self-loop"
+    ],
+    "source_pattern": "portrait riddle: my father's son"
+  },
+  {
+    "id": "A-r_blood-027",
+    "section": "A",
+    "topic": "r_blood",
+    "difficulty": "easy",
+    "question": "Pointing to a boy, Meena said, \"He is the son of my grandfather's only child.\" How is the boy related to Meena?",
+    "options": [
+      "Cousin",
+      "Nephew",
+      "Uncle",
+      "Brother"
+    ],
+    "answer": 3,
+    "explanation": "The only child of Meena's grandfather must be Meena's own parent (her father or her mother). The boy is a son of that parent, so he is Meena's brother. He cannot be a cousin, because the grandfather has no other child.",
+    "high_yield": false,
+    "tags": [
+      "pointing",
+      "only-child"
+    ],
+    "source_pattern": "pointing: only son / only child"
+  },
+  {
+    "id": "A-r_blood-028",
+    "section": "A",
+    "topic": "r_blood",
+    "difficulty": "medium",
+    "question": "X is the brother of Y, and Y is the brother of Z. How is Z related to X?",
+    "options": [
+      "Brother",
+      "Sister",
+      "Cousin",
+      "Cannot be determined"
+    ],
+    "answer": 3,
+    "explanation": "'Brother of' fixes the gender of X and of Y only. Nothing tells whether Z is male or female, so Z may be the brother or the sister of X. The relation cannot be determined.",
+    "high_yield": false,
+    "tags": [
+      "gender-unknown"
+    ],
+    "source_pattern": "gender not given: cannot be determined"
+  },
+  {
+    "id": "A-r_blood-029",
+    "section": "A",
+    "topic": "r_blood",
+    "difficulty": "medium",
+    "question": "A family has six members P, Q, R, S, T and U, and there are two married couples in it. U, a retired lawyer, is the grandfather of R. Q, a teacher, is the wife of U. S, a doctor, is their only son and the father of T. P is the wife of S, and R and T, both students, are their children. Which of the following is definitely a group of female members?",
+    "options": [
+      "P, Q and T",
+      "P and Q",
+      "Q and R",
+      "P, R and T"
+    ],
+    "answer": 1,
+    "explanation": "Q is a wife and P is a wife, so both are female. U (grandfather) and S (son, father) are male. Nothing fixes the gender of the two students R and T, so any group containing R or T is not definite.",
+    "high_yield": true,
+    "tags": [
+      "family-group",
+      "gender-count"
+    ],
+    "source_pattern": "family of six with occupations"
+  },
+  {
+    "id": "A-r_blood-030",
+    "section": "A",
+    "topic": "r_blood",
+    "difficulty": "easy",
+    "question": "P, Q, R, S, T and U are the six members of a family who go on a trip together. P and R are husband and wife. Q is R's daughter, but R is not Q's father. S is P's son, and U is the youngest child of R. T is P's brother. How many children does R have?",
+    "options": [
+      "Three",
+      "One",
+      "Two",
+      "Four"
+    ],
+    "answer": 0,
+    "explanation": "R is the mother of Q. P is R's husband, so P's son S is also R's child, and U is R's youngest child. R has three children: Q, S and U.",
+    "high_yield": true,
+    "tags": [
+      "family-set"
+    ],
+    "source_pattern": "six-member family set",
+    "set_id": "fam01"
+  },
+  {
+    "id": "A-r_blood-031",
+    "section": "A",
+    "topic": "r_blood",
+    "difficulty": "easy",
+    "question": "P, Q, R, S, T and U are the six members of a family who go on a trip together. P and R are husband and wife. Q is R's daughter, but R is not Q's father. S is P's son, and U is the youngest child of R. T is P's brother. Who is the mother of S?",
+    "options": [
+      "R",
+      "P",
+      "T",
+      "Cannot be determined"
+    ],
+    "answer": 0,
+    "explanation": "R is a parent of Q but not the father, so R is the mother. P, married to R, is the father. S is the son of P, so his mother is R.",
+    "high_yield": true,
+    "tags": [
+      "family-set"
+    ],
+    "source_pattern": "six-member family set",
+    "set_id": "fam01"
+  },
+  {
+    "id": "A-r_blood-032",
+    "section": "A",
+    "topic": "r_blood",
+    "difficulty": "medium",
+    "question": "P, Q, R, S, T and U are the six members of a family who go on a trip together. P and R are husband and wife. Q is R's daughter, but R is not Q's father. S is P's son, and U is the youngest child of R. T is P's brother. How is T related to Q?",
+    "options": [
+      "Father",
+      "Uncle",
+      "Brother",
+      "Cannot be determined"
+    ],
+    "answer": 1,
+    "explanation": "P is Q's father (R is the mother and P is R's husband). T is the brother of P, so T is Q's paternal uncle. The father is P, not T.",
+    "high_yield": true,
+    "tags": [
+      "family-set"
+    ],
+    "source_pattern": "six-member family set",
+    "set_id": "fam01"
+  },
+  {
+    "id": "A-r_blood-033",
+    "section": "A",
+    "topic": "r_blood",
+    "difficulty": "medium",
+    "question": "P, Q, R, S, T and U are the six members of a family who go on a trip together. P and R are husband and wife. Q is R's daughter, but R is not Q's father. S is P's son, and U is the youngest child of R. T is P's brother. How is U related to S?",
+    "options": [
+      "Brother",
+      "Sister",
+      "Cousin",
+      "Cannot be determined"
+    ],
+    "answer": 3,
+    "explanation": "U and S are both children of P and R, but U is described only as 'the youngest child', so U may be a son or a daughter. U is either the brother or the sister of S: it cannot be determined.",
+    "high_yield": false,
+    "tags": [
+      "family-set",
+      "gender-unknown"
+    ],
+    "source_pattern": "six-member family set",
+    "set_id": "fam01"
   }
 ]

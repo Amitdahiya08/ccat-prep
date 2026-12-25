@@ -1,160 +1,91 @@
 id: net_models
-title: OSI & TCP/IP Models, Topologies
+title: "OSI & TCP/IP Models, Topologies & Network Types"
 section: B
 group: Networking
-summary: "The seven OSI layers and four TCP/IP layers explained as a postal system, what each layer does and calls its data, which device operates where, and how the classic LAN topologies compare. Encapsulation and mesh-link arithmetic are worked through."
-est_minutes: 50
+summary: "The seven OSI layers and what each one does, the data unit of each layer, how the TCP/IP suite maps to OSI, the four basic topologies, LAN/MAN/WAN, and the performance words (bandwidth, throughput, jitter). C-CAT asks these as one-line recall questions in the wording of Forouzan's textbook."
+est_minutes: 38
 concepts:
-  - heading: "Why this chapter matters and how C-CAT tests it"
+  - heading: "How C-CAT asks this topic"
     body_md: |
-      Networking questions in C-CAT-style papers are mostly of the recall-and-reason kind, and the layered models are the vocabulary on which every other networking question depends. If you know the layer a protocol lives in, you can answer questions about addressing, error control, devices and encapsulation almost without further thought. The usual question types are: which layer does X, what is the unit of data at layer Y, which device works at layer Z, how many layers are in each model, how many cables a mesh needs, and which topology fails if one component fails.
-
-      After this chapter you should be able to recite the seven OSI layers in order, attach to each its job, its data unit and a protocol or device, map them onto the four TCP/IP layers, work out the size of an encapsulated frame by adding headers layer by layer, count mesh links with a formula, and compare bus, star, ring, mesh and tree topologies on cost and fault tolerance. The chapter uses one picture throughout, the postal service, because the layered idea is exactly that: each layer does one job and relies on the layer below for the rest.
-
-  - heading: "Why layers: the postal analogy"
+      Networking questions in C-CAT are almost all **one-line recall**: "which layer does X", "the topology that needs a hub is ___", "variation in delay is called ___". Options are single words taken from the same chapter. Now and then there is a **match-the-following** with three pairs (layers against functions). There is nothing to calculate here except the mesh link count. Learn the tables below word for word; the stems reuse the same textbook phrases.
+  - heading: "The seven OSI layers (top to bottom) and their key words"
     body_md: |
-      Think about posting a parcel. You write a letter (the content). You put it in an envelope with the recipient's name and house address. The sorting office reads only the city and postcode and decides which truck it goes on. The truck driver cares only about the next depot on the route. At each stage somebody adds or reads a label that is meaningful to that stage only, and nobody needs to understand the whole system. If the road network changes from trucks to trains, the letter-writer need not know.
-
-      Computer networks follow the same approach, called **layering**. The job of moving data between two programs on different computers is broken into layers. Each layer offers a **service** to the layer above it, uses the service of the layer below, and talks to its **peer** layer on the other machine through a **protocol**, an agreed set of rules. The benefits are the same as in the postal system: each layer can be understood and replaced independently, so Ethernet can change to Wi-Fi without touching the web browser. The two models you must know are the seven-layer **OSI reference model**, which is a conceptual teaching standard, and the four-layer **TCP/IP model**, which describes how the Internet actually works.
-
-  - heading: "The seven OSI layers, from the top"
-    body_md: |
-      From top to bottom the layers are 7 Application, 6 Presentation, 5 Session, 4 Transport, 3 Network, 2 Data link and 1 Physical. A useful mnemonic reading from the top is **A**ll **P**eople **S**eem **T**o **N**eed **D**ata **P**rocessing. Here is what each one does.
-
-      The **Application** layer (7) is the interface to the user's programs: it carries the protocols programs speak, such as HTTP for the web, SMTP for mail, FTP for file transfer and DNS for name lookup. The **Presentation** layer (6) deals with the form of the data: translating character codes and data formats, **encryption** and **compression**. The **Session** layer (5) establishes, maintains and terminates dialogues between applications, and provides **synchronisation** with checkpoints so a long transfer can resume from the last checkpoint instead of from the start.
-
-      The **Transport** layer (4) provides end-to-end delivery between **processes**, not just machines: it uses **port numbers** to identify the application, breaks long messages into **segments** and reassembles them, and, in TCP, adds reliability through acknowledgements, retransmission and flow and congestion control. The **Network** layer (3) provides **logical addressing** (IP addresses) and **routing**, choosing a path for packets across many networks. The **Data link** layer (2) provides node-to-node delivery over one link: it puts data in **frames**, uses **physical (MAC) addresses**, and adds **flow control** and **error detection** on that link. The **Physical** layer (1) moves raw **bits** as electrical, optical or radio signals and defines connectors, cables and voltages.
-
-      The most common mistakes are swaps between neighbours. Process-to-process delivery is the transport layer, whereas host-to-host delivery across networks is the network layer, and node-to-node delivery on one link is the data link layer. A good habit: ask "between what are we delivering?" (processes, hosts, adjacent nodes) and the layer follows.
-
-  - heading: "Protocol data units and encapsulation"
-    body_md: |
-      The chunk of data handled by a layer is its **protocol data unit (PDU)**. At the application layers it is simply **data** (or a message). At the transport layer it is a **segment** for TCP and a **datagram** for UDP. At the network layer it is a **packet**. At the data link layer it is a **frame**, and at the physical layer it is a stream of **bits**.
-
-      | Layer | PDU | Address or identifier | Typical protocols |
+      | No. | Layer | Key words that identify it | Data unit |
       |---|---|---|---|
-      | Transport | Segment / datagram | Port number | TCP, UDP |
-      | Network | Packet | IP address | IP, ICMP, ARP (at the border) |
-      | Data link | Frame | MAC address | Ethernet, Wi-Fi, PPP |
-      | Physical | Bits | none | cables, signals |
+      | 7 | Application | services to the user: mail, file transfer, web; closest to the user | message (data) |
+      | 6 | Presentation | **translation, encryption, compression** (syntax of data) | data |
+      | 5 | Session | **dialog control, synchronisation** (checkpoints) | data |
+      | 4 | Transport | **process-to-process** delivery, segmentation and reassembly, port address, end-to-end error and flow control | **segment** |
+      | 3 | Network | **source-to-destination** (host-to-host) delivery, **logical (IP) addressing, routing** | **packet** (datagram) |
+      | 2 | Data link | **hop-to-hop** (node-to-node) delivery, **framing**, physical (MAC) addressing, error and flow control on one link, access control | **frame** |
+      | 1 | Physical | **bits** on the medium; electrical and mechanical characteristics, data rate, the topology | **bits** |
 
-      As data travels down the stack on the sending machine, each layer wraps it in its own **header** (and the data link layer adds a **trailer** too); this is **encapsulation**. On the receiving machine each layer strips its own header and passes the contents up: **decapsulation**. The order for a web request is therefore data, then segment, then packet, then frame, then bits. Consider a 1000-byte application message sent with TCP over IPv4 and Ethernet, with the minimum headers: TCP adds 20 bytes, IPv4 adds 20, and Ethernet adds a 14-byte header and a 4-byte trailer (18 in all). The frame is 1000 + 20 + 20 + 18 = 1058 bytes. If a question gives header sizes, add them; if a question gives more data than fits in one segment, divide. For instance, 10,000 bytes with a 1460-byte maximum segment size need ceiling(10,000 / 1460) = 7 segments.
+      Order mnemonic (7 to 1): **A**ll **P**eople **S**eem **T**o **N**eed **D**ata **P**rocessing.
 
-      One more detail: Ethernet limits the data field of a frame (the payload) to 1500 bytes, the **MTU**, and requires at least 46 bytes, padded if necessary, which gives frames of at most 1518 and at least 64 bytes including header and trailer. A **MAC address** is 48 bits (six bytes), usually written as six hex pairs, and belongs to the network interface at the data link layer.
-
-  - heading: "The TCP/IP model and how it maps to OSI"
+      The three "delivery" phrases are the most repeated fact: data link = hop-to-hop, network = source-to-destination, transport = process-to-process.
+  - heading: "Encapsulation"
     body_md: |
-      The TCP/IP model was designed alongside the protocols that run the Internet and is more compact. It has four layers. The **Application** layer covers everything in OSI layers 5, 6 and 7: TCP/IP does not separate session and presentation, so applications handle those concerns themselves. The **Transport** layer corresponds to OSI layer 4 and has TCP and UDP. The **Internet** layer corresponds to OSI layer 3 and is centred on IP, with ICMP supporting it. The **Network access** layer (also called link or host-to-network) corresponds to OSI layers 1 and 2 together.
+      At the **sender**, data moves **down** the layers and each layer **adds** its header (the data link layer also adds a trailer). This is **encapsulation**. At the **receiver**, data moves **up** and each layer **removes** the header meant for it (decapsulation).
 
-      ```
-        OSI                        TCP/IP
-      7 Application  ---+
-      6 Presentation    +-------->  Application     (HTTP, SMTP, DNS...)
-      5 Session      ---+
-      4 Transport      ---------->  Transport       (TCP, UDP)
-      3 Network        ---------->  Internet        (IP, ICMP)
-      2 Data link    ---+
-      1 Physical     ---+-------->  Network access  (Ethernet, Wi-Fi)
-      ```
-
-      Some books present a hybrid five-layer model that splits the bottom layer into data link and physical; if a question says "five-layer TCP/IP", it means this. Remember the numbers 7 and 4 for the classic pair. TCP is **connection-oriented and reliable** (three-way handshake, acknowledgements); UDP is **connectionless** and unreliable but light, used for DNS queries, streaming and voice. Both use port numbers, so ports are a transport-layer concept.
-
-  - heading: "Devices and the layer they work at"
+      Names on the way down: data, **segment** (transport), **packet** (network), **frame** (data link), **bits** (physical).
+  - heading: "TCP/IP suite against OSI"
     body_md: |
-      A good test for placing a device is: **which address does it read?** A device that reads no address at all, only signals, is at layer 1. One that reads the MAC address is at layer 2. One that reads the IP address is at layer 3.
-
-      A **repeater** regenerates a weakened signal and a **hub** is a multi-port repeater; both work at layer 1 (the physical layer), they know nothing about frames, and everything attached to a hub shares one **collision domain**, since a signal sent by one is repeated to all. A **bridge** and a **switch** work at layer 2: they read the destination MAC address, learn which port each address lives on, and forward the frame only to that port. Each switch port is its own collision domain, but all ports of a switch are still one **broadcast domain**, because a broadcast frame is flooded to every port. A **router** works at layer 3: it reads the destination IP address and chooses the outgoing interface by consulting a routing table; each router interface is a separate broadcast domain, so routers are what separate broadcast domains. A **layer 3 switch** is a switch that can also route by IP. A **gateway** is the general term for a device that translates between different protocol stacks, often operating up to the application layer.
-
-      Memorise these pairs: hub and repeater at layer 1, switch and bridge at layer 2, router at layer 3. The usual trick option is "a switch is a layer 1 device", which is wrong, or "a router uses MAC addresses to forward", which confuses the roles (a router does use MAC addresses to deliver on each hop, but it chooses the path by IP).
-
-  - heading: "Topologies: bus, star, ring, mesh and tree"
-    body_md: |
-      A **topology** describes the physical or logical arrangement of the nodes in a local network. In a **bus** all the nodes connect to a single shared backbone cable. It needs the least cable, but the two ends need **terminators** to absorb the signal and stop reflections, only one node can transmit at a time, and a break in the backbone divides or disables the network. In a **star** each node has its own cable to a central hub or switch. Adding or removing a node is easy and a failed cable affects only one node, which is why stars dominate real offices, but the central device is a **single point of failure**: if it fails, the whole network goes down.
-
-      In a **ring** each node connects to exactly two neighbours, forming a loop, and data travel in one direction, often controlled by a **token** that a node must hold in order to send. Every node acts as a repeater, so one broken node or cable can stop the ring unless it is dual-ringed. In a **mesh** every node is connected to every other node (full mesh), so there are many paths and the network is highly reliable and secure, but the cabling is costly and complicated. The number of links in a full mesh of n nodes is n(n - 1)/2, and each node needs n - 1 ports. For n = 8 this gives 8 x 7 / 2 = 28 links; for n = 10 it gives 45; for n = 20 it gives 190. The growth is roughly with the square of n, which is why full meshes are rare.
-
-      A **tree** (hierarchical) topology joins several star networks to a common bus backbone, or equivalently arranges stars in a hierarchy; it is best described as a **combination of star and bus**. It scales well and isolates faults to a branch, but the failure of the backbone splits the network. A **hybrid** topology is any combination.
-
-      | Topology | Cables for n nodes | Main weakness |
+      | TCP/IP layer | OSI layers it covers | Example protocols |
       |---|---|---|
-      | Bus | 1 backbone (plus drops) | backbone fault stops the network |
-      | Star | n (node to hub) | hub is a single point of failure |
-      | Ring | n | a break can stop the ring |
-      | Full mesh | n(n-1)/2 | cost and port count |
+      | Application | Application + Presentation + Session | HTTP, FTP, SMTP, DNS |
+      | Transport | Transport | TCP, UDP |
+      | Network (Internet) | Network | IP, ICMP, ARP |
+      | Data link + Physical (network access) | Data link + Physical | Ethernet, Wi-Fi |
 
-  - heading: "Exam patterns and how to attack each in under a minute"
+      TCP/IP has no separate session and presentation layers; the application layer does their work. The number of TCP/IP layers is given as 4 or 5 depending on the book, so the safe fact is "OSI has 7 layers".
+  - heading: "Topologies"
     body_md: |
-      **Layer identification.** Look for key words. Routing, logical addressing, IP: network layer. MAC address, framing, link error control: data link. Ports, end-to-end, segmentation, reliability: transport. Encryption, compression, translation: presentation. Dialogue control, checkpoints: session. Signals, cables, bits: physical. For "which layer deals with process-to-process delivery" the answer is transport; for "host-to-host" it is network.
-
-      **PDU questions.** Memorise the downward sequence data, segment, packet, frame, bits. Questions like "what is the PDU at the data link layer" should take two seconds.
-
-      **Counting questions.** Mesh links use n(n-1)/2, and you can quickly check by trying n = 3, which gives 3 triangle sides. A common wrong answer is n(n-1), which counts each link twice. Star needs n cables for n nodes (each node to the hub). Frame size questions are plain addition of headers, but check that the question does not include the Ethernet trailer or specify different header sizes.
-
-      **Comparison questions.** The word "terminator" signals bus; "central device failure" signals star; "token" signals ring; "redundant paths" signals mesh; "star plus bus" signals tree. For devices, ask what address is read.
-
-  - heading: "If you remember only five things"
+      | Topology | Definition in exam words | Remember |
+      |---|---|---|
+      | **Mesh** | every device has a dedicated point-to-point link to **every other** device | n(n-1)/2 links, n-1 ports per device; most robust, most cable |
+      | **Star** | every device has a dedicated link only to a **central controller (hub)** | hub fails = whole network down; one cable fails = one device down |
+      | **Bus** | one **long cable acts as a backbone**; devices join with drop lines and taps (multipoint) | break in the backbone stops the whole bus; least cable |
+      | **Ring** | each device is linked only to the **two devices on either side**; signal travels in one direction | a break can disable the ring |
+  - heading: "LAN, MAN, WAN and the basic terms"
     body_md: |
-      First, the OSI layers from the top are Application, Presentation, Session, Transport, Network, Data link, Physical, and TCP/IP has four, with Application covering OSI 5 to 7 and Network access covering OSI 1 and 2. Second, the PDUs from layer 4 down are segment, packet, frame, bits, and a sender builds a frame by adding a header at each layer on the way down. Third, ports belong to the transport layer, IP addresses to the network layer and 48-bit MAC addresses to the data link layer, so process-to-process, host-to-host and node-to-node delivery map to those three. Fourth, hubs and repeaters work at layer 1, switches and bridges at layer 2, routers at layer 3, and only routers separate broadcast domains. Fifth, a full mesh of n nodes has n(n-1)/2 links, a star fails when its centre fails, and a bus needs terminators.
+      - **Network**: a set of devices (nodes) connected by communication links.
+      - **LAN**: one office, building or campus. **MAN**: a town or city (cable TV network). **WAN**: a country, continent or the world.
+      - **Five components of data communication**: message (the information), sender, receiver, transmission medium, **protocol** (the set of rules).
+      - **Bandwidth**: number of bits per second a channel **can** transmit. **Throughput**: what **actually** passes. **Latency (delay)**: time for a message to arrive. **Jitter**: **variation in delay** of packets of the same stream.
 formulas:
   - name: Links in a full mesh
-    formula: n(n-1)/2
-    note: Each node needs n-1 ports.
-  - name: Cables in a star / ring
-    formula: "star: n (node to hub), ring: n"
-    note: Count cables, not nodes.
-  - name: Frame size after encapsulation
-    formula: payload + TCP 20 + IP 20 + Ethernet 18
-    note: Header sizes assume no options; Ethernet 18 = 14 header + 4 trailer.
-  - name: Segments needed
-    formula: ceiling(data bytes / MSS)
-    note: With MSS 1460, 10,000 bytes need 7 segments.
+    formula: "links = n(n-1)/2"
+    note: "8 devices need 8 x 7 / 2 = 28 links. Each device needs n-1 ports."
+  - name: Links in a star
+    formula: "links = n"
+    note: One link from each device to the hub.
 shortcuts:
-  - "Say the layer names top to bottom, then attach the PDU: segment-packet-frame-bits from layer 4 down."
-  - "Device questions: ask what address it reads (none = layer 1, MAC = layer 2, IP = layer 3)."
-  - "Mesh link count: multiply n by n-1, then halve."
-  - "Delivery scope: process-to-process is transport, host-to-host is network, node-to-node is data link."
+  - "Delivery words: hop-to-hop = data link, source-to-destination = network, process-to-process = transport."
+  - "Dialog = session. Translation, encryption, compression = presentation."
+  - "Data units from layer 4 down: Segment, Packet, Frame, Bits."
+  - "Hub or central controller in the stem means star; backbone means bus; 'every other device' means mesh."
 worked_examples:
-  - problem: "How many cables does a full mesh of 10 computers need, and how many ports does each computer have?"
-    solution_md: |
-      Links = n(n-1)/2 = 10 x 9 / 2 = **45** cables. Each computer connects to the other 9, so it needs **9** ports.
-  - problem: "1000 bytes of application data go through TCP, IPv4 and Ethernet with minimal headers. What is the frame size?"
-    solution_md: |
-      Add the headers layer by layer: 1000 + 20 (TCP) + 20 (IP) + 18 (Ethernet header 14 plus trailer 4) = **1058 bytes**.
-  - problem: "A device reads the destination IP address and chooses an outgoing interface. Which OSI layer and which device?"
-    solution_md: |
-      Reading IP addresses is network-layer (layer 3) behaviour, so the device is a **router** (or a layer 3 switch).
-  - problem: "A message of 10,000 bytes is sent using TCP with a maximum segment size of 1460 bytes. How many segments are created?"
-    solution_md: |
-      10,000 / 1460 = 6.85, so we need ceiling = **7** segments: six of 1460 bytes (8760) and a seventh of 1240 bytes.
-  - problem: "Eight computers are connected through a single switch. How many cables are needed, and what is the single point of failure?"
-    solution_md: |
-      A star topology needs one cable per computer: **8** cables. The **switch** is the single point of failure. Compare 28 cables for a full mesh of the same 8.
+  - problem: "Match: K Data link, L Network, M Transport with P source-to-destination delivery, Q process-to-process delivery, R hop-to-hop delivery."
+    solution_md: "Data link moves a frame to the next node (R). Network takes a packet from the source host to the destination host (P). Transport delivers to the right process (Q). Answer: **K-R, L-P, M-Q**."
+  - problem: "How many links does a fully connected mesh of 8 devices need?"
+    solution_md: "n(n-1)/2 = 8 x 7 / 2 = **28**. The distractor 56 is n(n-1), which counts each link twice."
+  - problem: "Which of these is NOT a function of the network layer: logical addressing, routing, dialog control, source-to-destination delivery?"
+    solution_md: "Dialog control belongs to the **session** layer. The other three are network layer duties."
+  - problem: "A link has 10 Mbps bandwidth but delivers 2 Mbps. What is the 2 Mbps called?"
+    solution_md: "**Throughput**: the actual rate. Bandwidth is the potential rate."
 traps:
-  - "Mixing up segment and packet: segments belong to the transport layer, packets to the network layer."
-  - "Counting 56 cables for 8 devices in a full mesh; each link is shared by two nodes, so divide by 2 to get 28."
-  - "Calling a switch a layer 1 device; only hubs and repeaters are layer 1, a switch reads MAC addresses at layer 2."
-  - "Assuming TCP/IP has separate session and presentation layers; it folds them into the application layer."
-  - "Saying a switch separates broadcast domains; a switch separates collision domains, and only a router separates broadcast domains."
-  - "Confusing process-to-process delivery (transport, ports) with host-to-host delivery (network, IP addresses)."
-  - "Forgetting that the data link layer adds a trailer as well as a header when computing frame size."
-  - "Saying a star topology is fully fault tolerant; its central hub or switch is a single point of failure."
+  - "Swapping packet and frame: packet is the network layer, frame is the data link layer."
+  - "Giving encryption to the session layer. Encryption, compression and translation are presentation; the session layer only manages the dialog."
+  - "Confusing source-to-destination (network) with process-to-process (transport)."
+  - "Headers are added going down at the sender and removed going up at the receiver, not the other way round."
+  - "Star and mesh both use dedicated links: star to the hub only, mesh to every other device."
+  - "Bandwidth and throughput are both in bits per second: bandwidth is what the channel can carry, throughput is what it does carry."
+  - "Jitter is variation in delay, not the delay itself."
 high_yield:
-  - "Layer to PDU to device mapping."
-  - "Functions of the transport, network and data link layers."
-  - "Full mesh link count n(n-1)/2."
-  - "Single point of failure in a star topology and terminators in a bus."
-  - "Encapsulation order of PDUs and frame size calculation."
-  - "OSI to TCP/IP layer mapping and the 7 and 4 layer counts."
-quiz_ids:
-  - B-net_models-001
-  - B-net_models-002
-  - B-net_models-004
-  - B-net_models-006
-  - B-net_models-007
-  - B-net_models-009
-  - B-net_models-011
-  - B-net_models-012
-  - B-net_models-014
-  - B-net_models-016
-  - B-net_models-017
-  - B-net_models-019
+  - "Which layer does what: transport = process-to-process, network = routing and logical addressing, data link = hop-to-hop and framing, session = dialog control, presentation = encryption and compression, physical = bits."
+  - "Star topology needs a central hub (asked in several papers)."
+  - "Bus topology uses one long backbone cable; mesh links every device to every other."
+  - "Headers are added as data goes from upper to lower layers."
+  - "Match-the-following of layers with functions or data units."
+  - "Jitter = variation in packet delay; bandwidth = bits per second a channel can transmit."
+quiz_ids: [B-net_models-001, B-net_models-006, B-net_models-007, B-net_models-010, B-net_models-015, B-net_models-018, B-net_models-021, B-net_models-022, B-net_models-024, B-net_models-025, B-net_models-028, B-net_models-029, B-net_models-035]

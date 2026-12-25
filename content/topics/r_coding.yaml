@@ -2,146 +2,95 @@ id: r_coding
 title: Coding-Decoding
 section: A
 group: Reasoning
-summary: "A coding question shows you how one word, number or message was transformed and asks you to transform another in the same way. This chapter classifies the standard codes (shift, mirror, position, reversal, substitution, message and arithmetic) and gives you a method for decoding each one reliably and fast."
-est_minutes: 45
+summary: A word is turned into a code by a rule; find the rule from the example and apply it. Real papers ask letter-shift
+  codes (BOOK as CPPL), letter-sum codes (BAT = 23) and, in coaching material, word-substitution codes. One
+  or two easy questions.
+est_minutes: 36
 concepts:
-  - heading: Why coding-decoding matters and how C-CAT tests it
-    body_md: |
-      In coding-decoding questions someone has invented a secret language, shown you one example of it, and asked you to write something new in that language. The questions never require outside knowledge; they require a calm, systematic look at the example. If you can write down what happened to each letter, number or word, you can repeat it on the new item, and the answer follows by simple application.
+- heading: What the paper asks
+  body_md: |
+    - **Letter shift** (2019): a city name is coded by moving every letter one place forward, and a second city name has to be coded the same way. Example of the pattern: "If BOOK is written as CPPL, how is PAGE written?" Answer QBHF. The 2025 recall has a longer word with the same idea.
+    - **Letter sum** (2025): a three-letter word is given a number and another word is asked. Example of the pattern: "If BAT = 23, then PEN = ?" B + A + T = 2 + 1 + 20 = 23, so PEN = 16 + 5 + 14 = 35.
+    - **Substitution** (coaching decks): "sky is called ...", and sentence codes such as 'pit na' = 'good day'.
+- heading: 'Letter-shift codes: the method'
+  body_md: |
+    1. Write the word above its code and note the movement of every letter (+1, -2 ...).
+    2. Recognise the pattern:
+       - same shift for all letters (+1, +2, -1, -2)
+       - alternating shift (+1, -1, +1, -1), as in MANGO coded NZOFP
+       - growing shift (+1, +2, +3, +4)
+       - opposite letters: A-Z, B-Y, C-X ... (positions add up to 27)
+       - rearrangement only: whole word reversed, or letters swapped in pairs
+    3. Apply the same rule to the new word. Past Z continue from A; before A continue from Z.
+    4. To **decode**, apply the rule backwards.
 
-      The questions fall into a small number of families. In **letter codes** each letter of a word is replaced by another according to a rule, such as moving a fixed number of places along the alphabet. In **position codes** letters are replaced by numbers, or numbers by their letter positions. In **structural codes** the letters stay the same but the order changes, as in a word written backward or with the first and last letters swapped. In **word-substitution codes** an everyday word is given a different meaning, so that red means green. In **message codes** several coded sentences are given and you must find which code word means which real word. And in **arithmetic codes** numbers or symbols are manipulated, for example when plus means times.
+    Check the options letter by letter: the first or last letter usually removes two options.
 
-      After this chapter you should be able to recognise the family from the example, extract the rule by comparing letters position by position, and apply it without error to a new word. Most mistakes in this topic are not about hard reasoning but about carelessness: moving the wrong direction, forgetting to wrap around at Z, or reading the rule from only one letter. The method below is designed to remove those errors.
-  - heading: The universal method
-    body_md: |
-      The same four steps solve nearly every coding question. First, **write alphabet positions** above the sample word and above its code. A word like BOOK and its code CPPL become 2, 15, 15, 11 and 3, 16, 16, 12. Second, **compare letter by letter** and write the change for each: +1, +1, +1, +1. Third, **state the rule** in one line, such as "every letter moves one place forward". Fourth, **apply the rule to the new word** and check the first letter or two against the rule again before writing the answer.
-
-      The comparison step is where care is needed, because a single letter can mislead. If the first letter of a sample moves by +2, you cannot yet say whether the whole word moves by +2, or whether the shifts are +2, +1, +2, +1, or whether the letters follow +2, +3, +4. You must look at every letter of the example. A rule that is consistent across all letters is what you want; a rule that fits only the first letter is a guess.
-
-      Also keep the direction straight. When the code is the sample and you need to decode, move backward; when you encode a new word with the same rule as the example, move the same way as the example. It is easy to do the opposite when you are tired, so write the sign (+ or -) next to the rule before you start.
-  - heading: Fixed-shift letter codes
-    body_md: |
-      The simplest letter code moves every letter by the same number of places. In BOOK -> CPPL every letter moves one forward, so PAGE becomes QBHF: P goes to Q, A to B, G to H, E to F. A code that moves each letter two places forward turns TABLE into VCDNG, and a code that moves three places forward turns TRAIN into WUDLQ.
-
-      The detail to watch is **wrap-around**. After Z the alphabet starts again at A, and before A it ends at Z, so a forward shift of one turns PIZZA into QJAAB, since Z becomes A. Similarly, a backward shift of one turns MUMBAI into LTLAZH, where the B of MUMBAI goes to A and the A goes to Z. In numerical terms, the new position is the old position plus the shift, with 26 added or subtracted whenever the result falls outside the range 1 to 26.
-
-      A common variant gives a sample such as FLOWER -> HNQYGT and asks you to code FLAME. Comparing the first letters shows F (6) to H (8), a shift of +2; checking O (15) to Q (17) and R (18) to T (20) confirms +2 for all letters. Applying +2 to FLAME gives HNCOG. A similar sample FLOWER -> IORZHU is a shift of +3, under which SPOON becomes VSRRQ. In both cases, you identify the shift from the sample and apply it blindly to the new word.
-  - heading: Opposite letters (mirror code)
-    body_md: |
-      In a mirror code the first letter of the alphabet is swapped with the last, the second with the second last, and so on: A becomes Z, B becomes Y, C becomes X, and so on. In terms of positions, the opposite of the letter at position p is the letter at position 27 minus p. This is because the two positions in each pair add to 27: 1 + 26, 2 + 25, 3 + 24 and so on up to 13 + 14, which is the pair M and N.
-
-      It is worth knowing the full pair list so that you do not have to compute each time: A-Z, B-Y, C-X, D-W, E-V, F-U, G-T, H-S, I-R, J-Q, K-P, L-O, M-N. Using it, CODE becomes XLWV, STONE becomes HGLMV, and HOUSE becomes SLFHV. Notice that the mirror code is its own inverse: if you code a word and then code the result again, you get the original word back.
-
-      The common error is to use 26 minus p in place of 27 minus p. With 26 - p, A (1) would go to position 25, which is Y and not Z. You can protect yourself with a quick check: A should map to Z, and M should map to N. If your formula does not give those, it is wrong.
-  - heading: Position codes
-    body_md: |
-      In a position code each letter is replaced by its number in the alphabet, with A = 1 up to Z = 26. A sample such as TABLE -> 20-1-2-12-5 reveals the rule at once: T is 20, A is 1, B is 2, L is 12 and E is 5. Using it, CHAIR becomes 3-8-1-9-18, CLOU becomes 3-12-15-21 and BRIC becomes 2-18-9-3. The reverse direction also appears: given a string of numbers, you convert each number to a letter and read the word.
-
-      A frequent variant asks for the **sum of the values** of the letters of a word. The word NORTH has values 14, 15, 18, 20 and 8, and the sum is 75; the word MOUSE has values 13, 15, 21, 19 and 5, and the sum is 73. The calculation is simple but invites small arithmetic slips, so add in two passes or group the numbers into easy pairs.
-
-      Other variants include codes that use the **reversed positions** (A = 26, B = 25, which is the mirror code in numerical form), codes that use the position plus a constant, and codes in which the product of the digits matters. When in doubt, write the position of each letter on paper and look at the numbers in the code; the relation between the two lists is usually plain.
-  - heading: Structural codes and combined rules
-    body_md: |
-      In a structural code, the letters remain the same but their order changes. The most familiar kind is **reversal**: MOTHER becomes REHTOM, so SISTER becomes RETSIS. A second kind **swaps** particular letters, for example the first and last letters of a word, so that PLANET becomes TLANEP. A third kind rearranges by pairs, so that the letters change places two at a time.
-
-      Many questions combine a structural change with a letter shift. A code that reverses the word and then moves each letter two places forward turns QUILT into VNKWS: reversed, QUILT is TLIUQ, and the shift of +2 on each letter gives V, N, K, W, S. A code that reverses and then moves one forward turns PLANT into UOBMQ. When rules are combined, apply them in the order stated, and write the intermediate word. Do not try to perform both steps in your head, since the order matters: shifting first and then reversing happens to give the same result for a uniform shift, but this is not true in every combined code, and writing the intermediate word makes the answer safe.
-
-      Another family has the shift depend on the **position of the letter in the word**. A code that moves the letters at odd places one step forward and the letters at even places one step back turns CHAIR into DGBHS (C+1, H-1, A+1, I-1, R+1). A code that moves the first, third and fifth letters one place ahead and the second and fourth one place behind turns GRAPE into HQBOF. When the shifts are not the same for every letter, expect either an alternating pattern (+1, -1) or a growing pattern (+1, +2, +3); both are identified by looking at all the letters of the sample.
-  - heading: Word-substitution and message codes
-    body_md: |
-      In a **substitution code**, ordinary words are given new meanings, and the question asks you to apply the chain of substitutions. Suppose red means green, green means blue and blue means yellow, and you are asked what colour the sky is called. The sky is really blue, and in this code blue is called yellow, so the answer is yellow. The trick is to identify the real object first, then look up its name in the code, and to stop after one step: do not follow the chain onward from the code name.
-
-      In a **message code**, several coded sentences are given, and you work out which code word stands for which real word by finding words common to two messages. Suppose "pit na" means "good day", "na ki" means "day is" and "ki so" means "is bright". The first two messages share the code word na and the real word day, so na means day. The second and third share ki and the real word is, so ki means is. Returning to the first message, the code word that is not na is pit, and the real word that is not day is good, so pit means good.
-
-      The method is always to look for the common element between two messages, assign it, and then use it to remove one word from each message so that the remaining word is determined. Work on the pairs of messages that share exactly one code word and exactly one real word. If three messages are given, you can usually unlock them in sequence, each solved word freeing the next.
-  - heading: Number and operator codes
-    body_md: |
-      In a number code a rule acts on digits, as in the pattern where 5 + 3 is written as 28 and 6 + 2 as 48. The rule is the pair (difference, sum): for 5 and 3 the difference is 2 and the sum is 8, giving 28; for 6 and 2 the difference is 4 and the sum is 8, giving 48. Applying it to 9 + 4: the difference is 5 and the sum is 13, so the code is 513. The method here is to compute several simple combinations of the two numbers (sum, difference, product, squares) and see which pairs of them produce the written code, then verify on the second example.
-
-      An **operator-swap code** tells you that symbols have been given the meanings of other symbols, and then asks for a value. If plus means multiply, minus means divide, multiply means minus and divide means plus, then 12 + 3 - 4 x 5 / 2 is not read as it looks. First rewrite the expression using the real operations: 12 x 3 / 4 - 5 + 2. Then evaluate with the usual order of operations (BODMAS): 12 x 3 = 36, 36 / 4 = 9, then 9 - 5 + 2 = 6.
-
-      The most common mistake in operator codes is to evaluate while translating, which mixes up the order of operations. Write the new expression in full before you compute anything, and be careful with the direction of the swap: the question says that the symbol on the page means a different operation, and you should replace the symbol with that operation, not the other way round.
-  - heading: A one-minute attack plan
-    body_md: |
-      Identify the family from the sample: letters changing into letters, letters into numbers, same letters in a new order, real words with new names, several messages, or numbers with arithmetic. For letter codes, write the positions of the sample and the code on paper and compute the shift for each letter. If the shift is constant, apply it; if it alternates or grows, apply the pattern; if the sum of positions is 27 for each pair, it is a mirror code. For structural codes, compare the arrangement of letters directly.
-
-      For message codes, set out the messages in a row and find the shared words. For operator codes, translate the symbols first, then compute. In every case, check the rule on a second letter or example before using it, then write the answer and check the first and last letters against the rule once more. The options often contain the results of the typical errors (a shift in the wrong direction, a missing wrap-around, a mirror calculated with 26), so a rule applied carefully will land on exactly one option, and the other options will look like the results of slips.
-  - heading: If you remember only five things
-    body_md: |
-      First, write alphabet positions over both the sample word and its code, and compare every letter, not just the first. Second, state the rule with its sign: forward is plus, backward is minus, and wrap around by adding or subtracting 26. Third, mirror letters add to 27, so the opposite of position p is 27 minus p, and the pair list from A-Z to M-N is worth memorising.
-
-      Fourth, with combined or position-dependent codes write the intermediate word and look for alternating or growing shifts. Fifth, in substitution, message and operator codes translate to the real meaning first (the real colour, the common word, the real operator), then compute, and do not follow a chain past the one step the question asks for.
+    Positions: A1 B2 C3 D4 E5 F6 G7 H8 I9 J10 K11 L12 M13 N14 O15 P16 Q17 R18 S19 T20 U21 V22 W23 X24 Y25 Z26 (EJOTY = 5, 10, 15, 20, 25). Opposite pairs: A-Z, B-Y, C-X, D-W, E-V, F-U, G-T, H-S, I-R, J-Q, K-P, L-O, M-N.
+- heading: Number codes
+  body_md: |
+    - **Letter sum**: add the positions. BAT = 2 + 1 + 20 = 23.
+    - **Positions written out**: TABLE = 20-1-2-12-5.
+    - **A digit for each letter**: PALE = 2134 and EARTH = 41590 give P2 A1 L3 E4 R5 T9 H0; build the new word from these.
+- heading: Substitution codes
+  body_md: |
+    - **"Is called" chains**: "If pen is called book, book is called bag, bag is called chair ..., in what do you carry books?" First answer in ordinary language (bag), then give what that thing is called (chair).
+    - **Sentence codes**: compare two sentences that share exactly one word; the code word they share is its code. If a word never gets separated from another, its code **cannot be determined**, which can be the right option.
 formulas:
-  - name: Opposite letter
-    formula: "27 - p"
-    note: "Mirror-code questions. A <-> Z, M <-> N; the two positions of a pair add to 27."
-  - name: Shift
-    formula: "new position = old position + k (mod 26)"
-    note: "Negative k moves backward. Add or subtract 26 to bring the result into 1..26."
-  - name: Position code
-    formula: "A = 1, B = 2, ..., Z = 26"
-    note: "Sum of letter values: NORTH = 14 + 15 + 18 + 20 + 8 = 75."
-  - name: Reversed-position code
-    formula: "A = 26, B = 25, ..., Z = 1  (value = 27 - p)"
-    note: "The numerical form of the mirror code."
+- name: Letter value
+  formula: A = 1, B = 2, ..., Z = 26
+  note: EJOTY marks 5, 10, 15, 20, 25.
+- name: Opposite letter
+  formula: position + opposite position = 27
+  note: A-Z, E-V, M-N.
+- name: Letter-sum code
+  formula: code = sum of the positions of the letters
+  note: BAT = 2 + 1 + 20 = 23.
+- name: Wrap-around
+  formula: Y + 4 = C;  A - 2 = Y
+  note: Count on past Z to A, or back past A to Z.
 shortcuts:
-  - "Write alphabet positions over the sample word and its code before anything else."
-  - "Compute the shift for every letter of the sample, not only the first one."
-  - "If the shift differs per letter, test an alternating (+1, -1) or growing (+1, +2, +3) pattern."
-  - "For a mirror code check that A gives Z and M gives N; if not, you used 26 - p instead of 27 - p."
-  - "In combined codes write the intermediate word, then apply the second rule."
-  - "In operator-swap questions rewrite the expression with the real symbols before calculating."
+- Test the first letter of each option before working out the whole word.
+- A code with the same letters in a new order is a rearrangement, not a shift.
+- For decoding, reverse the direction of the shift.
+- In 'is called' questions, the answer is never the natural word itself.
 worked_examples:
-  - problem: "If DELHI is coded as CDKGH, how is MUMBAI coded?"
-    solution_md: |
-      Compare each letter: D to C, E to D, L to K, H to G, I to H. Every letter moves one step back (-1).
-
-      Apply to MUMBAI: M to L, U to T, M to L, B to A, A to Z (wrap-around), I to H. The answer is **LTLAZH**.
-
-      The only delicate point is the A at the end of the pattern: moving back from A wraps to Z, and a candidate who forgets that writes an impossible letter.
-  - problem: "In a code, A is Z, B is Y and so on. How is CODE written?"
-    solution_md: |
-      The rule is the mirror code, with position p becoming 27 - p. C (3) becomes 24 = X, O (15) becomes 12 = L, D (4) becomes 23 = W, E (5) becomes 22 = V.
-
-      Answer: **XLWV**.
-  - problem: "A code reverses the letters of a word and then moves each letter 2 steps forward. How is QUILT coded?"
-    solution_md: |
-      Step one, reverse: QUILT becomes TLIUQ.
-
-      Step two, shift each letter by +2: T (20) to V (22), L (12) to N (14), I (9) to K (11), U (21) to W (23), Q (17) to S (19).
-
-      Answer: **VNKWS**. Writing the intermediate word TLIUQ prevents the error of applying the shift to the original order.
-  - problem: "A code moves the letters at odd positions (1st, 3rd, 5th) one step forward and the letters at even positions one step back. How is CHAIR coded?"
-    solution_md: |
-      Apply the rule place by place. 1st letter C (3) +1 = D. 2nd letter H (8) -1 = G. 3rd letter A (1) +1 = B. 4th letter I (9) -1 = H. 5th letter R (18) +1 = S.
-
-      Answer: **DGBHS**.
-  - problem: "In a code, 'pit na' means 'good day', 'na ki' means 'day is' and 'ki so' means 'is bright'. Which code word means 'good'?"
-    solution_md: |
-      Messages 1 and 2 share the code word na and the real word day, so na means day. Messages 2 and 3 share ki and the real word is, so ki means is.
-
-      In message 1, 'pit na' means 'good day'. Removing na (day) leaves pit and good, so **pit** means good.
-  - problem: "If + means x, - means /, x means - and / means +, find the value of 12 + 3 - 4 x 5 / 2."
-    solution_md: |
-      Translate each symbol to the real operation: 12 + 3 - 4 x 5 / 2 becomes 12 x 3 / 4 - 5 + 2.
-
-      Evaluate by BODMAS: 12 x 3 = 36, then 36 / 4 = 9, then 9 - 5 = 4, then 4 + 2 = 6.
-
-      Answer: **6**.
+- problem: If in a certain language MANGO is coded as NZOFP, how is PEACH coded?
+  solution_md: |
+    M+1 = N, A-1 = Z, N+1 = O, G-1 = F, O+1 = P: alternate +1 and -1. PEACH: P+1 = Q, E-1 = D, A+1 = B, C-1 = B, H+1 = I. **QDBBI.**
+- problem: If BAT = 23, then PEN = ?
+  solution_md: |
+    2 + 1 + 20 = 23, so the code is the sum of positions. PEN = 16 + 5 + 14 = **35**.
+- problem: '''tik mu lo'' means ''birds fly high'', ''lo sa'' means ''fly away'', ''mu ne ka'' means ''birds are
+    small''. Code for ''high''?'
+  solution_md: |
+    fly = lo (common to sentences 1 and 2), birds = mu (common to 1 and 3). What is left in sentence 1 is **tik** = high.
+- problem: TEACHER is written as VGCEJGT. Which word is written as UVWFGPV?
+  solution_md: |
+    Coding is +2, so decode with -2: U-S, V-T, W-U, F-D, G-E, P-N, V-T. **STUDENT.**
 traps:
-  - "Shifting in the wrong direction (forward instead of backward) for the new word, because the sign of the shift was not written down."
-  - "Forgetting to wrap around at Z or A, so that a letter such as A moved back by one is left unwritten or written as a symbol."
-  - "Using 26 - p instead of 27 - p for the opposite letter, which makes every mirror answer one step wrong."
-  - "Reading the operator swap backwards, replacing the real operation by the written symbol instead of the other way round."
-  - "Deciding the rule from only the first letter of the sample and missing that the shifts alternate or grow along the word."
-  - "In combined codes, applying the steps in the wrong order or skipping the intermediate word, which leads to an arithmetic slip."
-  - "In a substitution code, following the chain of substitutions past the one step the question asks for."
-  - "In a message code, matching a code word to a real word that appears in only one message, instead of a word common to two."
+- Shifting in the wrong direction (forward instead of back).
+- Forgetting the wrap-around at Z or A.
+- 'Applying a constant shift when the shift alternates or grows: check at least three letters of the example.'
+- In a chain of 'is called', giving the real name of the object.
+- Guessing a code that the data does not fix; choose 'Cannot be determined' when it is offered and true.
 high_yield:
-  - "Fixed-shift letter codes (BOOK -> CPPL)."
-  - "Opposite-letter (mirror) codes such as A = Z, B = Y."
-  - "Substitution codes (red means green ...)."
-  - "Message codes with a common word."
-  - "Operator-swap arithmetic."
-  - "Reverse-and-shift and alternating-shift codes."
-quiz_ids: [A-r_coding-001, A-r_coding-002, A-r_coding-004, A-r_coding-005, A-r_coding-006, A-r_coding-007, A-r_coding-008, A-r_coding-009, A-r_coding-500, A-r_coding-505]
+- 'Uniform letter shift, +1 or -1 (BOOK : CPPL, DELHI : CDKGH).'
+- Letter-sum code (BAT = 23, PEN = 35).
+- Alternating +1, -1 shift.
+- Decode a word from its code.
+- '''Is called'' and sentence codes.'
+quiz_ids:
+- A-r_coding-001
+- A-r_coding-008
+- A-r_coding-011
+- A-r_coding-013
+- A-r_coding-015
+- A-r_coding-017
+- A-r_coding-020
+- A-r_coding-005
+- A-r_coding-006
+- A-r_coding-016
+- A-r_coding-012
+- A-r_coding-021
+- A-r_coding-023

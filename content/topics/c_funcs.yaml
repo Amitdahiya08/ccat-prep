@@ -2,188 +2,242 @@ id: c_funcs
 title: Functions, Recursion & Storage Classes
 section: B
 group: C Programming
-summary: 'A reading chapter on how C calls work: stack frames, call by value, recursion traced step by step, the four storage classes, scope and lifetime, macros that bite, and function pointers. It teaches you to draw the call stack for any small program and read off the output.'
-est_minutes: 58
+summary: Revision notes on call by value, tracing recursion, the call stack and memory layout, and the storage classes auto, static and extern with their scope, lifetime and default values.
+est_minutes: 41
 concepts:
-- heading: Why this chapter matters and how C-CAT tests it
+- heading: How C-CAT asks this topic
   body_md: |
-    Functions are where C programs stop being a list of statements and become a structure, and so they are where exam setters hide their best puzzles. The questions are usually one of five kinds: trace a recursive function and give its result or print order, say what a `static` counter prints across several calls, decide whether a function that "swaps" two variables really swaps them, expand a macro whose parentheses are missing, or say which of several same-named variables is visible at a given line.
+    Four of the six real papers available have a storage-class question and four have a recursion question. The recurring items are:
 
-    All five reduce to one mental picture: the **call stack**. If you can draw it, the answers fall out. If you cannot, you end up guessing from half-remembered rules. This chapter therefore builds the picture first, then uses it for call by value, then for recursion, then for scope and storage classes. After that come macros, which sit outside the stack picture entirely because they are rewritten before the compiler even sees your program, and finally function pointers and the arguments of `main`.
+    - one-liners: default storage class (`auto`), declaration vs definition with `extern`, "nested calls are kept on a stack / are LIFO", default return type (`int`), memory layout of a program
+    - output: a `static` local counted across calls, a block-scope `extern` that ends in a **Linker error**, a recursive function that prints *after* the recursive call, `recur(num++)` that never ends
+    - call by value: a function changes its parameter and the caller's variable is printed
 
-    After reading you should be able to trace `fact(5)` and `fib(7)`, predict the output of code that prints before or after a recursive call, count how many times a function is called, explain why `swap(a, b)` fails, and expand `SQ(x+1)` correctly. As in the previous chapter we assume a typical 64-bit gcc: `int` is 4 bytes and pointers are 8 bytes.
-- heading: Declaring, defining and calling a function
+    Assumed platform in all C questions: 64-bit GCC, `char` 1 byte, `short` 2, `int` 4, `long` 8, `float` 4, `double` 8, any pointer 8 bytes.
+- heading: Function basics
   body_md: |
-    A function is a named block of code that takes values in (parameters), may hand one value back (the return value) and can be called from many places. A **definition** supplies the body: `int add(int a, int b) { return a + b; }`. A **declaration**, or **prototype**, only tells the compiler the name, the parameter types and the return type: `int add(int, int);`. A call to a function that has not been declared earlier in the file is an error in modern C, which is why you either define functions above `main` or put prototypes at the top.
+    - **Declaration (prototype)** gives name, parameter types and return type: `int add(int, int);`. **Definition** supplies the body.
+    - In old-style (C89) C a function written without a return type returns **`int`** by default.
+    - Values in the call are **actual arguments**; variables in the definition are **formal parameters**.
+    - **C passes arguments by value.** The function works on copies. Changing a parameter never changes the caller's variable.
 
-    The words in the call and the definition have different names. The values written in the call, `add(3, 4)`, are **arguments** (also called actual parameters). The variables in the definition, `a` and `b`, are **parameters** (formal parameters). When the call happens, each argument is evaluated and *copied* into the matching parameter. Everything in the next sections follows from that word, copied.
-
-    A function with return type `void` returns nothing and can only be used as a statement. Any other function ends at a `return expr;`, and the value of `expr` becomes the value of the call. Executing the closing brace of a non-void function without a return, and then using the result, is undefined behaviour. A subtle historical point is that `int f();` in C before C23 declares a function with an *unspecified* parameter list, not an empty one; to say "no parameters" you write `int f(void);`. That difference is a favourite short question.
-
-    Finally, the order in which the arguments of a call are evaluated is **unspecified**. So `printf("%d %d", f(), g())` may call `g` first. If both functions print something or change a shared variable, a careful exam avoids the case, and an option such as "output depends on the compiler" is the right answer when it does not.
-- heading: The call stack and stack frames
-  body_md: |
-    Think of a stack of trays in a canteen. When you call a function, a fresh tray is put on top; it holds that call's parameters, its local variables and the place to return to. When the function returns, its tray is removed and the one below, which belongs to the caller, is on top again. The tray is called a **stack frame** or activation record, and the whole pile is the **call stack**. Only the top frame is active; the ones below are waiting.
-
-    ```
-    main() calls fact(3)           frames while the innermost call runs
-                                   +-----------------+
-                                   | fact(n=1)       |  <- top, running
-                                   +-----------------+
-                                   | fact(n=2)       |  waiting for fact(1)
-                                   +-----------------+
-                                   | fact(n=3)       |  waiting for fact(2)
-                                   +-----------------+
-                                   | main            |
-                                   +-----------------+
+    ```c
+    void swap(int a, int b) { int t = a; a = b; b = t; }
+    int x = 1, y = 2;
+    swap(x, y);            /* x, y are still 1 2 */
     ```
 
-    Two facts follow at once. First, every call gets its *own copy* of every local variable and parameter. Two simultaneous calls of the same function, as in recursion, each have a separate `n`. Second, local (automatic) variables are born when the frame is created and die when it is removed, so a function can never safely hand out the address of one of its locals: the memory belongs to a tray that has been thrown away. That is the origin of the dangling-pointer question you will meet in the pointers chapter.
-
-    The stack is finite, a few megabytes in a typical program. A recursive function that never reaches its stopping case keeps adding frames until the stack overflows and the program crashes with a segmentation fault. When an exam asks "what happens if the base case is missing?", the answer is stack overflow, not an infinite loop with no memory growth.
-- heading: Call by value, and how pointers get around it
+    - To change the caller's variable, pass its **address** and use `*`: `void exchange(int *p, int *q)` called as `exchange(&m, &n)` really swaps m and n.
+    - A **global** variable is shared: a function that does `g += 5;` changes the one and only `g`.
+    - A post-increment in an argument passes the **old** value: with `a = 4`, `sq(a++)` receives 4 and a becomes 5 afterwards.
+    - A program run as `./a.out one two` has `argc` = 3 and `argv[1]` = `"one"` (`argv[0]` is the program name).
+- heading: The call stack and memory layout
   body_md: |
-    C passes arguments **by value**. The parameter is a separate variable that starts life as a copy of the argument. Anything the function does to the parameter happens to the copy. My test function `void bump(int n) { n = n + 10; }` called with a variable holding 1 printed 11 inside the function, and the caller's variable was still 1 afterwards. For the same reason, the classic `void swap(int a, int b)` that exchanges its two parameters leaves the caller's variables untouched; it swaps two copies and throws them away.
+    Every call creates an **activation record** (stack frame) holding the parameters, the local variables and the return address. Records are kept on a **stack**: the function called last returns first, so nested calls are handled **Last In, First Out**.
 
-    If you want a function to change a caller's variable, give it the variable's *address*. The caller writes `bumpp(&a)` and the function declares `int *n` and writes `*n = *n + 10;`. The pointer parameter is still a copy, but it is a copy of an address, and the address still points at the caller's variable, so writing through it changes the original. When I ran this version, the variable went from 1 to 11. This is what people loosely call "call by reference"; strictly, C only ever has call by value, and a pointer is how you simulate the other thing.
+    | Segment | What it holds |
+    |---|---|
+    | Code (text) | executable instructions |
+    | Data | global and `static` variables |
+    | Heap | memory from `malloc` / `calloc` (dynamic allocation) |
+    | Stack | activation records: parameters, `auto` locals, return addresses |
 
-    Arrays behave differently looking, but follow the same rule. When you pass an array name, what is copied is a pointer to its first element (the array "decays"). So a function can change the caller's array elements, which is why `void inc(int a[]) { a[0]++; }` changes the original. It also means the parameter `int a[10]` is really `int *a`: inside the function `sizeof(a)` is 8 on a 64-bit machine, not 40. In my test, `sizeof(v)` in `main` printed 40 and `sizeof(a)` in the function printed 8, and the write `a[0] = 99` showed up in the caller. Whenever a question prints `sizeof` of an array parameter, the answer is the pointer size.
-
-    One more consequence: a struct passed by value is copied completely, member by member. So a function that modifies its struct parameter changes only its copy, unlike an array. The structures chapter returns to this.
-- heading: Recursion built from first principles
+    The stack and the heap normally grow in **opposite directions** (towards each other). The usual false statement in an MCQ: "the data segment contains function call activation details".
+- heading: Recursion
   body_md: |
-    A function is **recursive** if it calls itself. This sounds circular, but it is the same idea as a mathematical definition such as "n! = n times (n-1)!, and 0! = 1". Every sound recursive function has two parts: a **base case** that answers the smallest version of the problem directly, and a **recursive case** that shrinks the problem and relies on the call to solve the smaller version. If the problem never shrinks toward the base case, you get infinite recursion and a stack overflow.
+    A function that calls itself, directly or indirectly, is **recursive**. It needs a **base case**; without one the calls never stop and the program crashes with a **stack overflow** (a runtime error, not a compile error).
 
-    Here is `fact` from first principles. `fact(1)` is 1 (base). `fact(n)` is `n * fact(n - 1)` (recursive). To compute `fact(4)` the machine does not multiply immediately, because it needs `fact(3)` first, which needs `fact(2)`, which needs `fact(1)`. The frames pile up four deep. Then `fact(1)` returns 1, the frame for `fact(2)` can finish its multiplication `2 * 1 = 2`, the frame for `fact(3)` gets `3 * 2 = 6`, and finally `fact(4)` gets `4 * 6 = 24`. The pile of frames shrinks in the reverse order, which is called **unwinding**. The program printed 24.
+    **Where the `printf` sits decides the order.**
 
-    The same pattern gives the greatest common divisor by the Euclid rule, `gcd(a, b) = gcd(b, a % b)` with `gcd(a, 0) = a`. Tracing `gcd(84, 36)`, the calls are `gcd(84,36)`, then `gcd(36,12)`, then `gcd(12,0)`, and the answer is 12; the results are passed up unchanged. For digit sums, `sumd(n) = n % 10 + sumd(n / 10)` with `sumd(0) = 0`, and `sumd(9075)` is 5 + 7 + 0 + 9 = 21, as the run showed.
+    ```c
+    void p(int n) { if (n > 0) { printf("%d", n); p(n - 1); } }   /* p(4): 4321 */
+    void q(int n) { if (n > 0) { q(n - 1); printf("%d", n); } }   /* q(4): 1234 */
+    ```
 
-    When you must trace a recursion in an exam, do not try to follow it all in your head. Write the calls down in a column, indenting each deeper call, and fill in the returned values from the bottom up. Two minutes of that is faster than one minute of confusion followed by a guess.
-- heading: Print order, call counts and the two-way recursion
+    Print before the call: output on the way down. Print after the call: output on the way back, innermost call first. Print on both sides of the call: `f(3)` gives `321123`.
+
+    **Tracing method.** Write one line per call with its own copy of the variables; when the innermost call finishes, walk back up the list doing whatever is written after the call.
+
+    **The argument decides whether it ends.**
+
+    - `f(n - 1)` or `f(--n)`: the next call gets a smaller value.
+    - `f(n--)` or `f(n++)`: post-fix passes the **old** value, so every call receives the same number: infinite recursion, stack overflow.
+    - `f(--x)` also changes the caller's own `x` before its later `printf`.
+
+    **Standard small recursions:** factorial (`fact(5)` = 120), sum of digits (`digsum(1234)` = 10), printing binary (`bin(13)` prints 1101 when the print is after the call), counting set bits with `n ? 1 + f(n & n - 1) : 0`.
+- heading: Storage classes
   body_md: |
-    Most output questions on recursion turn on *where the printf sits relative to the recursive call*. Suppose `down(n)` prints `n` and then calls `down(n - 1)`. For `down(3)` the output is `3 2 1`, because each frame prints on the way in. Suppose instead `up(n)` first calls `up(n - 1)` and prints afterwards. For `up(3)` the output is `1 2 3`, because the printing happens only as the frames unwind, and the deepest frame, with n = 1, is the first to finish. A function that prints both before and after, in my test printing `<n` before and `n>` after, gives `<3 <2 <1 1> 2> 3>`, a kind of nested bracket structure: the opening marks go down the stack and the closing marks come back up. The same unwinding idea converts a number to binary: `bin(n)` calls `bin(n/2)` first and then prints `n % 2`, so the most significant digit appears first. For 13 the digits come out 1101.
+    | Class | Where declared | Stored in | Lifetime | Scope | Default value |
+    |---|---|---|---|---|---|
+    | `auto` (default for locals) | inside a function / block | stack | until the block ends | the block | **garbage** |
+    | `register` | inside a function | CPU register if possible | until the block ends | the block | garbage |
+    | `static` local | inside a function | data segment | whole program run | the block | **0** |
+    | global (external) | outside all functions | data segment | whole program run | whole program | **0** |
+    | `static` global | outside all functions | data segment | whole program run | **that file only** | 0 |
 
-    Next, **counting calls**. A function that calls itself twice per invocation, such as `fib(n) = fib(n-1) + fib(n-2)`, makes a tree of calls, not a chain. With a global counter incremented at the top, `fib(5)` made 15 calls and `fib(7)` made 41. You can predict this without tracing: the number of calls C(n) satisfies C(n) = C(n-1) + C(n-2) + 1 with C(0) = C(1) = 1, and this works out to 2 * fib(n+1) - 1. For n = 7 that is 2 * 21 - 1 = 41. The point is that naive Fibonacci recursion repeats the same sub-problems, which is why its running time grows exponentially while the iterative version is linear.
+    - **Default storage class of a local variable is `auto`.**
+    - A **static local** is initialised only once and keeps its value between calls:
 
-    A related counting question uses a `static` variable inside a recursive function. Because the static variable exists only once and is shared by every frame, `int cnt(int n) { static int calls; calls++; if (n > 0) cnt(n - 1); return calls; }` called with 3 makes four calls (n = 3, 2, 1, 0) and returns 4. A local non-static counter would show 1 in every frame, since each has its own copy.
+    ```c
+    void count(void) { static int c = 0; c++; printf("%d ", c); }
+    /* three calls print 1 2 3; with a plain int c they print 1 1 1 */
+    ```
 
-    The Ackermann function is a standard "hard" recursion: with `A(m, n)` defined by three cases, `A(1, 2)` is 4 and `A(2, 2)` is 7. Because the arguments are tiny, you trace it by pure substitution: `A(1, 2) = A(0, A(1, 1)) = A(0, A(0, A(1, 0))) = A(0, A(0, A(0, 1))) = A(0, A(0, 2)) = A(0, 3) = 4`.
-- heading: 'Storage classes: auto, register, static and extern'
+    - A static local inside a recursive function (even inside `main` calling itself) is shared by all the calls.
+    - `static` on a global variable or on a function limits its visibility to the file in which it is written (internal linkage).
+- heading: 'extern: declaration vs definition'
   body_md: |
-    Every variable has a **storage class**, which decides three things: where it lives, how long it lives (lifetime), and what its starting value is if you do not initialise it. Four keywords matter.
+    - A **definition** allocates storage: `int total;`, `float price;`.
+    - A **declaration** with `extern` allocates nothing; it says the variable is defined somewhere else, possibly in another file: `extern int rate;`.
 
-    | Class | Where | Lifetime | Default value | Notes |
-    |---|---|---|---|---|
-    | `auto` | stack | one block or call | garbage | the default for locals; the keyword is rarely written |
-    | `register` | CPU register, maybe | one block or call | garbage | you cannot take its address with `&` |
-    | `static` (local) | static data area | whole program | zero | initialised once, keeps its value between calls |
-    | `extern` | static data area | whole program | zero | declares a name defined elsewhere |
+    So for the pair `extern int rate; int total;` the first **declares** `rate` and the second **defines** `total`.
 
-    The best-known example is the counter. An ordinary local `int c = 0; return ++c;` returns 1 every time, because a new `c` is created and set to 0 on each call. The same code with `static int c = 0;` returns 1, 2, 3 on consecutive calls, because the variable is created once before the program starts, and the initialiser is executed once, not on every call. In my run of the two versions the automatic one gave 1, 1, 1 and the static one gave 1, 2, 3. A `static` local has a lifetime of the whole program but is still visible only inside its function; do not confuse lifetime with visibility.
+    `extern` inside a function refers to a **global** of that name, never to a local:
 
-    The word `static` also has a second meaning at file level. A global variable or function marked `static` gets **internal linkage**: it can only be used in its own source file. Without it the name is visible to other files, which refer to it through `extern`. An `extern int g;` is a declaration, not a definition, and allocates no memory; it promises the linker that some file defines `g`. Globals, whether static or not, are zero-initialised when you do not give a value, a point that exams test with `static int s;` printing 0.
+    ```c
+    int main() {
+        extern int g;          /* declaration only */
+        printf("%d", g);       /* 7: the definition below is found */
+    }
+    int g = 7;
+    ```
 
-    The `register` keyword is only a hint that a variable will be used heavily; the compiler may ignore it, but it enforces the rule that you cannot take the address of a register variable. `int *p = &r;` with `register int r;` is a compile-time error, a common true/false item.
-- heading: Scope, lifetime and shadowing
+    ```c
+    int main() {
+        int limit = 20;
+        { extern int limit; printf("%d ", limit); }   /* refers to a global limit */
+        printf("%d", limit);
+    }                                                 /* no global limit exists */
+    ```
+
+    The second program **compiles** (the declaration is legal) but fails at link time: **Linker error**, undefined symbol. The local `limit` does not satisfy an `extern` declaration.
+- heading: Scope rules
   body_md: |
-    **Scope** is the region of the source text in which a name can be used; **lifetime** is the period of execution in which the object exists. They are related but different, and a static local variable shows how: its lifetime is the whole program, its scope is one function.
+    - A name declared in an inner block **hides** the same name from an outer block or the global one until the inner block ends.
 
-    C has block scope, file scope and function scope (the last only for labels). A name declared inside `{ }` is visible from its declaration to the closing brace. A name declared outside every function is visible from its declaration to the end of the file. When an inner block declares a name that is already in use in an outer block, the inner one **shadows** the outer one: inside the inner block the name refers to the new variable, and the outer one is untouched and returns to view after the block ends.
+    ```c
+    int x = 10;
+    int main() {
+        int x = 20;
+        { int x = 30; printf("%d ", x); }   /* 30 */
+        printf("%d", x);                    /* 20 */
+    }
+    ```
 
-    The exam recipe is simple: for every use of a name, look upward from that line for the closest enclosing declaration. In my test the global `x = 100`, a `main` local `x = 1` and an inner block `x = 2` were all present. A function `show()` that prints `x` printed 100, because a function sees the globals, never the locals of its caller. In `main`, the first print gave 1, the inner block's print gave 2, and after an `x++` in an even deeper block (which, with no new declaration, modified the inner `x`) the value printed was 3, while the outer `x` printed 1 after the blocks ended.
-
-    A `for` loop declaration such as `for (int i = 0; ...)` creates `i` in a scope that ends with the loop. Using the loop variable after the loop, when it was declared in the header, is an error.
-- heading: Macros and the preprocessor
-  body_md: |
-    Before compilation proper, the **preprocessor** rewrites your source text. Lines starting with `#` are its instructions. `#include` pastes a header in, `#define NAME text` makes a plain textual substitution, and `#if` / `#ifdef` / `#endif` keep or drop blocks. The crucial thing is that macros are replaced as *text*, without any understanding of C types or precedence. There is no function call, no copying of arguments, and no evaluation: the argument text is pasted in wherever the parameter appears.
-
-    That is why `#define SQ(x) x*x` goes wrong. `SQ(i + 1)` becomes `i + 1*i + 1`; with i = 3 this is `3 + 3 + 1 = 7`, not 16. The fix is parentheses around every parameter use and around the whole body: `#define SQP(x) ((x)*(x))` gives 16. Similarly `#define DBL(x) (x)+(x)` looks right but `10 * DBL(2)` becomes `10 * (2) + (2) = 22`, not 40, because the body itself lacks outer parentheses. My program printed `7 16 22` for these three.
-
-    The second hazard is **side effects**. In `#define MAX(a,b) ((a)>(b)?(a):(b))`, the parameter `a` appears twice. With `MAX(k++, 3)` and `k = 5`, the expansion evaluates `k++` in the test and, since 5 > 3, evaluates `k++` again as the result: the result is the second value, 6, and k ends as 7. The program printed `6 7`. A function would evaluate its argument once.
-
-    Two operators are worth knowing. The **stringizing** operator `#x` turns the argument text into a string literal, so `STR(hello world)` becomes `"hello world"`. The **token-pasting** operator `a##b` glues two tokens into one, so `CAT(x, y)` becomes the identifier `xy`, and in my test it read a variable `xy = 9`. A macro with no parameters, such as `#define PI 3.14`, is just a named constant with no type and no memory; it ends at the end of the line, so adding a `;` after the value makes that semicolon part of every expansion.
-- heading: Function pointers and the arguments of main
-  body_md: |
-    Code lives in memory too, so a function has an address, and that address can be stored in a **function pointer**. The declaration looks heavy because of precedence: `int (*p)(int, int);` says "p is a pointer to a function that takes two ints and returns an int". The parentheses around `*p` matter; without them, `int *p(int, int);` declares a *function* returning an `int *`. You assign with a function name, `p = add;`, and call with `p(5, 3)` or the older style `(*p)(5, 3)`. In my test, with `add` and `sub`, the pointer first gave 8, then after `p = sub` gave 2, and a helper `apply(int (*f)(int,int), int x, int y)` returned `f(x, y)`, so `apply(add, 10, 20)` was 30.
-
-    An array of function pointers, `int (*tbl[2])(int,int) = { add, sub };`, makes a dispatch table, and `tbl[0](1, 2)` calls `add`, giving 3, while `tbl[1](1, 2)` gives -1. This is how callbacks work in C; the library function `qsort` accepts such a comparison function.
-
-    The `main` function itself can take two parameters: `int main(int argc, char *argv[])`. Here `argc` is the **count** of command-line words *including the program name*, and `argv` is an array of strings, where `argv[0]` is the program name, `argv[1]` the first real argument and so on, with `argv[argc]` being a null pointer. Running a program as `./a.out one two` gives `argc = 3`, `argv[1] = "one"` and `argv[2] = "two"`; I confirmed that by running it. A frequent mistake is to answer `argc = 2`, forgetting the program name.
-
-    Finally, `return` in `main` hands an exit status to the operating system, with 0 meaning success. Recursion of `main` itself is legal in C but rare in questions.
-- heading: Attacking function questions in an exam
-  body_md: |
-    For **recursion output**, always begin by locating the base case and the line that prints or accumulates relative to the recursive call. Write the first call, indent the next, and keep going until the base case; then unwind. If the print is before the call, output follows call order; if after, the reverse. For **return value** questions, substitute the smallest case first and build upwards.
-
-    For **static versus auto**, scan for the word `static`. If it is present, keep a running value beside the function; if not, assume every call starts afresh. For **swap and call-by-value**, ask whether the parameters are pointers. If they are not, the caller's variables cannot change. For **macros**, never evaluate before expanding. Write the substituted text with the argument pasted literally, then add the precedence yourself.
-
-    For **scope**, draw the nesting of braces and underline the nearest declaration for each use. For **sizeof on parameters**, remember that array parameters are pointers. In multiple-choice form, an option such as "depends on the compiler" is correct for unsequenced arguments and for double modification of a variable, and incorrect for everything else in this chapter, since the other behaviours are fully defined.
-
-    Time-wise, recursion traces are the slowest items in this chapter, so do them last in the C block if you are short of time. The static-counter and macro questions take thirty seconds each once you know the rules, and they carry the same marks.
-- heading: If you remember only five things
-  body_md: |
-    First, C passes everything by value, so a function changes a caller's variable only through a pointer to it, and an array parameter is a pointer, whose `sizeof` is 8. Second, each call gets its own frame, so recursive calls have separate locals; draw the frames, and remember that output after the recursive call appears in reverse order.
-
-    Third, a `static` local is created and initialised once and keeps its value across calls, whereas an `auto` local restarts every time and holds garbage if uninitialised; statics and globals start at 0. Fourth, macros are text substitution: expand first, calculate after, and note double evaluation of arguments with side effects. Fifth, the nearest declaration wins (shadowing), a function sees globals but never its caller's locals, and `argc` counts the program name.
+    - A local variable of one function does not exist in another function. Using it there is a **compile time error** (undeclared identifier).
+    - A static local that has the same name as a global hides the global only inside its own function.
 formulas:
-- name: Number of calls in naive Fibonacci
-  formula: C(n) = 2 * fib(n+1) - 1
-  note: With fib(0)=0, fib(1)=1. C(5) = 15, C(7) = 41.
-- name: Recursion depth of factorial
-  formula: fact(n) makes n calls and n frames deep (until n <= 1)
-  note: fact(5) pushes five frames; the stack grows linearly with n.
-- name: sizeof of an array parameter
-  formula: sizeof(int a[]) inside a function = sizeof(int *) = 8 (64-bit)
-  note: The array decays to a pointer to its first element at the call.
-- name: Euclid's rule
-  formula: gcd(a, b) = gcd(b, a % b); gcd(a, 0) = a
-  note: gcd(84, 36) -> gcd(36, 12) -> gcd(12, 0) = 12.
-- name: argc and argv
-  formula: argc = number of words on the command line including the program name; argv[argc] = NULL
-  note: "Running './a.out one two' gives argc = 3."
+- name: Number of calls of a countdown recursion
+  formula: f(n) calling f(n-1) down to f(0) makes n + 1 calls
+  note: A static counter incremented in every call of f(3) therefore ends at 4.
+- name: Recursive set-bit count
+  formula: 'f(n) = n ? 1 + f(n & (n - 1)) : 0'
+  note: 'Returns the number of 1 bits: f(12) = 2, f(11) = 3.'
+- name: Factorial
+  formula: fact(n) = n * fact(n - 1), fact(1) = 1
+  note: fact(5) = 120.
 shortcuts:
-- To trace recursion, write the calls in an indented column and fill returned values from the bottom up.
-- Print before the recursive call gives call order; print after it gives reverse order.
-- Number of calls in naive fib(n) is 2*fib(n+1) - 1, so you do not need to draw the tree.
-- If the word static appears in a function, keep a running value beside it; otherwise every call starts fresh.
-- Expand a macro as literal text first (argument pasted unchanged), then apply precedence to the expanded text.
-- A function that takes int, int (not pointers) can never swap the caller's variables.
-- Underline the nearest enclosing declaration for each use of a name; that is the variable used.
+- 'Print after the recursive call: write the innermost value first.'
+- 'Post-increment or post-decrement as the recursive argument: the answer is stack overflow.'
+- 'Function changes its parameter and main prints its own variable: unchanged, unless an address was passed.'
+- '`static` local: carry the value forward from call to call. No `static`: start again from the initialiser each call.'
+- '`extern` with no global definition anywhere: Linker error, not a compile time error.'
+- 'Uninitialised: global or static is 0, auto local is garbage.'
 worked_examples:
-- problem: 'What does this print?  int f(int n) { if (n <= 1) return 1; return f(n - 1) + f(n - 2) + 1; }  printf("%d", f(4));'
-  solution_md: |
-    Use the base case f(0) = f(1) = 1, and build upwards. `f(2) = f(1) + f(0) + 1 = 1 + 1 + 1 = 3`. `f(3) = f(2) + f(1) + 1 = 3 + 1 + 1 = 5`. `f(4) = f(3) + f(2) + 1 = 5 + 3 + 1 = 9`. Output: `9`. The "+ 1" at each level is exactly why this equals the number of calls in naive Fibonacci recursion.
-- problem: 'void g(int n) { if (n > 0) { printf("%d ", n); g(n - 1); g(n - 2); } }  What is printed for g(3)?'
-  solution_md: |
-    This function branches twice, so draw the tree. `g(3)` prints 3, then calls `g(2)` and then `g(1)`. `g(2)` prints 2, then calls `g(1)` and `g(0)`; `g(1)` prints 1 and calls `g(0)` and `g(-1)`, which both print nothing. So `g(2)` outputs `2 1`. The second call `g(1)` outputs `1`. In order: `3`, then `2 1`, then `1`. Output: `3 2 1 1`.
-- problem: 'int h(void) { static int x = 5; return x--; }  int main(void) { int s = h(); s += h(); s += h(); printf("%d", s); }'
-  solution_md: |
-    The static `x` starts at 5 once. First call: postfix returns 5 and x becomes 4. Second call returns 4 and x becomes 3. Third call returns 3 and x becomes 2. So `s = 5`, then `s = 5 + 4 = 9`, then `s = 9 + 3 = 12`. Output: `12`. If `x` were not static, every call would return 5, giving 15; this is the usual distractor.
-- problem: '#define AREA(r) 3 * r * r   What does printf("%d", AREA(1 + 1)); print, and what is the intended value?'
-  solution_md: |
-    The macro is textual, so `AREA(1 + 1)` becomes `3 * 1 + 1 * 1 + 1`. Multiplication goes first: `3 + 1 + 1 = 5`. Output: `5`. The intended value was `3 * 2 * 2 = 12`. The corrected macro is `#define AREA(r) (3 * (r) * (r))`, which gives 12.
-- problem: 'int x = 10; void p(void) { x += 5; } void show(void) { printf("%d", x); }  int main(void) { int x = 1; p(); { int x = 20; p(); x++; } printf("%d ", x); show(); }  What is printed?'
-  solution_md: |
-    The function `p` always changes the global x, because it cannot see the locals of `main`. After two calls the global x is `10 + 5 + 5 = 20`. In `main`, the outer local x is still 1, because the `x++` affected only the inner block's variable (20 became 21 and then disappeared at the closing brace). The `printf` in `main` therefore prints the local 1, and `show()` prints the global 20. Output: `1 20`.
-- problem: 'void swap(int *a, int *b) { int t = *a; *a = *b; *b = t; }  int main(void) { int p = 3, q = 8; swap(&p, &q); swap(&p, &p); printf("%d %d", p, q); }'
-  solution_md: |
-    The first call exchanges the values: p = 8, q = 3. The second call passes the same address twice, so `a` and `b` point at the same variable: `t = *a` stores 8, `*a = *b` writes 8 to p (no change), `*b = t` writes 8 back to p. Nothing changes. Output: `8 3`.
+- problem: |
+    Output?
+
+    ```c
+    void down(int x)
+    {
+        if (x > 5) down(--x);
+        printf("%d,", x);
+    }
+    int main() { down(8); return 0; }
+    ```
+  solution_md: 'Call 1: x = 8, becomes 7, calls down(7). Call 2: x = 7, becomes 6, calls down(6). Call 3: x = 6, becomes 5, calls down(5). Call 4: x = 5, no call, prints 5. Going back: call 3 prints its x = 5, call 2 prints 6, call 1 prints 7. Output: **5,5,6,7,**'
+- problem: |
+    Output?
+
+    ```c
+    void rep(int v)
+    {
+        if (v < 5) {
+            printf("%d", v);
+            rep(v++);
+        }
+    }
+    int main() { rep(2); }
+    ```
+  solution_md: '`v++` passes the old value 2, so every call is `rep(2)`. It prints 2 again and again until the stack is full. Answer: **runtime error, stack overflow**.'
+- problem: |
+    Output?
+
+    ```c
+    int main()
+    {
+        int count = 8;
+        {
+            extern int count;
+            printf("%d ", count);
+        }
+        printf("%d", count);
+    }
+    ```
+  solution_md: '`extern int count;` promises a global variable `count`. The program has only a local one, so the reference inside the block cannot be resolved. Answer: **Linker error**.'
+- problem: Consider `char grade; extern char level;` written outside all functions. Which is a definition?
+  solution_md: '`char grade;` reserves memory, so it **defines** grade. `extern char level;` only **declares** level.'
+- problem: |
+    Output?
+
+    ```c
+    int f(void) { static int x = 5; return x--; }
+    int main() { int s = f(); s += f(); printf("%d", s); }
+    ```
+  solution_md: First call returns 5 and leaves x = 4. Because x is static, the second call returns 4. s = 5 + 4 = **9**.
+- problem: |
+    Output?
+
+    ```c
+    int bits(int n) { return n ? 1 + bits(n & n - 1) : 0; }
+    int main() { printf("%d", bits(12)); }
+    ```
+  solution_md: 12 = 1100. `12 & 11` = 8, `8 & 7` = 0. Two steps before n becomes 0, so the result is **2** (the number of 1 bits in 12).
 traps:
-- Swapping two ints with a by-value function changes nothing in the caller, because the function swaps copies that vanish when it returns.
-- '`sizeof` of an array parameter is the pointer size (8), not the array size, because the array decays at the call.'
-- A macro argument with a side effect such as `i++` may be evaluated twice, and a macro whose body lacks parentheses mis-groups with neighbouring operators.
-- Static locals are zero-initialised once and keep their value between calls, while automatic locals are not initialised at all and restart on each call.
-- '`int f();` before C23 means "unspecified parameters", not "no parameters"; only `int f(void);` says none.'
-- Printing before the recursive call gives call order and printing after it gives the reverse, so reading the position of printf is half of the answer.
-- A function cannot see its caller's local variables, only globals and its own, so a global changed by a callee is the one printed, not the same-named local.
-- Returning the address of a local variable hands out memory from a frame that no longer exists, so the pointer dangles.
-- A recursive function with no reachable base case does not loop forever quietly; it consumes stack frames until the stack overflows and the program crashes.
+- Expecting `swap(x, y)` with value parameters to swap the caller's variables.
+- Writing the output of a print-after-the-call recursion in descending order.
+- Tracing `f(n++)` as if the next call received n + 1.
+- Forgetting that `f(--x)` changes x for the print that comes after the call.
+- 'Answering "Compile time error" for the block-scope `extern`: it is a Linker error.'
+- Calling `extern int a;` a definition. It is only a declaration; `int a;` is the definition.
+- Giving an uninitialised local the value 0. Only globals and statics start at 0.
+- Saying activation records are in the data segment or the heap. They are on the stack.
+- Thinking a static local is visible outside its function. Its lifetime is the whole run, its scope is still the function.
+- Confusing "default storage class" (`auto`) with "default return type" (`int`).
 high_yield:
-- 'Recursion tracing: factorial, Fibonacci, print order, call counts.'
-- static versus auto counters, including a static inside a recursive function.
-- Macro expansion without parentheses, and macros with side effects.
-- Call by value versus pointers (swap).
-- Scope and shadowing output.
-- sizeof of an array parameter (40 versus 8).
-- argc and argv for a command line.
-quiz_ids: [B-c_funcs-001, B-c_funcs-003, B-c_funcs-004, B-c_funcs-005, B-c_funcs-006, B-c_funcs-007, B-c_funcs-010, B-c_funcs-011, B-c_funcs-012, B-c_funcs-018, B-c_funcs-022, B-c_funcs-031, B-c_funcs-033]
+- Default storage class inside a function is `auto`.
+- '`extern int a; int b;`: the first declares, the second defines.'
+- 'Block-scope `extern` when only a local variable exists: Linker error.'
+- '`static` local keeps its value across calls (1 2 3), plain local does not (1 1 1).'
+- Recursion with the `printf` after the recursive call; `func(--x)` variant.
+- '`f(n++)` as the recursive call: infinite recursion, stack overflow.'
+- Recursive `n & n - 1` set-bit count.
+- Nested function calls are LIFO; activation records are maintained on a stack.
+- 'False statement about memory layout: data segment holding activation records.'
+- 'Call by value: the caller''s variable is unchanged.'
+- Globals and statics default to 0; auto locals hold garbage.
+quiz_ids:
+- B-c_funcs-034
+- B-c_funcs-035
+- B-c_funcs-036
+- B-c_funcs-003
+- B-c_funcs-006
+- B-c_funcs-040
+- B-c_funcs-039
+- B-c_funcs-041
+- B-c_funcs-042
+- B-c_funcs-044
+- B-c_funcs-005
+- B-c_funcs-038
+- B-c_funcs-052
+- B-c_funcs-033

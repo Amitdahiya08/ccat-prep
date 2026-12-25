@@ -1,0 +1,995 @@
+[
+  {
+    "id": "B-bd_concepts-001",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "easy",
+    "question": "What does the term \"Big Data\" refer to?",
+    "options": [
+      "Data that has been compressed to save space",
+      "Any file larger than one gigabyte",
+      "Data sets too large and complex for traditional tools to handle",
+      "A relational database with many tables"
+    ],
+    "answer": 2,
+    "explanation": "Big data means extremely large, fast-growing and complex data sets that traditional data-processing tools cannot store or process efficiently. A size limit such as 1 GB or a many-table database is not the definition.",
+    "high_yield": true,
+    "tags": [
+      "definition"
+    ],
+    "source_pattern": "definition of big data"
+  },
+  {
+    "id": "B-bd_concepts-002",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "easy",
+    "question": "Which of the following is an example of Big Data?",
+    "options": [
+      "A single scanned certificate",
+      "Posts and clicks generated on a social network every second",
+      "A class attendance sheet kept in a spreadsheet",
+      "The phone contact list of one person"
+    ],
+    "answer": 1,
+    "explanation": "Social media activity is huge, arrives continuously and comes in many formats, so it is big data. The other three are small, fixed data sets a normal tool handles easily.",
+    "high_yield": true,
+    "tags": [
+      "definition",
+      "examples"
+    ],
+    "source_pattern": "example of big data"
+  },
+  {
+    "id": "B-bd_concepts-003",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "easy",
+    "question": "Which of these applications is NOT a typical use of Big Data?",
+    "options": [
+      "Detecting fraud across millions of card payments",
+      "Managing city traffic from live sensor feeds",
+      "Recommending movies to millions of viewers",
+      "Keeping the stock register of one small grocery shop"
+    ],
+    "answer": 3,
+    "explanation": "A single shop's register is small and fits in a spreadsheet. Fraud detection, recommendations and live traffic control all work on very large, fast-moving data.",
+    "high_yield": true,
+    "tags": [
+      "definition",
+      "examples"
+    ],
+    "source_pattern": "which is NOT a big data use"
+  },
+  {
+    "id": "B-bd_concepts-004",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "medium",
+    "question": "Which statement about Big Data is TRUE?",
+    "options": [
+      "It can contain structured, semi-structured and unstructured data",
+      "It can always be handled by a single desktop database",
+      "It contains only data stored in tables",
+      "It is always accurate and complete"
+    ],
+    "answer": 0,
+    "explanation": "Big data mixes all three kinds of data. It is not limited to tables, its quality is often uncertain (that is why veracity is a V), and it needs distributed systems.",
+    "high_yield": true,
+    "tags": [
+      "definition",
+      "data-types"
+    ],
+    "source_pattern": "true statement about big data"
+  },
+  {
+    "id": "B-bd_concepts-005",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "easy",
+    "question": "Which of the following is NOT one of the original 3 V's of Big Data?",
+    "options": [
+      "Veracity",
+      "Volume",
+      "Velocity",
+      "Variety"
+    ],
+    "answer": 0,
+    "explanation": "The original three are Volume, Velocity and Variety. Veracity (and Value) were added later to make the 5 V's.",
+    "high_yield": true,
+    "tags": [
+      "vs",
+      "3v"
+    ],
+    "source_pattern": "NOT one of the 3 Vs"
+  },
+  {
+    "id": "B-bd_concepts-006",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "easy",
+    "question": "Which of the following is NOT one of the 5 V's of Big Data?",
+    "options": [
+      "Variety",
+      "Value",
+      "Veracity",
+      "Visibility"
+    ],
+    "answer": 3,
+    "explanation": "The 5 V's are Volume, Velocity, Variety, Veracity and Value. Visibility is a made-up V used as a distractor.",
+    "high_yield": true,
+    "tags": [
+      "vs",
+      "5v"
+    ],
+    "source_pattern": "NOT one of the 5 Vs"
+  },
+  {
+    "id": "B-bd_concepts-007",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "medium",
+    "question": "Which of the following is NOT a characteristic (V) of Big Data?",
+    "options": [
+      "Volume",
+      "Velocity",
+      "Virtualization",
+      "Veracity"
+    ],
+    "answer": 2,
+    "explanation": "Virtualization is a computing technique, not a V of big data. Volume, Velocity and Veracity are all among the 5 V's.",
+    "high_yield": true,
+    "tags": [
+      "vs",
+      "5v"
+    ],
+    "source_pattern": "NOT a characteristic of big data"
+  },
+  {
+    "id": "B-bd_concepts-008",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "easy",
+    "question": "In Big Data, what does \"Velocity\" refer to?",
+    "options": [
+      "The number of different data formats",
+      "The correctness of the data",
+      "The speed at which data is generated and processed",
+      "The total amount of data stored"
+    ],
+    "answer": 2,
+    "explanation": "Velocity is about speed of arrival and processing. Amount is Volume, formats is Variety and correctness is Veracity.",
+    "high_yield": true,
+    "tags": [
+      "vs",
+      "velocity"
+    ],
+    "source_pattern": "which V means speed"
+  },
+  {
+    "id": "B-bd_concepts-009",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "easy",
+    "question": "Which characteristic of Big Data refers to the trustworthiness and accuracy of the data?",
+    "options": [
+      "Velocity",
+      "Variety",
+      "Volume",
+      "Veracity"
+    ],
+    "answer": 3,
+    "explanation": "Veracity is the quality, accuracy and reliability of data. Variety is about formats, Velocity about speed and Volume about size.",
+    "high_yield": true,
+    "tags": [
+      "vs",
+      "veracity"
+    ],
+    "source_pattern": "which V means trustworthiness"
+  },
+  {
+    "id": "B-bd_concepts-010",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "medium",
+    "question": "A company collects text, photos, videos and sensor readings together. Which V of Big Data does this describe?",
+    "options": [
+      "Velocity",
+      "Variety",
+      "Volume",
+      "Value"
+    ],
+    "answer": 1,
+    "explanation": "Many different forms of data is Variety. Nothing in the statement is about size (Volume), speed (Velocity) or usefulness (Value).",
+    "high_yield": true,
+    "tags": [
+      "vs",
+      "variety"
+    ],
+    "source_pattern": "which V from a description"
+  },
+  {
+    "id": "B-bd_concepts-011",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "easy",
+    "question": "An online store stores several petabytes of order history. Which V of Big Data does the word \"petabytes\" point to?",
+    "options": [
+      "Velocity",
+      "Volume",
+      "Variety",
+      "Veracity"
+    ],
+    "answer": 1,
+    "explanation": "Petabytes measure the size of the data, which is Volume. Velocity would be about how fast it arrives.",
+    "high_yield": false,
+    "tags": [
+      "vs",
+      "volume"
+    ],
+    "source_pattern": "which V from a description"
+  },
+  {
+    "id": "B-bd_concepts-012",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "medium",
+    "question": "Which V of Big Data refers to the usefulness or business benefit obtained from the data?",
+    "options": [
+      "Volume",
+      "Variety",
+      "Value",
+      "Veracity"
+    ],
+    "answer": 2,
+    "explanation": "Value is the benefit an organisation gets out of its data. Veracity is a tempting wrong pick, but it means accuracy, not usefulness.",
+    "high_yield": false,
+    "tags": [
+      "vs",
+      "value"
+    ],
+    "source_pattern": "which V means usefulness"
+  },
+  {
+    "id": "B-bd_concepts-013",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "medium",
+    "question": "The 5 V's of Big Data are the 3 V's plus which two?",
+    "options": [
+      "Viability and Verification",
+      "Validity and Visibility",
+      "Virtualization and Vision",
+      "Veracity and Value"
+    ],
+    "answer": 3,
+    "explanation": "Volume, Velocity and Variety are extended with Veracity and Value. The other pairs are look-alike words that are not in the 5 V's.",
+    "high_yield": true,
+    "tags": [
+      "vs",
+      "5v"
+    ],
+    "source_pattern": "3 Vs to 5 Vs"
+  },
+  {
+    "id": "B-bd_concepts-014",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "easy",
+    "question": "Which of the following is NOT a type of data in Big Data?",
+    "options": [
+      "Semi-structured",
+      "Fragmented",
+      "Unstructured",
+      "Structured"
+    ],
+    "answer": 1,
+    "explanation": "Data is classified as structured, semi-structured or unstructured. \"Fragmented\" is not a data type.",
+    "high_yield": true,
+    "tags": [
+      "data-types"
+    ],
+    "source_pattern": "NOT a type of data"
+  },
+  {
+    "id": "B-bd_concepts-015",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "easy",
+    "question": "Which of the following is an example of unstructured data?",
+    "options": [
+      "Video clips uploaded to a website",
+      "A sales table with fixed columns",
+      "Rows of a bank ledger in a database",
+      "A table of employee records"
+    ],
+    "answer": 0,
+    "explanation": "Video has no fixed rows and columns, so it is unstructured. The other three are tables with a fixed schema, which is structured data.",
+    "high_yield": true,
+    "tags": [
+      "data-types",
+      "unstructured"
+    ],
+    "source_pattern": "example of unstructured data"
+  },
+  {
+    "id": "B-bd_concepts-016",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "easy",
+    "question": "Which of the following is an example of structured data?",
+    "options": [
+      "A folder of audio recordings",
+      "A collection of scanned photographs",
+      "A table in a relational database",
+      "A set of CCTV videos"
+    ],
+    "answer": 2,
+    "explanation": "Structured data has a fixed schema of rows and columns, as in a relational table. Audio, video and images are unstructured.",
+    "high_yield": true,
+    "tags": [
+      "data-types",
+      "structured"
+    ],
+    "source_pattern": "example of structured data"
+  },
+  {
+    "id": "B-bd_concepts-017",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "medium",
+    "question": "JSON and XML files are examples of which type of data?",
+    "options": [
+      "Semi-structured data",
+      "Encrypted data",
+      "Structured data",
+      "Unstructured data"
+    ],
+    "answer": 0,
+    "explanation": "JSON and XML carry tags or keys that organise the data but do not force a fixed table schema, so they are semi-structured.",
+    "high_yield": true,
+    "tags": [
+      "data-types",
+      "semi-structured"
+    ],
+    "source_pattern": "example of semi-structured data"
+  },
+  {
+    "id": "B-bd_concepts-018",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "medium",
+    "question": "Data that does not fit a fixed table but carries tags or key-value markers to describe its elements is called:",
+    "options": [
+      "Semi-structured data",
+      "Unstructured data",
+      "Structured data",
+      "Transactional data"
+    ],
+    "answer": 0,
+    "explanation": "Self-describing tags or keys without a rigid schema is the definition of semi-structured data. Structured data needs a fixed schema; unstructured data has no such markers.",
+    "high_yield": false,
+    "tags": [
+      "data-types",
+      "semi-structured"
+    ],
+    "source_pattern": "definition of semi-structured data"
+  },
+  {
+    "id": "B-bd_concepts-019",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "medium",
+    "question": "All of the following are unstructured data EXCEPT:",
+    "options": [
+      "Audio recordings of support calls",
+      "A customer table with name, city and phone columns",
+      "Photographs posted by users",
+      "Free-text reviews written by buyers"
+    ],
+    "answer": 1,
+    "explanation": "A table with fixed columns is structured data. Audio, images and free text have no predefined model, so they are unstructured.",
+    "high_yield": false,
+    "tags": [
+      "data-types",
+      "unstructured"
+    ],
+    "source_pattern": "NOT an example of unstructured data"
+  },
+  {
+    "id": "B-bd_concepts-020",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "easy",
+    "question": "What is the main difference between OLTP and OLAP?",
+    "options": [
+      "OLTP works offline; OLAP works only on the internet",
+      "OLTP handles analysis for decisions; OLAP handles day-to-day transactions",
+      "OLTP stores only images; OLAP stores only text",
+      "OLTP handles day-to-day transactions; OLAP handles analysis for decisions"
+    ],
+    "answer": 3,
+    "explanation": "OLTP is the operational, transaction system and OLAP is the analytical, decision-support system. The reversed statement is the classic trap.",
+    "high_yield": true,
+    "tags": [
+      "oltp-olap"
+    ],
+    "source_pattern": "difference between OLAP and OLTP"
+  },
+  {
+    "id": "B-bd_concepts-021",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "easy",
+    "question": "What is the primary purpose of an OLAP system?",
+    "options": [
+      "Recording each sale as it happens",
+      "Controlling access to the network",
+      "Taking backups of the database",
+      "Running analytical queries and reports"
+    ],
+    "answer": 3,
+    "explanation": "OLAP is built for analysis and reporting over large amounts of data. Recording each sale as it happens is the job of OLTP.",
+    "high_yield": true,
+    "tags": [
+      "oltp-olap",
+      "olap"
+    ],
+    "source_pattern": "purpose of OLAP"
+  },
+  {
+    "id": "B-bd_concepts-022",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "easy",
+    "question": "What does OLTP stand for?",
+    "options": [
+      "Online Table Processing",
+      "Offline Transaction Processing",
+      "Online Transaction Processing",
+      "Online Transfer Protocol"
+    ],
+    "answer": 2,
+    "explanation": "OLTP is Online Transaction Processing. OLAP, its counterpart, is Online Analytical Processing.",
+    "high_yield": true,
+    "tags": [
+      "oltp-olap",
+      "full-form"
+    ],
+    "source_pattern": "full form of OLTP"
+  },
+  {
+    "id": "B-bd_concepts-023",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "medium",
+    "question": "Which of the following is an example of an OLTP system?",
+    "options": [
+      "A data warehouse used for forecasting",
+      "A report comparing profit across ten years",
+      "An ATM cash-withdrawal system",
+      "A yearly sales-trend dashboard"
+    ],
+    "answer": 2,
+    "explanation": "An ATM processes many short insert/update transactions in real time, which is OLTP. Dashboards, forecasting and multi-year comparisons are analytical (OLAP) work.",
+    "high_yield": true,
+    "tags": [
+      "oltp-olap",
+      "oltp"
+    ],
+    "source_pattern": "example of an OLTP system"
+  },
+  {
+    "id": "B-bd_concepts-024",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "medium",
+    "question": "Which statement best describes the workload of OLAP compared with OLTP?",
+    "options": [
+      "Both are used only for taking backups",
+      "OLAP stores current data only; OLTP stores historical data only",
+      "OLAP is write-heavy with short transactions; OLTP is read-heavy with complex queries",
+      "OLAP is read-heavy with complex queries; OLTP is write-heavy with short transactions"
+    ],
+    "answer": 3,
+    "explanation": "OLAP mostly reads and aggregates large amounts of historical data; OLTP performs many small inserts and updates on current data.",
+    "high_yield": true,
+    "tags": [
+      "oltp-olap"
+    ],
+    "source_pattern": "OLAP read-heavy vs OLTP write-heavy"
+  },
+  {
+    "id": "B-bd_concepts-025",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "easy",
+    "question": "What is the main purpose of a data warehouse?",
+    "options": [
+      "To replace the operating system of a server",
+      "To store integrated historical data for analysis and reporting",
+      "To hold temporary files while a program runs",
+      "To process each customer transaction in real time"
+    ],
+    "answer": 1,
+    "explanation": "A data warehouse is a central store of integrated, historical data used for analysis and decision making. Real-time transaction processing is done by OLTP systems.",
+    "high_yield": true,
+    "tags": [
+      "data-warehouse"
+    ],
+    "source_pattern": "purpose of a data warehouse"
+  },
+  {
+    "id": "B-bd_concepts-026",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "easy",
+    "question": "What is a data lake?",
+    "options": [
+      "A repository that stores large amounts of raw data in its original format",
+      "A database that stores only cleaned, tabular data",
+      "A backup copy of the operating system",
+      "A tool for drawing charts and dashboards"
+    ],
+    "answer": 0,
+    "explanation": "A data lake keeps raw data of any type in its native format until it is needed. Storing only cleaned, structured data describes a data warehouse.",
+    "high_yield": true,
+    "tags": [
+      "data-lake"
+    ],
+    "source_pattern": "what is a data lake"
+  },
+  {
+    "id": "B-bd_concepts-027",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "medium",
+    "question": "What type of data does a data warehouse primarily store?",
+    "options": [
+      "Only video and audio files",
+      "Only temporary session data",
+      "Processed and structured data",
+      "Raw data in its original format"
+    ],
+    "answer": 2,
+    "explanation": "Data is cleaned and organised before it is loaded into a warehouse. Raw data in its original format is what a data lake stores.",
+    "high_yield": true,
+    "tags": [
+      "data-warehouse",
+      "warehouse-vs-lake"
+    ],
+    "source_pattern": "what a data warehouse stores"
+  },
+  {
+    "id": "B-bd_concepts-028",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "medium",
+    "question": "Which statement correctly distinguishes a data lake from a data warehouse?",
+    "options": [
+      "A data lake is always smaller than a data warehouse",
+      "A data lake stores raw data of all types; a data warehouse stores processed, structured data",
+      "A data lake stores only structured data; a data warehouse stores only videos",
+      "A data lake is used for transactions; a data warehouse is used for backups"
+    ],
+    "answer": 1,
+    "explanation": "The lake holds raw structured, semi-structured and unstructured data; the warehouse holds cleaned, structured data ready for reporting.",
+    "high_yield": false,
+    "tags": [
+      "data-lake",
+      "warehouse-vs-lake"
+    ],
+    "source_pattern": "data lake vs data warehouse"
+  },
+  {
+    "id": "B-bd_concepts-029",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "easy",
+    "question": "What does ETL stand for?",
+    "options": [
+      "Extract, Transfer, Log",
+      "Extract, Transform, Load",
+      "Export, Transfer, Link",
+      "Enter, Test, Launch"
+    ],
+    "answer": 1,
+    "explanation": "ETL is Extract (pull data from sources), Transform (clean and reshape it) and Load (write it to the target, usually a data warehouse).",
+    "high_yield": true,
+    "tags": [
+      "etl",
+      "full-form"
+    ],
+    "source_pattern": "full form of ETL"
+  },
+  {
+    "id": "B-bd_concepts-030",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "medium",
+    "question": "In ELT, how does the order of steps differ from ETL?",
+    "options": [
+      "Data is transformed before it is extracted",
+      "Data is loaded before it is extracted",
+      "Data is loaded into the target first and transformed there",
+      "Data is never transformed at all"
+    ],
+    "answer": 2,
+    "explanation": "ELT is Extract, Load, Transform: raw data is loaded into the target system and transformed inside it. Extraction is still the first step in both.",
+    "high_yield": false,
+    "tags": [
+      "etl",
+      "elt"
+    ],
+    "source_pattern": "ETL vs ELT"
+  },
+  {
+    "id": "B-bd_concepts-031",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "medium",
+    "question": "Processing data continuously as each record arrives, instead of collecting it and processing it later in groups, is called:",
+    "options": [
+      "Stream processing",
+      "Offline processing",
+      "Manual processing",
+      "Batch processing"
+    ],
+    "answer": 0,
+    "explanation": "Stream (real-time) processing handles data as it arrives. Batch processing collects data over a period and processes it together.",
+    "high_yield": false,
+    "tags": [
+      "batch-vs-stream"
+    ],
+    "source_pattern": "batch vs stream processing"
+  },
+  {
+    "id": "B-bd_concepts-032",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "medium",
+    "question": "The process of detecting and correcting errors, duplicates and missing values in data before analysis is called:",
+    "options": [
+      "Data encryption",
+      "Data mining",
+      "Data visualization",
+      "Data cleansing"
+    ],
+    "answer": 3,
+    "explanation": "Data cleansing (cleaning) fixes or removes bad records so that analysis is reliable. Mining finds patterns, visualization draws charts, encryption protects data.",
+    "high_yield": true,
+    "tags": [
+      "data-cleaning",
+      "preprocessing"
+    ],
+    "source_pattern": "data cleaning / preprocessing"
+  },
+  {
+    "id": "B-bd_concepts-033",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "medium",
+    "question": "What is data ingestion?",
+    "options": [
+      "Encrypting data before sending it",
+      "Moving data from its sources into a storage or processing system",
+      "Drawing charts from analysed data",
+      "Deleting old data from a system"
+    ],
+    "answer": 1,
+    "explanation": "Ingestion is the step that brings data from source systems into the data platform. It comes before transformation and analysis.",
+    "high_yield": false,
+    "tags": [
+      "ingestion",
+      "data-engineering"
+    ],
+    "source_pattern": "what is data ingestion"
+  },
+  {
+    "id": "B-bd_concepts-034",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "medium",
+    "question": "In data engineering, coordinating many jobs so that they run in the right order on a schedule is called:",
+    "options": [
+      "Normalization",
+      "Visualization",
+      "Orchestration",
+      "Replication"
+    ],
+    "answer": 2,
+    "explanation": "Orchestration schedules and coordinates the jobs of a data pipeline. Replication copies data and visualization presents it; neither coordinates jobs.",
+    "high_yield": false,
+    "tags": [
+      "orchestration",
+      "data-engineering"
+    ],
+    "source_pattern": "definition of orchestration"
+  },
+  {
+    "id": "B-bd_concepts-035",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "medium",
+    "question": "In database transactions, what does ACID stand for?",
+    "options": [
+      "Atomicity, Concurrency, Isolation, Dependency",
+      "Availability, Consistency, Isolation, Distribution",
+      "Accuracy, Consistency, Integrity, Durability",
+      "Atomicity, Consistency, Isolation, Durability"
+    ],
+    "answer": 3,
+    "explanation": "ACID = Atomicity, Consistency, Isolation, Durability, the guarantees of transactions in relational databases. Availability belongs to the CAP theorem, not to ACID.",
+    "high_yield": false,
+    "tags": [
+      "acid"
+    ],
+    "source_pattern": "full form of ACID"
+  },
+  {
+    "id": "B-bd_concepts-036",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "hard",
+    "question": "Which three properties does the CAP theorem deal with?",
+    "options": [
+      "Concurrency, Availability, Privacy",
+      "Consistency, Atomicity, Persistence",
+      "Consistency, Availability, Partition tolerance",
+      "Capacity, Accuracy, Performance"
+    ],
+    "answer": 2,
+    "explanation": "CAP stands for Consistency, Availability and Partition tolerance; a distributed data store can fully guarantee only two of the three at the same time.",
+    "high_yield": false,
+    "tags": [
+      "cap"
+    ],
+    "source_pattern": "CAP theorem properties"
+  },
+  {
+    "id": "B-bd_concepts-037",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "hard",
+    "question": "The BASE model (Basically Available, Soft state, Eventual consistency) is mainly associated with:",
+    "options": [
+      "NoSQL databases",
+      "Spreadsheet programs",
+      "Relational databases",
+      "Operating system kernels"
+    ],
+    "answer": 0,
+    "explanation": "NoSQL systems relax strict consistency and follow BASE to gain availability and scale. Relational databases follow ACID.",
+    "high_yield": false,
+    "tags": [
+      "base",
+      "nosql"
+    ],
+    "source_pattern": "BASE vs ACID"
+  },
+  {
+    "id": "B-bd_concepts-038",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "medium",
+    "question": "Which type of analytics answers the question \"What is likely to happen in the future?\"",
+    "options": [
+      "Diagnostic analytics",
+      "Prescriptive analytics",
+      "Descriptive analytics",
+      "Predictive analytics"
+    ],
+    "answer": 3,
+    "explanation": "Predictive analytics uses past data to forecast. Descriptive tells what happened, diagnostic tells why, and prescriptive suggests what action to take.",
+    "high_yield": false,
+    "tags": [
+      "analytics-types"
+    ],
+    "source_pattern": "types of analytics"
+  },
+  {
+    "id": "B-bd_concepts-039",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "hard",
+    "question": "Summarising past sales in a monthly report to show what has already happened is an example of:",
+    "options": [
+      "Descriptive analytics",
+      "Cognitive analytics",
+      "Prescriptive analytics",
+      "Predictive analytics"
+    ],
+    "answer": 0,
+    "explanation": "Describing what already happened is descriptive analytics. Predictive looks ahead and prescriptive recommends an action.",
+    "high_yield": false,
+    "tags": [
+      "analytics-types"
+    ],
+    "source_pattern": "types of analytics"
+  },
+  {
+    "id": "B-bd_concepts-040",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "medium",
+    "question": "A data set arrives so fast from thousands of sensors that it must be handled almost instantly. Which V of Big Data is the main concern?",
+    "options": [
+      "Veracity",
+      "Velocity",
+      "Variety",
+      "Value"
+    ],
+    "answer": 1,
+    "explanation": "Speed of arrival and the need for immediate handling is Velocity. Variety would be about different formats, which the statement does not mention.",
+    "high_yield": false,
+    "tags": [
+      "vs",
+      "velocity"
+    ],
+    "source_pattern": "which V from a description"
+  },
+  {
+    "id": "B-bd_concepts-041",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "hard",
+    "question": "Which of the following is NOT a stage of the data engineering lifecycle?",
+    "options": [
+      "Compilation",
+      "Ingestion",
+      "Transformation",
+      "Storage"
+    ],
+    "answer": 0,
+    "explanation": "The lifecycle is generation, storage, ingestion, transformation and serving. Compilation is a programming-language step, not a data engineering stage.",
+    "high_yield": false,
+    "tags": [
+      "data-engineering",
+      "lifecycle"
+    ],
+    "source_pattern": "data engineering lifecycle stages"
+  },
+  {
+    "id": "B-bd_concepts-042",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "hard",
+    "question": "In a data warehouse, a smaller subset of data built for one department such as sales or finance is called a:",
+    "options": [
+      "Data mart",
+      "Data lake",
+      "Data stream",
+      "Data node"
+    ],
+    "answer": 0,
+    "explanation": "A data mart is a subject- or department-specific slice of a data warehouse. A data lake is a store of raw data, not a subset of a warehouse.",
+    "high_yield": false,
+    "tags": [
+      "data-warehouse",
+      "data-mart"
+    ],
+    "source_pattern": "data mart"
+  },
+  {
+    "id": "B-bd_concepts-043",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "medium",
+    "question": "In the ETL process, in which step is the data cleaned and converted into the required format?",
+    "options": [
+      "Load",
+      "Transform",
+      "Archive",
+      "Extract"
+    ],
+    "answer": 1,
+    "explanation": "Transform is where data is cleaned, filtered and reshaped. Extract only reads it from the sources and Load only writes it to the target.",
+    "high_yield": false,
+    "tags": [
+      "etl"
+    ],
+    "source_pattern": "steps of ETL"
+  },
+  {
+    "id": "B-bd_concepts-044",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "hard",
+    "question": "In a relational database, which ACID property ensures that a transaction is either completed fully or not done at all?",
+    "options": [
+      "Durability",
+      "Availability",
+      "Isolation",
+      "Atomicity"
+    ],
+    "answer": 3,
+    "explanation": "Atomicity is the all-or-nothing property. Isolation keeps concurrent transactions separate and durability keeps committed changes; availability is not an ACID property.",
+    "high_yield": false,
+    "tags": [
+      "acid"
+    ],
+    "source_pattern": "ACID property meaning"
+  },
+  {
+    "id": "B-bd_concepts-045",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "hard",
+    "question": "Which of the following systems would be the best fit for OLAP rather than OLTP?",
+    "options": [
+      "A system that compares five years of sales by region",
+      "A point-of-sale billing machine",
+      "A railway ticket-booking counter",
+      "An online payment gateway"
+    ],
+    "answer": 0,
+    "explanation": "Comparing years of data across regions is analysis of historical data, which is OLAP. Booking, billing and payments are live transactions, which is OLTP.",
+    "high_yield": false,
+    "tags": [
+      "oltp-olap",
+      "olap"
+    ],
+    "source_pattern": "example of an OLAP system"
+  },
+  {
+    "id": "B-bd_concepts-046",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "easy",
+    "question": "Examining very large data sets to uncover hidden patterns and other useful information is known as:",
+    "options": [
+      "Data compression",
+      "Big data analytics",
+      "Data encryption",
+      "Disk formatting"
+    ],
+    "answer": 1,
+    "explanation": "Big data analytics is the analysis and interpretation of large data sets to find patterns and insights. Compression and encryption change how data is stored or protected; they do not analyse it.",
+    "high_yield": true,
+    "tags": [
+      "definition",
+      "analytics"
+    ],
+    "source_pattern": "definition of big data analytics"
+  },
+  {
+    "id": "B-bd_concepts-047",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "medium",
+    "question": "A payroll system collects attendance records for the whole month and processes all of them together at month end. This is an example of:",
+    "options": [
+      "Stream processing",
+      "Real-time processing",
+      "Interactive processing",
+      "Batch processing"
+    ],
+    "answer": 3,
+    "explanation": "Collecting data over a period and processing it together in one run is batch processing. Stream (real-time) processing would handle each record as soon as it arrives.",
+    "high_yield": false,
+    "tags": [
+      "batch-stream"
+    ],
+    "source_pattern": "batch vs stream processing"
+  },
+  {
+    "id": "B-bd_concepts-048",
+    "section": "B",
+    "topic": "bd_concepts",
+    "difficulty": "medium",
+    "question": "Which of the following best describes data engineering?",
+    "options": [
+      "Collecting, cleaning and transforming raw data into a form that is ready for analysis",
+      "Designing the screens and menus of a mobile application",
+      "Assembling the hardware parts of a server",
+      "Writing device drivers for an operating system"
+    ],
+    "answer": 0,
+    "explanation": "Data engineering builds the pipelines that collect raw data, clean and transform it, and make it available for analysis. The other options are user-interface design, hardware assembly and systems programming.",
+    "high_yield": false,
+    "tags": [
+      "data-engineering"
+    ],
+    "source_pattern": "what data engineering is"
+  }
+]

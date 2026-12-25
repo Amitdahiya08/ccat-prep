@@ -28,7 +28,7 @@ export async function render(root, ctx) {
     return h('article', { class: 'card card-pad mock-card', 'aria-label': m.title },
       h('div', { class: 'mock-card-top' }, h('span', { class: 'mock-day' }, `Day ${m.day}`), badge(label, tone)),
       h('h3', { class: 'mock-title' }, m.title),
-      h('p', { class: 'mock-repeat' }, `${Math.round(m.repeat_pct * (m.repeat_pct <= 1 ? 100 : 1))}% high-yield repeat patterns`),
+      h('p', { class: 'mock-repeat' }, `${Math.round(m.repeat_pct * (m.repeat_pct <= 1 ? 100 : 1))}% questions repeated from earlier mocks`),
       h('p', { class: 'mock-best' }, m.best_score === null || m.best_score === undefined ? 'No score yet' : h('span', null, 'Best score ', h('strong', `${m.best_score}/${TOTAL_MARKS}`))),
       h('div', { class: 'mock-actions' }, actions));
   };

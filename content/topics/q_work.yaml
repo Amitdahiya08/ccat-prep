@@ -1,178 +1,153 @@
 id: q_work
-title: Time & Work, Pipes & Cisterns
+title: "Time & Work, Chain Rule, Pipes & Cisterns"
 section: A
 group: Quantitative Aptitude
-summary: A chapter that treats work as a rate, so that "together", "against", "left midway" and "inlet versus leak" all become addition and subtraction of fractions. It also covers man-days, efficiency ratios and the fair sharing of wages.
+summary: Three R.S. Aggarwal chapters that run on one idea, work done per day (or tank filled per hour) is a rate and rates add. Real C-CAT papers take one easy question from time and work in every paper, usually one from pipes and cisterns, and sometimes a chain-rule item.
 est_minutes: 40
 concepts:
-  - heading: Why this chapter matters and how C-CAT tests it
+  - heading: What the real paper asks
     body_md: |
-      Time and work looks like a family of different problems - people building walls, pipes filling tanks, contractors sharing wages - but one idea sits under all of them: the amount of work a person does each day is a steady rate, and rates can be added. Once you see that, the "together" question, the "one leaves halfway" question and the "tap plus leak" question are the same question in different clothes.
+      The quant part of Section A follows a fixed blueprint: about one question per R.S. Aggarwal chapter, at the level of the first solved examples, one minute each, no calculator.
 
-      C-CAT-style papers commonly include a short "A and B together" problem, a "find the missing partner" problem, a man-days problem in which workers are added or removed, an efficiency problem in which one worker is "twice as efficient" or "50% more efficient" than another, a wage-sharing problem, and an inlet-and-outlet pipe problem. They are low on calculation and high on setup, which makes them ideal for quick marks if you can set them up without hesitation.
+      | Chapter | How often | Reported question types |
+      |---|---|---|
+      | Time and work | every paper | A and B together; together and one alone, find the other; three pairs (A+B, B+C, A+C); one leaves midway; efficiency ("twice as good"); wages; men and women |
+      | Pipes and cisterns | most papers | two inlets together; two inlets and one outlet; leak; pipe closed after some time; rates 1 : 2 : 4; waste pipe in litres per minute |
+      | Chain rule | some papers, often missed in prep | "36 programmers write 36 programs in 36 hours" type; men x hours x days; men added midway; provisions |
 
-      After this chapter you should be able to convert any "takes d days" statement into a daily rate, choose a convenient total of work to avoid fractions, handle workers who join or leave, and recognise that a leak is simply a worker with a negative rate.
-  - heading: Work as a rate - the central idea
+      Options are plain numbers, and "None of these" or "Data inadequate" can appear as the fourth option (sometimes it is the answer). Stock items come back across cycles with the same numbers, so learn each type cold.
+  - heading: Work as a rate
     body_md: |
-      Suppose a job takes a person 12 days to complete. Then in one day that person completes 1/12 of the job. This daily fraction is the person's **rate**. If A takes x days alone, A's rate is 1/x of the job per day, and in t days A completes t/x of the job. The job is complete when the fractions add to 1.
+      If A finishes a job in x days, A does **1/x of the job per day**. Rates add; days never add.
 
-      Think of a bucket being filled by a tap. The tap runs at a steady rate; the bucket is full when the water poured equals the bucket's capacity. Work is the capacity, the worker is the tap, and time is how long the tap has been open. This analogy is more than decoration, because pipes and cisterns problems are literally this picture.
+      - A in x days and B in y days: together 1/x + 1/y per day, time = **xy/(x + y)**.
+      - Together in t days and A alone in x days: B's rate = 1/t - 1/x, B's time = **xt/(x - t)**.
+      - Work done in d days = d x (rate). Work left = 1 - work done. Time for the rest = work left / rate of whoever remains.
 
-      The big consequence is that rates add. If A takes 12 days and B takes 18 days, then A does 1/12 of the job a day and B does 1/18 a day. Together they do 1/12 + 1/18 = 3/36 + 2/36 = 5/36 of the job each day, so the whole job takes 36/5 = 7.2 days. Notice what did not work: adding the days (30), or averaging them (15). Time does not add; rates add. Always translate "takes x days" into "does 1/x per day" before combining anything.
-
-      For two workers a handy formula follows from this: the time together is **T = xy/(x + y)**, the product of the individual days over their sum. For x = 12 and y = 18 that gives 216/30 = 7.2. The formula is simply the sum of the rates written as a single fraction and then flipped.
-  - heading: Choosing a total amount of work - the LCM trick
+      **LCM method (fastest without a calculator):** take the total work as the LCM of all the day counts, so every rate is a whole number of units per day. A in 10 days, B in 15 days: work = 30 units, A = 3 a day, B = 2 a day, together 5 a day, so 6 days.
+  - heading: Three pairs given
     body_md: |
-      Fractions are where small errors creep in. A simple way to avoid them is to **pick the total work to be the LCM of the days mentioned**, so that every daily rate becomes a whole number. If A takes 12 days and B takes 18 days, take the job to be 36 units. Then A does 3 units a day and B does 2 units a day, together 5 units a day, and the time is 36/5 = 7.2 days. The 36 is invented; it cancels in the end, because the job size only sets the scale.
+      A + B in p days, B + C in q days, A + C in r days.
 
-      This trick shines in three-worker problems. Suppose A and B finish a job in 12 days, B and C in 15 days, and A and C in 20 days, and you want the time for all three together. Take the work as 60 units (the LCM of 12, 15 and 20). Then A + B = 5 units per day, B + C = 4 and A + C = 3. Adding the three gives 2(A + B + C) = 12, so A + B + C = 6 units per day, and the job takes 60/6 = 10 days. You can even recover each person: A = 6 - 4 = 2, B = 6 - 3 = 3, C = 6 - 5 = 1 units per day, so alone they would take 30, 20 and 60 days. Each pair check comes out right, which is a good habit before moving on.
+      - Add the three rates: 2(A + B + C) = 1/p + 1/q + 1/r. Halve it to get the rate of all three.
+      - One person alone = (all three) - (the pair that excludes that person). A = (A + B + C) - (B + C).
 
-      When a problem gives you a ratio of efficiencies or a wage that depends on work done, the unit method makes the ratio visible at once: A does 2 units a day and B does 3, so their work is shared 2 : 3.
-  - heading: Efficiency and time - inverse partners
+      Example with units: pairs take 12, 15 and 20 days. Work = 60 units; pair rates 5, 4, 3; sum 12; all three = 6 a day, so 10 days. A = 6 - 4 = 2 a day, so A alone takes 30 days.
+
+      Read the last line of the question: it asks either "all three together" or "A alone", and the other value is always among the options.
+  - heading: Efficiency, alternate days and wages
     body_md: |
-      A more efficient worker does more work in a day, so takes fewer days for the same job. Efficiency and time are **inversely proportional**. If A is twice as efficient as B, A takes half the time. If the times of A and B are in the ratio 3 : 5, their efficiencies are in the ratio 5 : 3.
-
-      The phrase "x% more efficient" needs care. If A is 50% more efficient than B, then A's rate is 1.5 times B's, so the efficiencies are 3 : 2 and the times are 2 : 3, not that A takes 50% less time. If B takes 30 days, A takes 30 x 2/3 = 20 days. The percentage statement is about rate, while the time statement is about the inverse, so the two percentages differ. This is the same asymmetry you meet in speed and time.
-
-      Here is a complete example. A is twice as efficient as B and together they finish a task in 12 days. Let B's rate be 1 unit per day; A's is 2 units. Together 3 units a day, so the task is 36 units. B alone takes 36 days and A alone takes 18 days. Check: 1/18 + 1/36 = 3/36 = 1/12, so together they take 12 days, as stated.
-
-      Efficiency is also the right way to think about mixed workforces. If 6 men do the same work as 9 women, then 1 man equals 1.5 women. A crew of 4 men and 6 women then equals 6 + 6 = 12 women. Convert everyone to one currency (men or women), do the man-days calculation, and convert back only if needed.
-  - heading: Man-days and the work equation
+      - **Efficiency and time are inverse.** A twice as good as B: rates 2 : 1, times 1 : 2. A is 50% more efficient: rates 3 : 2, times 2 : 3 (A does not take 50% less time).
+      - **"A is k times as good as B and takes d days less":** times are 1 : k, the difference (k - 1) parts = d days.
+      - **Alternate days:** find the work in one 2-day cycle, take whole cycles while work remains, then finish the last bit day by day. The last day may be a fraction.
+      - **Hours per day:** convert each person's time into total hours (days x hours per day), combine, then divide by the new hours per day.
+      - **Wages** are shared in the ratio of work done. Same number of days: ratio of rates = inverse ratio of times (10 days and 15 days gives 3 : 2). A helper C who joins: C's share = (C's rate x days worked) of the total wage.
+  - heading: Men and women, and the chain rule
     body_md: |
-      When many identical workers are involved, count the work in **man-days**: the number of workers times the number of days (and times hours per day when hours are given). 8 men working for 12 days do 96 man-days of work. The same job needs the same 96 man-days whoever does it, so with 16 men it takes 96/16 = 6 days. This is the relation **M1 x D1 = M2 x D2**, valid when everyone works equally hard, and when hours matter it extends to M1 x D1 x H1 = M2 x D2 x H2.
+      **Men-days:** work = men x days (x hours per day). The same job needs the same total: **M1 x D1 x H1 = M2 x D2 x H2**. If the amount of work changes too: **M1 x D1 x H1 / W1 = M2 x D2 x H2 / W2**.
 
-      With 10 men working 8 hours a day for 12 days the work is 10 x 8 x 12 = 960 man-hours. If 16 men work 6 hours a day, each day provides 96 man-hours, so the job takes 10 days. Notice how you compare total man-hours and let everything else cancel.
-
-      The harder version has a change midway. Suppose 15 men can finish a job in 20 days, and after 8 days some extra men are added so that the job is done 6 days after that. The total job is 15 x 20 = 300 man-days. In 8 days, 120 are done, leaving 180. To finish 180 in 6 days you need 30 men, which means 15 extra. Always compute the work done so far and the work remaining as separate steps, and apply the work equation only to the remainder.
-
-      Another favourite is the worker who leaves. A and B working together on a job that takes A 20 days and B 30 days work for 6 days; then B leaves. Together they complete 6(1/20 + 1/30) = 6 x 1/12 = 1/2 of the job. A finishes the other half alone in 10 days, so the total time is 16 days. The method is always: work done so far, work left, remaining rate.
-  - heading: Alternate days and shifting workers
-    body_md: |
-      Some problems have workers who take turns, for example A on the first day, B on the second, and so on. The right unit here is the **cycle**. In a two-day cycle with A first the work done is the sum of the two daily rates. If A takes 10 days and B takes 15 days, one cycle gives 1/10 + 1/15 = 1/6 of the job, so six cycles, or 12 days, complete it. If the work does not divide exactly into whole cycles, finish the full cycles first and then handle the last partial cycle day by day.
-
-      Be careful about who finishes. If the job needs one more day of work after some full cycles and the next worker in turn is quick enough to complete the remainder in part of a day, the answer is a fraction of a day. Read the question to see whether it wants the count of days, or the day on which the work finishes.
-
-      When a worker joins the project later, treat the period before his arrival as a separate stage with fewer workers, and compute the work done in each stage as rate times time. Add the stages, set the sum equal to 1, and solve for the unknown time. It is slow to describe but each stage is the same one-line calculation.
-  - heading: Wages - pay in proportion to work done
-    body_md: |
-      When several people complete a job for a fixed sum, a fair split follows the **work each did**, which is rate times days worked. If they work for the same number of days, the shares are in the ratio of their rates, which is the inverse of the ratio of their individual times.
-
-      Suppose Asha takes 10 days alone and Brij takes 15 days alone, and they earn Rs 6000 together. Their daily rates are 1/10 and 1/15, in the ratio 3 : 2. So the shares are 3/5 and 2/5 of 6000, that is Rs 3600 and Rs 2400. Do not split the money equally just because they worked the same number of days; Asha did more work per day. If instead the days worked differ - say Asha works 3 days and Brij 5 days at the same daily rate - the shares follow the product of rate and days.
-
-      A neat check: the share is proportional to the amount of the job each completed. If together they take 6 days, Asha completes 6/10 = 3/5 of the job and Brij 6/15 = 2/5, and these fractions sum to 1. The fractions of the job done equal the fractions of the wage.
-
-      In problems with three workers in a team, find each worker's fraction of the job and apportion the money by those fractions. Where a worker leaves early, his fraction is simply smaller.
+      - More men, fewer days (inverse). More work, more men or more days (direct).
+      - "x programmers write x programs in x hours": one programmer writes one program in x hours. Do not assume one program per hour.
+      - **Men added or leaving midway:** total man-days, minus man-days already done, divided by the new strength. Check whether the question wants the remaining days or the total days.
+      - **Behind schedule:** the done part tells you how many man-days the job really needs; the rest must fit in the days left. The answer is usually the *extra* men, not the total.
+      - **Provisions:** food = people x days. After some days pass, use the days left, not the original days.
+      - **"6 men or 9 women":** 6M = 9W, convert the whole team to one kind. **"3 men and 4 women in 12 days, 6 men and 3 women in 8 days":** equate 12(3M + 4W) = 8(6M + 3W) to get M in terms of W, then convert.
   - heading: Pipes and cisterns
     body_md: |
-      A tank is a job of 1 unit, a **filling pipe (inlet)** is a worker with a positive rate, and an **emptying pipe (outlet) or a leak** is a worker with a negative rate. If an inlet fills the tank in 8 hours, its rate is +1/8 per hour; an outlet that empties it in 24 hours has rate -1/24 per hour. With both open the net rate is 1/8 - 1/24 = 2/24 = 1/12 per hour, so the tank fills in 12 hours.
+      A tank is one job. An **inlet** has a positive rate, an **outlet or leak** has a negative rate.
 
-      The standard formula for an inlet that fills in a hours and an outlet that empties in b hours, with b greater than a, is **T = ab/(b - a)**. With a = 8 and b = 24 that gives 192/16 = 12 hours, in agreement with the calculation above. If the net rate is zero or negative, the tank never fills. An inlet of 6 hours, an inlet of 12 hours and an outlet of 4 hours give 1/6 + 1/12 - 1/4 = 2/12 + 1/12 - 3/12 = 0: the tank stays empty. Always add the rates before deciding.
-
-      A leak is described by the change in filling time. A tap normally fills a tank in 4 hours, but with a leak it takes 5. Then the leak's rate is 1/4 - 1/5 = 1/20, so the leak alone empties a full tank in 20 hours. The sentence "takes an extra hour" is a statement about the net rate, not about the leak's rate, so avoid subtracting 1 from 5.
-
-      Three pipes work the same way. Two inlets that fill in 10 and 15 hours and an outlet that empties in 30 hours use LCM 30 units: inlets bring 3 and 2 units per hour and the outlet removes 1, net 4 units per hour, so the tank fills in 30/4 = 7.5 hours. When a pipe is opened part of the time or closed after a while, treat each stage separately, exactly as with a worker joining later.
-  - heading: Exam patterns and how to attack each in under a minute
-    body_md: |
-      **"A takes x days, B takes y days; together?"** Use xy/(x + y) or take the LCM as the job. For an answer in fractions of days, trust the formula.
-
-      **"Together they take t days, A alone takes x; find B."** B's rate is 1/t - 1/x, so B takes xt/(x - t) days. Check that x is larger than t.
-
-      **"A is k times as efficient as B."** Rates are k : 1, times 1 : k. Set B's rate to 1 unit and everything follows.
-
-      **"A + B, B + C, C + A given."** Pick the LCM as total work, add the three rates and halve. Then read off each person if asked.
-
-      **"Workers added or removed midway."** Compute the work done to date and the work left, then divide by the new rate or number of workers.
-
-      **"Men, women, children, hours."** Convert to one type of worker, use total man-days (or man-hours), and solve for the unknown.
-
-      **"Wages."** Split in proportion to rate times days worked.
-
-      **"Inlet, outlet, leak."** Positive and negative rates; add them; invert. A zero or negative net rate means the tank never fills.
-
-      With wrong answers often derived from adding days, ignoring a leak or splitting wages equally, an option that matches one of these slips is a signal you are probably on the right track by avoiding it.
-  - heading: If you remember only five things
-    body_md: |
-      First, a job taking d days is a rate of 1/d per day, and rates, not days, add. Second, choose the total work as the LCM of the given days so that every rate becomes an integer, and the final answer comes from total divided by combined rate. Third, efficiency and time are inversely proportional: "twice as efficient" means half the time, and "50% more efficient" means a rate ratio of 3 : 2 and a time ratio of 2 : 3. Fourth, for man-days use M1 x D1 x H1 = M2 x D2 x H2, and for midway changes compute work done, work left and the new rate in three separate steps. Fifth, a leak or outlet is a negative rate, so the net rate is the sum with signs, a net of zero means the tank never fills, and wages are divided in the ratio of work done.
+      - Two inlets (a and b hours): together **ab/(a + b)**.
+      - Inlet a hours, outlet b hours (b > a): fills in **ab/(b - a)**.
+      - Two inlets and one outlet: net = 1/a + 1/b - 1/c per hour.
+      - **Leak:** fills in a hours normally, t hours with the leak. Leak's rate = 1/a - 1/t, so the leak empties the full tank in **at/(t - a)** hours.
+      - **Pipe closed after some time:** part filled so far = time x combined rate; the rest is filled by the pipe that stays open.
+      - **Rates in ratio** (C twice B, B twice A gives 1 : 2 : 4): together they are 7 times A, so A alone takes 7 x (time together).
+      - **Waste pipe in litres per minute:** find the waste pipe's fraction per minute (inlets' rate minus net rate), turn it into the minutes it needs to empty a full tank, then capacity = litres per minute x those minutes.
+      - Clock-time versions ("opened at 8 a.m., when is it full?") add the hours to the start time.
 formulas:
-  - name: Rate
-    formula: Rate = 1/d per day
-    note: A job taking d days is done at 1/d of the job a day.
-  - name: Together
-    formula: T = xy/(x + y)
-    note: x and y are the days each takes alone.
-  - name: Find the partner
-    formula: y = xt/(x - t)
-    note: One alone takes x, together t.
-  - name: Man-days
-    formula: M1 D1 H1 = M2 D2 H2
-    note: Work is constant; drop hours if not given.
-  - name: Wages
-    formula: Share proportional to rate x days worked
-    note: Split the total by the work each did.
-  - name: Inlet and outlet
-    formula: T = ab/(b - a)
-    note: Inlet a hours, outlet b hours, with b > a.
+  - name: Two workers together
+    formula: T = xy / (x + y)
+    note: A in x days, B in y days. Same formula for two inlet pipes.
+  - name: Find the other worker
+    formula: B = xt / (x - t)
+    note: Together in t days, A alone in x days.
   - name: Three pairs
-    formula: A + B + C = (sum of the three pair rates)/2
-    note: Take the LCM as the total work.
+    formula: "A + B + C = (1/p + 1/q + 1/r) / 2"
+    note: Then one alone = all three minus the pair without that person.
+  - name: Work done and left
+    formula: "done = d x (sum of rates), left = 1 - done"
+    note: Use for "leaves after d days" and "pipe closed after d minutes".
+  - name: Chain rule
+    formula: "M1 x D1 x H1 / W1 = M2 x D2 x H2 / W2"
+    note: M men, D days, H hours a day, W amount of work. Drop the terms the question does not mention.
+  - name: Inlet and outlet
+    formula: T = ab / (b - a)
+    note: Inlet fills in a hours, outlet empties in b hours, b greater than a.
+  - name: Leak
+    formula: Leak empties in at / (t - a)
+    note: a = normal filling time, t = filling time with the leak.
+  - name: Wages
+    formula: "share of A : share of B = (rate of A x days of A) : (rate of B x days of B)"
+    note: For equal days this is the inverse ratio of their individual times.
+  - name: Efficiency
+    formula: "rates a : b gives times b : a"
+    note: "k times as good and d days less: times 1 : k, (k - 1) parts = d."
 shortcuts:
-  - Choose the total work as the LCM of the days to get integer daily units.
-  - "Efficiency ratio is the inverse of the time ratio: times 3 : 5 means rates 5 : 3."
-  - For three pairs given (A + B, B + C, A + C), add the three rates and halve.
-  - If workers leave midway, compute work done to date and divide the rest by the remaining rate.
-  - Convert mixed workers to one kind first (1 man = 1.5 women) and then use man-days.
-  - For a leak, the leak's rate is the difference between the normal and the net filling rates.
+  - Take the work (or tank) as the LCM of all the given times and count units per day. No fractions are needed.
+  - "Three pairs: add the three unit rates and halve. Subtract a pair to isolate the third person."
+  - "Rates 1 : 2 : 4 for three pipes: the slowest alone takes 7 times the joint time (1 : 3 gives 4 times, 1 : 2 gives 3 times)."
+  - "Worker leaves or pipe is closed: do it in units. Units done so far, units left, divide by the remaining rate."
+  - "x men make x items in x hours: rate is one item per man per x hours. Scale items up and hours down from there."
+  - "Men added midway: remaining man-days divided by the new number of men; add the days already spent if the total is asked."
+  - "Wage of a helper C: C's fraction of work = days worked x (1/together - 1/A - 1/B)."
 worked_examples:
-  - problem: A takes 12 days and B takes 18 days to complete a job. How long do they take together?
+  - problem: A and B can do a piece of work in 30 days, B and C in 40 days, and A and C in 60 days. In how many days can B alone do it?
     solution_md: |
-      LCM of 12 and 18 is 36, so take the job as 36 units. A does 3 units a day, B does 2.
-
-      Together 5 units a day, so time = 36/5 = **7.2 days**.
-
-      Check with the formula xy/(x + y) = 216/30 = 7.2.
-  - problem: A and B can finish a job in 12 days, B and C in 15 days, A and C in 20 days. In how many days can all three finish it, and how long would A take alone?
+      Work = 120 units. A + B = 4, B + C = 3, A + C = 2 units a day. Sum = 9, so A + B + C = 4.5 a day.
+      B = 4.5 - (A + C) = 4.5 - 2 = 2.5 a day, so B alone takes 120/2.5 = **48 days**.
+  - problem: A and B together finish a job in 8 days. A alone takes 12 days. How long does B alone take?
     solution_md: |
-      Take 60 units of work. A + B = 5, B + C = 4, A + C = 3 units per day.
-
-      Adding, 2(A + B + C) = 12, so A + B + C = 6 per day. Together the time is 60/6 = **10 days**.
-
-      A = 6 - 4 = 2 units per day, so A alone takes 60/2 = **30 days**.
-  - problem: 15 men can finish a job in 20 days. After 8 days, how many extra men are needed to finish the remaining work in 6 days?
+      B's rate = 1/8 - 1/12 = 1/24, so **24 days** (or 12 x 8/(12 - 8) = 24).
+  - problem: A can do a job in 12 days and B in 24 days. They work together for 4 days and then A leaves. How many more days does B need?
     solution_md: |
-      Total work = 15 x 20 = 300 man-days. Done in 8 days = 120. Left = 180 man-days.
-
-      To finish in 6 days you need 180/6 = 30 men, so **15 extra men** are needed.
-  - problem: Two inlets fill a tank in 10 hours and 15 hours, and an outlet empties it in 30 hours. How long to fill the empty tank with all three open?
+      Work = 24 units, A = 2 a day, B = 1 a day. In 4 days they do 12 units. 12 units are left, and B does 1 a day: **12 days**.
+  - problem: 18 clerks can type 18 files in 18 hours. How many more clerks are needed to type 40 files in 12 hours?
     solution_md: |
-      Take the tank as 30 units. Inlets bring 3 and 2 units per hour; the outlet removes 1 unit per hour.
-
-      Net rate = 3 + 2 - 1 = 4 units per hour. Time = 30/4 = **7.5 hours**.
-  - problem: A can do a job in 20 days and B in 30 days. They work together for 6 days, then B leaves. How many more days does A need?
+      One clerk types one file in 18 hours. For 40 files in 12 hours: clerks = 40 x 18/12 = 60. More clerks needed = 60 - 18 = **42**.
+  - problem: 20 men can build a wall in 24 days. After 6 days, 10 more men join. In how many more days is the wall finished?
     solution_md: |
-      Their combined daily rate is 1/20 + 1/30 = 5/60 = 1/12. In 6 days they complete 6/12 = 1/2 of the job.
-
-      The other half is done by A alone at 1/20 a day, which takes (1/2)/(1/20) = **10 days**.
-
-      The whole job therefore takes 16 days.
-  - problem: Asha alone takes 10 days and Brij alone takes 15 days. They finish a job together for Rs 6000. How much does each get?
+      Total = 480 man-days, done = 120, left = 360. With 30 men: 360/30 = **12 more days** (18 days in all).
+  - problem: Two pipes can fill a tank in 6 hours and 8 hours, and a third pipe can empty the full tank in 12 hours. All three are opened together. When is the tank full?
     solution_md: |
-      Rates are 1/10 and 1/15, in the ratio 3 : 2 (take the job as 30 units, so they do 3 and 2 units a day).
-
-      Asha gets 3/5 x 6000 = **Rs 3600** and Brij gets 2/5 x 6000 = **Rs 2400**.
-
-      As a check, they take 6 days; Asha completes 6/10 = 3/5 of the job, matching her share.
+      Tank = 24 units. Inlets add 4 and 3 units an hour, the outlet removes 2. Net 5 units an hour, so 24/5 = **4 hours 48 minutes**.
+  - problem: A pipe fills a tank in 10 hours. Because of a leak it takes 12 hours. In how long would the leak empty the full tank?
+    solution_md: |
+      Leak's rate = 1/10 - 1/12 = 1/60, so **60 hours** (10 x 12/(12 - 10)).
+  - problem: Pipes A and B fill a tank in 12 minutes and 18 minutes. Both are opened and A is closed after 4 minutes. How much longer does B take?
+    solution_md: |
+      Tank = 36 units, A = 3, B = 2 a minute. In 4 minutes 20 units are in. 16 units are left at 2 a minute: **8 minutes**.
+  - problem: Two pipes fill a tank in 12 and 20 minutes. A waste pipe drains 4 litres a minute. With all three open the tank fills in 10 minutes. Find the capacity.
+    solution_md: |
+      Inlets together: 1/12 + 1/20 = 8/60 = 2/15 per minute. Net rate = 1/10. Waste pipe = 2/15 - 1/10 = 1/30 per minute, so it empties a full tank in 30 minutes.
+      Capacity = 4 x 30 = **120 litres**.
 traps:
-  - Adding the days instead of the rates, so that 12 days and 18 days become 30 days together.
-  - Forgetting that the outlet pipe or leak works against the inlet, and adding its rate with a positive sign.
-  - Splitting wages equally between workers who did unequal amounts of work.
-  - Treating "50% more efficient" as "50% fewer days", when the time ratio is the inverse of the rate ratio.
-  - Ignoring a worker who leaves or joins part-way, and applying one rate to the whole period.
-  - Using the filling-time difference as the leak's own time, instead of subtracting the rates.
-  - Forgetting to include hours per day when the question mentions them.
+  - Adding or averaging the days. 10 days and 15 days together is 6 days, not 25 or 12.5.
+  - "Three pairs: forgetting to halve the sum of the three pair rates, or answering 'all three' when 'A alone' was asked."
+  - "50% more efficient is not 50% less time. Rates 3 : 2 mean times 2 : 3."
+  - Giving the total men when the question asks for additional men (90 programmers needed, 66 additional).
+  - Giving the remaining days when the total days are asked, or the reverse, in men-added-midway questions.
+  - "Provisions: using the original number of days instead of the days left after some time has passed."
+  - Adding the outlet's rate instead of subtracting it.
+  - "Leak: the extra hours are a delay, not the leak's emptying time. Subtract the rates."
+  - Sharing wages equally or in the ratio of days taken. The faster worker gets more (inverse ratio of times).
+  - "x men, x jobs, x hours does not mean one job per man per hour."
 high_yield:
-  - Two workers together and finding the missing partner.
-  - Inlet and outlet pipes together, including a leak and the case where the tank never fills.
-  - Man-days with workers added or removed midway.
-  - Efficiency ratio and wage sharing.
-  - Three pairs of workers given and the three together asked.
-quiz_ids: [A-q_work-002, A-q_work-003, A-q_work-004, A-q_work-005, A-q_work-006, A-q_work-007, A-q_work-009, A-q_work-010, A-q_work-011, A-q_work-012]
+  - A and B together, or together plus one alone and find the other (asked in every real paper in some form).
+  - "Three pairs A+B, B+C, A+C: all three together or one alone."
+  - Two inlet pipes and one emptying pipe opened together.
+  - "Two pipes together; pipe closed after some minutes; leak from the delay."
+  - "Chain rule with three quantities: programmers, programs and hours, and how many additional are needed."
+  - Men x days x hours and men added midway.
+  - "Three pipes with rates 1 : 2 : 4, and the waste pipe capacity item."
+  - One worker leaves midway and the other finishes.
+quiz_ids: [A-q_work-002, A-q_work-013, A-q_work-014, A-q_work-015, A-q_work-003, A-q_work-020, A-q_work-021, A-q_work-022, A-q_work-023, A-q_work-026, A-q_work-027, A-q_work-028, A-q_work-029, A-q_work-030, A-q_work-016]

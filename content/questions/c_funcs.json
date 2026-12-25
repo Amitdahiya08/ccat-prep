@@ -1,663 +1,829 @@
 [
- {
-  "id": "B-c_funcs-001",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "easy",
-  "question": "What does this program print?\n\n```c\nint fact(int n) {\n    if (n <= 1) return 1;\n    return n * fact(n - 1);\n}\nint main(void) {\n    printf(\"%d\", fact(5));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "24",
-   "60",
-   "720",
-   "120"
-  ],
-  "answer": 3,
-  "explanation": "fact(5) = 5*fact(4) = 5*4*fact(3) = ... = 5*4*3*2*1 = 120. The base case returns 1 for n <= 1.",
-  "high_yield": true,
-  "tags": [
-   "recursion"
-  ],
-  "source_pattern": "factorial recursion"
- },
- {
-  "id": "B-c_funcs-002",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "easy",
-  "question": "What is printed?\n\n```c\nint fib(int n) {\n    if (n < 2) return n;\n    return fib(n - 1) + fib(n - 2);\n}\nint main(void) {\n    printf(\"%d\", fib(7));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "8",
-   "21",
-   "13",
-   "11"
-  ],
-  "answer": 2,
-  "explanation": "Sequence from fib(0): 0, 1, 1, 2, 3, 5, 8, 13. Index 7 is 13 (index 6 is 8).",
-  "high_yield": true,
-  "tags": [
-   "recursion",
-   "fibonacci"
-  ],
-  "source_pattern": "fibonacci recursion"
- },
- {
-  "id": "B-c_funcs-003",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "easy",
-  "question": "Find the output.\n\n```c\nvoid count(void) {\n    static int c = 0;\n    c++;\n    printf(\"%d \", c);\n}\nint main(void) {\n    count(); count(); count();\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "1 1 1",
-   "1 2 3",
-   "0 1 2",
-   "3 3 3"
-  ],
-  "answer": 1,
-  "explanation": "A static local is initialised once and keeps its value between calls: c becomes 1, 2, 3.",
-  "high_yield": false,
-  "tags": [
-   "static"
-  ]
- },
- {
-  "id": "B-c_funcs-004",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "easy",
-  "question": "What does this print?\n\n```c\nvoid count(void) {\n    int c = 0;\n    c++;\n    printf(\"%d \", c);\n}\nint main(void) {\n    count(); count(); count();\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "1 2 3",
-   "1 1 1",
-   "0 0 0",
-   "1 2 4"
-  ],
-  "answer": 1,
-  "explanation": "An automatic local is created and set to 0 on every call, so each call increments a fresh c to 1.",
-  "high_yield": true,
-  "tags": [
-   "auto",
-   "static"
-  ],
-  "source_pattern": "auto versus static local"
- },
- {
-  "id": "B-c_funcs-005",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "easy",
-  "question": "What is printed?\n\n```c\nvoid swap(int a, int b) {\n    int t = a; a = b; b = t;\n}\nint main(void) {\n    int x = 1, y = 2;\n    swap(x, y);\n    printf(\"%d %d\", x, y);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "1 2",
-   "2 1",
-   "1 1",
-   "2 2"
-  ],
-  "answer": 0,
-  "explanation": "C passes arguments by value. swap works on copies of x and y, so the originals are untouched.",
-  "high_yield": true,
-  "tags": [
-   "call-by-value"
-  ],
-  "source_pattern": "swap by value"
- },
- {
-  "id": "B-c_funcs-006",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "medium",
-  "question": "What is printed?\n\n```c\nvoid p(int n) {\n    if (n > 0) {\n        p(n - 1);\n        printf(\"%d\", n);\n    }\n}\nint main(void) {\n    p(4);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "4321",
-   "43210",
-   "01234",
-   "1234"
-  ],
-  "answer": 3,
-  "explanation": "The recursive call is made before printf, so the deepest call (n = 1) prints first as the stack unwinds: 1, 2, 3, 4.",
-  "high_yield": false,
-  "tags": [
-   "recursion",
-   "stack-unwinding"
-  ]
- },
- {
-  "id": "B-c_funcs-007",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "medium",
-  "question": "What does the program print?\n\n```c\nvoid f(int n) {\n    if (n == 0) return;\n    printf(\"%d\", n);\n    f(n - 1);\n    printf(\"%d\", n);\n}\nint main(void) {\n    f(3);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "321",
-   "123321",
-   "321123",
-   "123"
-  ],
-  "answer": 2,
-  "explanation": "On the way down it prints 3, 2, 1. At n = 0 it returns, and on the way back each frame prints its n after the call: 1, 2, 3. Output 321123.",
-  "high_yield": true,
-  "tags": [
-   "recursion"
-  ],
-  "source_pattern": "recursion down and up"
- },
- {
-  "id": "B-c_funcs-008",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "easy",
-  "question": "What is the output?\n\n```c\nint gcd(int a, int b) {\n    return b == 0 ? a : gcd(b, a % b);\n}\nint main(void) {\n    printf(\"%d\", gcd(48, 18));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "3",
-   "12",
-   "6",
-   "18"
-  ],
-  "answer": 2,
-  "explanation": "Euclid: gcd(48,18) -> gcd(18,12) -> gcd(12,6) -> gcd(6,0) = 6.",
-  "high_yield": false,
-  "tags": [
-   "recursion",
-   "gcd"
-  ]
- },
- {
-  "id": "B-c_funcs-009",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "easy",
-  "question": "What does this program output?\n\n```c\nint digsum(int n) {\n    if (n == 0) return 0;\n    return n % 10 + digsum(n / 10);\n}\nint main(void) {\n    printf(\"%d\", digsum(1234));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "1234",
-   "10",
-   "4",
-   "24"
-  ],
-  "answer": 1,
-  "explanation": "4 + digsum(123) = 4 + 3 + digsum(12) = 4 + 3 + 2 + 1 + 0 = 10.",
-  "high_yield": false,
-  "tags": [
-   "recursion"
-  ]
- },
- {
-  "id": "B-c_funcs-010",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "medium",
-  "question": "What is printed?\n\n```c\n#define SQ(x) x * x\nint main(void) {\n    printf(\"%d\", SQ(2 + 1));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "5",
-   "9",
-   "6",
-   "7"
-  ],
-  "answer": 0,
-  "explanation": "The preprocessor substitutes text only: SQ(2 + 1) becomes `2 + 1 * 2 + 1` = 2 + 2 + 1 = 5. Writing `((x) * (x))` would give 9.",
-  "high_yield": true,
-  "tags": [
-   "macros"
-  ],
-  "source_pattern": "macro without parentheses"
- },
- {
-  "id": "B-c_funcs-011",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "hard",
-  "question": "What is printed? (Note that the macro argument has a side effect.)\n\n```c\n#define MAX(a, b) ((a) > (b) ? (a) : (b))\nint main(void) {\n    int i = 5;\n    int m = MAX(i++, 3);\n    printf(\"%d %d\", m, i);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "5 6",
-   "5 7",
-   "6 6",
-   "6 7"
-  ],
-  "answer": 3,
-  "explanation": "The macro expands to `((i++) > (3) ? (i++) : (3))`. The first i++ yields 5 (5 > 3 is true) and i becomes 6; the true branch then evaluates i++ again, yielding 6 and making i 7. So m = 6, i = 7.",
-  "high_yield": true,
-  "tags": [
-   "macros",
-   "side-effects"
-  ],
-  "source_pattern": "macro double evaluation"
- },
- {
-  "id": "B-c_funcs-012",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "easy",
-  "question": "What is the output?\n\n```c\nint x = 10;\nint main(void) {\n    int x = 20;\n    {\n        int x = 30;\n        printf(\"%d \", x);\n    }\n    printf(\"%d\", x);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "30 10",
-   "20 20",
-   "10 20",
-   "30 20"
-  ],
-  "answer": 3,
-  "explanation": "Each declaration hides the one in the enclosing scope. The inner block prints its own x (30); after the block ends, the function-level x (20) is visible. The global 10 is hidden by both.",
-  "high_yield": false,
-  "tags": [
-   "scope",
-   "shadowing"
-  ]
- },
- {
-  "id": "B-c_funcs-013",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "easy",
-  "question": "Find the output.\n\n```c\nint main(void) {\n    int x = 1;\n    {\n        int x = 2;\n        x++;\n    }\n    printf(\"%d\", x);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "2",
-   "3",
-   "1",
-   "Compilation error"
-  ],
-  "answer": 2,
-  "explanation": "The block declares a new x that hides the outer one. The increment affects only the inner variable, which is destroyed at the closing brace. The outer x is still 1.",
-  "high_yield": false,
-  "tags": [
-   "scope"
-  ]
- },
- {
-  "id": "B-c_funcs-014",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "medium",
-  "question": "What is printed?\n\n```c\nextern int g;\nint main(void) {\n    printf(\"%d\", g);\n    return 0;\n}\nint g = 7;\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "0",
-   "7",
-   "Compilation error",
-   "Garbage value"
-  ],
-  "answer": 1,
-  "explanation": "`extern int g;` only declares g and tells the compiler it is defined elsewhere (here, below). The linker finds the definition `int g = 7;` so the program prints 7.",
-  "high_yield": false,
-  "tags": [
-   "extern"
-  ]
- },
- {
-  "id": "B-c_funcs-015",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "medium",
-  "question": "What happens when this fragment is compiled?\n\n```c\nregister int r = 5;\nint *p = &r;\n```",
-  "options": [
-   "Compilation error, because the address of a register variable cannot be taken",
-   "It compiles and p points to r in a CPU register",
-   "It compiles but p is NULL at run time",
-   "It compiles with undefined output only at run time"
-  ],
-  "answer": 0,
-  "explanation": "A `register` variable may not have its address taken; `&r` is a constraint violation, so a conforming compiler rejects it. `register` is only a hint to keep the object in a register.",
-  "high_yield": false,
-  "tags": [
-   "register",
-   "storage-class"
-  ]
- },
- {
-  "id": "B-c_funcs-016",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "easy",
-  "question": "What is printed?\n\n```c\nstatic int s;\nint main(void) {\n    static int t;\n    int u = 0;\n    printf(\"%d %d %d\", s, t, u);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "0 0 0",
-   "0 0 garbage",
-   "garbage garbage 0",
-   "Compilation error"
-  ],
-  "answer": 0,
-  "explanation": "Objects with static storage duration (file-scope or `static`) are zero-initialised. Here u is also explicitly set to 0. An uninitialised ordinary local would have an indeterminate value instead.",
-  "high_yield": true,
-  "tags": [
-   "static",
-   "initialisation"
-  ],
-  "source_pattern": "default value of static"
- },
- {
-  "id": "B-c_funcs-017",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "medium",
-  "question": "What does this program print?\n\n```c\nint add(int a, int b) { return a + b; }\nint mul(int a, int b) { return a * b; }\nint main(void) {\n    int (*op[2])(int, int) = { add, mul };\n    printf(\"%d %d\", op[0](3, 4), op[1](3, 4));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "12 7",
-   "7 7",
-   "12 12",
-   "7 12"
-  ],
-  "answer": 3,
-  "explanation": "`op` is an array of two pointers to functions taking two ints. op[0] calls add (3 + 4 = 7) and op[1] calls mul (3 * 4 = 12).",
-  "high_yield": true,
-  "tags": [
-   "function-pointers"
-  ],
-  "source_pattern": "array of function pointers"
- },
- {
-  "id": "B-c_funcs-018",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "hard",
-  "question": "In C (before C23), what does the declaration `int f();` mean?",
-  "options": [
-   "f is a function taking no parameters and returning int",
-   "f is an int variable initialised to the result of a call",
-   "f is a function with an unspecified list of parameters returning int",
-   "f is a pointer to a function returning int"
-  ],
-  "answer": 2,
-  "explanation": "An empty parameter list in a pre-C23 declaration does not specify the parameters; `int f(void);` is how to say 'no parameters'. (C23 changed this.) Compilers still accept calls with any arguments to such a function in older standards.",
-  "high_yield": false,
-  "tags": [
-   "prototype"
-  ]
- },
- {
-  "id": "B-c_funcs-019",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "easy",
-  "question": "What is printed?\n\n```c\nint sum(int n) {\n    return n == 0 ? 0 : n + sum(n - 1);\n}\nint main(void) {\n    printf(\"%d\", sum(100));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "5000",
-   "5050",
-   "100",
-   "4950"
-  ],
-  "answer": 1,
-  "explanation": "sum(n) = n + (n-1) + ... + 1 + 0 = n(n+1)/2 = 100*101/2 = 5050.",
-  "high_yield": false,
-  "tags": [
-   "recursion"
-  ]
- },
- {
-  "id": "B-c_funcs-020",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "easy",
-  "question": "What happens at run time if a recursive function has no base case?",
-  "options": [
-   "The compiler detects it and reports a warning-free infinite loop",
-   "Stack frames keep being pushed until the stack overflows and the program crashes",
-   "The function returns 0 after a fixed number of calls",
-   "The heap grows until it is exhausted"
-  ],
-  "answer": 1,
-  "explanation": "Each call allocates a stack frame. Without a terminating condition the depth grows without bound and the process dies with a stack overflow (typically a segmentation fault).",
-  "high_yield": false,
-  "tags": [
-   "recursion",
-   "stack"
-  ]
- },
- {
-  "id": "B-c_funcs-021",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "hard",
-  "question": "Assume a 64-bit gcc system. What does the program print?\n\n```c\nvoid f(int a[]) {\n    printf(\"%zu\", sizeof(a));\n}\nint main(void) {\n    int arr[10];\n    printf(\"%zu \", sizeof(arr));\n    f(arr);\n    return 0;\n}\n```",
-  "options": [
-   "40 8",
-   "40 40",
-   "10 10",
-   "8 8"
-  ],
-  "answer": 0,
-  "explanation": "In `main`, sizeof(arr) = 10 * 4 = 40. An array parameter is adjusted to a pointer (`int *a`), so inside f sizeof(a) is the size of a pointer: 8 bytes on a 64-bit system.",
-  "high_yield": false,
-  "tags": [
-   "arrays",
-   "sizeof",
-   "pointer-decay"
-  ]
- },
- {
-  "id": "B-c_funcs-022",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "easy",
-  "question": "What is printed?\n\n```c\nvoid inc(int a[]) { a[0]++; }\nint main(void) {\n    int v[3] = {5, 6, 7};\n    inc(v);\n    printf(\"%d\", v[0]);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "5",
-   "7",
-   "Compilation error",
-   "6"
-  ],
-  "answer": 3,
-  "explanation": "The array decays to a pointer to its first element, so the callee modifies the caller's data: v[0] goes from 5 to 6. This is how C simulates pass by reference.",
-  "high_yield": false,
-  "tags": [
-   "arrays",
-   "call-by-reference"
-  ]
- },
- {
-  "id": "B-c_funcs-023",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "easy",
-  "question": "What does this program print?\n\n```c\nint pw(int b, int e) {\n    return e == 0 ? 1 : b * pw(b, e - 1);\n}\nint main(void) {\n    printf(\"%d\", pw(2, 5));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "10",
-   "25",
-   "32",
-   "16"
-  ],
-  "answer": 2,
-  "explanation": "pw(2,5) = 2*pw(2,4) = 2*2*pw(2,3) = ... = 2^5 = 32.",
-  "high_yield": false,
-  "tags": [
-   "recursion"
-  ]
- },
- {
-  "id": "B-c_funcs-024",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "hard",
-  "question": "What is the output?\n\n```c\nint A(int m, int n) {\n    if (m == 0) return n + 1;\n    if (n == 0) return A(m - 1, 1);\n    return A(m - 1, A(m, n - 1));\n}\nint main(void) {\n    printf(\"%d\", A(1, 2));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "3",
-   "5",
-   "4",
-   "2"
-  ],
-  "answer": 2,
-  "explanation": "A(1,2) = A(0, A(1,1)); A(1,1) = A(0, A(1,0)); A(1,0) = A(0,1) = 2; so A(1,1) = A(0,2) = 3; A(1,2) = A(0,3) = 4. In general A(1,n) = n + 2.",
-  "high_yield": false,
-  "tags": [
-   "recursion",
-   "ackermann"
-  ]
- },
- {
-  "id": "B-c_funcs-025",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "medium",
-  "question": "What is printed?\n\n```c\nvoid bin(int n) {\n    if (n > 1) bin(n / 2);\n    printf(\"%d\", n % 2);\n}\nint main(void) {\n    bin(13);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "1011",
-   "1101",
-   "13",
-   "0111"
-  ],
-  "answer": 1,
-  "explanation": "The calls go 13, 6, 3, 1 and the printing happens as they return. The deepest call (n = 1) prints 1, then the frames for 3, 6 and 13 print 3%2 = 1, 6%2 = 0 and 13%2 = 1, giving 1101, which is 13 in binary.",
-  "high_yield": true,
-  "tags": [
-   "recursion",
-   "binary"
-  ],
-  "source_pattern": "recursive binary conversion"
- },
- {
-  "id": "B-c_funcs-026",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "hard",
-  "question": "What does this print?\n\n```c\nint f(int n) {\n    static int c = 0;\n    c++;\n    if (n > 0) f(n - 1);\n    return c;\n}\nint main(void) {\n    printf(\"%d\", f(3));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "4",
-   "1",
-   "3",
-   "0"
-  ],
-  "answer": 0,
-  "explanation": "The same static c is shared by all recursive calls. f(3), f(2), f(1), f(0) each add 1, so c = 4 by the time the outermost call returns it.",
-  "high_yield": false,
-  "tags": [
-   "static",
-   "recursion"
-  ]
- },
- {
-  "id": "B-c_funcs-027",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "medium",
-  "question": "What is printed?\n\n```c\n#define STR(x) #x\nint main(void) {\n    printf(\"%s\", STR(a+b));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "ab",
-   "a + b",
-   "x",
-   "a+b"
-  ],
-  "answer": 3,
-  "explanation": "The `#` operator stringifies the macro argument, producing the literal \"a+b\" (the expression is not evaluated).",
-  "high_yield": false,
-  "tags": [
-   "macros",
-   "stringify"
-  ]
- },
- {
-  "id": "B-c_funcs-028",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "medium",
-  "question": "A program is run as `./a.out one two`. What are `argc` and `argv[1]` in `main(int argc, char *argv[])`?",
-  "options": [
-   "argc = 2 and argv[1] = \"one\"",
-   "argc = 3 and argv[1] = \"two\"",
-   "argc = 2 and argv[1] = \"two\"",
-   "argc = 3 and argv[1] = \"one\""
-  ],
-  "answer": 3,
-  "explanation": "argv[0] is the program name, argv[1] = \"one\" and argv[2] = \"two\", and argc counts all three entries.",
-  "high_yield": true,
-  "tags": [
-   "main",
-   "command-line"
-  ],
-  "source_pattern": "argc and argv"
- },
- {
-  "id": "B-c_funcs-029",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "hard",
-  "question": "What is the output?\n\n```c\nint f(int n) {\n    if (n <= 1) return 1;\n    return f(n - 1) + f(n - 2) + 1;\n}\nint main(void) {\n    printf(\"%d\", f(4));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "5",
-   "8",
-   "9",
-   "7"
-  ],
-  "answer": 2,
-  "explanation": "f(0) = f(1) = 1. f(2) = 1 + 1 + 1 = 3. f(3) = f(2) + f(1) + 1 = 3 + 1 + 1 = 5. f(4) = f(3) + f(2) + 1 = 5 + 3 + 1 = 9.",
-  "high_yield": true,
-  "tags": [
-   "recursion"
-  ],
-  "source_pattern": "recursion tracing"
- },
- {
-  "id": "B-c_funcs-030",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "easy",
-  "question": "After the call, what values do the two variables hold?\n\n```c\nvoid exchange(int *p, int *q) {\n    int tmp = *p;\n    *p = *q;\n    *q = tmp;\n}\nint main(void) {\n    int m = 3, n = 8;\n    exchange(&m, &n);\n    printf(\"m=%d n=%d\", m, n);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "m=3 n=8",
-   "m=8 n=3",
-   "m=8 n=8",
-   "m=3 n=3"
-  ],
-  "answer": 1,
-  "explanation": "The addresses of m and n are passed, so exchange swaps the values through the pointers and the caller sees m = 8 and n = 3.",
-  "high_yield": false,
-  "tags": [
-   "pointers",
-   "call-by-reference"
-  ]
- },
- {
-  "id": "B-c_funcs-031",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "medium",
-  "question": "What does this program print?\n\n```c\nint f(void) {\n    static int x = 5;\n    return x--;\n}\nint main(void) {\n    int s = f();\n    s += f();\n    printf(\"%d\", s);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
-  "options": [
-   "9",
-   "10",
-   "8",
-   "5"
-  ],
-  "answer": 0,
-  "explanation": "The first call returns 5 and leaves x = 4 (postfix decrement, value before). The second returns 4. The sum is 5 + 4 = 9.",
-  "high_yield": false,
-  "tags": [
-   "static",
-   "postfix"
-  ]
- },
- {
-  "id": "B-c_funcs-032",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "easy",
-  "question": "Which statement about a `static` local variable is correct?",
-  "options": [
-   "It is initialised once and keeps its value for the whole program run, but is visible only inside its function",
-   "It is created on every call and destroyed on return",
-   "It is visible to all functions in all files",
-   "It is stored on the stack and re-initialised on each call"
-  ],
-  "answer": 0,
-  "explanation": "A static local has static storage duration (lives for the program run, usually in the data segment) but block scope (name visible only inside the function). Its initialiser runs once.",
-  "high_yield": true,
-  "tags": [
-   "static",
-   "storage-class"
-  ],
-  "source_pattern": "static local lifetime"
- },
- {
-  "id": "B-c_funcs-033",
-  "section": "B",
-  "topic": "c_funcs",
-  "difficulty": "medium",
-  "question": "What is the effect of declaring a file-scope variable or function as `static`?",
-  "options": [
-   "It is allocated on the stack",
-   "It is visible to every file in the program",
-   "It becomes a constant that cannot be modified",
-   "It gets internal linkage, so it is visible only inside that translation unit"
-  ],
-  "answer": 3,
-  "explanation": "At file scope `static` controls linkage, not lifetime: the name cannot be referenced from other .c files. Non-static globals have external linkage.",
-  "high_yield": false,
-  "tags": [
-   "static",
-   "linkage"
-  ]
- }
+  {
+    "id": "B-c_funcs-001",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "easy",
+    "question": "What does this program print?\n\n```c\nint fact(int n) {\n    if (n <= 1) return 1;\n    return n * fact(n - 1);\n}\nint main(void) {\n    printf(\"%d\", fact(5));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+    "options": [
+      "24",
+      "60",
+      "720",
+      "120"
+    ],
+    "answer": 3,
+    "explanation": "fact(5) = 5*fact(4) = 5*4*fact(3) = ... = 5*4*3*2*1 = 120. The base case returns 1 for n <= 1.",
+    "high_yield": false,
+    "tags": [
+      "recursion"
+    ],
+    "source_pattern": "recursive factorial"
+  },
+  {
+    "id": "B-c_funcs-003",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "easy",
+    "question": "Find the output.\n\n```c\nvoid count(void) {\n    static int c = 0;\n    c++;\n    printf(\"%d \", c);\n}\nint main(void) {\n    count(); count(); count();\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+    "options": [
+      "1 1 1",
+      "1 2 3",
+      "0 1 2",
+      "3 3 3"
+    ],
+    "answer": 1,
+    "explanation": "A static local is initialised once and keeps its value between calls: c becomes 1, 2, 3.",
+    "high_yield": true,
+    "tags": [
+      "static"
+    ],
+    "source_pattern": "static local keeps its value"
+  },
+  {
+    "id": "B-c_funcs-004",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "easy",
+    "question": "What does this print?\n\n```c\nvoid count(void) {\n    int c = 0;\n    c++;\n    printf(\"%d \", c);\n}\nint main(void) {\n    count(); count(); count();\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+    "options": [
+      "1 2 3",
+      "1 1 1",
+      "0 0 0",
+      "1 2 4"
+    ],
+    "answer": 1,
+    "explanation": "An automatic local is created and set to 0 on every call, so each call increments a fresh c to 1.",
+    "high_yield": false,
+    "tags": [
+      "auto",
+      "static"
+    ],
+    "source_pattern": "auto local re-created on each call"
+  },
+  {
+    "id": "B-c_funcs-005",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "easy",
+    "question": "What is printed?\n\n```c\nvoid swap(int a, int b) {\n    int t = a; a = b; b = t;\n}\nint main(void) {\n    int x = 1, y = 2;\n    swap(x, y);\n    printf(\"%d %d\", x, y);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+    "options": [
+      "1 2",
+      "2 1",
+      "1 1",
+      "2 2"
+    ],
+    "answer": 0,
+    "explanation": "C passes arguments by value. swap works on copies of x and y, so the originals are untouched.",
+    "high_yield": true,
+    "tags": [
+      "call-by-value"
+    ],
+    "source_pattern": "call by value does not change the caller"
+  },
+  {
+    "id": "B-c_funcs-006",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "medium",
+    "question": "What is printed?\n\n```c\nvoid p(int n) {\n    if (n > 0) {\n        p(n - 1);\n        printf(\"%d\", n);\n    }\n}\nint main(void) {\n    p(4);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+    "options": [
+      "4321",
+      "43210",
+      "01234",
+      "1234"
+    ],
+    "answer": 3,
+    "explanation": "The recursive call is made before printf, so the deepest call (n = 1) prints first as the stack unwinds: 1, 2, 3, 4.",
+    "high_yield": true,
+    "tags": [
+      "recursion",
+      "stack-unwinding"
+    ],
+    "source_pattern": "print after the recursive call"
+  },
+  {
+    "id": "B-c_funcs-007",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "medium",
+    "question": "What does the program print?\n\n```c\nvoid f(int n) {\n    if (n == 0) return;\n    printf(\"%d\", n);\n    f(n - 1);\n    printf(\"%d\", n);\n}\nint main(void) {\n    f(3);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+    "options": [
+      "321",
+      "123321",
+      "321123",
+      "123"
+    ],
+    "answer": 2,
+    "explanation": "On the way down it prints 3, 2, 1. At n = 0 it returns, and on the way back each frame prints its n after the call: 1, 2, 3. Output 321123.",
+    "high_yield": true,
+    "tags": [
+      "recursion"
+    ],
+    "source_pattern": "print before and after the recursive call"
+  },
+  {
+    "id": "B-c_funcs-009",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "medium",
+    "question": "What does this program output?\n\n```c\nint digsum(int n) {\n    if (n == 0) return 0;\n    return n % 10 + digsum(n / 10);\n}\nint main(void) {\n    printf(\"%d\", digsum(1234));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+    "options": [
+      "1234",
+      "10",
+      "4",
+      "24"
+    ],
+    "answer": 1,
+    "explanation": "4 + digsum(123) = 4 + 3 + digsum(12) = 4 + 3 + 2 + 1 + 0 = 10.",
+    "high_yield": false,
+    "tags": [
+      "recursion"
+    ],
+    "source_pattern": "recursive digit sum"
+  },
+  {
+    "id": "B-c_funcs-012",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "medium",
+    "question": "What is the output?\n\n```c\nint x = 10;\nint main(void) {\n    int x = 20;\n    {\n        int x = 30;\n        printf(\"%d \", x);\n    }\n    printf(\"%d\", x);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+    "options": [
+      "30 10",
+      "20 20",
+      "10 20",
+      "30 20"
+    ],
+    "answer": 3,
+    "explanation": "Each declaration hides the one in the enclosing scope. The inner block prints its own x (30); after the block ends, the function-level x (20) is visible. The global 10 is hidden by both.",
+    "high_yield": false,
+    "tags": [
+      "scope",
+      "shadowing"
+    ],
+    "source_pattern": "inner declaration hides outer"
+  },
+  {
+    "id": "B-c_funcs-014",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "medium",
+    "question": "What is printed?\n\n```c\nextern int g;\nint main(void) {\n    printf(\"%d\", g);\n    return 0;\n}\nint g = 7;\n```\n\nAssume the needed standard headers are included.",
+    "options": [
+      "0",
+      "7",
+      "Compilation error",
+      "Garbage value"
+    ],
+    "answer": 1,
+    "explanation": "`extern int g;` only declares g and tells the compiler it is defined elsewhere (here, below). The linker finds the definition `int g = 7;` so the program prints 7.",
+    "high_yield": true,
+    "tags": [
+      "extern"
+    ],
+    "source_pattern": "extern declaration, definition later"
+  },
+  {
+    "id": "B-c_funcs-016",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "easy",
+    "question": "What is printed?\n\n```c\nstatic int s;\nint main(void) {\n    static int t;\n    int u = 0;\n    printf(\"%d %d %d\", s, t, u);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+    "options": [
+      "0 0 0",
+      "0 0 garbage",
+      "garbage garbage 0",
+      "Compilation error"
+    ],
+    "answer": 0,
+    "explanation": "Objects with static storage duration (file-scope or `static`) are zero-initialised. Here u is also explicitly set to 0. An uninitialised ordinary local would have an indeterminate value instead.",
+    "high_yield": false,
+    "tags": [
+      "static",
+      "initialisation"
+    ],
+    "source_pattern": "default value of static and global"
+  },
+  {
+    "id": "B-c_funcs-020",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "easy",
+    "question": "What happens at run time if a recursive function has no base case?",
+    "options": [
+      "The compiler detects it and reports a warning-free infinite loop",
+      "Stack frames keep being pushed until the stack overflows and the program crashes",
+      "The function returns 0 after a fixed number of calls",
+      "The heap grows until it is exhausted"
+    ],
+    "answer": 1,
+    "explanation": "Each call allocates a stack frame. Without a terminating condition the depth grows without bound and the process dies with a stack overflow (typically a segmentation fault).",
+    "high_yield": true,
+    "tags": [
+      "recursion",
+      "stack"
+    ],
+    "source_pattern": "recursion without base case"
+  },
+  {
+    "id": "B-c_funcs-025",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "medium",
+    "question": "What is printed?\n\n```c\nvoid bin(int n) {\n    if (n > 1) bin(n / 2);\n    printf(\"%d\", n % 2);\n}\nint main(void) {\n    bin(13);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+    "options": [
+      "1011",
+      "1101",
+      "13",
+      "0111"
+    ],
+    "answer": 1,
+    "explanation": "The calls go 13, 6, 3, 1 and the printing happens as they return. The deepest call (n = 1) prints 1, then the frames for 3, 6 and 13 print 3%2 = 1, 6%2 = 0 and 13%2 = 1, giving 1101, which is 13 in binary.",
+    "high_yield": false,
+    "tags": [
+      "recursion",
+      "binary"
+    ],
+    "source_pattern": "recursive binary conversion"
+  },
+  {
+    "id": "B-c_funcs-026",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "hard",
+    "question": "What does this print?\n\n```c\nint f(int n) {\n    static int c = 0;\n    c++;\n    if (n > 0) f(n - 1);\n    return c;\n}\nint main(void) {\n    printf(\"%d\", f(3));\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+    "options": [
+      "4",
+      "1",
+      "3",
+      "0"
+    ],
+    "answer": 0,
+    "explanation": "The same static c is shared by all recursive calls. f(3), f(2), f(1), f(0) each add 1, so c = 4 by the time the outermost call returns it.",
+    "high_yield": false,
+    "tags": [
+      "static",
+      "recursion"
+    ],
+    "source_pattern": "static local inside recursion"
+  },
+  {
+    "id": "B-c_funcs-028",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "medium",
+    "question": "A program is run as `./a.out one two`. What are `argc` and `argv[1]` in `main(int argc, char *argv[])`?",
+    "options": [
+      "argc = 2 and argv[1] = \"one\"",
+      "argc = 3 and argv[1] = \"two\"",
+      "argc = 2 and argv[1] = \"two\"",
+      "argc = 3 and argv[1] = \"one\""
+    ],
+    "answer": 3,
+    "explanation": "argv[0] is the program name, argv[1] = \"one\" and argv[2] = \"two\", and argc counts all three entries.",
+    "high_yield": false,
+    "tags": [
+      "main",
+      "command-line"
+    ],
+    "source_pattern": "command-line arguments"
+  },
+  {
+    "id": "B-c_funcs-030",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "easy",
+    "question": "After the call, what values do the two variables hold?\n\n```c\nvoid exchange(int *p, int *q) {\n    int tmp = *p;\n    *p = *q;\n    *q = tmp;\n}\nint main(void) {\n    int m = 3, n = 8;\n    exchange(&m, &n);\n    printf(\"m=%d n=%d\", m, n);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+    "options": [
+      "m=3 n=8",
+      "m=8 n=3",
+      "m=8 n=8",
+      "m=3 n=3"
+    ],
+    "answer": 1,
+    "explanation": "The addresses of m and n are passed, so exchange swaps the values through the pointers and the caller sees m = 8 and n = 3.",
+    "high_yield": false,
+    "tags": [
+      "pointers",
+      "call-by-reference"
+    ],
+    "source_pattern": "pass by address"
+  },
+  {
+    "id": "B-c_funcs-031",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "medium",
+    "question": "What does this program print?\n\n```c\nint f(void) {\n    static int x = 5;\n    return x--;\n}\nint main(void) {\n    int s = f();\n    s += f();\n    printf(\"%d\", s);\n    return 0;\n}\n```\n\nAssume the needed standard headers are included.",
+    "options": [
+      "9",
+      "10",
+      "8",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "The first call returns 5 and leaves x = 4 (postfix decrement, value before). The second returns 4. The sum is 5 + 4 = 9.",
+    "high_yield": false,
+    "tags": [
+      "static",
+      "postfix"
+    ],
+    "source_pattern": "static local keeps its value"
+  },
+  {
+    "id": "B-c_funcs-032",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "easy",
+    "question": "Which statement about a `static` local variable is correct?",
+    "options": [
+      "It is initialised once and keeps its value for the whole program run, but is visible only inside its function",
+      "It is created on every call and destroyed on return",
+      "It is visible to all functions in all files",
+      "It is stored on the stack and re-initialised on each call"
+    ],
+    "answer": 0,
+    "explanation": "A static local has static storage duration (lives for the program run, usually in the data segment) but block scope (name visible only inside the function). Its initialiser runs once.",
+    "high_yield": true,
+    "tags": [
+      "static",
+      "storage-class"
+    ],
+    "source_pattern": "static local variable"
+  },
+  {
+    "id": "B-c_funcs-033",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "medium",
+    "question": "What is the effect of declaring a file-scope variable or function as `static`?",
+    "options": [
+      "It is allocated on the stack",
+      "It is visible to every file in the program",
+      "It becomes a constant that cannot be modified",
+      "It gets internal linkage, so it is visible only inside that translation unit"
+    ],
+    "answer": 3,
+    "explanation": "At file scope `static` controls linkage, not lifetime: the name cannot be referenced from other .c files. Non-static globals have external linkage.",
+    "high_yield": true,
+    "tags": [
+      "static",
+      "linkage"
+    ],
+    "source_pattern": "static limits scope to the file"
+  },
+  {
+    "id": "B-c_funcs-034",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "easy",
+    "question": "Which is the default storage class of a variable declared inside a function without any storage class specifier?",
+    "options": [
+      "static",
+      "extern",
+      "auto",
+      "register"
+    ],
+    "answer": 2,
+    "explanation": "A local variable with no specifier is auto: created when the block is entered and destroyed when it is left. extern is the default linkage of global names, not of locals.",
+    "high_yield": true,
+    "tags": [
+      "storage-class",
+      "auto"
+    ],
+    "source_pattern": "default storage class"
+  },
+  {
+    "id": "B-c_funcs-035",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "medium",
+    "question": "Consider the following two statements written outside all functions.\n\n```c\nint count;\nextern int total;\n```\n\nWhich one of the following is correct?",
+    "options": [
+      "Both statements define variables",
+      "Both statements only declare variables",
+      "The first defines count and the second only declares total",
+      "The first only declares count and the second defines total"
+    ],
+    "answer": 2,
+    "explanation": "int count; allocates storage, so it is a definition. extern int total; allocates nothing; it only tells the compiler that total is defined somewhere else.",
+    "high_yield": true,
+    "tags": [
+      "extern",
+      "declaration-vs-definition"
+    ],
+    "source_pattern": "declare vs define"
+  },
+  {
+    "id": "B-c_funcs-036",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "hard",
+    "question": "What is the output of the following code?\n\n```c\n#include <stdio.h>\nint main()\n{\n    int val = 15;\n    {\n        extern int val;\n        printf(\"%d \", val);\n    }\n    printf(\"%d\", val);\n    return 0;\n}\n```",
+    "options": [
+      "15 15",
+      "0 15",
+      "Linker error",
+      "15 0"
+    ],
+    "answer": 2,
+    "explanation": "extern int val; refers to a global variable named val, not to the local one. The code compiles, but no global val is defined anywhere, so the linker reports an undefined symbol.",
+    "high_yield": true,
+    "tags": [
+      "extern",
+      "linker-error"
+    ],
+    "source_pattern": "block-scope extern with no global definition"
+  },
+  {
+    "id": "B-c_funcs-037",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "easy",
+    "question": "What is the use of the extern keyword in C?",
+    "options": [
+      "To allocate memory for a variable dynamically at run time",
+      "To make a local variable keep its value between function calls",
+      "To declare a variable that is defined elsewhere, possibly in another file",
+      "To ask the compiler to store a variable in a CPU register"
+    ],
+    "answer": 2,
+    "explanation": "extern gives only a declaration: the variable exists and is defined in another place or file. Keeping a value between calls is the job of static.",
+    "high_yield": true,
+    "tags": [
+      "extern"
+    ],
+    "source_pattern": "use of extern"
+  },
+  {
+    "id": "B-c_funcs-038",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "medium",
+    "question": "What are the initial values of an uninitialised local (auto) int variable and an uninitialised global int variable?",
+    "options": [
+      "Garbage value for the local variable, 0 for the global variable",
+      "0 for both of the variables",
+      "Garbage value for both of the variables",
+      "0 for the local variable, garbage value for the global variable"
+    ],
+    "answer": 0,
+    "explanation": "Global and static variables are initialised to 0 automatically. Automatic locals are not initialised at all, so they hold whatever was in that memory.",
+    "high_yield": true,
+    "tags": [
+      "storage-class",
+      "initial-value"
+    ],
+    "source_pattern": "default initial values"
+  },
+  {
+    "id": "B-c_funcs-039",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "hard",
+    "question": "What is the output of the following code?\n\n```c\n#include <stdio.h>\nvoid show(int n)\n{\n    if (n < 3) {\n        printf(\"%d\", n);\n        show(n++);\n    }\n}\nint main()\n{\n    show(0);\n    return 0;\n}\n```",
+    "options": [
+      "012",
+      "000",
+      "Runtime error: stack overflow",
+      "0"
+    ],
+    "answer": 2,
+    "explanation": "n++ passes the old value, so every call receives 0 again and the condition never becomes false. 0 is printed again and again, the recursion never ends, and the program is finally killed when the stack overflows. show(n + 1) or show(++n) would have printed 012.",
+    "high_yield": true,
+    "tags": [
+      "recursion",
+      "post-increment"
+    ],
+    "source_pattern": "post-increment passed to the recursive call"
+  },
+  {
+    "id": "B-c_funcs-040",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "hard",
+    "question": "What is the output of the following code?\n\n```c\n#include <stdio.h>\nvoid f(int x)\n{\n    if (x > 2)\n        f(--x);\n    printf(\"%d \", x);\n}\nint main()\n{\n    f(5);\n    return 0;\n}\n```",
+    "options": [
+      "2 3 4 5",
+      "4 3 2 2",
+      "5 4 3 2",
+      "2 2 3 4"
+    ],
+    "answer": 3,
+    "explanation": "Each call first reduces its own x and calls again: the calls hold x = 4, 3, 2 and the last call gets 2. Printing happens while returning, innermost first: 2, then 2, 3, 4. Note that 5 is never printed because x was decremented before the print.",
+    "high_yield": true,
+    "tags": [
+      "recursion"
+    ],
+    "source_pattern": "pre-decrement then print after the call"
+  },
+  {
+    "id": "B-c_funcs-041",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "hard",
+    "question": "What is the output of the following code?\n\n```c\n#include <stdio.h>\nint cnt(int n)\n{\n    return n ? 1 + cnt(n & n - 1) : 0;\n}\nint main()\n{\n    printf(\"%d\", cnt(11));\n    return 0;\n}\n```",
+    "options": [
+      "3",
+      "2",
+      "4",
+      "11"
+    ],
+    "answer": 0,
+    "explanation": "n & (n - 1) removes the lowest 1 bit, so the function adds 1 for every set bit. 11 is 1011 in binary, which has three 1 bits: 11 -> 10 -> 8 -> 0.",
+    "high_yield": true,
+    "tags": [
+      "recursion",
+      "bitwise"
+    ],
+    "source_pattern": "recursive count of set bits"
+  },
+  {
+    "id": "B-c_funcs-042",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "easy",
+    "question": "The activation details (parameters, local variables, return address) of nested function calls are maintained using which data structure?",
+    "options": [
+      "Queue",
+      "Tree",
+      "Stack",
+      "Graph"
+    ],
+    "answer": 2,
+    "explanation": "The function called last must return first, which is exactly stack (LIFO) behaviour. Each call pushes an activation record and each return pops one.",
+    "high_yield": true,
+    "tags": [
+      "call-stack"
+    ],
+    "source_pattern": "activation records are kept on a stack"
+  },
+  {
+    "id": "B-c_funcs-043",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "easy",
+    "question": "main() calls f1(), f1() calls f2() and f2() calls f3(). The order in which these nested calls complete is",
+    "options": [
+      "First in, first out",
+      "Parallel",
+      "Random",
+      "Last in, first out"
+    ],
+    "answer": 3,
+    "explanation": "f3 was called last and finishes first, then f2, then f1. Nested calls are therefore handled in LIFO order, which is why a stack is used for them.",
+    "high_yield": false,
+    "tags": [
+      "call-stack"
+    ],
+    "source_pattern": "nested calls are LIFO"
+  },
+  {
+    "id": "B-c_funcs-044",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "medium",
+    "question": "Which one of the following is FALSE about the memory layout of a running C program?",
+    "options": [
+      "The heap is used for dynamic memory allocation",
+      "The code (text) segment holds the executable instructions",
+      "The stack and the heap normally grow in opposite directions",
+      "The data segment stores the activation records of function calls"
+    ],
+    "answer": 3,
+    "explanation": "Activation records (function call details) are kept on the stack. The data segment holds global and static variables.",
+    "high_yield": true,
+    "tags": [
+      "memory-layout"
+    ],
+    "source_pattern": "memory layout of a C program"
+  },
+  {
+    "id": "B-c_funcs-045",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "easy",
+    "question": "In C (C89 style), if the return type of a function is not written, which return type is assumed?",
+    "options": [
+      "int",
+      "void",
+      "float",
+      "char"
+    ],
+    "answer": 0,
+    "explanation": "A function declared without a return type is taken to return int. It is not void: void has to be written explicitly.",
+    "high_yield": true,
+    "tags": [
+      "return-type"
+    ],
+    "source_pattern": "default return type"
+  },
+  {
+    "id": "B-c_funcs-046",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "easy",
+    "question": "A function that calls itself, directly or indirectly, is called",
+    "options": [
+      "an inline function",
+      "a static function",
+      "a recursive function",
+      "a library function"
+    ],
+    "answer": 2,
+    "explanation": "Recursion means a function calling itself, either directly or through another function. It needs a base case to stop.",
+    "high_yield": false,
+    "tags": [
+      "recursion"
+    ],
+    "source_pattern": "definition of recursion"
+  },
+  {
+    "id": "B-c_funcs-047",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "easy",
+    "question": "What is the output of the following code?\n\n```c\n#include <stdio.h>\nint f(int a)\n{\n    a++;\n    return a;\n}\nint main()\n{\n    int x = 5, y;\n    y = f(x);\n    printf(\"%d %d\", x, y);\n    return 0;\n}\n```",
+    "options": [
+      "6 6",
+      "5 6",
+      "5 5",
+      "6 5"
+    ],
+    "answer": 1,
+    "explanation": "f receives a copy of x. The copy becomes 6 and is returned into y, but x in main is untouched and stays 5.",
+    "high_yield": false,
+    "tags": [
+      "call-by-value"
+    ],
+    "source_pattern": "call by value with a returned result"
+  },
+  {
+    "id": "B-c_funcs-048",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "easy",
+    "question": "What is the output of the following code?\n\n```c\n#include <stdio.h>\nint g = 10;\nvoid add()\n{\n    g += 5;\n}\nint main()\n{\n    add();\n    add();\n    printf(\"%d\", g);\n    return 0;\n}\n```",
+    "options": [
+      "10",
+      "15",
+      "Compile time error",
+      "20"
+    ],
+    "answer": 3,
+    "explanation": "g is a global variable, so add() works on the one shared g, not on a copy. Two calls add 5 twice: 10 + 5 + 5 = 20.",
+    "high_yield": false,
+    "tags": [
+      "global",
+      "scope"
+    ],
+    "source_pattern": "function changing a global variable"
+  },
+  {
+    "id": "B-c_funcs-049",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "medium",
+    "question": "What is the output of the following code?\n\n```c\n#include <stdio.h>\nint x = 5;\nvoid f()\n{\n    static int x = 1;\n    x *= 2;\n    printf(\"%d \", x);\n}\nint main()\n{\n    f();\n    f();\n    printf(\"%d\", x);\n    return 0;\n}\n```",
+    "options": [
+      "2 2 5",
+      "2 4 5",
+      "2 4 4",
+      "10 20 20"
+    ],
+    "answer": 1,
+    "explanation": "Inside f the static local x hides the global x; it is initialised once and keeps its value, giving 2 then 4. main sees only the global x, which is still 5.",
+    "high_yield": false,
+    "tags": [
+      "static",
+      "scope"
+    ],
+    "source_pattern": "static local hiding a global"
+  },
+  {
+    "id": "B-c_funcs-050",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "medium",
+    "question": "What is the output of the following code?\n\n```c\n#include <stdio.h>\nint main()\n{\n    static int n = 3;\n    if (n--) {\n        printf(\"%d\", n);\n        main();\n    }\n    return 0;\n}\n```",
+    "options": [
+      "210",
+      "321",
+      "3210",
+      "Runtime error: stack overflow"
+    ],
+    "answer": 0,
+    "explanation": "n is static, so all calls of main share it. The test uses 3, 2, 1 (true) and prints the already decremented values 2, 1, 0; when the test sees 0 the recursion stops. If n were not static, every call would start at 3 and the stack would overflow.",
+    "high_yield": false,
+    "tags": [
+      "recursion",
+      "static",
+      "main"
+    ],
+    "source_pattern": "main calling itself with a static counter"
+  },
+  {
+    "id": "B-c_funcs-051",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "medium",
+    "question": "What is the output of the following code?\n\n```c\n#include <stdio.h>\nint sq(int n)\n{\n    return n * n;\n}\nint main()\n{\n    int a = 4;\n    printf(\"%d \", sq(a++));\n    printf(\"%d\", a);\n    return 0;\n}\n```",
+    "options": [
+      "25 5",
+      "16 4",
+      "16 5",
+      "25 4"
+    ],
+    "answer": 2,
+    "explanation": "a++ passes the old value 4, so sq returns 16; a becomes 5 afterwards. 25 would need ++a.",
+    "high_yield": false,
+    "tags": [
+      "post-increment",
+      "arguments"
+    ],
+    "source_pattern": "post-increment as a function argument"
+  },
+  {
+    "id": "B-c_funcs-052",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "medium",
+    "question": "What is the output of the following code?\n\n```c\n#include <stdio.h>\nvoid set()\n{\n    int k = 5;\n}\nint main()\n{\n    set();\n    printf(\"%d\", k);\n    return 0;\n}\n```",
+    "options": [
+      "5",
+      "0",
+      "Compile time error",
+      "Garbage value"
+    ],
+    "answer": 2,
+    "explanation": "k is local to set(): its scope is that function only. main has no variable named k, so the compiler reports that k is undeclared.",
+    "high_yield": true,
+    "tags": [
+      "scope",
+      "compile-error"
+    ],
+    "source_pattern": "local variable used in another function"
+  },
+  {
+    "id": "B-c_funcs-053",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "medium",
+    "question": "In which part of memory is a static local variable of a function stored?",
+    "options": [
+      "Stack",
+      "Data segment",
+      "Heap",
+      "CPU register"
+    ],
+    "answer": 1,
+    "explanation": "A static local must survive between calls, so it cannot live in a stack frame. It is kept in the data segment with the globals; only its scope is local.",
+    "high_yield": false,
+    "tags": [
+      "static",
+      "memory-layout"
+    ],
+    "source_pattern": "where a static local is stored"
+  },
+  {
+    "id": "B-c_funcs-054",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "easy",
+    "question": "Which storage class specifier limits the visibility of a global variable to the file in which it is declared?",
+    "options": [
+      "auto",
+      "extern",
+      "register",
+      "static"
+    ],
+    "answer": 3,
+    "explanation": "A global declared static has internal linkage: other files cannot refer to it, even with extern. extern does the opposite and makes a name from another file usable.",
+    "high_yield": false,
+    "tags": [
+      "static",
+      "storage-class"
+    ],
+    "source_pattern": "static limits scope to the file"
+  },
+  {
+    "id": "B-c_funcs-055",
+    "section": "B",
+    "topic": "c_funcs",
+    "difficulty": "medium",
+    "question": "Which one of the following lines, written outside all functions, only declares the variable and does NOT allocate memory for it?",
+    "options": [
+      "extern int marks;",
+      "int marks;",
+      "static int marks;",
+      "int marks = 0;"
+    ],
+    "answer": 0,
+    "explanation": "extern int marks; only says that marks is defined somewhere else, so no storage is reserved. The other three lines are definitions: each of them creates the variable (static only limits it to the file).",
+    "high_yield": true,
+    "tags": [
+      "extern",
+      "storage-class"
+    ],
+    "source_pattern": "declare vs define"
+  }
 ]

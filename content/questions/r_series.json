@@ -17,28 +17,7 @@
     "tags": [
       "letter-series"
     ],
-    "source_pattern": "letter series with constant step"
-  },
-  {
-    "id": "A-r_series-002",
-    "section": "A",
-    "topic": "r_series",
-    "difficulty": "medium",
-    "question": "Find the next term: Z, X, U, Q, ?",
-    "options": [
-      "L",
-      "K",
-      "M",
-      "N"
-    ],
-    "answer": 0,
-    "explanation": "Positions 26, 24, 21, 17 fall by 2, 3, 4, so the next fall is 5: 17-5=12, which is L.",
-    "high_yield": true,
-    "tags": [
-      "letter-series",
-      "decreasing-gap"
-    ],
-    "source_pattern": "letter series with growing gaps"
+    "source_pattern": "letter series, constant skip"
   },
   {
     "id": "A-r_series-003",
@@ -59,7 +38,7 @@
       "opposite-letter",
       "pair-series"
     ],
-    "source_pattern": "forward-backward letter pairs"
+    "source_pattern": "letter-pair series, forward and backward"
   },
   {
     "id": "A-r_series-004",
@@ -79,7 +58,7 @@
     "tags": [
       "number-series"
     ],
-    "source_pattern": "product of consecutive numbers"
+    "source_pattern": "number series, differences in AP (n(n+1))"
   },
   {
     "id": "A-r_series-005",
@@ -95,10 +74,11 @@
     ],
     "answer": 2,
     "explanation": "Each group skips one letter (A C E). The next group starts with the letter after the previous group's last letter: E then F, J then K, O then P. So P, R, T.",
-    "high_yield": false,
+    "high_yield": true,
     "tags": [
       "group-series"
-    ]
+    ],
+    "source_pattern": "letter-group series, constant skip"
   },
   {
     "id": "A-r_series-006",
@@ -114,33 +94,12 @@
     ],
     "answer": 0,
     "explanation": "Positions 10, 11, 13, 16, 20 differ by 1, 2, 3, 4, so the next difference is 5: 20+5=25, which is Y.",
-    "high_yield": true,
+    "high_yield": false,
     "tags": [
       "letter-series",
       "increasing-step"
     ],
-    "source_pattern": "letter series with growing gaps"
-  },
-  {
-    "id": "A-r_series-007",
-    "section": "A",
-    "topic": "r_series",
-    "difficulty": "medium",
-    "question": "Find the next term: A, C, F, J, O, ?",
-    "options": [
-      "T",
-      "V",
-      "S",
-      "U"
-    ],
-    "answer": 3,
-    "explanation": "Positions 1, 3, 6, 10, 15 are triangular numbers; the next is 21, which is U. Differences 2, 3, 4, 5, then 6.",
-    "high_yield": true,
-    "tags": [
-      "letter-series",
-      "triangular"
-    ],
-    "source_pattern": "letter series with growing gaps"
+    "source_pattern": "letter series, increasing gaps"
   },
   {
     "id": "A-r_series-008",
@@ -160,87 +119,304 @@
     "tags": [
       "letter-series",
       "missing-term"
-    ]
+    ],
+    "source_pattern": "letter series, increasing gaps, missing middle term"
   },
   {
-    "id": "A-r_series-009",
+    "id": "A-r_series-013",
     "section": "A",
     "topic": "r_series",
     "difficulty": "easy",
-    "question": "Find the next term: 1A, 3C, 5E, 7G, ?",
+    "question": "Fill in the blank to complete the series: 64, 16, 4, 1, ?",
     "options": [
-      "8H",
-      "9H",
-      "9I",
-      "10I"
-    ],
-    "answer": 2,
-    "explanation": "Numbers are consecutive odd numbers (1, 3, 5, 7, 9) and the letters are every second letter (A, C, E, G, I). Next is 9I.",
-    "high_yield": true,
-    "tags": [
-      "alphanumeric-series"
-    ],
-    "source_pattern": "alphanumeric series"
-  },
-  {
-    "id": "A-r_series-010",
-    "section": "A",
-    "topic": "r_series",
-    "difficulty": "medium",
-    "question": "Find the missing group: ZA, YB, XC, __, VE",
-    "options": [
-      "WD",
-      "WE",
-      "VD",
-      "XD"
-    ],
-    "answer": 0,
-    "explanation": "First letters go Z, Y, X, W, V (backwards); second letters go A, B, C, D, E (forwards). The missing group is WD.",
-    "high_yield": false,
-    "tags": [
-      "pair-series",
-      "missing-term"
-    ]
-  },
-  {
-    "id": "A-r_series-011",
-    "section": "A",
-    "topic": "r_series",
-    "difficulty": "medium",
-    "question": "In the sequence K E T K O L K A P K R K U, how many K's are immediately followed by a vowel?",
-    "options": [
-      "3",
-      "5",
-      "2",
-      "4"
+      "1/2",
+      "1/8",
+      "0",
+      "1/4"
     ],
     "answer": 3,
-    "explanation": "Check each K: K-E (vowel), K-O (vowel), K-A (vowel), K-R (not a vowel), K-U (vowel). That makes 4.",
+    "explanation": "Each term is the previous term divided by 4: 64, 16, 4, 1, 1/4. The series does not stop at whole numbers, so 0 is wrong.",
     "high_yield": true,
     "tags": [
-      "counting-in-series"
+      "number-series",
+      "geometric",
+      "fraction"
     ],
-    "source_pattern": "counting letters followed by a vowel"
+    "source_pattern": "number series, constant ratio ending in a fraction"
   },
   {
-    "id": "A-r_series-012",
+    "id": "A-r_series-014",
+    "section": "A",
+    "topic": "r_series",
+    "difficulty": "medium",
+    "question": "Find the missing number: 4, 6, 9, 13.5, ?",
+    "options": [
+      "20.25",
+      "18",
+      "20",
+      "27"
+    ],
+    "answer": 0,
+    "explanation": "Each term is 1.5 times the previous one: 4 x 1.5 = 6, 6 x 1.5 = 9, 9 x 1.5 = 13.5, 13.5 x 1.5 = 20.25. The differences 2, 3, 4.5 are not constant, so adding 4.5 again (18) is wrong.",
+    "high_yield": true,
+    "tags": [
+      "number-series",
+      "geometric",
+      "decimal"
+    ],
+    "source_pattern": "number series, constant ratio with decimals"
+  },
+  {
+    "id": "A-r_series-015",
     "section": "A",
     "topic": "r_series",
     "difficulty": "hard",
-    "question": "Find the next term: A, D, I, P, ?",
+    "question": "What will come in place of the question mark? 2, 5, 16, 65, ?",
     "options": [
-      "X",
-      "Y",
-      "Z",
-      "W"
+      "326",
+      "195",
+      "261",
+      "330"
+    ],
+    "answer": 0,
+    "explanation": "The multiplier grows by one each time and 1 is added: 2 x 2 + 1 = 5, 5 x 3 + 1 = 16, 16 x 4 + 1 = 65, so 65 x 5 + 1 = 326. Using x4 again gives 261, which is the trap.",
+    "high_yield": false,
+    "tags": [
+      "number-series",
+      "increasing-multiplier"
+    ],
+    "source_pattern": "number series, x2+1, x3+1, x4+1"
+  },
+  {
+    "id": "A-r_series-016",
+    "section": "A",
+    "topic": "r_series",
+    "difficulty": "easy",
+    "question": "Find the next term in the series: 3, 6, 11, 18, 27, ?",
+    "options": [
+      "36",
+      "38",
+      "39",
+      "40"
     ],
     "answer": 1,
-    "explanation": "Positions 1, 4, 9, 16 are the squares 1^2, 2^2, 3^2, 4^2. The next square is 5^2=25, which is Y (Z would be 26).",
+    "explanation": "The differences are 3, 5, 7, 9, so the next difference is 11 and 27 + 11 = 38. Equivalently the terms are 1^2+2, 2^2+2, ... 6^2+2 = 38.",
+    "high_yield": true,
+    "tags": [
+      "number-series",
+      "squares",
+      "difference"
+    ],
+    "source_pattern": "number series, differences are consecutive odd numbers (n^2 + c)"
+  },
+  {
+    "id": "A-r_series-017",
+    "section": "A",
+    "topic": "r_series",
+    "difficulty": "medium",
+    "question": "Find the next number in the series: 3, 7, 15, 31, 63, ?",
+    "options": [
+      "95",
+      "125",
+      "127",
+      "126"
+    ],
+    "answer": 2,
+    "explanation": "Each term is double the previous term plus 1 (the differences 4, 8, 16, 32 double each time): 63 x 2 + 1 = 127. 126 is plain doubling, which forgets the +1.",
+    "high_yield": true,
+    "tags": [
+      "number-series",
+      "double-plus"
+    ],
+    "source_pattern": "number series, x2 + 1"
+  },
+  {
+    "id": "A-r_series-018",
+    "section": "A",
+    "topic": "r_series",
+    "difficulty": "medium",
+    "question": "Find the next number in the series: 5, 8, 14, 26, 50, ?",
+    "options": [
+      "74",
+      "96",
+      "100",
+      "98"
+    ],
+    "answer": 3,
+    "explanation": "The differences are 3, 6, 12, 24 and double each time, so the next difference is 48 and 50 + 48 = 98. Adding 24 again (74) repeats the last difference instead of doubling it.",
+    "high_yield": true,
+    "tags": [
+      "number-series",
+      "difference-doubles"
+    ],
+    "source_pattern": "number series, differences double"
+  },
+  {
+    "id": "A-r_series-019",
+    "section": "A",
+    "topic": "r_series",
+    "difficulty": "easy",
+    "question": "What comes next? 1, 8, 27, 64, 125, ?",
+    "options": [
+      "216",
+      "196",
+      "225",
+      "250"
+    ],
+    "answer": 0,
+    "explanation": "The terms are the cubes 1^3, 2^3, 3^3, 4^3, 5^3, so the next is 6^3 = 216. 196 and 225 are squares (14^2, 15^2), not cubes.",
+    "high_yield": false,
+    "tags": [
+      "number-series",
+      "cubes"
+    ],
+    "source_pattern": "number series of cubes"
+  },
+  {
+    "id": "A-r_series-020",
+    "section": "A",
+    "topic": "r_series",
+    "difficulty": "medium",
+    "question": "Find the next term in the series: 8, 12, 9, 13, 10, 14, ?",
+    "options": [
+      "15",
+      "11",
+      "18",
+      "12"
+    ],
+    "answer": 1,
+    "explanation": "Two series are interleaved: 8, 9, 10, ... and 12, 13, 14, ... The next term belongs to the first one, so it is 11 (the pattern is +4, -3 repeated). 15 continues the wrong sub-series.",
+    "high_yield": false,
+    "tags": [
+      "number-series",
+      "alternating"
+    ],
+    "source_pattern": "number series, two alternating series"
+  },
+  {
+    "id": "A-r_series-021",
+    "section": "A",
+    "topic": "r_series",
+    "difficulty": "medium",
+    "question": "What comes next in the series? 13, 17, 19, 23, 29, ?",
+    "options": [
+      "33",
+      "35",
+      "31",
+      "37"
+    ],
+    "answer": 2,
+    "explanation": "These are consecutive prime numbers; the prime after 29 is 31. 33 and 35 are not prime, and 37 skips 31.",
+    "high_yield": false,
+    "tags": [
+      "number-series",
+      "primes"
+    ],
+    "source_pattern": "number series of consecutive primes"
+  },
+  {
+    "id": "A-r_series-022",
+    "section": "A",
+    "topic": "r_series",
+    "difficulty": "hard",
+    "question": "One number in the following series is wrong. Find it: 5, 10, 20, 40, 82, 160, 320",
+    "options": [
+      "40",
+      "160",
+      "320",
+      "82"
+    ],
+    "answer": 3,
+    "explanation": "Each term should be double the previous one: 5, 10, 20, 40, 80, 160, 320. The series shows 82 where 80 should be.",
+    "high_yield": false,
+    "tags": [
+      "number-series",
+      "wrong-term"
+    ],
+    "source_pattern": "number series, find the wrong term"
+  },
+  {
+    "id": "A-r_series-023",
+    "section": "A",
+    "topic": "r_series",
+    "difficulty": "medium",
+    "question": "Find the missing term: 30, 42, 56, ?, 90, 110",
+    "options": [
+      "72",
+      "70",
+      "74",
+      "76"
+    ],
+    "answer": 0,
+    "explanation": "The terms are 5 x 6, 6 x 7, 7 x 8, 8 x 9, 9 x 10, 10 x 11, so the missing term is 8 x 9 = 72 (differences 12, 14, 16, 18, 20).",
+    "high_yield": false,
+    "tags": [
+      "number-series",
+      "missing-term"
+    ],
+    "source_pattern": "number series, missing middle term (n(n+1))"
+  },
+  {
+    "id": "A-r_series-024",
+    "section": "A",
+    "topic": "r_series",
+    "difficulty": "easy",
+    "question": "Fill in the blank to complete the series: QAB, RCD, SEF, ____, UIJ",
+    "options": [
+      "TFG",
+      "TGH",
+      "SGH",
+      "THI"
+    ],
+    "answer": 1,
+    "explanation": "The first letters run Q, R, S, T, U. The last two letters run through the alphabet in pairs: AB, CD, EF, GH, IJ. So the missing group is TGH.",
     "high_yield": true,
     "tags": [
       "letter-series",
-      "squares"
+      "letter-groups",
+      "missing-term"
     ],
-    "source_pattern": "letter series on squares"
+    "source_pattern": "letter-group series with a blank"
+  },
+  {
+    "id": "A-r_series-025",
+    "section": "A",
+    "topic": "r_series",
+    "difficulty": "medium",
+    "question": "Find the next term: BMX, DNW, FOV, HPU, ?",
+    "options": [
+      "JQS",
+      "IQT",
+      "JQT",
+      "JPT"
+    ],
+    "answer": 2,
+    "explanation": "First letters move +2 (B, D, F, H, J), second letters +1 (M, N, O, P, Q) and third letters -1 (X, W, V, U, T). The next group is JQT.",
+    "high_yield": false,
+    "tags": [
+      "letter-series",
+      "letter-groups"
+    ],
+    "source_pattern": "letter-group series, a separate rule for each position"
+  },
+  {
+    "id": "A-r_series-026",
+    "section": "A",
+    "topic": "r_series",
+    "difficulty": "easy",
+    "question": "Find the next term: A2, D5, G8, J11, ?",
+    "options": [
+      "L14",
+      "M13",
+      "N15",
+      "M14"
+    ],
+    "answer": 3,
+    "explanation": "The letter moves 3 places forward each time (A, D, G, J, M) and the number increases by 3 (2, 5, 8, 11, 14). Next term: M14.",
+    "high_yield": false,
+    "tags": [
+      "alphanumeric-series"
+    ],
+    "source_pattern": "letter-number series"
   }
 ]

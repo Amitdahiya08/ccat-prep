@@ -3,20 +3,21 @@
     "id": "A-eng_vocab-001",
     "section": "A",
     "topic": "eng_vocab",
-    "difficulty": "easy",
+    "difficulty": "medium",
     "question": "Choose the word closest in meaning to the word in capitals: ABATE",
     "options": [
-      "subside",
-      "intensify",
-      "conceal",
-      "postpone"
+      "Subside",
+      "Intensify",
+      "Conceal",
+      "Postpone"
     ],
     "answer": 0,
-    "explanation": "To abate is to become less intense, e.g. a storm abates. 'Intensify' is the exact opposite, the usual wrong pick.",
+    "explanation": "ABATE means to become less strong or severe, so 'Subside' is the closest in meaning. 'Intensify' is the opposite, placed as the trap.",
     "high_yield": false,
     "tags": [
       "synonym"
-    ]
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-002",
@@ -25,17 +26,18 @@
     "difficulty": "easy",
     "question": "Choose the word closest in meaning to the word in capitals: CANDID",
     "options": [
-      "cunning",
-      "frank",
-      "shy",
-      "bitter"
+      "Frank",
+      "Cunning",
+      "Shy",
+      "Bitter"
     ],
-    "answer": 1,
-    "explanation": "Candid means open and honest in speech, so 'frank' matches. 'Cunning' suggests hidden motives, the reverse.",
+    "answer": 0,
+    "explanation": "CANDID means frank and open in what one says, so 'Frank' is the closest in meaning. 'Cunning' is nearly the reverse idea and is the tempting wrong pick.",
     "high_yield": true,
     "tags": [
       "synonym"
-    ]
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-003",
@@ -44,55 +46,58 @@
     "difficulty": "medium",
     "question": "Choose the word closest in meaning to the word in capitals: METICULOUS",
     "options": [
-      "careless",
-      "hurried",
-      "painstaking",
-      "indifferent"
+      "Painstaking",
+      "Careless",
+      "Hurried",
+      "Indifferent"
     ],
-    "answer": 2,
-    "explanation": "Meticulous means showing great attention to detail, which is what 'painstaking' means. The other three describe a lack of care.",
-    "high_yield": true,
+    "answer": 0,
+    "explanation": "METICULOUS means very careful about small details, so 'Painstaking' is the closest in meaning. 'Careless' is the opposite, placed as the trap.",
+    "high_yield": false,
     "tags": [
       "synonym"
-    ]
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-004",
     "section": "A",
     "topic": "eng_vocab",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "question": "Choose the word closest in meaning to the word in capitals: EPHEMERAL",
     "options": [
-      "ancient",
-      "fragile",
-      "short-lived",
-      "spiritual"
+      "Permanent",
+      "Spiritual",
+      "Transient",
+      "Fragile"
     ],
     "answer": 2,
-    "explanation": "Ephemeral things last only a short time (like a mayfly). 'Fragile' means easily broken, not brief in duration.",
+    "explanation": "EPHEMERAL means lasting for a very short time, so 'Transient' is the closest in meaning. 'Permanent' is the opposite, placed as the trap.",
     "high_yield": true,
     "tags": [
       "synonym"
-    ]
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-005",
     "section": "A",
     "topic": "eng_vocab",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "question": "Choose the word closest in meaning to the word in capitals: LUCID",
     "options": [
-      "clear",
-      "obscure",
-      "lengthy",
-      "hidden"
+      "Lucky",
+      "Lengthy",
+      "Clear",
+      "Obscure"
     ],
-    "answer": 0,
-    "explanation": "Lucid means easy to understand, i.e. clear. 'Obscure' is its antonym.",
+    "answer": 2,
+    "explanation": "LUCID means clear and easy to understand, so 'Clear' is the closest in meaning. 'Obscure' is the opposite, placed as the trap.",
     "high_yield": true,
     "tags": [
       "synonym"
-    ]
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-006",
@@ -101,17 +106,18 @@
     "difficulty": "easy",
     "question": "Choose the word closest in meaning to the word in capitals: PRUDENT",
     "options": [
-      "reckless",
-      "generous",
-      "ignorant",
-      "cautious"
+      "Proud",
+      "Reckless",
+      "Generous",
+      "Cautious"
     ],
     "answer": 3,
-    "explanation": "A prudent person acts with care and good judgement; 'cautious' fits. 'Reckless' is the opposite.",
-    "high_yield": false,
+    "explanation": "PRUDENT means careful and sensible, avoiding risk, so 'Cautious' is the closest in meaning. 'Reckless' is the opposite, placed as the trap.",
+    "high_yield": true,
     "tags": [
       "synonym"
-    ]
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-007",
@@ -120,17 +126,18 @@
     "difficulty": "easy",
     "question": "Choose the word closest in meaning to the word in capitals: VERBOSE",
     "options": [
-      "silent",
-      "wordy",
-      "hostile",
-      "vague"
+      "Silent",
+      "Vague",
+      "Hostile",
+      "Wordy"
     ],
-    "answer": 1,
-    "explanation": "Verbose means using more words than needed. Vague means unclear, which is a different fault.",
-    "high_yield": false,
+    "answer": 3,
+    "explanation": "VERBOSE means using more words than needed, so 'Wordy' is the closest in meaning. 'Silent' is on the opposite side; 'Vague' is about clarity, not length.",
+    "high_yield": true,
     "tags": [
       "synonym"
-    ]
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-008",
@@ -139,17 +146,18 @@
     "difficulty": "easy",
     "question": "Choose the word closest in meaning to the word in capitals: BENEVOLENT",
     "options": [
-      "kind",
-      "hostile",
-      "selfish",
-      "jealous"
+      "Selfish",
+      "Jealous",
+      "Hostile",
+      "Kind"
     ],
-    "answer": 0,
-    "explanation": "Bene- means good and -volent means wishing, so benevolent means well-meaning and kind.",
-    "high_yield": false,
+    "answer": 3,
+    "explanation": "BENEVOLENT means kind and wishing to do good (bene = good), so 'Kind' is the closest in meaning. The other three options are all unkind qualities.",
+    "high_yield": true,
     "tags": [
       "synonym"
-    ]
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-009",
@@ -158,36 +166,38 @@
     "difficulty": "easy",
     "question": "Choose the word closest in meaning to the word in capitals: OBSOLETE",
     "options": [
-      "valuable",
-      "outdated",
-      "fragile",
-      "abundant"
+      "Valuable",
+      "Outdated",
+      "Absolute",
+      "Fragile"
     ],
     "answer": 1,
-    "explanation": "Obsolete means no longer in use because something newer has replaced it, i.e. outdated.",
-    "high_yield": false,
+    "explanation": "OBSOLETE means no longer in use, out of date, so 'Outdated' is the closest in meaning. 'Absolute' only looks similar.",
+    "high_yield": true,
     "tags": [
       "synonym"
-    ]
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-010",
     "section": "A",
     "topic": "eng_vocab",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "question": "Choose the word closest in meaning to the word in capitals: TACITURN",
     "options": [
-      "talkative",
-      "furious",
-      "humorous",
-      "uncommunicative"
+      "Furious",
+      "Talkative",
+      "Reserved",
+      "Humorous"
     ],
-    "answer": 3,
-    "explanation": "A taciturn person says very little. 'Talkative' is the antonym and the tempting wrong pick.",
-    "high_yield": false,
+    "answer": 2,
+    "explanation": "TACITURN means habitually saying very little, so 'Reserved' is the closest in meaning. 'Talkative' is the opposite, placed as the trap.",
+    "high_yield": true,
     "tags": [
       "synonym"
-    ]
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-011",
@@ -196,17 +206,18 @@
     "difficulty": "medium",
     "question": "Choose the word closest in meaning to the word in capitals: ALLEVIATE",
     "options": [
-      "worsen",
-      "relieve",
-      "ignore",
-      "prolong"
+      "Elevate",
+      "Ignore",
+      "Relieve",
+      "Worsen"
     ],
-    "answer": 1,
-    "explanation": "To alleviate pain or hardship is to make it less severe, i.e. relieve it.",
-    "high_yield": true,
+    "answer": 2,
+    "explanation": "ALLEVIATE means to make pain or a problem less severe, so 'Relieve' is the closest in meaning. 'Worsen' is the opposite and 'Elevate' is only a look-alike.",
+    "high_yield": false,
     "tags": [
       "synonym"
-    ]
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-012",
@@ -215,17 +226,18 @@
     "difficulty": "medium",
     "question": "Choose the word closest in meaning to the word in capitals: AMBIGUOUS",
     "options": [
-      "unclear",
-      "obvious",
-      "certain",
-      "honest"
+      "Ambitious",
+      "Obvious",
+      "Honest",
+      "Unclear"
     ],
-    "answer": 0,
-    "explanation": "An ambiguous statement can be read in more than one way, so it is unclear. 'Obvious' is the opposite.",
-    "high_yield": true,
+    "answer": 3,
+    "explanation": "AMBIGUOUS means open to more than one meaning, so 'Unclear' is the closest in meaning. 'Obvious' is the opposite and 'Ambitious' is only a look-alike.",
+    "high_yield": false,
     "tags": [
       "synonym"
-    ]
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-013",
@@ -234,17 +246,18 @@
     "difficulty": "medium",
     "question": "Choose the word closest in meaning to the word in capitals: FRUGAL",
     "options": [
-      "thrifty",
-      "lavish",
-      "hungry",
-      "careless"
+      "Hungry",
+      "Fragile",
+      "Lavish",
+      "Thrifty"
     ],
-    "answer": 0,
-    "explanation": "Frugal means careful about spending money; thrifty is its direct synonym. 'Lavish' is the antonym.",
-    "high_yield": false,
+    "answer": 3,
+    "explanation": "FRUGAL means careful to spend little, so 'Thrifty' is the closest in meaning. 'Lavish' is the opposite; 'Fragile' only looks similar.",
+    "high_yield": true,
     "tags": [
       "synonym"
-    ]
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-014",
@@ -253,17 +266,18 @@
     "difficulty": "hard",
     "question": "Choose the word closest in meaning to the word in capitals: PERNICIOUS",
     "options": [
-      "beneficial",
-      "trivial",
-      "harmful",
-      "hidden"
+      "Harmful",
+      "Beneficial",
+      "Stubborn",
+      "Trivial"
     ],
-    "answer": 2,
-    "explanation": "Pernicious means causing serious, often gradual harm. 'Hidden' describes an effect some pernicious things have, but is not the meaning.",
-    "high_yield": true,
+    "answer": 0,
+    "explanation": "PERNICIOUS means having a very harmful effect, so 'Harmful' is the closest in meaning. 'Beneficial' is the opposite, placed as the trap.",
+    "high_yield": false,
     "tags": [
       "synonym"
-    ]
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-015",
@@ -272,17 +286,18 @@
     "difficulty": "medium",
     "question": "Choose the word closest in meaning to the word in capitals: OBSTINATE",
     "options": [
-      "flexible",
-      "anxious",
-      "stubborn",
-      "obedient"
+      "Obedient",
+      "Flexible",
+      "Stubborn",
+      "Anxious"
     ],
     "answer": 2,
-    "explanation": "Obstinate means refusing to change one's mind or course, which is being stubborn.",
+    "explanation": "OBSTINATE means refusing to change one's mind, so 'Stubborn' is the closest in meaning. 'Flexible' is the opposite, placed as the trap.",
     "high_yield": false,
     "tags": [
       "synonym"
-    ]
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-016",
@@ -291,17 +306,18 @@
     "difficulty": "hard",
     "question": "Choose the word closest in meaning to the word in capitals: SAGACIOUS",
     "options": [
-      "foolish",
-      "timid",
-      "wise",
-      "cruel"
+      "Foolish",
+      "Wise",
+      "Timid",
+      "Cruel"
     ],
-    "answer": 2,
-    "explanation": "Sagacious describes a person with sound judgement and keen insight, i.e. wise.",
+    "answer": 1,
+    "explanation": "SAGACIOUS means wise, showing good judgement, so 'Wise' is the closest in meaning. 'Foolish' is the opposite, placed as the trap.",
     "high_yield": false,
     "tags": [
       "synonym"
-    ]
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-017",
@@ -310,17 +326,18 @@
     "difficulty": "hard",
     "question": "Choose the word closest in meaning to the word in capitals: INNOCUOUS",
     "options": [
-      "harmless",
-      "noisy",
-      "guilty",
-      "precious"
+      "Precious",
+      "Harmless",
+      "Noisy",
+      "Guilty"
     ],
-    "answer": 0,
-    "explanation": "In- (not) + nocuus (harmful) gives innocuous: not harmful. It says nothing about guilt, so 'guilty' is a trap.",
+    "answer": 1,
+    "explanation": "INNOCUOUS means not harmful (in = not, noc = harm), so 'Harmless' is the closest in meaning. 'Guilty' plays on the look-alike 'innocent'.",
     "high_yield": false,
     "tags": [
       "synonym"
-    ]
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-018",
@@ -329,17 +346,18 @@
     "difficulty": "hard",
     "question": "Choose the word closest in meaning to the word in capitals: EXACERBATE",
     "options": [
-      "aggravate",
-      "soothe",
-      "excuse",
-      "postpone"
+      "Soothe",
+      "Aggravate",
+      "Exaggerate",
+      "Excuse"
     ],
-    "answer": 0,
-    "explanation": "To exacerbate is to make a bad situation worse, which is to aggravate it. 'Soothe' is the antonym.",
-    "high_yield": true,
+    "answer": 1,
+    "explanation": "EXACERBATE means to make a bad situation worse, so 'Aggravate' is the closest in meaning. 'Soothe' is the opposite; 'Exaggerate' means overstate, not worsen.",
+    "high_yield": false,
     "tags": [
       "synonym"
-    ]
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-019",
@@ -348,17 +366,18 @@
     "difficulty": "medium",
     "question": "Choose the word closest in meaning to the word in capitals: MITIGATE",
     "options": [
-      "justify",
-      "intensify",
-      "delay",
-      "lessen"
+      "Justify",
+      "Imitate",
+      "Lessen",
+      "Intensify"
     ],
-    "answer": 3,
-    "explanation": "Mitigate means to make less severe, as in mitigating risk. It is often confused with 'militate', which means to work against.",
+    "answer": 2,
+    "explanation": "MITIGATE means to make less severe, so 'Lessen' is the closest in meaning. 'Intensify' is the opposite and 'Imitate' is a look-alike.",
     "high_yield": true,
     "tags": [
       "synonym"
-    ]
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-020",
@@ -367,17 +386,18 @@
     "difficulty": "easy",
     "question": "Choose the word opposite in meaning to the word in capitals: ANCIENT",
     "options": [
-      "modern",
-      "old",
-      "historic",
-      "antique"
+      "Costly",
+      "Antique",
+      "Sacred",
+      "Modern"
     ],
-    "answer": 0,
-    "explanation": "Ancient means very old, so the opposite is modern. The other three are near-synonyms.",
-    "high_yield": false,
+    "answer": 3,
+    "explanation": "ANCIENT means belonging to the very distant past; the opposite is 'Modern'. 'Antique' means the same as the stem word and is placed as the trap.",
+    "high_yield": true,
     "tags": [
       "antonym"
-    ]
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-021",
@@ -386,17 +406,18 @@
     "difficulty": "easy",
     "question": "Choose the word opposite in meaning to the word in capitals: EXPAND",
     "options": [
-      "enlarge",
-      "contract",
-      "extend",
-      "stretch"
+      "Contract",
+      "Explain",
+      "Export",
+      "Enlarge"
     ],
-    "answer": 1,
-    "explanation": "To expand is to grow bigger; to contract is to shrink. The other options are synonyms of expand.",
-    "high_yield": false,
+    "answer": 0,
+    "explanation": "EXPAND means to become larger; the opposite is 'Contract'. 'Enlarge' means the same as the stem word and is placed as the trap.",
+    "high_yield": true,
     "tags": [
       "antonym"
-    ]
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-022",
@@ -405,17 +426,18 @@
     "difficulty": "easy",
     "question": "Choose the word opposite in meaning to the word in capitals: GENEROUS",
     "options": [
-      "liberal",
-      "charitable",
-      "noble",
-      "miserly"
+      "Wealthy",
+      "Liberal",
+      "Gentle",
+      "Miserly"
     ],
     "answer": 3,
-    "explanation": "Generous means ready to give freely; miserly means unwilling to spend or give. The others are close synonyms.",
-    "high_yield": false,
+    "explanation": "GENEROUS means giving freely; the opposite is 'Miserly'. 'Liberal' means the same as the stem word and is placed as the trap.",
+    "high_yield": true,
     "tags": [
       "antonym"
-    ]
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-023",
@@ -424,55 +446,58 @@
     "difficulty": "medium",
     "question": "Choose the word opposite in meaning to the word in capitals: VICE",
     "options": [
-      "virtue",
-      "crime",
-      "sin",
-      "habit"
+      "Sin",
+      "Crime",
+      "Habit",
+      "Virtue"
     ],
-    "answer": 0,
-    "explanation": "Vice is moral fault or wickedness; virtue is moral excellence. 'Sin' and 'crime' are related in meaning to vice.",
-    "high_yield": true,
+    "answer": 3,
+    "explanation": "VICE means a bad habit or moral fault; the opposite is 'Virtue'. 'Sin' and 'Crime' are on the same side as the stem word.",
+    "high_yield": false,
     "tags": [
       "antonym"
-    ]
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-024",
     "section": "A",
     "topic": "eng_vocab",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "question": "Choose the word opposite in meaning to the word in capitals: TRANSPARENT",
     "options": [
-      "clear",
-      "visible",
-      "glassy",
-      "opaque"
+      "Clear",
+      "Fragile",
+      "Opaque",
+      "Thin"
     ],
-    "answer": 3,
-    "explanation": "Transparent lets light pass through so objects are visible; opaque does not. Figuratively, transparent also means open, again opposed to opaque.",
-    "high_yield": false,
+    "answer": 2,
+    "explanation": "TRANSPARENT means allowing light through so that things can be seen clearly; the opposite is 'Opaque'. 'Clear' means the same as the stem word and is placed as the trap.",
+    "high_yield": true,
     "tags": [
       "antonym"
-    ]
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-025",
     "section": "A",
     "topic": "eng_vocab",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "question": "Choose the word opposite in meaning to the word in capitals: ZENITH",
     "options": [
-      "summit",
-      "peak",
-      "climax",
-      "nadir"
+      "Peak",
+      "Summit",
+      "Horizon",
+      "Nadir"
     ],
     "answer": 3,
-    "explanation": "Zenith is the highest point; nadir is the lowest point. Summit, peak and climax are all synonyms of zenith.",
-    "high_yield": true,
+    "explanation": "ZENITH means the highest point; the opposite is 'Nadir'. 'Summit' and 'Peak' both mean the same as the stem word.",
+    "high_yield": false,
     "tags": [
       "antonym"
-    ]
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-026",
@@ -481,17 +506,18 @@
     "difficulty": "medium",
     "question": "Choose the word opposite in meaning to the word in capitals: HOSTILE",
     "options": [
-      "aggressive",
-      "amicable",
-      "unfriendly",
-      "antagonistic"
+      "Aggressive",
+      "Unfriendly",
+      "Humble",
+      "Amicable"
     ],
-    "answer": 1,
-    "explanation": "Hostile means unfriendly or opposed; amicable means friendly and peaceful.",
+    "answer": 3,
+    "explanation": "HOSTILE means unfriendly, showing opposition; the opposite is 'Amicable'. 'Unfriendly' means the same as the stem word and is placed as the trap.",
     "high_yield": false,
     "tags": [
       "antonym"
-    ]
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-027",
@@ -500,36 +526,38 @@
     "difficulty": "easy",
     "question": "Choose the word opposite in meaning to the word in capitals: CONCEAL",
     "options": [
-      "hide",
-      "reveal",
-      "cover",
-      "bury"
+      "Cover",
+      "Cancel",
+      "Hide",
+      "Reveal"
     ],
-    "answer": 1,
-    "explanation": "To conceal is to hide; to reveal is to show. The other options all mean the same as conceal.",
+    "answer": 3,
+    "explanation": "CONCEAL means to hide; the opposite is 'Reveal'. 'Hide' means the same as the stem word and is placed as the trap.",
     "high_yield": false,
     "tags": [
       "antonym"
-    ]
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-028",
     "section": "A",
     "topic": "eng_vocab",
-    "difficulty": "medium",
+    "difficulty": "hard",
     "question": "Choose the word opposite in meaning to the word in capitals: DILIGENT",
     "options": [
-      "hardworking",
-      "careful",
-      "indolent",
-      "persistent"
+      "Hardworking",
+      "Indolent",
+      "Careful",
+      "Intelligent"
     ],
-    "answer": 2,
-    "explanation": "Diligent means showing steady effort; indolent means lazy and unwilling to work.",
-    "high_yield": true,
+    "answer": 1,
+    "explanation": "DILIGENT means hard-working and careful; the opposite is 'Indolent'. 'Indolent' means lazy; 'Hardworking' is a synonym placed as the trap.",
+    "high_yield": false,
     "tags": [
       "antonym"
-    ]
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-029",
@@ -538,17 +566,18 @@
     "difficulty": "medium",
     "question": "Choose the word opposite in meaning to the word in capitals: ADEPT",
     "options": [
-      "skilful",
-      "expert",
-      "clumsy",
-      "talented"
+      "Skilful",
+      "Expert",
+      "Clumsy",
+      "Flexible"
     ],
     "answer": 2,
-    "explanation": "Adept means highly skilled. 'Clumsy' (unskilled, awkward) is the opposite; the rest are synonyms.",
+    "explanation": "ADEPT means very skilled; the opposite is 'Clumsy'. 'Skilful' and 'Expert' mean the same as the stem word; 'Flexible' plays on 'adapt'.",
     "high_yield": false,
     "tags": [
       "antonym"
-    ]
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-030",
@@ -557,17 +586,18 @@
     "difficulty": "easy",
     "question": "Choose the word opposite in meaning to the word in capitals: SCARCE",
     "options": [
-      "plentiful",
-      "rare",
-      "limited",
-      "insufficient"
+      "Limited",
+      "Frightened",
+      "Rare",
+      "Plentiful"
     ],
-    "answer": 0,
-    "explanation": "Scarce means in short supply; plentiful means available in large quantity.",
+    "answer": 3,
+    "explanation": "SCARCE means in short supply; the opposite is 'Plentiful'. 'Rare' is a synonym; 'Frightened' is 'scared', a look-alike.",
     "high_yield": false,
     "tags": [
       "antonym"
-    ]
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-031",
@@ -576,36 +606,38 @@
     "difficulty": "hard",
     "question": "Choose the word opposite in meaning to the word in capitals: LOQUACIOUS",
     "options": [
-      "talkative",
-      "chatty",
-      "reticent",
-      "outspoken"
+      "Reticent",
+      "Foolish",
+      "Talkative",
+      "Lazy"
     ],
-    "answer": 2,
-    "explanation": "Loquacious means very talkative; reticent means reluctant to speak. The other three are synonyms of loquacious.",
-    "high_yield": true,
+    "answer": 0,
+    "explanation": "LOQUACIOUS means very talkative (loqu = speak); the opposite is 'Reticent'. 'Reticent' means unwilling to speak; 'Talkative' is a synonym placed as the trap.",
+    "high_yield": false,
     "tags": [
       "antonym"
-    ]
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-032",
     "section": "A",
     "topic": "eng_vocab",
-    "difficulty": "hard",
+    "difficulty": "easy",
     "question": "Choose the word opposite in meaning to the word in capitals: ENMITY",
     "options": [
-      "friendship",
-      "hatred",
-      "hostility",
-      "rivalry"
+      "Jealousy",
+      "Friendship",
+      "Hatred",
+      "Hostility"
     ],
-    "answer": 0,
-    "explanation": "Enmity is a state of deep-seated hatred between people; friendship is the opposite state.",
+    "answer": 1,
+    "explanation": "ENMITY means a state of being enemies; the opposite is 'Friendship'. 'Hostility' means the same as the stem word and is placed as the trap.",
     "high_yield": false,
     "tags": [
       "antonym"
-    ]
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-033",
@@ -614,17 +646,18 @@
     "difficulty": "medium",
     "question": "Choose the word opposite in meaning to the word in capitals: PROFOUND",
     "options": [
-      "deep",
-      "intense",
-      "thorough",
-      "shallow"
+      "Intense",
+      "Shallow",
+      "Famous",
+      "Deep"
     ],
-    "answer": 3,
-    "explanation": "Profound means very deep, in thought or feeling. Shallow means lacking depth.",
+    "answer": 1,
+    "explanation": "PROFOUND means very deep; the opposite is 'Shallow'. 'Deep' means the same as the stem word and is placed as the trap.",
     "high_yield": false,
     "tags": [
       "antonym"
-    ]
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-034",
@@ -633,320 +666,2337 @@
     "difficulty": "hard",
     "question": "Choose the word opposite in meaning to the word in capitals: FLAMBOYANT",
     "options": [
-      "showy",
-      "colourful",
-      "subdued",
-      "extravagant"
+      "Fiery",
+      "Colourful",
+      "Subdued",
+      "Showy"
     ],
     "answer": 2,
-    "explanation": "Flamboyant means attracting attention by bold, showy style; subdued means quiet and restrained.",
+    "explanation": "FLAMBOYANT means showy, attracting attention; the opposite is 'Subdued'. 'Showy' and 'Colourful' are on the same side as the stem word.",
     "high_yield": false,
     "tags": [
       "antonym"
-    ]
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
   },
   {
     "id": "A-eng_vocab-035",
     "section": "A",
     "topic": "eng_vocab",
-    "difficulty": "hard",
+    "difficulty": "medium",
     "question": "Choose the word opposite in meaning to the word in capitals: DEARTH",
     "options": [
-      "scarcity",
-      "shortage",
-      "lack",
-      "abundance"
+      "Abundance",
+      "Expense",
+      "Darkness",
+      "Scarcity"
     ],
-    "answer": 3,
-    "explanation": "Dearth is a scarcity or lack of something; abundance is a plentiful supply. The other options mean the same as dearth.",
+    "answer": 0,
+    "explanation": "DEARTH means a shortage of something; the opposite is 'Abundance'. 'Scarcity' means the same as the stem word and is placed as the trap.",
     "high_yield": true,
     "tags": [
       "antonym"
-    ]
-  },
-  {
-    "id": "A-eng_vocab-036",
-    "section": "A",
-    "topic": "eng_vocab",
-    "difficulty": "medium",
-    "question": "Choose the option that best gives the meaning of the word in quotes as used in the sentence. The manager's 'terse' reply left no room for further discussion.",
-    "options": [
-      "long and detailed",
-      "brief and curt",
-      "warm and friendly",
-      "uncertain and nervous"
     ],
-    "answer": 1,
-    "explanation": "A terse reply uses very few words and sounds abrupt, which is why it closes the discussion. A long detailed reply would invite more talk.",
-    "high_yield": false,
-    "tags": [
-      "context"
-    ]
+    "source_pattern": "antonym: one capital word, four one-word options"
   },
   {
-    "id": "A-eng_vocab-037",
+    "id": "A-eng_vocab-051",
     "section": "A",
     "topic": "eng_vocab",
     "difficulty": "easy",
-    "question": "Choose the option that best gives the meaning of the word in quotes as used in the sentence. The volunteers were 'lauded' for their courage during the flood.",
+    "question": "Choose the word closest in meaning to the word in capitals: ACCOMPLISH",
     "options": [
-      "praised",
-      "blamed",
-      "ignored",
-      "questioned"
+      "Achieve",
+      "Arrange",
+      "Abandon",
+      "Attempt"
     ],
     "answer": 0,
-    "explanation": "Lauded means praised highly. The sentence is about courage being recognised, so a negative word cannot fit.",
-    "high_yield": false,
+    "explanation": "ACCOMPLISH means to complete something successfully, so 'Achieve' is the closest in meaning. 'Attempt' is only trying, not completing.",
+    "high_yield": true,
     "tags": [
-      "context"
-    ]
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
   },
   {
-    "id": "A-eng_vocab-038",
+    "id": "A-eng_vocab-052",
     "section": "A",
     "topic": "eng_vocab",
-    "difficulty": "hard",
-    "question": "Choose the option that best gives the meaning of the word in quotes as used in the sentence. The merger talks ended in 'acrimony', and the two firms stopped speaking.",
+    "difficulty": "easy",
+    "question": "Choose the word closest in meaning to the word in capitals: MANDATORY",
     "options": [
-      "mutual respect",
-      "quiet relief",
-      "legal agreement",
-      "bitter ill feeling"
+      "Customary",
+      "Optional",
+      "Obligatory",
+      "Temporary"
     ],
-    "answer": 3,
-    "explanation": "Acrimony is sharp, bitter feeling. Firms that stop speaking after talks must have parted on bad terms, which rules out respect or relief.",
-    "high_yield": false,
+    "answer": 2,
+    "explanation": "MANDATORY means required by rule or law, so 'Obligatory' is the closest in meaning. 'Optional' is the opposite, placed as the trap.",
+    "high_yield": true,
     "tags": [
-      "context"
-    ]
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
   },
   {
-    "id": "A-eng_vocab-039",
+    "id": "A-eng_vocab-053",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word closest in meaning to the word in capitals: OMIT",
+    "options": [
+      "Permit",
+      "Include",
+      "Repeat",
+      "Exclude"
+    ],
+    "answer": 3,
+    "explanation": "OMIT means to leave out, so 'Exclude' is the closest in meaning. 'Include' is the opposite, placed as the trap.",
+    "high_yield": true,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-054",
     "section": "A",
     "topic": "eng_vocab",
     "difficulty": "medium",
-    "question": "Choose the option that best gives the meaning of the word in quotes as used in the sentence. She replied with such 'alacrity' that the examiner was surprised.",
+    "question": "Choose the word closest in meaning to the word in capitals: AUSPICIOUS",
     "options": [
-      "eager promptness",
-      "deep reluctance",
-      "careful doubt",
-      "sudden anger"
+      "Generous",
+      "Suspicious",
+      "Favourable",
+      "Famous"
+    ],
+    "answer": 2,
+    "explanation": "AUSPICIOUS means promising success, favourable, so 'Favourable' is the closest in meaning. 'Suspicious' is the look-alike trap.",
+    "high_yield": true,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-055",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word closest in meaning to the word in capitals: ENCOURAGE",
+    "options": [
+      "Annoy",
+      "Motivate",
+      "Warn",
+      "Prepare"
+    ],
+    "answer": 1,
+    "explanation": "ENCOURAGE means to give someone confidence or hope, so 'Motivate' is the closest in meaning.",
+    "high_yield": true,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-056",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word closest in meaning to the word in capitals: RAPID",
+    "options": [
+      "Rough",
+      "Rare",
+      "Swift",
+      "Slow"
+    ],
+    "answer": 2,
+    "explanation": "RAPID means happening very quickly, so 'Swift' is the closest in meaning. 'Slow' is the opposite, placed as the trap.",
+    "high_yield": true,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-057",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word closest in meaning to the word in capitals: BRIEF",
+    "options": [
+      "Lengthy",
+      "Concise",
+      "Vague",
+      "Simple"
+    ],
+    "answer": 1,
+    "explanation": "BRIEF means short, using few words, so 'Concise' is the closest in meaning. 'Lengthy' is the opposite, placed as the trap.",
+    "high_yield": true,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-058",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: DEFER",
+    "options": [
+      "Postpone",
+      "Defend",
+      "Prevent",
+      "Differ"
     ],
     "answer": 0,
-    "explanation": "Alacrity is cheerful readiness and speed. Surprise at a quick reply fits promptness, not reluctance.",
+    "explanation": "DEFER means to put off to a later time, so 'Postpone' is the closest in meaning. 'Differ' sounds alike and 'Prevent' is 'deter', another look-alike.",
     "high_yield": true,
     "tags": [
-      "context"
-    ]
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
   },
   {
-    "id": "A-eng_vocab-040",
+    "id": "A-eng_vocab-059",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: NOSTALGIC",
+    "options": [
+      "Homesick",
+      "Anxious",
+      "Excited",
+      "Curious"
+    ],
+    "answer": 0,
+    "explanation": "NOSTALGIC means longing for home or for the past, so 'Homesick' is the closest in meaning. The other options are feelings that have nothing to do with longing for the past.",
+    "high_yield": true,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-060",
     "section": "A",
     "topic": "eng_vocab",
     "difficulty": "hard",
-    "question": "Choose the option that best gives the meaning of the word in quotes as used in the sentence. The speaker's 'prolix' discourse made the audience restless.",
+    "question": "Choose the word closest in meaning to the word in capitals: ABERRATION",
     "options": [
-      "emotional",
-      "long-winded",
-      "poetic",
-      "well organised"
-    ],
-    "answer": 1,
-    "explanation": "Prolix means using too many words, tediously. A restless audience tells you the talk dragged on.",
-    "high_yield": false,
-    "tags": [
-      "context"
-    ]
-  },
-  {
-    "id": "A-eng_vocab-041",
-    "section": "A",
-    "topic": "eng_vocab",
-    "difficulty": "medium",
-    "question": "Choose the option that best gives the meaning of the word in quotes as used in the sentence. The farmer earned a 'meagre' income from the dry season's crop.",
-    "options": [
-      "steady and secure",
-      "large and growing",
-      "unexpected",
-      "small and inadequate"
+      "Conformity",
+      "Approval",
+      "Hatred",
+      "Deviation"
     ],
     "answer": 3,
-    "explanation": "Meagre means lacking in quantity or quality. A dry season suggests a poor harvest and therefore a small income.",
-    "high_yield": false,
-    "tags": [
-      "context"
-    ]
-  },
-  {
-    "id": "A-eng_vocab-042",
-    "section": "A",
-    "topic": "eng_vocab",
-    "difficulty": "easy",
-    "question": "Choose the option that best gives the meaning of the word in quotes as used in the sentence. The detective 'scrutinised' the footprints before drawing any conclusion.",
-    "options": [
-      "photographed quickly",
-      "walked across",
-      "ordered to be removed",
-      "examined closely"
-    ],
-    "answer": 3,
-    "explanation": "To scrutinise is to inspect something with great care. Drawing a conclusion afterwards implies careful study.",
-    "high_yield": false,
-    "tags": [
-      "context"
-    ]
-  },
-  {
-    "id": "A-eng_vocab-043",
-    "section": "A",
-    "topic": "eng_vocab",
-    "difficulty": "easy",
-    "question": "Choose the correct word to complete the sentence: The new tax will ______ small traders badly.",
-    "options": [
-      "effect",
-      "affected",
-      "affect",
-      "effects"
-    ],
-    "answer": 2,
-    "explanation": "'Affect' is the verb meaning to influence; 'effect' is normally a noun (the result). After 'will' a base-form verb is needed.",
+    "explanation": "ABERRATION means a departure from what is normal, so 'Deviation' is the closest in meaning. 'Conformity' is the opposite; 'Hatred' is 'abhorrence', a look-alike.",
     "high_yield": true,
     "tags": [
-      "confusable"
-    ]
-  },
-  {
-    "id": "A-eng_vocab-044",
-    "section": "A",
-    "topic": "eng_vocab",
-    "difficulty": "easy",
-    "question": "Choose the correct word to complete the sentence: Please ______ my sincere apology for the delay.",
-    "options": [
-      "except",
-      "expect",
-      "exempt",
-      "accept"
+      "synonym"
     ],
-    "answer": 3,
-    "explanation": "'Accept' means to receive willingly; 'except' means excluding, so it cannot take an object like 'apology' here.",
-    "high_yield": false,
-    "tags": [
-      "confusable"
-    ]
+    "source_pattern": "synonym: one capital word, four one-word options"
   },
   {
-    "id": "A-eng_vocab-045",
+    "id": "A-eng_vocab-061",
     "section": "A",
     "topic": "eng_vocab",
     "difficulty": "medium",
-    "question": "Choose the correct word to complete the sentence: She refused to compromise her ______ even under pressure.",
+    "question": "Choose the word closest in meaning to the word in capitals: TENACIOUS",
     "options": [
-      "principals",
-      "principle's",
-      "principles",
-      "principalities"
+      "Fragile",
+      "Violent",
+      "Persistent",
+      "Nervous"
     ],
     "answer": 2,
-    "explanation": "'Principle' (a rule or belief) is a noun; 'principal' means head of a school or chief. A plural of beliefs requires 'principles'.",
+    "explanation": "TENACIOUS means holding on firmly, not giving up (ten = hold), so 'Persistent' is the closest in meaning. None of the other options carries the idea of not giving up.",
     "high_yield": true,
     "tags": [
-      "confusable"
-    ]
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
   },
   {
-    "id": "A-eng_vocab-046",
+    "id": "A-eng_vocab-062",
     "section": "A",
     "topic": "eng_vocab",
     "difficulty": "easy",
-    "question": "Choose the correct word to complete the sentence: The shop sells notebooks, pens and other ______.",
+    "question": "Choose the word closest in meaning to the word in capitals: ABUNDANT",
     "options": [
-      "stationary",
-      "stationery",
-      "stationer",
-      "stationing"
+      "Useful",
+      "Scarce",
+      "Plentiful",
+      "Costly"
     ],
-    "answer": 1,
-    "explanation": "'Stationery' (with e) means writing material; 'stationary' (with a) means not moving. Tip: e for envelope.",
-    "high_yield": false,
+    "answer": 2,
+    "explanation": "ABUNDANT means present in large quantity, so 'Plentiful' is the closest in meaning. 'Scarce' is the opposite, placed as the trap.",
+    "high_yield": true,
     "tags": [
-      "confusable"
-    ]
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
   },
   {
-    "id": "A-eng_vocab-047",
+    "id": "A-eng_vocab-063",
     "section": "A",
     "topic": "eng_vocab",
     "difficulty": "medium",
-    "question": "Choose the correct word to complete the sentence: The sauce is a perfect ______ to the grilled fish.",
+    "question": "Choose the word closest in meaning to the word in capitals: ELOQUENT",
     "options": [
-      "compliment",
-      "complement",
-      "complaint",
-      "complication"
+      "Hesitant",
+      "Elegant",
+      "Silent",
+      "Articulate"
     ],
-    "answer": 1,
-    "explanation": "'Complement' means something that completes or goes well with another; 'compliment' is a polite remark of praise.",
-    "high_yield": false,
+    "answer": 3,
+    "explanation": "ELOQUENT means fluent and persuasive in speech (loqu = speak), so 'Articulate' is the closest in meaning. 'Elegant' only looks similar; 'Silent' and 'Hesitant' are on the opposite side.",
+    "high_yield": true,
     "tags": [
-      "confusable"
-    ]
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
   },
   {
-    "id": "A-eng_vocab-048",
+    "id": "A-eng_vocab-064",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word closest in meaning to the word in capitals: HASTEN",
+    "options": [
+      "Hurry",
+      "Hesitate",
+      "Hate",
+      "Delay"
+    ],
+    "answer": 0,
+    "explanation": "HASTEN means to move or act quickly, so 'Hurry' is the closest in meaning. 'Delay' is the opposite, placed as the trap.",
+    "high_yield": true,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-065",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: DILIGENT",
+    "options": [
+      "Industrious",
+      "Honest",
+      "Lazy",
+      "Clever"
+    ],
+    "answer": 0,
+    "explanation": "DILIGENT means hard-working and careful, so 'Industrious' is the closest in meaning. 'Lazy' is the opposite, placed as the trap.",
+    "high_yield": true,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-066",
     "section": "A",
     "topic": "eng_vocab",
     "difficulty": "hard",
-    "question": "Choose the correct word to complete the sentence: The lawyer's questions were designed to ______ a confession.",
+    "question": "Choose the word closest in meaning to the word in capitals: LACONIC",
     "options": [
-      "illicit",
-      "illustrate",
-      "elicit",
-      "elude"
+      "Dull",
+      "Lazy",
+      "Wordy",
+      "Brief"
     ],
-    "answer": 2,
-    "explanation": "'Elicit' means to draw out a response; 'illicit' means illegal. They sound alike but differ in meaning.",
-    "high_yield": false,
-    "tags": [
-      "confusable"
-    ]
-  },
-  {
-    "id": "A-eng_vocab-049",
-    "section": "A",
-    "topic": "eng_vocab",
-    "difficulty": "medium",
-    "question": "Choose the correct word to complete the sentence: Before signing the contract he sought legal ______.",
-    "options": [
-      "council",
-      "counsel",
-      "consul",
-      "console"
-    ],
-    "answer": 1,
-    "explanation": "'Counsel' means advice (or a lawyer); 'council' is an assembly; 'consul' is an official abroad.",
-    "high_yield": false,
-    "tags": [
-      "confusable"
-    ]
-  },
-  {
-    "id": "A-eng_vocab-050",
-    "section": "A",
-    "topic": "eng_vocab",
-    "difficulty": "medium",
-    "question": "Choose the correct word to complete the sentence: The sudden rise in fuel prices had a serious ______ on transport costs.",
-    "options": [
-      "affect",
-      "effect",
-      "affects",
-      "effected"
-    ],
-    "answer": 1,
-    "explanation": "Here a noun is needed after 'a serious', and the noun meaning 'result' is 'effect'. 'Affect' as a noun is a rare psychology term.",
+    "answer": 3,
+    "explanation": "LACONIC means using very few words, so 'Brief' is the closest in meaning. 'Wordy' is the opposite; 'Lazy' is a guess from the sound of the word.",
     "high_yield": true,
     "tags": [
-      "confusable"
-    ]
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-067",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: CORPULENT",
+    "options": [
+      "Wealthy",
+      "Obese",
+      "Corrupt",
+      "Slim"
+    ],
+    "answer": 1,
+    "explanation": "CORPULENT means fat, having a bulky body, so 'Obese' is the closest in meaning. 'Slim' is the opposite; 'Corrupt' only looks similar.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-068",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "hard",
+    "question": "Choose the word closest in meaning to the word in capitals: EMBEZZLE",
+    "options": [
+      "Decorate",
+      "Invest",
+      "Misappropriate",
+      "Donate"
+    ],
+    "answer": 2,
+    "explanation": "EMBEZZLE means to steal money placed in one's trust, so 'Misappropriate' is the closest in meaning. 'Decorate' is 'embellish', a look-alike.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-069",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: STRINGENT",
+    "options": [
+      "Strict",
+      "Narrow",
+      "Lenient",
+      "Costly"
+    ],
+    "answer": 0,
+    "explanation": "STRINGENT means strict and precise (of rules), so 'Strict' is the closest in meaning. 'Lenient' is the opposite, placed as the trap.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-070",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: ADVERSITY",
+    "options": [
+      "Enemy",
+      "Publicity",
+      "Misfortune",
+      "Variety"
+    ],
+    "answer": 2,
+    "explanation": "ADVERSITY means a state of hardship or bad luck, so 'Misfortune' is the closest in meaning. 'Enemy' is 'adversary' and 'Publicity' is 'advertisement', both look-alikes.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-071",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: LETHAL",
+    "options": [
+      "Legal",
+      "Deadly",
+      "Sleepy",
+      "Harmless"
+    ],
+    "answer": 1,
+    "explanation": "LETHAL means able to cause death, so 'Deadly' is the closest in meaning. 'Harmless' is the opposite; 'Sleepy' is 'lethargic', a look-alike.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-072",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: INSOLVENT",
+    "options": [
+      "Wealthy",
+      "Unsolved",
+      "Bankrupt",
+      "Rude"
+    ],
+    "answer": 2,
+    "explanation": "INSOLVENT means unable to pay one's debts, so 'Bankrupt' is the closest in meaning. 'Rude' is 'insolent', a look-alike; 'Wealthy' is on the opposite side.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-073",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "hard",
+    "question": "Choose the word closest in meaning to the word in capitals: CAJOLE",
+    "options": [
+      "Scold",
+      "Coax",
+      "Mock",
+      "Trap"
+    ],
+    "answer": 1,
+    "explanation": "CAJOLE means to persuade by flattery or gentle urging, so 'Coax' is the closest in meaning. The other options are all unfriendly actions, while cajoling is gentle persuasion.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-074",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: MOROSE",
+    "options": [
+      "Gloomy",
+      "Lazy",
+      "Cheerful",
+      "Greedy"
+    ],
+    "answer": 0,
+    "explanation": "MOROSE means sullen and bad-tempered, so 'Gloomy' is the closest in meaning. 'Cheerful' is the opposite, placed as the trap.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-075",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: TEPID",
+    "options": [
+      "Timid",
+      "Frozen",
+      "Lukewarm",
+      "Boiling"
+    ],
+    "answer": 2,
+    "explanation": "TEPID means slightly warm; also half-hearted, so 'Lukewarm' is the closest in meaning. 'Timid' is a look-alike; 'Boiling' and 'Frozen' are the two extremes.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-076",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: INTIMIDATE",
+    "options": [
+      "Imitate",
+      "Frighten",
+      "Invite",
+      "Encourage"
+    ],
+    "answer": 1,
+    "explanation": "INTIMIDATE means to frighten someone into doing something, so 'Frighten' is the closest in meaning. 'Imitate' is a look-alike and 'Encourage' is nearly the opposite.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-077",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word opposite in meaning to the word in capitals: POWERFUL",
+    "options": [
+      "Noble",
+      "Weak",
+      "Simple",
+      "Mighty"
+    ],
+    "answer": 1,
+    "explanation": "POWERFUL means having great strength; the opposite is 'Weak'. 'Mighty' means the same as the stem word and is placed as the trap.",
+    "high_yield": true,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-078",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word opposite in meaning to the word in capitals: VOLUNTARY",
+    "options": [
+      "Honorary",
+      "Compulsory",
+      "Willing",
+      "Sudden"
+    ],
+    "answer": 1,
+    "explanation": "VOLUNTARY means done by one's own choice; the opposite is 'Compulsory'. 'Willing' means the same as the stem word and is placed as the trap.",
+    "high_yield": true,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-079",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: SACRED",
+    "options": [
+      "Profane",
+      "Secret",
+      "Holy",
+      "Frightened"
+    ],
+    "answer": 0,
+    "explanation": "SACRED means holy, connected with religion; the opposite is 'Profane'. 'Holy' is a synonym; 'Secret' and 'Frightened' (scared) are look-alikes.",
+    "high_yield": true,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-080",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word opposite in meaning to the word in capitals: PRAISE",
+    "options": [
+      "Condemn",
+      "Request",
+      "Applaud",
+      "Reward"
+    ],
+    "answer": 0,
+    "explanation": "PRAISE means to express approval of; the opposite is 'Condemn'. 'Applaud' means the same as the stem word and is placed as the trap.",
+    "high_yield": true,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-081",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word opposite in meaning to the word in capitals: ARRIVAL",
+    "options": [
+      "Journey",
+      "Departure",
+      "Entry",
+      "Delay"
+    ],
+    "answer": 1,
+    "explanation": "ARRIVAL means the act of reaching a place; the opposite is 'Departure'. 'Entry' means the same as the stem word and is placed as the trap.",
+    "high_yield": true,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-082",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word opposite in meaning to the word in capitals: PERMANENT",
+    "options": [
+      "Temporary",
+      "Regular",
+      "Lasting",
+      "Complete"
+    ],
+    "answer": 0,
+    "explanation": "PERMANENT means lasting for ever; the opposite is 'Temporary'. 'Lasting' means the same as the stem word and is placed as the trap.",
+    "high_yield": true,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-083",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: HAUGHTY",
+    "options": [
+      "Healthy",
+      "Proud",
+      "Humble",
+      "Hasty"
+    ],
+    "answer": 2,
+    "explanation": "HAUGHTY means proud and looking down on others; the opposite is 'Humble'. 'Proud' means the same as the stem word and is placed as the trap.",
+    "high_yield": true,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-084",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: FRUGAL",
+    "options": [
+      "Honest",
+      "Extravagant",
+      "Fragile",
+      "Thrifty"
+    ],
+    "answer": 1,
+    "explanation": "FRUGAL means careful to spend little; the opposite is 'Extravagant'. 'Thrifty' means the same as the stem word and is placed as the trap.",
+    "high_yield": true,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-085",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: BENEVOLENT",
+    "options": [
+      "Malevolent",
+      "Careless",
+      "Kind",
+      "Proud"
+    ],
+    "answer": 0,
+    "explanation": "BENEVOLENT means kind and wishing to do good; the opposite is 'Malevolent'. bene = good, mal = bad; 'Kind' is a synonym placed as the trap.",
+    "high_yield": true,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-086",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word opposite in meaning to the word in capitals: OPTIMISTIC",
+    "options": [
+      "Pessimistic",
+      "Energetic",
+      "Hopeful",
+      "Optional"
+    ],
+    "answer": 0,
+    "explanation": "OPTIMISTIC means expecting good things to happen; the opposite is 'Pessimistic'. 'Hopeful' means the same as the stem word and is placed as the trap.",
+    "high_yield": true,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-087",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: VERBOSE",
+    "options": [
+      "Boring",
+      "Loud",
+      "Concise",
+      "Wordy"
+    ],
+    "answer": 2,
+    "explanation": "VERBOSE means using more words than needed; the opposite is 'Concise'. 'Wordy' means the same as the stem word and is placed as the trap.",
+    "high_yield": true,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-088",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word opposite in meaning to the word in capitals: ENORMOUS",
+    "options": [
+      "Soft",
+      "Huge",
+      "Weak",
+      "Tiny"
+    ],
+    "answer": 3,
+    "explanation": "ENORMOUS means very large; the opposite is 'Tiny'. 'Huge' means the same as the stem word and is placed as the trap.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-089",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word opposite in meaning to the word in capitals: ARTIFICIAL",
+    "options": [
+      "Solid",
+      "Natural",
+      "Ancient",
+      "Synthetic"
+    ],
+    "answer": 1,
+    "explanation": "ARTIFICIAL means made by people, not natural; the opposite is 'Natural'. 'Synthetic' means the same as the stem word and is placed as the trap.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-090",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "hard",
+    "question": "Choose the word opposite in meaning to the word in capitals: EXODUS",
+    "options": [
+      "Influx",
+      "Departure",
+      "Journey",
+      "Crowd"
+    ],
+    "answer": 0,
+    "explanation": "EXODUS means a mass departure of people; the opposite is 'Influx'. 'Influx' is an arrival of many people; 'Departure' is a synonym placed as the trap.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-091",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: RELINQUISH",
+    "options": [
+      "Punish",
+      "Relax",
+      "Abandon",
+      "Retain"
+    ],
+    "answer": 3,
+    "explanation": "RELINQUISH means to give up; the opposite is 'Retain'. 'Abandon' means the same as the stem word and is placed as the trap.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-092",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word opposite in meaning to the word in capitals: MORTAL",
+    "options": [
+      "Deadly",
+      "Moral",
+      "Immortal",
+      "Human"
+    ],
+    "answer": 2,
+    "explanation": "MORTAL means certain to die; the opposite is 'Immortal'. 'Deadly' is another sense of the stem word; 'Moral' is a look-alike.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-093",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: FRAUDULENT",
+    "options": [
+      "Genuine",
+      "Frequent",
+      "Deceitful",
+      "Costly"
+    ],
+    "answer": 0,
+    "explanation": "FRAUDULENT means dishonest, intended to cheat; the opposite is 'Genuine'. 'Deceitful' means the same as the stem word and is placed as the trap.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-094",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "hard",
+    "question": "Choose the word opposite in meaning to the word in capitals: CULPABLE",
+    "options": [
+      "Innocent",
+      "Capable",
+      "Guilty",
+      "Careless"
+    ],
+    "answer": 0,
+    "explanation": "CULPABLE means deserving blame; the opposite is 'Innocent'. 'Guilty' is a synonym; 'Capable' is a look-alike.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-095",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word opposite in meaning to the word in capitals: GRACEFUL",
+    "options": [
+      "Miserly",
+      "Awkward",
+      "Elegant",
+      "Thankful"
+    ],
+    "answer": 1,
+    "explanation": "GRACEFUL means moving in a smooth, attractive way; the opposite is 'Awkward'. 'Elegant' is a synonym; 'Thankful' is 'grateful', a look-alike.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-096",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: VANITY",
+    "options": [
+      "Sanity",
+      "Humility",
+      "Pride",
+      "Beauty"
+    ],
+    "answer": 1,
+    "explanation": "VANITY means too much pride in oneself; the opposite is 'Humility'. 'Pride' means the same as the stem word and is placed as the trap.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-097",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: LIABILITY",
+    "options": [
+      "Ability",
+      "Debt",
+      "Duty",
+      "Asset"
+    ],
+    "answer": 3,
+    "explanation": "LIABILITY means something one owes or is responsible for; the opposite is 'Asset'. 'Debt' means the same as the stem word and is placed as the trap.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-098",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: PERTINENT",
+    "options": [
+      "Irrelevant",
+      "Permanent",
+      "Relevant",
+      "Stubborn"
+    ],
+    "answer": 0,
+    "explanation": "PERTINENT means relevant to the matter in hand; the opposite is 'Irrelevant'. 'Relevant' means the same as the stem word and is placed as the trap.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-099",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word opposite in meaning to the word in capitals: BARREN",
+    "options": [
+      "Wild",
+      "Sterile",
+      "Empty",
+      "Fertile"
+    ],
+    "answer": 3,
+    "explanation": "BARREN means unable to produce crops or fruit; the opposite is 'Fertile'. 'Sterile' means the same as the stem word and is placed as the trap.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-100",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: BOISTEROUS",
+    "options": [
+      "Rowdy",
+      "Quiet",
+      "Brave",
+      "Greedy"
+    ],
+    "answer": 1,
+    "explanation": "BOISTEROUS means noisy and full of energy; the opposite is 'Quiet'. 'Rowdy' means the same as the stem word and is placed as the trap.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-101",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: HAPHAZARD",
+    "options": [
+      "Random",
+      "Fortunate",
+      "Dangerous",
+      "Systematic"
+    ],
+    "answer": 3,
+    "explanation": "HAPHAZARD means without any plan or order; the opposite is 'Systematic'. 'Random' is a synonym; 'Dangerous' plays on 'hazard'.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-102",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "hard",
+    "question": "Choose the word opposite in meaning to the word in capitals: URBANE",
+    "options": [
+      "Refined",
+      "Crude",
+      "Urgent",
+      "Modern"
+    ],
+    "answer": 1,
+    "explanation": "URBANE means polite and refined in manner; the opposite is 'Crude'. 'Refined' is a synonym; 'Modern' is a guess from the look-alike 'urban' and 'Urgent' only sounds similar.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-103",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "hard",
+    "question": "Choose the word opposite in meaning to the word in capitals: DISPARAGE",
+    "options": [
+      "Discourage",
+      "Belittle",
+      "Praise",
+      "Separate"
+    ],
+    "answer": 2,
+    "explanation": "DISPARAGE means to speak of someone as being of little worth; the opposite is 'Praise'. 'Belittle' means the same as the stem word and is placed as the trap.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-104",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: ACQUIT",
+    "options": [
+      "Obtain",
+      "Resign",
+      "Release",
+      "Convict"
+    ],
+    "answer": 3,
+    "explanation": "ACQUIT means to declare someone not guilty; the opposite is 'Convict'. 'Obtain' is 'acquire' and 'Resign' is 'quit', both look-alikes.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-105",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word opposite in meaning to the word in capitals: DETERIORATE",
+    "options": [
+      "Delay",
+      "Improve",
+      "Worsen",
+      "Prevent"
+    ],
+    "answer": 1,
+    "explanation": "DETERIORATE means to become worse; the opposite is 'Improve'. 'Worsen' means the same as the stem word and is placed as the trap.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-106",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: OBSTRUCT",
+    "options": [
+      "Observe",
+      "Construct",
+      "Assist",
+      "Hinder"
+    ],
+    "answer": 3,
+    "explanation": "OBSTRUCT means to block or get in the way of, so 'Hinder' is the closest in meaning. 'Assist' is the opposite; 'Construct' and 'Observe' only look similar.",
+    "high_yield": true,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-107",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: SALIENT",
+    "options": [
+      "Silent",
+      "Minor",
+      "Salty",
+      "Prominent"
+    ],
+    "answer": 3,
+    "explanation": "SALIENT means most noticeable or important, so 'Prominent' is the closest in meaning. 'Minor' is the opposite; 'Silent' and 'Salty' are look-alikes.",
+    "high_yield": true,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-108",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: COMMEND",
+    "options": [
+      "Begin",
+      "Praise",
+      "Command",
+      "Blame"
+    ],
+    "answer": 1,
+    "explanation": "COMMEND means to praise formally, so 'Praise' is the closest in meaning. 'Blame' is the opposite; 'Command' is a look-alike and 'Begin' is 'commence'.",
+    "high_yield": true,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-109",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word closest in meaning to the word in capitals: ANNOY",
+    "options": [
+      "Announce",
+      "Ignore",
+      "Irritate",
+      "Please"
+    ],
+    "answer": 2,
+    "explanation": "ANNOY means to make someone slightly angry, so 'Irritate' is the closest in meaning. 'Please' is the opposite, placed as the trap.",
+    "high_yield": true,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-110",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: WILFUL",
+    "options": [
+      "Accidental",
+      "Cheerful",
+      "Deliberate",
+      "Wishful"
+    ],
+    "answer": 2,
+    "explanation": "WILFUL means done on purpose; also determined to have one's own way, so 'Deliberate' is the closest in meaning. 'Accidental' is the opposite; 'Wishful' only looks similar.",
+    "high_yield": true,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-111",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word closest in meaning to the word in capitals: NECESSARY",
+    "options": [
+      "Sufficient",
+      "Optional",
+      "Useful",
+      "Essential"
+    ],
+    "answer": 3,
+    "explanation": "NECESSARY means needed, that cannot be done without, so 'Essential' is the closest in meaning. 'Optional' is the opposite; a thing can be 'Useful' without being needed.",
+    "high_yield": true,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-112",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: AMICABLE",
+    "options": [
+      "Anxious",
+      "Friendly",
+      "Capable",
+      "Hostile"
+    ],
+    "answer": 1,
+    "explanation": "AMICABLE means friendly and without quarrelling, so 'Friendly' is the closest in meaning. 'Hostile' is the opposite, placed as the trap.",
+    "high_yield": true,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-113",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word closest in meaning to the word in capitals: ARROGANT",
+    "options": [
+      "Ignorant",
+      "Haughty",
+      "Modest",
+      "Elegant"
+    ],
+    "answer": 1,
+    "explanation": "ARROGANT means proud in an unpleasant way, so 'Haughty' is the closest in meaning. 'Modest' is the opposite; 'Ignorant' and 'Elegant' only sound similar.",
+    "high_yield": true,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-114",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word closest in meaning to the word in capitals: HUMBLE",
+    "options": [
+      "Proud",
+      "Clumsy",
+      "Honest",
+      "Modest"
+    ],
+    "answer": 3,
+    "explanation": "HUMBLE means not proud, having a low opinion of one's own importance, so 'Modest' is the closest in meaning. 'Proud' is the opposite, placed as the trap.",
+    "high_yield": true,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-115",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word closest in meaning to the word in capitals: CURIOUS",
+    "options": [
+      "Inquisitive",
+      "Furious",
+      "Cautious",
+      "Indifferent"
+    ],
+    "answer": 0,
+    "explanation": "CURIOUS means eager to know or learn, so 'Inquisitive' is the closest in meaning. 'Indifferent' is the opposite; 'Furious' and 'Cautious' only sound similar.",
+    "high_yield": true,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-116",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "hard",
+    "question": "Choose the word closest in meaning to the word in capitals: ANOMALY",
+    "options": [
+      "Normality",
+      "Hostility",
+      "Irregularity",
+      "Anonymity"
+    ],
+    "answer": 2,
+    "explanation": "ANOMALY means something that differs from what is normal, so 'Irregularity' is the closest in meaning. 'Normality' is the opposite; 'Hostility' is 'animosity' and 'Anonymity' is another look-alike.",
+    "high_yield": true,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-117",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: EXTRAVAGANT",
+    "options": [
+      "Elegant",
+      "Economical",
+      "Irrelevant",
+      "Lavish"
+    ],
+    "answer": 3,
+    "explanation": "EXTRAVAGANT means spending or costing far too much, so 'Lavish' is the closest in meaning. 'Economical' is the opposite; 'Irrelevant' is 'extraneous', a look-alike.",
+    "high_yield": true,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-118",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: AUGMENT",
+    "options": [
+      "Reduce",
+      "Increase",
+      "Replace",
+      "Argue"
+    ],
+    "answer": 1,
+    "explanation": "AUGMENT means to make larger by adding to it, so 'Increase' is the closest in meaning. 'Reduce' is the opposite, placed as the trap.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-119",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: ROBUST",
+    "options": [
+      "Sturdy",
+      "Rusty",
+      "Frail",
+      "Rapid"
+    ],
+    "answer": 0,
+    "explanation": "ROBUST means strong and healthy; strongly built, so 'Sturdy' is the closest in meaning. 'Frail' is the opposite, placed as the trap.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-120",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word closest in meaning to the word in capitals: AUTHENTIC",
+    "options": [
+      "Genuine",
+      "Automatic",
+      "Ancient",
+      "Fake"
+    ],
+    "answer": 0,
+    "explanation": "AUTHENTIC means real, not copied, so 'Genuine' is the closest in meaning. 'Fake' is the opposite, placed as the trap.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-121",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: ADMONISH",
+    "options": [
+      "Admire",
+      "Reprimand",
+      "Praise",
+      "Admit"
+    ],
+    "answer": 1,
+    "explanation": "ADMONISH means to warn or scold firmly, so 'Reprimand' is the closest in meaning. 'Praise' is the opposite; 'Admire' and 'Admit' are look-alikes.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-122",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word closest in meaning to the word in capitals: BRITTLE",
+    "options": [
+      "Tough",
+      "Bitter",
+      "Bright",
+      "Fragile"
+    ],
+    "answer": 3,
+    "explanation": "BRITTLE means hard but easily broken, so 'Fragile' is the closest in meaning. 'Tough' is the opposite, placed as the trap.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-123",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: CALAMITY",
+    "options": [
+      "Blessing",
+      "Calmness",
+      "Disaster",
+      "Rumour"
+    ],
+    "answer": 2,
+    "explanation": "CALAMITY means an event that causes great damage or suffering, so 'Disaster' is the closest in meaning. 'Blessing' is the opposite; 'Calmness' only looks similar.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-124",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: CONCUR",
+    "options": [
+      "Conquer",
+      "Occur",
+      "Differ",
+      "Agree"
+    ],
+    "answer": 3,
+    "explanation": "CONCUR means to be of the same opinion, so 'Agree' is the closest in meaning. 'Differ' is the opposite; 'Conquer' and 'Occur' are sound-alikes.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-125",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: AUDACITY",
+    "options": [
+      "Honesty",
+      "Boldness",
+      "Cowardice",
+      "Loudness"
+    ],
+    "answer": 1,
+    "explanation": "AUDACITY means willingness to take bold risks, so 'Boldness' is the closest in meaning. 'Cowardice' is on the opposite side; 'Loudness' plays on 'audio'.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-126",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word closest in meaning to the word in capitals: APPARENT",
+    "options": [
+      "Evident",
+      "Parental",
+      "Hidden",
+      "Doubtful"
+    ],
+    "answer": 0,
+    "explanation": "APPARENT means easy to see or understand, so 'Evident' is the closest in meaning. 'Hidden' is the opposite, placed as the trap.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-127",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word closest in meaning to the word in capitals: BASHFUL",
+    "options": [
+      "Shy",
+      "Bold",
+      "Cheerful",
+      "Violent"
+    ],
+    "answer": 0,
+    "explanation": "BASHFUL means shy and easily embarrassed, so 'Shy' is the closest in meaning. 'Bold' is the opposite; 'Violent' plays on 'bash'.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-128",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: LAMENT",
+    "options": [
+      "Delay",
+      "Rejoice",
+      "Mourn",
+      "Decorate"
+    ],
+    "answer": 2,
+    "explanation": "LAMENT means to express grief or sorrow, so 'Mourn' is the closest in meaning. 'Rejoice' is the opposite, placed as the trap.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-129",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word closest in meaning to the word in capitals: RECKLESS",
+    "options": [
+      "Careful",
+      "Restless",
+      "Rash",
+      "Helpless"
+    ],
+    "answer": 2,
+    "explanation": "RECKLESS means not caring about danger or results, so 'Rash' is the closest in meaning. 'Careful' is the opposite; 'Restless' and 'Helpless' only look similar.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-130",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word closest in meaning to the word in capitals: FEEBLE",
+    "options": [
+      "Strong",
+      "Weak",
+      "Fearful",
+      "Foolish"
+    ],
+    "answer": 1,
+    "explanation": "FEEBLE means lacking strength, so 'Weak' is the closest in meaning. 'Strong' is the opposite, placed as the trap.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-131",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: PONDER",
+    "options": [
+      "Contemplate",
+      "Wander",
+      "Ignore",
+      "Praise"
+    ],
+    "answer": 0,
+    "explanation": "PONDER means to think about something carefully, so 'Contemplate' is the closest in meaning. 'Ignore' is the opposite idea; 'Wander' is a sound-alike.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-132",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "hard",
+    "question": "Choose the word closest in meaning to the word in capitals: VORACIOUS",
+    "options": [
+      "Lively",
+      "Fussy",
+      "Truthful",
+      "Greedy"
+    ],
+    "answer": 3,
+    "explanation": "VORACIOUS means wanting or eating great amounts of food, so 'Greedy' is the closest in meaning. 'Truthful' is 'veracious' and 'Lively' is 'vivacious', both look-alikes.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-133",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: PRECARIOUS",
+    "options": [
+      "Secure",
+      "Risky",
+      "Careful",
+      "Precious"
+    ],
+    "answer": 1,
+    "explanation": "PRECARIOUS means not safe or certain, so 'Risky' is the closest in meaning. 'Secure' is the opposite; 'Precious' only looks similar.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-134",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "hard",
+    "question": "Choose the word closest in meaning to the word in capitals: INDICT",
+    "options": [
+      "Accuse",
+      "Indicate",
+      "Acquit",
+      "Dictate"
+    ],
+    "answer": 0,
+    "explanation": "INDICT means to charge formally with a crime, so 'Accuse' is the closest in meaning. 'Acquit' is the opposite; 'Indicate' and 'Dictate' are look-alikes.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-135",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word closest in meaning to the word in capitals: ECSTATIC",
+    "options": [
+      "Eccentric",
+      "Miserable",
+      "Overjoyed",
+      "Motionless"
+    ],
+    "answer": 2,
+    "explanation": "ECSTATIC means extremely happy, so 'Overjoyed' is the closest in meaning. 'Miserable' is the opposite; 'Motionless' is 'static', a look-alike.",
+    "high_yield": false,
+    "tags": [
+      "synonym"
+    ],
+    "source_pattern": "synonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-136",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word opposite in meaning to the word in capitals: OPTIONAL",
+    "options": [
+      "Compulsory",
+      "Voluntary",
+      "Visual",
+      "Additional"
+    ],
+    "answer": 0,
+    "explanation": "OPTIONAL means that one may choose to do or not do; the opposite is 'Compulsory'. 'Voluntary' is on the same side as the stem word; 'Visual' is 'optical', a look-alike.",
+    "high_yield": true,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-137",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word opposite in meaning to the word in capitals: ALLOW",
+    "options": [
+      "Forbid",
+      "Follow",
+      "Permit",
+      "Assign"
+    ],
+    "answer": 0,
+    "explanation": "ALLOW means to let someone do something; the opposite is 'Forbid'. 'Permit' means the same as the stem word and is placed as the trap.",
+    "high_yield": true,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-138",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word opposite in meaning to the word in capitals: ATTRACT",
+    "options": [
+      "Repel",
+      "Attack",
+      "Collect",
+      "Allure"
+    ],
+    "answer": 0,
+    "explanation": "ATTRACT means to pull or draw towards oneself; the opposite is 'Repel'. 'Allure' means the same as the stem word and is placed as the trap.",
+    "high_yield": true,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-139",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: CONSTANT",
+    "options": [
+      "Variable",
+      "Steady",
+      "Instant",
+      "Loyal"
+    ],
+    "answer": 0,
+    "explanation": "CONSTANT means not changing; the opposite is 'Variable'. 'Steady' means the same as the stem word; 'Loyal' is another sense of it and 'Instant' only looks similar.",
+    "high_yield": true,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-140",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word opposite in meaning to the word in capitals: REJECT",
+    "options": [
+      "Refuse",
+      "Eject",
+      "Accept",
+      "Repeat"
+    ],
+    "answer": 2,
+    "explanation": "REJECT means to refuse to take or agree to; the opposite is 'Accept'. 'Refuse' means the same as the stem word and is placed as the trap.",
+    "high_yield": true,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-141",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word opposite in meaning to the word in capitals: CALM",
+    "options": [
+      "Gentle",
+      "Lazy",
+      "Peaceful",
+      "Agitated"
+    ],
+    "answer": 3,
+    "explanation": "CALM means quiet and not excited or upset; the opposite is 'Agitated'. 'Peaceful' means the same as the stem word and is placed as the trap.",
+    "high_yield": true,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-142",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: MALICIOUS",
+    "options": [
+      "Delicious",
+      "Suspicious",
+      "Spiteful",
+      "Benevolent"
+    ],
+    "answer": 3,
+    "explanation": "MALICIOUS means intended to harm others; the opposite is 'Benevolent'. 'Spiteful' means the same as the stem word; 'Delicious' and 'Suspicious' only sound similar.",
+    "high_yield": true,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-143",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: OPAQUE",
+    "options": [
+      "Dull",
+      "Cloudy",
+      "Transparent",
+      "Heavy"
+    ],
+    "answer": 2,
+    "explanation": "OPAQUE means not letting light through; the opposite is 'Transparent'. 'Cloudy' and 'Dull' are on the same side as the stem word.",
+    "high_yield": true,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-144",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "hard",
+    "question": "Choose the word opposite in meaning to the word in capitals: COPIOUS",
+    "options": [
+      "Plentiful",
+      "Careful",
+      "Imitated",
+      "Meagre"
+    ],
+    "answer": 3,
+    "explanation": "COPIOUS means in large amounts; the opposite is 'Meagre'. 'Plentiful' means the same as the stem word; 'Imitated' plays on 'copy'.",
+    "high_yield": true,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-145",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: PRIMITIVE",
+    "options": [
+      "Ancient",
+      "Crude",
+      "Advanced",
+      "Primary"
+    ],
+    "answer": 2,
+    "explanation": "PRIMITIVE means belonging to an early, simple stage of development; the opposite is 'Advanced'. 'Crude' and 'Ancient' are on the same side as the stem word; 'Primary' is a look-alike.",
+    "high_yield": true,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-146",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word opposite in meaning to the word in capitals: BLAME",
+    "options": [
+      "Punish",
+      "Praise",
+      "Complain",
+      "Accuse"
+    ],
+    "answer": 1,
+    "explanation": "BLAME means to say that someone is responsible for a fault; the opposite is 'Praise'. 'Accuse' means the same as the stem word and is placed as the trap.",
+    "high_yield": true,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-147",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: DURABLE",
+    "options": [
+      "Costly",
+      "Sturdy",
+      "Lasting",
+      "Flimsy"
+    ],
+    "answer": 3,
+    "explanation": "DURABLE means lasting a long time without breaking; the opposite is 'Flimsy'. 'Lasting' and 'Sturdy' are on the same side as the stem word.",
+    "high_yield": true,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-148",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: DELIBERATE",
+    "options": [
+      "Planned",
+      "Intentional",
+      "Delicate",
+      "Accidental"
+    ],
+    "answer": 3,
+    "explanation": "DELIBERATE means done on purpose; the opposite is 'Accidental'. 'Intentional' and 'Planned' mean the same as the stem word; 'Delicate' is a look-alike.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-149",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: ABOLISH",
+    "options": [
+      "Punish",
+      "Polish",
+      "Establish",
+      "Cancel"
+    ],
+    "answer": 2,
+    "explanation": "ABOLISH means to end a law or system officially; the opposite is 'Establish'. 'Cancel' is on the same side as the stem word; 'Polish' and 'Punish' are sound-alikes.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-150",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word opposite in meaning to the word in capitals: AMATEUR",
+    "options": [
+      "Beginner",
+      "Novice",
+      "Professional",
+      "Spectator"
+    ],
+    "answer": 2,
+    "explanation": "AMATEUR means one who does something for pleasure, not as a job; the opposite is 'Professional'. 'Novice' and 'Beginner' are on the same side as the stem word.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-151",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word opposite in meaning to the word in capitals: ASCEND",
+    "options": [
+      "Accept",
+      "Attend",
+      "Climb",
+      "Descend"
+    ],
+    "answer": 3,
+    "explanation": "ASCEND means to go up; the opposite is 'Descend'. 'Climb' is a synonym; 'Accept' is 'assent', a sound-alike.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-152",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: COMPETENT",
+    "options": [
+      "Competitive",
+      "Inept",
+      "Capable",
+      "Complete"
+    ],
+    "answer": 1,
+    "explanation": "COMPETENT means having the skill to do something well; the opposite is 'Inept'. 'Capable' is a synonym; 'Competitive' and 'Complete' are look-alikes.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-153",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word opposite in meaning to the word in capitals: CONFESS",
+    "options": [
+      "Deny",
+      "Forgive",
+      "Admit",
+      "Confuse"
+    ],
+    "answer": 0,
+    "explanation": "CONFESS means to admit that one has done wrong; the opposite is 'Deny'. 'Admit' means the same as the stem word and is placed as the trap.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-154",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: BENIGN",
+    "options": [
+      "Malignant",
+      "Harmless",
+      "Boring",
+      "Gentle"
+    ],
+    "answer": 0,
+    "explanation": "BENIGN means gentle; not harmful; the opposite is 'Malignant'. bene = good, mal = bad; 'Harmless' and 'Gentle' are on the same side as the stem word.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-155",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word opposite in meaning to the word in capitals: ADEQUATE",
+    "options": [
+      "Accurate",
+      "Insufficient",
+      "Enough",
+      "Equal"
+    ],
+    "answer": 1,
+    "explanation": "ADEQUATE means enough for the purpose; the opposite is 'Insufficient'. 'Enough' means the same as the stem word and is placed as the trap.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-156",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: BLEAK",
+    "options": [
+      "Gloomy",
+      "Barren",
+      "Cheerful",
+      "Weak"
+    ],
+    "answer": 2,
+    "explanation": "BLEAK means bare and without hope; the opposite is 'Cheerful'. 'Gloomy' and 'Barren' are on the same side as the stem word.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-157",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: ADAMANT",
+    "options": [
+      "Furious",
+      "Stubborn",
+      "Flexible",
+      "Adjacent"
+    ],
+    "answer": 2,
+    "explanation": "ADAMANT means refusing to change one's mind; the opposite is 'Flexible'. 'Stubborn' means the same as the stem word and is placed as the trap.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-158",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "hard",
+    "question": "Choose the word opposite in meaning to the word in capitals: GREGARIOUS",
+    "options": [
+      "Sociable",
+      "Reclusive",
+      "Greedy",
+      "Outrageous"
+    ],
+    "answer": 1,
+    "explanation": "GREGARIOUS means fond of company; the opposite is 'Reclusive'. 'Sociable' is a synonym; 'Outrageous' is 'egregious', a look-alike.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-159",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "hard",
+    "question": "Choose the word opposite in meaning to the word in capitals: EVASIVE",
+    "options": [
+      "Vague",
+      "Shifty",
+      "Frank",
+      "Aggressive"
+    ],
+    "answer": 2,
+    "explanation": "EVASIVE means avoiding a direct answer; the opposite is 'Frank'. 'Vague' and 'Shifty' are on the same side as the stem word; 'Aggressive' is 'invasive', a look-alike.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-160",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: TANGIBLE",
+    "options": [
+      "Concrete",
+      "Abstract",
+      "Solid",
+      "Twisted"
+    ],
+    "answer": 1,
+    "explanation": "TANGIBLE means that can be touched; real; the opposite is 'Abstract'. 'Concrete' and 'Solid' are on the same side as the stem word; 'Twisted' is 'tangled'.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-161",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "hard",
+    "question": "Choose the word opposite in meaning to the word in capitals: INSIPID",
+    "options": [
+      "Tasty",
+      "Dull",
+      "Foolish",
+      "Bland"
+    ],
+    "answer": 0,
+    "explanation": "INSIPID means having almost no taste; dull; the opposite is 'Tasty'. 'Bland' and 'Dull' mean the same as the stem word.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-162",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "hard",
+    "question": "Choose the word opposite in meaning to the word in capitals: GULLIBLE",
+    "options": [
+      "Guilty",
+      "Sceptical",
+      "Greedy",
+      "Naive"
+    ],
+    "answer": 1,
+    "explanation": "GULLIBLE means easily tricked into believing things; the opposite is 'Sceptical'. 'Naive' is a synonym; 'Guilty' only looks similar.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-163",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: FICKLE",
+    "options": [
+      "Changeable",
+      "Steadfast",
+      "Fierce",
+      "Feeble"
+    ],
+    "answer": 1,
+    "explanation": "FICKLE means changing one's mind or loyalty often; the opposite is 'Steadfast'. 'Changeable' means the same as the stem word and is placed as the trap.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-164",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "medium",
+    "question": "Choose the word opposite in meaning to the word in capitals: VIRTUOUS",
+    "options": [
+      "Skilful",
+      "Righteous",
+      "Unreal",
+      "Wicked"
+    ],
+    "answer": 3,
+    "explanation": "VIRTUOUS means morally good; the opposite is 'Wicked'. 'Righteous' is a synonym; 'Skilful' is 'virtuoso' and 'Unreal' is 'virtual', both look-alikes.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
+  },
+  {
+    "id": "A-eng_vocab-165",
+    "section": "A",
+    "topic": "eng_vocab",
+    "difficulty": "easy",
+    "question": "Choose the word opposite in meaning to the word in capitals: STATIONARY",
+    "options": [
+      "Mobile",
+      "Still",
+      "Regular",
+      "Fixed"
+    ],
+    "answer": 0,
+    "explanation": "STATIONARY means not moving; the opposite is 'Mobile'. 'Fixed' and 'Still' mean the same as the stem word.",
+    "high_yield": false,
+    "tags": [
+      "antonym"
+    ],
+    "source_pattern": "antonym: one capital word, four one-word options"
   }
 ]

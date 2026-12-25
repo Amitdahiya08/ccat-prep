@@ -3,59 +3,61 @@
     "id": "B-os_mem-001",
     "section": "B",
     "topic": "os_mem",
-    "difficulty": "easy",
-    "question": "External fragmentation is NOT a problem in which memory-management scheme?",
+    "difficulty": "medium",
+    "question": "Which memory-management scheme does NOT suffer from external fragmentation?",
     "options": [
-      "Variable-size partitions",
-      "Pure segmentation",
-      "Contiguous allocation of whole processes",
-      "Paging"
+      "Paging",
+      "Segmentation",
+      "Variable-size partitioning",
+      "Contiguous allocation with first fit"
     ],
-    "answer": 3,
-    "explanation": "Paging uses equal-size frames, so any free frame fits any page; only the last page of a process wastes space (internal fragmentation). Variable-size schemes leave scattered holes.",
+    "answer": 0,
+    "explanation": "In paging any free frame can be given to any page, so free memory is never left in unusable scattered holes. Paging can still have internal fragmentation in the last page.",
     "high_yield": true,
     "tags": [
+      "paging",
       "fragmentation"
     ],
-    "source_pattern": "paging and fragmentation"
+    "source_pattern": "paging avoids external fragmentation"
   },
   {
     "id": "B-os_mem-002",
     "section": "B",
     "topic": "os_mem",
-    "difficulty": "easy",
-    "question": "Internal fragmentation arises when",
+    "difficulty": "medium",
+    "question": "Internal fragmentation occurs when",
     "options": [
-      "the memory given to a process is larger than it needs",
-      "free blocks are scattered across memory",
-      "the TLB is full",
-      "page tables are shared"
+      "free memory is broken into small holes scattered between processes",
+      "a page that is not in memory is referenced",
+      "two processes try to use the same frame",
+      "the memory allocated to a process is slightly larger than the memory it requested"
     ],
-    "answer": 0,
-    "explanation": "The unused space sits inside the allocated unit (for example the tail of a page), so it cannot be given to another process.",
+    "answer": 3,
+    "explanation": "The unused space inside an allocated block is internal fragmentation. Free holes scattered between allocated blocks are external fragmentation.",
     "high_yield": false,
     "tags": [
       "fragmentation"
-    ]
+    ],
+    "source_pattern": "internal vs external fragmentation"
   },
   {
     "id": "B-os_mem-003",
     "section": "B",
     "topic": "os_mem",
     "difficulty": "medium",
-    "question": "Belady's anomaly, where more page frames cause more page faults, can occur in",
+    "question": "Which page-replacement algorithm suffers from Belady's anomaly?",
     "options": [
-      "LRU page replacement",
-      "FIFO page replacement",
-      "Optimal page replacement",
-      "Both LRU and Optimal"
+      "FIFO",
+      "LRU",
+      "Optimal",
+      "None of these three"
     ],
-    "answer": 1,
-    "explanation": "FIFO is not a stack algorithm, so the set of resident pages with n frames need not be a subset of the set with n+1 frames. LRU and optimal are stack algorithms and never show the anomaly.",
-    "high_yield": true,
+    "answer": 0,
+    "explanation": "With FIFO, giving a process more frames can sometimes produce more page faults (Belady's anomaly). LRU and Optimal never show it.",
+    "high_yield": false,
     "tags": [
-      "belady",
-      "fifo"
+      "page-replacement",
+      "belady"
     ],
     "source_pattern": "Belady's anomaly"
   },
@@ -64,174 +66,474 @@
     "section": "B",
     "topic": "os_mem",
     "difficulty": "medium",
-    "question": "Thrashing is a condition in which",
+    "question": "Thrashing is a situation in which",
     "options": [
-      "the CPU runs at 100% in user mode",
-      "memory is never fully used",
-      "the system spends most of its time paging rather than executing",
-      "page tables grow without limit"
+      "the system spends more time in paging than in executing processes",
+      "the CPU is kept busy executing user processes",
+      "free memory is scattered in small holes",
+      "two processes wait for each other's resources"
     ],
-    "answer": 2,
-    "explanation": "When processes lack enough frames for their working sets, they fault constantly, CPU utilisation drops and the OS may wrongly admit more processes, making it worse.",
+    "answer": 0,
+    "explanation": "Thrashing means very high paging activity: processes keep faulting, so the CPU does little useful work. Waiting for each other's resources is deadlock.",
     "high_yield": true,
     "tags": [
       "thrashing"
     ],
-    "source_pattern": "thrashing symptoms"
-  },
-  {
-    "id": "B-os_mem-005",
-    "section": "B",
-    "topic": "os_mem",
-    "difficulty": "medium",
-    "question": "The working-set model is used mainly to",
-    "options": [
-      "schedule disk requests",
-      "allocate inode numbers",
-      "synchronise threads",
-      "decide how many frames each process needs and prevent thrashing"
-    ],
-    "answer": 3,
-    "explanation": "The working set is the pages referenced in the last delta references. If the sum of working sets exceeds available frames, the OS suspends a process rather than letting all thrash.",
-    "high_yield": false,
-    "tags": [
-      "working-set"
-    ]
-  },
-  {
-    "id": "B-os_mem-006",
-    "section": "B",
-    "topic": "os_mem",
-    "difficulty": "medium",
-    "question": "A segment table gives segment 2 a base of 4300 and a limit of 400. What happens for logical address (segment 2, offset 450)?",
-    "options": [
-      "A trap occurs because the offset exceeds the limit",
-      "Physical address 4750 is accessed",
-      "Physical address 4300 is accessed",
-      "The offset wraps around to 50"
-    ],
-    "answer": 0,
-    "explanation": "The hardware compares the offset with the limit first; 450 >= 400 causes an addressing-error trap. Adding the base (4750) happens only for offsets below the limit.",
-    "high_yield": true,
-    "tags": [
-      "segmentation"
-    ],
-    "source_pattern": "segment table limit check"
-  },
-  {
-    "id": "B-os_mem-007",
-    "section": "B",
-    "topic": "os_mem",
-    "difficulty": "medium",
-    "question": "On a context switch to another process, a TLB without address-space identifiers must be",
-    "options": [
-      "doubled in size",
-      "flushed (invalidated)",
-      "copied to disk",
-      "left unchanged"
-    ],
-    "answer": 1,
-    "explanation": "Entries map the old process's virtual pages; the new process would otherwise use wrong translations. ASIDs avoid the flush by tagging entries.",
-    "high_yield": false,
-    "tags": [
-      "tlb"
-    ]
+    "source_pattern": "thrashing definition"
   },
   {
     "id": "B-os_mem-008",
     "section": "B",
     "topic": "os_mem",
-    "difficulty": "easy",
+    "difficulty": "medium",
     "question": "A major benefit of virtual memory is that",
     "options": [
-      "the TLB is not needed",
-      "disk becomes faster than RAM",
-      "programs larger than physical memory can run",
-      "page faults never occur"
+      "page faults can never occur",
+      "the hard disk becomes faster than RAM",
+      "a program larger than the physical memory can be executed",
+      "the page table is no longer needed"
     ],
     "answer": 2,
-    "explanation": "Only the needed pages are kept in RAM and the rest stay on disk, so a program's address space can exceed physical memory.",
+    "explanation": "Only the needed parts of a program are kept in main memory, so the program may be bigger than RAM. Page faults do occur and the page table is still required.",
     "high_yield": false,
     "tags": [
       "virtual-memory"
-    ]
+    ],
+    "source_pattern": "virtual memory"
   },
   {
-    "id": "B-os_mem-009",
+    "id": "B-os_mem-013",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "easy",
+    "question": "In paging, physical memory is divided into fixed-sized blocks called",
+    "options": [
+      "pages",
+      "segments",
+      "sectors",
+      "frames"
+    ],
+    "answer": 3,
+    "explanation": "Physical memory is divided into frames; logical memory is divided into pages of the same size. Segments are variable-sized.",
+    "high_yield": true,
+    "tags": [
+      "paging",
+      "frames"
+    ],
+    "source_pattern": "physical memory is divided into frames"
+  },
+  {
+    "id": "B-os_mem-014",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "easy",
+    "question": "In paging, the logical memory of a process is divided into blocks of the same size called",
+    "options": [
+      "frames",
+      "pages",
+      "tracks",
+      "partitions"
+    ],
+    "answer": 1,
+    "explanation": "Logical memory is divided into pages and physical memory into frames. A page is loaded into any free frame.",
+    "high_yield": false,
+    "tags": [
+      "paging",
+      "pages"
+    ],
+    "source_pattern": "logical memory is divided into pages"
+  },
+  {
+    "id": "B-os_mem-015",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "easy",
+    "question": "The address generated by the CPU during program execution is called a",
+    "options": [
+      "physical address",
+      "absolute address",
+      "MAC address",
+      "logical address"
+    ],
+    "answer": 3,
+    "explanation": "The CPU generates logical (virtual) addresses. The memory-management unit converts them into physical addresses, which are what the memory unit sees.",
+    "high_yield": true,
+    "tags": [
+      "addresses"
+    ],
+    "source_pattern": "CPU generates logical address"
+  },
+  {
+    "id": "B-os_mem-016",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "easy",
+    "question": "A page fault occurs when",
+    "options": [
+      "a process references a page that belongs to another process",
+      "a process references a page that is not currently in main memory",
+      "a page of main memory contains corrupted data",
+      "the page table of a process becomes completely full"
+    ],
+    "answer": 1,
+    "explanation": "A page fault is not an error in a page; it is a reference to a page that has not been brought into memory yet. The OS then loads the page from disk.",
+    "high_yield": true,
+    "tags": [
+      "page-fault"
+    ],
+    "source_pattern": "page fault definition"
+  },
+  {
+    "id": "B-os_mem-017",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "easy",
+    "question": "TLB stands for",
+    "options": [
+      "Translation Look-ahead Buffer",
+      "Table Lookup Block",
+      "Transfer Large Buffer",
+      "Translation Look-aside Buffer"
+    ],
+    "answer": 3,
+    "explanation": "The Translation Look-aside Buffer is the small fast cache of page-table entries. 'Look-ahead' is the usual trap.",
+    "high_yield": true,
+    "tags": [
+      "tlb"
+    ],
+    "source_pattern": "TLB expansion"
+  },
+  {
+    "id": "B-os_mem-018",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "medium",
+    "question": "The TLB is used to",
+    "options": [
+      "hold the pages that have been swapped out to the disk",
+      "count the page faults generated by each process",
+      "hold recently used page-table entries so that address translation is faster",
+      "store the saved registers of a process during a context switch"
+    ],
+    "answer": 2,
+    "explanation": "The TLB is a high-speed associative cache of recent page-number to frame-number mappings. On a TLB hit the page table in memory need not be read.",
+    "high_yield": false,
+    "tags": [
+      "tlb"
+    ],
+    "source_pattern": "TLB purpose"
+  },
+  {
+    "id": "B-os_mem-019",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "medium",
+    "question": "Virtual memory is commonly implemented by",
+    "options": [
+      "demand paging",
+      "compaction",
+      "spooling",
+      "contiguous allocation"
+    ],
+    "answer": 0,
+    "explanation": "With demand paging, pages are kept on disk and brought into memory only when referenced, which gives the illusion of a very large memory.",
+    "high_yield": true,
+    "tags": [
+      "virtual-memory",
+      "demand-paging"
+    ],
+    "source_pattern": "virtual memory uses demand paging"
+  },
+  {
+    "id": "B-os_mem-020",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "easy",
+    "question": "A very high rate of page faults leads to",
+    "options": [
+      "compaction",
+      "thrashing",
+      "starvation",
+      "external fragmentation"
+    ],
+    "answer": 1,
+    "explanation": "When processes fault continuously, the system spends its time swapping pages in and out: thrashing.",
+    "high_yield": true,
+    "tags": [
+      "thrashing",
+      "page-fault"
+    ],
+    "source_pattern": "high page faults lead to thrashing"
+  },
+  {
+    "id": "B-os_mem-021",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "easy",
+    "question": "Compaction is a technique used to overcome",
+    "options": [
+      "internal fragmentation",
+      "page faults",
+      "external fragmentation",
+      "thrashing"
+    ],
+    "answer": 2,
+    "explanation": "Compaction shuffles memory contents so that all free holes join into one large block, which removes external fragmentation. It cannot recover space wasted inside allocated blocks.",
+    "high_yield": true,
+    "tags": [
+      "compaction",
+      "fragmentation"
+    ],
+    "source_pattern": "compaction overcomes external fragmentation"
+  },
+  {
+    "id": "B-os_mem-022",
     "section": "B",
     "topic": "os_mem",
     "difficulty": "hard",
-    "question": "Which statement about LRU page replacement is correct?",
+    "question": "State true or false: (i) Paging removes internal fragmentation completely. (ii) In paging, a page and a frame have the same size.",
     "options": [
-      "It always produces fewer faults than Optimal",
-      "It is easy to implement exactly without hardware support",
-      "It replaces the page that will be used farthest in the future",
-      "It does not suffer from Belady's anomaly"
-    ],
-    "answer": 3,
-    "explanation": "LRU is a stack algorithm, so adding frames never increases faults. Optimal is the lower bound, and exact LRU needs timestamps or a stack on every reference, so real systems approximate it.",
-    "high_yield": true,
-    "tags": [
-      "lru",
-      "belady"
-    ],
-    "source_pattern": "LRU properties"
-  },
-  {
-    "id": "B-os_mem-010",
-    "section": "B",
-    "topic": "os_mem",
-    "difficulty": "medium",
-    "question": "Compaction as a remedy for external fragmentation requires",
-    "options": [
-      "dynamic relocation of processes at run time",
-      "a larger page size",
-      "removing the TLB",
-      "static linking only"
-    ],
-    "answer": 0,
-    "explanation": "Moving processes changes their physical addresses, so addresses must be bound at execution time through base/relocation registers.",
-    "high_yield": false,
-    "tags": [
-      "compaction"
-    ]
-  },
-  {
-    "id": "B-os_mem-011",
-    "section": "B",
-    "topic": "os_mem",
-    "difficulty": "medium",
-    "question": "An inverted page table has one entry for each",
-    "options": [
-      "virtual page of every process",
-      "physical frame",
-      "TLB entry",
-      "disk block"
-    ],
-    "answer": 1,
-    "explanation": "The table is indexed by frame and stores which (process, page) occupies it, so its size depends on physical memory, not on the virtual address space, but lookups need hashing.",
-    "high_yield": false,
-    "tags": [
-      "page-table"
-    ]
-  },
-  {
-    "id": "B-os_mem-012",
-    "section": "B",
-    "topic": "os_mem",
-    "difficulty": "medium",
-    "question": "With copy-on-write after fork(), the parent and child pages are",
-    "options": [
-      "copied entirely at fork time",
-      "never shared",
-      "shared until one of them writes, when the page is copied",
-      "moved to disk"
+      "True, True",
+      "True, False",
+      "False, True",
+      "False, False"
     ],
     "answer": 2,
-    "explanation": "COW makes fork cheap: both page tables point to the same read-only frames, and a write fault duplicates only the touched page.",
+    "explanation": "(i) is false: paging removes external fragmentation, but the last page of a process may be partly empty (internal fragmentation). (ii) is true.",
+    "high_yield": true,
+    "tags": [
+      "paging",
+      "fragmentation",
+      "true-false"
+    ],
+    "source_pattern": "true/false pair on paging"
+  },
+  {
+    "id": "B-os_mem-023",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "hard",
+    "question": "A paging system has a TLB hit ratio of 80%. A TLB lookup takes 20 ns and a memory access takes 100 ns; a TLB miss needs one extra memory access to read the page table. What is the effective memory access time?",
+    "options": [
+      "120 ns",
+      "124 ns",
+      "220 ns",
+      "140 ns"
+    ],
+    "answer": 3,
+    "explanation": "Hit: 20 + 100 = 120 ns. Miss: 20 + 100 + 100 = 220 ns. EAT = 0.8 x 120 + 0.2 x 220 = 96 + 44 = 140 ns. 120 ns ignores the misses.",
+    "high_yield": true,
+    "tags": [
+      "tlb",
+      "eat",
+      "numerical"
+    ],
+    "source_pattern": "effective access time with TLB"
+  },
+  {
+    "id": "B-os_mem-024",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "hard",
+    "question": "In a demand-paging system a memory access takes 100 ns and servicing a page fault takes 10 ms. If one access in every 1000 causes a page fault, the effective access time is approximately",
+    "options": [
+      "100 nanoseconds",
+      "10.1 microseconds",
+      "1.01 microseconds",
+      "10 milliseconds"
+    ],
+    "answer": 1,
+    "explanation": "EAT = (1 - p) x memory time + p x fault time = 0.999 x 100 ns + 0.001 x 10,000,000 ns = 99.9 + 10,000 = about 10,100 ns = 10.1 microseconds.",
+    "high_yield": true,
+    "tags": [
+      "page-fault",
+      "eat",
+      "numerical"
+    ],
+    "source_pattern": "effective access time with page faults"
+  },
+  {
+    "id": "B-os_mem-025",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "easy",
+    "question": "Which of the following has the highest access speed?",
+    "options": [
+      "Cache memory",
+      "Main memory",
+      "Solid-state disk",
+      "CPU registers"
+    ],
+    "answer": 3,
+    "explanation": "Speed order: registers > cache > main memory > solid-state disk > magnetic disk. Registers are inside the CPU itself.",
+    "high_yield": true,
+    "tags": [
+      "storage-hierarchy"
+    ],
+    "source_pattern": "storage hierarchy speed"
+  },
+  {
+    "id": "B-os_mem-027",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "medium",
+    "question": "The run-time mapping of logical addresses to physical addresses is done by the",
+    "options": [
+      "dispatcher",
+      "memory-management unit (MMU)",
+      "device controller",
+      "long-term scheduler"
+    ],
+    "answer": 1,
+    "explanation": "The MMU is the hardware that translates every logical address into a physical address while the program runs.",
     "high_yield": false,
     "tags": [
-      "copy-on-write"
-    ]
+      "addresses",
+      "mmu"
+    ],
+    "source_pattern": "logical to physical mapping"
+  },
+  {
+    "id": "B-os_mem-028",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "medium",
+    "question": "Temporarily moving a process out of main memory to a backing store and bringing it back later to continue execution is called",
+    "options": [
+      "paging",
+      "compaction",
+      "swapping",
+      "spooling"
+    ],
+    "answer": 2,
+    "explanation": "Swapping moves a whole process between main memory and the backing store. Compaction only moves processes within main memory.",
+    "high_yield": false,
+    "tags": [
+      "swapping"
+    ],
+    "source_pattern": "swapping definition"
+  },
+  {
+    "id": "B-os_mem-029",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "medium",
+    "question": "In a paging system, the page table of a process is used to map",
+    "options": [
+      "a page number to a frame number",
+      "a frame number to a disk block",
+      "a file name to an inode number",
+      "a process number to a priority"
+    ],
+    "answer": 0,
+    "explanation": "The page number indexes the page table, and the entry gives the frame that holds the page. The frame number plus the offset is the physical address.",
+    "high_yield": false,
+    "tags": [
+      "paging",
+      "page-table"
+    ],
+    "source_pattern": "page table purpose"
+  },
+  {
+    "id": "B-os_mem-031",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "hard",
+    "question": "Pick the WRONG statement about paging.",
+    "options": [
+      "Physical memory is divided into frames of a fixed size",
+      "Paging does not suffer from external fragmentation",
+      "The frames given to a process must be next to one another in memory",
+      "The page table maps each page to a frame"
+    ],
+    "answer": 2,
+    "explanation": "Paging is a non-contiguous scheme: the pages of a process may be placed in any free frames anywhere in memory. The other three statements are correct.",
+    "high_yield": false,
+    "tags": [
+      "paging"
+    ],
+    "source_pattern": "wrong statement about paging"
+  },
+  {
+    "id": "B-os_mem-032",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "medium",
+    "question": "When a system starts thrashing, the CPU utilization",
+    "options": [
+      "rises to nearly 100%",
+      "is not affected",
+      "drops sharply",
+      "becomes exactly 50%"
+    ],
+    "answer": 2,
+    "explanation": "During thrashing most processes are waiting for the paging device, so the CPU has little to run and its utilization falls.",
+    "high_yield": false,
+    "tags": [
+      "thrashing"
+    ],
+    "source_pattern": "thrashing effect"
+  },
+  {
+    "id": "B-os_mem-033",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "medium",
+    "question": "In a paging system, a logical address consists of a",
+    "options": [
+      "page number and a page offset",
+      "frame number and a segment number",
+      "segment number and a limit",
+      "track number and a sector number"
+    ],
+    "answer": 0,
+    "explanation": "The logical address is split into page number (index into the page table) and offset within the page. The offset is copied unchanged into the physical address.",
+    "high_yield": false,
+    "tags": [
+      "paging",
+      "addresses"
+    ],
+    "source_pattern": "logical address format"
+  },
+  {
+    "id": "B-os_mem-034",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "medium",
+    "question": "In demand paging, a page is brought into main memory",
+    "options": [
+      "as soon as the program is compiled",
+      "only when it is referenced during execution",
+      "when the process terminates",
+      "before the operating system boots"
+    ],
+    "answer": 1,
+    "explanation": "Demand paging loads a page only when it is needed; a reference to a page that is not loaded causes a page fault, and the OS then brings it in.",
+    "high_yield": false,
+    "tags": [
+      "demand-paging"
+    ],
+    "source_pattern": "demand paging definition"
+  },
+  {
+    "id": "B-os_mem-035",
+    "section": "B",
+    "topic": "os_mem",
+    "difficulty": "easy",
+    "question": "Virtual memory is best described as",
+    "options": [
+      "an extremely large secondary memory",
+      "an illusion of an extremely large main memory",
+      "a very fast memory placed between the CPU and RAM",
+      "a type of memory used only in supercomputers"
+    ],
+    "answer": 1,
+    "explanation": "Virtual memory lets a program behave as if main memory were much larger than it really is, by keeping only the needed pages in RAM. It is not extra secondary storage, and the fast memory between CPU and RAM is the cache.",
+    "high_yield": true,
+    "tags": [
+      "virtual-memory",
+      "definition"
+    ],
+    "source_pattern": "virtual memory definition"
   }
 ]

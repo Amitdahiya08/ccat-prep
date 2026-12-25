@@ -3,153 +3,29 @@
     "id": "B-ds_tree-001",
     "section": "B",
     "topic": "ds_tree",
-    "difficulty": "easy",
-    "question": "Keys 50, 30, 70, 20, 40, 60, 80, 35 are inserted in this order into an empty BST. What is the preorder traversal?",
+    "difficulty": "hard",
+    "question": "Keys 50, 30, 70, 20, 40, 60, 80, 35 are inserted in this order into an empty binary search tree. What is the preorder traversal of the tree?",
     "options": [
-      "50 30 20 40 35 70 60 80",
       "20 35 40 30 60 80 70 50",
       "50 30 70 20 40 60 80 35",
-      "20 30 35 40 50 60 70 80"
+      "20 30 35 40 50 60 70 80",
+      "50 30 20 40 35 70 60 80"
     ],
-    "answer": 0,
-    "explanation": "Tree: 50 root; 30 and 70 children; 20, 40 under 30; 60, 80 under 70; 35 left of 40. Preorder (root, left, right) = 50 30 20 40 35 70 60 80. The distractors are postorder, level order and inorder of the same tree.",
+    "answer": 3,
+    "explanation": "50 is the root; 30 and 70 are its children; 20 and 40 hang under 30; 60 and 80 under 70; 35 is the left child of 40. Preorder (root, left, right) gives 50 30 20 40 35 70 60 80. The other options are the postorder, level order and inorder of the same tree.",
     "high_yield": true,
     "tags": [
       "bst",
       "preorder"
     ],
-    "source_pattern": "BST traversal from insert sequence"
-  },
-  {
-    "id": "B-ds_tree-002",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "medium",
-    "question": "Keys 45, 25, 65, 15, 35, 55, 75, 30, 60 are inserted in this order into an empty BST. What is the postorder traversal?",
-    "options": [
-      "45 25 15 35 30 65 55 60 75",
-      "45 25 65 15 35 55 75 30 60",
-      "15 30 35 25 60 55 75 65 45",
-      "75 65 60 55 45 35 30 25 15"
-    ],
-    "answer": 2,
-    "explanation": "35 is the right child of 25 and 30 becomes its left child; 55 is the left child of 65 and 60 becomes its right child. Postorder (left, right, root) = 15 30 35 25 60 55 75 65 45.",
-    "high_yield": true,
-    "tags": [
-      "bst",
-      "postorder"
-    ],
-    "source_pattern": "BST traversal from insert sequence"
-  },
-  {
-    "id": "B-ds_tree-003",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "hard",
-    "question": "A binary tree has preorder P Q S R T U and inorder S Q P T R U. What is its postorder?",
-    "options": [
-      "P Q R S T U",
-      "S Q T U R P",
-      "S Q P U T R",
-      "S Q T U P R"
-    ],
-    "answer": 1,
-    "explanation": "Root P (first in preorder). Inorder left of P is S Q (left subtree), right is T R U. Recursing: Q is the root of the left part with child S; R is the root of the right part with children T and U. Postorder = S Q T U R P.",
-    "high_yield": true,
-    "tags": [
-      "traversal",
-      "reconstruct"
-    ],
-    "source_pattern": "tree from preorder and inorder"
-  },
-  {
-    "id": "B-ds_tree-004",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "hard",
-    "question": "A binary tree has inorder D B E A F C G and postorder D E B F G C A. What is its preorder?",
-    "options": [
-      "A B C D E F G",
-      "A B D E C G F",
-      "A D B E C F G",
-      "A B D E C F G"
-    ],
-    "answer": 3,
-    "explanation": "Root is the last postorder symbol (A). Left subtree inorder D B E, right F C G; postorder pieces D E B and F G C give roots B and C. Preorder = A B D E C F G.",
-    "high_yield": true,
-    "tags": [
-      "traversal",
-      "reconstruct"
-    ]
-  },
-  {
-    "id": "B-ds_tree-005",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "easy",
-    "question": "Which statement is true? A binary tree is uniquely determined by",
-    "options": [
-      "its preorder and postorder traversals",
-      "its preorder and inorder traversals",
-      "its preorder traversal alone",
-      "its postorder traversal alone"
-    ],
-    "answer": 1,
-    "explanation": "Inorder splits left from right around the root found in pre/post order. Preorder plus postorder cannot tell a lone left child from a lone right child.",
-    "high_yield": true,
-    "tags": [
-      "traversal",
-      "uniqueness"
-    ],
-    "source_pattern": "which traversal pairs identify a tree"
-  },
-  {
-    "id": "B-ds_tree-006",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "easy",
-    "question": "Keys 1, 2, 3, 4, 5, 6 are inserted in order into an empty BST. What is the height of the tree (edges on the longest root-to-leaf path)?",
-    "options": [
-      "3",
-      "6",
-      "2",
-      "5"
-    ],
-    "answer": 3,
-    "explanation": "Each key becomes the right child of the previous one: a chain of 6 nodes with 5 edges. Searching it is O(n). Height 6 counts nodes, not edges.",
-    "high_yield": true,
-    "tags": [
-      "bst",
-      "height"
-    ],
-    "source_pattern": "skewed BST height"
-  },
-  {
-    "id": "B-ds_tree-007",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "medium",
-    "question": "Keys 40, 20, 60, 10, 30, 50, 70, 25, 35, 65 are inserted into a BST in this order. How many leaf nodes does it have, and what is its height in edges?",
-    "options": [
-      "6 leaves, height 3",
-      "5 leaves, height 4",
-      "5 leaves, height 3",
-      "4 leaves, height 2"
-    ],
-    "answer": 2,
-    "explanation": "Leaves (no children) are 10, 25, 35, 50, 65: 5 of them. The longest path 40-20-30-25 (and 40-20-30-35, 40-60-70-65) has 3 edges.",
-    "high_yield": false,
-    "tags": [
-      "bst",
-      "leaves"
-    ]
+    "source_pattern": "preorder of a small BST"
   },
   {
     "id": "B-ds_tree-008",
     "section": "B",
     "topic": "ds_tree",
-    "difficulty": "easy",
-    "question": "What is the maximum number of nodes in a binary tree of height 4 (height of a single node = 0)?",
+    "difficulty": "medium",
+    "question": "What is the maximum number of nodes in a binary tree of height 4, if a tree with only the root has height 0?",
     "options": [
       "31",
       "16",
@@ -157,196 +33,34 @@
       "32"
     ],
     "answer": 0,
-    "explanation": "A perfect tree has 1 + 2 + 4 + 8 + 16 = 31 = 2^(h+1) - 1 nodes. 16 is the node count at level 4 only; 15 would be height 3.",
+    "explanation": "A full tree of height h has 1 + 2 + 4 + ... + 2^h = 2^(h+1) - 1 nodes, so 2^5 - 1 = 31. 16 is only the number of nodes on the last level, and 15 is the answer for height 3.",
     "high_yield": true,
     "tags": [
-      "binary-tree",
-      "formula"
+      "formula",
+      "max-nodes"
     ],
-    "source_pattern": "max nodes by height"
+    "source_pattern": "max nodes for height h"
   },
   {
     "id": "B-ds_tree-009",
     "section": "B",
     "topic": "ds_tree",
-    "difficulty": "easy",
+    "difficulty": "medium",
     "question": "What is the maximum number of nodes at level 5 of a binary tree if the root is at level 1?",
     "options": [
-      "16",
       "32",
+      "16",
       "25",
       "10"
     ],
-    "answer": 0,
-    "explanation": "Level L (root = 1) holds at most 2^(L-1) nodes, so level 5 holds 16. Using 2^5 = 32 is the root-at-level-0 formula applied to the wrong base.",
-    "high_yield": true,
-    "tags": [
-      "binary-tree",
-      "formula"
-    ]
-  },
-  {
-    "id": "B-ds_tree-010",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "medium",
-    "question": "What is the minimum possible height (in edges) of a binary tree with 20 nodes?",
-    "options": [
-      "5",
-      "4",
-      "3",
-      "19"
-    ],
     "answer": 1,
-    "explanation": "Height h can hold up to 2^(h+1) - 1 nodes. h = 3 holds 15 < 20, h = 4 holds 31 >= 20, so the minimum is floor(log2 20) = 4. 19 is the maximum (a chain).",
+    "explanation": "With the root at level 1, level L holds at most 2^(L-1) nodes, so level 5 holds 2^4 = 16. 32 comes from using 2^L, which is the formula when the root is at level 0.",
     "high_yield": false,
     "tags": [
-      "binary-tree",
-      "height"
-    ]
-  },
-  {
-    "id": "B-ds_tree-011",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "medium",
-    "question": "In a non-empty binary tree, the number of nodes with two children is 11. How many leaf nodes does it have?",
-    "options": [
-      "11",
-      "10",
-      "12",
-      "22"
+      "formula",
+      "level"
     ],
-    "answer": 2,
-    "explanation": "Leaves = (nodes with two children) + 1 = 12, because every node of degree 2 adds one extra branch end. Holds for any binary tree.",
-    "high_yield": true,
-    "tags": [
-      "binary-tree",
-      "formula"
-    ],
-    "source_pattern": "leaves vs degree-2 nodes"
-  },
-  {
-    "id": "B-ds_tree-012",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "medium",
-    "question": "A full binary tree (every node has 0 or 2 children) has 8 leaves. How many nodes does it have in total?",
-    "options": [
-      "16",
-      "7",
-      "17",
-      "15"
-    ],
-    "answer": 3,
-    "explanation": "Internal nodes = leaves - 1 = 7, so total = 7 + 8 = 15 = 2*8 - 1.",
-    "high_yield": false,
-    "tags": [
-      "binary-tree",
-      "formula"
-    ]
-  },
-  {
-    "id": "B-ds_tree-013",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "medium",
-    "question": "In a tree where every internal node has exactly 3 children, there are 10 internal nodes. How many leaves are there?",
-    "options": [
-      "20",
-      "30",
-      "31",
-      "21"
-    ],
-    "answer": 3,
-    "explanation": "Total nodes = 3*10 + 1 = 31 (each non-root node is a child of some internal node). Leaves = 31 - 10 = 21.",
-    "high_yield": false,
-    "tags": [
-      "tree",
-      "formula"
-    ]
-  },
-  {
-    "id": "B-ds_tree-014",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "easy",
-    "question": "A binary tree with 12 nodes has how many NULL child pointers (counting all missing left/right children)?",
-    "options": [
-      "12",
-      "13",
-      "11",
-      "24"
-    ],
-    "answer": 1,
-    "explanation": "Total pointers = 2*12 = 24; 11 of them point to child nodes (every non-root node has one parent link), leaving 13 NULL. In general n + 1.",
-    "high_yield": true,
-    "tags": [
-      "binary-tree",
-      "formula"
-    ],
-    "source_pattern": "null pointers in a binary tree"
-  },
-  {
-    "id": "B-ds_tree-015",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "medium",
-    "question": "A BST is built by inserting 50, 30, 70, 20, 40, 60, 80. The root 50 is deleted using its inorder successor. What is the preorder of the resulting tree?",
-    "options": [
-      "50 30 20 40 70 60 80",
-      "40 30 20 70 60 80",
-      "60 30 20 40 70 80",
-      "60 30 20 40 80 70"
-    ],
-    "answer": 2,
-    "explanation": "Two children: replace 50 by the smallest key in its right subtree (60) and remove that node. Tree: 60 root, left 30(20,40), right 70(-,80). Preorder = 60 30 20 40 70 80. Using the predecessor (40) would give 40 30 20 70 60 80.",
-    "high_yield": true,
-    "tags": [
-      "bst",
-      "deletion"
-    ],
-    "source_pattern": "BST delete two-children node"
-  },
-  {
-    "id": "B-ds_tree-016",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "hard",
-    "question": "In the BST formed by inserting 50, 30, 70, 20, 40, 60, 80, 35, node 30 (children 20 and 40, where 40 has left child 35) is deleted with the inorder-successor rule. What is the preorder afterwards?",
-    "options": [
-      "50 35 20 40 70 60 80",
-      "50 30 20 35 70 60 80",
-      "50 20 40 35 70 60 80",
-      "50 35 40 20 70 60 80"
-    ],
-    "answer": 0,
-    "explanation": "The successor of 30 is the smallest key in its right subtree: 35. Copy 35 into 30's position and remove the old 35 leaf. Preorder = 50 35 20 40 70 60 80.",
-    "high_yield": false,
-    "tags": [
-      "bst",
-      "deletion"
-    ]
-  },
-  {
-    "id": "B-ds_tree-017",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "easy",
-    "question": "How many key comparisons are needed (counting the final equality test) to find 60 in the BST built from 50, 30, 70, 20, 40, 60, 80?",
-    "options": [
-      "2",
-      "4",
-      "7",
-      "3"
-    ],
-    "answer": 3,
-    "explanation": "Path 50 -> 70 -> 60 visits 3 nodes, so 3 comparisons. A balanced BST of 7 keys never needs more than 3.",
-    "high_yield": false,
-    "tags": [
-      "bst",
-      "search"
-    ]
+    "source_pattern": "max nodes at a level"
   },
   {
     "id": "B-ds_tree-018",
@@ -355,13 +69,13 @@
     "difficulty": "easy",
     "question": "The inorder traversal of a binary search tree always produces the keys in",
     "options": [
-      "ascending sorted order",
       "descending sorted order",
       "the order of insertion",
-      "level order"
+      "ascending sorted order",
+      "level-by-level order"
     ],
-    "answer": 0,
-    "explanation": "Left subtree < root < right subtree, applied recursively. Insertion order matters only for the shape of the tree.",
+    "answer": 2,
+    "explanation": "In a BST every key in the left subtree is smaller than the root and every key in the right subtree is larger, so left-root-right visits keys in ascending order. Insertion order only decides the shape of the tree.",
     "high_yield": true,
     "tags": [
       "bst",
@@ -370,235 +84,11 @@
     "source_pattern": "inorder of BST is sorted"
   },
   {
-    "id": "B-ds_tree-019",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "medium",
-    "question": "How many structurally different binary search trees can be built from the 4 keys 1, 2, 3, 4?",
-    "options": [
-      "12",
-      "14",
-      "16",
-      "24"
-    ],
-    "answer": 1,
-    "explanation": "Count = Catalan(4) = (1/5)*C(8,4) = 14. Any key can be the root; summing left x right counts gives 5 + 2 + 2 + 5 = 14.",
-    "high_yield": false,
-    "tags": [
-      "bst",
-      "catalan"
-    ]
-  },
-  {
-    "id": "B-ds_tree-020",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "hard",
-    "question": "Which sequence can be the preorder traversal of a binary search tree?",
-    "options": [
-      "40 25 10 60 30 50 70",
-      "40 60 25 10 30 50 70",
-      "40 25 10 30 60 50 70",
-      "40 25 30 10 60 50 70"
-    ],
-    "answer": 2,
-    "explanation": "After the root 40 all smaller keys must come before the first larger key. In the valid sequence 25, 10, 30 (left subtree) precede 60, 50, 70. In each wrong sequence a key below 40 (or below an ancestor) appears after a larger one, or a node precedes its own ancestor's bound.",
-    "high_yield": false,
-    "tags": [
-      "bst",
-      "preorder",
-      "validity"
-    ]
-  },
-  {
-    "id": "B-ds_tree-021",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "medium",
-    "question": "The postfix expression `ab+cd-*` is represented as an expression tree. What is the preorder (prefix) traversal of that tree?",
-    "options": [
-      "+ * a b - c d",
-      "a b + c d - *",
-      "* a + b c - d",
-      "* + a b - c d"
-    ],
-    "answer": 3,
-    "explanation": "Build from postfix: (a+b) and (c-d) become subtrees under *. Preorder (root first) gives * + a b - c d. The option 'a b + c d - *' is the postorder (the original).",
-    "high_yield": false,
-    "tags": [
-      "expression-tree"
-    ]
-  },
-  {
-    "id": "B-ds_tree-022",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "medium",
-    "question": "Which traversal of an expression tree yields the postfix form of the expression?",
-    "options": [
-      "Postorder",
-      "Preorder",
-      "Inorder",
-      "Level order"
-    ],
-    "answer": 0,
-    "explanation": "Postorder visits both operands before the operator, which is exactly postfix. Preorder gives prefix; inorder gives infix (without brackets).",
-    "high_yield": true,
-    "tags": [
-      "expression-tree"
-    ],
-    "source_pattern": "expression tree traversal"
-  },
-  {
-    "id": "B-ds_tree-023",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "easy",
-    "question": "Keys 10, 20, 30 are inserted into an empty AVL tree. Which rotation restores balance, and what is the new root?",
-    "options": [
-      "Right rotation; root 10",
-      "Left-right double rotation; root 20",
-      "RR (single left) rotation; root 20",
-      "No rotation needed; root 10"
-    ],
-    "answer": 2,
-    "explanation": "Inserting 30 makes node 10 unbalanced (balance -2) in the right-right case, fixed by a single left rotation. 20 becomes root with children 10 and 30.",
-    "high_yield": true,
-    "tags": [
-      "avl",
-      "rotation"
-    ],
-    "source_pattern": "AVL rotation type"
-  },
-  {
-    "id": "B-ds_tree-024",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "medium",
-    "question": "Keys 30, 10, 20 are inserted in order into an empty AVL tree. Which rotation is needed?",
-    "options": [
-      "Single right rotation; root 10",
-      "Left-right (double) rotation; root 20",
-      "Single left rotation; root 20",
-      "Right-left (double) rotation; root 30"
-    ],
-    "answer": 1,
-    "explanation": "20 goes right of 10, which is left of 30: the left-right case (LR). Rotate 10 left, then 30 right, giving root 20 with children 10 and 30. A single rotation cannot fix a zig-zag.",
-    "high_yield": true,
-    "tags": [
-      "avl",
-      "rotation"
-    ]
-  },
-  {
-    "id": "B-ds_tree-025",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "hard",
-    "question": "Keys 14, 17, 11, 7, 53, 4, 13, 12, 8 are inserted in order into an empty AVL tree. What is the preorder traversal of the final tree?",
-    "options": [
-      "14 11 7 4 8 13 12 17 53",
-      "14 7 4 12 11 13 17 53",
-      "14 11 7 4 8 12 13 17 53",
-      "4 7 8 11 12 13 14 17 53"
-    ],
-    "answer": 2,
-    "explanation": "Rotations occur during insertion (sequence LL, RL, RL). After rebalancing, the preorder is 14 11 7 4 8 12 13 17 53; the plain BST preorder (no rotations) differs.",
-    "high_yield": false,
-    "tags": [
-      "avl",
-      "insertion"
-    ]
-  },
-  {
-    "id": "B-ds_tree-026",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "hard",
-    "question": "What is the minimum number of nodes in an AVL tree of height 4 (single node has height 0)?",
-    "options": [
-      "10",
-      "15",
-      "16",
-      "12"
-    ],
-    "answer": 3,
-    "explanation": "N(h) = N(h-1) + N(h-2) + 1 with N(0) = 1, N(1) = 2: 1, 2, 4, 7, 12 for h = 0..4.",
-    "high_yield": false,
-    "tags": [
-      "avl",
-      "height"
-    ]
-  },
-  {
-    "id": "B-ds_tree-027",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "medium",
-    "question": "Keys 10, 20, 15, 30, 40 are inserted one by one into an initially empty max-heap (array form, bubbling up). What is the array?",
-    "options": [
-      "40 30 20 10 15",
-      "40 30 15 10 20",
-      "40 20 30 10 15",
-      "40 30 20 15 10"
-    ],
-    "answer": 1,
-    "explanation": "10; 20 swaps up -> 20 10; 15 -> 20 10 15; 30 goes under 10, swaps with 10 then 20 -> 30 20 15 10; 40 goes under 20, swaps with 20 then 30 -> 40 30 15 10 20.",
-    "high_yield": true,
-    "tags": [
-      "heap",
-      "insertion"
-    ],
-    "source_pattern": "max-heap insertion sequence"
-  },
-  {
-    "id": "B-ds_tree-028",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "medium",
-    "question": "Array 3 8 2 6 9 5 is converted to a max-heap by bottom-up heapify (starting at the last non-leaf). What is the result?",
-    "options": [
-      "9 8 5 6 3 2",
-      "9 8 5 3 6 2",
-      "9 8 5 6 2 3",
-      "9 6 8 3 5 2"
-    ],
-    "answer": 0,
-    "explanation": "Start at the last non-leaf: 2 swaps with 5 -> 3 8 5 6 9 2; 8 swaps with 9 -> 3 9 5 6 8 2; root 3 swaps with 9, then sinks again and swaps with 8 -> 9 8 5 6 3 2. Repeated insertion gives a different valid heap (9 8 5 3 6 2).",
-    "high_yield": true,
-    "tags": [
-      "heap",
-      "build-heap"
-    ],
-    "source_pattern": "build max-heap from array"
-  },
-  {
-    "id": "B-ds_tree-029",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "medium",
-    "question": "A min-heap is stored as the array 5 9 8 12 10 15. After one delete-min, what is the array?",
-    "options": [
-      "8 9 15 12 10",
-      "9 8 15 12 10",
-      "9 10 8 12 15",
-      "15 9 8 12 10"
-    ],
-    "answer": 0,
-    "explanation": "Remove 5, move the last element 15 to the root, then sift down: swap with the smaller child 8 (children 9, 8) -> 8 9 15 12 10.",
-    "high_yield": true,
-    "tags": [
-      "heap",
-      "deletion"
-    ],
-    "source_pattern": "heap delete-min"
-  },
-  {
     "id": "B-ds_tree-030",
     "section": "B",
     "topic": "ds_tree",
-    "difficulty": "easy",
-    "question": "In a max-heap stored in a 1-based array, the children of the node at index i are at",
+    "difficulty": "medium",
+    "question": "A max-heap is stored in an array whose index starts at 1. The children of the node at index i are at indices",
     "options": [
       "i + 1 and i + 2",
       "i / 2 and i / 2 + 1",
@@ -606,189 +96,642 @@
       "2i and 2i + 1"
     ],
     "answer": 3,
-    "explanation": "Parent of i is floor(i/2). With 0-based indexing the children would be 2i+1 and 2i+2.",
-    "high_yield": true,
+    "explanation": "In a 1-based array the left child of i is 2i, the right child is 2i + 1 and the parent is floor(i/2). (With a 0-based array the children are 2i + 1 and 2i + 2.)",
+    "high_yield": false,
     "tags": [
       "heap",
       "array"
     ],
-    "source_pattern": "heap index formulas"
-  },
-  {
-    "id": "B-ds_tree-031",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "easy",
-    "question": "Which array (0-based) represents a valid max-heap?",
-    "options": [
-      "90 70 80 40 85 50 20",
-      "90 70 80 40 60 50 20",
-      "90 95 80 40 60 50 20",
-      "90 70 80 75 60 50 20"
-    ],
-    "answer": 1,
-    "explanation": "Check parent >= children at (i, 2i+1, 2i+2). In the others a child exceeds its parent: 85 > 70, 95 > 90, and 75 > 70.",
-    "high_yield": false,
-    "tags": [
-      "heap",
-      "validity"
-    ]
-  },
-  {
-    "id": "B-ds_tree-032",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "medium",
-    "question": "A complete binary tree has 1000 nodes. What is its height in edges?",
-    "options": [
-      "10",
-      "8",
-      "9",
-      "500"
-    ],
-    "answer": 2,
-    "explanation": "A complete tree of n nodes has height floor(log2 n) = 9 (2^9 = 512 <= 1000 < 1024). A heap of 1000 keys therefore sifts at most 9 levels.",
-    "high_yield": false,
-    "tags": [
-      "heap",
-      "height"
-    ]
-  },
-  {
-    "id": "B-ds_tree-033",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "medium",
-    "question": "A heap (complete binary tree) has 100 nodes. How many are leaves?",
-    "options": [
-      "49",
-      "51",
-      "25",
-      "50"
-    ],
-    "answer": 3,
-    "explanation": "Leaves occupy indices floor(n/2)+1 .. n, so n - floor(n/2) = 50 leaves; the last internal node is at index 50.",
-    "high_yield": false,
-    "tags": [
-      "heap",
-      "formula"
-    ]
+    "source_pattern": "array-based heap"
   },
   {
     "id": "B-ds_tree-034",
     "section": "B",
     "topic": "ds_tree",
-    "difficulty": "medium",
+    "difficulty": "easy",
     "question": "Heap sort has a worst-case time complexity of",
     "options": [
-      "O(n log n)",
       "O(n)",
       "O(n^2)",
+      "O(n log n)",
       "O(log n)"
     ],
-    "answer": 0,
-    "explanation": "Building the heap takes O(n); each of n extractions sifts down O(log n). Total O(n log n) in best, average and worst cases, with O(1) extra space.",
-    "high_yield": true,
+    "answer": 2,
+    "explanation": "Building the heap takes O(n) and each of the n removals from the root takes O(log n), so heap sort is O(n log n) in the best, average and worst case.",
+    "high_yield": false,
     "tags": [
       "heap",
-      "heapsort"
-    ]
-  },
-  {
-    "id": "B-ds_tree-035",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "medium",
-    "question": "A B-tree of order 5 (maximum 5 children per node) has, for a non-root node, at most and at least how many keys?",
-    "options": [
-      "at most 5, at least 2",
-      "at most 4, at least 3",
-      "at most 4, at least 2",
-      "at most 5, at least 3"
+      "heap-sort",
+      "complexity"
     ],
-    "answer": 2,
-    "explanation": "Max keys = order - 1 = 4. Min children = ceil(5/2) = 3, so min keys = 2.",
-    "high_yield": false,
-    "tags": [
-      "b-tree"
-    ]
-  },
-  {
-    "id": "B-ds_tree-036",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "medium",
-    "question": "Keys 10, 20, 30 are inserted into an empty B-tree of order 3 (max 2 keys per node). What is the root after the third insertion?",
-    "options": [
-      "10, with children [20, 30]",
-      "20, with children [10] and [30]",
-      "30, with children [10, 20]",
-      "[10, 20, 30] in one node"
-    ],
-    "answer": 1,
-    "explanation": "A node can hold only 2 keys, so inserting 30 overflows [10, 20, 30]; the median 20 moves up and the node splits. This is how B-trees grow at the root.",
-    "high_yield": false,
-    "tags": [
-      "b-tree",
-      "insertion"
-    ]
-  },
-  {
-    "id": "B-ds_tree-037",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "medium",
-    "question": "What is the main purpose of a threaded binary tree?",
-    "options": [
-      "To keep the tree height-balanced",
-      "To store keys in sorted order on disk",
-      "To reduce the number of nodes",
-      "To perform inorder traversal without recursion or a stack"
-    ],
-    "answer": 3,
-    "explanation": "NULL right (and left) pointers are reused as 'threads' to inorder successors/predecessors, so traversal needs no stack.",
-    "high_yield": false,
-    "tags": [
-      "threaded"
-    ]
-  },
-  {
-    "id": "B-ds_tree-038",
-    "section": "B",
-    "topic": "ds_tree",
-    "difficulty": "medium",
-    "question": "In the BST built from 50, 30, 70, 20, 40, 60, 80, 35 (inserted in that order), what is the inorder successor of 40?",
-    "options": [
-      "50",
-      "60",
-      "35",
-      "70"
-    ],
-    "answer": 0,
-    "explanation": "40 has no right child, so the successor is the lowest ancestor whose left subtree contains 40: that is 50.",
-    "high_yield": false,
-    "tags": [
-      "bst",
-      "successor"
-    ]
+    "source_pattern": "heap sort complexity"
   },
   {
     "id": "B-ds_tree-039",
     "section": "B",
     "topic": "ds_tree",
     "difficulty": "easy",
-    "question": "Level-order (breadth-first) traversal of a binary tree uses which auxiliary structure?",
+    "question": "Level-order traversal of a binary tree is normally implemented with the help of a",
     "options": [
-      "Stack",
       "Queue",
+      "Stack",
       "Priority queue",
       "Hash table"
     ],
-    "answer": 1,
-    "explanation": "Nodes are processed in the order they were discovered: FIFO. Recursive depth-first traversals use the call stack.",
+    "answer": 0,
+    "explanation": "Level order visits nodes in the order they were discovered, which is first-in first-out, so a queue is used. A stack belongs to the depth-first traversals (preorder, inorder, postorder).",
     "high_yield": false,
     "tags": [
+      "traversal",
+      "level-order"
+    ],
+    "source_pattern": "level order uses a queue"
+  },
+  {
+    "id": "B-ds_tree-040",
+    "section": "B",
+    "topic": "ds_tree",
+    "difficulty": "easy",
+    "question": "A tree has 25 nodes. How many edges does it have?",
+    "options": [
+      "25",
+      "26",
+      "24",
+      "50"
+    ],
+    "answer": 2,
+    "explanation": "Every node except the root has exactly one edge to its parent, so a tree with n nodes has n - 1 edges: 25 - 1 = 24.",
+    "high_yield": true,
+    "tags": [
+      "terminology",
+      "edges"
+    ],
+    "source_pattern": "tree with n nodes has n-1 edges"
+  },
+  {
+    "id": "B-ds_tree-041",
+    "section": "B",
+    "topic": "ds_tree",
+    "difficulty": "easy",
+    "question": "The height of a node in a tree is",
+    "options": [
+      "the number of edges on the longest path from that node down to a leaf",
+      "the number of edges on the path from the root to that node",
+      "the number of children of that node",
+      "the level number of that node"
+    ],
+    "answer": 0,
+    "explanation": "Height is measured downwards: the longest path from the node to a leaf. The path from the root to the node gives the depth (level) of the node, which is the usual wrong pick.",
+    "high_yield": true,
+    "tags": [
+      "terminology",
+      "height"
+    ],
+    "source_pattern": "height of a node"
+  },
+  {
+    "id": "B-ds_tree-042",
+    "section": "B",
+    "topic": "ds_tree",
+    "difficulty": "hard",
+    "question": "Pick the WRONG statement about the height of a binary tree.",
+    "options": [
+      "The height of a node is the number of edges on the path from the root to that node",
+      "The height of a leaf node is 0",
+      "The height of a tree is the height of its root node",
+      "Height of a node = 1 + the larger of the heights of its two subtrees"
+    ],
+    "answer": 0,
+    "explanation": "The path from the root to a node gives its depth, not its height. Height is the longest path from the node down to a leaf; the other three statements follow from that definition.",
+    "high_yield": true,
+    "tags": [
+      "terminology",
+      "height"
+    ],
+    "source_pattern": "wrong statement about height"
+  },
+  {
+    "id": "B-ds_tree-043",
+    "section": "B",
+    "topic": "ds_tree",
+    "difficulty": "easy",
+    "question": "In a binary tree the root is at level 0. What is the maximum number of nodes possible at level l?",
+    "options": [
+      "2l",
+      "2^l",
+      "l^2",
+      "2^l - 1"
+    ],
+    "answer": 1,
+    "explanation": "Each level can hold twice as many nodes as the level above it: 1, 2, 4, 8, ... so level l holds at most 2^l nodes. 2^l - 1 is the count of all nodes above level l.",
+    "high_yield": true,
+    "tags": [
+      "formula",
+      "level"
+    ],
+    "source_pattern": "max nodes at level l"
+  },
+  {
+    "id": "B-ds_tree-044",
+    "section": "B",
+    "topic": "ds_tree",
+    "difficulty": "medium",
+    "question": "A complete binary tree has all possible leaves at level 6 (root at level 0). How many leaves does it have?",
+    "options": [
+      "32",
+      "128",
+      "63",
+      "64"
+    ],
+    "answer": 3,
+    "explanation": "If level 6 is completely filled it holds 2^6 = 64 nodes, and all of them are leaves. 63 is the number of nodes above that level and 128 is 2^7.",
+    "high_yield": true,
+    "tags": [
+      "formula",
+      "leaves"
+    ],
+    "source_pattern": "leaves at a full level"
+  },
+  {
+    "id": "B-ds_tree-045",
+    "section": "B",
+    "topic": "ds_tree",
+    "difficulty": "medium",
+    "question": "What is the maximum number of nodes in a binary tree of height h, when the root alone has height 0?",
+    "options": [
+      "2^h - 1",
+      "2^(h+1) - 1",
+      "2^h",
+      "2h + 1"
+    ],
+    "answer": 1,
+    "explanation": "Levels 0 to h can hold 1 + 2 + ... + 2^h = 2^(h+1) - 1 nodes. 2^h - 1 is the same formula for books that count the root as height 1, so always read the convention in the stem.",
+    "high_yield": false,
+    "tags": [
+      "formula",
+      "max-nodes"
+    ],
+    "source_pattern": "max nodes for height h"
+  },
+  {
+    "id": "B-ds_tree-046",
+    "section": "B",
+    "topic": "ds_tree",
+    "difficulty": "easy",
+    "question": "Nodes of a tree that have the same parent are called",
+    "options": [
+      "ancestors",
+      "leaf nodes",
+      "descendants",
+      "siblings"
+    ],
+    "answer": 3,
+    "explanation": "Children of the same parent are siblings. Ancestors are the nodes on the path up to the root; leaves are nodes with no children.",
+    "high_yield": false,
+    "tags": [
+      "terminology"
+    ],
+    "source_pattern": "tree terminology"
+  },
+  {
+    "id": "B-ds_tree-047",
+    "section": "B",
+    "topic": "ds_tree",
+    "difficulty": "easy",
+    "question": "Which order of visiting nodes is the inorder traversal of a binary tree?",
+    "options": [
+      "Root, Left subtree, Right subtree",
+      "Left subtree, Right subtree, Root",
+      "Left subtree, Root, Right subtree",
+      "Right subtree, Left subtree, Root"
+    ],
+    "answer": 2,
+    "explanation": "Inorder puts the root in between its two subtrees: left, root, right. Root first is preorder and root last is postorder.",
+    "high_yield": true,
+    "tags": [
+      "traversal",
+      "inorder"
+    ],
+    "source_pattern": "traversal definition"
+  },
+  {
+    "id": "B-ds_tree-048",
+    "section": "B",
+    "topic": "ds_tree",
+    "difficulty": "easy",
+    "question": "In which traversal of a binary tree is the root node visited last?",
+    "options": [
+      "Preorder",
+      "Inorder",
+      "Postorder",
+      "Level order"
+    ],
+    "answer": 2,
+    "explanation": "Postorder is left subtree, right subtree, then root, so the root of the whole tree is the last node visited. Preorder and level order both visit it first.",
+    "high_yield": false,
+    "tags": [
+      "traversal",
+      "postorder"
+    ],
+    "source_pattern": "traversal definition"
+  },
+  {
+    "id": "B-ds_tree-049",
+    "section": "B",
+    "topic": "ds_tree",
+    "difficulty": "easy",
+    "question": "Which of the following is NOT a standard traversal of a binary tree?",
+    "options": [
+      "Preorder",
+      "Postorder",
+      "Level order",
+      "Sideorder"
+    ],
+    "answer": 3,
+    "explanation": "The standard traversals are preorder, inorder, postorder (depth-first) and level order (breadth-first). There is no traversal called sideorder.",
+    "high_yield": true,
+    "tags": [
       "traversal"
-    ]
+    ],
+    "source_pattern": "which is not a traversal"
+  },
+  {
+    "id": "B-ds_tree-050",
+    "section": "B",
+    "topic": "ds_tree",
+    "difficulty": "medium",
+    "question": "Which traversal is most suitable for making an exact copy of a binary tree?",
+    "options": [
+      "Inorder",
+      "Preorder",
+      "Postorder",
+      "Reverse inorder"
+    ],
+    "answer": 1,
+    "explanation": "Preorder visits a node before its children, so the copy of each parent exists before its left and right subtrees are attached. Postorder (children before parent) is the one used to delete a tree.",
+    "high_yield": true,
+    "tags": [
+      "traversal",
+      "preorder"
+    ],
+    "source_pattern": "preorder copies a tree"
+  },
+  {
+    "id": "B-ds_tree-051",
+    "section": "B",
+    "topic": "ds_tree",
+    "difficulty": "hard",
+    "question": "A binary search tree has root 40. The children of 40 are 20 (left) and 60 (right). The children of 20 are 10 and 30, and the children of 60 are 50 and 70. What is its preorder traversal?",
+    "options": [
+      "10 20 30 40 50 60 70",
+      "40 20 10 30 60 50 70",
+      "10 30 20 50 70 60 40",
+      "40 20 60 10 30 50 70"
+    ],
+    "answer": 1,
+    "explanation": "Preorder is root, left subtree, right subtree: 40, then 20 10 30, then 60 50 70. The other options are the inorder, postorder and level order of the same tree.",
+    "high_yield": true,
+    "tags": [
+      "traversal",
+      "preorder",
+      "bst"
+    ],
+    "source_pattern": "preorder of a small BST"
+  },
+  {
+    "id": "B-ds_tree-052",
+    "section": "B",
+    "topic": "ds_tree",
+    "difficulty": "hard",
+    "question": "A binary tree has root 8. Node 8 has left child 3 and right child 10. Node 3 has left child 1 and right child 6. Node 10 has only a right child, 14. What is its postorder traversal?",
+    "options": [
+      "1 3 6 8 10 14",
+      "8 3 1 6 10 14",
+      "1 6 3 14 10 8",
+      "8 3 10 1 6 14"
+    ],
+    "answer": 2,
+    "explanation": "Postorder is left subtree, right subtree, root: 1 6 3, then 14 10, then 8. The other options are the inorder, preorder and level order of the same tree.",
+    "high_yield": false,
+    "tags": [
+      "traversal",
+      "postorder"
+    ],
+    "source_pattern": "traversal of a small tree"
+  },
+  {
+    "id": "B-ds_tree-053",
+    "section": "B",
+    "topic": "ds_tree",
+    "difficulty": "easy",
+    "question": "In a binary search tree, for every node,",
+    "options": [
+      "keys in the left subtree are smaller and keys in the right subtree are larger than the node's key",
+      "the node's key is larger than the keys of both its children",
+      "the left and right subtrees have the same number of nodes",
+      "all leaf nodes are at the same level"
+    ],
+    "answer": 0,
+    "explanation": "The BST ordering rule is left < node < right, applied at every node. A parent larger than both children is the max-heap rule, the usual wrong pick.",
+    "high_yield": false,
+    "tags": [
+      "bst",
+      "definition"
+    ],
+    "source_pattern": "BST property"
+  },
+  {
+    "id": "B-ds_tree-054",
+    "section": "B",
+    "topic": "ds_tree",
+    "difficulty": "medium",
+    "question": "The time to search for a key in a binary search tree can, in the worst case, go up to",
+    "options": [
+      "O(log n)",
+      "O(n)",
+      "O(n log n)",
+      "O(1)"
+    ],
+    "answer": 1,
+    "explanation": "If keys arrive in sorted order the BST becomes a skewed chain of n nodes, and a search may walk through all of them: O(n). O(log n) holds only when the tree is balanced.",
+    "high_yield": true,
+    "tags": [
+      "bst",
+      "complexity"
+    ],
+    "source_pattern": "BST worst case O(n)"
+  },
+  {
+    "id": "B-ds_tree-055",
+    "section": "B",
+    "topic": "ds_tree",
+    "difficulty": "easy",
+    "question": "What is the average time complexity of search, insert and delete in a binary search tree?",
+    "options": [
+      "O(n)",
+      "O(n log n)",
+      "O(log n)",
+      "O(1)"
+    ],
+    "answer": 2,
+    "explanation": "On average the tree has height about log n and each operation follows one root-to-leaf path, so it costs O(log n). O(n) is the worst case of a skewed tree.",
+    "high_yield": true,
+    "tags": [
+      "bst",
+      "complexity"
+    ],
+    "source_pattern": "BST average O(log n)"
+  },
+  {
+    "id": "B-ds_tree-056",
+    "section": "B",
+    "topic": "ds_tree",
+    "difficulty": "medium",
+    "question": "Which of the following statements about a binary search tree is FALSE?",
+    "options": [
+      "Every key in the left subtree of a node is smaller than the node's key",
+      "The left and right subtrees of every node are also binary search trees",
+      "The smallest key is found by following left links from the root",
+      "Its inorder traversal lists the keys in decreasing order"
+    ],
+    "answer": 3,
+    "explanation": "Inorder traversal of a BST gives the keys in increasing, not decreasing, order. The other three statements are direct consequences of the BST ordering rule.",
+    "high_yield": true,
+    "tags": [
+      "bst",
+      "false-statement"
+    ],
+    "source_pattern": "false statement about BST"
+  },
+  {
+    "id": "B-ds_tree-057",
+    "section": "B",
+    "topic": "ds_tree",
+    "difficulty": "hard",
+    "question": "State true or false. 1. A binary search tree can be built only from a list that is already sorted. 2. Inorder traversal of a binary search tree gives the keys in sorted order.",
+    "options": [
+      "True, True",
+      "True, False",
+      "False, True",
+      "False, False"
+    ],
+    "answer": 2,
+    "explanation": "A BST accepts keys in any order (sorted input in fact gives the worst, skewed shape), so statement 1 is false. Statement 2 is the standard BST property. Do not confuse the BST with binary search, which does need sorted data.",
+    "high_yield": true,
+    "tags": [
+      "bst",
+      "true-false"
+    ],
+    "source_pattern": "BST needs a sorted list (false)"
+  },
+  {
+    "id": "B-ds_tree-058",
+    "section": "B",
+    "topic": "ds_tree",
+    "difficulty": "easy",
+    "question": "Inorder traversal of which of the following always gives its elements in sorted order?",
+    "options": [
+      "Max-heap",
+      "Complete binary tree",
+      "Any binary tree",
+      "Binary search tree"
+    ],
+    "answer": 3,
+    "explanation": "Only the BST keeps left < root < right at every node, which is exactly the order in which inorder visits them. A heap orders only parent against child, so its inorder is not sorted.",
+    "high_yield": false,
+    "tags": [
+      "bst",
+      "inorder"
+    ],
+    "source_pattern": "inorder of BST is sorted"
+  },
+  {
+    "id": "B-ds_tree-059",
+    "section": "B",
+    "topic": "ds_tree",
+    "difficulty": "easy",
+    "question": "A height-balanced binary search tree is called",
+    "options": [
+      "an AVL tree",
+      "a heap",
+      "a skewed tree",
+      "a full binary tree"
+    ],
+    "answer": 0,
+    "explanation": "An AVL tree is a BST in which the heights of the two subtrees of every node differ by at most 1. A heap is balanced in shape but is not a search tree.",
+    "high_yield": true,
+    "tags": [
+      "avl",
+      "definition"
+    ],
+    "source_pattern": "height-balanced BST is AVL"
+  },
+  {
+    "id": "B-ds_tree-060",
+    "section": "B",
+    "topic": "ds_tree",
+    "difficulty": "easy",
+    "question": "In an AVL tree, the balance factor of every node must be",
+    "options": [
+      "0 only",
+      "0 or 1 only",
+      "-2, 0 or +2",
+      "-1, 0 or +1"
+    ],
+    "answer": 3,
+    "explanation": "Balance factor = height of left subtree - height of right subtree, and an AVL tree allows only -1, 0 and +1. Any other value means the tree must be rebalanced.",
+    "high_yield": false,
+    "tags": [
+      "avl",
+      "balance-factor"
+    ],
+    "source_pattern": "AVL balance factor"
+  },
+  {
+    "id": "B-ds_tree-061",
+    "section": "B",
+    "topic": "ds_tree",
+    "difficulty": "medium",
+    "question": "In an AVL tree, a node has to be rebalanced when its balance factor becomes",
+    "options": [
+      "greater than 1 or less than -1",
+      "greater than 2 or less than -2",
+      "greater than 0 or less than -1",
+      "greater than 1 or less than -2"
+    ],
+    "answer": 0,
+    "explanation": "Allowed balance factors are -1, 0 and +1, so balancing is done as soon as the value goes above +1 or below -1 (that is, reaches +2 or -2).",
+    "high_yield": true,
+    "tags": [
+      "avl",
+      "balance-factor"
+    ],
+    "source_pattern": "when AVL is rebalanced"
+  },
+  {
+    "id": "B-ds_tree-062",
+    "section": "B",
+    "topic": "ds_tree",
+    "difficulty": "medium",
+    "question": "Which of the following is NOT a property of an AVL tree?",
+    "options": [
+      "It is a binary search tree",
+      "Every node must have either zero or two children",
+      "The heights of the two subtrees of any node differ by at most one",
+      "Rotations are used to restore balance after an insertion or deletion"
+    ],
+    "answer": 1,
+    "explanation": "An AVL tree restricts heights, not the number of children: a node may have one child. It is a height-balanced BST that is kept balanced by rotations.",
+    "high_yield": false,
+    "tags": [
+      "avl",
+      "not-a-property"
+    ],
+    "source_pattern": "not a property of AVL"
+  },
+  {
+    "id": "B-ds_tree-063",
+    "section": "B",
+    "topic": "ds_tree",
+    "difficulty": "medium",
+    "question": "What is the worst-case time complexity of searching in an AVL tree with n nodes?",
+    "options": [
+      "O(n)",
+      "O(log n)",
+      "O(n log n)",
+      "O(1)"
+    ],
+    "answer": 1,
+    "explanation": "Because an AVL tree is always height balanced its height stays O(log n), so even the worst search is O(log n). O(n) is the worst case of an ordinary, unbalanced BST.",
+    "high_yield": false,
+    "tags": [
+      "avl",
+      "complexity"
+    ],
+    "source_pattern": "AVL search complexity"
+  },
+  {
+    "id": "B-ds_tree-064",
+    "section": "B",
+    "topic": "ds_tree",
+    "difficulty": "easy",
+    "question": "A binary heap is always",
+    "options": [
+      "a complete binary tree",
+      "a full binary tree",
+      "a binary search tree",
+      "an AVL tree"
+    ],
+    "answer": 0,
+    "explanation": "A heap fills every level completely except possibly the last, which is filled from the left: a complete binary tree. It need not be full (a node may have one child) and it is not a search tree.",
+    "high_yield": true,
+    "tags": [
+      "heap",
+      "definition"
+    ],
+    "source_pattern": "heap is a complete binary tree"
+  },
+  {
+    "id": "B-ds_tree-065",
+    "section": "B",
+    "topic": "ds_tree",
+    "difficulty": "easy",
+    "question": "In a max-heap, the largest element is always found at",
+    "options": [
+      "the last leaf",
+      "the leftmost leaf",
+      "the root",
+      "the middle of the array"
+    ],
+    "answer": 2,
+    "explanation": "In a max-heap every parent is greater than or equal to its children, so the largest key is at the root. The smallest key is somewhere among the leaves, not at a fixed position.",
+    "high_yield": false,
+    "tags": [
+      "heap",
+      "max-heap"
+    ],
+    "source_pattern": "max at root of heap"
+  },
+  {
+    "id": "B-ds_tree-066",
+    "section": "B",
+    "topic": "ds_tree",
+    "difficulty": "medium",
+    "question": "Pick the WRONG statement about a heap.",
+    "options": [
+      "It is a complete binary tree",
+      "Its inorder traversal lists the keys in sorted order",
+      "It is usually stored in an array rather than in linked nodes",
+      "In a max-heap each parent is greater than or equal to its children"
+    ],
+    "answer": 1,
+    "explanation": "A heap orders a parent only against its children, not left against right, so inorder traversal is not sorted (that is the BST property). The other three statements are the standard heap facts.",
+    "high_yield": false,
+    "tags": [
+      "heap",
+      "wrong-statement"
+    ],
+    "source_pattern": "wrong statement about heap"
+  },
+  {
+    "id": "B-ds_tree-067",
+    "section": "B",
+    "topic": "ds_tree",
+    "difficulty": "easy",
+    "question": "Which representation is the most suitable for storing a heap?",
+    "options": [
+      "Array",
+      "Singly linked list",
+      "Hash table",
+      "Adjacency matrix"
+    ],
+    "answer": 0,
+    "explanation": "A heap is a complete binary tree, so its nodes fill an array level by level with no gaps, and parent and child positions are found by index arithmetic without any pointers.",
+    "high_yield": false,
+    "tags": [
+      "heap",
+      "array"
+    ],
+    "source_pattern": "array-based heap"
   }
 ]

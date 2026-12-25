@@ -14,13 +14,13 @@ DAY_BUDGET_MIN, DAY_CAP_MIN = 250, 270
 QUIZ_MIN, REVISION_MIN, MOCK_MIN = 15, 30, 120
 REVISION_FROM_DAY, REVISION_WINDOW = 6, 3
 
-# Highest-weight topics first (blueprint: Quant 20, C 9, DS 9, OS 7, DBMS 7), foundations before dependants.
-ORDER_A = ("q_percent r_series eng_vocab q_ratio r_coding eng_grammar q_profit r_blood eng_cloze q_tsd r_direction eng_error q_work "
-           "r_syllogism eng_idioms q_avg_age r_ranking eng_rc q_numsys r_analogy eng_jumble q_simplify r_classify q_algebra r_seating "
-           "q_geom r_statement q_series r_venn q_di r_clock_cal q_stats r_datasuff q_prob q_trig").split()
-ORDER_B = ("cf_numsys c_basics ds_complexity cf_basics c_funcs c_arrays_str ds_linear os_intro_proc c_ptr ds_tree db_intro_er os_sched "
-           "net_models c_struct ds_sort_search db_relational oop_concepts os_sync_dead net_ip ds_graph db_sql py_basics os_mem oop_cpp "
-           "db_norm net_proto ds_hash oop_java cf_office os_file_io db_txn net_phys net_security").split()
+# Most-asked topics first (see content/research: one question per aptitude chapter, vocabulary and C lead), foundations before dependants.
+ORDER_A = ("eng_vocab q_percent r_blood cf_basics q_profit eng_idioms r_direction q_interest cf_software eng_grammar q_ratio r_seating "
+           "q_avg_age cf_numsys eng_rc q_work r_analogy q_tsd cf_prog eng_completion q_numsys r_series q_prob r_coding eng_error "
+           "q_clock_cal r_ranking q_mixture r_misc eng_jumble q_mensuration r_classify r_syllogism r_datasuff").split()
+ORDER_B = ("c_basics oop_concepts ds_complexity c_funcs bd_concepts os_intro_proc c_preproc oop_cpp ds_linear ai_concepts net_models "
+           "c_arrays_str os_sched oop_inherit ds_tree bd_hadoop c_ptr net_proto os_mem ds_sort_search oop_adv ai_ml c_struct "
+           "os_sync_dead net_phys ds_graph os_file_io net_ip ds_hash").split()
 
 
 def load_topics() -> dict[str, dict]:
@@ -101,13 +101,14 @@ def final_days(done: int, topics: dict[str, dict], plan_days: list[list[str]], b
     a_topics = [t for d in plan_days for t in d if topics[t]["section"] == "A"]
     b_topics = [t for d in plan_days for t in d if topics[t]["section"] == "B"]
     weak_c = [t for t in b_topics if topics[t]["group"] in ("C Programming", "Data Structures")]
-    weak_os = [t for t in b_topics if topics[t]["group"] in ("Operating Systems", "Networking", "DBMS")]
+    weak_os = [t for t in b_topics if topics[t]["group"] in ("Operating Systems", "Networking")]
+    bdai = [t for t in b_topics if topics[t]["group"] == "Big Data & AI"]
     specs = [
-        ("Revision: Section A", "Aptitude revision", [("revision", "Revise all Quant formulas and shortcuts, re-attempt missed Quant and Reasoning questions", [t for t in a_topics if topics[t]["group"] != "English"], 60),
+        ("Revision: Section A", "Aptitude revision", [("revision", "Revise all Quant formulas and shortcuts, re-attempt missed Quant and Reasoning questions", [t for t in a_topics if topics[t]["group"] in ("Quantitative Aptitude", "Reasoning")], 60),
                                                        ("revision", "Revise English: vocabulary, grammar and error-spotting traps", [t for t in a_topics if topics[t]["group"] == "English"], 40),
-                                                       ("revision", "Revise Computer Fundamentals and Python basics", [t for t in b_topics if topics[t]["group"] in ("Computer Fundamentals", "Python")], 30)]),
-        ("Revision: Section B", "Computer Science revision", [("revision", "Revise C, Data Structures and OOP: output-prediction and pointer questions", weak_c + [t for t in b_topics if topics[t]["group"] == "Object-Oriented Programming"], 60),
-                                                              ("revision", "Revise OS, Networking and DBMS: scheduling, subnetting, SQL and normalisation", weak_os, 60)]),
+                                                       ("revision", "Revise Computer Fundamentals: memory, devices, number conversions and programming concepts", [t for t in a_topics if topics[t]["group"] == "Computer Fundamentals"], 30)]),
+        ("Revision: Section B", "Computer Science revision", [("revision", "Revise C, Data Structures and OOP: output-prediction, macros, sorting facts and C++ rules", weak_c + [t for t in b_topics if topics[t]["group"] == "OOP using C++"], 60),
+                                                              ("revision", "Revise OS, Networking, Big Data and AI: one-line facts and 'which is NOT' items", weak_os + bdai, 60)]),
         ("Formula sheet and shortcuts", "Consolidation", [("revision", "Re-read every aptitude formula sheet and shortcut list; write your own one-page summary", [t for t in a_topics if topics[t]["group"] == "Quantitative Aptitude"], 60),
                                                            ("revision", "Skim the high-yield and traps lists of all Section B topics", b_topics, 60)]),
         ("Strategy and light revision", "Exam strategy", [("revision", "Light revision of your weakest five topics only (no new material)", a_topics[:0] + weak_c[:5], 40)]),

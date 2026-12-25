@@ -4,485 +4,194 @@
     "section": "A",
     "topic": "eng_error",
     "difficulty": "easy",
-    "question": "Choose the part of the sentence that contains an error.\n\nEach of the boys / have completed / his assignment / before the deadline.",
+    "question": "Find the part of the sentence that has an error. If there is no error, choose 'No error'.\n\nEach of the boys / have completed / his assignment before the deadline.",
     "options": [
-      "have completed",
       "Each of the boys",
-      "his assignment",
-      "before the deadline."
+      "have completed",
+      "his assignment before the deadline.",
+      "No error"
     ],
-    "answer": 0,
-    "explanation": "'Each' is singular, so the verb must be 'has completed'. The pronoun 'his' already agrees with it. The error is in \"have completed\".",
+    "answer": 1,
+    "explanation": "'Each' is singular, so the verb must be 'has completed'. The plural noun 'boys' next to the verb is the trap.",
     "high_yield": true,
     "tags": [
       "agreement",
       "each"
     ],
-    "source_pattern": "spot the error"
-  },
-  {
-    "id": "A-eng_error-002",
-    "section": "A",
-    "topic": "eng_error",
-    "difficulty": "hard",
-    "question": "Choose the part of the sentence that contains an error.\n\nNeither of the two answers / given by the students / were / correct.",
-    "options": [
-      "Neither of the two answers",
-      "were",
-      "given by the students",
-      "correct."
-    ],
-    "answer": 1,
-    "explanation": "'Neither' takes a singular verb, so 'were' should be 'was'. The error is in \"were\".",
-    "high_yield": false,
-    "tags": [
-      "agreement",
-      "neither"
-    ],
-    "source_pattern": "spot the error"
+    "source_pattern": "spotting the error"
   },
   {
     "id": "A-eng_error-003",
     "section": "A",
     "topic": "eng_error",
     "difficulty": "medium",
-    "question": "Choose the part of the sentence that contains an error.\n\nHe is one of the / best player / in the team / this year.",
+    "question": "Find the part of the sentence that has an error. If there is no error, choose 'No error'.\n\nOne of the best player / in the school / was injured before the final.",
     "options": [
-      "He is one of the",
-      "in the team",
-      "best player",
-      "this year."
+      "One of the best player",
+      "in the school",
+      "was injured before the final.",
+      "No error"
     ],
-    "answer": 2,
-    "explanation": "'One of the' must be followed by a plural noun: 'best players'. The error is in \"best player\".",
+    "answer": 0,
+    "explanation": "'One of the' is always followed by a plural noun: 'one of the best players'. The verb 'was' is correct because the real subject is 'one'.",
     "high_yield": true,
     "tags": [
       "plural noun",
       "one of the"
     ],
-    "source_pattern": "spot the error"
-  },
-  {
-    "id": "A-eng_error-004",
-    "section": "A",
-    "topic": "eng_error",
-    "difficulty": "easy",
-    "question": "Choose the part of the sentence that contains an error.\n\nI have seen / him yesterday / near the / railway station.",
-    "options": [
-      "him yesterday",
-      "near the",
-      "railway station.",
-      "I have seen"
-    ],
-    "answer": 3,
-    "explanation": "'Yesterday' fixes a finished past time, so simple past 'saw' is needed, not present perfect. The error is in \"I have seen\".",
-    "high_yield": true,
-    "tags": [
-      "tenses",
-      "present perfect"
-    ],
-    "source_pattern": "spot the error"
+    "source_pattern": "spotting the error"
   },
   {
     "id": "A-eng_error-005",
     "section": "A",
     "topic": "eng_error",
     "difficulty": "medium",
-    "question": "Choose the part of the sentence that contains an error.\n\nThe teacher advised / the students to / avoid to waste / their time.",
+    "question": "Find the part of the sentence that has an error. If there is no error, choose 'No error'.\n\nThe teacher advised / the students to avoid / to waste their time.",
     "options": [
-      "avoid to waste",
       "The teacher advised",
-      "the students to",
-      "their time."
+      "the students to avoid",
+      "to waste their time.",
+      "No error"
     ],
-    "answer": 0,
-    "explanation": "'Avoid' is followed by a gerund: 'avoid wasting'. The error is in \"avoid to waste\".",
+    "answer": 2,
+    "explanation": "'Avoid' is followed by the -ing form, not the infinitive: 'avoid wasting their time'.",
     "high_yield": false,
     "tags": [
       "gerund",
       "avoid"
     ],
-    "source_pattern": "spot the error"
-  },
-  {
-    "id": "A-eng_error-006",
-    "section": "A",
-    "topic": "eng_error",
-    "difficulty": "medium",
-    "question": "Choose the part of the sentence that contains an error.\n\nShe is much / more intelligent / than any other / girls in her class.",
-    "options": [
-      "She is much",
-      "girls in her class.",
-      "more intelligent",
-      "than any other"
-    ],
-    "answer": 1,
-    "explanation": "After 'any other' use a singular noun: 'any other girl'. The error is in \"girls in her class.\".",
-    "high_yield": false,
-    "tags": [
-      "comparison",
-      "any other"
-    ],
-    "source_pattern": "spot the error"
+    "source_pattern": "spotting the error"
   },
   {
     "id": "A-eng_error-007",
     "section": "A",
     "topic": "eng_error",
     "difficulty": "easy",
-    "question": "Choose the part of the sentence that contains an error.\n\nThough he was poor, / but he never / begged for / money.",
+    "question": "Find the part of the sentence that has an error. If there is no error, choose 'No error'.\n\nThough he was poor, / but he never / begged for money.",
     "options": [
       "Though he was poor,",
-      "begged for",
       "but he never",
-      "money."
+      "begged for money.",
+      "No error"
     ],
-    "answer": 2,
-    "explanation": "'Though' and 'but' do not appear together; drop 'but'. The error is in \"but he never\".",
+    "answer": 1,
+    "explanation": "'Though' and 'but' cannot be used together to join the same two clauses. Drop 'but' (or use 'yet').",
     "high_yield": false,
     "tags": [
       "conjunctions",
       "though-but"
     ],
-    "source_pattern": "spot the error"
-  },
-  {
-    "id": "A-eng_error-008",
-    "section": "A",
-    "topic": "eng_error",
-    "difficulty": "easy",
-    "question": "Choose the part of the sentence that contains an error.\n\nThe price of vegetables / have risen / sharply / this month.",
-    "options": [
-      "The price of vegetables",
-      "sharply",
-      "this month.",
-      "have risen"
-    ],
-    "answer": 3,
-    "explanation": "The subject is 'price' (singular), so 'has risen'. The error is in \"have risen\".",
-    "high_yield": true,
-    "tags": [
-      "agreement",
-      "intervening phrase"
-    ],
-    "source_pattern": "spot the error"
+    "source_pattern": "spotting the error"
   },
   {
     "id": "A-eng_error-009",
     "section": "A",
     "topic": "eng_error",
     "difficulty": "easy",
-    "question": "Choose the part of the sentence that contains an error.\n\nHe gave me / a good advice / about the / interview.",
+    "question": "Find the part of the sentence that has an error. If there is no error, choose 'No error'.\n\nThe lawyer gave / his client / a useful advice.",
     "options": [
-      "a good advice",
-      "He gave me",
-      "about the",
-      "interview."
+      "The lawyer gave",
+      "his client",
+      "a useful advice.",
+      "No error"
     ],
-    "answer": 0,
-    "explanation": "'Advice' is uncountable and takes no 'a': 'good advice' or 'a piece of advice'. The error is in \"a good advice\".",
+    "answer": 2,
+    "explanation": "'Advice' is uncountable and takes no 'a': 'useful advice' or 'a piece of useful advice'.",
     "high_yield": false,
     "tags": [
       "uncountable nouns"
     ],
-    "source_pattern": "spot the error"
+    "source_pattern": "spotting the error"
   },
   {
     "id": "A-eng_error-010",
     "section": "A",
     "topic": "eng_error",
     "difficulty": "medium",
-    "question": "Choose the part of the sentence that contains an error.\n\nI am looking forward / to hear / from you / soon.",
+    "question": "Find the part of the sentence that has an error. If there is no error, choose 'No error'.\n\nI am looking forward / to hear from you / very soon.",
     "options": [
       "I am looking forward",
-      "to hear",
-      "from you",
-      "soon."
+      "to hear from you",
+      "very soon.",
+      "No error"
     ],
     "answer": 1,
-    "explanation": "'Look forward to' takes a gerund: 'to hearing'. The error is in \"to hear\".",
+    "explanation": "In 'look forward to', 'to' is a preposition, so the -ing form follows: 'to hearing from you'.",
     "high_yield": true,
     "tags": [
       "gerund",
       "look forward to"
     ],
-    "source_pattern": "spot the error"
-  },
-  {
-    "id": "A-eng_error-011",
-    "section": "A",
-    "topic": "eng_error",
-    "difficulty": "hard",
-    "question": "Choose the part of the sentence that contains an error.\n\nHardly had I / closed the door / than the / phone rang.",
-    "options": [
-      "Hardly had I",
-      "closed the door",
-      "than the",
-      "phone rang."
-    ],
-    "answer": 2,
-    "explanation": "'Hardly' pairs with 'when', not 'than'. The error is in \"than the\".",
-    "high_yield": true,
-    "tags": [
-      "correlatives",
-      "hardly-when"
-    ],
-    "source_pattern": "spot the error"
-  },
-  {
-    "id": "A-eng_error-012",
-    "section": "A",
-    "topic": "eng_error",
-    "difficulty": "medium",
-    "question": "Choose the part of the sentence that contains an error.\n\nThe police has / arrested the thief / who stole / the jewellery.",
-    "options": [
-      "arrested the thief",
-      "who stole",
-      "the jewellery.",
-      "The police has"
-    ],
-    "answer": 3,
-    "explanation": "'Police' is a plural noun, so the verb is 'have arrested'. The error is in \"The police has\".",
-    "high_yield": true,
-    "tags": [
-      "agreement",
-      "collective nouns"
-    ],
-    "source_pattern": "spot the error"
+    "source_pattern": "spotting the error"
   },
   {
     "id": "A-eng_error-013",
     "section": "A",
     "topic": "eng_error",
     "difficulty": "easy",
-    "question": "Choose the part of the sentence that contains an error.\n\nMy brother-in-law / is working in / an multinational / company.",
+    "question": "Find the part of the sentence that has an error. If there is no error, choose 'No error'.\n\nShe is an university student / who works part-time / in a bookshop.",
     "options": [
-      "an multinational",
-      "My brother-in-law",
-      "is working in",
-      "company."
+      "She is an university student",
+      "who works part-time",
+      "in a bookshop.",
+      "No error"
     ],
     "answer": 0,
-    "explanation": "'Multinational' begins with a consonant sound, so 'a multinational'. The error is in \"an multinational\".",
+    "explanation": "'University' begins with the consonant sound 'yoo', so the article is 'a'. 'A bookshop' in the last part is correct.",
     "high_yield": false,
     "tags": [
       "articles",
       "sound rule"
     ],
-    "source_pattern": "spot the error"
-  },
-  {
-    "id": "A-eng_error-014",
-    "section": "A",
-    "topic": "eng_error",
-    "difficulty": "hard",
-    "question": "Choose the part of the sentence that contains an error.\n\nPlease let / you and I / settle this / matter privately.",
-    "options": [
-      "Please let",
-      "you and I",
-      "settle this",
-      "matter privately."
-    ],
-    "answer": 1,
-    "explanation": "After 'let' the object form is needed: 'you and me'. The error is in \"you and I\".",
-    "high_yield": false,
-    "tags": [
-      "pronouns",
-      "case"
-    ],
-    "source_pattern": "spot the error"
-  },
-  {
-    "id": "A-eng_error-015",
-    "section": "A",
-    "topic": "eng_error",
-    "difficulty": "medium",
-    "question": "Choose the part of the sentence that contains an error.\n\nShe asked me / that where / I was / going.",
-    "options": [
-      "She asked me",
-      "I was",
-      "that where",
-      "going."
-    ],
-    "answer": 2,
-    "explanation": "A wh-question is reported without 'that': 'asked me where I was going'. The error is in \"that where\".",
-    "high_yield": false,
-    "tags": [
-      "narration"
-    ],
-    "source_pattern": "spot the error"
-  },
-  {
-    "id": "A-eng_error-016",
-    "section": "A",
-    "topic": "eng_error",
-    "difficulty": "easy",
-    "question": "Choose the part of the sentence that contains an error.\n\nThe scenery of / Kashmir are / breathtaking / in every season.",
-    "options": [
-      "The scenery of",
-      "breathtaking",
-      "in every season.",
-      "Kashmir are"
-    ],
-    "answer": 3,
-    "explanation": "The subject 'scenery' is singular, so 'is'. The error is in \"Kashmir are\".",
-    "high_yield": false,
-    "tags": [
-      "agreement"
-    ],
-    "source_pattern": "spot the error"
+    "source_pattern": "spotting the error"
   },
   {
     "id": "A-eng_error-017",
     "section": "A",
     "topic": "eng_error",
     "difficulty": "hard",
-    "question": "Choose the part of the sentence that contains an error.\n\nIf I would have / known the truth, / I would have / helped him.",
+    "question": "Find the part of the sentence that has an error. If there is no error, choose 'No error'.\n\nIf I would have known the truth, / I would have / helped him.",
     "options": [
-      "If I would have",
-      "known the truth,",
+      "If I would have known the truth,",
       "I would have",
-      "helped him."
+      "helped him.",
+      "No error"
     ],
     "answer": 0,
-    "explanation": "The if-clause of a type-3 conditional takes past perfect: 'If I had known'. 'Would' belongs only in the result clause. The error is in \"If I would have\".",
+    "explanation": "In a past unreal condition the if-clause takes the past perfect: 'If I had known'. 'Would have' belongs only in the main clause.",
     "high_yield": true,
     "tags": [
       "conditionals"
     ],
-    "source_pattern": "spot the error"
-  },
-  {
-    "id": "A-eng_error-018",
-    "section": "A",
-    "topic": "eng_error",
-    "difficulty": "easy",
-    "question": "Choose the part of the sentence that contains an error.\n\nThe cattle is / grazing in / the field near / our house.",
-    "options": [
-      "grazing in",
-      "The cattle is",
-      "the field near",
-      "our house."
-    ],
-    "answer": 1,
-    "explanation": "'Cattle' is plural, so 'are grazing'. The error is in \"The cattle is\".",
-    "high_yield": false,
-    "tags": [
-      "agreement",
-      "plural nouns"
-    ],
-    "source_pattern": "spot the error"
+    "source_pattern": "spotting the error"
   },
   {
     "id": "A-eng_error-019",
     "section": "A",
     "topic": "eng_error",
-    "difficulty": "hard",
-    "question": "Choose the part of the sentence that contains an error.\n\nThe manager, along with / his assistants, / are planning / a visit to Delhi.",
+    "difficulty": "medium",
+    "question": "Find the part of the sentence that has an error. If there is no error, choose 'No error'.\n\nThe manager, along with his assistants, / are planning / a visit to Delhi.",
     "options": [
-      "The manager, along with",
-      "his assistants,",
+      "The manager, along with his assistants,",
       "are planning",
-      "a visit to Delhi."
+      "a visit to Delhi.",
+      "No error"
     ],
-    "answer": 2,
-    "explanation": "'Along with' does not make the subject plural; the subject is 'manager', so 'is planning'. The error is in \"are planning\".",
+    "answer": 1,
+    "explanation": "Words joined by 'along with', 'as well as' or 'together with' do not change the number of the subject. 'The manager' is singular, so 'is planning'.",
     "high_yield": true,
     "tags": [
       "agreement",
       "along with"
     ],
-    "source_pattern": "spot the error"
-  },
-  {
-    "id": "A-eng_error-020",
-    "section": "A",
-    "topic": "eng_error",
-    "difficulty": "medium",
-    "question": "Choose the part of the sentence that contains an error.\n\nI did not / see him / since last / Friday.",
-    "options": [
-      "see him",
-      "since last",
-      "Friday.",
-      "I did not"
-    ],
-    "answer": 3,
-    "explanation": "'Since' with a point in time needs present perfect: 'I have not seen him'. The error is in \"I did not\".",
-    "high_yield": true,
-    "tags": [
-      "tenses",
-      "since"
-    ],
-    "source_pattern": "spot the error"
-  },
-  {
-    "id": "A-eng_error-021",
-    "section": "A",
-    "topic": "eng_error",
-    "difficulty": "medium",
-    "question": "Choose the part of the sentence that contains an error.\n\nAman said that / he will go / to the market / the next day.",
-    "options": [
-      "he will go",
-      "Aman said that",
-      "to the market",
-      "the next day."
-    ],
-    "answer": 0,
-    "explanation": "With 'said' and 'the next day' the future must backshift: 'he would go'. The error is in \"he will go\".",
-    "high_yield": true,
-    "tags": [
-      "narration",
-      "backshift"
-    ],
-    "source_pattern": "spot the error"
-  },
-  {
-    "id": "A-eng_error-022",
-    "section": "A",
-    "topic": "eng_error",
-    "difficulty": "easy",
-    "question": "Choose the part of the sentence that contains an error.\n\nMathematics are / a subject that / many students / find difficult.",
-    "options": [
-      "a subject that",
-      "Mathematics are",
-      "many students",
-      "find difficult."
-    ],
-    "answer": 1,
-    "explanation": "'Mathematics' is singular despite its -s ending: 'Mathematics is'. The error is in \"Mathematics are\".",
-    "high_yield": false,
-    "tags": [
-      "agreement",
-      "singular nouns in -s"
-    ],
-    "source_pattern": "spot the error"
-  },
-  {
-    "id": "A-eng_error-023",
-    "section": "A",
-    "topic": "eng_error",
-    "difficulty": "medium",
-    "question": "Choose the part of the sentence that contains an error. If the sentence is correct, choose 'No error'.\n\nShe has been working here / since January / without a break.",
-    "options": [
-      "She has been working here",
-      "since January",
-      "No error",
-      "without a break."
-    ],
-    "answer": 2,
-    "explanation": "'Since January' correctly pairs a point in time with present perfect continuous, and every part is grammatical.",
-    "high_yield": false,
-    "tags": [
-      "tenses"
-    ],
-    "source_pattern": "spot the error (no error case)"
+    "source_pattern": "spotting the error"
   },
   {
     "id": "A-eng_error-024",
     "section": "A",
     "topic": "eng_error",
-    "difficulty": "easy",
-    "question": "Choose the part of the sentence that contains an error. If the sentence is correct, choose 'No error'.\n\nThe books on the shelf / were arranged / by the librarian.",
+    "difficulty": "medium",
+    "question": "Find the part of the sentence that has an error. If there is no error, choose 'No error'.\n\nThe books on the shelf / were arranged / by the librarian.",
     "options": [
       "The books on the shelf",
       "were arranged",
@@ -490,80 +199,40 @@
       "No error"
     ],
     "answer": 3,
-    "explanation": "The plural subject 'books' agrees with 'were', and the passive is formed correctly.",
-    "high_yield": false,
+    "explanation": "The subject 'books' is plural and 'were arranged' agrees with it. 'On the shelf' only describes the books, so the sentence is correct.",
+    "high_yield": true,
     "tags": [
       "agreement"
     ],
-    "source_pattern": "spot the error (no error case)"
-  },
-  {
-    "id": "A-eng_error-025",
-    "section": "A",
-    "topic": "eng_error",
-    "difficulty": "medium",
-    "question": "Choose the part of the sentence that contains an error. If the sentence is correct, choose 'No error'.\n\nDespite the heavy rain, / the match / went ahead as planned.",
-    "options": [
-      "No error",
-      "Despite the heavy rain,",
-      "the match",
-      "went ahead as planned."
-    ],
-    "answer": 0,
-    "explanation": "'Despite' correctly takes a noun phrase; no part is wrong.",
-    "high_yield": false,
-    "tags": [
-      "despite"
-    ],
-    "source_pattern": "spot the error (no error case)"
+    "source_pattern": "spotting the error"
   },
   {
     "id": "A-eng_error-026",
     "section": "A",
     "topic": "eng_error",
     "difficulty": "hard",
-    "question": "Choose the part of the sentence that contains an error. If the sentence is correct, choose 'No error'.\n\nNot only the teacher / but also the students / were upset.",
+    "question": "Find the part of the sentence that has an error. If there is no error, choose 'No error'.\n\nNot only the teacher / but also the students / were upset.",
     "options": [
       "Not only the teacher",
-      "No error",
       "but also the students",
-      "were upset."
+      "were upset.",
+      "No error"
     ],
-    "answer": 1,
-    "explanation": "With 'not only...but also' the verb agrees with the nearer subject 'students', so 'were' is right.",
+    "answer": 3,
+    "explanation": "With 'not only ... but also' the verb agrees with the nearer subject. 'Students' is plural, so 'were' is correct and the sentence has no error.",
     "high_yield": false,
     "tags": [
       "agreement",
       "correlatives"
     ],
-    "source_pattern": "spot the error (no error case)"
-  },
-  {
-    "id": "A-eng_error-027",
-    "section": "A",
-    "topic": "eng_error",
-    "difficulty": "medium",
-    "question": "Choose the part of the sentence that contains an error. If the sentence is correct, choose 'No error'.\n\nHe asked whether / I had finished / my work.",
-    "options": [
-      "He asked whether",
-      "I had finished",
-      "No error",
-      "my work."
-    ],
-    "answer": 2,
-    "explanation": "Reported yes/no questions use 'whether' with statement order; 'had finished' is the correct backshift.",
-    "high_yield": false,
-    "tags": [
-      "narration"
-    ],
-    "source_pattern": "spot the error (no error case)"
+    "source_pattern": "spotting the error"
   },
   {
     "id": "A-eng_error-028",
     "section": "A",
     "topic": "eng_error",
     "difficulty": "easy",
-    "question": "Select the option that best replaces the bold part of the sentence.\n\nShe **did not came** to the office yesterday.",
+    "question": "Choose the option that best replaces the part in bold.\n\nShe **did not came** to the office yesterday.",
     "options": [
       "had not came",
       "does not came",
@@ -572,18 +241,18 @@
     ],
     "answer": 3,
     "explanation": "After 'did not' the main verb is the base form: 'come'.",
-    "high_yield": false,
+    "high_yield": true,
     "tags": [
       "verb form"
     ],
-    "source_pattern": "sentence improvement"
+    "source_pattern": "sentence correction: replace the marked part"
   },
   {
     "id": "A-eng_error-029",
     "section": "A",
     "topic": "eng_error",
     "difficulty": "medium",
-    "question": "Select the option that best replaces the bold part of the sentence.\n\nHe **has been knowing** the answer since morning.",
+    "question": "Choose the option that best replaces the part in bold.\n\nHe **has been knowing** the answer since morning.",
     "options": [
       "has known",
       "is knowing",
@@ -596,14 +265,14 @@
     "tags": [
       "stative verbs"
     ],
-    "source_pattern": "sentence improvement"
+    "source_pattern": "sentence correction: replace the marked part"
   },
   {
     "id": "A-eng_error-030",
     "section": "A",
     "topic": "eng_error",
     "difficulty": "medium",
-    "question": "Select the option that best replaces the bold part of the sentence.\n\nI **am having** a car since 2015.",
+    "question": "Choose the option that best replaces the part in bold.\n\nI **am having** a car since 2015.",
     "options": [
       "had",
       "have had",
@@ -617,14 +286,14 @@
       "tenses",
       "stative verbs"
     ],
-    "source_pattern": "sentence improvement"
+    "source_pattern": "sentence correction: replace the marked part"
   },
   {
     "id": "A-eng_error-031",
     "section": "A",
     "topic": "eng_error",
     "difficulty": "hard",
-    "question": "Select the option that best replaces the bold part of the sentence.\n\nShe **suggested me** to take a break.",
+    "question": "Choose the option that best replaces the part in bold.\n\nShe **suggested me to take** a break.",
     "options": [
       "suggested me taking",
       "suggested to me take",
@@ -632,20 +301,20 @@
       "suggested I to take"
     ],
     "answer": 2,
-    "explanation": "'Suggest' is not followed by 'object + to'. It takes 'that + subject + base verb'.",
+    "explanation": "'Suggest' is not followed by an object + infinitive. The correct pattern is 'suggest that + subject + base verb': 'She suggested that I take a break.'",
     "high_yield": false,
     "tags": [
       "verb patterns",
       "suggest"
     ],
-    "source_pattern": "sentence improvement"
+    "source_pattern": "sentence correction: replace the marked part"
   },
   {
     "id": "A-eng_error-032",
     "section": "A",
     "topic": "eng_error",
     "difficulty": "easy",
-    "question": "Select the option that best replaces the bold part of the sentence.\n\nRahul is **more taller** than his brother.",
+    "question": "Choose the option that best replaces the part in bold.\n\nRahul is **more taller** than his brother.",
     "options": [
       "most taller",
       "more tall",
@@ -658,14 +327,14 @@
     "tags": [
       "double comparative"
     ],
-    "source_pattern": "sentence improvement"
+    "source_pattern": "sentence correction: replace the marked part"
   },
   {
     "id": "A-eng_error-033",
     "section": "A",
     "topic": "eng_error",
-    "difficulty": "hard",
-    "question": "Select the option that best replaces the bold part of the sentence.\n\nThe principal as well as the teachers **are** attending the function.",
+    "difficulty": "medium",
+    "question": "Choose the option that best replaces the part in bold.\n\nThe principal as well as the teachers **are** attending the function.",
     "options": [
       "is",
       "were",
@@ -673,20 +342,20 @@
       "being"
     ],
     "answer": 0,
-    "explanation": "'As well as' does not change the number; the subject is 'principal', so 'is'.",
-    "high_yield": false,
+    "explanation": "A phrase joined by 'as well as' does not change the number of the subject. 'The principal' is singular, so the verb is 'is'.",
+    "high_yield": true,
     "tags": [
       "agreement",
       "as well as"
     ],
-    "source_pattern": "sentence improvement"
+    "source_pattern": "sentence correction: replace the marked part"
   },
   {
     "id": "A-eng_error-034",
     "section": "A",
     "topic": "eng_error",
     "difficulty": "medium",
-    "question": "Select the option that best replaces the bold part of the sentence.\n\nHe **succeeded to solve** the puzzle.",
+    "question": "Choose the option that best replaces the part in bold.\n\nHe **succeeded to solve** the puzzle.",
     "options": [
       "succeeded for solving",
       "succeeded in solving",
@@ -695,19 +364,19 @@
     ],
     "answer": 1,
     "explanation": "'Succeed' takes 'in' + gerund.",
-    "high_yield": false,
+    "high_yield": true,
     "tags": [
       "prepositions",
       "succeed in"
     ],
-    "source_pattern": "sentence improvement"
+    "source_pattern": "sentence correction: replace the marked part"
   },
   {
     "id": "A-eng_error-035",
     "section": "A",
     "topic": "eng_error",
     "difficulty": "medium",
-    "question": "Select the option that best replaces the bold part of the sentence.\n\nI **would rather to stay** home today.",
+    "question": "Choose the option that best replaces the part in bold.\n\nI **would rather to stay** home today.",
     "options": [
       "would rather stayed",
       "would rather staying",
@@ -721,6 +390,256 @@
       "modals",
       "would rather"
     ],
-    "source_pattern": "sentence improvement"
+    "source_pattern": "sentence correction: replace the marked part"
+  },
+  {
+    "id": "A-eng_error-036",
+    "section": "A",
+    "topic": "eng_error",
+    "difficulty": "easy",
+    "question": "Identify the error in the sentence: \"She is married with a doctor.\"",
+    "options": [
+      "Replace \"with\" by \"to\"",
+      "Replace \"is\" by \"has\"",
+      "Replace \"a\" by \"an\"",
+      "No error"
+    ],
+    "answer": 0,
+    "explanation": "The fixed pairing is 'married to'. 'Is married' is correct, and 'doctor' begins with a consonant sound, so 'a' is right.",
+    "high_yield": false,
+    "tags": [
+      "prepositions",
+      "fixed pairing"
+    ],
+    "source_pattern": "spotting the error"
+  },
+  {
+    "id": "A-eng_error-037",
+    "section": "A",
+    "topic": "eng_error",
+    "difficulty": "easy",
+    "question": "Choose the option that best replaces the part in bold. If no change is needed, choose 'No correction required'.\n\nThe manager **discussed about** the new project with his team.",
+    "options": [
+      "discussed on",
+      "discussed over about",
+      "discussed",
+      "No correction required"
+    ],
+    "answer": 2,
+    "explanation": "'Discuss' is a transitive verb and takes its object directly: 'discussed the new project'. No preposition is needed.",
+    "high_yield": true,
+    "tags": [
+      "prepositions",
+      "unnecessary preposition"
+    ],
+    "source_pattern": "sentence correction: replace the marked part"
+  },
+  {
+    "id": "A-eng_error-038",
+    "section": "A",
+    "topic": "eng_error",
+    "difficulty": "hard",
+    "question": "Choose the option that best replaces the part in bold.\n\nWhile driving to the office, **a dog ran across the road in front of Ramesh.**",
+    "options": [
+      "a dog ran across the road in front of Ramesh.",
+      "Ramesh saw a dog run across the road.",
+      "the road was crossed by a dog in front of Ramesh.",
+      "there was a dog that ran across the road in front of Ramesh."
+    ],
+    "answer": 1,
+    "explanation": "The opening phrase 'While driving to the office' must describe the subject that follows it. Only Ramesh can drive, so the main clause must begin with 'Ramesh'. In the other options the dog, the road or 'there' seems to be driving.",
+    "high_yield": true,
+    "tags": [
+      "modifiers",
+      "dangling modifier"
+    ],
+    "source_pattern": "sentence correction: dangling modifier"
+  },
+  {
+    "id": "A-eng_error-039",
+    "section": "A",
+    "topic": "eng_error",
+    "difficulty": "hard",
+    "question": "Choose the option that best replaces the part in bold.\n\nThis year the company sold nearly three times as many **phones than it sold last year.**",
+    "options": [
+      "phones than it sold last year.",
+      "phones as it sold last year.",
+      "phones than last year's.",
+      "phones that it sold last year."
+    ],
+    "answer": 1,
+    "explanation": "The comparison 'as many' must be completed by 'as', not 'than': 'three times as many phones as it sold last year'. 'Than' is used only after a comparative such as 'more'.",
+    "high_yield": true,
+    "tags": [
+      "comparison",
+      "as-as"
+    ],
+    "source_pattern": "sentence correction: comparison"
+  },
+  {
+    "id": "A-eng_error-040",
+    "section": "A",
+    "topic": "eng_error",
+    "difficulty": "medium",
+    "question": "Choose the option that best replaces the part in bold. If no change is needed, choose 'No correction required'.\n\nThe new captain is known for his honesty, his patience and **because he works hard**.",
+    "options": [
+      "that he works hard",
+      "he is working hard",
+      "his hard work",
+      "No correction required"
+    ],
+    "answer": 2,
+    "explanation": "Items in a list must have the same form. 'His honesty' and 'his patience' are nouns, so the third item must also be a noun phrase: 'his hard work'.",
+    "high_yield": true,
+    "tags": [
+      "parallelism"
+    ],
+    "source_pattern": "sentence correction: parallel structure"
+  },
+  {
+    "id": "A-eng_error-041",
+    "section": "A",
+    "topic": "eng_error",
+    "difficulty": "medium",
+    "question": "Choose the option that best replaces the part in bold. If no change is needed, choose 'No correction required'.\n\nThe quality of the mangoes **was** not good.",
+    "options": [
+      "were",
+      "are",
+      "have been",
+      "No correction required"
+    ],
+    "answer": 3,
+    "explanation": "The subject is 'quality' (singular), not 'mangoes', so 'was' is already correct. All three replacements are plural verbs.",
+    "high_yield": true,
+    "tags": [
+      "agreement",
+      "intervening phrase"
+    ],
+    "source_pattern": "sentence correction: replace the marked part"
+  },
+  {
+    "id": "A-eng_error-042",
+    "section": "A",
+    "topic": "eng_error",
+    "difficulty": "hard",
+    "question": "Choose the option that best replaces the part in bold. If no change is needed, choose 'No correction required'.\n\nHardly had we reached the stadium **when it started** raining.",
+    "options": [
+      "than it started",
+      "then it started",
+      "that it started",
+      "No correction required"
+    ],
+    "answer": 3,
+    "explanation": "'Hardly' and 'scarcely' pair with 'when', so the sentence is correct. 'Than' pairs with 'no sooner', which is why it is the usual wrong pick.",
+    "high_yield": false,
+    "tags": [
+      "correlatives",
+      "hardly-when"
+    ],
+    "source_pattern": "sentence correction: replace the marked part"
+  },
+  {
+    "id": "A-eng_error-043",
+    "section": "A",
+    "topic": "eng_error",
+    "difficulty": "medium",
+    "question": "Choose the option that best replaces the part in bold. If no change is needed, choose 'No correction required'.\n\nUnless you **do not work** hard, you cannot clear the test.",
+    "options": [
+      "will not work",
+      "did not work",
+      "work",
+      "No correction required"
+    ],
+    "answer": 2,
+    "explanation": "'Unless' already means 'if not', so a second negative is wrong: 'Unless you work hard'.",
+    "high_yield": false,
+    "tags": [
+      "conjunctions",
+      "unless"
+    ],
+    "source_pattern": "sentence correction: replace the marked part"
+  },
+  {
+    "id": "A-eng_error-044",
+    "section": "A",
+    "topic": "eng_error",
+    "difficulty": "medium",
+    "question": "Choose the option that best replaces the part in bold. If no change is needed, choose 'No correction required'.\n\nMy grandfather **has been living** in this village for forty years.",
+    "options": [
+      "is living",
+      "lives",
+      "was living",
+      "No correction required"
+    ],
+    "answer": 3,
+    "explanation": "'For forty years' with an action that still continues needs the present perfect continuous, which the sentence already has. 'Is living' and 'lives' cannot be used with 'for forty years'.",
+    "high_yield": false,
+    "tags": [
+      "tenses",
+      "present perfect continuous"
+    ],
+    "source_pattern": "sentence correction: replace the marked part"
+  },
+  {
+    "id": "A-eng_error-045",
+    "section": "A",
+    "topic": "eng_error",
+    "difficulty": "easy",
+    "question": "Choose the option that best replaces the part in bold. If no change is needed, choose 'No correction required'.\n\nThe two brothers **returned back** from Delhi last night.",
+    "options": [
+      "returned back again",
+      "have returned back",
+      "returned",
+      "No correction required"
+    ],
+    "answer": 2,
+    "explanation": "'Return' already means 'come back', so 'back' is redundant. 'Have returned' cannot be used with the past time 'last night'.",
+    "high_yield": false,
+    "tags": [
+      "redundancy"
+    ],
+    "source_pattern": "sentence correction: redundancy"
+  },
+  {
+    "id": "A-eng_error-046",
+    "section": "A",
+    "topic": "eng_error",
+    "difficulty": "medium",
+    "question": "Choose the option that best replaces the part in bold. If no change is needed, choose 'No correction required'.\n\nThe teacher asked Ravi and **I** to stay back after class.",
+    "options": [
+      "me",
+      "myself",
+      "mine",
+      "No correction required"
+    ],
+    "answer": 0,
+    "explanation": "The pronoun is the object of 'asked', so the object form 'me' is needed. Test: remove 'Ravi and' and read 'asked me to stay back'.",
+    "high_yield": false,
+    "tags": [
+      "pronouns",
+      "case"
+    ],
+    "source_pattern": "sentence correction: replace the marked part"
+  },
+  {
+    "id": "A-eng_error-047",
+    "section": "A",
+    "topic": "eng_error",
+    "difficulty": "easy",
+    "question": "Choose the option that best replaces the part in bold. If no change is needed, choose 'No correction required'.\n\nI **have seen** him at the railway station yesterday.",
+    "options": [
+      "am seeing",
+      "saw",
+      "have been seeing",
+      "No correction required"
+    ],
+    "answer": 1,
+    "explanation": "'Yesterday' is a finished past time, so the simple past is needed: 'saw'. The present perfect 'have seen' cannot be used with yesterday, last week or in 2019.",
+    "high_yield": true,
+    "tags": [
+      "tenses",
+      "present perfect vs simple past"
+    ],
+    "source_pattern": "sentence correction: replace the marked part"
   }
 ]

@@ -15,15 +15,17 @@
     "explanation": "Sum = 90, divided by 5 gives 18.",
     "high_yield": false,
     "tags": [
+      "average",
       "basic"
-    ]
+    ],
+    "source_pattern": "simple average"
   },
   {
     "id": "A-q_avg_age-002",
     "section": "A",
     "topic": "q_avg_age",
     "difficulty": "easy",
-    "question": "The mean of six numbers is 24. Five of them add up to 100. What is the sixth?",
+    "question": "The average of six numbers is 24. If five of them add up to 100, what is the sixth number?",
     "options": [
       "24",
       "34",
@@ -34,8 +36,10 @@
     "explanation": "Total = 6 x 24 = 144. Sixth = 144 - 100 = 44.",
     "high_yield": false,
     "tags": [
+      "average",
       "missing-value"
-    ]
+    ],
+    "source_pattern": "missing number from the average"
   },
   {
     "id": "A-q_avg_age-003",
@@ -53,8 +57,10 @@
     "explanation": "Sum = 2 + 4 + ... + 40 = 20 x 21 = 420. Average = 420/20 = 21, i.e. the mean of the first and last terms (2 + 40)/2.",
     "high_yield": true,
     "tags": [
-      "series-average"
-    ]
+      "average",
+      "first-n"
+    ],
+    "source_pattern": "average of first n numbers"
   },
   {
     "id": "A-q_avg_age-004",
@@ -72,8 +78,10 @@
     "explanation": "Total = 60, two numbers total 36, so the third = 24.",
     "high_yield": false,
     "tags": [
+      "average",
       "missing-value"
-    ]
+    ],
+    "source_pattern": "missing number from the average"
   },
   {
     "id": "A-q_avg_age-005",
@@ -89,10 +97,12 @@
     ],
     "answer": 1,
     "explanation": "Other four total 120 - 8 = 112 now. Eight years ago each was 8 younger: 112 - 32 = 80. Average = 80/4 = 20 years.",
-    "high_yield": true,
+    "high_yield": false,
     "tags": [
-      "family-age"
-    ]
+      "average",
+      "ages"
+    ],
+    "source_pattern": "family average before a birth"
   },
   {
     "id": "A-q_avg_age-006",
@@ -110,8 +120,10 @@
     "explanation": "The average goes through the same operations: 15 x 3 + 5 = 50.",
     "high_yield": false,
     "tags": [
+      "average",
       "transform"
-    ]
+    ],
+    "source_pattern": "effect of an operation on the average"
   },
   {
     "id": "A-q_avg_age-007",
@@ -129,8 +141,10 @@
     "explanation": "Total = 2200, leavers total 400, remaining 1800 over 30 students = 60.",
     "high_yield": true,
     "tags": [
-      "leaving-group"
-    ]
+      "average",
+      "removing"
+    ],
+    "source_pattern": "average after members leave"
   },
   {
     "id": "A-q_avg_age-008",
@@ -145,11 +159,13 @@
       "52 runs"
     ],
     "answer": 0,
-    "explanation": "Needed average 42 over 11 innings = 462. He has 400, so he needs 62.",
+    "explanation": "New average 42 over 11 innings needs 462 runs. He has 40 x 10 = 400, so he needs 62. Shortcut: new average + rise x old innings = 42 + 2 x 10.",
     "high_yield": true,
     "tags": [
-      "batting-average"
-    ]
+      "average",
+      "cricket"
+    ],
+    "source_pattern": "batting average"
   },
   {
     "id": "A-q_avg_age-009",
@@ -167,15 +183,17 @@
     "explanation": "Aman = (50 + 6)/2 = 28, Beena = 22.",
     "high_yield": false,
     "tags": [
-      "ages"
-    ]
+      "ages",
+      "sum-difference"
+    ],
+    "source_pattern": "sum and difference of ages"
   },
   {
     "id": "A-q_avg_age-010",
     "section": "A",
     "topic": "q_avg_age",
     "difficulty": "medium",
-    "question": "A father is three times as old as his son. After 10 years he will be twice as old. How old is the son now?",
+    "question": "At present a father is three times as old as his son. After 10 years, the father will be twice as old as the son. What is the present age of the son?",
     "options": [
       "15 years",
       "12 years",
@@ -183,18 +201,20 @@
       "8 years"
     ],
     "answer": 2,
-    "explanation": "3s + 10 = 2(s + 10) gives s = 10.",
+    "explanation": "Son = s, father = 3s. After 10 years: 3s + 10 = 2(s + 10), so s = 10. Check: 30 and 10 now, 40 and 20 later.",
     "high_yield": true,
     "tags": [
-      "ages"
-    ]
+      "ages",
+      "father-son"
+    ],
+    "source_pattern": "father-son, n times now and m times later"
   },
   {
     "id": "A-q_avg_age-011",
     "section": "A",
     "topic": "q_avg_age",
     "difficulty": "hard",
-    "question": "Five years ago A was three times as old as B. Five years from now A will be twice as old as B. How old is A now?",
+    "question": "Five years ago, A was three times as old as B. Five years from now, A will be twice as old as B. What is the present age of A?",
     "options": [
       "30 years",
       "40 years",
@@ -205,26 +225,433 @@
     "explanation": "A - 5 = 3(B - 5) and A + 5 = 2(B + 5). Then 3B - 10 = 2B + 5, so B = 15 and A = 35.",
     "high_yield": true,
     "tags": [
-      "ages"
-    ]
+      "ages",
+      "past-future"
+    ],
+    "source_pattern": "ages n years ago and n years hence"
   },
   {
-    "id": "A-q_avg_age-012",
+    "id": "A-q_avg_age-013",
+    "section": "A",
+    "topic": "q_avg_age",
+    "difficulty": "easy",
+    "question": "The average of six numbers is 32. If one number is excluded, the average of the remaining numbers becomes 30. The excluded number is",
+    "options": [
+      "42",
+      "32",
+      "40",
+      "36"
+    ],
+    "answer": 0,
+    "explanation": "Total of six = 192, total of the remaining five = 150, so the excluded number = 192 - 150 = 42.",
+    "high_yield": true,
+    "tags": [
+      "average",
+      "removing"
+    ],
+    "source_pattern": "average after one number is excluded"
+  },
+  {
+    "id": "A-q_avg_age-014",
     "section": "A",
     "topic": "q_avg_age",
     "difficulty": "medium",
-    "question": "10 kg of sugar at Rs 40 per kg is mixed with 15 kg at Rs 50 per kg. At what price per kg must the mixture be sold to neither gain nor lose?",
+    "question": "In the first 15 overs of a 50-over cricket match, the run rate was only 4.2. What should be the run rate in the remaining 35 overs to reach the target of 273 runs?",
     "options": [
-      "Rs 46",
-      "Rs 45",
-      "Rs 47",
-      "Rs 46.5"
+      "5.8",
+      "6.2",
+      "6.5",
+      "6.0"
     ],
-    "answer": 0,
-    "explanation": "Cost = 400 + 750 = 1150 for 25 kg = Rs 46 per kg. The simple mean 45 ignores the quantities.",
+    "answer": 3,
+    "explanation": "Runs made = 15 x 4.2 = 63. Runs needed = 273 - 63 = 210 in 35 overs, i.e. 210/35 = 6.0 an over.",
     "high_yield": true,
     "tags": [
-      "mixture"
-    ]
+      "average",
+      "cricket"
+    ],
+    "source_pattern": "required run rate"
+  },
+  {
+    "id": "A-q_avg_age-015",
+    "section": "A",
+    "topic": "q_avg_age",
+    "difficulty": "medium",
+    "question": "4 pens and 6 notebooks are bought at an average price of Rs 54 per article. If the average price of a notebook is Rs 40, what is the average price of a pen?",
+    "options": [
+      "Rs 68",
+      "Rs 75",
+      "Rs 300",
+      "Rs 150"
+    ],
+    "answer": 1,
+    "explanation": "Total cost = 10 x 54 = Rs 540. Notebooks cost 6 x 40 = Rs 240, so the 4 pens cost Rs 300, i.e. Rs 75 each. Rs 300 is the total for the pens, not the average.",
+    "high_yield": true,
+    "tags": [
+      "average",
+      "two-groups"
+    ],
+    "source_pattern": "average price of one group from the overall average"
+  },
+  {
+    "id": "A-q_avg_age-016",
+    "section": "A",
+    "topic": "q_avg_age",
+    "difficulty": "easy",
+    "question": "The average age of 24 students in a class is 14 years. When the teacher's age is included, the average increases by 1 year. What is the age of the teacher?",
+    "options": [
+      "38 years",
+      "40 years",
+      "39 years",
+      "25 years"
+    ],
+    "answer": 2,
+    "explanation": "New total = 25 x 15 = 375, old total = 24 x 14 = 336, so the teacher is 39. Shortcut: new average + rise x old count = 15 + 1 x 24.",
+    "high_yield": true,
+    "tags": [
+      "average",
+      "adding",
+      "ages"
+    ],
+    "source_pattern": "average age with the teacher included"
+  },
+  {
+    "id": "A-q_avg_age-017",
+    "section": "A",
+    "topic": "q_avg_age",
+    "difficulty": "medium",
+    "question": "The average weight of 10 persons increases by 1.5 kg when a new person comes in place of one of them weighing 58 kg. What is the weight of the new person?",
+    "options": [
+      "73 kg",
+      "59.5 kg",
+      "71.5 kg",
+      "68 kg"
+    ],
+    "answer": 0,
+    "explanation": "The total rises by 10 x 1.5 = 15 kg, so the new person weighs 58 + 15 = 73 kg. Adding only 1.5 kg (59.5) forgets that all 10 averages rise.",
+    "high_yield": true,
+    "tags": [
+      "average",
+      "replacing"
+    ],
+    "source_pattern": "average after replacing one member"
+  },
+  {
+    "id": "A-q_avg_age-018",
+    "section": "A",
+    "topic": "q_avg_age",
+    "difficulty": "easy",
+    "question": "What is the average of the first 75 natural numbers?",
+    "options": [
+      "37",
+      "37.5",
+      "38.5",
+      "38"
+    ],
+    "answer": 3,
+    "explanation": "Average of the first n natural numbers = (n + 1)/2 = 76/2 = 38. Taking n/2 = 37.5 is the common slip.",
+    "high_yield": true,
+    "tags": [
+      "average",
+      "first-n"
+    ],
+    "source_pattern": "average of first n natural numbers"
+  },
+  {
+    "id": "A-q_avg_age-019",
+    "section": "A",
+    "topic": "q_avg_age",
+    "difficulty": "medium",
+    "question": "The average of 20 numbers was calculated as 35. It was later found that one number, 45, had been wrongly read as 25. What is the correct average?",
+    "options": [
+      "34",
+      "36",
+      "35.5",
+      "37"
+    ],
+    "answer": 1,
+    "explanation": "The total was short by 45 - 25 = 20, so the average rises by 20/20 = 1 to 36.",
+    "high_yield": false,
+    "tags": [
+      "average",
+      "wrong-entry"
+    ],
+    "source_pattern": "average corrected for a misread number"
+  },
+  {
+    "id": "A-q_avg_age-020",
+    "section": "A",
+    "topic": "q_avg_age",
+    "difficulty": "medium",
+    "question": "The average marks of 150 students in an examination are 40. The average marks of those who passed are 45 and of those who failed are 20. How many students passed the examination?",
+    "options": [
+      "120",
+      "100",
+      "110",
+      "130"
+    ],
+    "answer": 0,
+    "explanation": "Let p pass: 45p + 20(150 - p) = 150 x 40 = 6000, so 25p = 3000 and p = 120. By alligation, passed : failed = (40 - 20) : (45 - 40) = 4 : 1.",
+    "high_yield": false,
+    "tags": [
+      "average",
+      "two-groups"
+    ],
+    "source_pattern": "number in each group from group averages"
+  },
+  {
+    "id": "A-q_avg_age-021",
+    "section": "A",
+    "topic": "q_avg_age",
+    "difficulty": "easy",
+    "question": "At present, the ratio between the ages of P and Q is 5 : 3. After 4 years, P will be 34 years old. What is the present age of Q?",
+    "options": [
+      "20 years",
+      "24 years",
+      "18 years",
+      "15 years"
+    ],
+    "answer": 2,
+    "explanation": "P is 34 - 4 = 30 now, so 5 parts = 30 and one part = 6. Q = 3 x 6 = 18 years.",
+    "high_yield": true,
+    "tags": [
+      "ages",
+      "ratio"
+    ],
+    "source_pattern": "ratio of present ages, one future age given"
+  },
+  {
+    "id": "A-q_avg_age-022",
+    "section": "A",
+    "topic": "q_avg_age",
+    "difficulty": "medium",
+    "question": "A is 3 years older than B, who is three times as old as C. If the total of the ages of A, B and C is 38 years, how old is B?",
+    "options": [
+      "15 years",
+      "18 years",
+      "5 years",
+      "12 years"
+    ],
+    "answer": 0,
+    "explanation": "Let C = x. Then B = 3x and A = 3x + 3, so 7x + 3 = 38 and x = 5. B = 15 years (A = 18, C = 5).",
+    "high_yield": true,
+    "tags": [
+      "ages",
+      "sum-of-ages"
+    ],
+    "source_pattern": "three ages linked, total given"
+  },
+  {
+    "id": "A-q_avg_age-023",
+    "section": "A",
+    "topic": "q_avg_age",
+    "difficulty": "hard",
+    "question": "In 8 years, A will be twice as old as B was 8 years ago. If A is now 6 years older than B, what is the present age of B?",
+    "options": [
+      "24 years",
+      "36 years",
+      "22 years",
+      "30 years"
+    ],
+    "answer": 3,
+    "explanation": "A = B + 6. (B + 6) + 8 = 2(B - 8) gives B + 14 = 2B - 16, so B = 30. A is 36 now.",
+    "high_yield": true,
+    "tags": [
+      "ages",
+      "past-future"
+    ],
+    "source_pattern": "A in n years vs B n years ago"
+  },
+  {
+    "id": "A-q_avg_age-024",
+    "section": "A",
+    "topic": "q_avg_age",
+    "difficulty": "medium",
+    "question": "The present ages of Sana and Tara are in the ratio 3 : 4. Five years from now, the ratio of their ages will be 4 : 5. What is Tara's present age?",
+    "options": [
+      "15 years",
+      "20 years",
+      "25 years",
+      "24 years"
+    ],
+    "answer": 1,
+    "explanation": "Ages 3k and 4k. (3k + 5)/(4k + 5) = 4/5 gives 15k + 25 = 16k + 20, so k = 5. Tara is 20 and Sana is 15.",
+    "high_yield": true,
+    "tags": [
+      "ages",
+      "ratio-change"
+    ],
+    "source_pattern": "ratio of ages now and after n years"
+  },
+  {
+    "id": "A-q_avg_age-025",
+    "section": "A",
+    "topic": "q_avg_age",
+    "difficulty": "hard",
+    "question": "Five years ago, the ages of A and B were in the ratio 2 : 3. Five years from now, the ratio of their ages will be 3 : 4. What is A's present age?",
+    "options": [
+      "20 years",
+      "30 years",
+      "25 years",
+      "35 years"
+    ],
+    "answer": 2,
+    "explanation": "Five years ago: 2k and 3k. Ten years later: (2k + 10)/(3k + 10) = 3/4, so 8k + 40 = 9k + 30 and k = 10. A was 20 then and is 25 now; 20 is the age five years ago.",
+    "high_yield": false,
+    "tags": [
+      "ages",
+      "ratio-change",
+      "past-future"
+    ],
+    "source_pattern": "ratio of ages n years ago and n years hence"
+  },
+  {
+    "id": "A-q_avg_age-026",
+    "section": "A",
+    "topic": "q_avg_age",
+    "difficulty": "medium",
+    "question": "The sum of the present ages of a father and his son is 66 years. Three years ago, the father was four times as old as the son. What will be the son's age after 3 years?",
+    "options": [
+      "18 years",
+      "15 years",
+      "12 years",
+      "21 years"
+    ],
+    "answer": 0,
+    "explanation": "Three years ago the ages added to 66 - 6 = 60, and were in the ratio 4 : 1, so the son was 12. He is 15 now and will be 18 after 3 years. 15 is his present age, which answers a different question.",
+    "high_yield": true,
+    "tags": [
+      "ages",
+      "father-son",
+      "sum-of-ages"
+    ],
+    "source_pattern": "father-son, sum of ages and a past multiple"
+  },
+  {
+    "id": "A-q_avg_age-027",
+    "section": "A",
+    "topic": "q_avg_age",
+    "difficulty": "medium",
+    "question": "A mother said to her daughter, \"I was as old as you are now at the time of your birth.\" If the mother is 44 years old now, what was the daughter's age 6 years ago?",
+    "options": [
+      "22 years",
+      "18 years",
+      "14 years",
+      "16 years"
+    ],
+    "answer": 3,
+    "explanation": "Mother's age at the birth = 44 - d, and this equals d, so the daughter is 22 now. Six years ago she was 16.",
+    "high_yield": false,
+    "tags": [
+      "ages",
+      "statement"
+    ],
+    "source_pattern": "I was as old as you are when you were born"
+  },
+  {
+    "id": "A-q_avg_age-028",
+    "section": "A",
+    "topic": "q_avg_age",
+    "difficulty": "easy",
+    "question": "The sum of the ages of 4 children born at intervals of 2 years each is 36 years. What is the age of the youngest child?",
+    "options": [
+      "4 years",
+      "6 years",
+      "8 years",
+      "9 years"
+    ],
+    "answer": 1,
+    "explanation": "Ages are x, x + 2, x + 4, x + 6. So 4x + 12 = 36 and x = 6. The average age 9 is not the youngest.",
+    "high_yield": false,
+    "tags": [
+      "ages",
+      "sum-of-ages"
+    ],
+    "source_pattern": "children born at equal intervals"
+  },
+  {
+    "id": "A-q_avg_age-029",
+    "section": "A",
+    "topic": "q_avg_age",
+    "difficulty": "medium",
+    "question": "The present ages of A and B are in the ratio 5 : 3 and the sum of their present ages is 48 years. What will be the ratio of their ages after 6 years?",
+    "options": [
+      "5:3",
+      "7:5",
+      "3:2",
+      "11:9"
+    ],
+    "answer": 2,
+    "explanation": "One part = 48/8 = 6, so the ages are 30 and 18. After 6 years they are 36 and 24, i.e. 3 : 2. The ratio does not stay 5 : 3 when the same number is added to both.",
+    "high_yield": false,
+    "tags": [
+      "ages",
+      "ratio-change"
+    ],
+    "source_pattern": "ratio of ages after n years"
+  },
+  {
+    "id": "A-q_avg_age-030",
+    "section": "A",
+    "topic": "q_avg_age",
+    "difficulty": "medium",
+    "question": "A man is 28 years older than his son. In 4 years, his age will be twice the age of his son. What is the present age of the son?",
+    "options": [
+      "24 years",
+      "20 years",
+      "28 years",
+      "32 years"
+    ],
+    "answer": 0,
+    "explanation": "(s + 28) + 4 = 2(s + 4) gives s + 32 = 2s + 8, so s = 24. Shortcut: when the father is twice the son, the son's age equals the difference 28; that is 4 years from now.",
+    "high_yield": false,
+    "tags": [
+      "ages",
+      "father-son"
+    ],
+    "source_pattern": "father older by n years, twice as old later"
+  },
+  {
+    "id": "A-q_avg_age-031",
+    "section": "A",
+    "topic": "q_avg_age",
+    "difficulty": "medium",
+    "question": "The ratio of the present ages of A and B is 3 : 4. What will be the ratio of their ages after 5 years?",
+    "options": [
+      "3:4",
+      "4:5",
+      "8:9",
+      "Cannot be determined"
+    ],
+    "answer": 3,
+    "explanation": "Only the ratio is known, not the actual ages: 3 and 4 years give 8 : 9, but 15 and 20 years give 4 : 5. Without one more fact the new ratio cannot be found.",
+    "high_yield": false,
+    "tags": [
+      "ages",
+      "ratio-change",
+      "data-inadequate"
+    ],
+    "source_pattern": "ratio alone is not enough"
+  },
+  {
+    "id": "A-q_avg_age-032",
+    "section": "A",
+    "topic": "q_avg_age",
+    "difficulty": "easy",
+    "question": "The average weight of 12 boys in a class is 50 kg and the average weight of the 8 girls is 45 kg. What is the average weight of all 20 students?",
+    "options": [
+      "47.5 kg",
+      "47 kg",
+      "48 kg",
+      "48.5 kg"
+    ],
+    "answer": 2,
+    "explanation": "Total weight = 12 x 50 + 8 x 45 = 600 + 360 = 960 kg, so the average is 960/20 = 48 kg. The plain mean 47.5 kg is wrong because the two groups are unequal.",
+    "high_yield": true,
+    "tags": [
+      "averages",
+      "combined-average"
+    ],
+    "source_pattern": "combined average of two groups"
   }
 ]

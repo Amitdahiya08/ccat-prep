@@ -1,150 +1,78 @@
 id: os_file_io
-title: File Systems & Disk Scheduling
+title: File Systems, I/O & Disks
 section: B
 group: Operating Systems
-summary: "How files are laid out on disk (contiguous, linked, indexed, FAT and the UNIX inode), how directories and links work, how the disk head is scheduled (FCFS, SSTF, SCAN, C-SCAN, LOOK) and how I/O and RAID are organised. Includes worked head-movement and inode-size calculations."
-est_minutes: 52
+summary: Interrupts, DMA and device controllers, and file-system basics (file, inode, hard and soft links, Linux directory conventions), all at one-line recall level. Disk-scheduling and RAID calculations are not asked.
+est_minutes: 35
 concepts:
-  - heading: "Why this chapter matters and how C-CAT tests it"
-    body_md: |
-      A disk is a large array of numbered blocks, and a file system is the layer that turns that array into the named, growing, shareable files that programs expect. The chapter has three kinds of material that appear in C-CAT-style papers. The first is conceptual comparison: which allocation method has poor random access, what does an inode contain, how does a hard link differ from a symbolic link. The second is arithmetic: total head movement under a scheduling algorithm, average rotational latency, maximum file size with direct and indirect pointers, usable RAID capacity. The third is a handful of short definitions about I/O such as DMA and buffering.
-
-      After reading this chapter you should be able to name the weakness of each allocation method from memory, draw the pointer structure of a UNIX inode, compute a head-movement total for each scheduling algorithm on a small queue in a few minutes, and give the capacity and fault tolerance of RAID 0, 1, 5 and 6. The ideas are simple once you see the physical reason behind each: the disk head moves slowly, so almost every design decision is about reducing head movement or reducing pointer overhead.
-
-  - heading: "Files, blocks and what the file system must do"
-    body_md: |
-      From the user's side a **file** is a named collection of bytes with attributes: name, type, size, owner, permissions and timestamps. From the disk's side it is a set of **blocks**, the unit in which a disk reads and writes, typically 512 bytes to 4 KB. The file system keeps three promises: it maps a file's logical byte positions to physical blocks, it tracks which blocks are free, and it organises names into directories so files can be found.
-
-      Because a file's size is rarely a whole number of blocks, the last block is partly empty, which is internal fragmentation in exactly the sense met in memory management. A file system must also support two access patterns. **Sequential access** reads blocks in order and is what most programs do. **Direct (random) access** jumps to any block number without reading the earlier ones, as a database does. The allocation methods below differ mainly in how well they support direct access and how well they use the disk.
-
-  - heading: "Contiguous allocation"
-    body_md: |
-      In **contiguous allocation** each file occupies a run of consecutive blocks. The directory entry needs only two numbers, the starting block and the length. To reach block i of the file you compute start + i, so direct access is a single addition, and sequential reading is fast because the head hardly moves between blocks.
-
-      The weaknesses come from the same rigidity. When files are created and deleted over time, the free space breaks into scattered holes, so the system suffers **external fragmentation**, the very problem seen with variable partitions in memory, and the choice of first-fit, best-fit or worst-fit for finding a hole returns. Growing a file is hard: if the neighbouring blocks are occupied, the whole file must be moved to a bigger hole, and the file's final size must be guessed at creation time. Some systems mitigate this with **extents**, where a file is a small number of contiguous chunks instead of one, but the pure scheme remains a classic exam answer: contiguous means fast direct access, external fragmentation, difficulty in growth.
-
-  - heading: "Linked allocation and the FAT"
-    body_md: |
-      In **linked allocation** every block holds, along with its data, a pointer to the next block of the file, and the directory entry stores the first block. Blocks can be anywhere on the disk, so there is **no external fragmentation** and a file can grow easily by taking any free block. The price is paid in access: to reach block i you must follow i pointers from the start, one disk read per hop. So linked allocation gives **poor random access**, which is the usual one-line answer. It also loses a little space on pointers (a 512-byte block with a 4-byte pointer holds only 508 bytes of data) and is fragile, since one damaged pointer loses the rest of the chain.
-
-      To reach byte 5000 in such a file you compute 5000 div 508 = 9, so the byte lies in the tenth block of the chain and the system must read ten blocks to get there. That arithmetic shows why random access is poor.
-
-      The **File Allocation Table (FAT)** is a refinement. The pointers are pulled out of the data blocks and stored together in a table at the start of the volume, with one entry per disk block; the entry for block b holds the number of the block that follows b in its file, with a special value marking the end of a chain. Following a chain now means reading the table, which is small enough to be cached in memory, so random access improves greatly and each data block is full-sized again. The table itself costs space: a disk of 2^28 blocks with 4-byte entries needs a 1 GB table, which is why FAT file systems are less comfortable on very large disks, and why the table is critical data.
-
-  - heading: "Indexed allocation and the UNIX inode"
-    body_md: |
-      **Indexed allocation** gathers all of a file's block pointers into one **index block**. The i-th entry of the index block points to the i-th block of the file, so direct access is one extra read of the index block followed by the data block, and there is no external fragmentation. The costs are the space for the index block even for tiny files and the limit on file size imposed by how many pointers one block can hold.
-
-      UNIX answers the size problem with a clever hybrid in the **inode** (index node), a fixed-size record, one per file. The inode stores the metadata (owner, permissions, size, timestamps, link count) and a short array of pointers: typically 12 **direct** pointers to data blocks, then one **single indirect** pointer to a block full of pointers to data blocks, one **double indirect** pointer to a block of pointers to blocks of pointers, and one **triple indirect** pointer going one level deeper. Small files, which are most files, are reached through the direct pointers with no extra reads; very large files use the deeper levels at the cost of a few extra reads.
-
-      The maximum file size is therefore a sum. Let the block size be B bytes and the pointer size P bytes, so a block holds k = B / P pointers. The file can have 12 + k + k^2 + k^3 data blocks. With 4 KB blocks and 4-byte pointers, k = 1024, and the maximum is (12 + 1024 + 1024^2 + 1024^3) x 4096 bytes, which is a little more than 4 TB (about 4.004 TB). With 1 KB blocks and 4-byte pointers, k = 256 and the size is (12 + 256 + 65536 + 16,777,216) blocks x 1 KB, about 16.06 GB. The direct pointers alone cover only 12 blocks, 12 KB in the 1 KB case, and the single indirect level adds k blocks, 256 KB there. Be sure to use the pointer size the question gives.
-
-      One more fact appears constantly: the inode does **not** contain the file's name. The name lives in the directory, which maps names to inode numbers. That is why two names can refer to the same file, which brings us to links.
-
-  - heading: "Directories and links"
-    body_md: |
-      A **directory** is itself a file whose contents are a table of (name, inode number) pairs. The directory structures seen in textbooks reflect a progression. A **single-level** directory keeps all files of all users in one list, which causes name clashes. A **two-level** directory gives each user a private directory. A **tree-structured** directory allows directories inside directories, giving every file a unique path from the root and supporting a current working directory. An **acyclic-graph** directory generalises the tree by allowing a file or subdirectory to appear in more than one place, which lets users share a file without copying it. A general graph with cycles is possible but makes traversal and deletion tricky, since a scan can loop forever.
-
-      Sharing is implemented with links, and there are two kinds. A **hard link** is simply an additional directory entry that points at the same inode. Both names are equally real; the inode keeps a **link count**, and the file's data are freed only when the count reaches zero, after the last name is removed. Since hard links share an inode, they necessarily share its contents, permissions and timestamps; and because inode numbers are meaningful only within one file system, a hard link cannot cross file systems. A **symbolic (soft) link** is a small file of its own, with its own inode, whose content is a path name. Following it means looking up that path, so a soft link can cross file systems and point to directories, but it can **dangle** if the target is deleted. Remember the short version: two hard links share an inode; a symbolic link holds a path.
-
-  - heading: "Disk structure and access time"
-    body_md: |
-      A magnetic disk is built from platters divided into concentric **tracks**, each cut into **sectors**; the same track position on all platters forms a **cylinder**. To read a block, the arm must first move the heads to the right cylinder, which is the **seek time**. Then it must wait for the wanted sector to rotate under the head, which is the **rotational latency**. Finally the data pass under the head and are transferred, which is the **transfer time**. So disk access time is the sum of the three: seek + rotational latency + transfer.
-
-      On average the wanted sector is half a rotation away, so average rotational latency is half the time of one rotation. A disk at 7200 revolutions per minute turns once in 60,000 / 7200 = 8.33 ms, so the average rotational latency is 4.17 ms. Take a disk with an average seek of 5 ms that transfers 4 KB at 100 MB/s, which takes about 0.04 ms; its average access time is 5 + 4.17 + 0.04 = about 9.2 ms. The seek and rotational delays dominate and the transfer is nearly negligible for a small block, which is why scheduling algorithms try to reduce seek time and why clustering related blocks together matters.
-
-  - heading: "Disk scheduling: FCFS, SSTF, SCAN, C-SCAN, LOOK"
-    body_md: |
-      When several requests are waiting, the order in which they are served changes the total head movement. The standard comparison uses a queue of cylinder numbers on a disk with cylinders 0 to 199. Take the head at cylinder 50 and the queue 82, 170, 43, 140, 24, 16, 190.
-
-      **FCFS** serves requests in arrival order: 50 to 82 (32), to 170 (88), to 43 (127), to 140 (97), to 24 (116), to 16 (8), to 190 (174). The total is 32 + 88 + 127 + 97 + 116 + 8 + 174 = **642** cylinders. It is fair but ignores geometry and produces wild swings.
-
-      **SSTF** (shortest seek time first) always serves the nearest pending request: 43 (7), 24 (19), 16 (8), 82 (66), 140 (58), 170 (30), 190 (20), total **208**. It is greedy and fast, but requests at the far edge can wait indefinitely if nearer requests keep arriving: it may cause **starvation**.
-
-      **SCAN**, the elevator algorithm, sweeps in one direction serving everything on the way, goes all the way to the end of the disk, then reverses. Moving upward first: 50 to 199 is 149, then back down to the lowest request 16 is 183, total **332**. **LOOK** is the practical variant that reverses at the last request instead of at the disk end: 50 to 190 is 140, then down to 16 is 174, total **314**. **C-SCAN** (circular SCAN) serves only on the upward sweep, then jumps back to cylinder 0 without serving and starts again; counting the return jump, it is 149 + 199 + 43 = **391** (the final 43 being the sweep from 0 up to the highest request below the starting head position), and **192** if the question says the return jump is not counted. **C-LOOK** goes up to 190 (140), jumps to the lowest request 16 and sweeps up to 43: 140 + 174 + 27 = **341**, or 167 without the jump. The circular versions give more uniform waiting times, because every cylinder is visited at the same frequency.
-
-      The recurring traps follow from this example. SCAN and LOOK differ only by the trip to the physical end of the disk, which also explains why the question must tell you the disk size. SSTF and SCAN are both free of the wild swings of FCFS, but only SCAN-type schemes avoid starvation.
-
-  - heading: "I/O organisation: polling, interrupts, DMA, buffering"
-    body_md: |
-      Devices are attached through controllers. The CPU can talk to a controller in three ways. In **polling** (programmed I/O) the CPU repeatedly reads a status register until the device is ready, which wastes CPU time. With **interrupts** the CPU starts the operation and continues with other work; the device raises an interrupt when it is done. For bulk transfers even interrupts per byte or per word are too expensive, so **direct memory access (DMA)** hands the job to a DMA controller: the CPU sets up the device, the memory address and the byte count, and the controller moves the whole block between device and memory without the CPU, interrupting just once at the end. This is the answer to "DMA is used so that ..." questions: the controller can transfer data to memory without using the processor for each word.
-
-      Several supporting techniques appear in questions. **Buffering** keeps data in memory while it is transferred, smoothing speed mismatches between a fast producer and a slow device. **Caching** keeps a copy of frequently used data in a faster place. **Spooling** holds output for a device that cannot interleave jobs, such as a printer, in a disk queue that is drained in order. A **device driver** hides the controller's details behind a standard interface for the rest of the kernel.
-
-  - heading: "RAID: redundancy and speed from many disks"
-    body_md: |
-      A **RAID** (redundant array of independent disks) combines several disks to gain speed, reliability, or both. The basic tools are **striping** (splitting data across disks so that reads and writes proceed in parallel), **mirroring** (keeping a full copy on another disk) and **parity** (storing extra information from which one lost block can be recomputed).
-
-      **RAID 0** stripes only: it gives the best speed and full capacity, n disks of usable space, but no redundancy, so one failed disk loses everything. **RAID 1** mirrors: usable capacity is n / 2 and it survives a failure, with good read speed. **RAID 5** stripes data and **distributes** one disk's worth of parity across all disks: usable capacity is n - 1 disks, it survives one failure, and it is the usual compromise. **RAID 6** keeps two independent parity blocks: capacity is n - 2 and it survives two simultaneous failures. **RAID 10** stripes over mirrored pairs. As a check, five 2 TB disks in RAID 5 give (5 - 1) x 2 = 8 TB usable, six 2 TB disks in RAID 6 give 8 TB as well, and six disks in RAID 0 give 12 TB with no protection. Parity is the XOR of the data blocks, so a lost block is the XOR of the survivors and the parity.
-
-  - heading: "Exam patterns and how to attack each in under a minute"
-    body_md: |
-      **Allocation questions** are about trade-offs: contiguous is fast for direct access but has external fragmentation and growth problems; linked has no external fragmentation but poor random access; indexed supports direct access but needs an index block; FAT is linked allocation with the pointers moved into a table. Spot the keyword in the question (random access, fragmentation, growth) and the answer follows.
-
-      **Head movement.** Draw the order of service first, then add absolute differences hop by hop. Check the direction the head is moving, and whether the question says the head reverses at the last request (LOOK) or at the disk end (SCAN). A request at the head's current position costs zero movement.
-
-      **Inode questions.** Remember the inode has metadata and pointers but not the name; a hard link shares the inode; deleting one of several hard links only decrements the link count. **Maximum size questions** need k = block size / pointer size and then 12 + k + k^2 + k^3.
-
-      **Latency.** Rotational latency is half of 60 / RPM seconds. **RAID** questions ask for capacity or fault tolerance; keep the little table in your head: RAID 0 none, RAID 1 n/2, RAID 5 n-1, RAID 6 n-2.
-
-  - heading: "If you remember only five things"
-    body_md: |
-      First, contiguous allocation gives fast direct access but suffers external fragmentation, linked allocation has poor random access, indexed allocation supports direct access with an index block, and FAT keeps the links in a table. Second, a UNIX inode holds metadata and 12 direct plus single, double and triple indirect pointers but never the file name, and the maximum file size is 12 + k + k^2 + k^3 blocks with k = block size / pointer size. Third, hard links share an inode and a link count, while a symbolic link is a separate file holding a path. Fourth, access time is seek + rotational latency + transfer, with average rotational latency equal to half a rotation, and the scheduling algorithms differ in how they order the cylinders: SSTF can starve, SCAN sweeps to the disk end, LOOK stops at the last request, and the circular versions jump back. Fifth, RAID 0 stripes with no safety, RAID 1 mirrors, RAID 5 has one distributed parity and loses one disk's capacity, and RAID 6 has two parities.
-formulas:
-  - name: Average rotational latency
-    formula: 0.5 x (60 / RPM) seconds
-    note: Half a rotation on average; at 7200 RPM this is 4.17 ms.
-  - name: Disk access time
-    formula: seek + rotational latency + transfer
-    note: Transfer is small for one block, so seek and latency dominate.
-  - name: Max file size (inode)
-    formula: (d + k + k^2 + k^3) x block size, k = block size / pointer size
-    note: d direct pointers plus single, double and triple indirect.
-  - name: RAID usable capacity
-    formula: RAID0 = n, RAID1 = n/2, RAID5 = n-1, RAID6 = n-2 (in disks)
-    note: Multiply by the disk size.
-  - name: FAT size
-    formula: number of blocks x entry size
-    note: 2^28 blocks with 4-byte entries need 1 GB.
+- heading: How C-CAT asks this topic
+  body_md: |
+    I/O questions were in three of the four 2017 papers and file-system questions in two papers, always as one-liners or "pick the wrong statement": "Device controller informs CPU that it has finished its operation through ___", "Pick the wrong statement about DMA", "DMA is ___", "I-node stands for ___", "A file is a collection of ___", "Which statement about inode is false?", and one Linux directory convention item (/opt). No disk-scheduling head-movement sums, RAID levels or shell-command syntax have been reported.
+- heading: 'I/O: device controllers, interrupts, DMA'
+  body_md: |
+    - Each **device controller** is in charge of a particular type of device and has **its own local buffer** and registers. The CPU and the I/O devices can execute **concurrently**. Data is moved between main memory and the controller's local buffer.
+    - **Interrupt**: the hardware mechanism by which a device controller **informs the CPU** that it has finished its operation (or needs attention). The CPU stops what it is doing and runs the interrupt service routine found through the interrupt vector.
+    - **Polling**: the CPU repeatedly checks the device status (busy waiting). The opposite of interrupt-driven I/O.
+    - **Trap (exception)**: a **software-generated** interrupt, caused by an error (division by zero) or by a request from a user program (system call).
+    - **DMA (Direct Memory Access)**: used for **high-speed I/O devices**. The device controller transfers a whole **block** of data between its buffer and main memory **without CPU intervention**. Only **one interrupt per block** is generated, not one per byte.
+    - **Device driver**: the OS software that understands a device controller and gives the rest of the OS a uniform interface to it.
+- heading: Files, inodes and links
+  body_md: |
+    - **File**: a named collection of related information (**records**) stored on secondary storage. Attributes: name, type, location, size, protection, time and date.
+    - **Directory structure**: most operating systems use a **tree-structured** directory (root, subdirectories, files).
+    - **inode = index node** (UNIX/Linux): the data structure that stores the information about a file: type, owner, permissions, size, timestamps, **link count** and the addresses of the data blocks. It does **not** store the **file name**; the name is in the directory entry, next to the inode number.
+    - **Hard link**: another directory entry for the same inode → **same inode number** as the original; the inode's link count goes up.
+    - **Soft (symbolic) link**: a separate file with its **own, different inode number** that stores the path of the target; it breaks if the target is deleted.
+- heading: Linux directory conventions
+  body_md: |
+    | Directory | Meant for |
+    |---|---|
+    | `/` | Root of the whole tree |
+    | `/root` | Home directory of the root user |
+    | `/home` | Home directories of ordinary users |
+    | `/bin` | Essential user commands |
+    | `/etc` | System configuration files |
+    | `/opt` | **Add-on (optional) software packages** |
+    | `/tmp` | Temporary files |
+    | `/var` | Variable data such as logs and spool files |
+    | `/dev` | Device files |
+- heading: Disk facts (thin layer)
+  body_md: |
+    - **Seek time**: time to move the disk arm to the required cylinder/track. **Rotational latency**: time for the required sector to rotate under the head. Seek time is the dominant, crucial part of disk access time.
+    - **SSTF** (shortest seek time first) disk scheduling can cause **starvation** of far-away requests.
+formulas: []
 shortcuts:
-  - "For seek totals, list the service order and add the absolute differences hop by hop."
-  - "SCAN versus LOOK differ only by the trip to the disk end and back."
-  - "A request exactly at the head position costs 0 movement."
-  - "Compute k = block size / pointer size first; every indirect level is a power of k."
-  - "Parity RAID loses one disk of capacity for RAID 5 and two for RAID 6, whatever n is."
+- Controller → CPU notification = interrupt. CPU asking the device again and again = polling.
+- 'Hard link: same inode. Soft link: different inode.'
+- 'DMA: one interrupt per block.'
 worked_examples:
-  - problem: "Head at cylinder 50 (disk 0-199), requests 82, 170, 43, 140, 24, 16, 190. Find total head movement for FCFS and SSTF."
-    solution_md: |
-      FCFS: 32 + 88 + 127 + 97 + 116 + 8 + 174 = **642**. SSTF serves 43, 24, 16, 82, 140, 170, 190: 7 + 19 + 8 + 66 + 58 + 30 + 20 = **208**.
-  - problem: "Same queue, head moving toward higher cylinders first. Find the movement under SCAN and LOOK."
-    solution_md: |
-      SCAN: 50 to 199 is 149, then 199 down to 16 is 183, total **332**. LOOK: 50 to 190 is 140, then 190 down to 16 is 174, total **314**. The 18-cylinder difference is the extra 9 cylinders out to 199 and 9 back.
-  - problem: "Same queue, C-SCAN and C-LOOK, counting the return jump."
-    solution_md: |
-      C-SCAN: up to 199 (149), jump to 0 (199), then up to 43 (43): **391** (192 if the jump is not counted). C-LOOK: up to 190 (140), jump to 16 (174), up to 43 (27): **341** (167 without the jump).
-  - problem: "A UNIX inode has 12 direct pointers and single, double and triple indirect pointers. Block size is 1 KB and pointers are 4 bytes. What is the maximum file size?"
-    solution_md: |
-      k = 1024 / 4 = 256. Blocks = 12 + 256 + 256^2 + 256^3 = 12 + 256 + 65,536 + 16,777,216 = 16,843,020. Size = 16,843,020 KB, which is about **16.06 GB**.
-  - problem: "A disk spins at 7200 RPM with an average seek of 5 ms and transfers a 4 KB block at 100 MB/s. What is the average access time?"
-    solution_md: |
-      One rotation = 60,000 / 7200 = 8.33 ms, so rotational latency = 4.17 ms. Transfer = 4096 / 100,000,000 s = 0.04 ms. Access time = 5 + 4.17 + 0.04 = **about 9.2 ms**.
-  - problem: "Five 2 TB disks are used in RAID 5. What is the usable capacity, and how many failures can it survive?"
-    solution_md: |
-      One disk's worth of space holds parity, so usable capacity is (5 - 1) x 2 = **8 TB**. It survives **one** disk failure.
+- problem: 'Pick the wrong statement about DMA: (a) used for high-speed I/O devices (b) device controller transfers blocks of data directly to main memory without CPU intervention (c) one interrupt is generated per byte (d) it stands for Direct Memory Access.'
+  solution_md: '**(c)** is wrong. With DMA only one interrupt is generated per block.'
+- problem: 'Which statement about inodes is false: (a) an inode keeps track of how many links exist for a file (b) soft links have different inode numbers (c) hard links have different inode numbers?'
+  solution_md: '**(c)** is false. A hard link shares the inode number of the original file; a soft link has its own inode.'
 traps:
-  - "Counting SCAN as stopping at the last request; that is LOOK, and SCAN goes to the disk end."
-  - "Forgetting the return jump when the question says C-SCAN or C-LOOK counts it, or adding it when it says not to."
-  - "Putting the file name inside the inode; names live in directory entries."
-  - "Using a different pointer size from the one given when finding indirect-block capacity."
-  - "Treating RAID 0 as fault tolerant; it only stripes."
-  - "Saying linked allocation has external fragmentation; it has none, but it has poor random access."
-  - "Assuming deleting one hard link deletes the file; only the link count drops, and the data go when it reaches zero."
-  - "Calling SSTF starvation-free; far-away requests can wait indefinitely under it."
+- The file name is not stored in the inode.
+- '"All device controllers have one common buffer" is wrong: each controller has its own local buffer.'
+- DMA does not interrupt for every byte.
+- I-node = index node (not interface, internal or information node).
+- /root is the root user's home directory, not the place for add-on software (/opt).
+- Trap is software-generated; interrupt comes from hardware.
 high_yield:
-  - "Total head movement for FCFS, SSTF, SCAN and LOOK/C-SCAN."
-  - "Linked versus contiguous versus indexed allocation trade-offs."
-  - "What an inode contains and hard versus soft links."
-  - "Rotational latency and disk access time."
-  - "RAID levels and usable capacity."
-  - "DMA and the role of buffering and spooling."
-quiz_ids: [B-os_file_io-001, B-os_file_io-002, B-os_file_io-003, B-os_file_io-004, B-os_file_io-005, B-os_file_io-007, B-os_file_io-008, B-os_file_io-009, B-os_file_io-010, B-os_file_io-011]
+- Device controller informs the CPU through an interrupt.
+- DMA expansion, purpose and the wrong-statement item (one interrupt per block).
+- Each device controller has its own local buffer.
+- I-node = index node; the inode does not hold the file name.
+- Hard links share the inode number; soft links do not.
+- A file is a collection of related records.
+quiz_ids:
+- B-os_file_io-013
+- B-os_file_io-014
+- B-os_file_io-015
+- B-os_file_io-012
+- B-os_file_io-020
+- B-os_file_io-016
+- B-os_file_io-004
+- B-os_file_io-005
+- B-os_file_io-019
+- B-os_file_io-017
+- B-os_file_io-018

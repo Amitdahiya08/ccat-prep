@@ -15,15 +15,17 @@
     "explanation": "Cross-multiply: 5x = 3 x 35 = 105, so x = 21.",
     "high_yield": false,
     "tags": [
+      "ratio",
       "proportion"
-    ]
+    ],
+    "source_pattern": "missing term of a proportion"
   },
   {
     "id": "A-q_ratio-002",
     "section": "A",
     "topic": "q_ratio",
     "difficulty": "easy",
-    "question": "Rs 3600 is divided among three people in the ratio 2:3:4. What does the person with the smallest share get?",
+    "question": "Rs 3600 is divided among three persons in the ratio 2 : 3 : 4. What is the smallest share?",
     "options": [
       "Rs 1200",
       "Rs 1600",
@@ -31,31 +33,13 @@
       "Rs 400"
     ],
     "answer": 2,
-    "explanation": "Parts = 9, one part = 400, smallest share = 2 x 400 = 800.",
+    "explanation": "Parts = 2 + 3 + 4 = 9, one part = 3600/9 = Rs 400, smallest share = 2 x 400 = Rs 800. Rs 1600 is the largest share.",
     "high_yield": true,
     "tags": [
+      "ratio",
       "sharing"
-    ]
-  },
-  {
-    "id": "A-q_ratio-003",
-    "section": "A",
-    "topic": "q_ratio",
-    "difficulty": "easy",
-    "question": "The ages of a father and his son are in the ratio 7:2 and they add up to 54 years. How old is the father?",
-    "options": [
-      "36 years",
-      "12 years",
-      "48 years",
-      "42 years"
     ],
-    "answer": 3,
-    "explanation": "One part = 54/9 = 6, father = 7 x 6 = 42 years.",
-    "high_yield": false,
-    "tags": [
-      "ages",
-      "sharing"
-    ]
+    "source_pattern": "dividing a sum in a given ratio"
   },
   {
     "id": "A-q_ratio-004",
@@ -73,8 +57,10 @@
     "explanation": "The fourth proportional x satisfies 4:9 = 12:x, so x = 9 x 12/4 = 27.",
     "high_yield": false,
     "tags": [
+      "ratio",
       "proportion"
-    ]
+    ],
+    "source_pattern": "fourth proportional"
   },
   {
     "id": "A-q_ratio-005",
@@ -92,8 +78,10 @@
     "explanation": "Mean proportional = sqrt(9 x 16) = sqrt(144) = 12. The arithmetic mean 12.5 is the usual wrong pick.",
     "high_yield": false,
     "tags": [
+      "ratio",
       "proportion"
-    ]
+    ],
+    "source_pattern": "mean proportional"
   },
   {
     "id": "A-q_ratio-006",
@@ -105,60 +93,23 @@
       "2:3:5",
       "8:15:12",
       "8:12:15",
-      "8:12:20"
+      "2:4:5"
     ],
     "answer": 2,
-    "explanation": "Make B equal: A:B = 8:12 (x4) and B:C = 12:15 (x3). So A:B:C = 8:12:15.",
+    "explanation": "Make B equal: A:B = 8:12 (x4) and B:C = 12:15 (x3). So A:B:C = 8:12:15. Writing 2:3:5 or 2:4:5 ignores that B is 3 in one ratio and 4 in the other.",
     "high_yield": true,
     "tags": [
-      "compound-ratio"
-    ]
-  },
-  {
-    "id": "A-q_ratio-007",
-    "section": "A",
-    "topic": "q_ratio",
-    "difficulty": "hard",
-    "question": "The present ages of two friends are in the ratio 5:7. After 6 years the ratio will be 7:9. What is the present age of the younger friend?",
-    "options": [
-      "21 years",
-      "18 years",
-      "30 years",
-      "15 years"
+      "ratio",
+      "combining-ratios"
     ],
-    "answer": 3,
-    "explanation": "(5k + 6)/(7k + 6) = 7/9 gives 45k + 54 = 49k + 42, so k = 3 and the younger is 5 x 3 = 15. The older is 21.",
-    "high_yield": true,
-    "tags": [
-      "ages",
-      "ratio-change"
-    ]
-  },
-  {
-    "id": "A-q_ratio-008",
-    "section": "A",
-    "topic": "q_ratio",
-    "difficulty": "medium",
-    "question": "A 60-litre mixture has milk and water in the ratio 7:3. How many litres of water must be added to make the ratio 7:5?",
-    "options": [
-      "12 litres",
-      "10 litres",
-      "18 litres",
-      "15 litres"
-    ],
-    "answer": 0,
-    "explanation": "Milk = 42 L, water = 18 L. For 7:5 water must be 42 x 5/7 = 30 L, so add 12 L. Milk does not change.",
-    "high_yield": true,
-    "tags": [
-      "mixture"
-    ]
+    "source_pattern": "A:B and B:C to A:B:C"
   },
   {
     "id": "A-q_ratio-009",
     "section": "A",
     "topic": "q_ratio",
     "difficulty": "easy",
-    "question": "Two partners invest Rs 8000 and Rs 12000 for the same period. The profit is Rs 15000. What is the first partner's share?",
+    "question": "A and B invest Rs 8000 and Rs 12,000 in a business for the same period. Out of a profit of Rs 15,000, what is A's share?",
     "options": [
       "Rs 7500",
       "Rs 6000",
@@ -166,37 +117,41 @@
       "Rs 5000"
     ],
     "answer": 1,
-    "explanation": "Ratio 8:12 = 2:3. First share = 2/5 x 15000 = 6000.",
+    "explanation": "Same time, so profit is shared in the ratio of capitals 8000 : 12000 = 2 : 3. A gets 2/5 x 15000 = Rs 6000; Rs 9000 is B's share.",
     "high_yield": true,
     "tags": [
-      "partnership"
-    ]
+      "partnership",
+      "simple"
+    ],
+    "source_pattern": "partnership, same period"
   },
   {
     "id": "A-q_ratio-010",
     "section": "A",
     "topic": "q_ratio",
     "difficulty": "medium",
-    "question": "Hari invests Rs 5000 for 8 months and Gita invests Rs 4000 for 12 months. They earn Rs 9900. What is Hari's share?",
+    "question": "Hari invests Rs 5000 for 8 months and Gita invests Rs 4000 for 12 months in a business. Out of a profit of Rs 9900, what is Hari's share?",
     "options": [
       "Rs 4000",
-      "Rs 4950",
+      "Rs 5500",
       "Rs 4500",
       "Rs 5400"
     ],
     "answer": 2,
-    "explanation": "Capital x time: 40000 : 48000 = 5:6. Hari = 5/11 x 9900 = 4500.",
+    "explanation": "Capital x time: 5000 x 8 : 4000 x 12 = 40000 : 48000 = 5 : 6. Hari gets 5/11 x 9900 = Rs 4500. Sharing by capital alone (5 : 4) gives the wrong Rs 5500.",
     "high_yield": true,
     "tags": [
-      "partnership"
-    ]
+      "partnership",
+      "capital-x-time"
+    ],
+    "source_pattern": "partnership, different time periods"
   },
   {
     "id": "A-q_ratio-011",
     "section": "A",
     "topic": "q_ratio",
-    "difficulty": "hard",
-    "question": "A purse holds Rs 1, Rs 2 and Rs 5 coins in the ratio 6:3:2 and the total value is Rs 242. How many Rs 5 coins are there?",
+    "difficulty": "medium",
+    "question": "A bag has Rs 1, Rs 2 and Rs 5 coins in the ratio 6 : 3 : 2. If the total value is Rs 242, how many Rs 5 coins are there?",
     "options": [
       "11",
       "66",
@@ -205,28 +160,541 @@
     ],
     "answer": 3,
     "explanation": "Value per unit = 6 x 1 + 3 x 2 + 2 x 5 = 22, so the multiplier is 242/22 = 11. Rs 5 coins = 2 x 11 = 22. The ratio is of numbers, not values.",
-    "high_yield": true,
+    "high_yield": false,
     "tags": [
+      "ratio",
       "coins"
-    ]
+    ],
+    "source_pattern": "coins in a ratio"
   },
   {
-    "id": "A-q_ratio-012",
+    "id": "A-q_ratio-013",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "easy",
+    "question": "If 12% of x is equal to 18% of y, then x : y is",
+    "options": [
+      "3:2",
+      "2:3",
+      "6:5",
+      "5:6"
+    ],
+    "answer": 0,
+    "explanation": "12x = 18y, so x/y = 18/12 = 3/2. The ratio is the reverse of the percentages; 2:3 is the common slip.",
+    "high_yield": true,
+    "tags": [
+      "ratio",
+      "percent-equation"
+    ],
+    "source_pattern": "a% of x = b% of y"
+  },
+  {
+    "id": "A-q_ratio-014",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "easy",
+    "question": "A sum of money is to be divided among P, Q, R and S in the proportion 4 : 3 : 6 : 5. If R gets Rs 1200 more than Q, what is S's share?",
+    "options": [
+      "Rs 1200",
+      "Rs 1600",
+      "Rs 2400",
+      "Rs 2000"
+    ],
+    "answer": 3,
+    "explanation": "R - Q = 6 - 3 = 3 parts = Rs 1200, so one part = Rs 400. S gets 5 x 400 = Rs 2000. Rs 2400 is R's share and Rs 1600 is P's.",
+    "high_yield": true,
+    "tags": [
+      "ratio",
+      "sharing"
+    ],
+    "source_pattern": "four-way division, difference of two shares given"
+  },
+  {
+    "id": "A-q_ratio-015",
     "section": "A",
     "topic": "q_ratio",
     "difficulty": "medium",
-    "question": "In what ratio must water be mixed with milk costing Rs 60 per litre so that the mixture is worth Rs 48 per litre? (water : milk)",
+    "question": "If 2A = 3B = 5C, then A : B : C is",
     "options": [
-      "1:4",
-      "4:1",
-      "1:5",
-      "5:4"
+      "2:3:5",
+      "5:3:2",
+      "6:10:15",
+      "15:10:6"
     ],
-    "answer": 0,
-    "explanation": "Alligation with water at 0: water : milk = (60 - 48) : (48 - 0) = 12:48 = 1:4.",
+    "answer": 3,
+    "explanation": "Let 2A = 3B = 5C = k. Then A : B : C = k/2 : k/3 : k/5 = 15 : 10 : 6 (multiply by 30). The ratio is of the reciprocals, not 2:3:5.",
     "high_yield": true,
     "tags": [
-      "alligation"
-    ]
+      "ratio",
+      "equal-products"
+    ],
+    "source_pattern": "xA = yB = zC"
+  },
+  {
+    "id": "A-q_ratio-016",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "medium",
+    "question": "Rs 1800 is divided among P, Q and R so that P receives half as much as Q and Q receives one-third as much as R. What is R's share?",
+    "options": [
+      "Rs 1200",
+      "Rs 900",
+      "Rs 1080",
+      "Rs 600"
+    ],
+    "answer": 0,
+    "explanation": "Let R = 6 parts. Then Q = 2 parts and P = 1 part, so P : Q : R = 1 : 2 : 6. R gets 6/9 x 1800 = Rs 1200.",
+    "high_yield": true,
+    "tags": [
+      "ratio",
+      "sharing"
+    ],
+    "source_pattern": "chained fractional shares"
+  },
+  {
+    "id": "A-q_ratio-017",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "medium",
+    "question": "Two numbers are in the ratio 5 : 7. If 6 is added to each, the ratio becomes 3 : 4. What is the larger number?",
+    "options": [
+      "30",
+      "36",
+      "42",
+      "48"
+    ],
+    "answer": 2,
+    "explanation": "Let the numbers be 5k and 7k. (5k + 6)/(7k + 6) = 3/4 gives 20k + 24 = 21k + 18, so k = 6. The numbers are 30 and 42; 30 is the smaller one.",
+    "high_yield": true,
+    "tags": [
+      "ratio",
+      "ratio-change"
+    ],
+    "source_pattern": "ratio after adding a constant"
+  },
+  {
+    "id": "A-q_ratio-018",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "hard",
+    "question": "Seats in the Computer, Electronics and Mechanical branches of a college are in the ratio 4 : 5 : 6. It is proposed to increase these seats by 25%, 40% and 50% respectively. What will be the ratio of the increased seats?",
+    "options": [
+      "5:7:9",
+      "4:5:6",
+      "5:8:9",
+      "6:7:8"
+    ],
+    "answer": 0,
+    "explanation": "New seats = 4 x 1.25 : 5 x 1.40 : 6 x 1.50 = 5 : 7 : 9. Each term is multiplied by its own growth factor, so the ratio does not stay 4:5:6.",
+    "high_yield": false,
+    "tags": [
+      "ratio",
+      "percentage-change"
+    ],
+    "source_pattern": "ratio terms changed by different percentages"
+  },
+  {
+    "id": "A-q_ratio-019",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "hard",
+    "question": "The incomes of A and B are in the ratio 4 : 3 and their expenditures are in the ratio 3 : 2. If each of them saves Rs 2000, what is A's income?",
+    "options": [
+      "Rs 6000",
+      "Rs 8000",
+      "Rs 9000",
+      "Rs 12,000"
+    ],
+    "answer": 1,
+    "explanation": "Incomes 4k and 3k. (4k - 2000)/(3k - 2000) = 3/2 gives 8k - 4000 = 9k - 6000, so k = 2000 and A earns Rs 8000. Rs 6000 is B's income.",
+    "high_yield": false,
+    "tags": [
+      "ratio",
+      "income-expenditure"
+    ],
+    "source_pattern": "income and expenditure ratios with equal savings"
+  },
+  {
+    "id": "A-q_ratio-020",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "medium",
+    "question": "Rs 1560 is distributed among A, B and C so that A : B = 3 : 2 and B : C = 4 : 5. What is C's share?",
+    "options": [
+      "Rs 416",
+      "Rs 624",
+      "Rs 480",
+      "Rs 520"
+    ],
+    "answer": 3,
+    "explanation": "Make B equal: A : B = 6 : 4 and B : C = 4 : 5, so A : B : C = 6 : 4 : 5 (15 parts). One part = 1560/15 = Rs 104 and C gets 5 x 104 = Rs 520.",
+    "high_yield": true,
+    "tags": [
+      "ratio",
+      "combining-ratios",
+      "sharing"
+    ],
+    "source_pattern": "share from A:B and B:C"
+  },
+  {
+    "id": "A-q_ratio-021",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "medium",
+    "question": "Rs 1300 is divided among A, B and C in the ratio 1/2 : 1/3 : 1/4. What is A's share?",
+    "options": [
+      "Rs 400",
+      "Rs 300",
+      "Rs 600",
+      "Rs 650"
+    ],
+    "answer": 2,
+    "explanation": "Multiply the ratio by 12: 6 : 4 : 3, total 13 parts. One part = Rs 100, so A gets Rs 600. Using 2 : 3 : 4 instead of the fractions is the usual mistake.",
+    "high_yield": false,
+    "tags": [
+      "ratio",
+      "fractional-ratio",
+      "sharing"
+    ],
+    "source_pattern": "division in a ratio of fractions"
+  },
+  {
+    "id": "A-q_ratio-022",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "easy",
+    "question": "In a class the ratio of boys to girls is 4 : 5. If there are 36 boys, how many girls are there?",
+    "options": [
+      "45",
+      "40",
+      "48",
+      "54"
+    ],
+    "answer": 0,
+    "explanation": "4 parts = 36, so one part = 9 and the girls are 5 x 9 = 45.",
+    "high_yield": true,
+    "tags": [
+      "ratio",
+      "basic"
+    ],
+    "source_pattern": "one quantity from a ratio"
+  },
+  {
+    "id": "A-q_ratio-023",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "easy",
+    "question": "Which of the following ratios is equal to 3 : 4?",
+    "options": [
+      "9:16",
+      "12:15",
+      "15:20",
+      "4:3"
+    ],
+    "answer": 2,
+    "explanation": "15 : 20 reduces to 3 : 4 on dividing by 5. 9 : 16 is the ratio of the squares and 4 : 3 is the inverse ratio.",
+    "high_yield": false,
+    "tags": [
+      "ratio",
+      "basic"
+    ],
+    "source_pattern": "equivalent ratio"
+  },
+  {
+    "id": "A-q_ratio-024",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "medium",
+    "question": "A starts a business with Rs 6000. After 3 months, B joins him as a partner. At the end of the year the profit is divided between A and B in the ratio 4 : 5. What is B's contribution to the capital?",
+    "options": [
+      "Rs 7500",
+      "Rs 8000",
+      "Rs 9000",
+      "Rs 10,000"
+    ],
+    "answer": 3,
+    "explanation": "A's money works for 12 months and B's for 9. 6000 x 12 : B x 9 = 4 : 5, so B = (72000 x 5)/(4 x 9) = Rs 10,000. Rs 7500 comes from ignoring the time.",
+    "high_yield": true,
+    "tags": [
+      "partnership",
+      "late-joiner",
+      "find-capital"
+    ],
+    "source_pattern": "partner joins late, find his capital"
+  },
+  {
+    "id": "A-q_ratio-025",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "medium",
+    "question": "A and B start a business with investments in the ratio 2 : 3. C joins them after 4 months with an amount equal to A's. In what ratio should the profit at the end of one year be shared among A, B and C?",
+    "options": [
+      "2:3:2",
+      "6:9:4",
+      "6:9:2",
+      "None of these"
+    ],
+    "answer": 1,
+    "explanation": "Capital x months: A = 2 x 12 = 24, B = 3 x 12 = 36, C = 2 x 8 = 16, i.e. 6 : 9 : 4. C is in the business for 8 months, not 4.",
+    "high_yield": true,
+    "tags": [
+      "partnership",
+      "late-joiner"
+    ],
+    "source_pattern": "third partner joins late, profit ratio"
+  },
+  {
+    "id": "A-q_ratio-026",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "medium",
+    "question": "A starts a business with Rs 24,000 and is joined afterwards by B with Rs 36,000. If the profit at the end of the year is shared equally, after how many months did B join?",
+    "options": [
+      "4 months",
+      "6 months",
+      "8 months",
+      "3 months"
+    ],
+    "answer": 0,
+    "explanation": "Equal profit means equal capital x time: 24000 x 12 = 36000 x t, so t = 8 months. B invested for 8 months, so he joined after 12 - 8 = 4 months.",
+    "high_yield": true,
+    "tags": [
+      "partnership",
+      "late-joiner",
+      "find-time"
+    ],
+    "source_pattern": "partner joins late, find when he joined"
+  },
+  {
+    "id": "A-q_ratio-027",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "medium",
+    "question": "If 3 times A's capital = 4 times B's capital = 6 times C's capital, then out of a profit of Rs 4500, C will receive",
+    "options": [
+      "Rs 2000",
+      "Rs 1500",
+      "Rs 1000",
+      "Rs 750"
+    ],
+    "answer": 2,
+    "explanation": "A : B : C = 1/3 : 1/4 : 1/6 = 4 : 3 : 2. C gets 2/9 x 4500 = Rs 1000. Taking the ratio as 3 : 4 : 6 would wrongly give C the largest share.",
+    "high_yield": false,
+    "tags": [
+      "partnership",
+      "equal-products"
+    ],
+    "source_pattern": "xA = yB = zC capitals"
+  },
+  {
+    "id": "A-q_ratio-028",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "hard",
+    "question": "A, B and C enter into a partnership with a total capital of Rs 47,000. A invests Rs 3000 more than B, and B invests Rs 4000 more than C. Out of a total profit of Rs 9400, how much does A receive?",
+    "options": [
+      "Rs 3800",
+      "Rs 3200",
+      "Rs 2400",
+      "Rs 4000"
+    ],
+    "answer": 0,
+    "explanation": "Let C = x. Then x + (x + 4000) + (x + 7000) = 47000, so x = 12000. Capitals are 19000 : 16000 : 12000 = 19 : 16 : 12, and A gets 19/47 x 9400 = Rs 3800.",
+    "high_yield": false,
+    "tags": [
+      "partnership",
+      "find-capital"
+    ],
+    "source_pattern": "capitals given by differences"
+  },
+  {
+    "id": "A-q_ratio-029",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "medium",
+    "question": "A and B invest Rs 6000 and Rs 9000 in a business. A, the working partner, gets 10% of the total profit for managing the business, and the rest is shared in proportion to their capitals. Out of a total profit of Rs 5000, how much does A receive in all?",
+    "options": [
+      "Rs 1800",
+      "Rs 2000",
+      "Rs 2500",
+      "Rs 2300"
+    ],
+    "answer": 3,
+    "explanation": "Managing share = 10% of 5000 = Rs 500. The remaining Rs 4500 is split 2 : 3, giving A Rs 1800. A gets 500 + 1800 = Rs 2300. Rs 2000 ignores the managing share.",
+    "high_yield": false,
+    "tags": [
+      "partnership",
+      "working-partner"
+    ],
+    "source_pattern": "working partner salary"
+  },
+  {
+    "id": "A-q_ratio-030",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "medium",
+    "question": "A, B and C hire a pasture for Rs 8700. A grazes 12 horses for 8 months, B grazes 16 horses for 9 months and C grazes 18 horses for 6 months. How much of the rent should C pay?",
+    "options": [
+      "Rs 2400",
+      "Rs 3600",
+      "Rs 2700",
+      "Rs 2900"
+    ],
+    "answer": 2,
+    "explanation": "Horse-months: 96 : 144 : 108 = 8 : 12 : 9 (29 parts). One part = 8700/29 = Rs 300, so C pays 9 x 300 = Rs 2700. An equal split (Rs 2900) ignores usage.",
+    "high_yield": false,
+    "tags": [
+      "partnership",
+      "capital-x-time"
+    ],
+    "source_pattern": "pasture rent by animals x months"
+  },
+  {
+    "id": "A-q_ratio-031",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "hard",
+    "question": "A and B start a business with Rs 8000 and Rs 6000 respectively. After 6 months, A withdraws Rs 2000 from his capital. If the profit at the end of the year is Rs 6500, what is A's share?",
+    "options": [
+      "Rs 3500",
+      "Rs 3000",
+      "Rs 3250",
+      "Rs 3900"
+    ],
+    "answer": 0,
+    "explanation": "A: 8000 x 6 + 6000 x 6 = 84000. B: 6000 x 12 = 72000. Ratio 7 : 6, so A gets 7/13 x 6500 = Rs 3500 and B gets Rs 3000.",
+    "high_yield": false,
+    "tags": [
+      "partnership",
+      "capital-change"
+    ],
+    "source_pattern": "capital withdrawn during the year"
+  },
+  {
+    "id": "A-q_ratio-032",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "medium",
+    "question": "A, B and C invest Rs 12,000, Rs 18,000 and Rs 30,000 in a business for one year. If C's share of the profit is Rs 2400 more than A's share, what is the total profit?",
+    "options": [
+      "Rs 6000",
+      "Rs 8000",
+      "Rs 4800",
+      "Rs 12,000"
+    ],
+    "answer": 1,
+    "explanation": "Capitals are 2 : 3 : 5. C - A = 3 parts = Rs 2400, so one part = Rs 800 and the total profit = 10 x 800 = Rs 8000.",
+    "high_yield": false,
+    "tags": [
+      "partnership",
+      "simple"
+    ],
+    "source_pattern": "total profit from the difference of shares"
+  },
+  {
+    "id": "A-q_ratio-033",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "medium",
+    "question": "A and B invest in a business in the ratio 4 : 5, and their profits are in the ratio 2 : 3. If A invested his money for 10 months, for how long did B invest his money?",
+    "options": [
+      "8 months",
+      "15 months",
+      "9 months",
+      "12 months"
+    ],
+    "answer": 3,
+    "explanation": "Profit ratio = (capital x time) ratio: (4 x 10)/(5 x t) = 2/3, so 10t = 120 and t = 12 months.",
+    "high_yield": false,
+    "tags": [
+      "partnership",
+      "find-time"
+    ],
+    "source_pattern": "find time from capital and profit ratios"
+  },
+  {
+    "id": "A-q_ratio-034",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "hard",
+    "question": "A, B and C invested their capitals in a business for 6, 8 and 12 months respectively. If their profits are in the ratio 3 : 4 : 5, what is the ratio of their capitals?",
+    "options": [
+      "9:16:30",
+      "6:6:5",
+      "3:4:5",
+      "5:6:6"
+    ],
+    "answer": 1,
+    "explanation": "Capital = profit / time, so the capitals are 3/6 : 4/8 : 5/12 = 6 : 6 : 5 (multiply by 12). Multiplying profit by time (9 : 16 : 30) is the reverse of what is needed.",
+    "high_yield": false,
+    "tags": [
+      "partnership",
+      "find-capital"
+    ],
+    "source_pattern": "find capital ratio from profit ratio and time"
+  },
+  {
+    "id": "A-q_ratio-035",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "medium",
+    "question": "A starts a business with Rs 9000. Four months later, B joins him with Rs 12,000. If the profit at the end of the year is Rs 6800, what is B's share?",
+    "options": [
+      "Rs 3600",
+      "Rs 3400",
+      "Rs 3200",
+      "Rs 2800"
+    ],
+    "answer": 2,
+    "explanation": "A: 9000 x 12 = 108000; B: 12000 x 8 = 96000; ratio 9 : 8. B gets 8/17 x 6800 = Rs 3200. Rs 3600 is A's share.",
+    "high_yield": true,
+    "tags": [
+      "partnership",
+      "late-joiner"
+    ],
+    "source_pattern": "partner joins late, find his share"
+  },
+  {
+    "id": "A-q_ratio-036",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "medium",
+    "question": "A and B start a business with Rs 12,000 and Rs 16,000 respectively. B leaves the business after 6 months, taking his capital with him. If the profit at the end of the year is Rs 7500, what is A's share?",
+    "options": [
+      "Rs 3750",
+      "Rs 4500",
+      "Rs 3000",
+      "Rs 5000"
+    ],
+    "answer": 1,
+    "explanation": "A: 12000 x 12 = 144000; B: 16000 x 6 = 96000; ratio 3 : 2. A gets 3/5 x 7500 = Rs 4500. Rs 3000 is B's share; B's money worked for 6 months only.",
+    "high_yield": false,
+    "tags": [
+      "partnership",
+      "partner-leaves"
+    ],
+    "source_pattern": "partner leaves before the year ends"
+  },
+  {
+    "id": "A-q_ratio-037",
+    "section": "A",
+    "topic": "q_ratio",
+    "difficulty": "medium",
+    "question": "Ravi starts a business with Rs 4000. After 6 months, Meena joins him as a partner. At the end of the year, the profit is divided between Ravi and Meena in the ratio 2 : 3. What is Meena's contribution to the capital?",
+    "options": [
+      "Rs 6000",
+      "Rs 8000",
+      "Rs 10,000",
+      "Rs 12,000"
+    ],
+    "answer": 3,
+    "explanation": "Ravi's money works for 12 months and Meena's for 6. 4000 x 12 : M x 6 = 2 : 3, so 12M = 144000 and M = Rs 12,000. Rs 6000 comes from ignoring the time.",
+    "high_yield": true,
+    "tags": [
+      "partnership",
+      "late-joiner",
+      "find-capital"
+    ],
+    "source_pattern": "partner joins late, find his capital"
   }
 ]

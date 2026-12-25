@@ -1,153 +1,101 @@
 id: r_ranking
-title: Ranking & Order
+title: Ranking, Order & Comparison
 section: A
 group: Reasoning
-summary: "Ranking questions give you positions from the top, bottom, left or right and ask for totals, other-end positions, people in between, or who stands where after a swap. This chapter derives the one formula behind all of them, shows how to use it in each variation, and covers order-by-comparison and alphabet positions."
-est_minutes: 40
+summary: One or two easy questions in most reported C-CAT papers. Two families, position questions solved with one formula (rank from top + rank from bottom - 1 = total) and comparison questions solved by writing a single chain (who is tallest, who finished third).
+est_minutes: 35
 concepts:
-  - heading: Why ranking matters and how C-CAT tests it
-    body_md: |
-      A ranking question places people in a line or in a class order and gives you a few facts about where individuals stand. You are then asked a counting question: how many people are there in all, what is someone's position from the other end, how many people stand between two named persons, or who is in the middle. The mathematics is only addition and subtraction, but the questions are written so that a hurried reader will be off by one, and an off-by-one answer is a wrong answer worth minus one.
+- heading: "What C-CAT asks"
+  body_md: |
+    | Type | Example stem | How often |
+    |---|---|---|
+    | Position from both ends, total or boys to be added | Tenth from the right and sixth from the left; how many boys should be added to make 25? | Often |
+    | Rank relative to another student | A is 6 ranks ahead of B in a class of 41; B is 14th from the last. A's rank from the start? | Often |
+    | Comparison chain | X knows more than A, Y as much as B, Z less than C ... who is the most knowledgeable? | Often |
+    | Race with "at least two ahead", "not more than one behind" | Who finishes after two and before two? | Sometimes |
+    | Interchange of positions, students between two ranks, passed/failed totals | | Rare |
 
-      The questions come in a few standard types. In the **total** type you are given one person's rank from the top and from the bottom, and you find the class size. In the **other-end** type you are given the total and one rank and you find the other. In the **people-between** type you are given two persons' positions and you count those who stand between. In the **swap** type two persons exchange places and the new position of one is given. And in the **order-by-comparison** type you are told who is taller, older or heavier than whom and asked for the tallest, the shortest, or the one in the middle.
+    All are one-minute questions. "Cannot be determined" is a possible key when two people are never compared.
+- heading: "Position formulas"
+  body_md: |
+    The person is counted in both ranks, so subtract 1 once.
 
-      After this chapter you should be able to derive the central formula from a picture, use it in all of these types without hesitation, and avoid the off-by-one errors that cause most of the lost marks. The underlying idea is a single sentence: positions counted from opposite ends overlap on exactly one person, the person you are talking about.
-  - heading: The one formula behind everything
-    body_md: |
-      Imagine a line of people, and pick one person, Neha. Suppose she is 7th from the top. That means six people stand above her. Suppose she is also 18th from the bottom, which means seventeen people stand below her. How many people are in the line? There are six above, seventeen below, and Neha herself, so 6 + 17 + 1 = 24.
+    | Asked | Formula |
+    |---|---|
+    | Total in the row | rank from left + rank from right - 1 |
+    | Rank from the other end | total - rank from this end + 1 |
+    | Persons between two ranks counted from the same end | difference of ranks - 1 |
+    | Persons between A (rank a from top) and B (rank b from bottom), no overlap | total - a - b |
+    | Same position p from either end | total = 2p - 1 |
+    | After interchange, A's new rank from the left is n and B's old rank from the right was r | total = n + r - 1 |
+    | Class strength when rank is among passed students | passed total + failed + absent |
 
-      Now see how this relates to the two rank numbers. The rank from the top, 7, counts the six people above Neha and Neha herself. The rank from the bottom, 18, counts the seventeen below Neha and Neha herself. If you add 7 and 18 you count Neha twice, so you must subtract 1: 7 + 18 - 1 = 24. This is the formula in its general form:
+    "Ahead of" means a smaller rank number: 5 ranks ahead of the 32nd is the 27th. "Xth to the right of A" adds X to A's position from the left.
+- heading: "Comparison chains"
+  body_md: |
+    1. Write each statement with the > sign, bigger on the left: "P is taller than Q" becomes P > Q.
+    2. "P is taller than Q but shorter than R" becomes R > P > Q.
+    3. In "M earns less than N, who earns less than L", the word "who" refers to N: L > N > M.
+    4. "Y knows as much as B" becomes Y = B.
+    5. Join the pieces into one line. If two names cannot be joined, keep them as a fork.
 
-      ```
-      Total = (rank from one end) + (rank from the other end) - 1
-      ```
+    Then answer from the line: first, last, second, middle. If the fork covers the position asked (two candidates for the top), the answer is "Cannot be determined".
+- heading: "Race conditions"
+  body_md: |
+    Convert each condition into allowed positions among five finishers.
 
-      Rearranging gives the other forms. The position from the other end of the same person is Total minus (the known position) plus 1. For instance, in a class of 40, a student who ranks 12th from the top is 40 - 12 + 1 = 29th from the bottom. The reason for the plus 1 is the same overlap: the 11 people above the student are not counted in the bottom rank, and neither is the student, so the number of people ranked below or equal to the student is 40 - 11 = 29. Positions from opposite ends of the same person always add up to Total + 1, and this single fact is enough to solve most problems of this kind.
-  - heading: Position from the other end
-    body_md: |
-      The other-end question is the same formula run backward. You are told the size of the line and one position, and asked for the other. In a row of 44 students, if Farhan is 17th from the left end, his position from the right end is 44 - 17 + 1 = 28. In a row of 52, a girl who is 20th from the left is 52 - 20 + 1 = 33rd from the right.
+    | Condition | Positions |
+    |---|---|
+    | at least two ahead | 3rd, 4th or 5th |
+    | not more than one behind | 4th or 5th |
+    | at least two behind | 1st, 2nd or 3rd |
+    | not more than one ahead | 1st or 2nd |
 
-      A good check is to verify that the two positions add up to Total + 1: 17 + 28 = 45 = 44 + 1, and 20 + 33 = 53 = 52 + 1. If your answer fails this check you have made an off-by-one error, most likely forgetting the plus 1. The check takes two seconds and it is worth doing every time at first, until the formula becomes automatic.
-
-      Sometimes the question describes the position with words that must be translated. "Seventh from the top" is a rank of 7. "There are 11 students above her" is a rank of 12, because you must include her. "Eight students are ahead of him" is rank 9. "She is the 3rd from the end" refers to either end and the question will say which. Always translate such phrases to a rank number first, and then use the formula. Mistakes here are common, because "11 above her" and "11th from the top" are different statements.
-  - heading: People between two positions
-    body_md: |
-      To count the people between two named persons, first make sure that both positions are counted **from the same end**. If both are from the left, say Sita is 9th and Gita is 14th, the people between them occupy the places 10, 11, 12 and 13, which is 4 people. The general rule is that the number of people strictly between positions p and q on the same side is the absolute value of p minus q, then minus 1.
-
-      ```
-      positions:   9    10   11   12   13   14
-                  Sita   .    .    .    .   Gita
-      between = 14 - 9 - 1 = 4
-      ```
-
-      The formula has a close relative for counting the people including both ends: the number of people from position p to position q, inclusive, is the absolute value of p minus q, plus 1. Do not confuse the two. When a question says "between", the ends are not counted; when it says "from A to B", they are.
-
-      When the two positions are given from opposite ends, such as one from the top and one from the bottom, you have two choices. You can convert one to the other end first (the other-end formula) and then subtract. Or you can use a direct shortcut: the number of people between is Total minus (rank from the top) minus (rank from the bottom). In a class of 45 where Arjun is 8th from the top and Beena is 12th from the bottom, there are 45 - 8 - 12 = 25 people between them. The shortcut works because the people from the top end through Arjun, and from the bottom end through Beena, are two blocks that do not overlap, and everyone left over stands between. In the same way, in a class of 55 with ranks 9 from the top and 17 from the bottom, the answer is 55 - 9 - 17 = 29, and in a class of 45 with ranks 7 and 17 the answer is 45 - 7 - 17 = 21.
-  - heading: Above and below, ahead and behind
-    body_md: |
-      Some questions describe positions relative to another person. "Kiran ranks 6 places above Leela, and Leela is 15th from the top" gives the rank of Kiran as 15 - 6 = 9th from the top. Being **above** the other person means a smaller rank number when counting from the top, so you subtract. If Kiran were instead 6 places **below** Leela, her rank would be 15 + 6 = 21.
-
-      This is a source of a very common mistake: reading "6 places above" as "add 6 to the rank number". The rank number grows as you go down the list, so going up means subtracting. Keep a picture of a ladder with rank 1 at the top. A person higher up the ladder has a smaller number.
-
-      For lines rather than class lists, the same idea applies to "ahead of" and "behind" with respect to the direction of the line. If you are told that a person is third from the front and that five people are behind him, the total is 3 + 5 = 8, because the person has two people in front, five behind, and himself is counted once. In general, with "n persons behind" you add n and then add the person himself when going from rank to total.
-  - heading: Swapping places
-    body_md: |
-      Swap questions are favoured by exam setters, because they look complicated, but they hide a simple idea: after a swap, each person stands where the other one used to stand. Take this problem. Anil is 11th from the left and Bimal is 17th from the right. They exchange places, and now Anil is 19th from the left. How many people are in the line?
-
-      After the swap Anil is at Bimal's old place. So Bimal's old place is 19th from the left. We were told that Bimal's old place was 17th from the right. We now have one person's place described from both ends: 19th from the left and 17th from the right. The total is 19 + 17 - 1 = 35. Note that Anil's original position, 11th from the left, is a decoy that is not needed.
-
-      The key step is to identify **the new position of the person who moved with the old position of the person who was swapped with**. The same logic gives other variants. If Uma is 10th from the left and Tarun is 9th from the right, and after they swap Uma becomes 14th from the left, then 14th from the left is Tarun's old place, which is 9th from the right, so the total is 14 + 9 - 1 = 22. If Isha is 10th from the left, Sneha is 8th from the right and after the swap Isha is 18th from the left, the total is 18 + 8 - 1 = 25. The pattern is always the same: the new position of one person from one end, together with the old position of the other person from the other end, gives the total.
-  - heading: Order by comparison
-    body_md: |
-      In these questions you are given statements such as "P is taller than Q" and asked for the tallest, the shortest, or the person in the middle. The method is to chain the statements into one line, with the greater on the left. Statements: P is taller than Q; Q is taller than R; S is shorter than R; T is taller than P. Chain: T > P > Q > R > S. Now every question can be answered by reading the line. The tallest is T, the shortest is S, and the middle person (third of five) is Q.
-
-      Build the chain step by step. Start with one statement and attach each new statement at the matching name. P > Q and Q > R link up as P > Q > R. S shorter than R puts S after R. T taller than P puts T before P. If a statement involves two names that are not yet in the chain, write it off to the side and merge it when a common name appears. For example, Uma > Pooja, Lokesh > Chetan and Pooja > Lokesh combine as Uma > Pooja > Lokesh > Chetan, so the tallest is Uma.
-
-      Be careful about two things. First, a chain only tells you what is stated or follows by transitivity: if two people are not connected in the chain, you cannot compare them, and a question that asks about them has the answer "cannot be determined". Second, read the words "taller", "older", "heavier" and "faster" carefully, since a statement about a shorter person reverses the arrow, and a mixed set of statements with both is common. Convert every statement into the same direction before chaining.
-  - heading: Alphabet positions
-    body_md: |
-      A small family of questions applies ranking to the English alphabet, which is a line of 26 letters. The position of a letter from the left is its usual number, and its position from the right is 27 minus that number, because the total is 26 and the formula for the other end adds 1. So the 8th letter from the right is at position 27 - 8 = 19, which is S, and the 5th from the left is E.
-
-      To count the letters between two letters whose positions are a and b, with b larger, use b minus a minus 1. For the 5th letter from the left (E, position 5) and the 8th from the right (S, position 19), the number of letters between them is 19 - 5 - 1 = 13. If instead the question asks for the number of letters from one to the other inclusive, add 1 to the difference rather than subtracting it.
-
-      Some questions ask about a letter that is the nth letter after or before a given letter, or about the letter that is the same distance from the two ends. The same idea settles them: letters at the same distance from both ends are the mirror pair with positions that add to 27, and a letter that is n steps to the right of the letter at position p lies at p + n, wrapped if necessary. If a question defines positions in a word rather than in the alphabet, apply the same rules to the word's own length.
-  - heading: A one-minute attack plan
-    body_md: |
-      First, translate every statement into a rank number counted from a named end. Phrases such as "5 people above" or "behind him" turn into rank numbers only after you add the person himself. Second, decide which type of question it is: total, other end, between, swap or comparison. For the total, add the two opposite-end ranks and subtract 1. For the other end, subtract from the total and add 1. For between, convert to the same end and subtract positions then 1, or use total minus both ranks when the ranks are from opposite ends.
-
-      Third, for a swap, find the person's new position from one end and the other person's old position from the opposite end of the same place, then apply the total formula. For comparison, write the chain with the greatest on the left and read the answer. Fourth, when you finish, apply a check: the two positions of one person from opposite ends must add to the total plus 1. If your answer does not satisfy it, find the off-by-one error before choosing an option. Among the options, the wrong ones are usually your answer plus or minus 1, so the check is worth the few seconds.
-  - heading: If you remember only five things
-    body_md: |
-      First, Total = (rank from one end) + (rank from the other end) - 1, because the person you are talking about is counted in both ranks. Second, the other-end position is Total - rank + 1, and the two positions of one person always add to Total + 1. Third, people strictly between two positions on the same side are the difference minus 1, and when the ranks are from opposite ends it is Total minus both ranks.
-
-      Fourth, in a swap each person takes the other's old place, so take the new position of one person together with the old position of the other, measured from the opposite end, and use the total formula. Fifth, in chains of comparison write the greatest on the left, merge the statements at common names, read the answer, and remember that "6 places above" means subtracting 6 from a rank number, not adding it.
+    Two people who share a two-place range fill it, which pushes the others out. "After two and before two" is the 3rd place.
 formulas:
-  - name: Total
-    formula: "T = a + b - 1"
-    note: "a and b are positions of the same person from the two opposite ends."
-  - name: Other end
-    formula: "b = T - a + 1"
-    note: "Position from the opposite end; a + b always equals T + 1."
-  - name: People between (same end)
-    formula: "n = |p - q| - 1"
-    note: "Both positions counted from the same end; use |p - q| + 1 if both ends are included."
-  - name: People between (opposite ends)
-    formula: "n = T - a - b"
-    note: "a is one person's rank from the top, b the other's from the bottom; the two blocks do not overlap."
-  - name: Alphabet from the right
-    formula: "position = 27 - N"
-    note: "Letters strictly between positions a and b (b > a) = b - a - 1."
+- name: Total from two ranks
+  formula: "Total = L + R - 1"
+  note: L and R are the same person's ranks from the two ends.
+- name: Rank from the other end
+  formula: "R = Total - L + 1"
+  note: Forgetting the + 1 gives the favourite wrong option.
+- name: Between two persons (ranks from opposite ends)
+  formula: "Between = Total - (a + b)"
+  note: Valid when the two do not cross each other.
+- name: Same rank from either end
+  formula: "Total = 2p - 1"
+  note: The person is the middle one.
+- name: Interchange
+  formula: "Total = (new rank of A from left) + (old rank of B from right) - 1"
+  note: After the swap A stands where B stood.
 shortcuts:
-  - "Draw a line with numbered slots when there are swaps."
-  - "Positions from opposite ends of the same person always sum to total + 1; use it as a check."
-  - "Convert to the same end before counting people between, or use T - a - b for opposite ends."
-  - "In height or age chains, place the extreme (tallest) first and merge statements at common names."
-  - "'6 places above' means rank minus 6; 'n people above' means rank n + 1."
-  - "In a swap, the person's new place is the other person's old place, measured from the other end."
+- "Write L + R - 1 at once; then add or subtract what the question asks (boys to be added, failed students)."
+- "Convert every rank to 'from the start' before comparing two students."
+- "For comparison, always write the bigger name on the left so that all the pieces point the same way."
+- "Count how many people the chain has before answering 'middle' or 'second'."
 worked_examples:
-  - problem: "Neha is 7th from the top and 18th from the bottom in a class. How many students are in the class?"
-    solution_md: |
-      Total = 7 + 18 - 1 = **24**.
-
-      Check by counting: 6 above, 17 below and Neha herself give 6 + 17 + 1 = 24.
-  - problem: "Ravi ranks 12th from the top in a class of 40. What is his rank from the bottom?"
-    solution_md: |
-      Rank from bottom = 40 - 12 + 1 = **29**.
-
-      Check: 12 + 29 = 41 = 40 + 1.
-  - problem: "Anil is 11th from the left and Bimal is 17th from the right in a line. After they exchange places, Anil is 19th from the left. How many people are in the line?"
-    solution_md: |
-      After the swap Anil stands where Bimal stood. So Bimal's old place is 19th from the left. It was also 17th from the right.
-
-      Total = 19 + 17 - 1 = **35**. The original position of Anil (11th from the left) is not needed.
-  - problem: "In a class of 45, Arjun ranks 8th from the top and Beena ranks 12th from the bottom. How many students are between them?"
-    solution_md: |
-      Beena's rank from the top is 45 - 12 + 1 = 34. Students between = 34 - 8 - 1 = 25.
-
-      Shortcut with the opposite-end formula: 45 - 8 - 12 = **25**. The two methods agree.
-  - problem: "P is taller than Q, Q is taller than R, S is shorter than R and T is taller than P. Who is in the middle by height?"
-    solution_md: |
-      Chain the statements: P > Q and Q > R give P > Q > R. S shorter than R gives P > Q > R > S. T taller than P gives T > P > Q > R > S.
-
-      Five people, so the middle is the third: **Q**.
-  - problem: "How many letters of the English alphabet lie between the 5th letter from the left and the 8th letter from the right?"
-    solution_md: |
-      The 5th from the left is E, position 5. The 8th from the right is at position 27 - 8 = 19, which is S.
-
-      Letters strictly between: 19 - 5 - 1 = **13**.
+- problem: "In a queue, Meena stands 9th from the front and 14th from the back. How many more people must join to make the queue 30 long?"
+  solution_md: |
+    Present strength = 9 + 14 - 1 = 22. To join = 30 - 22 = **8**.
+- problem: "A class has 36 students. Tara is 11th from the bottom, and Omar is placed 5 ranks above Tara. What is Omar's rank from the top?"
+  solution_md: |
+    Tara from the top = 36 - 11 + 1 = 26. Omar = 26 - 5 = **21st**.
+- problem: "Lata is heavier than Mona but lighter than Nisha. Kiran and Mona weigh the same. Jaya is lighter than Kiran. Who is the lightest?"
+  solution_md: |
+    Nisha > Lata > Mona, Mona = Kiran, Kiran > Jaya. One line: Nisha > Lata > Mona = Kiran > Jaya. **Jaya** is the lightest.
+- problem: "Five cars J, K, L, M and N finish a race with no ties. J finishes before L, and L before N. K finishes before J, and only one car, M, finishes after N. Which car finishes third?"
+  solution_md: |
+    K before J before L before N, and M is last. Order: K, J, L, N, M. **L** is third.
 traps:
-  - "Forgetting the minus 1 in the total formula, which counts the person twice and gives an answer one too large."
-  - "Subtracting positions without converting to the same end, which counts the wrong block of people."
-  - "Using the swapped person's old position instead of the new one, or using the wrong person's position for the other end."
-  - "Treating '6 places above' as adding 6 to the rank number, when going up the list lowers the rank number."
-  - "Reading 'n people above her' as a rank of n instead of n + 1, because the person herself must be counted."
-  - "Confusing 'between' with 'from A to B inclusive', so the count is off by two."
-  - "Comparing two people in a chain who are not connected by any statement, when the correct answer is that it cannot be determined."
-  - "Using 26 - N instead of 27 - N for the Nth letter from the right end of the alphabet."
+- "Adding the two ranks without subtracting 1 (the person is counted twice)."
+- "Using Total - rank instead of Total - rank + 1 for the rank from the other end."
+- "Taking 'ahead of' as a larger rank number."
+- "Marking the present strength when the question asks how many should be added."
+- "Reading 'N, who earns less than L' as a statement about the first person in the sentence."
+- "Picking a name for 'tallest' when two people at the top were never compared."
 high_yield:
-  - "Total from two ranks at opposite ends."
-  - "Position from the other end given the total."
-  - "People between two ranked persons (same end and opposite ends)."
-  - "Swap-places total questions."
-  - "Tallest, shortest and middle person from comparison statements."
-quiz_ids: [A-r_ranking-001, A-r_ranking-002, A-r_ranking-003, A-r_ranking-005, A-r_ranking-006, A-r_ranking-007, A-r_ranking-008, A-r_ranking-500, A-r_ranking-503, A-r_ranking-505]
+- "Left rank + right rank - 1 = total, followed by 'how many to add to make N'."
+- "Rank from the last converted to rank from the start, with 'k ranks ahead'."
+- "Comparison chain of five or six people: most, least, second, middle."
+- "Race of five with 'at least two ahead' and 'not more than one behind'."
+quiz_ids: [A-r_ranking-001, A-r_ranking-002, A-r_ranking-004, A-r_ranking-005, A-r_ranking-007, A-r_ranking-009, A-r_ranking-010, A-r_ranking-011, A-r_ranking-012, A-r_ranking-013, A-r_ranking-014, A-r_ranking-015]

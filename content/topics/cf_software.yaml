@@ -1,0 +1,135 @@
+id: cf_software
+title: Software, Operating System Basics, Languages & Internet Basics
+section: A
+group: Computer Fundamentals
+summary: Definition-level facts on software that Section A asks - system vs application software, spotting what is and is not an operating system, what an operating system does, low-level and high-level languages, compiler vs interpreter vs assembler, and the basic network terms (LAN, WAN, HTTP, SMTP, router, firewall, IP address).
+est_minutes: 43
+concepts:
+  - heading: How C-CAT asks this topic
+    body_md: |
+      These are one-line recall questions, the easiest in the paper. The most repeated stems are:
+
+      - "Which of the following is **NOT an operating system**?" Recalled in several slots; the odd one out was *Oracle* in one and *MS Word* in another.
+      - "Which of the following is an example of **system software**?" The answer is always an operating system such as Windows.
+      - "A high-level language program is converted into machine language by a ____."
+      - "Which of the following is a high-level language?"
+
+      The facts repeat with shuffled options, so learn each list well enough to spot both the member and the outsider. There is no MS Office, no SQL and no code in this block.
+  - heading: Hardware, software, system software and application software
+    body_md: |
+      **Hardware** = the physical parts you can touch. **Software** = programs, the sets of instructions that tell the hardware what to do.
+
+      | | System software | Application software |
+      |---|---|---|
+      | Purpose | runs and manages the computer itself; a platform for other programs | does a particular task for the user |
+      | Examples | **operating systems (Windows, Linux, macOS, Unix, Android)**, device drivers, language translators (compiler, interpreter, assembler), utilities | MS Word, MS Excel, PowerPoint, Photoshop, VLC Media Player, web browsers (Chrome, Firefox), games |
+
+      **Utility software** = small system programs that maintain the computer: antivirus, disk cleanup, file compression, backup.
+
+      A **device driver** lets the operating system talk to a hardware device such as a printer.
+  - heading: Operating system basics
+    body_md: |
+      An **operating system (OS)** is system software that acts as an **interface between the user and the hardware** and manages the computer's resources.
+
+      **Functions:** process management, memory management, file management, device management, security, user interface. **Not** a function: compiling or translating programs (that is the compiler).
+
+      **These are operating systems:** Windows, Linux (Ubuntu, Red Hat and other distributions), Unix, macOS, MS-DOS, Android, iOS.
+
+      **These are NOT operating systems** (the usual odd ones out):
+
+      | Name | What it really is |
+      |---|---|
+      | Oracle, MySQL | database software |
+      | MS Word, MS Excel, MS Office | application software |
+      | Chrome, Firefox | web browsers |
+      | Python, Java, C | programming languages |
+      | Photoshop, VLC | applications |
+
+      **Open-source OS:** Linux (source code free to use and change). Windows, macOS and iOS are proprietary.
+
+      **Kernel:** the core of the OS; it is the one program that stays in memory and runs all the time. The **shell** is the command interface around it.
+
+      **Booting:** starting the computer and loading the OS into main memory. On power-on the **BIOS** (kept in ROM) first runs **POST, the Power-On Self-Test**, to check the hardware; then the OS is loaded; then the user logs in.
+  - heading: Programming languages - low level and high level
+    body_md: |
+      | Level | Language | Generation | Written with | Needs translation? |
+      |---|---|---|---|---|
+      | Low | **Machine language** | 1GL | binary 0s and 1s | **No**: the only language the computer understands directly |
+      | Low | **Assembly language** | 2GL | mnemonics such as ADD, MOV, SUB | Yes, by an **assembler** |
+      | High | C, C++, Java, Python, COBOL, FORTRAN, BASIC | 3GL | English-like statements | Yes, by a **compiler** or **interpreter** |
+
+      - Low-level languages are **machine dependent**, fast and hard to write.
+      - High-level languages are **machine independent (portable)**, easy to write and read, but must be translated.
+      - Language trivia with settled answers: FORTRAN = scientific work (FORmula TRANslation), COBOL = business work.
+      - The recalled question "Which language is called the mother of all languages?" has circulated with two different keys (C and FORTRAN). Because the fact is disputed, this bank does not test it.
+  - heading: Translators - compiler, interpreter, assembler
+    body_md: |
+      | Translator | Input | How it works |
+      |---|---|---|
+      | **Compiler** | high-level language | translates the **whole program at once** into machine (object) code; errors are listed after the whole program is scanned; the program then runs fast |
+      | **Interpreter** | high-level language | translates and executes **one statement at a time**; stops at the first error; slower |
+      | **Assembler** | assembly language | converts mnemonics into machine code |
+
+      **Source code** = the program the programmer writes. **Object code** = the machine code the compiler produces.
+
+      Related but **not translators**: the **linker** joins object files and libraries into one executable; the **loader** places the executable in memory to run; a text **editor** is used to type the program. These three are the usual wrong options in compiler questions.
+  - heading: Network and internet basics
+    body_md: |
+      A **network** is two or more computers connected to share data and resources.
+
+      | Type | Full form | Area |
+      |---|---|---|
+      | PAN | Personal Area Network | around one person (Bluetooth) |
+      | **LAN** | Local Area Network | a room, office or **single building** |
+      | MAN | Metropolitan Area Network | a city |
+      | **WAN** | Wide Area Network | countries and continents; the **Internet** is the largest WAN |
+
+      | Term | One-line meaning |
+      |---|---|
+      | **HTTP** | HyperText Transfer Protocol: used by browsers to access websites |
+      | HTTPS | secure HTTP: the data is encrypted |
+      | **SMTP** | Simple Mail Transfer Protocol: used to **send** e-mail |
+      | FTP | File Transfer Protocol: transfers files |
+      | **Router** | forwards data packets between different networks |
+      | **Firewall** | monitors network traffic and blocks unauthorised access |
+      | **IP address** | uniquely identifies a device on a network |
+      | URL | Uniform Resource Locator: the address of a web page |
+      | Star topology | every device connects to one central hub or switch |
+
+      Deeper networking (OSI layers, subnetting, protocols in detail) belongs to Section B and is covered in the Networking topics.
+formulas: []
+shortcuts:
+  - "System software question: pick the operating system (Windows, Linux). Everything with 'MS', Photoshop, VLC or a browser is application software."
+  - "NOT an operating system: look for a database (Oracle, MySQL), an Office program, a browser or a programming language."
+  - "Compiler = complete program at once. Interpreter = line by line. Assembler = assembly language."
+  - "Send e-mail = SMTP. Web page = HTTP. File = FTP."
+  - "LAN = building, MAN = city, WAN = world."
+worked_examples:
+  - problem: "Which of the following is NOT an operating system? (A) Windows (B) Linux (C) Oracle (D) macOS"
+    solution_md: "Windows, Linux and macOS are operating systems. **Oracle** is database software. Answer: **(C)**."
+  - problem: "Which of the following is an example of system software? (A) MS Word (B) Windows 10 (C) Photoshop (D) Chrome"
+    solution_md: "Word, Photoshop and Chrome are applications. **Windows 10** is an operating system, and an operating system is system software. Answer: **(B)**."
+  - problem: "A high-level language program is converted into a machine language program using a ____. (A) Linker (B) Operating system (C) Loader (D) Compiler"
+    solution_md: "Translation of the whole program is done by the **compiler**. The linker joins object files and the loader puts the program in memory. Answer: **(D)**."
+  - problem: "Which of the following is a high-level programming language? (A) Machine code (B) Assembly language (C) Python (D) Binary"
+    solution_md: "Machine code (binary) and assembly are low-level. **Python** is high-level. Answer: **(C)**."
+  - problem: "Which protocol is used to send e-mails? (A) FTP (B) SMTP (C) HTTP (D) SNMP"
+    solution_md: "**SMTP**, Simple Mail Transfer Protocol. FTP is for files and HTTP for web pages. Answer: **(B)**."
+traps:
+  - "Marking Oracle as an operating system because the name is familiar. It is a database."
+  - "Calling a compiler or a device driver application software. Translators and drivers are system software."
+  - "Swapping compiler and interpreter: the compiler takes the whole program, the interpreter one line at a time."
+  - "Choosing linker or loader for 'converts a high-level program into machine language'. Neither translates."
+  - "Calling assembly a high-level language because it uses words like ADD. It is low-level and machine dependent."
+  - "Thinking the computer understands assembly directly. Only machine language needs no translation."
+  - "Mixing SMTP (send mail) with HTTP (web pages) and FTP (files)."
+  - "Taking the Internet as a LAN. It is a WAN."
+  - "Saying compiling is a function of the operating system."
+high_yield:
+  - "Which is NOT an operating system: Oracle, MS Word, a browser or a language among Windows / Linux / macOS / Unix / Android."
+  - "Example of system software = an operating system (Windows, Linux); the operating system is system software."
+  - "Linux is the open-source operating system."
+  - "Compiler converts a whole high-level program into machine code; interpreter works line by line; assembler converts assembly language."
+  - "High-level language (Python, C, Java) vs low-level language (machine, assembly); the computer understands only machine language directly."
+  - "LAN for a building, WAN for the Internet; HTTP full form and use; SMTP sends e-mail; a router forwards packets between networks."
+quiz_ids: [A-cf_software-001, A-cf_software-002, A-cf_software-004, A-cf_software-008, A-cf_software-009, A-cf_software-012, A-cf_software-014, A-cf_software-019, A-cf_software-022, A-cf_software-023, A-cf_software-024, A-cf_software-032, A-cf_software-035, A-cf_software-036]

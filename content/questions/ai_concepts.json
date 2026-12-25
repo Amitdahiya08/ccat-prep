@@ -1,0 +1,864 @@
+[
+  {
+    "id": "B-ai_concepts-001",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "easy",
+    "question": "Which of the following best describes Artificial Intelligence (AI)?",
+    "options": [
+      "Storing very large files on a remote cloud server",
+      "Connecting computers so that they can share resources",
+      "Making machines perform tasks that normally need human intelligence",
+      "Designing web pages with the help of HTML and CSS"
+    ],
+    "answer": 2,
+    "explanation": "AI is about machines doing things that normally need human intelligence, such as learning, reasoning and deciding. Storage, networking and web design are other areas of computing.",
+    "high_yield": true,
+    "tags": [
+      "definition"
+    ],
+    "source_pattern": "definition of AI"
+  },
+  {
+    "id": "B-ai_concepts-002",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "easy",
+    "question": "What is the primary goal of Artificial Intelligence?",
+    "options": [
+      "To increase the clock speed of processors",
+      "To provide faster internet connectivity",
+      "To replace all databases with spreadsheets",
+      "To make machines simulate human intelligence"
+    ],
+    "answer": 3,
+    "explanation": "AI aims to make machines think, learn and decide in a human-like way. Faster hardware or faster networks are not the goal of AI.",
+    "high_yield": true,
+    "tags": [
+      "definition",
+      "goal"
+    ],
+    "source_pattern": "goal of AI"
+  },
+  {
+    "id": "B-ai_concepts-003",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "easy",
+    "question": "Which of the following is a subfield of Artificial Intelligence?",
+    "options": [
+      "Blockchain",
+      "Web hosting",
+      "Computer networking",
+      "Machine Learning"
+    ],
+    "answer": 3,
+    "explanation": "Machine learning is a branch of AI. Blockchain, web hosting and networking are separate areas of computing.",
+    "high_yield": true,
+    "tags": [
+      "ai-ml-dl"
+    ],
+    "source_pattern": "subfield of AI"
+  },
+  {
+    "id": "B-ai_concepts-004",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "medium",
+    "question": "Which of the following shows the correct relationship between Artificial Intelligence (AI), Machine Learning (ML) and Deep Learning (DL)?",
+    "options": [
+      "DL is a subset of ML, and ML is a subset of AI",
+      "AI is a subset of ML, and ML is a subset of DL",
+      "ML is a subset of DL, and DL is a subset of AI",
+      "AI, ML and DL are three completely unrelated fields"
+    ],
+    "answer": 0,
+    "explanation": "AI is the widest field, ML is a part of AI, and DL is a part of ML. The tempting wrong option swaps ML and DL.",
+    "high_yield": true,
+    "tags": [
+      "ai-ml-dl"
+    ],
+    "source_pattern": "AI contains ML contains DL"
+  },
+  {
+    "id": "B-ai_concepts-005",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "medium",
+    "question": "Which of the following statements about Artificial Intelligence is NOT correct?",
+    "options": [
+      "Machine learning is one of the branches of AI",
+      "Speech recognition is an application of AI",
+      "Every AI system has feelings and consciousness like a human",
+      "AI lets machines do tasks that need human intelligence"
+    ],
+    "answer": 2,
+    "explanation": "Today's AI systems have no feelings or consciousness; a self-aware AI is only a hypothetical idea. The other three statements are true.",
+    "high_yield": true,
+    "tags": [
+      "definition",
+      "statement"
+    ],
+    "source_pattern": "which statement is wrong (AI basics)"
+  },
+  {
+    "id": "B-ai_concepts-006",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "medium",
+    "question": "Deep Learning is best described as:",
+    "options": [
+      "A rule-based system in which experts write every rule by hand",
+      "A part of machine learning that uses multi-layered neural networks",
+      "A type of database that is used to store unstructured data",
+      "A hardware device that speeds up the storage of big data"
+    ],
+    "answer": 1,
+    "explanation": "Deep learning is the part of machine learning that relies on neural networks with many layers. It is not a database or a hardware device.",
+    "high_yield": false,
+    "tags": [
+      "ai-ml-dl",
+      "deep-learning"
+    ],
+    "source_pattern": "what deep learning relies on"
+  },
+  {
+    "id": "B-ai_concepts-007",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "easy",
+    "question": "Which type of AI is designed to perform one specific task and is also called \"Weak AI\"?",
+    "options": [
+      "General AI",
+      "Super AI",
+      "Narrow AI",
+      "Strong AI"
+    ],
+    "answer": 2,
+    "explanation": "Narrow AI (weak AI) does one specific task. General AI is also called strong AI, so it is the opposite of weak AI.",
+    "high_yield": true,
+    "tags": [
+      "narrow-general-super"
+    ],
+    "source_pattern": "narrow AI = weak AI"
+  },
+  {
+    "id": "B-ai_concepts-008",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "easy",
+    "question": "What is Narrow AI?",
+    "options": [
+      "An AI that can do any intellectual task that a human being can do",
+      "An AI that is far more intelligent than humans in every field",
+      "An AI built to perform a specific task or a limited range of tasks",
+      "An AI that has its own consciousness, emotions and self-awareness"
+    ],
+    "answer": 2,
+    "explanation": "Narrow AI is limited to one task or a small range of tasks. 'Any task a human can do' describes General AI, and 'more intelligent than humans' describes Super AI.",
+    "high_yield": true,
+    "tags": [
+      "narrow-general-super"
+    ],
+    "source_pattern": "what is narrow AI"
+  },
+  {
+    "id": "B-ai_concepts-009",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "medium",
+    "question": "An AI that could understand, learn and perform any intellectual task at the same level as a human being is called:",
+    "options": [
+      "Artificial General Intelligence (AGI)",
+      "Artificial Narrow Intelligence (ANI)",
+      "Artificial Super Intelligence (ASI)",
+      "Reactive Machine"
+    ],
+    "answer": 0,
+    "explanation": "AGI means human-level intelligence across all kinds of tasks. ANI is limited to one task and ASI would go beyond human level.",
+    "high_yield": true,
+    "tags": [
+      "narrow-general-super"
+    ],
+    "source_pattern": "general AI definition"
+  },
+  {
+    "id": "B-ai_concepts-010",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "medium",
+    "question": "A hypothetical AI that would surpass human intelligence in every field is known as:",
+    "options": [
+      "Narrow AI",
+      "General AI",
+      "Super AI",
+      "Weak AI"
+    ],
+    "answer": 2,
+    "explanation": "Super AI (ASI) would be more capable than humans in all fields; it does not exist yet. General AI only equals human ability.",
+    "high_yield": true,
+    "tags": [
+      "narrow-general-super"
+    ],
+    "source_pattern": "super AI definition"
+  },
+  {
+    "id": "B-ai_concepts-011",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "medium",
+    "question": "Voice assistants, email spam filters and product recommendation systems that are in use today are examples of:",
+    "options": [
+      "General AI",
+      "Narrow AI",
+      "Super AI",
+      "Self-aware AI"
+    ],
+    "answer": 1,
+    "explanation": "Each of these systems does one specific job, so they are Narrow (weak) AI. General, super and self-aware AI do not exist yet.",
+    "high_yield": true,
+    "tags": [
+      "narrow-general-super",
+      "applications"
+    ],
+    "source_pattern": "present-day systems are narrow AI"
+  },
+  {
+    "id": "B-ai_concepts-012",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "medium",
+    "question": "\"Strong AI\" is another name for:",
+    "options": [
+      "Narrow AI",
+      "Reactive AI",
+      "Weak AI",
+      "General AI"
+    ],
+    "answer": 3,
+    "explanation": "General AI (AGI), which would match human intelligence, is called strong AI. Narrow AI is the one called weak AI.",
+    "high_yield": false,
+    "tags": [
+      "narrow-general-super"
+    ],
+    "source_pattern": "strong AI vs weak AI"
+  },
+  {
+    "id": "B-ai_concepts-013",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "hard",
+    "question": "Which of the following statements about the types of AI is TRUE?",
+    "options": [
+      "General AI is already built into most smartphones",
+      "The AI systems in practical use today are all Narrow AI",
+      "Super AI was achieved when a computer won at chess",
+      "Narrow AI can perform any task that a human can do"
+    ],
+    "answer": 1,
+    "explanation": "Only Narrow AI exists in practice. General AI and Super AI are still theoretical, and a chess computer is a narrow, single-task system.",
+    "high_yield": false,
+    "tags": [
+      "narrow-general-super",
+      "statement"
+    ],
+    "source_pattern": "which statement is true (AI types)"
+  },
+  {
+    "id": "B-ai_concepts-014",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "easy",
+    "question": "Which of the following is NOT a type of AI based on capability?",
+    "options": [
+      "Parallel AI",
+      "Narrow AI",
+      "General AI",
+      "Super AI"
+    ],
+    "answer": 0,
+    "explanation": "By capability AI is divided into Narrow, General and Super AI. 'Parallel AI' is not one of the types.",
+    "high_yield": true,
+    "tags": [
+      "narrow-general-super"
+    ],
+    "source_pattern": "which is NOT a type of AI"
+  },
+  {
+    "id": "B-ai_concepts-015",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "easy",
+    "question": "Which of the following is NOT one of the four types of AI based on functionality?",
+    "options": [
+      "Reactive Machines",
+      "Virtual Memory",
+      "Limited Memory",
+      "Theory of Mind"
+    ],
+    "answer": 1,
+    "explanation": "The four types are Reactive Machines, Limited Memory, Theory of Mind and Self-aware AI. Virtual memory is an operating-system concept.",
+    "high_yield": true,
+    "tags": [
+      "four-types"
+    ],
+    "source_pattern": "which is NOT a type of AI"
+  },
+  {
+    "id": "B-ai_concepts-016",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "easy",
+    "question": "Which type of AI has no memory of the past and responds only to the current input?",
+    "options": [
+      "Reactive Machine",
+      "Limited Memory",
+      "Theory of Mind",
+      "Self-aware AI"
+    ],
+    "answer": 0,
+    "explanation": "A reactive machine stores nothing and reacts only to the present situation. Limited-memory AI is the one that uses past data.",
+    "high_yield": true,
+    "tags": [
+      "four-types",
+      "reactive"
+    ],
+    "source_pattern": "AI without memory"
+  },
+  {
+    "id": "B-ai_concepts-017",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "medium",
+    "question": "A self-driving car observes the recent speed and position of nearby vehicles to decide its next move. It is an example of which type of AI?",
+    "options": [
+      "Reactive Machine",
+      "Theory of Mind",
+      "Self-aware AI",
+      "Limited Memory"
+    ],
+    "answer": 3,
+    "explanation": "Using recent past observations to decide is Limited Memory AI. A reactive machine would use only the present input.",
+    "high_yield": true,
+    "tags": [
+      "four-types",
+      "limited-memory"
+    ],
+    "source_pattern": "self-driving car = limited memory"
+  },
+  {
+    "id": "B-ai_concepts-018",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "medium",
+    "question": "Which type of AI is expected to understand human emotions, beliefs and thoughts and to interact socially?",
+    "options": [
+      "Theory of Mind",
+      "Reactive Machine",
+      "Limited Memory",
+      "Narrow AI"
+    ],
+    "answer": 0,
+    "explanation": "Theory of Mind AI would understand the feelings and thoughts of others. It is still under research; reactive and limited-memory systems cannot do this.",
+    "high_yield": true,
+    "tags": [
+      "four-types",
+      "theory-of-mind"
+    ],
+    "source_pattern": "theory of mind definition"
+  },
+  {
+    "id": "B-ai_concepts-019",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "medium",
+    "question": "Which type of AI, considered the final and most advanced stage, would have its own consciousness and know about its own existence?",
+    "options": [
+      "Theory of Mind",
+      "Limited Memory",
+      "Self-aware AI",
+      "Reactive Machine"
+    ],
+    "answer": 2,
+    "explanation": "Self-aware AI is the last, purely hypothetical stage: a machine with its own consciousness. Theory of Mind only understands the emotions of others.",
+    "high_yield": true,
+    "tags": [
+      "four-types",
+      "self-aware"
+    ],
+    "source_pattern": "self-aware AI definition"
+  },
+  {
+    "id": "B-ai_concepts-020",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "medium",
+    "question": "IBM's chess-playing computer Deep Blue is a classic example of which type of AI?",
+    "options": [
+      "Limited Memory",
+      "Reactive Machine",
+      "Theory of Mind",
+      "Self-aware AI"
+    ],
+    "answer": 1,
+    "explanation": "Deep Blue looked at the current board position and picked a move without learning from past games, so it is a reactive machine.",
+    "high_yield": true,
+    "tags": [
+      "four-types",
+      "reactive",
+      "history"
+    ],
+    "source_pattern": "Deep Blue = reactive machine"
+  },
+  {
+    "id": "B-ai_concepts-021",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "hard",
+    "question": "Which two types of AI exist in working systems today?",
+    "options": [
+      "Theory of Mind and Self-aware AI",
+      "Limited Memory and Self-aware AI",
+      "Reactive Machines and Theory of Mind",
+      "Reactive Machines and Limited Memory"
+    ],
+    "answer": 3,
+    "explanation": "Reactive machines and limited-memory systems are in use now. Theory of Mind is still being developed and self-aware AI is hypothetical.",
+    "high_yield": false,
+    "tags": [
+      "four-types"
+    ],
+    "source_pattern": "which AI types exist today"
+  },
+  {
+    "id": "B-ai_concepts-022",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "hard",
+    "question": "Which of the following lists the four types of AI in the correct order, from the simplest to the most advanced?",
+    "options": [
+      "Limited Memory, Reactive Machines, Self-aware, Theory of Mind",
+      "Reactive Machines, Limited Memory, Theory of Mind, Self-aware",
+      "Reactive Machines, Theory of Mind, Limited Memory, Self-aware",
+      "Self-aware, Theory of Mind, Limited Memory, Reactive Machines"
+    ],
+    "answer": 1,
+    "explanation": "The order is Reactive Machines, Limited Memory, Theory of Mind and finally Self-aware AI. Limited Memory comes before Theory of Mind.",
+    "high_yield": false,
+    "tags": [
+      "four-types"
+    ],
+    "source_pattern": "order of the four AI types"
+  },
+  {
+    "id": "B-ai_concepts-023",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "medium",
+    "question": "Which of the following statements about reactive machines is correct?",
+    "options": [
+      "They learn from large amounts of historical data",
+      "They understand the emotions of the people around them",
+      "They do not store past experiences for future decisions",
+      "They are aware of their own existence and feelings"
+    ],
+    "answer": 2,
+    "explanation": "Reactive machines keep no memory. Learning from past data is Limited Memory, understanding emotions is Theory of Mind and self-knowledge is Self-aware AI.",
+    "high_yield": false,
+    "tags": [
+      "four-types",
+      "reactive",
+      "statement"
+    ],
+    "source_pattern": "do reactive machines store memory"
+  },
+  {
+    "id": "B-ai_concepts-024",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "easy",
+    "question": "Who coined the term \"Artificial Intelligence\"?",
+    "options": [
+      "John McCarthy",
+      "Alan Turing",
+      "Charles Babbage",
+      "Tim Berners-Lee"
+    ],
+    "answer": 0,
+    "explanation": "John McCarthy coined the term in 1956. Alan Turing proposed the Turing test but did not coin the term.",
+    "high_yield": true,
+    "tags": [
+      "history",
+      "mccarthy"
+    ],
+    "source_pattern": "who coined the term AI"
+  },
+  {
+    "id": "B-ai_concepts-025",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "easy",
+    "question": "The Turing test is used to check:",
+    "options": [
+      "How fast a processor can execute its instructions",
+      "Whether a machine can show human-like intelligent behaviour",
+      "Whether a sorting program gives the correct output",
+      "How strong a password is against being guessed"
+    ],
+    "answer": 1,
+    "explanation": "In the Turing test a machine passes if a human judge cannot tell its replies from those of a human. It has nothing to do with speed or passwords.",
+    "high_yield": true,
+    "tags": [
+      "history",
+      "turing-test"
+    ],
+    "source_pattern": "purpose of the Turing test"
+  },
+  {
+    "id": "B-ai_concepts-026",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "easy",
+    "question": "The test that checks whether a machine can imitate human conversation so well that it cannot be told apart from a human was proposed by:",
+    "options": [
+      "John McCarthy",
+      "Bill Gates",
+      "Alan Turing",
+      "Dennis Ritchie"
+    ],
+    "answer": 2,
+    "explanation": "Alan Turing proposed this test in 1950, and it carries his name. John McCarthy is known for coining the term 'Artificial Intelligence'.",
+    "high_yield": false,
+    "tags": [
+      "history",
+      "turing-test"
+    ],
+    "source_pattern": "who proposed the Turing test"
+  },
+  {
+    "id": "B-ai_concepts-027",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "medium",
+    "question": "The term \"Artificial Intelligence\" was first used at which of the following events?",
+    "options": [
+      "The launch of the first IBM PC in 1981",
+      "The invention of the World Wide Web in 1989",
+      "The first chess match of Deep Blue in 1996",
+      "The Dartmouth Conference of 1956"
+    ],
+    "answer": 3,
+    "explanation": "AI was named as a field at the Dartmouth Conference in 1956, organised by John McCarthy and others.",
+    "high_yield": false,
+    "tags": [
+      "history",
+      "dartmouth"
+    ],
+    "source_pattern": "when the term AI was introduced"
+  },
+  {
+    "id": "B-ai_concepts-028",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "medium",
+    "question": "IBM's Deep Blue is remembered in the history of AI for:",
+    "options": [
+      "Winning a television quiz show against humans",
+      "Defeating the world chess champion Garry Kasparov",
+      "Being the first car to drive without a driver",
+      "Translating English text into other languages"
+    ],
+    "answer": 1,
+    "explanation": "Deep Blue beat world chess champion Garry Kasparov in 1997. The quiz-show win belongs to a different IBM system, Watson.",
+    "high_yield": false,
+    "tags": [
+      "history",
+      "deep-blue"
+    ],
+    "source_pattern": "which game did Deep Blue play"
+  },
+  {
+    "id": "B-ai_concepts-029",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "medium",
+    "question": "An AI agent perceives its environment through ________ and acts upon it through ________.",
+    "options": [
+      "effectors, sensors",
+      "sensors, effectors",
+      "compilers, loaders",
+      "routers, switches"
+    ],
+    "answer": 1,
+    "explanation": "Sensors take in information from the environment and effectors (actuators) carry out actions. The first wrong option reverses the two.",
+    "high_yield": true,
+    "tags": [
+      "agent"
+    ],
+    "source_pattern": "components of an AI agent"
+  },
+  {
+    "id": "B-ai_concepts-030",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "easy",
+    "question": "In AI, the surroundings in which an agent operates are called its:",
+    "options": [
+      "Sensor",
+      "Effector",
+      "Algorithm",
+      "Environment"
+    ],
+    "answer": 3,
+    "explanation": "The environment is everything around the agent that it senses and acts on. Sensors and effectors are parts of the agent itself.",
+    "high_yield": false,
+    "tags": [
+      "agent",
+      "environment"
+    ],
+    "source_pattern": "what is the environment in AI"
+  },
+  {
+    "id": "B-ai_concepts-031",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "medium",
+    "question": "In AI, an intelligent agent is anything that:",
+    "options": [
+      "Perceives its environment and acts upon it",
+      "Stores data permanently on a hard disk",
+      "Converts source code into machine code",
+      "Connects two different networks together"
+    ],
+    "answer": 0,
+    "explanation": "An agent senses its environment and takes actions in it. The other options describe storage, a compiler and a router.",
+    "high_yield": false,
+    "tags": [
+      "agent"
+    ],
+    "source_pattern": "definition of an agent"
+  },
+  {
+    "id": "B-ai_concepts-032",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "hard",
+    "question": "An agent's environment is said to be \"fully observable\" when:",
+    "options": [
+      "The agent has no sensors and acts only on fixed, pre-written rules",
+      "The environment keeps changing while the agent is still deciding",
+      "The agent's sensors can see the complete state of the environment",
+      "Many other agents are acting in the same environment at the same time"
+    ],
+    "answer": 2,
+    "explanation": "Fully observable means the whole state of the environment is visible to the agent at every moment. If part of it is hidden, the environment is partially observable.",
+    "high_yield": false,
+    "tags": [
+      "agent",
+      "environment"
+    ],
+    "source_pattern": "fully observable environment"
+  },
+  {
+    "id": "B-ai_concepts-033",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "easy",
+    "question": "Which of the following is NOT an application of Artificial Intelligence?",
+    "options": [
+      "Filtering spam emails",
+      "Recognising faces in photos",
+      "Copying a file to a pen drive",
+      "Voice assistants such as Alexa"
+    ],
+    "answer": 2,
+    "explanation": "Copying a file is a plain operating-system task with no intelligence involved. Spam filters, face recognition and voice assistants all use AI.",
+    "high_yield": false,
+    "tags": [
+      "applications"
+    ],
+    "source_pattern": "AI in everyday life"
+  },
+  {
+    "id": "B-ai_concepts-034",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "medium",
+    "question": "Which of the following is NOT a domain of Artificial Intelligence?",
+    "options": [
+      "Computer Vision",
+      "Machine Learning",
+      "Natural Language Processing",
+      "Disk Defragmentation"
+    ],
+    "answer": 3,
+    "explanation": "Computer vision, machine learning and NLP are domains of AI. Disk defragmentation is a disk-maintenance utility.",
+    "high_yield": false,
+    "tags": [
+      "domains"
+    ],
+    "source_pattern": "which is NOT an AI domain"
+  },
+  {
+    "id": "B-ai_concepts-035",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "medium",
+    "question": "Which of the following is a major challenge associated with AI systems?",
+    "options": [
+      "Ethical concerns and bias in decisions",
+      "Low bandwidth of the internet",
+      "A lack of any real-life applications",
+      "The limited size of computer monitors"
+    ],
+    "answer": 0,
+    "explanation": "An AI system can pick up bias from its data and raises ethical questions such as privacy and fairness. AI has plenty of real-life applications.",
+    "high_yield": false,
+    "tags": [
+      "ethics",
+      "challenges"
+    ],
+    "source_pattern": "primary challenge of AI"
+  },
+  {
+    "id": "B-ai_concepts-036",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "easy",
+    "question": "Which of the following is an advantage of AI?",
+    "options": [
+      "It reduces human error in repetitive tasks",
+      "It always costs nothing to develop",
+      "It works correctly without any data",
+      "It has the same emotions as a human"
+    ],
+    "answer": 0,
+    "explanation": "AI systems do repetitive work without getting tired, which cuts human error. They are costly to build, need data and have no emotions.",
+    "high_yield": false,
+    "tags": [
+      "advantages"
+    ],
+    "source_pattern": "advantage of AI"
+  },
+  {
+    "id": "B-ai_concepts-037",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "medium",
+    "question": "Which of the following is a disadvantage of AI?",
+    "options": [
+      "It can work for 24 hours without getting tired",
+      "It makes fewer errors in repetitive tasks",
+      "It can process large amounts of data quickly",
+      "High cost of development and maintenance"
+    ],
+    "answer": 3,
+    "explanation": "Building and maintaining AI systems is expensive. The other three options are advantages of AI.",
+    "high_yield": false,
+    "tags": [
+      "disadvantages"
+    ],
+    "source_pattern": "disadvantage of AI"
+  },
+  {
+    "id": "B-ai_concepts-038",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "medium",
+    "question": "Fuzzy logic is mainly used to handle:",
+    "options": [
+      "Only values that are exactly true or false",
+      "Imprecise or uncertain information",
+      "The sorting of numbers in ascending order",
+      "The encryption of data sent over a network"
+    ],
+    "answer": 1,
+    "explanation": "Fuzzy logic works with degrees of truth between 0 and 1, so it suits vague information such as 'warm' or 'fairly tall'. Strict true/false values belong to Boolean logic.",
+    "high_yield": false,
+    "tags": [
+      "fuzzy-logic"
+    ],
+    "source_pattern": "what fuzzy logic handles"
+  },
+  {
+    "id": "B-ai_concepts-039",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "hard",
+    "question": "Genetic algorithms are inspired by:",
+    "options": [
+      "The structure of neurons in the human brain",
+      "Degrees of truth between 0 and 1",
+      "The layered design of computer networks",
+      "Natural selection and biological evolution"
+    ],
+    "answer": 3,
+    "explanation": "Genetic algorithms copy evolution: the fittest solutions survive and produce the next generation. The human brain is the inspiration for neural networks, not genetic algorithms.",
+    "high_yield": false,
+    "tags": [
+      "genetic-algorithm"
+    ],
+    "source_pattern": "genetic algorithm inspiration"
+  },
+  {
+    "id": "B-ai_concepts-040",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "hard",
+    "question": "Selection, crossover and mutation are the basic operations of which AI technique?",
+    "options": [
+      "Genetic Algorithm",
+      "Fuzzy Logic",
+      "Neural Network",
+      "Turing Test"
+    ],
+    "answer": 0,
+    "explanation": "A genetic algorithm selects the best solutions, combines them (crossover) and changes them slightly (mutation), like evolution. Neural networks use layers and weights instead.",
+    "high_yield": false,
+    "tags": [
+      "genetic-algorithm"
+    ],
+    "source_pattern": "genetic algorithm terms"
+  },
+  {
+    "id": "B-ai_concepts-041",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "easy",
+    "question": "Who among the following is regarded as one of the founding fathers of Artificial Intelligence?",
+    "options": [
+      "Steve Jobs",
+      "Alan Turing",
+      "Linus Torvalds",
+      "Mark Zuckerberg"
+    ],
+    "answer": 1,
+    "explanation": "Alan Turing, who proposed the Turing test in 1950, is regarded as a founding father of AI (as is John McCarthy, who coined the term). The other three are known for Apple, the Linux kernel and Facebook.",
+    "high_yield": true,
+    "tags": [
+      "history",
+      "turing"
+    ],
+    "source_pattern": "founding father of AI"
+  },
+  {
+    "id": "B-ai_concepts-042",
+    "section": "B",
+    "topic": "ai_concepts",
+    "difficulty": "medium",
+    "question": "AI systems that create new content such as text, images or music are known as:",
+    "options": [
+      "Reactive AI",
+      "Fuzzy AI",
+      "Embedded AI",
+      "Generative AI"
+    ],
+    "answer": 3,
+    "explanation": "Generative AI produces new content (text, images, audio) from patterns learned in its training data; it is a current trend in AI. A reactive machine only responds to the present input and creates nothing new.",
+    "high_yield": false,
+    "tags": [
+      "trends"
+    ],
+    "source_pattern": "current trends in AI"
+  }
+]

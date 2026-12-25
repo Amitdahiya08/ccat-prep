@@ -1,0 +1,110 @@
+id: r_misc
+title: Logical One-liners & Mathematical Operations
+section: A
+group: Reasoning
+summary: 'The 2-4 standalone ''choose the best answer'' reasoning items that every real paper carries: counting
+  digits with given neighbours, letter position after reversing a word, climb-and-slip, bell intervals, ''what is
+  always present'', a number in two ranges, fraction puzzles, and sign-substitution arithmetic.'
+est_minutes: 35
+concepts:
+- heading: What the paper asks
+  body_md: |
+    The patterns seen in real papers: counting how many times a digit is preceded by one given digit and followed by another in a row of digits; the letter of a long word that does not change its position when the word is reversed; a monkey that climbs and slips back on a pole; a bell rung at regular intervals (find the time of speaking); "what is always present in X"; a number that lies in two given ranges; three friends who pay fractions of one another's share of a bill; and an expression such as "48 ? 6 ? 4 ? 32" with signs to insert. Each is a one-minute item with a fixed method.
+- heading: Counting in a sequence
+  body_md: |
+    Put a finger on each occurrence of the target digit and check its left and right neighbours.
+
+    - "preceded by X" means X is immediately to the **left**; "followed by Y" means Y is immediately to the **right**.
+    - "preceded by X **but not** followed by Y": first mark all X-target pairs, then cross out those with Y on the right.
+    - The first and last items of the row have only one neighbour.
+- heading: Reversing a word
+  body_md: |
+    - A letter keeps its position after reversal only if it is the **middle letter** of a word with an odd number of letters: position (n + 1) / 2. An even-length word has no such letter.
+    - k-th from the left after reversal = k-th from the right in the original word.
+- heading: Climb and slip
+  body_md: |
+    A monkey climbs u and slips d in each cycle, top at height H. The last climb is not followed by a slip.
+
+    1. Subtract the last climb: H - u.
+    2. Count the full cycles needed to cover that at (u - d) per cycle, rounding up.
+    3. Add the final climb.
+
+    Example: pole 26 m, climbs 6 m in one minute, slips 2 m in the next. 26 - 6 = 20 m at 4 m per 2 minutes = 10 minutes, plus 1 minute for the last climb = 11 minutes.
+- heading: Bells and intervals
+  body_md: |
+    - "Rung every 40 minutes, last bell 15 minutes ago, next due at 11:20": the last bell was at 10:40, so the time now is 10:55.
+    - Strokes and gaps: n strokes have n - 1 gaps. A clock that takes 6 seconds to strike 4 has 2-second gaps and takes 18 seconds to strike 10.
+- heading: Always present, ranges, fractions
+  body_md: |
+    - **Always present in X**: pick the part without which X cannot exist. Reject anything that is usual but optional (a competition needs participants; it may have no prize).
+    - **Two ranges**: list the whole numbers allowed by each condition and take the common one.
+    - **Fraction chains**: give the last person a convenient number of parts and work back. If A pays half of B and B pays 3/4 of C, take C = 8, B = 6, A = 3, total 17.
+- heading: Mathematical operations
+  body_md: |
+    - **Choose the signs**: try each option and apply BODMAS (division and multiplication before addition and subtraction).
+    - **Sign substitution** ("if + means ÷ ..."): rewrite the whole expression with the real signs first, then apply BODMAS.
+    - **Interchange two signs**: test each option by swapping only those two signs.
+formulas:
+- name: Middle letter
+  formula: position (n + 1) / 2 for odd n
+  note: Only this letter stays in place when the word is reversed.
+- name: Climb and slip
+  formula: cycles = ceil((H - u) / (u - d)); total climbs = cycles + 1
+  note: Each cycle is one climb and one slip.
+- name: Strokes and gaps
+  formula: time for n strokes = (n - 1) x gap
+  note: 4 strokes = 3 gaps.
+- name: Time of speaking
+  formula: now = next bell - interval + time since last bell
+  note: Next 11:20, interval 40, 15 minutes ago gives 10:55.
+- name: BODMAS
+  formula: Brackets, Of, Division, Multiplication, Addition, Subtraction
+  note: Substitute the signs first, then evaluate.
+shortcuts:
+- In digit counting, underline the target digit everywhere before checking neighbours.
+- For climb and slip, never divide the height by the net gain; treat the last climb separately.
+- For 'always present', ask 'can X exist without this?' for each option.
+- In a fraction chain, choose the base number as the LCM of the denominators.
+worked_examples:
+- problem: How many 5's are immediately preceded by 3 and immediately followed by 8?  3 5 8 2 5 8 3 5 7 3 5 8 9
+    3 5 8 4 5 3 8 5 3 5 6
+  solution_md: |
+    Look for the block 3 5 8: it occurs at the start, after the 7, and after the 9. 2 5 8, 3 5 7 and 3 5 6 fail one condition. **Answer: 3.**
+- problem: Which letter in 'EXAMINATION' does not change its position when the word is reversed?
+  solution_md: |
+    11 letters, so the middle one is the 6th: E, X, A, M, I, **N**.
+- problem: A frog in a 30 m well climbs 5 m each day and slips 3 m each night. On which day does it get out?
+  solution_md: |
+    30 - 5 = 25 m must be covered at 2 m per day: 13 days (26 m). On the **14th day** it climbs to 31 m and is out.
+- problem: If '+' means '÷', '−' means '×', '×' means '+' and '÷' means '−', find 18 + 6 − 4 × 5 ÷ 3.
+  solution_md: |
+    Rewrite: 18 ÷ 6 × 4 + 5 − 3 = 3 × 4 + 5 − 3 = **14**.
+traps:
+- Counting 'preceded by' on the right side instead of the left.
+- Dividing the height by the net gain (30 / 2 = 15 days) in climb-and-slip.
+- Giving the time of the last bell instead of the time of speaking.
+- Counting strokes instead of gaps.
+- Choosing something common but not essential for 'always present'.
+- Evaluating left to right and ignoring BODMAS.
+high_yield:
+- Digits preceded by X and followed by Y.
+- Letter that keeps its place when a word is reversed (middle letter).
+- Monkey on a pole / frog in a well.
+- 'Bell rung at regular intervals: time of speaking.'
+- What is always present in X.
+- A number that fits two ranges.
+- Fraction of a bill paid by one of three friends.
+quiz_ids:
+- A-r_misc-001
+- A-r_misc-004
+- A-r_misc-006
+- A-r_misc-008
+- A-r_misc-010
+- A-r_misc-012
+- A-r_misc-013
+- A-r_misc-002
+- A-r_misc-005
+- A-r_misc-007
+- A-r_misc-009
+- A-r_misc-014
+- A-r_misc-015

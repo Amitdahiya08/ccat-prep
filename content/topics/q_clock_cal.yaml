@@ -1,0 +1,137 @@
+id: q_clock_cal
+title: "Clocks & Calendars"
+section: A
+group: "Quantitative Aptitude"
+summary: "Revision notes for the clock question found in every real C-CAT paper (counting facts, hour-hand degrees, angle between the hands, time when the hands meet) and the calendar question found in most (odd days, leap years, same-calendar year, counting days)."
+est_minutes: 38
+concepts:
+  - heading: "What the paper asks"
+    body_md: |
+      **Clocks: one question in every real paper.** Reported: "How many times are the hands of a clock at right angle in a day?" (44), "How many times in a day are the hands of a clock straight?" (44), "How many times do the hands overlap in a day?" (22), "Through how many degrees will the hour hand rotate from 5 o'clock in the evening to 11:15 p.m.?" (187.5°), "angle between the hands at 3:00", "angle at 7:30".
+
+      **Calendars: in most papers**, sometimes placed in the reasoning block. Reported: "The calendar for the year 2007 will be the same for the year?" (2018), "If 1st October is Sunday, 1st November will be?" (Wednesday), "How many days from 26 January 1996 to 15 May 1996, both included?" (111), "If 6 March 2006 was Monday, what day was 6 March 2005?" (Sunday).
+
+      Both are formula questions: easy if the fact is known, a guess if not.
+  - heading: "Clock counting facts (learn this table)"
+    body_md: |
+      | Position of the hands | In 12 hours | In a day (24 hours) |
+      |---|---|---|
+      | Coincide (overlap, 0°) | 11 | **22** |
+      | Opposite (180° apart) | 11 | **22** |
+      | In a straight line (coincide or opposite) | 22 | **44** |
+      | At right angles (90°) | 22 | **44** |
+
+      Why not 12 and 24: between 11 and 1 the hands coincide only once (at 12), and between 5 and 7 they are opposite only once (at 6). For right angles, the 3 o'clock and 9 o'clock positions are each shared by two hours, so 24 − 2 = 22 in 12 hours.
+
+      When a paper asks how many times the hands are "straight" and offers 22, 24, 44, 48, the expected answer is 44.
+  - heading: "Speeds of the hands"
+    body_md: |
+      - The dial has 60 minute spaces; one minute space = 6°; one hour space = 30°.
+      - **Minute hand:** 360° in 60 minutes = 6° per minute.
+      - **Hour hand:** 360° in 12 hours = 30° per hour = 0.5° per minute.
+      - The minute hand gains 5.5° per minute on the hour hand, that is 55 minute spaces in 60 minutes.
+
+      Degrees turned by the hour hand = (minutes elapsed) × 0.5. From 5:00 p.m. to 11:15 p.m. is 375 minutes: 187.5°.
+  - heading: "Angle between the hands at H:M"
+    body_md: |
+      Angle = |30H − 5.5M| degrees. If the result is more than 180°, subtract it from 360° to get the smaller angle.
+
+      - 9:20 → |270 − 110| = 160°
+      - 8:30 → |240 − 165| = 75°
+      - 5:15 → |150 − 82.5| = 67.5°
+      - 4:00 → 120°
+
+      The hour hand does not stay on the hour mark: by H:30 it has moved 15° on.
+  - heading: "When do the hands coincide, oppose or make a right angle?"
+    body_md: |
+      Between H and H + 1 o'clock, at M minutes past H:
+      - **Coincide:** M = 60H / 11. Between 3 and 4: 180/11 = 16 4/11 minutes past 3.
+      - **Opposite:** M = (60H − 360)/11 for H greater than 6, or (60H + 360)/11 for H less than 6. Between 8 and 9: 120/11 = 10 10/11 minutes past 8.
+      - **Right angle:** M = (60H ± 180)/11 (two times in most hours).
+
+      Reasoning without the formula: at H o'clock the minute hand is 5H minute spaces behind the hour hand. It gains 55 spaces in 60 minutes, so gaining x spaces takes x × 60/55 = 12x/11 minutes.
+
+      The hands coincide once every 65 5/11 minutes.
+  - heading: "Clocks that gain or lose"
+    body_md: |
+      A clock that loses 2 minutes every hour is 2 × (hours passed) minutes behind. Set right at 6 a.m., at 6 p.m. it is 24 minutes slow and shows 5:36 p.m. A clock that gains shows a later time.
+  - heading: "Calendar: odd days and leap years"
+    body_md: |
+      **Odd days** = days left over after removing complete weeks (remainder on dividing by 7).
+      - Ordinary year: 365 days = 52 weeks + **1** odd day.
+      - Leap year: 366 days = 52 weeks + **2** odd days.
+      - 100 years: 76 ordinary + 24 leap = 124 odd days = **5**. 200 years: 3. 300 years: 1. 400 years: **0**.
+      - The last day of a century can only be Friday, Wednesday, Monday or Sunday; never Tuesday, Thursday or Saturday.
+
+      **Leap year rule:** divisible by 4; but a century year must be divisible by 400. So 1996, 2000, 2400 are leap years; 1900, 2100, 2200 are not.
+
+      **Odd days in months (ordinary year):** Jan 3, Feb 0 (leap year 1), Mar 3, Apr 2, May 3, Jun 2, Jul 3, Aug 3, Sep 2, Oct 3, Nov 2, Dec 3. A 31-day month pushes the same date of the next month forward by 3 days, a 30-day month by 2.
+  - heading: "Calendar question types"
+    body_md: |
+      - **Day after n days:** n mod 7 odd days forward. Thursday + 75 days: 75 = 70 + 5 → Tuesday.
+      - **Same date next month:** add the odd days of the month. 1 March Friday → 1 April Monday (+3).
+      - **Same date next year or previous year:** shift by 1 day; by 2 days if a 29 February lies between the two dates. Forward in time means forward in the week, backward means backward.
+      - **Days between two dates, both included:** add the days month by month and count both end days.
+      - **Year with the same calendar:** add the odd days of each year starting from the given year until the total is a multiple of 7 and the year reached is of the same type (ordinary or leap). Quick rule for 2001-2099: leap year + 28; year that is 1 after a leap year + 6; years that are 2 or 3 after a leap year + 11. So 2007 → 2018, 2009 → 2015, 2014 → 2025.
+formulas:
+  - name: "Angle between the hands"
+    formula: "θ = |30H − 5.5M|"
+    note: "If θ > 180°, the smaller angle is 360° − θ."
+  - name: "Hour hand speed"
+    formula: "0.5° per minute (30° per hour)"
+    note: "Degrees turned = minutes elapsed / 2."
+  - name: "Minute hand speed"
+    formula: "6° per minute"
+    note: "Gains 5.5° per minute (55 minute spaces per hour) on the hour hand."
+  - name: "Hands coincide between H and H + 1"
+    formula: "M = 60H / 11 minutes past H"
+    note: "Equivalent to 5H spaces × 12/11."
+  - name: "Counting facts per day"
+    formula: "coincide 22, opposite 22, straight line 44, right angle 44"
+    note: "Halve each for 12 hours."
+  - name: "Odd days"
+    formula: "ordinary year 1, leap year 2, 100 years 5, 400 years 0"
+    note: "Odd days = number of days mod 7."
+  - name: "Leap year"
+    formula: "divisible by 4, and century years divisible by 400"
+    note: "2100 is not a leap year; 2000 is."
+shortcuts:
+  - "x minute spaces to be gained take 12x/11 minutes."
+  - "Same date one year apart: 1 day shift, 2 if 29 February is crossed."
+  - "Same-calendar year: +6, +11, +11 or +28 by position after a leap year (1 after, 2 after, 3 after, leap year itself)."
+  - "31-day month: +3 days for the same date next month; 30-day month: +2; February: 0 or 1."
+  - "For degrees of the hour hand, convert the whole interval to minutes and halve it."
+worked_examples:
+  - problem: "Through how many degrees does the hour hand rotate from 3 o'clock in the afternoon to 9:20 p.m.?"
+    solution_md: "6 h 20 min = 380 minutes. 380 × 0.5 = **190°**."
+  - problem: "Angle between the hands at 9:20?"
+    solution_md: "|30 × 9 − 5.5 × 20| = |270 − 110| = **160°**."
+  - problem: "At what time between 3 and 4 do the hands coincide?"
+    solution_md: "The minute hand must gain 15 spaces: 15 × 12/11 = 180/11 = **16 4/11 minutes past 3**."
+  - problem: "The calendar for 2009 is the same as for which year?"
+    solution_md: "Odd days: 2009 (1), 2010 (1), 2011 (1), 2012 (2), 2013 (1), 2014 (1) = 7. So 1 January 2015 falls on the same day and 2015 is also an ordinary year: **2015**. (2009 is one year after a leap year: +6.)"
+  - problem: "If 10 August 2011 was a Wednesday, what day was 10 August 2010?"
+    solution_md: "365 days between them, no 29 February: 1 odd day. One day back from Wednesday: **Tuesday**."
+  - problem: "How many days from 15 August 2010 to 2 October 2010, both included?"
+    solution_md: "August 17 (15th to 31st) + September 30 + October 2 = **49**."
+traps:
+  - "Answering 24 or 48 for the counting facts. The numbers are 22 and 44."
+  - "Mixing 'opposite' (22 a day) with 'straight line' (44 a day, includes coinciding)."
+  - "Taking the hour hand as fixed on the hour mark when finding an angle (9:20 is 160°, not 150°)."
+  - "Using 6° per minute (the minute hand's speed) for the hour hand."
+  - "Moving the weekday forward when the question asks for an earlier year."
+  - "Forgetting the extra day when 29 February lies between the two dates, or adding it when it does not."
+  - "Treating 1900 or 2100 as leap years."
+  - "Picking a leap year as the same-calendar year of an ordinary year."
+  - "Dropping one end day when 'both days included' is stated."
+high_yield:
+  - "Hands at right angles 44 times a day; in a straight line 44; coincide 22; opposite 22."
+  - "Degrees turned by the hour hand between two given times (0.5° per minute)."
+  - "Angle between the hands at a given time: |30H − 5.5M|."
+  - "Time between two hours at which the hands coincide: 60H/11 minutes past H."
+  - "Which later year has the same calendar as a given year."
+  - "Day of the week on the same date one year earlier or later."
+  - "Day of the week for the same date in the next month, or after n days."
+  - "Number of days between two dates, both included."
+  - "Leap-year rule and odd days in an ordinary and a leap year."
+quiz_ids: [A-q_clock_cal-001, A-q_clock_cal-002, A-q_clock_cal-003, A-q_clock_cal-005, A-q_clock_cal-006, A-q_clock_cal-010, A-q_clock_cal-011, A-q_clock_cal-013, A-q_clock_cal-016, A-q_clock_cal-017, A-q_clock_cal-018, A-q_clock_cal-019, A-q_clock_cal-021, A-q_clock_cal-023]

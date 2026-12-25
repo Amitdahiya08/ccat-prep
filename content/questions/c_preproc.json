@@ -1,0 +1,689 @@
+[
+  {
+    "id": "B-c_preproc-001",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "easy",
+    "question": "What is the output of the following code?\n\n```c\n#include <stdio.h>\n#define TRIPLE(X) X*3\nint main()\n{\n    int y;\n    y = TRIPLE(1+5);\n    printf(\"%d\", y);\n    return 0;\n}\n```",
+    "options": [
+      "16",
+      "18",
+      "9",
+      "48"
+    ],
+    "answer": 0,
+    "explanation": "A macro is plain text substitution: TRIPLE(1+5) becomes 1+5*3, and * is done first, so 1 + 15 = 16. 18 would be right only for a function or for a macro written as ((X)*3).",
+    "high_yield": true,
+    "tags": [
+      "macro",
+      "expansion"
+    ],
+    "source_pattern": "unparenthesised macro argument"
+  },
+  {
+    "id": "B-c_preproc-002",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "medium",
+    "question": "What is the output of the following code?\n\n```c\n#include <stdio.h>\n#define p 4+1\n#define q 2+3\nint main()\n{\n    printf(\"%d\", p*q);\n    return 0;\n}\n```",
+    "options": [
+      "25",
+      "9",
+      "11",
+      "Compile time error"
+    ],
+    "answer": 1,
+    "explanation": "p*q is replaced by 4+1*2+3. Multiplication first: 4 + 2 + 3 = 9. 25 assumes each macro is evaluated as 5 before multiplying, which does not happen.",
+    "high_yield": true,
+    "tags": [
+      "macro",
+      "expansion"
+    ],
+    "source_pattern": "two object-like macros multiplied"
+  },
+  {
+    "id": "B-c_preproc-003",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "medium",
+    "question": "What is the output of the following code?\n\n```c\n#include <stdio.h>\n#define CUBE(x) x * x * x\nint main()\n{\n    printf(\"%d\", CUBE((1+2)));\n    return 0;\n}\n```",
+    "options": [
+      "7",
+      "9",
+      "Compile time error",
+      "27"
+    ],
+    "answer": 3,
+    "explanation": "The argument is (1+2) with its brackets, so the expansion is (1+2) * (1+2) * (1+2) = 27. Without the extra brackets, CUBE(1+2) would give 1+2*1+2*1+2 = 7.",
+    "high_yield": true,
+    "tags": [
+      "macro",
+      "expansion"
+    ],
+    "source_pattern": "argument passed with its own parentheses"
+  },
+  {
+    "id": "B-c_preproc-004",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "easy",
+    "question": "What is the output of the following code?\n\n```c\n#include <stdio.h>\n#define SQR(x) x*x\nint main()\n{\n    printf(\"%d\", SQR(3+1));\n    return 0;\n}\n```",
+    "options": [
+      "16",
+      "9",
+      "7",
+      "10"
+    ],
+    "answer": 2,
+    "explanation": "SQR(3+1) expands to 3+1*3+1 = 3 + 3 + 1 = 7. It is not 16 because the macro body has no parentheses around x.",
+    "high_yield": true,
+    "tags": [
+      "macro",
+      "expansion"
+    ],
+    "source_pattern": "SQR(a+b) without parentheses"
+  },
+  {
+    "id": "B-c_preproc-005",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "hard",
+    "question": "What will be printed when the program given below is run?\n\n```c\n#include <stdio.h>\n#define SQUARE(n) n*n\nint main()\n{\n    int r;\n    r = 36 / SQUARE(3);\n    printf(\"%d\", r);\n    return 0;\n}\n```",
+    "options": [
+      "4",
+      "12",
+      "36",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "The text becomes 36 / 3*3. / and * have equal precedence and go left to right: (36 / 3) * 3 = 36. 4 would need the body to be written as ((n)*(n)).",
+    "high_yield": true,
+    "tags": [
+      "macro",
+      "expansion"
+    ],
+    "source_pattern": "macro result used in a division"
+  },
+  {
+    "id": "B-c_preproc-006",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "easy",
+    "question": "What is the output of the following code?\n\n```c\n#include <stdio.h>\n#define DOUBLE(x) x+x\nint main()\n{\n    printf(\"%d\", 5 * DOUBLE(2));\n    return 0;\n}\n```",
+    "options": [
+      "20",
+      "14",
+      "9",
+      "12"
+    ],
+    "answer": 3,
+    "explanation": "5 * DOUBLE(2) expands to 5 * 2+2 = 10 + 2 = 12. 20 is what a function, or the macro ((x)+(x)), would give.",
+    "high_yield": true,
+    "tags": [
+      "macro",
+      "expansion"
+    ],
+    "source_pattern": "macro body without outer parentheses"
+  },
+  {
+    "id": "B-c_preproc-007",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "medium",
+    "question": "What is the output of the following code?\n\n```c\n#include <stdio.h>\n#define N 10\nint main()\n{\n    printf(\"%d\", N += 5);\n    return 0;\n}\n```",
+    "options": [
+      "15",
+      "Compile time error",
+      "10",
+      "Runtime error"
+    ],
+    "answer": 1,
+    "explanation": "After preprocessing the statement is printf(\"%d\", 10 += 5). A constant is not an lvalue and cannot be assigned to, so the compiler rejects it.",
+    "high_yield": true,
+    "tags": [
+      "macro",
+      "lvalue",
+      "compile-error"
+    ],
+    "source_pattern": "macro constant used as an lvalue"
+  },
+  {
+    "id": "B-c_preproc-008",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "medium",
+    "question": "What is the output of the following code?\n\n```c\n#include <stdio.h>\nint main()\n{\n    #define count 3\n    count++;\n    printf(\"%d\", count);\n    return 0;\n}\n```",
+    "options": [
+      "Compile time error",
+      "4",
+      "3",
+      "Garbage value"
+    ],
+    "answer": 0,
+    "explanation": "count is not a variable; the preprocessor turns count++ into 3++. A constant cannot be incremented (lvalue required), so the code does not compile. Writing #define inside main is itself allowed.",
+    "high_yield": true,
+    "tags": [
+      "macro",
+      "lvalue",
+      "compile-error"
+    ],
+    "source_pattern": "macro constant incremented"
+  },
+  {
+    "id": "B-c_preproc-009",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "hard",
+    "question": "What is the output of the following code?\n\n```c\n#include <stdio.h>\n#define x 5\nint main()\n{\n    int x = 3;\n    printf(\"%d\", x);\n    return 0;\n}\n```",
+    "options": [
+      "Compile time error",
+      "3",
+      "5",
+      "8"
+    ],
+    "answer": 0,
+    "explanation": "Every x after the #define is replaced by 5, so the declaration becomes int 5 = 3; which is not valid C. The local variable never gets a chance to hide the macro.",
+    "high_yield": false,
+    "tags": [
+      "macro",
+      "compile-error"
+    ],
+    "source_pattern": "macro name reused as a variable name"
+  },
+  {
+    "id": "B-c_preproc-010",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "medium",
+    "question": "What is the output of the following code?\n\n```c\n#include <stdio.h>\n#define JOIN(a, b) a##b\nint main()\n{\n    int x = 1, y = 2, xy = 50;\n    printf(\"%d\", xy + JOIN(x, y));\n    return 0;\n}\n```",
+    "options": [
+      "53",
+      "51",
+      "100",
+      "62"
+    ],
+    "answer": 2,
+    "explanation": "## pastes the two tokens together, so JOIN(x, y) becomes the identifier xy, not x + y and not the number 12. The result is 50 + 50 = 100.",
+    "high_yield": true,
+    "tags": [
+      "macro",
+      "token-pasting"
+    ],
+    "source_pattern": "## builds a variable name"
+  },
+  {
+    "id": "B-c_preproc-011",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "medium",
+    "question": "What is the output of the following code?\n\n```c\n#include <stdio.h>\n#define CAT(a, b) a##b\nint main()\n{\n    printf(\"%d\", CAT(12, 34) + 1);\n    return 0;\n}\n```",
+    "options": [
+      "47",
+      "1235",
+      "46",
+      "Compile time error"
+    ],
+    "answer": 1,
+    "explanation": "CAT(12, 34) pastes the tokens into the single number 1234; adding 1 gives 1235. ## joins text, it does not add: 47 would be 12 + 34 + 1.",
+    "high_yield": true,
+    "tags": [
+      "macro",
+      "token-pasting"
+    ],
+    "source_pattern": "## joins two numbers"
+  },
+  {
+    "id": "B-c_preproc-012",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "medium",
+    "question": "What is the output of the following code?\n\n```c\n#include <stdio.h>\n#define VAR(n) val##n\nint main()\n{\n    int val1 = 7, val2 = 9;\n    printf(\"%d\", VAR(2) - VAR(1));\n    return 0;\n}\n```",
+    "options": [
+      "1",
+      "-2",
+      "Compile time error",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "VAR(2) becomes val2 and VAR(1) becomes val1, so the expression is val2 - val1 = 9 - 7 = 2. The answer 1 treats VAR(n) as the number n.",
+    "high_yield": true,
+    "tags": [
+      "macro",
+      "token-pasting"
+    ],
+    "source_pattern": "## with a fixed prefix"
+  },
+  {
+    "id": "B-c_preproc-013",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "easy",
+    "question": "In a macro definition, what is the ## operator used for?",
+    "options": [
+      "Joining two tokens into a single token",
+      "Converting a macro argument into a string",
+      "Comparing two macro arguments for equality",
+      "Marking the rest of the line as a comment"
+    ],
+    "answer": 0,
+    "explanation": "## is the token-pasting operator: a##b makes one token ab. Turning an argument into a string is done by the single # operator.",
+    "high_yield": true,
+    "tags": [
+      "macro",
+      "token-pasting"
+    ],
+    "source_pattern": "purpose of ##"
+  },
+  {
+    "id": "B-c_preproc-014",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "easy",
+    "question": "Which of the following is NOT done by the C preprocessor?",
+    "options": [
+      "Expanding the macros used in the program",
+      "Including the contents of header files",
+      "Conditional compilation of parts of code",
+      "Checking the program for syntax errors"
+    ],
+    "answer": 3,
+    "explanation": "The preprocessor only rewrites text: macro expansion, file inclusion and conditional compilation. Syntax checking is done afterwards by the compiler.",
+    "high_yield": true,
+    "tags": [
+      "preprocessor",
+      "theory"
+    ],
+    "source_pattern": "what the preprocessor does not do"
+  },
+  {
+    "id": "B-c_preproc-015",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "medium",
+    "question": "Which statement about preprocessor directives is correct?",
+    "options": [
+      "They are executed at run time, like ordinary C statements",
+      "Every directive must be terminated with a semicolon",
+      "They are processed before the actual compilation of the program starts",
+      "They may be written only at the very top of a source file"
+    ],
+    "answer": 2,
+    "explanation": "Lines starting with # are handled by the preprocessor before compilation. They take no semicolon and may appear anywhere in the file, even inside a function.",
+    "high_yield": false,
+    "tags": [
+      "preprocessor",
+      "theory"
+    ],
+    "source_pattern": "when directives are processed"
+  },
+  {
+    "id": "B-c_preproc-016",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "easy",
+    "question": "What do standard header files such as stdio.h mainly contain?",
+    "options": [
+      "Complete definitions (bodies) of the library functions",
+      "Declarations (prototypes) of the library functions",
+      "Compiled object code of all the library functions",
+      "The definition of the main() function of a program"
+    ],
+    "answer": 1,
+    "explanation": "Headers hold declarations and macros only. The function bodies are in the precompiled library, which the linker attaches to the program.",
+    "high_yield": true,
+    "tags": [
+      "header-files"
+    ],
+    "source_pattern": "what header files contain"
+  },
+  {
+    "id": "B-c_preproc-017",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "medium",
+    "question": "A program includes stdio.h and calls printf(). Where is the definition (body) of printf() actually present?",
+    "options": [
+      "In the header file stdio.h, which is added by #include",
+      "In the standard C library, which is added by the linker",
+      "In the output produced by the preprocessor",
+      "In the source file, generated by the compiler"
+    ],
+    "answer": 1,
+    "explanation": "stdio.h gives only the prototype of printf. The compiled body lives in the C library and is joined to the program at link time.",
+    "high_yield": false,
+    "tags": [
+      "header-files",
+      "linker"
+    ],
+    "source_pattern": "where library function definitions are"
+  },
+  {
+    "id": "B-c_preproc-018",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "medium",
+    "question": "Which is the correct order of the steps that turn a C source file into an executable file?",
+    "options": [
+      "Compilation, preprocessing, assembly, linking",
+      "Preprocessing, linking, compilation, assembly",
+      "Preprocessing, compilation, assembly, linking",
+      "Compilation, assembly, linking, preprocessing"
+    ],
+    "answer": 2,
+    "explanation": "The preprocessor runs first on the source text, the compiler and assembler then produce object code, and the linker finally builds the executable.",
+    "high_yield": false,
+    "tags": [
+      "build-steps"
+    ],
+    "source_pattern": "order of translation steps"
+  },
+  {
+    "id": "B-c_preproc-019",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "medium",
+    "question": "What is the difference between #include <file.h> and #include \"file.h\"?",
+    "options": [
+      "With angle brackets the current directory is searched first; with quotes only the standard directories are searched",
+      "Angle brackets include the file during compilation, whereas quotes include the file only when the program is running",
+      "There is no difference at all; the two forms are only two different styles of writing the same directive",
+      "With quotes the current directory is searched first; with angle brackets only the standard directories are searched"
+    ],
+    "answer": 3,
+    "explanation": "The quoted form looks in the directory of the source file first and then falls back to the standard include directories, so it is used for your own headers. The angle-bracket form looks only in the standard directories.",
+    "high_yield": false,
+    "tags": [
+      "include"
+    ],
+    "source_pattern": "angle brackets vs quotes in #include"
+  },
+  {
+    "id": "B-c_preproc-020",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "medium",
+    "question": "Which one of the following is FALSE about a macro with arguments when it is compared with a function?",
+    "options": [
+      "The types of macro arguments are checked by the compiler",
+      "A macro is expanded by text substitution before compilation",
+      "A macro avoids the overhead of a function call at run time",
+      "Using a macro many times can increase the size of the code"
+    ],
+    "answer": 0,
+    "explanation": "Macros are pure text replacement, so their arguments get no type checking; that is their main weakness. The other three statements are true.",
+    "high_yield": true,
+    "tags": [
+      "macro-vs-function"
+    ],
+    "source_pattern": "macro compared with a function"
+  },
+  {
+    "id": "B-c_preproc-021",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "medium",
+    "question": "Predict the result of compiling and running this program.\n\n```c\n#include <stdio.h>\n#define LEN 8;\nint main()\n{\n    if (LEN > 3)\n        printf(\"Yes\");\n    else\n        printf(\"No\");\n    return 0;\n}\n```",
+    "options": [
+      "Yes",
+      "Compile time error",
+      "No",
+      "8"
+    ],
+    "answer": 1,
+    "explanation": "The semicolon is part of the replacement text, so the condition becomes if (8; > 3), which is a syntax error. A #define line should not end with a semicolon.",
+    "high_yield": false,
+    "tags": [
+      "macro",
+      "compile-error"
+    ],
+    "source_pattern": "semicolon at the end of a #define"
+  },
+  {
+    "id": "B-c_preproc-022",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "easy",
+    "question": "What is the output of the following code?\n\n```c\n#include <stdio.h>\n#define DEBUG\nint main()\n{\n#ifdef DEBUG\n    printf(\"A\");\n#else\n    printf(\"B\");\n#endif\n    printf(\"C\");\n    return 0;\n}\n```",
+    "options": [
+      "BC",
+      "ABC",
+      "AC",
+      "Compile time error"
+    ],
+    "answer": 2,
+    "explanation": "DEBUG is defined (an empty definition still counts), so only the #ifdef part is kept and the #else part is removed before compilation. The last printf is outside the block and always stays.",
+    "high_yield": false,
+    "tags": [
+      "conditional-compilation"
+    ],
+    "source_pattern": "#ifdef / #else"
+  },
+  {
+    "id": "B-c_preproc-023",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "easy",
+    "question": "What is the output of the following code?\n\n```c\n#include <stdio.h>\n#define V 2\nint main()\n{\n#if V > 3\n    printf(\"High\");\n#elif V > 1\n    printf(\"Mid\");\n#else\n    printf(\"Low\");\n#endif\n    return 0;\n}\n```",
+    "options": [
+      "High",
+      "Low",
+      "MidLow",
+      "Mid"
+    ],
+    "answer": 3,
+    "explanation": "The preprocessor tests the conditions in order: 2 > 3 is false, 2 > 1 is true, so only printf(\"Mid\") is compiled. Only one branch of an #if chain is ever kept.",
+    "high_yield": false,
+    "tags": [
+      "conditional-compilation"
+    ],
+    "source_pattern": "#if / #elif / #else"
+  },
+  {
+    "id": "B-c_preproc-024",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "medium",
+    "question": "What is the output of the following code?\n\n```c\n#include <stdio.h>\n#define X 5\nint main()\n{\n    int a = X;\n#undef X\n#define X 8\n    printf(\"%d %d\", a, X);\n    return 0;\n}\n```",
+    "options": [
+      "5 8",
+      "8 8",
+      "5 5",
+      "Compile time error"
+    ],
+    "answer": 0,
+    "explanation": "a was initialised while X meant 5. #undef removes that definition, and from the new #define onwards X means 8. Earlier lines are not affected.",
+    "high_yield": false,
+    "tags": [
+      "undef"
+    ],
+    "source_pattern": "#undef and redefinition"
+  },
+  {
+    "id": "B-c_preproc-025",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "medium",
+    "question": "What is the output of the following code?\n\n```c\n#include <stdio.h>\nvoid f()\n{\n    #define K 7\n}\nint main()\n{\n    printf(\"%d\", K);\n    return 0;\n}\n```",
+    "options": [
+      "7",
+      "0",
+      "Garbage value",
+      "Compile time error"
+    ],
+    "answer": 0,
+    "explanation": "A macro is known from its #define line to the end of the file (or until #undef), whatever function it is written in. Braces do not limit it, and f() does not even have to be called.",
+    "high_yield": false,
+    "tags": [
+      "macro",
+      "scope"
+    ],
+    "source_pattern": "a macro has no block scope"
+  },
+  {
+    "id": "B-c_preproc-026",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "hard",
+    "question": "What is the output of the following code? (The macro argument has a side effect.)\n\n```c\n#include <stdio.h>\n#define MAX(a, b) ((a) > (b) ? (a) : (b))\nint main()\n{\n    int i = 8;\n    int m = MAX(i++, 4);\n    printf(\"%d %d\", m, i);\n    return 0;\n}\n```",
+    "options": [
+      "8 9",
+      "9 10",
+      "9 9",
+      "8 10"
+    ],
+    "answer": 1,
+    "explanation": "The expansion is ((i++) > (4) ? (i++) : (4)). i++ runs once in the test (8 > 4, i becomes 9) and again in the chosen branch (m = 9, i becomes 10). A function would have evaluated i++ only once and given 8 9.",
+    "high_yield": false,
+    "tags": [
+      "macro",
+      "side-effect"
+    ],
+    "source_pattern": "macro argument evaluated twice"
+  },
+  {
+    "id": "B-c_preproc-027",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "medium",
+    "question": "What is the output of the following code?\n\n```c\n#include <stdio.h>\n#define STR(x) #x\nint main()\n{\n    printf(\"%s\", STR(10+20));\n    return 0;\n}\n```",
+    "options": [
+      "30",
+      "1020",
+      "10+20",
+      "x"
+    ],
+    "answer": 2,
+    "explanation": "The # operator turns the argument into a string literal exactly as written, so STR(10+20) is \"10+20\". Nothing is calculated.",
+    "high_yield": false,
+    "tags": [
+      "macro",
+      "stringizing"
+    ],
+    "source_pattern": "# turns an argument into a string"
+  },
+  {
+    "id": "B-c_preproc-028",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "easy",
+    "question": "What is the output of the following code?\n\n```c\n#include <stdio.h>\n#define AREA(l, b) l*b\nint main()\n{\n    printf(\"%d\", AREA(2+3, 4));\n    return 0;\n}\n```",
+    "options": [
+      "20",
+      "24",
+      "9",
+      "14"
+    ],
+    "answer": 3,
+    "explanation": "AREA(2+3, 4) expands to 2+3*4 = 2 + 12 = 14. 20 is what you would get only if the argument were first evaluated to 5.",
+    "high_yield": false,
+    "tags": [
+      "macro",
+      "expansion"
+    ],
+    "source_pattern": "two-argument macro without parentheses"
+  },
+  {
+    "id": "B-c_preproc-029",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "medium",
+    "question": "What is the output of the following code?\n\n```c\n#include <stdio.h>\n#define LIMIT 5-2\nint main()\n{\n    printf(\"%d\", 10 - LIMIT);\n    return 0;\n}\n```",
+    "options": [
+      "3",
+      "7",
+      "13",
+      "-3"
+    ],
+    "answer": 0,
+    "explanation": "The line becomes 10 - 5-2, which is evaluated left to right: 5 - 2 = 3. 7 assumes LIMIT is first reduced to 3. Writing #define LIMIT (5-2) would give 7.",
+    "high_yield": false,
+    "tags": [
+      "macro",
+      "expansion"
+    ],
+    "source_pattern": "macro constant after a minus sign"
+  },
+  {
+    "id": "B-c_preproc-030",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "hard",
+    "question": "What is the output of the following code?\n\n```c\n#include <stdio.h>\n#define A 3\n#define B A+2\nint main()\n{\n    printf(\"%d\", B * B);\n    return 0;\n}\n```",
+    "options": [
+      "25",
+      "13",
+      "11",
+      "Compile time error"
+    ],
+    "answer": 2,
+    "explanation": "B * B becomes A+2 * A+2, then 3+2 * 3+2 = 3 + 6 + 2 = 11. A macro may use another macro; the expansion is still only text.",
+    "high_yield": true,
+    "tags": [
+      "macro",
+      "expansion"
+    ],
+    "source_pattern": "macro defined using another macro"
+  },
+  {
+    "id": "B-c_preproc-031",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "easy",
+    "question": "Which statement about the line #define MAX 100 is correct?",
+    "options": [
+      "MAX is an int variable that is initialised with the value 100",
+      "MAX is a constant that is stored in the data segment of memory",
+      "MAX can be given a new value later by an assignment statement",
+      "The preprocessor replaces MAX by 100; no memory is allocated for MAX"
+    ],
+    "answer": 3,
+    "explanation": "MAX is only a name for the text 100. It disappears during preprocessing, so it has no type, no memory and cannot be assigned to.",
+    "high_yield": true,
+    "tags": [
+      "define",
+      "theory"
+    ],
+    "source_pattern": "what #define creates"
+  },
+  {
+    "id": "B-c_preproc-032",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "medium",
+    "question": "The expression 2 * ADD(3, 4) must evaluate to 14. Which definition of ADD achieves this?",
+    "options": [
+      "#define ADD(a, b) a + b",
+      "#define ADD(a, b) ((a) + (b))",
+      "#define ADD(a, b) (a) + (b)",
+      "#define ADD(a, b) a + (b)"
+    ],
+    "answer": 1,
+    "explanation": "Only the fully parenthesised body gives 2 * ((3) + (4)) = 14. The other three all expand to 2 * 3 + 4 = 10, because nothing brackets the whole body and the 2 multiplies only the 3.",
+    "high_yield": false,
+    "tags": [
+      "macro",
+      "parentheses"
+    ],
+    "source_pattern": "writing a safe macro"
+  },
+  {
+    "id": "B-c_preproc-033",
+    "section": "B",
+    "topic": "c_preproc",
+    "difficulty": "easy",
+    "question": "Which preprocessor directive is used to pass special, compiler-specific instructions to the compiler?",
+    "options": [
+      "#include",
+      "#pragma",
+      "#undef",
+      "#ifdef"
+    ],
+    "answer": 1,
+    "explanation": "#pragma gives implementation-specific instructions to the compiler. #include inserts a file, #undef removes a macro and #ifdef tests whether a macro is defined.",
+    "high_yield": false,
+    "tags": [
+      "pragma"
+    ],
+    "source_pattern": "purpose of #pragma"
+  }
+]

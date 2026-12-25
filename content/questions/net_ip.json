@@ -1,289 +1,316 @@
 [
   {
-    "id": "B-net_ip-001",
-    "section": "B",
-    "topic": "net_ip",
-    "difficulty": "easy",
-    "question": "To which address class does the IPv4 address 172.20.5.9 belong?",
-    "options": [
-      "Class A",
-      "Class B",
-      "Class C",
-      "Class D"
-    ],
-    "answer": 1,
-    "explanation": "Class B first octets run from 128 to 191, and 172 lies in that range. Class A is 1-126, class C 192-223, class D 224-239.",
-    "high_yield": true,
-    "tags": [
-      "classes"
-    ]
-  },
-  {
-    "id": "B-net_ip-002",
-    "section": "B",
-    "topic": "net_ip",
-    "difficulty": "easy",
-    "question": "What is the default subnet mask of a Class C network?",
-    "options": [
-      "255.255.0.0",
-      "255.0.0.0",
-      "255.255.255.0",
-      "255.255.255.192"
-    ],
-    "answer": 2,
-    "explanation": "Class C uses 24 network bits: /24 = 255.255.255.0.",
-    "high_yield": true,
-    "tags": [
-      "classes",
-      "subnet-mask"
-    ]
-  },
-  {
-    "id": "B-net_ip-003",
-    "section": "B",
-    "topic": "net_ip",
-    "difficulty": "medium",
-    "question": "Which of the following is a private IPv4 address?",
-    "options": [
-      "172.32.1.1",
-      "192.169.1.1",
-      "11.0.0.1",
-      "172.31.200.4"
-    ],
-    "answer": 3,
-    "explanation": "The private blocks are 10.0.0.0/8, 172.16.0.0-172.31.255.255 and 192.168.0.0/16. 172.32.1.1 and 192.169.1.1 fall just outside them.",
-    "high_yield": false,
-    "tags": [
-      "private-addresses"
-    ]
-  },
-  {
     "id": "B-net_ip-004",
     "section": "B",
     "topic": "net_ip",
     "difficulty": "easy",
-    "question": "Which address is the IPv4 loopback address commonly used for testing the local protocol stack?",
+    "question": "Which IPv4 address is the loopback address used to test the TCP/IP software of the local machine?",
     "options": [
-      "127.0.0.1",
       "0.0.0.0",
-      "255.255.255.255",
-      "169.254.0.1"
+      "192.168.0.1",
+      "127.0.0.1",
+      "255.255.255.255"
     ],
-    "answer": 0,
-    "explanation": "The 127.0.0.0/8 block is reserved for loopback; 127.0.0.1 is the usual address. 0.0.0.0 means 'this host' and 255.255.255.255 is the limited broadcast.",
-    "high_yield": true,
+    "answer": 2,
+    "explanation": "A packet sent to 127.0.0.1 never leaves the machine. 255.255.255.255 is the limited broadcast address.",
+    "high_yield": false,
     "tags": [
-      "special-addresses"
-    ]
+      "ipv4",
+      "loopback"
+    ],
+    "source_pattern": "special IPv4 address"
   },
   {
     "id": "B-net_ip-005",
     "section": "B",
     "topic": "net_ip",
     "difficulty": "easy",
-    "question": "How many bits long is an IPv6 address?",
+    "question": "An IPv6 address is ___ bits long.",
     "options": [
-      "64",
-      "128",
       "32",
-      "256"
-    ],
-    "answer": 1,
-    "explanation": "IPv6 addresses are 128 bits, written as eight groups of four hex digits.",
-    "high_yield": true,
-    "tags": [
-      "ipv6"
-    ]
-  },
-  {
-    "id": "B-net_ip-006",
-    "section": "B",
-    "topic": "net_ip",
-    "difficulty": "medium",
-    "question": "Which is a correct shortened form of 2001:0db8:0000:0000:0000:0000:0000:0001?",
-    "options": [
-      "2001:db8:1",
-      "2001:db8::0:1::",
-      "2001:db8::1",
-      "2001::db8::1"
-    ],
-    "answer": 2,
-    "explanation": "Leading zeros in each group drop and one run of all-zero groups becomes '::'. The '::' may appear only once, and 2001:db8:1 would have too few groups.",
-    "high_yield": false,
-    "tags": [
-      "ipv6"
-    ]
-  },
-  {
-    "id": "B-net_ip-007",
-    "section": "B",
-    "topic": "net_ip",
-    "difficulty": "easy",
-    "question": "Which protocol resolves a known IP address on the local network to a MAC address?",
-    "options": [
-      "RARP",
-      "DNS",
-      "ICMP",
-      "ARP"
+      "48",
+      "64",
+      "128"
     ],
     "answer": 3,
-    "explanation": "ARP broadcasts 'who has this IP' and the owner replies with its MAC. DNS maps names to IP addresses, not IPs to MACs.",
+    "explanation": "IPv6 = 128 bits, IPv4 = 32 bits. 48 bits is the length of a MAC address.",
     "high_yield": true,
     "tags": [
-      "arp"
-    ]
-  },
-  {
-    "id": "B-net_ip-008",
-    "section": "B",
-    "topic": "net_ip",
-    "difficulty": "easy",
-    "question": "What is the main purpose of NAT at a home router?",
-    "options": [
-      "Translate private addresses to a public address so many hosts share it",
-      "Translate domain names to IP addresses",
-      "Assign IP addresses dynamically to hosts",
-      "Encrypt packets between two sites"
+      "ipv6"
     ],
-    "answer": 0,
-    "explanation": "NAT rewrites source addresses and ports of outgoing packets so private hosts share a public address. Name translation is DNS; address assignment is DHCP.",
-    "high_yield": true,
-    "tags": [
-      "nat"
-    ]
-  },
-  {
-    "id": "B-net_ip-009",
-    "section": "B",
-    "topic": "net_ip",
-    "difficulty": "medium",
-    "question": "What is the order of messages in the DHCP address-lease process?",
-    "options": [
-      "Request, Offer, Discover, Acknowledge",
-      "Discover, Offer, Request, Acknowledge",
-      "Discover, Request, Offer, Acknowledge",
-      "Offer, Discover, Acknowledge, Request"
-    ],
-    "answer": 1,
-    "explanation": "The client broadcasts Discover, a server answers with Offer, the client broadcasts Request for the chosen offer, and the server confirms with Acknowledge (DORA).",
-    "high_yield": false,
-    "tags": [
-      "dhcp"
-    ]
-  },
-  {
-    "id": "B-net_ip-010",
-    "section": "B",
-    "topic": "net_ip",
-    "difficulty": "medium",
-    "question": "The ping utility is built on which pair of ICMP messages?",
-    "options": [
-      "Destination unreachable and source quench",
-      "Time exceeded and redirect",
-      "Echo request and echo reply",
-      "Router solicitation and advertisement"
-    ],
-    "answer": 2,
-    "explanation": "ping sends an ICMP echo request and waits for an echo reply, measuring round-trip time.",
-    "high_yield": false,
-    "tags": [
-      "icmp"
-    ]
+    "source_pattern": "IPv4 / IPv6 address size"
   },
   {
     "id": "B-net_ip-011",
     "section": "B",
     "topic": "net_ip",
     "difficulty": "medium",
-    "question": "A router receives an IPv4 packet whose TTL becomes 0 after decrement. What does it do?",
+    "question": "The time-to-live (TTL) field in the IPv4 header is used to ___.",
     "options": [
-      "Forwards it to the default gateway",
-      "Sends it back with TTL reset to 64",
-      "Broadcasts it on all interfaces",
-      "Discards it and sends an ICMP Time Exceeded message to the source"
+      "stop a datagram from travelling around the network forever",
+      "identify the upper-layer protocol",
+      "detect errors in the header",
+      "give the total length of the datagram"
     ],
-    "answer": 3,
-    "explanation": "TTL stops packets from looping forever. On reaching zero the router drops the packet and reports ICMP Time Exceeded, which traceroute exploits.",
-    "high_yield": true,
+    "answer": 0,
+    "explanation": "Each router decreases TTL by 1 and discards the datagram when it reaches 0, so a lost datagram cannot loop forever. Header errors are caught by the header checksum.",
+    "high_yield": false,
     "tags": [
-      "ttl",
-      "icmp"
-    ]
+      "ipv4",
+      "ttl"
+    ],
+    "source_pattern": "TTL / hop limit"
   },
   {
-    "id": "B-net_ip-012",
+    "id": "B-net_ip-016",
     "section": "B",
     "topic": "net_ip",
     "difficulty": "easy",
-    "question": "A destination address of 230.1.2.3 belongs to which class and what is it used for?",
+    "question": "An IPv4 address is ___ bits long.",
     "options": [
-      "Class D, multicast",
-      "Class C, unicast",
-      "Class E, experimental",
-      "Class D, broadcast"
+      "16",
+      "32",
+      "64",
+      "128"
     ],
-    "answer": 0,
-    "explanation": "Class D covers 224.0.0.0-239.255.255.255 and is reserved for multicast groups.",
-    "high_yield": false,
+    "answer": 1,
+    "explanation": "IPv4 = 32 bits, written as four decimal numbers separated by dots. 128 bits is IPv6.",
+    "high_yield": true,
     "tags": [
-      "classes"
-    ]
+      "ipv4"
+    ],
+    "source_pattern": "IPv4 / IPv6 address size"
   },
   {
-    "id": "B-net_ip-013",
+    "id": "B-net_ip-017",
     "section": "B",
     "topic": "net_ip",
     "difficulty": "medium",
-    "question": "The network 192.168.1.0/24 is split into 4 equal subnets. What mask is used?",
+    "question": "Which field of the IPv6 header does the job that the TTL field does in IPv4?",
     "options": [
-      "255.255.255.224",
-      "255.255.255.192",
-      "255.255.255.128",
-      "255.255.255.240"
+      "Next header",
+      "Flow label",
+      "Hop limit",
+      "Payload length"
     ],
-    "answer": 1,
-    "explanation": "Four subnets need 2 borrowed bits, so the prefix becomes /26 = 255.255.255.192 with 64 addresses per subnet.",
+    "answer": 2,
+    "explanation": "The hop limit is decreased by each router and the datagram is discarded at 0, so it fixes the lifetime of an IPv6 datagram. Next header tells which header follows.",
     "high_yield": true,
     "tags": [
-      "subnetting"
-    ]
+      "ipv6",
+      "hop-limit"
+    ],
+    "source_pattern": "TTL / hop limit"
   },
   {
-    "id": "B-net_ip-014",
+    "id": "B-net_ip-018",
     "section": "B",
     "topic": "net_ip",
     "difficulty": "easy",
-    "question": "A host that fails to reach a DHCP server may configure an address in which block?",
+    "question": "IPv4 addresses are usually written in ___ notation and IPv6 addresses in ___ notation.",
     "options": [
-      "127.0.0.0/8",
-      "224.0.0.0/4",
-      "169.254.0.0/16",
-      "10.0.0.0/8"
+      "hexadecimal colon; dotted-decimal",
+      "dotted-decimal; hexadecimal colon",
+      "dotted-decimal; binary",
+      "octal; hexadecimal colon"
     ],
-    "answer": 2,
-    "explanation": "Automatic private IP addressing (link-local) picks an address from 169.254.0.0/16 when DHCP is unavailable.",
+    "answer": 1,
+    "explanation": "IPv4: four decimal numbers with dots (10.2.3.4). IPv6: eight groups of four hexadecimal digits with colons.",
     "high_yield": false,
     "tags": [
-      "special-addresses"
-    ]
+      "ipv4",
+      "ipv6",
+      "notation"
+    ],
+    "source_pattern": "address notation"
   },
   {
-    "id": "B-net_ip-015",
+    "id": "B-net_ip-019",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "medium",
+    "question": "The Internet Protocol (IP) provides a ___ service.",
+    "options": [
+      "connection-oriented and reliable",
+      "connection-oriented but unreliable",
+      "connectionless and reliable",
+      "connectionless, best-effort (unreliable)"
+    ],
+    "answer": 3,
+    "explanation": "IP sends each datagram independently and gives no guarantee of delivery or order. Reliability, when needed, is added by TCP above it.",
+    "high_yield": false,
+    "tags": [
+      "ipv4",
+      "ip-service"
+    ],
+    "source_pattern": "IP is connectionless and unreliable"
+  },
+  {
+    "id": "B-net_ip-020",
     "section": "B",
     "topic": "net_ip",
     "difficulty": "hard",
-    "question": "A 4000-byte IPv4 datagram (20-byte header) crosses a link with MTU 1500. Fragments carry 1480 data bytes each, except the last. What is the fragment offset field of the last fragment?",
+    "question": "What is the first address (network address) of the block that contains 14.6.5.90/23?",
     "options": [
-      "185",
-      "296",
-      "1480",
-      "370"
+      "14.6.5.0",
+      "14.6.4.0",
+      "14.6.0.0",
+      "14.6.4.1"
     ],
-    "answer": 3,
-    "explanation": "Data = 3980 bytes. Fragments carry 1480, 1480 and 1020 bytes. Offsets count 8-byte units: 0, 1480/8 = 185, 2960/8 = 370. The last fragment's offset is 370.",
+    "answer": 1,
+    "explanation": "/23 keeps 23 bits: the first two octets and the top 7 bits of the third. 5 = 0000 0101 becomes 0000 0100 = 4, and the last octet becomes 0, giving 14.6.4.0. 14.6.5.0 would be right only for /24.",
+    "high_yield": true,
+    "tags": [
+      "subnetting",
+      "cidr"
+    ],
+    "source_pattern": "first address of a CIDR block"
+  },
+  {
+    "id": "B-net_ip-021",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "medium",
+    "question": "An organisation is given the block 200.16.8.0/28. How many addresses does the block contain in total?",
+    "options": [
+      "14",
+      "16",
+      "28",
+      "32"
+    ],
+    "answer": 1,
+    "explanation": "32 - 28 = 4 host bits, so the block has 2^4 = 16 addresses. 14 is the number of usable host addresses, which is not what is asked.",
+    "high_yield": true,
+    "tags": [
+      "subnetting",
+      "cidr"
+    ],
+    "source_pattern": "number of addresses in a block"
+  },
+  {
+    "id": "B-net_ip-022",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "medium",
+    "question": "How many usable host addresses are there in a /29 subnet?",
+    "options": [
+      "6",
+      "8",
+      "14",
+      "30"
+    ],
+    "answer": 0,
+    "explanation": "A /29 has 3 host bits: 2^3 = 8 addresses, and the first (network) and last (broadcast) cannot be given to hosts, leaving 6.",
+    "high_yield": true,
+    "tags": [
+      "subnetting",
+      "cidr"
+    ],
+    "source_pattern": "number of addresses in a block"
+  },
+  {
+    "id": "B-net_ip-023",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "easy",
+    "question": "The prefix /24 corresponds to which subnet mask?",
+    "options": [
+      "255.0.0.0",
+      "255.255.0.0",
+      "255.255.255.0",
+      "255.255.255.255"
+    ],
+    "answer": 2,
+    "explanation": "/24 means the first 24 bits are 1s: three full octets of 255 and a last octet of 0.",
     "high_yield": false,
     "tags": [
-      "fragmentation"
-    ]
+      "subnetting",
+      "mask"
+    ],
+    "source_pattern": "prefix to mask"
+  },
+  {
+    "id": "B-net_ip-024",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "easy",
+    "question": "The Routing Information Protocol (RIP) is based on ___ routing.",
+    "options": [
+      "distance vector",
+      "link state",
+      "path vector",
+      "source"
+    ],
+    "answer": 0,
+    "explanation": "RIP is the standard distance vector protocol. OSPF is link state and BGP is path vector.",
+    "high_yield": true,
+    "tags": [
+      "routing",
+      "rip"
+    ],
+    "source_pattern": "RIP is distance vector"
+  },
+  {
+    "id": "B-net_ip-025",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "hard",
+    "question": "RIP uses ___ as its metric, and a destination more than ___ hops away is treated as unreachable.",
+    "options": [
+      "bandwidth; 15",
+      "hop count; 255",
+      "delay; 16",
+      "hop count; 15"
+    ],
+    "answer": 3,
+    "explanation": "RIP counts hops; 15 is the largest usable value and 16 means infinity (unreachable).",
+    "high_yield": false,
+    "tags": [
+      "routing",
+      "rip"
+    ],
+    "source_pattern": "RIP metric"
+  },
+  {
+    "id": "B-net_ip-026",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "medium",
+    "question": "Which of the following is a link state routing protocol?",
+    "options": [
+      "RIP",
+      "BGP",
+      "OSPF",
+      "ARP"
+    ],
+    "answer": 2,
+    "explanation": "OSPF is link state, RIP is distance vector and BGP is path vector. ARP is not a routing protocol at all.",
+    "high_yield": false,
+    "tags": [
+      "routing",
+      "ospf"
+    ],
+    "source_pattern": "type of routing protocol"
+  },
+  {
+    "id": "B-net_ip-027",
+    "section": "B",
+    "topic": "net_ip",
+    "difficulty": "medium",
+    "question": "A subset of a network's topology that reaches every node but contains no loops is called a ___.",
+    "options": [
+      "full mesh",
+      "spanning tree",
+      "virtual circuit",
+      "routing table"
+    ],
+    "answer": 1,
+    "explanation": "A spanning tree covers all the nodes without any loop; bridges and switches build one so that frames do not circulate.",
+    "high_yield": false,
+    "tags": [
+      "routing",
+      "spanning-tree"
+    ],
+    "source_pattern": "spanning tree"
   }
 ]

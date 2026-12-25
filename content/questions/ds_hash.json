@@ -1,249 +1,9 @@
 [
   {
-    "id": "B-ds_hash-001",
-    "section": "B",
-    "topic": "ds_hash",
-    "difficulty": "easy",
-    "question": "A hash table of size 10 uses h(k) = k mod 10 with linear probing. Keys 31, 41, 51, 12, 22, 70, 32 are inserted in this order. At which index is 32 stored?",
-    "options": [
-      "6",
-      "5",
-      "8",
-      "2"
-    ],
-    "answer": 0,
-    "explanation": "31 -> 1; 41 -> 1 taken -> 2; 51 -> 1, 2 taken -> 3; 12 -> 2 taken -> 4; 22 -> 2, 3, 4 taken -> 5; 70 -> 0; 32 -> 2, 3, 4, 5 taken -> 6. Final: 0:70, 1:31, 2:41, 3:51, 4:12, 5:22, 6:32, 7:-, 8:-, 9:-.",
-    "high_yield": true,
-    "tags": [
-      "linear-probing",
-      "insertion"
-    ],
-    "source_pattern": "linear probing placement"
-  },
-  {
-    "id": "B-ds_hash-002",
-    "section": "B",
-    "topic": "ds_hash",
-    "difficulty": "medium",
-    "question": "Keys 19, 26, 12, 33, 40, 54 are inserted into a table of size 7 with h(k) = k mod 7 and linear probing (wrap-around). Which index holds 54?",
-    "options": [
-      "4",
-      "3",
-      "6",
-      "0"
-    ],
-    "answer": 1,
-    "explanation": "19 -> 5; 26 -> 5 taken -> 6; 12 -> 5, 6 taken -> 0; 33 -> 5, 6, 0 taken -> 1; 40 -> ... -> 2; 54 -> 5, 6, 0, 1, 2 taken -> 3. Final 0:12, 1:33, 2:40, 3:54, 4:-, 5:19, 6:26.",
-    "high_yield": true,
-    "tags": [
-      "linear-probing",
-      "wrap-around"
-    ],
-    "source_pattern": "linear probing with wrap-around"
-  },
-  {
-    "id": "B-ds_hash-003",
-    "section": "B",
-    "topic": "ds_hash",
-    "difficulty": "medium",
-    "question": "For the same insertion (keys 19, 26, 12, 33, 40, 54, size 7, h(k) = k mod 7, linear probing), how many probes (slots examined, including the final empty one) are needed in total for all six insertions?",
-    "options": [
-      "18",
-      "23",
-      "6",
-      "21"
-    ],
-    "answer": 3,
-    "explanation": "Probes per key: 1, 2, 3, 4, 5, 6. Sum 21. With no collisions the total would be 6; each collision adds extra probes.",
-    "high_yield": false,
-    "tags": [
-      "linear-probing",
-      "probes"
-    ]
-  },
-  {
-    "id": "B-ds_hash-004",
-    "section": "B",
-    "topic": "ds_hash",
-    "difficulty": "easy",
-    "question": "Keys 15, 25, 35, 8, 18, 5, 12, 28 are inserted into a hash table of size 5 using h(k) = k mod 5 with separate chaining. What is the length of the longest chain?",
-    "options": [
-      "2",
-      "3",
-      "4",
-      "5"
-    ],
-    "answer": 2,
-    "explanation": "Chains: 0: 15, 25, 35, 5; 1: empty; 2: 12; 3: 8, 18, 28; 4: empty. Index 0 holds 4 keys.",
-    "high_yield": true,
-    "tags": [
-      "chaining"
-    ],
-    "source_pattern": "longest chain"
-  },
-  {
-    "id": "B-ds_hash-005",
-    "section": "B",
-    "topic": "ds_hash",
-    "difficulty": "medium",
-    "question": "Keys 15, 25, 35 (all with h(k) = k mod 5 = 0) are inserted into a chained table, each new key being added at the FRONT of its chain. How many key comparisons does a search for 15 make?",
-    "options": [
-      "1",
-      "2",
-      "4",
-      "3"
-    ],
-    "answer": 3,
-    "explanation": "Chain after inserts: 35 -> 25 -> 15. Searching for 15 compares 35, 25 and then 15: 3 comparisons. With insertion at the tail it would be 1.",
-    "high_yield": false,
-    "tags": [
-      "chaining",
-      "search"
-    ]
-  },
-  {
-    "id": "B-ds_hash-006",
-    "section": "B",
-    "topic": "ds_hash",
-    "difficulty": "hard",
-    "question": "A table of size 11 uses h(k) = k mod 11 with quadratic probing h(k) + i^2. Keys 22, 33, 44, 55 are inserted. At which indices do they end up (in insertion order)?",
-    "options": [
-      "0, 1, 4, 9",
-      "0, 1, 2, 3",
-      "0, 1, 4, 5",
-      "0, 1, 3, 6"
-    ],
-    "answer": 0,
-    "explanation": "All four hash to 0. 22 -> 0. 33: 0 taken, +1 = 1. 44: 0, 1 taken, +4 = 4. 55: 0, 1, 4 taken, +9 = 9. Indices 0, 1, 4, 9.",
-    "high_yield": true,
-    "tags": [
-      "quadratic-probing"
-    ],
-    "source_pattern": "quadratic probing positions"
-  },
-  {
-    "id": "B-ds_hash-007",
-    "section": "B",
-    "topic": "ds_hash",
-    "difficulty": "hard",
-    "question": "Double hashing in a table of size 11: h1(k) = k mod 11, h2(k) = 5 - (k mod 5), probe index (h1 + i*h2) mod 11. Keys 10, 21, 32, 43, 54 are inserted in order. Where does 54 land?",
-    "options": [
-      "1",
-      "3",
-      "0",
-      "10"
-    ],
-    "answer": 2,
-    "explanation": "All five have h1 = 10. 10 -> 10. 21: h2 = 4, 10 taken -> (10 + 4) mod 11 = 3. 32: h2 = 3: 10 taken, 13 mod 11 = 2. 43: h2 = 2: 10, then 12 mod 11 = 1. 54: h2 = 1: 10, 0 ... first free slot at index 0.",
-    "high_yield": true,
-    "tags": [
-      "double-hashing"
-    ],
-    "source_pattern": "double hashing placement"
-  },
-  {
-    "id": "B-ds_hash-008",
-    "section": "B",
-    "topic": "ds_hash",
-    "difficulty": "easy",
-    "question": "A hash table has 20 slots and holds 15 keys. Its load factor is",
-    "options": [
-      "1.33",
-      "0.75",
-      "0.25",
-      "5"
-    ],
-    "answer": 1,
-    "explanation": "Load factor = keys / slots = 15/20 = 0.75. Separate chaining allows a load factor above 1; open addressing cannot exceed 1.",
-    "high_yield": true,
-    "tags": [
-      "load-factor"
-    ],
-    "source_pattern": "load factor"
-  },
-  {
-    "id": "B-ds_hash-009",
-    "section": "B",
-    "topic": "ds_hash",
-    "difficulty": "hard",
-    "question": "For linear probing with load factor 0.5, the textbook estimate of probes for a successful search is 0.5(1 + 1/(1 - a)) and for an unsuccessful search 0.5(1 + 1/(1 - a)^2). What are the two values?",
-    "options": [
-      "1.5 and 2.5",
-      "1.5 and 2.0",
-      "2.5 and 1.5",
-      "2.0 and 4.0"
-    ],
-    "answer": 0,
-    "explanation": "a = 0.5: successful = 0.5(1 + 2) = 1.5; unsuccessful = 0.5(1 + 4) = 2.5. Unsuccessful searches are costlier because they must reach an empty slot.",
-    "high_yield": false,
-    "tags": [
-      "linear-probing",
-      "analysis"
-    ]
-  },
-  {
-    "id": "B-ds_hash-010",
-    "section": "B",
-    "topic": "ds_hash",
-    "difficulty": "medium",
-    "question": "Linear probing suffers from which problem, where long runs of occupied slots grow and make new insertions slower?",
-    "options": [
-      "Secondary clustering",
-      "Primary clustering",
-      "Rehashing",
-      "Overflow chaining"
-    ],
-    "answer": 1,
-    "explanation": "Any key hashing into a run extends it, so runs merge. Quadratic probing reduces primary clustering but has secondary clustering (same initial slot -> same probe sequence).",
-    "high_yield": true,
-    "tags": [
-      "clustering"
-    ],
-    "source_pattern": "primary clustering"
-  },
-  {
-    "id": "B-ds_hash-011",
-    "section": "B",
-    "topic": "ds_hash",
-    "difficulty": "medium",
-    "question": "Keys that hash to the same initial slot follow the same probe sequence under quadratic probing. This effect is called",
-    "options": [
-      "Primary clustering",
-      "Load shedding",
-      "Chain overflow",
-      "Secondary clustering"
-    ],
-    "answer": 3,
-    "explanation": "Double hashing avoids it by making the step depend on the key.",
-    "high_yield": false,
-    "tags": [
-      "clustering"
-    ]
-  },
-  {
-    "id": "B-ds_hash-012",
-    "section": "B",
-    "topic": "ds_hash",
-    "difficulty": "easy",
-    "question": "Why is the table size usually chosen as a prime number when using h(k) = k mod m?",
-    "options": [
-      "To make the table faster to resize",
-      "To avoid any collisions",
-      "To spread keys evenly when keys have common factors or patterns",
-      "To use less memory"
-    ],
-    "answer": 2,
-    "explanation": "If m shares factors with patterned keys (e.g. multiples of 10 with m = 10) many keys fall in few slots. A prime modulus breaks such patterns. It cannot prevent collisions altogether.",
-    "high_yield": false,
-    "tags": [
-      "hash-function"
-    ]
-  },
-  {
     "id": "B-ds_hash-013",
     "section": "B",
     "topic": "ds_hash",
-    "difficulty": "easy",
+    "difficulty": "medium",
     "question": "With n keys and separate chaining, the worst-case time to search for a key is",
     "options": [
       "O(1)",
@@ -259,165 +19,6 @@
       "complexity"
     ],
     "source_pattern": "hash table complexity"
-  },
-  {
-    "id": "B-ds_hash-014",
-    "section": "B",
-    "topic": "ds_hash",
-    "difficulty": "medium",
-    "question": "In an open-addressing table, a key is deleted by simply setting its slot to EMPTY. What problem can this cause?",
-    "options": [
-      "Later searches for keys that probed past this slot can fail wrongly",
-      "The table can no longer be resized",
-      "Other keys are overwritten immediately",
-      "The hash function changes"
-    ],
-    "answer": 0,
-    "explanation": "Searching stops at the first EMPTY slot. If a colliding key was stored beyond the deleted one, it becomes unreachable. A DELETED (tombstone) marker keeps the probe chain intact.",
-    "high_yield": true,
-    "tags": [
-      "deletion",
-      "tombstone"
-    ],
-    "source_pattern": "deletion in open addressing"
-  },
-  {
-    "id": "B-ds_hash-015",
-    "section": "B",
-    "topic": "ds_hash",
-    "difficulty": "medium",
-    "question": "Using the mid-square method for key 56 with a table of 100 slots (take the middle two digits of the square), what is the hash value?",
-    "options": [
-      "56",
-      "36",
-      "31",
-      "13"
-    ],
-    "answer": 3,
-    "explanation": "56^2 = 3136; the four digits are 3136, and the middle two are 13. Square the key, then extract the central digits.",
-    "high_yield": false,
-    "tags": [
-      "hash-function",
-      "mid-square"
-    ]
-  },
-  {
-    "id": "B-ds_hash-016",
-    "section": "B",
-    "topic": "ds_hash",
-    "difficulty": "medium",
-    "question": "Using the folding method, key 123456789 is split into 123, 456, 789, added, and reduced modulo 1000 for a 1000-slot table. What is the hash value?",
-    "options": [
-      "1368",
-      "368",
-      "789",
-      "123"
-    ],
-    "answer": 1,
-    "explanation": "123 + 456 + 789 = 1368; 1368 mod 1000 = 368. 1368 is not a valid index for 1000 slots.",
-    "high_yield": false,
-    "tags": [
-      "hash-function",
-      "folding"
-    ]
-  },
-  {
-    "id": "B-ds_hash-017",
-    "section": "B",
-    "topic": "ds_hash",
-    "difficulty": "easy",
-    "question": "Eleven distinct keys are stored in a hash table with 10 slots using separate chaining. Which statement must be true?",
-    "options": [
-      "At least one slot holds 2 or more keys",
-      "No collision is guaranteed",
-      "Every slot holds exactly one key",
-      "At least 5 slots are empty"
-    ],
-    "answer": 0,
-    "explanation": "Pigeonhole principle: 11 keys in 10 slots force some slot to receive at least two keys.",
-    "high_yield": false,
-    "tags": [
-      "collision",
-      "pigeonhole"
-    ]
-  },
-  {
-    "id": "B-ds_hash-018",
-    "section": "B",
-    "topic": "ds_hash",
-    "difficulty": "easy",
-    "question": "Which property is essential for a hash function used with a hash table?",
-    "options": [
-      "It must be one-to-one for all possible keys",
-      "It must be reversible",
-      "It must produce large values",
-      "The same key always produces the same index"
-    ],
-    "answer": 3,
-    "explanation": "Deterministic output is required for lookups to work. Perfect one-to-one mapping is generally impossible (more possible keys than slots), and reversibility is a cryptographic-hash concern.",
-    "high_yield": false,
-    "tags": [
-      "hash-function"
-    ]
-  },
-  {
-    "id": "B-ds_hash-019",
-    "section": "B",
-    "topic": "ds_hash",
-    "difficulty": "medium",
-    "question": "An open-addressing hash table of size 10 is rehashed when the load factor exceeds 0.7. When does rehashing trigger?",
-    "options": [
-      "On inserting the 7th key",
-      "On inserting the 8th key",
-      "On inserting the 10th key",
-      "On inserting the 5th key"
-    ],
-    "answer": 1,
-    "explanation": "7/10 = 0.7 is not above 0.7; the 8th key makes the load factor 0.8, which exceeds the threshold.",
-    "high_yield": false,
-    "tags": [
-      "rehashing",
-      "load-factor"
-    ]
-  },
-  {
-    "id": "B-ds_hash-020",
-    "section": "B",
-    "topic": "ds_hash",
-    "difficulty": "medium",
-    "question": "Quadratic probing with h(k) = k mod 13 and probe i giving (h(k) + i^2) mod 13: if the first three slots probed for key 17 are occupied, which index is probed on the FOURTH attempt (i = 3)?",
-    "options": [
-      "8",
-      "1",
-      "0",
-      "4"
-    ],
-    "answer": 2,
-    "explanation": "h(17) = 4. i = 0: 4, i = 1: 5, i = 2: 8, i = 3: (4 + 9) mod 13 = 0.",
-    "high_yield": false,
-    "tags": [
-      "quadratic-probing"
-    ]
-  },
-  {
-    "id": "B-ds_hash-021",
-    "section": "B",
-    "topic": "ds_hash",
-    "difficulty": "medium",
-    "question": "A table of size 8 uses h(k) = k mod 8 with linear probing. Keys 8, 16, 24, 5, 13 are inserted in order. At which index is 13 stored?",
-    "options": [
-      "5",
-      "7",
-      "6",
-      "4"
-    ],
-    "answer": 2,
-    "explanation": "8 -> 0; 16 -> 0 taken -> 1; 24 -> 0, 1 taken -> 2; 5 -> 5; 13 -> 5 taken -> 6. Table 0:8, 1:16, 2:24, 3:-, 4:-, 5:5, 6:13, 7:-.",
-    "high_yield": true,
-    "tags": [
-      "linear-probing"
-    ],
-    "source_pattern": "linear probing placement"
   },
   {
     "id": "B-ds_hash-022",
@@ -438,5 +39,166 @@
       "complexity"
     ],
     "source_pattern": "hash table complexity"
+  },
+  {
+    "id": "B-ds_hash-023",
+    "section": "B",
+    "topic": "ds_hash",
+    "difficulty": "easy",
+    "question": "Which of the following is NOT a collision resolution technique in hashing?",
+    "options": [
+      "Folding",
+      "Separate chaining",
+      "Linear probing",
+      "Double hashing"
+    ],
+    "answer": 0,
+    "explanation": "Folding is a method of computing a hash value, not of handling a collision. Chaining, linear probing and double hashing all decide where a colliding key goes.",
+    "high_yield": true,
+    "tags": [
+      "collision-resolution"
+    ],
+    "source_pattern": "which is not a collision resolution technique"
+  },
+  {
+    "id": "B-ds_hash-024",
+    "section": "B",
+    "topic": "ds_hash",
+    "difficulty": "easy",
+    "question": "How is a record retrieved from a hash table?",
+    "options": [
+      "By a linear search over the whole table",
+      "By a binary search on the sorted table",
+      "By building a search tree from the table",
+      "By hashing the key and going to the location it gives"
+    ],
+    "answer": 3,
+    "explanation": "The hash function is applied to the key again and the record is looked for at the index it returns. No scan or sort of the table is involved.",
+    "high_yield": true,
+    "tags": [
+      "lookup"
+    ],
+    "source_pattern": "how a hash table lookup works"
+  },
+  {
+    "id": "B-ds_hash-025",
+    "section": "B",
+    "topic": "ds_hash",
+    "difficulty": "easy",
+    "question": "In hashing, a collision occurs when",
+    "options": [
+      "two different keys are mapped to the same index",
+      "the hash table becomes completely full",
+      "the same key is inserted twice",
+      "a key is not found in the table"
+    ],
+    "answer": 0,
+    "explanation": "A collision means the hash function gives the same slot for two distinct keys. It can happen even when the table is far from full.",
+    "high_yield": true,
+    "tags": [
+      "collision"
+    ],
+    "source_pattern": "collision definition"
+  },
+  {
+    "id": "B-ds_hash-026",
+    "section": "B",
+    "topic": "ds_hash",
+    "difficulty": "easy",
+    "question": "In separate chaining, the keys that hash to the same slot are stored in a",
+    "options": [
+      "stack shared by the whole table",
+      "second hash table of the same size",
+      "binary heap",
+      "linked list attached to that slot"
+    ],
+    "answer": 3,
+    "explanation": "Each slot points to a chain (linked list) of all keys that hash to it. Open addressing, by contrast, keeps every key inside the table array.",
+    "high_yield": true,
+    "tags": [
+      "chaining"
+    ],
+    "source_pattern": "separate chaining uses linked lists"
+  },
+  {
+    "id": "B-ds_hash-027",
+    "section": "B",
+    "topic": "ds_hash",
+    "difficulty": "medium",
+    "question": "In linear probing, when the slot given by the hash function is occupied, the key is placed in",
+    "options": [
+      "a linked list attached to the occupied slot",
+      "the next free slot found by checking the following slots one by one",
+      "a slot chosen by a second hash function",
+      "a separate overflow table"
+    ],
+    "answer": 1,
+    "explanation": "Linear probing checks index+1, index+2, ... (wrapping around) until a free slot is found. A linked list is separate chaining and a second hash function is double hashing.",
+    "high_yield": false,
+    "tags": [
+      "linear-probing",
+      "open-addressing"
+    ],
+    "source_pattern": "linear probing definition"
+  },
+  {
+    "id": "B-ds_hash-028",
+    "section": "B",
+    "topic": "ds_hash",
+    "difficulty": "hard",
+    "question": "Pick the wrong statement about hash tables.",
+    "options": [
+      "A hash function converts a key into a table index",
+      "Two different keys may hash to the same index",
+      "A hash table stores its keys in sorted order",
+      "Average search time is O(1) with a good hash function"
+    ],
+    "answer": 2,
+    "explanation": "Keys are placed wherever the hash function sends them, so a hash table has no order. The other three statements are true.",
+    "high_yield": false,
+    "tags": [
+      "wrong-statement"
+    ],
+    "source_pattern": "wrong statement about hashing"
+  },
+  {
+    "id": "B-ds_hash-029",
+    "section": "B",
+    "topic": "ds_hash",
+    "difficulty": "easy",
+    "question": "A hash function is used to",
+    "options": [
+      "map a key to an index of the hash table",
+      "sort the keys before they are stored",
+      "remove duplicate keys from the table",
+      "count the number of keys in the table"
+    ],
+    "answer": 0,
+    "explanation": "The hash function takes a key and returns the slot number where it should be stored or looked up.",
+    "high_yield": false,
+    "tags": [
+      "hash-function"
+    ],
+    "source_pattern": "hash function definition"
+  },
+  {
+    "id": "B-ds_hash-030",
+    "section": "B",
+    "topic": "ds_hash",
+    "difficulty": "medium",
+    "question": "In which collision resolution technique are all the keys stored inside the hash table array itself?",
+    "options": [
+      "Separate chaining",
+      "Chaining with sorted lists",
+      "Bucket overflow lists",
+      "Open addressing"
+    ],
+    "answer": 3,
+    "explanation": "Open addressing (linear probing, quadratic probing, double hashing) finds another slot in the same array. Chaining keeps colliding keys in lists outside the array.",
+    "high_yield": false,
+    "tags": [
+      "open-addressing"
+    ],
+    "source_pattern": "open addressing vs chaining"
   }
 ]

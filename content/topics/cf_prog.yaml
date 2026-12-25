@@ -1,0 +1,146 @@
+id: cf_prog
+title: "Concepts of Programming: Algorithms, Flowcharts & Constructs"
+section: A
+group: Computer Fundamentals
+summary: Language-neutral programming theory as asked in C-CAT Section A - what an algorithm is and its properties, flowchart symbols, the three basic constructs, loops, variables, constants and data types, operators, kinds of error and debugging, and the definitions of function and array. Theory one-liners only; code tracing belongs to Section B.
+est_minutes: 43
+concepts:
+  - heading: How C-CAT asks this topic
+    body_md: |
+      "Concepts of Programming" sits with Computer Fundamentals in **Section A**. The questions are **definitions and recognition**, answered in about 30 seconds: "which symbol shows a decision?", "which loop runs at least once?", "what kind of error is a missing semicolon?".
+
+      - No real Section A question with code or pseudocode tracing has been reported. Actual code-output questions are in Section B (C and C++).
+      - At most you may meet a one-line item such as the value of 17 % 5 or how many times a simple loop runs.
+      - Expect 1-2 questions from this chapter.
+  - heading: Algorithm and problem solving
+    body_md: |
+      An **algorithm** is a **finite sequence of clear, step-by-step instructions** to solve a problem. It does not depend on any programming language.
+
+      **Properties of a good algorithm**
+
+      | Property | Meaning |
+      |---|---|
+      | Finiteness | It stops after a limited number of steps |
+      | Definiteness | Every step is clear and unambiguous |
+      | Input | Zero or more inputs |
+      | Output | At least one output |
+      | Effectiveness | Every step is basic enough to be carried out |
+
+      **Steps of program development (in order):** understand and define the problem, design the algorithm (or flowchart), write the code, test and debug.
+
+      The **first step is always understanding/defining the problem**, never writing code.
+
+      **Pseudocode** is an informal, English-like description of an algorithm. It follows no language's syntax and cannot be compiled.
+  - heading: Flowchart and its symbols
+    body_md: |
+      A **flowchart** is a **pictorial (diagram) representation of an algorithm**.
+
+      | Symbol | Name | Used for |
+      |---|---|---|
+      | Oval | Terminal | Start and Stop |
+      | Parallelogram | Input/Output | Reading input, printing output |
+      | Rectangle | Process | Calculation, assignment |
+      | Diamond | Decision | Testing a condition (Yes/No branches) |
+      | Arrows | Flow lines | Direction of flow of control |
+      | Small circle | Connector | Joining one part of a flowchart to another |
+  - heading: The three basic constructs
+    body_md: |
+      Any program can be written with three control structures:
+
+      - **Sequence:** statements run one after another, in order.
+      - **Selection (decision):** one path is chosen by a condition, for example if-else and switch.
+      - **Iteration (looping/repetition):** statements repeat while a condition holds, for example for, while and do-while.
+  - heading: Loops
+    body_md: |
+      | Loop | Condition checked | Note |
+      |---|---|---|
+      | for | Before the body (entry-controlled) | Best when the number of repetitions is known |
+      | while | Before the body (entry-controlled) | May run zero times |
+      | do-while | After the body (exit-controlled) | **Runs at least once** |
+
+      - **break:** leaves the loop immediately.
+      - **continue:** skips the rest of the current iteration and goes to the next one.
+      - **Nested loop:** a loop inside another loop.
+      - **Infinite loop:** a loop whose condition never becomes false.
+      - A loop that starts at i = 1 and repeats while i <= 5, adding 1 each time, runs 5 times.
+  - heading: Variables, constants, data types, keywords and identifiers
+    body_md: |
+      - **Variable:** a named memory location whose value **can change** during execution.
+      - **Constant:** a value that **does not change** during execution.
+      - **Data type:** tells what kind of value is stored. int for whole numbers (age, count), float for numbers with a fraction (3.75), char for a single character, boolean for true/false.
+      - **Primitive (basic) data types:** int, char, float, double. **Non-primitive:** array, structure, stack, queue.
+      - **Keyword:** a reserved word with a fixed meaning (if, while, return). It cannot be used as a variable name.
+      - **Identifier:** the name a programmer gives to a variable, function or array.
+  - heading: Operators
+    body_md: |
+      | Kind | Examples | Result |
+      |---|---|---|
+      | Arithmetic | + - * / % | a number |
+      | Relational (comparison) | < > <= >= == != | true or false |
+      | Logical | && (AND), \|\| (OR), ! (NOT) | true or false |
+      | Assignment | = | stores a value |
+
+      - **%** is the modulus operator and gives the **remainder**: 17 % 5 = 2, 5 % 2 = 1.
+      - **=** assigns a value; **==** compares two values.
+      - Precedence: multiplication and division are done before addition and subtraction. 2 + 3 * 4 = 14.
+  - heading: Errors and debugging
+    body_md: |
+      | Error | Cause | When it shows |
+      |---|---|---|
+      | Syntax error | Breaking the grammar of the language: missing semicolon, misspelt keyword | At compile time, reported by the compiler |
+      | Runtime error | An illegal operation during execution, such as division by zero | While the program runs |
+      | Logical error | Wrong logic or formula | No error message; the **output is wrong** |
+
+      **Debugging** is the process of finding and removing errors (bugs) from a program.
+  - heading: Function, array and recursion
+    body_md: |
+      - **Function:** a named block of code that performs a specific task and can be called whenever needed. It avoids repeating code.
+      - **Array:** a collection of elements of the **same data type** stored under one name; each element is reached by its index.
+      - **Recursion:** a function calling itself. Such a function is a recursive function.
+  - heading: Programming paradigms and tools
+    body_md: |
+      - **Procedural programming:** the program is a set of procedures (functions) called in order, for example C.
+      - **Object-oriented programming (OOP):** the program is built from **objects** that combine data and the functions that work on it, for example C++ and Java.
+      - **Functional programming:** the program is built by applying functions, avoiding changes to data.
+      - **IDE (Integrated Development Environment):** one program with an editor, build (compile/run) tools and a debugger. Examples: Visual Studio Code, Eclipse, PyCharm. **Git is not an IDE**; it is a version control tool.
+formulas: []
+shortcuts:
+  - "Flowchart shapes in one line: oval starts and stops, parallelogram reads and prints, rectangle calculates, diamond decides."
+  - "Error type in one line: will not compile is syntax, stops while running is runtime, runs but wrong answer is logical."
+  - do-while is the only loop that is sure to run at least once.
+  - break gets out of the loop; continue stays in the loop and moves to the next pass.
+worked_examples:
+  - problem: Which flowchart symbol is used to show a decision?
+    solution_md: A condition with Yes/No branches is drawn in a **diamond**. Rectangle is for processing, parallelogram for input/output, oval for Start/Stop.
+  - problem: A program compiles and runs without any error message but prints a wrong total. Which type of error is it?
+    solution_md: It compiled, so it is not a syntax error. It did not stop while running, so it is not a runtime error. Wrong output from a running program is a **logical error**.
+  - problem: Which loop executes its body at least once even if the condition is false?
+    solution_md: The **do-while** loop, because it checks the condition after the body. for and while check first and may not run at all.
+  - problem: Which of the following is NOT a primitive data type - int, char, array, float?
+    solution_md: int, char and float are basic built-in types. An **array** is a non-primitive (derived) type.
+  - problem: What is the value of 17 % 5?
+    solution_md: 17 = 5 x 3 + 2. The % operator gives the remainder, so the answer is **2** (3 is the quotient).
+  - problem: What is the first step in solving a problem using a computer?
+    solution_md: "**Understanding and defining the problem.** Designing the algorithm, coding and testing come after it, in that order."
+traps:
+  - Mixing up the parallelogram (input/output) and the rectangle (process).
+  - Choosing a circle for Start/Stop. Start/Stop is an oval; the small circle is a connector.
+  - Mixing up break (leaves the loop) and continue (skips to the next pass).
+  - Calling a wrong-output program a syntax error. A program with a syntax error does not run at all.
+  - Giving the quotient for the % operator. 17 % 5 is 2, not 3.
+  - Mixing up = (assignment) and == (comparison).
+  - Mixing up keyword (reserved by the language) and identifier (name chosen by the programmer).
+  - Thinking an algorithm must be written in a programming language. It is language-independent.
+  - Picking "write the code" as the first step of problem solving.
+  - Saying an array can hold values of different data types. All its elements have the same type.
+high_yield:
+  - Definition of an algorithm and its properties (finiteness, definiteness, input, output, effectiveness).
+  - "Flowchart symbols: diamond = decision, oval = start/stop, parallelogram = input/output, rectangle = process."
+  - The first step of problem solving is to understand and define the problem.
+  - "The three basic constructs: sequence, selection, iteration."
+  - do-while runs at least once; for is used when the count is known; break versus continue.
+  - Syntax error versus logical error versus runtime error; debugging.
+  - Primitive (int, char, float) versus non-primitive (array) data types.
+  - Keywords are reserved words; identifiers are programmer-given names.
+  - "Definitions of variable, constant, function and array; % gives the remainder."
+quiz_ids: [A-cf_prog-001, A-cf_prog-002, A-cf_prog-004, A-cf_prog-007, A-cf_prog-008, A-cf_prog-009, A-cf_prog-010, A-cf_prog-014, A-cf_prog-017, A-cf_prog-019, A-cf_prog-024, A-cf_prog-026, A-cf_prog-028, A-cf_prog-032, A-cf_prog-033]

@@ -2,172 +2,143 @@ id: q_ratio
 title: Ratio, Proportion & Partnership
 section: A
 group: Quantitative Aptitude
-summary: "Ratio is the tool for sharing, comparing and mixing. This chapter builds it from the idea of a common unit, then takes you through proportion, compound ratios, ages, partnership with unequal capital and time, alligation and repeated replacement, each rebuilt from first principles so the formulas can be derived again in the exam hall."
-est_minutes: 55
+summary: "Two R.S. Aggarwal chapters that each give about one question per paper. Ratio: divide a sum, combine A:B with B:C, a% of x = b% of y, ratio after adding a constant. Partnership (in all three real papers, one item repeated word for word): profit is shared in the ratio of capital x time."
+est_minutes: 40
 concepts:
-  - heading: "Why ratio matters and how C-CAT tests it"
+  - heading: "What the paper asks"
     body_md: |
-      Ratio is the quiet engine behind a large part of the quantitative section. Whenever a question divides money, compares two ages, mixes two liquids, shares profit among partners or scales a recipe, it is using ratios. If you handle ratios comfortably, you will also find averages, mixtures, time and work, and speed problems easier, because those chapters are ratio ideas dressed in different words.
+      Real papers carry **one ratio question and one partnership question**, each a one-minute item with clean numbers.
 
-      The question types commonly reported for this topic are quite predictable. You will see a sum divided in a given ratio, a three-way ratio linked through a common term, ages that are in a given ratio now and another ratio after some years, a mixture to which water is added, partnership where capital and time both differ, a pair of prices mixed to get a target price, and a repeated replacement problem. Almost all of them can be done in under a minute once the setup is right, and almost all the mistakes come from a wrong setup rather than wrong arithmetic.
+      | Chapter | Types seen in real papers and recalls |
+      |---|---|
+      | Ratio | sum divided among four people in a given proportion with "C gets Rs 1000 more than B"; "15% of x = 20% of y, find x : y"; boys to girls 2 : 3 with 20 boys; "which ratio equals 2 : 3" |
+      | Partnership | A starts alone, B joins after some months, profit ratio given, find B's capital (2017 and again 2019); A and B invest 3 : 5, C joins after 6 months with B's amount, find the profit ratio |
 
-      After reading this chapter you should be able to turn any sentence of this type into one equation or one table, to know in advance which of the six shapes you are dealing with, and to rebuild each formula yourself. The key habit is to introduce a single unknown multiplier k and let every quantity be a multiple of its ratio term, so that the problem collapses into one linear equation.
-
-  - heading: "What a ratio is and how to simplify it"
+      Other standard R.S. Aggarwal types at the same level: 2A = 3B = 4C, A : B and B : C to A : B : C, shares given as fractions of each other, ratio after adding a number to both terms, incomes and expenditures, coins, and in partnership the working partner's salary, capital withdrawn mid-year, and finding time or capital from the profit ratio.
+  - heading: "Ratio basics and the k-method"
     body_md: |
-      A ratio compares two quantities of the same kind by division. The ratio of 12 to 18 is written 12:18, and it says "for every 12 of the first there are 18 of the second". Because it compares by division, a ratio does not change if both terms are multiplied or divided by the same non-zero number: 12:18 is the same as 2:3. This is why we reduce a ratio to its lowest terms by dividing both sides by their highest common factor.
+      A ratio a : b compares two quantities of the same kind. Multiplying or dividing both terms by the same number does not change it (12 : 18 = 2 : 3), but **adding the same number to both terms does change it**.
 
-      Two conditions must hold before you compare. The quantities must be of the same kind, so you cannot form the ratio of a length to a weight, and they must be in the same unit. A ratio of 2 hours to 30 minutes is 120:30 = 4:1, not 2:30. A ratio has no unit of its own; it is a pure number written as a pair. The order matters too, since 2:3 and 3:2 are different statements. Always read the question for which quantity is mentioned first.
+      **k-method.** Write the quantities as multiples of one unknown: ratio 4 : 5 means 4k and 5k. Every ratio question then becomes one linear equation.
 
-      Ratios of fractions are easier after clearing denominators. To simplify 1/2 : 1/3 multiply both by 6 to get 3:2. To compare two ratios, such as 3:4 and 5:7, convert them to fractions and cross-multiply: 3 x 7 = 21 is bigger than 4 x 5 = 20, so 3:4 is the greater ratio. This cross-multiplication is the quick comparison tool that you will use again for proportion.
+      **Dividing a sum.** Add the terms to get the number of parts, find one part, multiply. Rs 3600 in 2 : 3 : 4 is 9 parts of Rs 400, so the shares are 800, 1200, 1600.
 
-  - heading: "Sharing a quantity in a given ratio"
+      **Difference given instead of total.** If the proportion is 4 : 3 : 6 : 5 and the third person gets Rs 1200 more than the second, then 6 - 3 = 3 parts = 1200, one part = 400, and any share follows.
+
+      **Ratio of fractions.** Multiply by the LCM of the denominators: 1/2 : 1/3 : 1/4 = 6 : 4 : 3.
+
+      **a% of x = b% of y** (or ax = by): x : y = b : a. The ratio is reversed.
+
+      **xA = yB = zC**: A : B : C = 1/x : 1/y : 1/z. For 2A = 3B = 5C this is 15 : 10 : 6.
+  - heading: "Combining ratios and proportion"
     body_md: |
-      The commonest ratio question divides a total in a given ratio. The method has only two steps. Add the ratio terms to get the total number of parts, then divide the total by that number to find the value of one part. Each share is its ratio term times the value of one part.
+      **A : B and B : C to A : B : C.** Make the common term equal. A : B = 2 : 3 and B : C = 4 : 5 become 8 : 12 and 12 : 15, so A : B : C = 8 : 12 : 15. For A : C only, multiply the fractions: (2/3) x (4/5) = 8/15.
 
-      Divide Rs 5400 among A, B and C in the ratio 2:3:4. The number of parts is 2 + 3 + 4 = 9, and one part is 5400 / 9 = Rs 600. So A gets 1200, B gets 1800 and C gets 2400, and the shares add back to 5400, which is your check. If the question only asks about one person, compute only that share: the smallest share of Rs 3600 divided in the ratio 2:3:4 is 3600/9 x 2 = Rs 800.
+      **Chained shares.** "P gets half of Q, Q gets one-third of R": start from the last person. R = 6, Q = 2, P = 1.
 
-      Sometimes the information comes the other way: one share is given and you must find the total. If B's share is Rs 1800 and the ratio is 2:3:4, then three parts equal 1800, so a part is 600 and the total is 9 x 600 = 5400. In algebraic form, you are setting the shares equal to 2k, 3k and 4k and solving for k from whatever number you are given. This k-method is the safest in every ratio problem. A father and son whose ages are in the ratio 7:2 and add to 54 have ages 7k and 2k, so 9k = 54, k = 6, and the father is 42.
+      **Proportion.** a : b = c : d means ad = bc (product of extremes = product of means).
 
-  - heading: "Proportion: four quantities in step"
+      | Name | Definition | Value |
+      |---|---|---|
+      | Fourth proportional to a, b, c | a : b = c : x | x = bc/a |
+      | Third proportional to a, b | a : b = b : x | x = b^2/a |
+      | Mean proportional between a and b | a : x = x : b | x = sqrt(ab) |
+
+      **Ratio after adding a constant.** Numbers 5k and 7k, 6 added to each, new ratio 3 : 4: (5k + 6)/(7k + 6) = 3/4, cross-multiply, k = 6.
+
+      **Terms changed by different percentages.** Multiply each term by its own factor: 4 : 5 : 6 raised by 25%, 40%, 50% becomes 5 : 7 : 9.
+
+      **Incomes and expenditures.** Incomes 4k, 3k; expenditures in ratio 3 : 2; equal savings S: (4k - S)/(3k - S) = 3/2.
+  - heading: "Partnership: capital x time"
     body_md: |
-      A proportion states that two ratios are equal: a:b = c:d, also written a:b :: c:d. The terms a and d are the extremes and b and c the means. The rule that unlocks nearly every proportion question is that the product of the extremes equals the product of the means, so ad = bc. The proof is one line: a/b = c/d, and multiplying both sides by bd gives ad = bc. Use it to find a missing term: if 3:5 = x:35, then 5x = 3 x 35 = 105, so x = 21.
+      Profit (or loss, or rent) is shared in the ratio of **capital x time** for each partner.
 
-      Three special names are used in examination questions. The **fourth proportional** to a, b, c is the number x such that a:b = c:x, so x = bc/a. For 4, 9 and 12 it is 9 x 12 / 4 = 27. The **third proportional** to a and b is the number x such that a:b = b:x, so x = b squared / a, which for 4 and 6 is 36/4 = 9. The **mean proportional** between a and b is the number x such that a:x = x:b, so x squared = ab and x is the square root of ab; between 9 and 16 it is 12.
+      | Situation | Ratio of profits |
+      |---|---|
+      | Same time | ratio of capitals |
+      | Same capital | ratio of times |
+      | Both differ | C1 x T1 : C2 x T2 |
+      | Partner joins after m months (year-end accounts) | his time is 12 - m months |
+      | Capital changes mid-year | add the pieces: 8000 x 6 + 6000 x 6 |
+      | Partner leaves after m months | his time is m months: 16000 x 6 against 12000 x 12 |
+      | Working partner gets x% of profit as salary | take the salary out first, split the rest by capital x time, then add the salary back to the working partner |
+      | Pasture rent | animals x months plays the role of capital x time |
 
-      Other helpful properties let you transform a proportion without destroying it. If a:b = c:d, then (a + b):b = (c + d):d, and (a - b):b = (c - d):d, and also a:(a + b) = c:(c + d). These are called componendo and dividendo, but you do not need the names, only the idea that the same operation applied to both fractions keeps the equality. They are useful in the rarer algebraic questions, and the cross-multiplication check works for all of them.
+      **Reverse questions.** Put the unknown in the same relation.
+      - Find capital: 6000 x 12 : B x 9 = 4 : 5 gives B = 10,000.
+      - Find when a partner joined: equal profits mean 24000 x 12 = 36000 x t, t = 8 months invested, so he joined after 4 months.
+      - Find the ratio of capitals from profits and times: capital = profit / time, so 3/6 : 4/8 : 5/12 = 6 : 6 : 5.
 
-  - heading: "Linking ratios and compound ratios"
-    body_md: |
-      Often two ratios are given with a common quantity in the middle: A:B = 2:3 and B:C = 4:5, and you must find A:B:C. The trick is to make the middle term the same in both ratios. B is 3 in the first and 4 in the second, so scale the first ratio by 4 and the second by 3: A:B = 8:12 and B:C = 12:15. Now B is the same number, and A:B:C = 8:12:15. The general rule is that the new value of the common term is the least common multiple of its two values, here 12, and each ratio is scaled to reach it.
-
-      A **compound ratio** is formed by multiplying corresponding terms. The compound of 2:3, 4:5 and 3:7 is (2 x 4 x 3) : (3 x 5 x 7) = 24:105, which reduces to 8:35. This is how you combine independent comparisons: if a table costs twice a chair and a sofa costs three times a table, the sofa to chair ratio is the compound of 3:1 and 2:1, which is 6:1. The same device appears in work and wages questions, in which the share is proportional to the product of number of workers, days and hours.
-
-      The **duplicate ratio** of a:b is a squared : b squared, and the **sub-duplicate** ratio is root a : root b. The **triplicate** ratio uses cubes. For instance, the duplicate ratio of 2:3 is 4:9. These terms appear in geometry-flavoured questions in which areas are in the duplicate ratio of the sides, and you should be able to translate the name into the operation at once.
-
-  - heading: "Ratios that change: ages and added quantities"
-    body_md: |
-      The ratio of two numbers does not survive adding the same amount to both. If A:B = 3:5 and you add 5 to each, you get 8:10 = 4:5, which is a different ratio, closer to 1:1. Adding the same quantity to both terms always moves the ratio toward 1:1. This is the origin of every age-after-years question, and the method is always the same: write the present ages as multiples of k, add the years to each, set up the new ratio as an equation and solve.
-
-      The present ages of two friends are in the ratio 5:7 and after 6 years they will be in the ratio 7:9. Write 5k and 7k. Then (5k + 6)/(7k + 6) = 7/9. Cross-multiply: 9(5k + 6) = 7(7k + 6), so 45k + 54 = 49k + 42, giving 4k = 12 and k = 3. The present ages are 15 and 21. You can verify: after 6 years they are 21 and 27, and 21:27 = 7:9. The younger is 15. For "years ago", subtract instead of adding. Always verify by plugging back, because ages questions are the ones where a sign mistake quietly produces a plausible but wrong answer.
-
-      A similar situation arises with mixtures to which a component is added. A 60-litre mixture has milk and water in the ratio 7:3, so milk is 42 L and water 18 L. How much water must be added to make the ratio 7:5? The milk does not change, so 42 L must now be 7 parts, meaning one part is 6 L and water must be 5 parts = 30 L. Water to add = 30 - 18 = 12 L. The principle is to hold fixed what does not change and use it to define one part.
-
-  - heading: "Partnership: capital multiplied by time"
-    body_md: |
-      A partnership is a business owned jointly. The partners earn a profit and share it in a way that is fair to what each contributed. The contribution has two parts: how much money each invested (capital) and how long it stayed invested (time). Money kept for twice as long earns twice as much, and twice the money for the same time also earns twice as much. So the profit is divided in the ratio of capital x time, which is the quantity called capital-months.
-
-      If two partners invest for the same period, the time cancels and profit is divided in the ratio of capitals: Rs 8000 and Rs 12000 means 2:3, and a profit of Rs 15000 gives the first partner 6000. If capitals are equal, the time decides. When both differ, multiply. Hari invests Rs 5000 for 8 months and Gita invests Rs 4000 for 12 months. Hari has 40000 capital-months and Gita 48000, which is 5:6. A profit of Rs 9900 gives Hari 9900 x 5/11 = Rs 4500.
-
-      A partner who joins later has fewer months. A invests Rs 12000 at the start of the year and B joins after 5 months with Rs 18000. At year end B's money has been in for 7 months. Capital-months: A 144000, B 126000. The ratio is 144:126 = 8:7. On a profit of Rs 15000, A gets 8000 and B gets 7000. For three or more partners, put all the capital-months in a row and reduce: 5000 for 12 months, 6000 for 9 months and 8000 for 6 months gives 60000 : 54000 : 48000 = 10:9:8. If a partner withdraws money part-way, split their investment into two periods and add the capital-months of each. In questions that mention a working partner who takes a commission first, subtract the commission from the profit before sharing the rest in the ratio.
-
-  - heading: "Mixtures and alligation"
-    body_md: |
-      Alligation is a fast method to find the ratio in which two items of different price, or different strength, must be mixed to give a desired mean. Suppose tea at Rs 30 per kg and Rs 45 per kg is mixed to be sold at Rs 36 per kg without profit. Per kg of cheaper tea you gain 36 - 30 = 6 relative to the mean; per kg of dearer tea you lose 45 - 36 = 9. For the mixture to average exactly 36, the total gain must equal the total loss. If you use x kg of cheaper and y kg of dearer, then 6x = 9y, so x : y = 9 : 6 = 3 : 2. This is the whole derivation of the rule: the cheaper and dearer quantities are in the ratio of the *opposite* differences from the mean.
-
-      Written as a rule: cheaper : dearer = (dearer - mean) : (mean - cheaper). It is often drawn as a cross, with the mean in the centre, cheaper price at the top left, dearer at the bottom left, and the differences read diagonally. The cross is a memory aid only; the idea underneath is "gain equals loss". Be careful to subtract the smaller from the larger in each case and to cross the differences, because the common mistake is to put the differences on the wrong sides and so reverse the ratio.
-
-      The same rule applies to concentrations. Mixing a 20% salt solution with a 50% salt solution to get 30% needs (50 - 30) : (30 - 20) = 20:10 = 2:1 of the weaker to the stronger. Water is an item of price (or strength) zero: milk at Rs 60 per litre is diluted to Rs 48 per litre by mixing water and milk in the ratio (60 - 48) : (48 - 0) = 12:48 = 1:4. Alligation also handles average-based questions, where the item is a group with a given average mark or age, and the ratio found is the ratio of group sizes.
-
-  - heading: "Replacement: draw and refill"
-    body_md: |
-      A container holds V litres of pure milk. You remove x litres and replace them with water, and then repeat the operation. After the first operation, the fraction of milk is (V - x)/V = 1 - x/V. The second removal takes out the same fraction of whatever is left, so the milk is multiplied by the same factor again. After n operations the milk remaining is V x (1 - x/V) to the power n.
-
-      A vessel has 40 litres of milk. Ten litres are drawn and replaced with water, and the operation is repeated. After the first, milk is 40 x 30/40 = 30 L. After the second, milk is 30 x 30/40 = 22.5 L, which agrees with the formula 40 x (3/4) squared = 22.5 L. The most common mistake is to subtract 10 each time, assuming that the second draw again removes 10 litres of milk. It does not, since the second draw removes 10 litres of the *mixture*, which contains only 75% milk, that is 7.5 litres of milk.
-
-      The related problems ask for the amount drawn each time or for the ratio at the end. If a 64-litre vessel of milk has 16 litres replaced three times, the milk left is 64 x (3/4) cubed = 27 litres, and the water is 37 litres. When the question gives the final ratio and asks for x, take the n-th root of the final fraction, set it equal to 1 - x/V, and solve. Because of the compounding of fractions, replacement questions always use multiplication, never repeated subtraction.
-
-  - heading: "Value-based ratios, coins and exam tactics"
-    body_md: |
-      Coin and note problems have a built-in trap: the ratio given is usually the ratio of the numbers of coins, but the total is a value in rupees. A purse holds Re 1, Rs 2 and Rs 5 coins in the ratio 6:3:2 and the total value is Rs 242. Let the numbers be 6k, 3k and 2k. Their values are 6k x 1 + 3k x 2 + 2k x 5 = 6k + 6k + 10k = 22k = 242, so k = 11, and the Rs 5 coins number 22. Convert each term to value (number x denomination) before you add. If the question instead gives the ratio of values, divide each term by the denomination to get counts.
-
-      Every ratio problem can be handled in four moves. Identify what each ratio term stands for (number, value, age, capital, litres). Write each quantity as a multiple of k. Convert the given information, whether a total, a difference, or a changed ratio, into a single equation. Solve and read off what the question asked, which is often not k itself but a multiple of it. Say the question to yourself in the form "what is asked?" before you answer, since many wrong options are k or the wrong share.
-
-      Finally, use the options and the divisibility check. If a total is divided in the ratio 2:3:4 and the shares are whole numbers, the total must be divisible by 9, so any option or intermediate number that breaks this is wrong. If the ages are in the ratio 7:2, the sum must be a multiple of 9. If a question is about whole objects such as coins or people, every answer must be an integer, and options that are fractions can be discarded immediately. A few seconds spent on the divisibility test often removes two options.
-
-  - heading: "If you remember only five things"
-    body_md: |
-      First, write quantities as multiples of a single k and let one equation fix k. Second, to share a total, add the parts and divide, and check that the shares add back to the total. Third, link ratios through the common term using the least common multiple, and compound ratios by multiplying terms across. Fourth, partnership is capital x time, in months, and alligation is gain equal to loss: cheaper to dearer is (dearer - mean) to (mean - cheaper). Fifth, replacement multiplies the remaining fraction each time, so the milk left is V x (1 - x/V) to the power n. With these five rules and the four-move routine you can attack all the common patterns of this topic quickly, and verify each answer by substituting it back into the story.
+      A **sleeping partner** only invests money; a **working partner** also manages the business and may be paid for it.
 formulas:
-  - name: One part
-    formula: "Part = Total / (sum of ratio terms)"
-    note: "Multiply by each term to get the shares; the shares must add back to the total."
+  - name: Share of a sum
+    formula: "Share = (own term / sum of terms) x total"
+    note: "If a difference of shares is given, divide it by the difference of the terms to get one part."
+  - name: Percent equation
+    formula: "a% of x = b% of y  =>  x : y = b : a"
+    note: "Same for ax = by. The ratio is the reverse of the coefficients."
+  - name: Equal products
+    formula: "xA = yB = zC  =>  A : B : C = 1/x : 1/y : 1/z"
+    note: "Multiply through by the LCM of x, y, z to clear fractions."
+  - name: Combining ratios
+    formula: "A : B = a : b, B : C = c : d  =>  A : B : C = ac : bc : bd"
+    note: "The common term B is made equal in both ratios."
   - name: Proportion
-    formula: "a:b = c:d  <=>  ad = bc"
-    note: "Product of extremes equals product of means; use it to find a missing term."
-  - name: Fourth, third and mean proportional
-    formula: "x = bc/a ; x = b^2/a ; x = sqrt(ab)"
-    note: "Fourth proportional to a, b, c; third proportional to a, b; mean proportional between a, b."
-  - name: Compound ratio
-    formula: "(a:b) x (c:d) = ac : bd"
-    note: "For A:B and B:C, scale B to the LCM of its two values first."
-  - name: Duplicate and sub-duplicate ratio
-    formula: "a^2 : b^2 ; sqrt(a) : sqrt(b)"
-    note: "Triplicate uses cubes."
-  - name: Ratio after adding the same number
-    formula: "(a + t) : (b + t)"
-    note: "Adding the same positive number to both terms moves the ratio towards 1:1."
+    formula: "a : b = c : d  =>  ad = bc"
+    note: "Fourth proportional bc/a; third proportional b^2/a; mean proportional sqrt(ab)."
   - name: Partnership
-    formula: "Share ratio = C1 x T1 : C2 x T2"
-    note: "C is capital and T is months invested; split the period when capital changes."
-  - name: Alligation
-    formula: "Cheaper : Dearer = (D - M) : (M - C)"
-    note: "M is the mean price or strength; water has price 0."
-  - name: Replacement
-    formula: "Left = V (1 - x/V)^n"
-    note: "x litres drawn and replaced n times; compare with V - n x, which is wrong."
+    formula: "Profit ratio = C1 x T1 : C2 x T2 : C3 x T3"
+    note: "C = capital, T = months invested. A partner who joins after m months of a year has T = 12 - m."
+  - name: Capitals from profits
+    formula: "Capital ratio = P1/T1 : P2/T2 : P3/T3"
+    note: "Used when profits and times are given and capitals are asked."
 shortcuts:
-  - "Link a three-way ratio through the common term by scaling (A:B = 2:3, B:C = 4:5 gives 8:12:15)."
-  - "For ages after t years, set (a k + t)/(b k + t) = c/d and solve for k; verify by plugging back."
-  - "In coin problems convert counts to value (count x denomination) before using the total value."
-  - "Check any proportion by cross-multiplying; it takes five seconds."
-  - "A total divided in ratio a:b:c into whole shares must be divisible by a+b+c; use it to cut options."
-  - "In mixtures, hold fixed the quantity that does not change and let it define one part."
-  - "For alligation, draw the cross: mean in the centre, take differences along the diagonals."
+  - "Start every ratio question by writing the quantities as multiples of k."
+  - "When a difference of two shares is given, work with the difference of their terms; you never need the total."
+  - "For 'A starts, B joins after m months, profit ratio p : q', B's capital = A's capital x 12 x q / (p x (12 - m))."
+  - "Cancel zeros and common factors before multiplying capital by time: 9000 x 12 : 12000 x 8 is 9 x 12 : 12 x 8 = 9 : 8."
+  - "Check a share answer by seeing that all shares add back to the total."
 worked_examples:
-  - problem: "Divide Rs 5400 among A, B and C in the ratio 2:3:4. What does B get? If the ratio had been given as 1/2 : 1/3 : 1/4 and the sum were Rs 5460, what would B get?"
+  - problem: "A sum is divided among A, B, C and D in the proportion 3 : 5 : 2 : 4. If B gets Rs 1500 more than C, what is D's share?"
     solution_md: |
-      First ratio: parts = 9, one part = 5400/9 = 600, so B = 3 x 600 = 1800.
-      Second ratio: clear the fractions by multiplying by 12 to get 6:4:3. Parts = 13, one part = 5460/13 = 420, so B = 4 x 420 = 1680.
-      Fractional ratios are always cleared with the LCM of the denominators before sharing.
-  - problem: "A:B = 2:3 and B:C = 4:5. If the sum of A, B and C is Rs 7000, find the share of C."
+      B - C = 5 - 2 = 3 parts = Rs 1500, so one part = Rs 500.
+
+      D = 4 x 500 = **Rs 2000**.
+  - problem: "If 25% of x = 40% of y, find x : y."
     solution_md: |
-      Make B the same: LCM of 3 and 4 is 12. A:B = 8:12 and B:C = 12:15, so A:B:C = 8:12:15.
-      Parts = 8 + 12 + 15 = 35. One part = 7000/35 = Rs 200.
-      C = 15 x 200 = Rs 3000.
-  - problem: "The present ages of two friends are in the ratio 5:7. After 6 years the ratio will be 7:9. Find the present age of the younger friend."
+      25x = 40y, so x/y = 40/25 = 8/5.
+
+      x : y = **8 : 5** (the reverse of 25 : 40 = 5 : 8).
+  - problem: "A starts a business with Rs 5000. After 4 months B joins him. At the end of the year the profit is divided in the ratio 5 : 6. What is B's capital?"
     solution_md: |
-      Ages 5k and 7k. Then (5k + 6)/(7k + 6) = 7/9.
-      Cross-multiply: 45k + 54 = 49k + 42, so 4k = 12 and k = 3.
-      Younger friend = 15 years, older = 21. Check: 21 and 27 give 21:27 = 7:9, as required.
-  - problem: "A invests Rs 12000 for 12 months. B joins 5 months later with Rs 18000. At the end of the year the profit is Rs 15000. Find each share."
+      A's money works 12 months, B's 8 months.
+
+      5000 x 12 : B x 8 = 5 : 6, so 8B x 5 = 60000 x 6 and B = **Rs 9000**.
+  - problem: "A and B invest in the ratio 4 : 7. C joins after 3 months with an amount equal to B's. How is the year-end profit shared?"
     solution_md: |
-      A: 12000 x 12 = 144000. B: 18000 x 7 = 126000.
-      Ratio 144:126 = 8:7, total 15 parts, one part = 1000.
-      A = 8000 and B = 7000.
-  - problem: "Tea at Rs 30 per kg and Rs 45 per kg is mixed to sell at Rs 36 per kg with no profit or loss. In what ratio are they mixed? How much of the dearer tea is needed for a 50 kg mixture?"
+      A = 4 x 12 = 48, B = 7 x 12 = 84, C = 7 x 9 = 63.
+
+      48 : 84 : 63 = **16 : 28 : 21**.
+  - problem: "A and B invest Rs 10,000 and Rs 15,000. A is the working partner and takes 20% of the profit as salary. Profit is Rs 6000. What does A get in all?"
     solution_md: |
-      Cheaper : dearer = (45 - 36) : (36 - 30) = 9:6 = 3:2.
-      In 50 kg the dearer tea is 2/5 of the mixture = 20 kg, and the cheaper is 30 kg.
-      Check: 30 x 30 + 20 x 45 = 900 + 900 = 1800 and 1800/50 = Rs 36 per kg.
-  - problem: "A vessel contains 40 litres of milk. 10 litres are removed and replaced by water, and then 10 litres of the mixture are removed and replaced by water again. How much milk is left?"
-    solution_md: |
-      Each operation multiplies the milk by (1 - 10/40) = 3/4.
-      Milk left = 40 x (3/4)^2 = 40 x 9/16 = 22.5 litres. Water = 17.5 litres.
-      Subtracting 20 litres to get 20 would be wrong, because the second draw removes mixture, not pure milk.
+      Salary = 20% of 6000 = Rs 1200. Remaining Rs 4800 is shared 2 : 3, so A gets Rs 1920.
+
+      A's total = 1200 + 1920 = **Rs 3120**.
 traps:
-  - "Splitting profit by capital alone when the investment periods differ, instead of by capital multiplied by months."
-  - "Crossing the alligation differences the wrong way, which gives the inverse of the correct ratio."
-  - "Reading a ratio of numbers as a ratio of values in coin problems, so the denominations are never multiplied in."
-  - "Assuming that adding the same number to both terms keeps the ratio, when it actually moves the ratio towards 1:1."
-  - "Using V - n x for repeated replacement instead of the compounding formula V (1 - x/V)^n."
-  - "Stopping at k when the question asks for a share, an age after some years, or the number of items of one kind."
-  - "Forgetting to bring both ratios to a common middle term before combining A:B and B:C."
-  - "Mixing units, such as hours and minutes or rupees and paise, within the same ratio."
+  - "Writing x : y = a : b for 'a% of x = b% of y'. The ratio is b : a."
+  - "Writing A : B : C = 2 : 3 : 5 for 2A = 3B = 5C. The ratio is of the reciprocals."
+  - "Joining A : B = 2 : 3 and B : C = 4 : 5 as 2 : 3 : 5 without making B equal."
+  - "Adding the constant to the ratio terms (5 : 7 becomes 11 : 13) instead of to 5k and 7k."
+  - "Using the months before a partner joined instead of the months he stayed: joining after 5 months of a year means 7 months."
+  - "Sharing profit by capital alone when the times differ."
+  - "Answering with the months invested when the question asks after how many months the partner joined."
+  - "Forgetting to add the managing salary to the working partner's share, or taking it after the split instead of before."
+  - "Giving the wrong person's share; the options usually contain all the shares."
 high_yield:
-  - "Ratio-after-adding and ratio-of-ages after some years."
-  - "Partnership with different investment periods and late joiners."
-  - "Alligation between two prices or two concentrations."
-  - "Mixture replacement done twice."
-  - "Linking A:B and B:C into A:B:C."
-quiz_ids: [A-q_ratio-002, A-q_ratio-006, A-q_ratio-007, A-q_ratio-008, A-q_ratio-009, A-q_ratio-010, A-q_ratio-011, A-q_ratio-012]
+  - "A starts with a given capital, B joins after m months, profit ratio given: find B's capital (repeated word for word in two real papers)."
+  - "Third partner joins after some months with an amount equal to another partner's: find the profit ratio."
+  - "Sum divided in a given proportion with the difference of two shares given."
+  - "a% of x = b% of y, find x : y; and 2A = 3B = 4C, find A : B : C."
+  - "A : B and B : C given, find A : B : C or one share."
+  - "Two partners, different capitals and different months: find one share."
+quiz_ids: [A-q_ratio-002, A-q_ratio-006, A-q_ratio-010, A-q_ratio-013, A-q_ratio-014, A-q_ratio-015, A-q_ratio-017, A-q_ratio-020, A-q_ratio-024, A-q_ratio-025, A-q_ratio-026, A-q_ratio-029, A-q_ratio-035, A-q_ratio-037]

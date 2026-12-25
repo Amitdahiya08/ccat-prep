@@ -1,188 +1,303 @@
 id: c_basics
-title: C Basics, Operators & Control Flow
+title: C Basics, Data Types, Operators & Control Flow
 section: B
 group: C Programming
-summary: 'A reading chapter on how C evaluates expressions: precedence and associativity, integer and float arithmetic, unsigned wrap-around, increments and short-circuit logic, bitwise tricks, loops, switch fall-through and printf/scanf. After it you should be able to trace any small output-prediction program line by line.'
-est_minutes: 62
+summary: Revision notes for the C output questions on literals, format specifiers, operators (short-circuit, comma, assignment, bitwise), sizeof, and the rules of if, switch, loops, break and continue.
+est_minutes: 45
 concepts:
-- heading: Why this chapter matters and how C-CAT tests it
+- heading: How C-CAT asks this topic
   body_md: |
-    Almost every C question in a C-CAT style paper has the same shape: a short program of five to fifteen lines, followed by "what is the output?". Nobody asks you to write code. They ask you to act as the compiler and the CPU for ninety seconds, and the whole skill is doing that without slipping. Most slips come from a small set of habits: reading an expression left to right as if C were arithmetic on paper, forgetting that integer division throws away the fraction, or missing a semicolon that turns a loop body into nothing.
+    Real Section B papers carry 10 to 15 C questions, and most are **"What is the output of the following code?"** on a 2 to 14 line snippet that tests exactly one rule. The four options are short outputs, and one of them is often **Compile time error**, **Garbage value**, **Runtime error** or **Linker error** (it is the right answer about one time in eight).
 
-    This chapter covers the machinery under those questions. We start with how an expression is grouped (precedence and associativity), then what each arithmetic operator really does to integers and floats, then the operators that change variables as a side effect (`++`, `--`, `=`), the logical and bitwise families, and finally the statements that control the order of execution: `if`, loops and `switch`. We close with `printf` and `scanf`, because the output is the only thing you are ever asked about.
+    From this chapter the papers repeat a small set of templates, often with only the numbers changed between sessions:
 
-    After reading, you should be able to do three things reliably. First, take an expression such as `2 + 3 * 4 % 5 - 1` and fully parenthesise it in your head. Second, predict what a variable holds after a sequence of `i++`, `++i` and compound assignments written as separate statements. Third, spot the handful of classic traps (`=` for `==`, a stray `;`, a missing `break`) in under ten seconds. Throughout, we assume a typical 64-bit Linux compiler such as gcc: `int` is 4 bytes, `long` and pointers are 8 bytes, and `char` is 1 byte.
-- heading: Expressions, operators and the idea of precedence
+    - short-circuit `&&` / `||` with a `++` on the right-hand side
+    - the comma operator and an assignment used as a value
+    - octal and hex literals added together (`0x10 + 010 + 10`)
+    - character subtraction (`'d' - 'a'`)
+    - one-line theory on format specifiers and on where `break` / `continue` are allowed
+    - bit operators: shift, XOR swap, `n & n-1`, precedence of shift
+    - `sizeof` not evaluating its operand
+
+    Assumed platform in all C questions: 64-bit GCC, `char` 1 byte, `short` 2, `int` 4, `long` 8, `float` 4, `double` 8, any pointer 8 bytes. Missing `#include` lines or `return` statements are never the point of a question.
+- heading: Language basics that are asked as one-liners
   body_md: |
-    An **expression** is a combination of operands (variables, constants) and operators that produces a value. The expression `a + b * c` has three operands and two operators, and the compiler must decide which operator grabs which operands. School arithmetic gives you BODMAS for that decision. C has the same idea, only with many more levels, and the formal name is **precedence**: an operator with higher precedence binds to its operands first.
+    - **Compiler** translates the whole source program to machine (object) code. **Linker** joins object code with library code into an executable. **Loader** brings the executable into memory.
+    - Every statement ends with a **semicolon** `;`.
+    - **Identifier rules:** letters, digits and underscore only; must not start with a digit; must not be a keyword; case-sensitive. `_count`, `total_2`, `Int` are valid. `2nd_value`, `my-var`, `int` are not.
+    - `unsigned x;` is valid and means `unsigned int x;` (when only `unsigned`, `short` or `long` is written, `int` is assumed).
+    - `sizeof` is an **operator** (and a keyword), not a function.
+    - `,` (comma) is an operator in C. `@` and `$` are not.
+- heading: 'Integer literals: decimal, octal, hexadecimal'
+  body_md: |
+    | Written as | Base | Example | Decimal value |
+    |---|---|---|---|
+    | no prefix | 10 | `20` | 20 |
+    | leading `0` | 8 (octal) | `020` | 16 |
+    | leading `0x` | 16 (hex) | `0x20` | 32 |
 
-    When two operators of the same precedence sit next to each other, precedence cannot decide, so C uses **associativity**. Left-to-right associativity means the left operator goes first, so `100 / 10 / 5` is `(100 / 10) / 5 = 2`, not `100 / (10 / 5) = 50`. Right-to-left associativity means the right operator goes first; assignment works this way, which is why `a = b = 7` first stores 7 in `b` and then copies that to `a`. The unary operators and the conditional `?:` are also right to left.
+    So `0x20 + 020 + 20` = 32 + 16 + 20 = **68**, and `010 + 10` = 8 + 10 = **18**.
 
-    The order you need to memorise, from tightest to loosest, is given below. Operators listed in one row share a level.
+    Convert each literal to decimal first, add, and only then look at the format specifier: `%d` prints decimal, `%x` prints hexadecimal (lower-case digits), `%o` prints octal. Example: `0xA + 012 + 10` = 10 + 10 + 10 = 30, and `%x` prints `1e`.
+- heading: Characters are small integers
+  body_md: |
+    A `char` holds an ASCII code: `'A'` = 65, `'a'` = 97, `'0'` = 48. Letters are consecutive, so
 
-    | Level | Operators | Associativity |
+    - `'e' - 'a'` = 4 (you never need the actual codes for a difference)
+    - `'A' + 2` is 67; printed with `%c` it is `C`, with `%d` it is `67`
+
+    Subtracting or adding characters is legal C. "Compilation error" is the usual wrong option.
+- heading: printf / scanf format specifiers
+  body_md: |
+    | Type | Specifier |
+    |---|---|
+    | `int` | `%d` |
+    | `unsigned int` | `%u` |
+    | `char` | `%c` |
+    | string | `%s` |
+    | `float` | `%f` |
+    | `double` | `%lf` (`%f` also works in printf) |
+    | `long double` | `%Lf` (capital L) |
+    | `long int` | `%ld` |
+    | hexadecimal / octal | `%x` / `%o` |
+
+    - The proper call for `float f; double d; long double ld;` is `printf("%f %lf %Lf", f, d, ld);`. `%llf`, `%ui`, `%un` do not exist.
+    - To print a percent sign: `printf("%%");`, `printf("%c", '%');` or `printf("%s", "%");`. A lone `printf("%");` is wrong.
+    - **`scanf` returns the number of items successfully read and assigned.** `printf("%d", scanf("%d %d", &i, &j));` prints `2` when two integers are typed.
+- heading: Arithmetic, precedence and integer division
+  body_md: |
+    Precedence, highest first (only the part that is tested):
+
+    | Level | Operators | Note |
     |---|---|---|
-    | 1 | postfix `++ --`, `()`, `[]`, `.`, `->` | left to right |
-    | 2 | prefix `++ --`, unary `+ -`, `! ~`, `*` (dereference), `&`, `sizeof`, casts | right to left |
-    | 3 | `* / %` | left to right |
-    | 4 | `+ -` | left to right |
-    | 5 | `<< >>` | left to right |
-    | 6 | `< <= > >=` | left to right |
-    | 7 | `== !=` | left to right |
-    | 8 | `&` then `^` then `\|` (three levels) | left to right |
-    | 9 | `&&` then `\|\|` (two levels) | left to right |
-    | 10 | `?:` | right to left |
-    | 11 | `= += -= *= /= %= <<= >>= &= ^= \|=` | right to left |
-    | 12 | `,` | left to right |
+    | 1 | `()` `[]` `->` `.` postfix `++` `--` | |
+    | 2 | `!` `~` prefix `++` `--` unary `-` `sizeof` | right to left |
+    | 3 | `*` `/` `%` | |
+    | 4 | `+` `-` | |
+    | 5 | `<<` `>>` | below `+` and `-` |
+    | 6 | `<` `<=` `>` `>=` | |
+    | 7 | `==` `!=` | above `&` |
+    | 8 | `&` then `^` then `|` | |
+    | 9 | `&&` then `||` | |
+    | 10 | `=` `+=` `-=` ... | right to left |
+    | 11 | `,` | lowest |
 
-    A useful memory picture: arithmetic first, then shifting, then comparing, then bit-twiddling, then logic, then the conditional, then assignment, with the comma at the very bottom. If you only remember that sentence, you can rebuild the table.
-
-    Here is a real trace. Take `int r = 2 + 3 * 4 % 5 - 1;`. The operators `*` and `%` share level 3 and go left to right, so first `3 * 4 = 12`, then `12 % 5 = 2`. Now the expression is `2 + 2 - 1`, and `+` and `-` share level 4, left to right, giving `4 - 1 = 3`. Running it prints 3. Compare `100 / 10 / 5` (gives 2) and `2 * 3 / 4`, which is `(2 * 3) / 4 = 6 / 4 = 1` in integer arithmetic, against `2 * (3 / 4)`, which is `2 * 0 = 0`. The same digits, a different answer, only because of grouping; I ran all four and the program printed `3 2 1 0`.
-- heading: Integer arithmetic, division and remainder
+    - `int / int` drops the fraction: `7 / 2` is 3, and `float r = 5 / 2;` stores 2.0 because the division is finished before the conversion.
+    - Relational and logical operators give the int **1 or 0**: `10 > 5 > 2` is `(10 > 5) > 2` = `1 > 2` = 0. `0 || 6` is 1, not 6. `!5` is 0, `!0` is 1, `!!7` is 1.
+- heading: Short-circuit, assignment as a value, comma, increment
   body_md: |
-    When both operands of `/` are integers, the result is an integer: the fraction is discarded by truncating toward zero. So `17 / 5` is 3 and `-17 / 5` is -3 (not -4). The remainder operator `%` is defined to match, so that `(a / b) * b + a % b == a` always holds. From that identity you can derive the sign rule: the result of `%` has the sign of the left operand (the dividend). For the numbers 17 and 5 the program printed `3 -3 2 -2 2` for `17/5, -17/5, 17%5, -17%5, 17%-5`. The last one is 2 because the dividend 17 is positive; the sign of the divisor does not matter. The `%` operator does not accept floating-point operands, so `5.5 % 2` is a compile error.
+    **Short-circuit.** `a && b`: if `a` is 0, `b` is not evaluated. `a || b`: if `a` is non-zero, `b` is not evaluated. Any `++` sitting in the skipped operand does not happen.
 
-    A common exam trap is to put the decimal point in the wrong place. `float r = 5 / 2;` stores 2.0, because the division is finished (as an integer division) before the result is converted for storage. To get 2.5, at least one operand must already be floating before the division happens: `5 / 2.0`, `5.0 / 2` or `(float)5 / 2`. A cast binds tighter than `/`, so `(float)a / b` converts only `a` first and then divides in floating point; `(float)(a / b)` would divide as integers first and cast the truncated answer, which is a very different thing.
+    ```c
+    int a = 0, b = 1;
+    if (a && ++b);        /* ++b skipped, b stays 1 */
+    int x = 1, y = 7;
+    if (x || ++y);        /* ++y skipped, y stays 7 */
+    ```
 
-    An integer constant that begins with `0` is octal and one that begins with `0x` is hexadecimal. So `010` is 8 and `0x1F` is 31, which the program confirmed by printing `8 31`. Writing `int x = 010 + 10;` therefore gives 18, a favourite way to catch candidates who read `010` as ten. Also note that a floating constant such as `1.5` has type `double`; appending `f` gives `float`. This matters for `sizeof` and for comparisons, as we will see shortly.
-- heading: Type promotion, unsigned wrap-around and casts
+    The `;` right after `if (...)` is an empty statement: legal, and the `printf` that follows always runs.
+
+    **Assignment is an expression.** Its value is the value stored. `if (x = 5)` assigns 5 and is true; `if (x = 0)` is false. `x = (y = 20) + 5;` gives y = 20, x = 25. `while (i -= 3)` subtracts first and loops while the result is non-zero.
+
+    **Comma operator.** Evaluates left to right and gives the last value; it has the lowest precedence of all.
+
+    - `a = (b, ++c, b + c);` does `++c`, then a = b + c.
+    - `a = (2, 5);` gives a = 5, but `b = 2, 5;` is `(b = 2), 5`, so b = 2.
+    - `x = 7, y++, x += y;` is three expressions done in order.
+
+    **Increment.** `i++` uses the old value and then adds 1; `++i` adds 1 first. `i++ + j++` on two *different* variables is well defined (old values are added). Changing the *same* variable twice in one expression (`x++ + ++x`) is **undefined behaviour**; when a paper offers that as an option, it is the answer.
+- heading: Bitwise operators
   body_md: |
-    Inside an expression, C never does arithmetic on anything smaller than an `int`. A `char` or `short` is first promoted to `int`, the operation is carried out, and only then is the result squeezed back if it is assigned to a small variable. This is why `char a = 100, b = 100; int c = a + b;` gives 200: there is no overflow, because the addition happened in `int`. Storing the same sum back in a signed `char` would be a different matter, since 200 does not fit in a signed 8-bit type.
+    | Operator | Meaning | Example (5 = 101, 3 = 011) |
+    |---|---|---|
+    | `&` | AND | `5 & 3` = 1 |
+    | `|` | OR | `5 | 3` = 7 |
+    | `^` | XOR | `5 ^ 3` = 6 |
+    | `~` | NOT | `~5` = -6 (`~x` = `-x - 1`) |
+    | `<<` | left shift | `5 << 3` = 40 (multiply by 2 three times) |
+    | `>>` | right shift | `5 >> 1` = 2 (halve, drop the remainder) |
 
-    For **unsigned** types the rule is clean: arithmetic is done modulo 2^n, where n is the number of bits. An `unsigned char` holds 0 to 255. If `unsigned char u = 200; u = u + 100;` then the true sum 300 is reduced modulo 256 and u holds 44; I checked that the program prints 44. Likewise `unsigned int x = 0; x--;` wraps to 2^32 - 1 = 4294967295, a value that C-CAT papers like to print with `%u`. Overflow on a *signed* type is undefined behaviour, so well-set questions avoid asking for it; if you see one, the expected answer is usually "undefined".
+    Precedence traps:
 
-    When the two operands of a binary operator have different types, the "smaller" one is converted to the "larger": int to long to float to double, and a signed value meeting an unsigned one of the same rank becomes unsigned. The last rule is the source of an old puzzle: `-1 < 1u` is false, because `-1` is converted to a huge unsigned number. Casts from a floating value to an integer always truncate toward zero: `(int)7.9` is 7 and `(int)-2.7` is -2, not -3. Casting never rounds.
+    - `+` and `-` are **above** the shifts: `x << 2 + 1` is `x << 3`.
+    - `==` is **above** `&`: `x & 1 == 0` is `x & (1 == 0)` = `x & 0` = 0.
+    - `-` is above `&`: `n & n - 1` is `n & (n - 1)`.
+    - `~` is unary, so it is done before any two-operand operator: with x = 6, `~x + 10 >> 1` is `((~x) + 10) >> 1` = `(-7 + 10) >> 1` = 1.
 
-    Characters are small integers, so `'A' + 2` is 67, which prints as `C` with `%c` and as `67` with `%d`. In C, a character constant such as `'a'` has type `int` (unlike C++), which is why `sizeof('a')` is 4 and not 1.
-- heading: Increment, decrement and assignment
+    Two idioms:
+
+    - **XOR swap:** `x = x ^ y; y = y ^ x; x = x ^ y;` swaps x and y. After only the first two steps, y holds the old x and x holds `x ^ y`.
+    - **`n = n & (n - 1)` clears the lowest 1 bit.** Repeating it until n is 0 counts the 1 bits of n (13 = 1101 gives 3).
+- heading: sizeof
   body_md: |
-    The operators `++` and `--` change a variable by one, and they come in two flavours. In the **postfix** form `i++` the value of the expression is the *old* value of `i`, and the increment happens as a side effect around that point. In the **prefix** form `++i` the variable is incremented first and the expression has the *new* value. If the result is not used (for instance in the third slot of a `for` header) the two are interchangeable.
+    `sizeof` gives the size in bytes of a type or of the type of an expression. **The expression is not evaluated.**
 
-    The safe way to learn this is to trace separate statements. Start with `int i = 1;`. Then `int a = i++;` stores 1 in `a` and leaves i at 2. Next `int b = i++ * 2;` computes `2 * 2 = 4` using the old value, then bumps i to 3. Finally `int c = ++i * 2;` raises i to 4 first and gives `4 * 2 = 8`. The program printed `1 4 8 4` for a, b, c, i, exactly matching that story.
+    ```c
+    int a = 2, b = 3, c = 20;
+    printf("%d ", (int)sizeof(c *= a + b));   /* 4 */
+    printf("%d", c);                          /* still 20 */
+    ```
 
-    What you should not do is modify the same variable twice in one expression, as in `i++ + ++i` or `a[i] = i++`. The language does not say which side is evaluated first, so the behaviour is undefined, and a well-written exam either avoids it or has the answer "unspecified/undefined". If you meet it with the option "compiler dependent", that is typically the intended answer.
-
-    Assignment is itself an operator that yields a value, namely the value just stored. That is why `a = b = 7` works and why `if (x = 5)` is legal: it stores 5 in `x` and then tests the 5, which is nonzero and so true. Compound assignments such as `a *= 3 + 2` mean `a = a * (3 + 2)`: the entire right-hand side is evaluated first. With `a = 4`, you get 20, not 14.
-- heading: Relational, logical and conditional operators
+    Real papers state "assume int is 4 bytes" when the answer needs it, and put the 2-byte answer among the wrong options.
+- heading: if, switch and loops
   body_md: |
-    Relational and equality operators produce an `int`: 1 for true and 0 for false. Because their result is an int, chaining them does not do what mathematics suggests. `10 > 5 > 2` is `(10 > 5) > 2`, that is `1 > 2`, which is 0. The same thing happens with `c > b > a`. If you see two comparison operators in a row in an exam, parenthesise left to right and evaluate with 0s and 1s.
+    **switch**
 
-    The logical operators `&&` and `||` have a property that matters more than anything else about them: they **short-circuit**. `a && b` evaluates `a` first; if `a` is 0 the answer must be 0 and `b` is never evaluated, so any side effect in `b` does not happen. Symmetrically, `a || b` skips `b` when `a` is nonzero. In my test, with `a = 0, b = 5`, the statement `if (a && ++b)` left `b` at 5, while `if (a || ++b)` ran the increment and printed `y` with b at 6. Whenever a question mixes `&&` or `||` with `++`, ask first which side actually runs.
+    - The control expression must be of an **integer type: `int` or `char`**. `float`, `double` and strings give a compile time error.
+    - Execution starts at the matching `case` and **falls through** following cases until a `break`.
+    - `default` runs when nothing matches; it may be written anywhere.
 
-    The ternary `cond ? x : y` evaluates `cond`, then only the chosen branch. It associates right to left, so `p > 3 ? p > 4 ? 100 : 200 : 300` with p = 5 is `p > 3 ? (p > 4 ? 100 : 200) : 300` and gives 100. The negation `!` turns any nonzero value into 0 and 0 into 1, so `!!7` is 1.
+    **Loops**
 
-    The **comma operator** evaluates its left operand, discards it, and yields the right operand. It has the lowest precedence of all, and that fact produces two lines that look alike but differ: `b = (2, 5);` stores 5, while `b = 2, 5;` is parsed as `(b = 2), 5;` and stores 2. Do not confuse this operator with the commas that separate declarators or function arguments; those are just punctuation.
-- heading: Bitwise operators and the precedence trap
+    - `for (init; cond; update)`: `init` runs once; then `cond`, body, `update`, `cond`, body, `update`, ... With `printf` in all three places, `for (printf("A"); i < 2; printf("C")) { printf("B"); i++; }` prints `ABCBC`.
+    - A `;` straight after the loop header is an empty body: `for (i = 0; i < 3; i++);` just counts, and the next statement runs once with i = 3.
+    - `do { } while (cond);` runs the body **at least once**, because the test is at the bottom.
+    - `while (n--)` tests the old value and then decrements, so the body sees n - 1.
+
+    **break and continue**
+
+    | | `for` / `while` / `do-while` | `switch` | plain `if` |
+    |---|---|---|---|
+    | `break` | allowed (leaves the loop) | allowed (leaves the switch) | **not allowed** |
+    | `continue` | allowed (next iteration) | **not allowed** | **not allowed** |
+
+    - `break` leaves only the nearest enclosing loop or switch.
+    - In a `for` loop, `continue` jumps to the update expression. Statements written after an unconditional `continue` are never executed.
+    - `break` inside an `if` is fine when that `if` is itself inside a loop or switch. Outside both it is a compile time error.
+
+    **goto** can jump only to a label in the **same function**. A jump to a label in another function does not compile.
+- heading: When the answer is "Compile time error"
   body_md: |
-    The bitwise operators work on the individual bits of integers. `&` keeps a bit only if it is set in both, `|` keeps it if it is set in either, `^` keeps it if it is set in exactly one, and `~` flips every bit. The shifts `<<` and `>>` slide the bits; shifting left by n multiplies by 2^n and shifting right by n divides by 2^n (rounding down for positive values). With `x = 12` (binary 1100) and `y = 10` (1010) the program printed `x&y = 8`, `x|y = 14`, `x^y = 6`, `~x = -13`, `1<<4 = 16`, `64>>2 = 16`.
+    - Assigning to something that is not a variable (not an lvalue): `y++ = 30;`, `5 = x;`, `(a + b) = 7;`.
+    - `break` outside a loop or switch; `continue` outside a loop.
+    - `switch` on a `float`.
+    - `goto` to a label that is in another function.
 
-    The result `~12 = -13` surprises many people. On a two's-complement machine, flipping all bits of n gives -(n + 1). So `~5` is -6, `~0` is -1 and `~12` is -13. This identity is worth keeping: it is the quickest way to answer any `~` question.
-
-    Three little tricks recur. The test `n & 1` isolates the lowest bit, so it is 1 for odd numbers and 0 for even ones. The expression `n & (n - 1)` clears the lowest set bit; a positive n is a power of two exactly when `(n & (n - 1)) == 0`, and my run gave 0 for n = 32 but 32 for n = 40 (since 40 & 39 = 32). Finally, `a ^= b; b ^= a; a ^= b;` swaps two integers with no temporary; starting from 5 and 9 it ends at 9 and 5.
-
-    Now the trap. The bitwise operators have *lower* precedence than `==`. So `z & 1 == 0` parses as `z & (1 == 0)`, that is `z & 0`, which is always 0. With `z = 6` the unparenthesised form printed 0, while `(z & 1) == 0` printed 1. An exam question that says `if (x & 1 == 0)` with `x = 4` therefore takes the else branch and prints "odd". Whenever you see `&`, `|` or `^` mixed with a comparison, add the parentheses the programmer forgot.
-- heading: Loops, break and continue
-  body_md: |
-    C has three loops. The `while (cond) body` form tests first and may run zero times. The `do body while (cond);` form runs the body once before it tests, so it runs at least once even when the condition is false from the start; note the semicolon at its end. The `for (init; cond; step) body` form is shorthand for init, then a while loop with the step at the end of each pass. Any of the three header parts may be empty, and the init and step parts can hold several comma-separated expressions: `for (i = 0, j = 10; i < j; i += 3, j -= 2)` printed `(0,10) (3,8)` and then stopped, because at the third test i = 6 and j = 6 and `6 < 6` is false.
-
-    Two jump statements alter this flow. `break` leaves the innermost enclosing loop (or switch) at once. `continue` abandons the rest of the current pass and jumps to the next iteration; in a `for` loop that means going to the step expression, then the test. The loop `for (k = 1; k <= 10; k++) { if (k % 3 == 0) continue; if (k > 7) break; printf("%d ", k); }` prints `1 2 4 5 7`, skipping 3 and 6, and breaks at k = 8, so k is 8 after the loop. Questions love to print the loop variable after the loop, so remember its final value: it is the first value for which the condition failed, or the value at the `break`.
-
-    The single most famous slip is `for (i = 0; i < 3; i++);`. The semicolon right after the parenthesis is an empty statement, so the loop spins three times doing nothing, and the next line runs once with i = 3. The same applies to `while (cond);` where the loop may never terminate. A `{ ... }` block after such a line is just an ordinary block that runs once.
-
-    For nested loops, `break` only exits the loop it is written in. If the inner loop has `if (j == 1) break;` and the outer loop runs three times, the inner loop contributes one pass per outer pass: three in total.
-
-    A standard loop worth knowing by heart is digit extraction: `while (n) { s += n % 10; n /= 10; }` adds the digits of n. For 4921 it gives 4 + 9 + 2 + 1 = 16, as the program verified. Reversing a number or counting its digits uses the same two lines.
-- heading: The switch statement and fall-through
-  body_md: |
-    `switch (expr)` evaluates the integer expression once and jumps to the `case` label with the matching constant. It does not stop at the next label: execution simply continues through every following statement until a `break` or the closing brace. This behaviour is called **fall-through** and is by far the most examined feature of `switch`. With `g = 2` and the cases `1: "one "`, `2: "two "`, `3: "three " break;`, `4: "four "`, the output is `two three `, since case 2 falls into case 3, where the `break` stops it.
-
-    The `default` label catches values that match no case, and it may appear anywhere, not only at the end. When it is not last, fall-through still applies in the order the labels are *written*. Using `switch (9)` with `case 1: "a "`, `default: "d "`, `case 2: "b "`, no label matches 9, control jumps to `default`, prints `d`, and then falls into `case 2`, printing `b`. The output was `d b `. A reliable method: mark the entry point on the page, then read down, printing everything, until you reach a `break`.
-
-    The case labels must be integer *constant* expressions, so `case x:` with a variable `x` is an error, and two cases may not have the same value. The controlling expression must be an integer type (a `char` is fine), not a float or a string. Declarations right after a case label need braces. If no case matches and there is no default, the whole switch is skipped.
-- heading: printf, scanf and what they return
-  body_md: |
-    `printf` writes formatted text. Each `%` in the format string starts a **conversion specification** that consumes the next argument: `%d` for an int, `%u` unsigned, `%ld` long, `%f` double, `%c` a character, `%s` a string, `%x` and `%X` hexadecimal in lower and upper case, `%o` octal, `%e` scientific notation, `%p` a pointer, `%zu` for a `size_t` (the type of `sizeof`) and `%%` for a literal percent sign. Between the `%` and the letter you can add flags and a width: a number gives the minimum field width, `-` left-aligns, `0` pads with zeros, `+` forces a sign and `.n` gives the number of digits after the decimal point (or the maximum characters of a string). One run of mine printed `[  3.14] [42    ] [000042] [+7] [   ab] [ab   ] [A] [%] [ff] [377]` for the specifications `%6.2f`, `%-6d`, `%06d`, `%+d`, `%5s`, `%-5s`, `%c`, `%%`, `%x`, `%o`.
-
-    An often forgotten fact is that `printf` returns the number of characters it printed. So `int r = printf("hello\n");` stores 6. This leads to the classic puzzle `printf("%d", printf("%d", 123));`. The inner call runs first, printing `123` and returning 3, and the outer call then prints that 3, so the combined output is `1233`. Evaluate nested calls from the inside out.
-
-    `scanf` reads input according to a format and needs the **addresses** of the variables (`&n`), except for arrays that are read with `%s`. It returns the number of items successfully assigned, or EOF if input ended first. To see this without a keyboard, `sscanf("12 abc", "%d %d", &a, &b)` returns 1: the first conversion matched 12, the second failed on `abc`, and `b` is left unchanged. The `%s` conversion stops at the first whitespace, so it can never read a sentence with spaces; `gets` is removed from the language and `fgets` is the safe reader.
-
-    A mismatch between a specifier and its argument, such as `%d` with a `double`, is undefined behaviour: exam writers usually avoid asking for the output, or the key says "garbage". Equality of floats is another trap: `float f = 0.1;` stores a rounded `float`, while the constant `0.1` is a `double`, so `f == 0.1` is false and `f == 0.1f` is true. My program printed `0 1` for those two comparisons.
-- heading: Attacking C-CAT output questions in under a minute
-  body_md: |
-    There are a few question patterns that account for most of the C basics items, and each has a short drill. For **precedence chains**, rewrite the expression with parentheses, always working from the highest level downwards; do not compute until the brackets are complete. For **increment sequences**, write a small table of the variables and update it line by line; never keep the values in your head. For **integer versus float division**, circle every `/` and ask what the types of its two operands are; if both are integers the result is truncated, whatever it is stored in later.
-
-    For **short-circuit questions**, underline the left operand of each `&&` and `||`, decide whether the right side is reached, and only then apply its side effect. For **loops**, run the first two iterations and the last one by hand, and look for a semicolon after the header. For **switch**, find the entry point, then read downward until a `break`. For **printf**, compute arguments first, then fill the format left to right; remember that `printf` evaluates its arguments before it prints a single character.
-
-    A final elimination trick: in output questions with four numeric options, two of them are normally the answers from a *wrong* habit (truncation ignored, `=` read as `==`, fall-through ignored). Work out which mistake each distractor encodes; if you computed an answer that matches a distractor, you have probably fallen into the trap yourself, so recheck that line before marking.
-- heading: If you remember only five things
-  body_md: |
-    First, precedence goes arithmetic, shift, relational, equality, bitwise, logical, conditional, assignment, comma, and equal levels follow associativity, which is left to right except for unary operators, `?:` and assignment. Second, integer division truncates toward zero, `%` takes the dividend's sign, and a float result needs a float operand before the division, not after.
-
-    Third, postfix gives the old value and prefix the new one, `&&` and `||` skip their right side when the left already decides, and `=` inside an `if` assigns. Fourth, `&`, `|` and `^` rank below `==`, so parenthesise them, and `~n` is `-(n + 1)`. Fifth, a `switch` falls through until `break`, `default` can be anywhere, a semicolon after a loop header makes the body empty, and `printf` returns the number of characters it wrote.
+    Not errors (common wrong picks): `if (a && ++b);` with its empty statement, `if (x = 1)`, `unsigned x;`, `'d' - 'a'`, `x++ + ++x` (it compiles; the result is undefined).
 formulas:
-- name: Quotient-remainder identity
-  formula: (a / b) * b + a % b == a
-  note: Holds for integers in C with truncation toward zero; gives the sign rule for % (sign of the dividend).
-- name: Bitwise complement
-  formula: ~n = -(n + 1)
-  note: Two's complement. So ~0 = -1, ~5 = -6, ~12 = -13.
-- name: Shift as scaling
-  formula: x << k = x * 2^k ; x >> k = floor(x / 2^k) for x >= 0
-  note: 1 << 4 = 16, 64 >> 2 = 16.
-- name: Unsigned wrap-around
-  formula: value stored = true result mod 2^bits
-  note: unsigned char 250 + 10 = 4; unsigned int 0 - 1 = 4294967295.
-- name: Power-of-two test
-  formula: n > 0 and (n & (n - 1)) == 0
-  note: n & (n - 1) clears the lowest set bit.
-- name: Ranges of integer types (typical)
-  formula: signed n-bit -2^(n-1) .. 2^(n-1)-1 ; unsigned 0 .. 2^n - 1
-  note: signed char -128..127, unsigned char 0..255, int -2147483648..2147483647.
+- name: Octal literal
+  formula: 0abc (base 8) = a*64 + b*8 + c
+  note: 010 = 8, 020 = 16, 040 = 32, 012 = 10.
+- name: Hex literal
+  formula: 0xab = a*16 + b
+  note: 0x10 = 16, 0x20 = 32, 0xA = 10, 0x7 = 7.
+- name: Bitwise NOT
+  formula: ~x = -x - 1
+  note: ~5 = -6, ~0 = -1.
+- name: Left shift
+  formula: x << n = x * 2^n
+  note: 8 << 2 = 32.
+- name: Right shift
+  formula: x >> n = x / 2^n (integer part)
+  note: For non-negative x. 40 >> 3 = 5.
+- name: Clear lowest set bit
+  formula: n & (n - 1)
+  note: Number of repetitions until n = 0 equals the number of 1 bits.
+- name: Character difference
+  formula: '''x'' - ''a'' = position of x in the alphabet, counted from 0'
+  note: '''d'' - ''a'' = 3, ''z'' - ''w'' = 3.'
 shortcuts:
-- Parenthesise first, calculate second; for chains of equal precedence go left to right (except assignment, unary, ?:).
-- For a++/++a puzzles, keep a two-column table of variable values and update it after every statement.
-- Any comparison chain a < b < c is (a < b) < c, so the last comparison is against 0 or 1.
-- An if with a single = is always true unless the assigned value is 0.
-- In a switch, find the entry label, then read downward until the first break.
-- For a loop with a semicolon after the header, the body is empty; the loop variable is printed only once afterwards.
-- Octal constants start with 0, so 010 is 8; hex starts with 0x.
-- ~n is -(n+1); n & 1 tests oddness; n & (n-1) clears the lowest set bit.
+- 'Octal/hex sums: convert every literal to decimal first, add, then apply the format specifier.'
+- 'For `&&` with a zero on the left, or `||` with a non-zero on the left, cross out the right-hand operand: nothing in it happens.'
+- See a `;` right after `if (...)` or `for (...)`? The next statement is outside it and runs once.
+- 'Comma expression in brackets: only the last value is assigned, but every earlier part is still executed.'
+- '`sizeof(expression)`: answer the size of the type and leave every variable unchanged.'
+- 'Mixed `<<` with `+`/`-`, or `&` with `==`: do the arithmetic/comparison first.'
 worked_examples:
-- problem: 'What does this print?  int a = 7, b = 3; printf("%d %d %.2f", a / b * b, a % b, (float)a / b);'
-  solution_md: |
-    Take the three arguments in order. The first is `a / b * b`. The operators `/` and `*` share a level and go left to right, so it is `(7 / 3) * 3`. Integer division gives 2, then `2 * 3 = 6`. The second is `7 % 3 = 1`. The third casts `a` to float before dividing, so it is `7.0f / 3 = 2.3333...`, shown with two decimals as `2.33`. Output: `6 1 2.33`. Note how the first value is not 7: the division truncated before the multiplication could restore it.
-- problem: 'int i = 2; int x = i++ + 3; int y = ++i * 2; printf("%d %d %d", x, y, i); What is the output?'
-  solution_md: |
-    Run the statements one by one with a table. Start: i = 2. Statement 1: `i++` supplies 2, so `x = 2 + 3 = 5`, then i becomes 3. Statement 2: `++i` makes i = 4 first and supplies 4, so `y = 4 * 2 = 8`. At the end i = 4. Output: `5 8 4`. Each statement modifies i only once, so the behaviour is well defined.
-- problem: 'int a = 0, b = 0, c; c = (a++ || b++) && ++a; printf("%d %d %d", a, b, c); Find the output.'
-  solution_md: |
-    The `&&` is lower than the parenthesised group, so the left operand of `&&` is `(a++ || b++)`. Inside, `a++` yields the old 0 and then makes a = 1. Since the left side of `||` is 0 (false), the right side must run: `b++` yields 0 and makes b = 1. So the group is `0 || 0 = 0`. The left operand of `&&` is 0, so `&&` short-circuits and `++a` never runs; a stays 1. Then c = 0. Output: `1 1 0`. The trap here is assuming `++a` executes.
-- problem: 'int x = 5; switch (x % 3) { case 0: printf("A"); case 1: printf("B"); break; case 2: printf("C"); default: printf("D"); }  What is printed?'
-  solution_md: |
-    `5 % 3 = 2`, so control enters at `case 2`, prints `C`, and with no `break` falls into `default`, printing `D`. The statement ends at the closing brace. Output: `CD`. A reader who thought `default` runs only when nothing matches would answer just `C`; that is the usual wrong choice.
-- problem: 'unsigned char c = 250; c += 10; printf("%d %d", c, (char)c + 1);  What is printed, assuming 8-bit char?'
-  solution_md: |
-    `c += 10` computes 260 in int, and storing into an unsigned char reduces modulo 256, giving 4. The first value is 4. For the second, `(char)c` is 4 (still representable), promoted to int and added to 1 gives 5. Output: `4 5`. The point to watch is that the addition itself is done in int, so no overflow occurs until the result is stored back.
-- problem: 'int n = 3; while (n--) printf("%d ", n); printf("| %d", n);'
-  solution_md: |
-    In the `while` test, `n--` yields the old value and then decrements. Pass 1: test sees 3 (true), n becomes 2, the body prints 2. Pass 2: test sees 2, n becomes 1, prints 1. Pass 3: test sees 1, n becomes 0, prints 0. Pass 4: test sees 0 (false), loop ends, but n has still been decremented to -1. Output: `2 1 0 | -1`. Forgetting that the decrement also happens on the failing test is the most common error here.
+- problem: |
+    Output?
+
+    ```c
+    int a, b = 4, c = 1;
+    a = (b, ++c, b + c);
+    printf("%d", a);
+    ```
+  solution_md: 'The comma operator works left to right: `b` (no effect), `++c` makes c = 2, then `b + c` = 6 is the value of the whole bracket. Output: **6**.'
+- problem: |
+    Output?
+
+    ```c
+    int p = 3, q = 9;
+    if (p || ++q);
+    printf("%d", q);
+    ```
+  solution_md: '`p` is non-zero, so `||` is already true and `++q` is skipped. The `if` has an empty body. Output: **9**.'
+- problem: |
+    Output?
+
+    ```c
+    int i = 0x11 + 011 + 11;
+    printf("%d\n", i);
+    ```
+  solution_md: '`0x11` = 17, `011` = 9, so i = 17 + 9 + 11 = **37**.'
+- problem: |
+    Output?
+
+    ```c
+    int i = 15;
+    while (i -= 5)
+        printf("%d ", i);
+    ```
+  solution_md: 'Each test first subtracts 5: 10 (print), 5 (print), 0 (stop). Output: **10 5**. 15 is never printed and 0 is never printed.'
+- problem: |
+    Output?
+
+    ```c
+    int x = 6, y = 3;
+    x = x ^ y;
+    y = y ^ x;
+    printf("%d %d", x, y);
+    ```
+  solution_md: 'x = 6 ^ 3 = 5 (110 ^ 011 = 101). y = 3 ^ 5 = 6. Output: **5 6**.'
+- problem: |
+    How many times is Z printed?
+
+    ```c
+    int n = -1;
+    while (n++ || n == 0)
+        printf("Z");
+    ```
+  solution_md: 'Test 1: `n++` is -1 (true, so `n == 0` is skipped), n becomes 0, print. Test 2: `n++` is 0 (false), n becomes 1; now `n == 0` is checked and is false. Loop ends. **1 time.**'
+- problem: 'In C, the `continue` statement cannot be used with: for / while / do-while / switch?'
+  solution_md: '`continue` means "go to the next iteration", so it needs a loop. Answer: **switch**. (For `break` the matching question has the answer **if**.)'
 traps:
-- '`=` instead of `==` inside an `if` compiles, assigns the value, and is true whenever that value is nonzero, so the else branch silently never runs.'
-- '`x & 1 == 0` parses as `x & (1 == 0)` because `==` outranks `&`, so the test is always false; write `(x & 1) == 0`.'
-- A semicolon after `for (...)` or `while (...)` makes the body an empty statement, so the real body runs once after the loop.
-- '`float f = 5 / 2;` divides as integers before converting, so f is 2.0; the cast or the decimal point has to be on an operand, not on the result.'
-- '`f == 0.1` is false for a `float f = 0.1` because the constant is a double with more precision; floating-point values should not be compared with `==`.'
-- '`b = 2, 5;` stores 2 because the comma operator has lower precedence than assignment, while `b = (2, 5);` stores 5.'
-- A missing `break` in a switch makes execution fall into the following case labels, including a `default` placed anywhere.
-- '`-7 / 2` is -3 and `-7 % 2` is -1 because C truncates toward zero; answers like -4 and 1 come from floor division as used in Python.'
-- 'A comparison chain such as `10 > 5 > 2` is evaluated as `(10 > 5) > 2`, comparing 1 with 2, so it is false.'
+- 'Reading `010` as ten. A leading zero means octal: `010` is 8.'
+- Giving `0 || 6` the value 6, or `4 && 9` the value 9. Logical operators give only 1 or 0.
+- Incrementing the right-hand operand of a short-circuited `&&` / `||`.
+- Choosing "Compilation error" for `if (a && ++b);` or for `if (x = 1)`. Both compile.
+- '`b = 2, 5;` assigns 2, not 5: assignment binds tighter than the comma.'
+- '`while (i -= k)` printing the starting value or the final 0. It prints neither.'
+- Believing `sizeof(c *= a + b)` changes c.
+- '`x << 2 + 1` is `x << 3`, not `(x << 2) + 1`.'
+- '`x & 1 == 0` is always 0, because `==` is done before `&`.'
+- '`%lf` for long double. It is `%Lf`.'
+- Thinking `break` belongs to `if`. It belongs to loops and `switch` only; `continue` belongs to loops only.
+- Picking a number for `x++ + ++x`. The result is undefined behaviour.
 high_yield:
-- Operator precedence and mixed arithmetic chains.
-- Post/pre increment sequences written as separate statements.
-- switch fall-through, including default placed first or in the middle.
-- Integer vs float division, and negative `/` and `%`.
-- printf return value and nested printf calls.
-- Short-circuit evaluation with side effects.
-- Bitwise operators with the `& 1 == 0` precedence trap.
-quiz_ids: [B-c_basics-001, B-c_basics-003, B-c_basics-004, B-c_basics-005, B-c_basics-006, B-c_basics-012, B-c_basics-013, B-c_basics-014, B-c_basics-018, B-c_basics-023, B-c_basics-026, B-c_basics-029]
+- 'Short-circuit: `if (a && ++b);` / `if (x || ++y);` then print the second variable.'
+- 'Comma operator: `a = (b, ++c, b + c);` and `x = 7, y++, x += y;`.'
+- 'Assignment as a value: `if (x = 1)`, `x = (y = 20) + 5;`, `while (i -= 3)`.'
+- Octal + hex + decimal literal sum, printed with `%d` or `%x`.
+- Character subtraction such as `'d' - 'a'`.
+- 'Format specifiers: `%u`, `%Lf`, `%f %lf %Lf`; printing `%`; return value of `scanf`.'
+- '`break` cannot be used with `if`; `continue` cannot be used with `switch`; switch expression is `int` or `char`.'
+- 'Loop oddities: `for (...);` with an empty body, `continue` before unreachable statements, `printf` inside the `for` header.'
+- 'Bitwise: `a << b`, XOR swap steps, `n & n - 1`, shift vs `+` precedence.'
+- '`sizeof` does not evaluate its operand (int is 4 bytes).'
+- 'Compile time error as the answer: `y++ = 30;`, `break` in a bare `if`, `goto` into another function.'
+quiz_ids:
+- B-c_basics-014
+- B-c_basics-044
+- B-c_basics-042
+- B-c_basics-047
+- B-c_basics-048
+- B-c_basics-050
+- B-c_basics-051
+- B-c_basics-055
+- B-c_basics-056
+- B-c_basics-062
+- B-c_basics-061
+- B-c_basics-065
+- B-c_basics-067
+- B-c_basics-063
+- B-c_basics-075

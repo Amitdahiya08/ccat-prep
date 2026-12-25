@@ -40,6 +40,11 @@ def _seed_topics(conn) -> tuple[int, set[str]]:
                est_minutes = excluded.est_minutes, sort = excluded.sort, checksum = excluded.checksum WHERE topics.checksum IS NOT excluded.checksum""",
             (*row, _checksum(row)),
         )
+    if topics:  # drop topics that left the syllabus (their progress rows cascade)
+        ids = {t["id"] for t in topics}
+        for row in conn.execute("SELECT id FROM topics").fetchall():
+            if row["id"] not in ids:
+                conn.execute("DELETE FROM topics WHERE id = ?", (row["id"],))
     return len(topics), {t["id"] for t in topics}
 
 
@@ -95,6 +100,14 @@ def _seed_questions(conn, topic_ids: set[str]) -> int:
             )
     if not files:
         log.warning("No question files yet; questions not seeded")
+    elif seen:
+        # Retired questions go away so that practice, bookmarks and analytics only ever show the current bank.
+        stale = [r["id"] for r in conn.execute("SELECT id FROM questions").fetchall() if r["id"] not in seen]
+        for qid in stale:
+            conn.execute("DELETE FROM bookmarks WHERE question_id = ?", (qid,))
+            conn.execute("DELETE FROM questions WHERE id = ?", (qid,))
+        if stale:
+            log.info("Retired %d questions no longer in content", len(stale))
     return len(seen)
 
 
