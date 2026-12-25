@@ -5,3 +5,5 @@ __pycache__/
 content/research/.cache/
 .DS_Store
 research_raw/
+.env
+.env.*
